@@ -1,0 +1,45 @@
+{
+  "id": "crt",
+  "name": "CRT 螢光示波器",
+  "enName": "Oscilloscope · P31 Phosphor Glass",
+  "category": "industrial",
+  "mode": "dark",
+  "inspiration": "實驗室 P31 綠磷光體陰極射線示波器",
+  "summary": "圓角螢幕邊框、48px 刻度格線與細掃描線，全面等寬字體搭配亮綠磷光與琥珀色觸發告警。",
+  "tags": [
+    "工業",
+    "儀器",
+    "深色",
+    "紋理"
+  ],
+  "swatches": [
+    {
+      "name": "磷光黑",
+      "hex": "#0a130e"
+    },
+    {
+      "name": "深綠屏",
+      "hex": "#102018"
+    },
+    {
+      "name": "P31綠",
+      "hex": "#86f5ac"
+    },
+    {
+      "name": "觸發琥珀",
+      "hex": "#f2b83e"
+    },
+    {
+      "name": "青綠線",
+      "hex": "#5ce0cf"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#0a130e",
+    "--color-ink": "#86f5ac",
+    "--color-muted": "#52cf82",
+    "--color-accent": "#f2b83e"
+  },
+  "spec": "深綠螢幕 #0a130e 疊加 48px 刻度格線與水平掃描線，全面等寬字體，P31 磷光綠 #86f5ac 配琥珀金 #f2b83e 焦點。",
+  "prompt": "請使用「CRT 螢光示波器（Oscilloscope · P31 Phosphor Glass）」風格繪製這張圖表：\n- 靈感與氣質：實驗室 P31 綠磷光體陰極射線示波器\n- 色票：磷光黑 #0a130e / 深綠屏 #102018 / P31綠 #86f5ac / 觸發琥珀 #f2b83e / 青綠線 #5ce0cf\n- 視覺工藝：深綠螢幕 #0a130e 疊加 48px 刻度格線與水平掃描線，全面等寬字體，P31 磷光綠 #86f5ac 配琥珀金 #f2b83e 焦點。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

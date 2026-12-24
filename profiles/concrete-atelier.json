@@ -1,0 +1,46 @@
+{
+  "id": "concrete-atelier",
+  "name": "清水模 × 光・玻・木極簡總合",
+  "enName": "Concrete Atelier · Light, Glass & Timber",
+  "category": "concrete",
+  "mode": "light",
+  "inspiration": "極簡建築工作室（安藤光影 × 低鐵玻璃 × 檜木）",
+  "summary": "一次融合 P-cone 清水模牆、斜射晨光、磨砂玻璃分區與檜木細紋核心方塊，空間層次最為豐富。",
+  "tags": [
+    "清水模",
+    "光影",
+    "玻璃",
+    "木作",
+    "極簡"
+  ],
+  "swatches": [
+    {
+      "name": "畫廊灰",
+      "hex": "#dad8d2"
+    },
+    {
+      "name": "淡檜木",
+      "hex": "#f5ebd9"
+    },
+    {
+      "name": "橡木褐",
+      "hex": "#804218"
+    },
+    {
+      "name": "玻璃青",
+      "hex": "#1e545e"
+    },
+    {
+      "name": "炭黑",
+      "hex": "#1a1c1c"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#dad8d2",
+    "--color-ink": "#1a1c1c",
+    "--color-muted": "#3e4143",
+    "--color-accent": "#804218"
+  },
+  "spec": "清水模 #dad8d2 基底疊加斜射晨光漸層；分區為低鐵微青磨砂玻璃；核心節點採淡檜木直紋與左側 4.5px 實木收邊 #8b4b1e；搭配 3×4px 建築日照陰影。",
+  "prompt": "請使用「清水模 × 光・玻・木極簡總合（Concrete Atelier · Light, Glass & Timber）」風格繪製這張圖表：\n- 靈感與氣質：極簡建築工作室（安藤光影 × 低鐵玻璃 × 檜木）\n- 色票：畫廊灰 #dad8d2 / 淡檜木 #f5ebd9 / 橡木褐 #804218 / 玻璃青 #1e545e / 炭黑 #1a1c1c\n- 視覺工藝：清水模 #dad8d2 基底疊加斜射晨光漸層；分區為低鐵微青磨砂玻璃；核心節點採淡檜木直紋與左側 4.5px 實木收邊 #8b4b1e；搭配 3×4px 建築日照陰影。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

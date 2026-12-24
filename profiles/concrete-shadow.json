@@ -1,0 +1,46 @@
+{
+  "id": "concrete-shadow",
+  "name": "暗室天光清水模",
+  "enName": "Nocturnal Concrete · Gallery Skylight",
+  "category": "concrete",
+  "mode": "dark",
+  "inspiration": "Peter Zumthor 瓦爾斯溫泉 × 深夜混凝土藝廊",
+  "summary": "深玄武岩清水模牆由一束斜射藝廊暖光點亮，搭配煙燻玻璃隔間、背光琥珀木核心與月青色遠端連線。",
+  "tags": [
+    "清水模",
+    "光影",
+    "玻璃",
+    "木作",
+    "深色"
+  ],
+  "swatches": [
+    {
+      "name": "玄武黑",
+      "hex": "#1b1d1f"
+    },
+    {
+      "name": "暗石面",
+      "hex": "#24272a"
+    },
+    {
+      "name": "石灰白",
+      "hex": "#eeede9"
+    },
+    {
+      "name": "暖木金",
+      "hex": "#e2a45c"
+    },
+    {
+      "name": "月光青",
+      "hex": "#7ac0cc"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#1b1d1f",
+    "--color-ink": "#eeede9",
+    "--color-muted": "#b6b9be",
+    "--color-accent": "#e2a45c"
+  },
+  "spec": "深玄武岩清水模 #1b1d1f 與凹陷暗孔 P-cone；一束斜向藝廊暖光掃過牆面；分區採煙燻玻璃與頂邊微光；核心採背光琥珀木 #e2a45c 與左側實木光條，遠端 API 為月光青 #7ac0cc。",
+  "prompt": "請使用「暗室天光清水模（Nocturnal Concrete · Gallery Skylight）」風格繪製這張圖表：\n- 靈感與氣質：Peter Zumthor 瓦爾斯溫泉 × 深夜混凝土藝廊\n- 色票：玄武黑 #1b1d1f / 暗石面 #24272a / 石灰白 #eeede9 / 暖木金 #e2a45c / 月光青 #7ac0cc\n- 視覺工藝：深玄武岩清水模 #1b1d1f 與凹陷暗孔 P-cone；一束斜向藝廊暖光掃過牆面；分區採煙燻玻璃與頂邊微光；核心採背光琥珀木 #e2a45c 與左側實木光條，遠端 API 為月光青 #7ac0cc。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

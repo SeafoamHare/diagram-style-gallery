@@ -1,0 +1,45 @@
+{
+  "id": "mono-print-dark",
+  "name": "黑白印刷（深）",
+  "enName": "Mono-Print · Dark Preset",
+  "category": "presets",
+  "mode": "dark",
+  "inspiration": "反相底片與高對比黑白版畫",
+  "summary": "純粹深黑底搭配俐落純白線條與灰階區塊，極致俐落的無彩色深色版本。",
+  "tags": [
+    "單色",
+    "印刷",
+    "預設",
+    "深色"
+  ],
+  "swatches": [
+    {
+      "name": "純黑底",
+      "hex": "#0e0e0e"
+    },
+    {
+      "name": "炭灰卡",
+      "hex": "#1a1a1a"
+    },
+    {
+      "name": "純白線",
+      "hex": "#f2f2f2"
+    },
+    {
+      "name": "銀灰",
+      "hex": "#b0b0b0"
+    },
+    {
+      "name": "暗灰",
+      "hex": "#808080"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#1c1c1c",
+    "--color-ink": "#f2f2f0",
+    "--color-muted": "#c8c8c8",
+    "--color-accent": "#f0f0f0"
+  },
+  "spec": "純無彩色深黑底 #0e0e0e 配純白 #f2f2f2 線條與灰階階層。",
+  "prompt": "請使用「黑白印刷（深）（Mono-Print · Dark Preset）」風格繪製這張圖表：\n- 靈感與氣質：反相底片與高對比黑白版畫\n- 色票：純黑底 #0e0e0e / 炭灰卡 #1a1a1a / 純白線 #f2f2f2 / 銀灰 #b0b0b0 / 暗灰 #808080\n- 視覺工藝：純無彩色深黑底 #0e0e0e 配純白 #f2f2f2 線條與灰階階層。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

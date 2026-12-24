@@ -1,0 +1,44 @@
+{
+  "id": "default",
+  "name": "編輯部象牙紙（淺）",
+  "enName": "Default Editorial · Light Preset",
+  "category": "presets",
+  "mode": "light",
+  "inspiration": "經典學術論文與設計評論雜誌",
+  "summary": "暖象牙紙底搭配優雅襯線標題與紅棕點綴，呈現沉穩的人文出版質感。",
+  "tags": [
+    "編輯部",
+    "預設",
+    "襯線"
+  ],
+  "swatches": [
+    {
+      "name": "象牙紙",
+      "hex": "#fbfaf7"
+    },
+    {
+      "name": "純白",
+      "hex": "#ffffff"
+    },
+    {
+      "name": "暖炭黑",
+      "hex": "#171614"
+    },
+    {
+      "name": "紅陶棕",
+      "hex": "#9e3b24"
+    },
+    {
+      "name": "暖灰",
+      "hex": "#5a5650"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#f5f5f5",
+    "--color-ink": "#2d3142",
+    "--color-muted": "#4f5d75",
+    "--color-accent": "#bf4520"
+  },
+  "spec": "暖象牙紙 #fbfaf7、襯線大標、暖炭黑 #171614 與紅陶棕 #9e3b24 焦點色。",
+  "prompt": "請使用「編輯部象牙紙（淺）（Default Editorial · Light Preset）」風格繪製這張圖表：\n- 靈感與氣質：經典學術論文與設計評論雜誌\n- 色票：象牙紙 #fbfaf7 / 純白 #ffffff / 暖炭黑 #171614 / 紅陶棕 #9e3b24 / 暖灰 #5a5650\n- 視覺工藝：暖象牙紙 #fbfaf7、襯線大標、暖炭黑 #171614 與紅陶棕 #9e3b24 焦點色。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

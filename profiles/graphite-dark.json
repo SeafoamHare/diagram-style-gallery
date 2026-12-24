@@ -1,0 +1,44 @@
+{
+  "id": "graphite-dark",
+  "name": "石墨銅色（深）",
+  "enName": "Graphite Copper · Dark Preset",
+  "category": "presets",
+  "mode": "dark",
+  "inspiration": "陽極氧化深灰鋁與亮銅光澤",
+  "summary": "高質感深石墨底搭配溫潤亮銅強調線，兼具科技感與精緻度。",
+  "tags": [
+    "金屬",
+    "預設",
+    "深色"
+  ],
+  "swatches": [
+    {
+      "name": "深石墨",
+      "hex": "#121417"
+    },
+    {
+      "name": "鋁灰卡",
+      "hex": "#1b1e23"
+    },
+    {
+      "name": "冷白字",
+      "hex": "#e9ecf1"
+    },
+    {
+      "name": "亮銅",
+      "hex": "#e58963"
+    },
+    {
+      "name": "霧銀字",
+      "hex": "#98a1b0"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#1c1b19",
+    "--color-ink": "#f3f1ec",
+    "--color-muted": "#c8c3b8",
+    "--color-accent": "#e89a5c"
+  },
+  "spec": "深石墨底 #121417、冷白字 #e9ecf1 與溫潤亮銅 #e58963 焦點線條。",
+  "prompt": "請使用「石墨銅色（深）（Graphite Copper · Dark Preset）」風格繪製這張圖表：\n- 靈感與氣質：陽極氧化深灰鋁與亮銅光澤\n- 色票：深石墨 #121417 / 鋁灰卡 #1b1e23 / 冷白字 #e9ecf1 / 亮銅 #e58963 / 霧銀字 #98a1b0\n- 視覺工藝：深石墨底 #121417、冷白字 #e9ecf1 與溫潤亮銅 #e58963 焦點線條。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "full-dotted",
+  "name": "滿版點陣工作紙",
+  "enName": "Full-Bleed Dot-Grid Notebook",
+  "category": "interactive",
+  "mode": "light",
+  "inspiration": "滿版點陣工程筆記本 × 懸浮卡片排版",
+  "summary": "全視窗點陣方格背景搭配居中的細框圖表卡片，適合嵌入全寬網頁展示頁。",
+  "tags": [
+    "紋理",
+    "工程"
+  ],
+  "swatches": [
+    {
+      "name": "點陣底",
+      "hex": "#f4f6f9"
+    },
+    {
+      "name": "卡片白",
+      "hex": "#ffffff"
+    },
+    {
+      "name": "深藍墨",
+      "hex": "#1a2744"
+    },
+    {
+      "name": "藍圖藍",
+      "hex": "#1b4f9c"
+    },
+    {
+      "name": "點陣灰",
+      "hex": "#94a3b8"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#f5f5f5",
+    "--color-paper-2": "#ececec",
+    "--color-ink": "#2d3142",
+    "--color-muted": "#4f5d75",
+    "--color-soft": "#5a6580",
+    "--color-rule": "rgba(45,49,66,0.12)",
+    "--color-accent": "#bf4520",
+    "--color-link": "#2e5aa8"
+  },
+  "spec": "滿版 CSS 點陣格線背景承載懸浮白框圖表卡片，保留清晰留白與列印相容性。",
+  "prompt": "請使用「滿版點陣工作紙（Full-Bleed Dot-Grid Notebook）」風格繪製這張圖表：\n- 靈感與氣質：滿版點陣工程筆記本 × 懸浮卡片排版\n- 色票：點陣底 #f4f6f9 / 卡片白 #ffffff / 深藍墨 #1a2744 / 藍圖藍 #1b4f9c / 點陣灰 #94a3b8\n- 視覺工藝：滿版 CSS 點陣格線背景承載懸浮白框圖表卡片，保留清晰留白與列印相容性。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

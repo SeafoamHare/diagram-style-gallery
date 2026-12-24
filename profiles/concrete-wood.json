@@ -1,0 +1,44 @@
+{
+  "id": "concrete-wood",
+  "name": "清水模 × 檜木格柵",
+  "enName": "Concrete · Hinoki Timber & Louvers",
+  "category": "concrete",
+  "mode": "light",
+  "inspiration": "隈研吾日式木格柵 × 住宅清水模",
+  "summary": "畫布左右兩側與頁首嵌入細緻日式檜木格柵，核心決策節點以淡檜木直紋與深杉木收邊條呈現溫度。",
+  "tags": [
+    "清水模",
+    "木作",
+    "極簡"
+  ],
+  "swatches": [
+    {
+      "name": "暖灰模",
+      "hex": "#ddd9d0"
+    },
+    {
+      "name": "淡檜木",
+      "hex": "#f4e8d4"
+    },
+    {
+      "name": "杉木褐",
+      "hex": "#7e4016"
+    },
+    {
+      "name": "苔岩綠",
+      "hex": "#2b4b41"
+    },
+    {
+      "name": "墨炭",
+      "hex": "#201d19"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#ddd9d0",
+    "--color-ink": "#201d19",
+    "--color-muted": "#46413a",
+    "--color-accent": "#7e4016"
+  },
+  "spec": "暖灰清水模 #ddd9d0 搭配左右邊緣垂直木格柵與頁首格柵條；核心節點使用淡檜木直紋 #f4e8d4 與左側 4.5px 杉木實木條 #8b4b1e。",
+  "prompt": "請使用「清水模 × 檜木格柵（Concrete · Hinoki Timber & Louvers）」風格繪製這張圖表：\n- 靈感與氣質：隈研吾日式木格柵 × 住宅清水模\n- 色票：暖灰模 #ddd9d0 / 淡檜木 #f4e8d4 / 杉木褐 #7e4016 / 苔岩綠 #2b4b41 / 墨炭 #201d19\n- 視覺工藝：暖灰清水模 #ddd9d0 搭配左右邊緣垂直木格柵與頁首格柵條；核心節點使用淡檜木直紋 #f4e8d4 與左側 4.5px 杉木實木條 #8b4b1e。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

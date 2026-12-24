@@ -1,0 +1,44 @@
+{
+  "id": "concrete-cedar",
+  "name": "杉板紋板模清水模",
+  "enName": "Board-Formed Cedar Concrete & Black Steel",
+  "category": "concrete",
+  "mode": "light",
+  "inspiration": "傳統杉板紋板模清水混凝土 × 霧黑鐵件與胡桃木",
+  "summary": "水平粗鋸杉木板條直接拓印在混凝土表面的板模質感，搭配霧黑鐵件外框與深胡桃木實木收邊。",
+  "tags": [
+    "清水模",
+    "木作",
+    "紋理"
+  ],
+  "swatches": [
+    {
+      "name": "杉板灰",
+      "hex": "#dbd8d1"
+    },
+    {
+      "name": "灰泥白",
+      "hex": "#f2f0ea"
+    },
+    {
+      "name": "深胡桃",
+      "hex": "#6d3a1c"
+    },
+    {
+      "name": "黑鋼藍",
+      "hex": "#284b63"
+    },
+    {
+      "name": "霧黑鐵",
+      "hex": "#1d1c1a"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#dbd8d1",
+    "--color-ink": "#1d1c1a",
+    "--color-muted": "#43403b",
+    "--color-accent": "#6d3a1c"
+  },
+  "spec": "水平 36px 交替灰階杉板板模紋路底牆 #dbd8d1，配霧黑鐵件 1.2px 線框、深胡桃木 #6d3a1c 收邊與 2×3px 俐落陰影。",
+  "prompt": "請使用「杉板紋板模清水模（Board-Formed Cedar Concrete & Black Steel）」風格繪製這張圖表：\n- 靈感與氣質：傳統杉板紋板模清水混凝土 × 霧黑鐵件與胡桃木\n- 色票：杉板灰 #dbd8d1 / 灰泥白 #f2f0ea / 深胡桃 #6d3a1c / 黑鋼藍 #284b63 / 霧黑鐵 #1d1c1a\n- 視覺工藝：水平 36px 交替灰階杉板板模紋路底牆 #dbd8d1，配霧黑鐵件 1.2px 線框、深胡桃木 #6d3a1c 收邊與 2×3px 俐落陰影。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

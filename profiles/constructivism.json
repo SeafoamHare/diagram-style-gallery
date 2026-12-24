@@ -1,0 +1,45 @@
+{
+  "id": "constructivism",
+  "name": "蘇式建構主義",
+  "enName": "Soviet Constructivism · 1925",
+  "category": "art",
+  "mode": "light",
+  "inspiration": "1925 蘇聯構成主義宣傳海報（Rodchenko / El Lissitzky）",
+  "summary": "黑底紅邊重磅標題橫幅、四角幾何紅黑斜切三角，搭配實心深紅與純黑反白塊面，戲劇張力十足。",
+  "tags": [
+    "藝術",
+    "海報",
+    "幾何",
+    "高對比"
+  ],
+  "swatches": [
+    {
+      "name": "舊報米",
+      "hex": "#efe5cf"
+    },
+    {
+      "name": "構成紅",
+      "hex": "#b21b16"
+    },
+    {
+      "name": "炭黑",
+      "hex": "#141414"
+    },
+    {
+      "name": "奶白字",
+      "hex": "#f7f1e1"
+    },
+    {
+      "name": "深褐灰",
+      "hex": "#3f3a32"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#efe5cf",
+    "--color-ink": "#141414",
+    "--color-muted": "#3f3a32",
+    "--color-accent": "#b21b16"
+  },
+  "spec": "泛黃海報紙 #efe5cf、黑底紅邊頂部橫幅、四角斜切幾何三角，核心與閘道採實心構成紅 #b21b16 與炭黑 #141414 反白呈現。",
+  "prompt": "請使用「蘇式建構主義（Soviet Constructivism · 1925）」風格繪製這張圖表：\n- 靈感與氣質：1925 蘇聯構成主義宣傳海報（Rodchenko / El Lissitzky）\n- 色票：舊報米 #efe5cf / 構成紅 #b21b16 / 炭黑 #141414 / 奶白字 #f7f1e1 / 深褐灰 #3f3a32\n- 視覺工藝：泛黃海報紙 #efe5cf、黑底紅邊頂部橫幅、四角斜切幾何三角，核心與閘道採實心構成紅 #b21b16 與炭黑 #141414 反白呈現。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

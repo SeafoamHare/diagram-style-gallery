@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工具核准與沙箱執行時序 · Sequence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #dbd9d4;
+      --color-ink:     #1e1c1a;
+      --color-muted:   #423e39;
+      --color-accent:  #7b3d16;
+      --font-sans:     'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: 'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+      .bronze-header { display: grid; grid-template-columns: 3fr 7fr; height: 6px; margin-bottom: 1.15rem; gap: 3px; }
+    .bronze-header .oak { background: #7b3d16; }
+    .bronze-header .tea { background: linear-gradient(90deg, rgba(122,91,62,0.55), rgba(122,91,62,0.22)); border: 1px solid rgba(104,74,46,0.45); }
+    svg { border: 1px solid rgba(30,28,26,0.16); }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="bronze-header" aria-hidden="true"><span class="oak"></span><span class="tea"></span></div>
+    <p class="eyebrow">SEQUENCE · 2F7FE32 · EXPOSED CONCRETE · BRONZE TEA GLASS & OAK FURNITURE</p>
+    <h1>工具核准與沙箱執行時序</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hare-sequence-concrete-bronze-title hare-sequence-concrete-bronze-desc">
+        <title id="hare-sequence-concrete-bronze-title">工具核准與沙箱執行時序</title>
+        <desc id="hare-sequence-concrete-bronze-desc">時序圖展示 hare CLI/TUI 發起對話後，hare-core 呼叫 LLM 取得工具呼叫，推送核准請求給使用者，並在 ALT 片段中區分核准後交由沙箱 Pod 執行或拒絕後回報錯誤給 LLM，最後推送 turn.finished 事件。</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#423e39"/>
+          </marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#7b3d16"/>
+          </marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#2c4c48"/>
+          </marker>
+          <marker id="arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline points="0 0, 8 3, 0 6" fill="none" stroke="#423e39" stroke-width="1.2"/>
+          </marker>
+          <pattern id="formwork" width="192" height="120" patternUnits="userSpaceOnUse">
+            <rect width="192" height="120" fill="none" stroke="rgba(26,28,30,0.09)" stroke-width="0.8"/>
+            <circle cx="24" cy="28" r="2.1" fill="rgba(26,28,30,0.13)"/>
+            <circle cx="24" cy="28" r="0.95" fill="rgba(255,255,255,0.36)"/>
+            <circle cx="96" cy="28" r="2.1" fill="rgba(26,28,30,0.13)"/>
+            <circle cx="96" cy="28" r="0.95" fill="rgba(255,255,255,0.36)"/>
+            <circle cx="168" cy="28" r="2.1" fill="rgba(26,28,30,0.13)"/>
+            <circle cx="168" cy="28" r="0.95" fill="rgba(255,255,255,0.36)"/>
+            <circle cx="24" cy="92" r="2.1" fill="rgba(26,28,30,0.13)"/>
+            <circle cx="24" cy="92" r="0.95" fill="rgba(255,255,255,0.36)"/>
+            <circle cx="96" cy="92" r="2.1" fill="rgba(26,28,30,0.13)"/>
+            <circle cx="96" cy="92" r="0.95" fill="rgba(255,255,255,0.36)"/>
+            <circle cx="168" cy="92" r="2.1" fill="rgba(26,28,30,0.13)"/>
+            <circle cx="168" cy="92" r="0.95" fill="rgba(255,255,255,0.36)"/>
+          </pattern>
+          <filter id="obj-shadow" x="-6%" y="-6%" width="116%" height="126%">
+            <feDropShadow dx="0" dy="3.5" stdDeviation="2.8" flood-color="#18191b" flood-opacity="0.13"/>
+            <feDropShadow dx="0" dy="1" stdDeviation="0.5" flood-color="#18191b" flood-opacity="0.08"/>
+          </filter>
+          <linearGradient id="bronze-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8b6948" stop-opacity="0.22"/>
+            <stop offset="55%" stop-color="#7a5b3e" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#694d34" stop-opacity="0.24"/>
+          </linearGradient>
+          <pattern id="bronze-sheen" width="110" height="110" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <rect x="0" y="0" width="22" height="110" fill="rgba(255,244,228,0.11)"/>
+            <rect x="30" y="0" width="5" height="110" fill="rgba(255,244,228,0.07)"/>
+          </pattern>
+        </defs>
+
+        <!-- Clean blueprint paper background -->
+        <rect width="100%" height="100%" fill="#dbd9d4"/>
+        <rect width="100%" height="100%" fill="url(#formwork)"/>
+
+        <!-- =================================================================
+             ALT COMBINED FRAGMENT (x=72..632 so ALT tab x=72..112 clears Client activation 124..132)
+             Spans participating lifelines: Client 128 · hare-core 368 · Sandbox 608
+             ================================================================= -->
+        <rect x="72" y="232" width="560" height="204" rx="0" fill="url(#bronze-glass)"/>
+        <rect x="72" y="232" width="560" height="204" rx="0" fill="url(#bronze-sheen)" stroke="rgba(104,74,46,0.46)" stroke-width="1"/>
+        <line x1="73" y1="233" x2="631" y2="233" stroke="rgba(255,244,226,0.58)" stroke-width="1.1"/>
+        <line x1="73" y1="233" x2="73" y2="435" stroke="rgba(255,244,226,0.58)" stroke-width="0.7"/>
+        <!-- Operator tab: ALT (completely left of Client lifeline 128) -->
+        <rect x="72" y="232" width="40" height="16" rx="0"
+              fill="#f9f7f2" stroke="rgba(104,74,46,0.46)" stroke-width="1"/>
+        <text x="92" y="243" fill="#423e39" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+              text-anchor="middle" letter-spacing="0.12em">ALT</text>
+
+        <!-- ALT region divider -->
+        <line x1="80" y1="372" x2="624" y2="372"
+              stroke="rgba(30,28,26,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+
+        <!-- =================================================================
+             LIFELINES — Client 128 · hare-core 368 · Sandbox 608 · LLM 840
+             ================================================================= -->
+        <line x1="128" y1="92" x2="128" y2="528" stroke="rgba(30,28,26,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="368" y1="92" x2="368" y2="528" stroke="rgba(30,28,26,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="608" y1="92" x2="608" y2="528" stroke="rgba(30,28,26,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="840" y1="92" x2="840" y2="528" stroke="rgba(30,28,26,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+
+        <!-- =================================================================
+             ACTIVATION BARS
+             ================================================================= -->
+        <!-- hare-core holds control for the turn -->
+        <rect x="364" y="120" width="8" height="396" fill="#e8e4dc" stroke="#423e39" stroke-width="0.8"/>
+        <!-- LLM first completion -->
+        <rect x="836" y="152" width="8" height="32" fill="#e8e4dc" stroke="#423e39" stroke-width="0.8"/>
+        <!-- Client waits on user decision -->
+        <rect x="124" y="216" width="8" height="208" fill="#e8e4dc" stroke="#423e39" stroke-width="0.8"/>
+        <!-- Sandbox Pod runs approved tool -->
+        <rect x="604" y="324" width="8" height="32" fill="#e8e4dc" stroke="#423e39" stroke-width="0.8"/>
+        <!-- LLM second completion with tool result -->
+        <rect x="836" y="464" width="8" height="28" fill="#e8e4dc" stroke="#423e39" stroke-width="0.8"/>
+
+        <!-- =================================================================
+             GUARD LABELS (placed cleanly to the right of Client lifeline 128)
+             ================================================================= -->
+        <text x="148" y="256" fill="#423e39" font-size="12" font-weight="500"
+              font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">[使用者核准]</text>
+
+        <text x="148" y="392" fill="#423e39" font-size="12" font-weight="500"
+              font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">[拒絕／逾時]</text>
+
+        <!-- =================================================================
+             MESSAGES (top -> down, 8px label gap, never over a lifeline)
+             ================================================================= -->
+        <!-- M1: Client -> hare-core: turn.start -->
+        <line x1="128" y1="120" x2="364" y2="120" stroke="#2c4c48" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <rect x="212" y="100" width="68" height="12" rx="0" fill="#dbd9d4"/>
+        <text x="246" y="109" fill="#2c4c48" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+              text-anchor="middle" letter-spacing="0.06em">TURN.START</text>
+
+        <!-- M2: hare-core -> LLM: llm.complete -->
+        <line x1="372" y1="152" x2="836" y2="152" stroke="#2c4c48" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <rect x="684" y="132" width="80" height="12" rx="0" fill="#dbd9d4"/>
+        <text x="724" y="141" fill="#2c4c48" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+              text-anchor="middle" letter-spacing="0.06em">LLM.COMPLETE</text>
+
+        <!-- M3: LLM -> hare-core: tool_use: bash (return dashed + filled) -->
+        <line x1="836" y1="184" x2="372" y2="184" stroke="#423e39" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <rect x="680" y="164" width="88" height="12" rx="0" fill="#dbd9d4"/>
+        <text x="724" y="173" fill="#423e39" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+              text-anchor="middle" letter-spacing="0.06em">TOOL_USE: BASH</text>
+
+        <!-- M4: hare-core -> Client: approval.requested (async open) -->
+        <line x1="364" y1="216" x2="132" y2="216" stroke="#423e39" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+        <rect x="208" y="196" width="80" height="12" rx="0" fill="#dbd9d4"/>
+        <text x="248" y="205" fill="#423e39" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+              text-anchor="middle" letter-spacing="0.06em">APPROVAL.REQ</text>
+
+        <!-- M5 (ALT 1): Client -> hare-core: tool.approve (allow) -->
+        <line x1="132" y1="292" x2="364" y2="292" stroke="#2c4c48" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <rect x="208" y="272" width="80" height="12" rx="0" fill="#cdc5b9"/>
+        <text x="248" y="281" fill="#2c4c48" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+              text-anchor="middle" letter-spacing="0.06em">TOOL.APPROVE</text>
+
+        <!-- M6 (ALT 1): hare-core -> Sandbox Pod: ws :7439 run (headline accent) -->
+        <line x1="372" y1="324" x2="604" y2="324" stroke="#7b3d16" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <rect x="444" y="304" width="88" height="12" rx="0" fill="#cdc5b9"/>
+        <text x="488" y="313" fill="#7b3d16" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+              text-anchor="middle" letter-spacing="0.06em">WS :7439 · RUN</text>
+
+        <!-- M7 (ALT 1): Sandbox Pod -> hare-core: RunReply (return dashed + filled) -->
+        <line x1="604" y1="356" x2="372" y2="356" stroke="#423e39" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <rect x="448" y="336" width="80" height="12" rx="0" fill="#cdc5b9"/>
+        <text x="488" y="345" fill="#423e39" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+              text-anchor="middle" letter-spacing="0.06em">STDOUT / EXIT</text>
+
+        <!-- M8 (ALT 2): Client -> hare-core: deny / timeout -->
+        <line x1="132" y1="424" x2="364" y2="424" stroke="#423e39" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="204" y="404" width="88" height="12" rx="0" fill="#cdc5b9"/>
+        <text x="248" y="413" fill="#423e39" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+              text-anchor="middle" letter-spacing="0.06em">DENY / TIMEOUT</text>
+
+        <!-- M9: hare-core -> LLM: tool_result -->
+        <line x1="372" y1="464" x2="836" y2="464" stroke="#2c4c48" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <rect x="688" y="444" width="72" height="12" rx="0" fill="#dbd9d4"/>
+        <text x="724" y="453" fill="#2c4c48" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+              text-anchor="middle" letter-spacing="0.06em">TOOL_RESULT</text>
+
+        <!-- M10: LLM -> hare-core: final answer (return dashed + filled) -->
+        <line x1="836" y1="492" x2="372" y2="492" stroke="#423e39" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <rect x="684" y="472" width="80" height="12" rx="0" fill="#dbd9d4"/>
+        <text x="724" y="481" fill="#423e39" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+              text-anchor="middle" letter-spacing="0.06em">FINAL ANSWER</text>
+
+        <!-- M11: hare-core -> Client: turn.finished (async open) -->
+        <line x1="364" y1="516" x2="128" y2="516" stroke="#423e39" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+        <rect x="204" y="496" width="84" height="12" rx="0" fill="#dbd9d4"/>
+        <text x="246" y="505" fill="#423e39" font-size="8" font-family="'Geist Mono', ui-monospace, monospace"
+              text-anchor="middle" letter-spacing="0.06em">TURN.FINISHED</text>
+
+        <!-- =================================================================
+             ACTOR BOXES (drawn after arrows & lifelines)
+             ================================================================= -->
+        <!-- Actor 1: hare CLI / TUI (input) -->
+        <rect x="52" y="40" width="152" height="52" rx="0" fill="#dbd9d4" filter="url(#obj-shadow)"/>
+        <rect x="52" y="40" width="152" height="52" rx="0" fill="#f1eee7" stroke="#4c4741" stroke-width="1"/>
+        <line x1="53" y1="41" x2="203" y2="41" stroke="rgba(255,255,255,0.85)" stroke-width="0.8"/>
+        <line x1="53" y1="90.8" x2="203" y2="90.8" stroke="#9c6d42" stroke-width="1.8"/>
+        <rect x="60" y="44" width="36" height="12" rx="0" fill="transparent" stroke="rgba(76,71,65,0.40)" stroke-width="0.8"/>
+        <text x="78" y="53" fill="#4c4741" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CLIENT</text>
+        <text x="128" y="72" fill="#1e1c1a" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">hare CLI / TUI</text>
+        <text x="128" y="86" fill="#423e39" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">cli/ · tui/ · rpc</text>
+
+        <!-- Actor 2: hare-core (focal) -->
+        <rect x="292" y="40" width="152" height="52" rx="0" fill="#dbd9d4" filter="url(#obj-shadow)"/>
+        <rect x="292" y="40" width="152" height="52" rx="0" fill="#f6ecdc" stroke="#7b3d16" stroke-width="1.2"/>
+        <line x1="296" y1="44" x2="440" y2="44" stroke="rgba(123,61,22,0.26)" stroke-width="0.7"/>
+        <line x1="296" y1="88" x2="440" y2="88" stroke="rgba(123,61,22,0.26)" stroke-width="0.7"/>
+        <line x1="296" y1="44" x2="296" y2="88" stroke="rgba(123,61,22,0.26)" stroke-width="0.7"/>
+        <line x1="440" y1="44" x2="440" y2="88" stroke="rgba(123,61,22,0.26)" stroke-width="0.7"/>
+        <line x1="293" y1="90.8" x2="443" y2="90.8" stroke="#7b3d16" stroke-width="2"/>
+        <rect x="300" y="44" width="32" height="12" rx="0" fill="transparent" stroke="rgba(123,61,22,0.50)" stroke-width="0.8"/>
+        <text x="316" y="53" fill="#7b3d16" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
+        <text x="368" y="72" fill="#1e1c1a" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">hare-core</text>
+        <text x="368" y="86" fill="#423e39" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">agent · policy</text>
+
+        <!-- Actor 3: Sandbox Pod (security) -->
+        <rect x="532" y="40" width="152" height="52" rx="0" fill="#dbd9d4" filter="url(#obj-shadow)"/>
+        <rect x="532" y="40" width="152" height="52" rx="0" fill="#f3ece1" stroke="rgba(123,61,22,0.50)" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <rect x="540" y="44" width="28" height="12" rx="0" fill="transparent" stroke="rgba(123,61,22,0.50)" stroke-width="0.8"/>
+        <text x="554" y="53" fill="#7b3d16" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">POD</text>
+        <text x="608" y="72" fill="#1e1c1a" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">沙箱 Pod</text>
+        <text x="608" y="86" fill="#423e39" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ws :7439 · no keys</text>
+
+        <!-- Actor 4: LLM (NIM) (external) -->
+        <rect x="764" y="40" width="152" height="52" rx="0" fill="#dbd9d4" filter="url(#obj-shadow)"/>
+        <rect x="764" y="40" width="152" height="52" rx="0" fill="#f2efe9" stroke="rgba(30,28,26,0.42)" stroke-width="1"/>
+        <line x1="765" y1="41" x2="915" y2="41" stroke="rgba(255,255,255,0.85)" stroke-width="0.8"/>
+        <line x1="765" y1="90.8" x2="915" y2="90.8" stroke="#9c6d42" stroke-width="1.8"/>
+        <rect x="772" y="44" width="28" height="12" rx="0" fill="transparent" stroke="rgba(30,28,26,0.22)" stroke-width="0.8"/>
+        <text x="786" y="53" fill="#4c4741" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LLM</text>
+        <text x="840" y="72" fill="#1e1c1a" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">LLM 模型 API</text>
+        <text x="840" y="86" fill="#423e39" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NVIDIA NIM</text>
+
+        <!-- =================================================================
+             LEGEND STRIP (evenly distributed across x=40..908)
+             ================================================================= -->
+        <line x1="40" y1="540" x2="920" y2="540" stroke="rgba(30,28,26,0.12)" stroke-width="0.8"/>
+        <text x="40" y="556" fill="#423e39" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+
+        <rect x="40" y="568" width="28" height="16" rx="0" fill="rgba(30,28,26,0.02)" stroke="rgba(30,28,26,0.22)" stroke-width="1"/>
+        <text x="54" y="579" fill="#423e39" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ALT</text>
+        <text x="76" y="580" fill="#423e39" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">條件分支</text>
+
+        <line x1="156" y1="576" x2="184" y2="576" stroke="#2c4c48" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <text x="192" y="580" fill="#423e39" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">同步呼叫</text>
+
+        <line x1="272" y1="576" x2="300" y2="576" stroke="#7b3d16" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <text x="308" y="580" fill="#423e39" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">沙箱隔離執行</text>
+
+        <line x1="412" y1="576" x2="440" y2="576" stroke="#423e39" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <text x="448" y="580" fill="#423e39" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">同步回傳</text>
+
+        <line x1="528" y1="576" x2="556" y2="576" stroke="#423e39" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+        <text x="564" y="580" fill="#423e39" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">非同步推送</text>
+
+        <rect x="656" y="570" width="8" height="12" fill="#e8e4dc" stroke="#423e39" stroke-width="0.8"/>
+        <text x="672" y="580" fill="#423e39" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">控制區間</text>
+
+        <rect x="752" y="570" width="16" height="12" rx="0" fill="#f3ece1" stroke="rgba(123,61,22,0.50)" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="776" y="580" fill="#423e39" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">隔離沙箱</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

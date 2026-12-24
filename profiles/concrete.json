@@ -1,0 +1,43 @@
+{
+  "id": "concrete",
+  "name": "原版純清水模",
+  "enName": "Pure Exposed Concrete · Baseline",
+  "category": "concrete",
+  "mode": "light",
+  "inspiration": "安藤忠雄純素面清水混凝土 × 耐候鋼鏽紅",
+  "summary": "最純粹的 P-cone 模板分割清水模基準版，純直角無多餘裝飾，以耐候鋼紅鏽點出核心路徑。",
+  "tags": [
+    "清水模",
+    "極簡"
+  ],
+  "swatches": [
+    {
+      "name": "清水模",
+      "hex": "#dfdeda"
+    },
+    {
+      "name": "灰白石",
+      "hex": "#eae9e5"
+    },
+    {
+      "name": "耐候鏽",
+      "hex": "#9e3b20"
+    },
+    {
+      "name": "冷鋼藍",
+      "hex": "#2a435c"
+    },
+    {
+      "name": "深炭",
+      "hex": "#1c1d1f"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#dfdeda",
+    "--color-ink": "#1c1d1f",
+    "--color-muted": "#44464a",
+    "--color-accent": "#9e3b20"
+  },
+  "spec": "素面清水模 #dfdeda 搭配 192×120 模板分割縫與六孔 P-cone，純直角 rx=0，耐候鋼紅鏽 #9e3b20 與冷鋼藍 #2a435c 區分核心與遠端 API。",
+  "prompt": "請使用「原版純清水模（Pure Exposed Concrete · Baseline）」風格繪製這張圖表：\n- 靈感與氣質：安藤忠雄純素面清水混凝土 × 耐候鋼鏽紅\n- 色票：清水模 #dfdeda / 灰白石 #eae9e5 / 耐候鏽 #9e3b20 / 冷鋼藍 #2a435c / 深炭 #1c1d1f\n- 視覺工藝：素面清水模 #dfdeda 搭配 192×120 模板分割縫與六孔 P-cone，純直角 rx=0，耐候鋼紅鏽 #9e3b20 與冷鋼藍 #2a435c 區分核心與遠端 API。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "blueprint-dark",
+  "name": "工程藍圖（深）",
+  "enName": "Blueprint · Dark Preset",
+  "category": "presets",
+  "mode": "dark",
+  "inspiration": "深海藍圖夜覽模式",
+  "summary": "深海軍藍畫布搭配明亮天藍核心線條，長時間閱讀護眼，適合深色主題文件與簡報。",
+  "tags": [
+    "工程",
+    "預設",
+    "深色"
+  ],
+  "swatches": [
+    {
+      "name": "深藍圖",
+      "hex": "#0d1526"
+    },
+    {
+      "name": "深藍卡",
+      "hex": "#132038"
+    },
+    {
+      "name": "雪白字",
+      "hex": "#e8eef8"
+    },
+    {
+      "name": "天藍光",
+      "hex": "#6ba4ff"
+    },
+    {
+      "name": "柔藍灰",
+      "hex": "#94a9cc"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#1b2436",
+    "--color-ink": "#f4f7fb",
+    "--color-muted": "#b7c3d4",
+    "--color-accent": "#7eb3f0"
+  },
+  "spec": "深海軍藍底 #0d1526、雪白字 #e8eef8、天藍強調色 #6ba4ff，所有文字維持 WCAG AA 以上對比。",
+  "prompt": "請使用「工程藍圖（深）（Blueprint · Dark Preset）」風格繪製這張圖表：\n- 靈感與氣質：深海藍圖夜覽模式\n- 色票：深藍圖 #0d1526 / 深藍卡 #132038 / 雪白字 #e8eef8 / 天藍光 #6ba4ff / 柔藍灰 #94a9cc\n- 視覺工藝：深海軍藍底 #0d1526、雪白字 #e8eef8、天藍強調色 #6ba4ff，所有文字維持 WCAG AA 以上對比。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

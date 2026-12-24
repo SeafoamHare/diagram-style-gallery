@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>hare_code 系統架構 · 互動連線探索</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      color-scheme: light;
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-card: #ffffff;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-link: #2e5aa8;
+      --font-sans: 'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif TC', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    @media screen {
+      :root:has(#map-theme option[value="dark"]:checked) {
+        color-scheme: dark;
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-card: #393e53;
+        --color-ink: #f5f5f5;
+        --color-muted: #bfc0c0;
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-link: #739fdf;
+      }
+    }
+    .page-heading { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:.5rem 1.5rem; }
+    .theme-picker { gap:.5rem; padding-right:0; }
+    select { color:var(--color-ink); background:var(--color-card); border:1px solid var(--color-muted); border-radius:.4rem; padding:.4rem .6rem; font:inherit; }
+    body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 1rem/1.55 var(--font-sans); }
+    main { max-width: 80rem; margin: auto; padding: clamp(1rem, 3.75vw, 3rem); }
+    .eyebrow { margin: 0 0 .5rem; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); }
+    h1, h2 { margin: 0; line-height: 1.15; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400; letter-spacing: -0.02em; }
+    h2 { margin: 2rem 0 .75rem; font-size: 1.2rem; letter-spacing: -.015em; }
+    .intro { max-width: 68ch; margin: .6rem 0 1.25rem; color: var(--color-muted); font-size: 0.95rem; }
+    .map { background: var(--color-paper-2); border: 1px solid var(--color-rule-solid); border-radius: 8px; overflow: hidden; }
+    .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; justify-content: space-between; padding: .8rem 1.2rem; border-bottom: 1px solid var(--color-rule-solid); }
+    [hidden] { display: none !important; }
+    fieldset { margin: 0; padding: 0; min-width: 0; border: 0; }
+    legend { color: var(--color-muted); font: .72rem/1.5 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .2rem; }
+    label { display: inline-flex; align-items: center; gap: .4rem; padding-right: .9rem; min-height: 2rem; cursor: pointer; font: 500 .82rem var(--font-sans); }
+    label:has([data-filter='remote']), [data-kind="remote"] { --connection: var(--color-link); }
+    label:has([data-filter='core']), [data-kind="core"] { --connection: var(--color-accent); }
+    label:has([data-filter='store']), [data-kind="store"] { --connection: var(--color-muted); }
+    label:has([data-filter='local']), [data-kind="local"] { --connection: var(--color-muted); }
+    label:has([data-filter])::after { content: ''; width: 1.25rem; border-top: 2px solid var(--connection); }
+    label:has([data-filter='local'])::after { border-top-style: dashed; }
+    label:has([data-filter='store'])::after { border-top-style: dotted; }
+    input { margin: 0; accent-color: var(--connection); }
+    button { padding: .5rem .85rem; border: 1px solid var(--color-muted); border-radius: .4rem; background: var(--color-card); color: var(--color-ink); cursor: pointer; font: 500 .82rem var(--font-sans); }
+    :focus-visible { outline: 2px solid var(--color-link); outline-offset: 3px; }
+    .diagram-container { overflow-x: auto; background-color: var(--color-paper); background-image: radial-gradient(var(--color-rule-solid) .7px, transparent .8px); background-size: 16px 16px; }
+    svg { display: block; width: 100%; min-width: 960px; }
+    .node-box { fill: var(--color-card); stroke: var(--color-ink); stroke-width: 1.2; }
+    [data-role="entry"], [data-role="service"] { --node-color: var(--color-link); }
+    [data-role="core"], [data-role="sandbox"] { --node-color: var(--color-accent); }
+    [data-role="store"], [data-role="optional"] { --node-color: var(--color-muted); }
+    [data-role="sandbox"] .node-box { stroke: var(--color-accent); stroke-dasharray: 4 4; }
+    [data-role="optional"] .node-box { stroke-dasharray: 4 3; }
+    .glyph { fill: none; stroke: var(--node-color); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+    .name { fill: var(--color-ink); font: 600 12px var(--font-sans); }
+    .purpose { fill: var(--color-muted); font: 400 9px var(--font-mono); }
+    .edge-label { fill: var(--connection); font: 500 8px var(--font-mono); letter-spacing: 0.06em; paint-order: stroke; stroke: var(--color-paper); stroke-width: 4px; stroke-linejoin: round; }
+    [data-from] path { fill: none; stroke: var(--connection); stroke-width: 1.5; }
+    [data-kind="local"] path { stroke-dasharray: 5 4; }
+    [data-kind="store"] path { stroke-dasharray: 2 3; }
+    .instructions { color: var(--color-muted); font-size: .88rem; margin: 0 0 .9rem; }
+    [data-status] { margin: 0; border-top: 1px solid var(--color-rule-solid); padding: .75rem 1.2rem; color: var(--color-muted); font-size: .85rem; }
+    dl { margin: 0; }
+    [data-detail] { display: grid; grid-template-columns: minmax(10rem, 1fr) 4fr; gap: 1rem; padding: .75rem 1rem; border-top: 1px solid var(--color-rule-solid); }
+    dt { font-weight: 600; font-size: .9rem; }
+    dd { margin: 0; color: var(--color-muted); font-size: .88rem; overflow-wrap: anywhere; }
+    @media screen {
+      [data-node][role="button"] { cursor: pointer; }
+      .is-dimmed { opacity: .28; }
+      .is-filtered { display: none; }
+      [data-node][aria-pressed="true"] .node-box { stroke: var(--node-color); stroke-width: 2.6; }
+      [data-node]:focus { outline: none; }
+      [data-node]:focus-visible .node-box { stroke: var(--color-ink); stroke-width: 2.6; stroke-dasharray: 6 3; }
+      [data-node]:focus-visible { opacity: 1; }
+      [data-detail].is-selected { background: var(--color-paper-2); box-shadow: inset 3px 0 var(--color-accent); }
+    }
+    @media (max-width: 38rem) {
+      main { padding-inline: 1rem; }
+      .controls { gap: .5rem; padding: .65rem .8rem; }
+      [data-detail] { grid-template-columns: minmax(0, 1fr); gap: .2rem; padding-inline: .5rem; }
+    }
+    @media print {
+      :root { color-scheme: light; --color-paper: #f5f5f5; --color-paper-2: #ececec; --color-card: #ffffff; --color-ink: #2d3142; --color-muted: #4f5d75; --color-rule-solid: #bfc0c0; --color-accent: #bf4520; --color-link: #2e5aa8; }
+      main { padding: 0; width: 100%; }
+      [data-explore-ui], .theme-picker { display: none !important; }
+      .map, .diagram-container { overflow: visible; background: var(--color-paper); }
+      svg { min-width: 0; }
+      [data-detail] { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main data-explore-root>
+    <header class="page-heading">
+      <div>
+        <p class="eyebrow">ARCHITECTURE · 2F7FE32 · INTERACTIVE EXPLORER</p>
+        <h1>hare_code 系統拓撲互動探索</h1>
+      </div>
+      <label class="theme-picker">外觀主題
+        <select id="map-theme">
+          <option value="light" selected>淺色（Light）</option>
+          <option value="dark">深色（Dark）</option>
+        </select>
+      </label>
+    </header>
+    <p class="intro">滑鼠移入或鍵盤聚焦任意元件可追蹤上下游依賴；點擊或按 Enter 可鎖定元件並對照下方服務說明，也能透過上方核取方塊篩選不同通訊類型。</p>
+    <p class="instructions" data-explore-ui hidden>操作提示：Hover／Tab 追蹤連線 · 點擊／Enter 鎖定節點 · Esc 或點擊空白處重設。</p>
+    <div class="map">
+      <div class="controls" data-explore-ui hidden>
+        <fieldset>
+          <legend>連線類型篩選</legend>
+          <label><input type="checkbox" data-filter="remote" checked> 遠端／外部 API</label>
+          <label><input type="checkbox" data-filter="core" checked> 核心隔離路徑</label>
+          <label><input type="checkbox" data-filter="store" checked> 持久化儲存</label>
+          <label><input type="checkbox" data-filter="local" checked> 本機／選用</label>
+        </fieldset>
+        <button type="button" data-reset>重設視圖</button>
+      </div>
+      <div class="diagram-container">
+        <svg viewBox="0 0 960 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hare-explore-title hare-explore-desc">
+          <title id="hare-explore-title">hare_code 系統拓撲互動探索</title>
+          <desc id="hare-explore-desc">互動式架構圖展示 hare chat 與 tui、Envoy Gateway、hare-core 驗證與 Agent 核心、LLM API、MCP Server、沙箱 Pod 與儲存之間的連線與篩選。</desc>
+          <defs>
+            <marker id="hare-explore-arrow" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto">
+              <polygon points="0 0,7 3,0 6" fill="context-stroke"/>
+            </marker>
+          </defs>
+
+          <!-- Connections (each arrow + label in one g[data-from][data-to][data-kind]) -->
+          <g data-from="client" data-to="envoy" data-kind="remote">
+            <path d="M 128,184 V 304" marker-end="url(#hare-explore-arrow)"/>
+            <text class="edge-label" x="164" y="248" text-anchor="middle">WSS :443</text>
+          </g>
+          <g data-from="client" data-to="rpc" data-kind="local">
+            <path d="M 212,136 H 324" marker-end="url(#hare-explore-arrow)"/>
+            <text class="edge-label" x="268" y="124" text-anchor="middle">TCP :7437</text>
+          </g>
+          <g data-from="envoy" data-to="rpc" data-kind="remote">
+            <path d="M 212,340 H 244 Q 252,340 252,332 V 168 Q 252,160 260,160 H 324" marker-end="url(#hare-explore-arrow)"/>
+            <text class="edge-label" x="288" y="248" text-anchor="middle">WS :7438</text>
+          </g>
+          <g data-from="rpc" data-to="agent" data-kind="core">
+            <path d="M 428,184 V 248" marker-end="url(#hare-explore-arrow)"/>
+            <text class="edge-label" x="468" y="220" text-anchor="middle">JSON-RPC</text>
+          </g>
+          <g data-from="agent" data-to="llm" data-kind="remote">
+            <path d="M 532,260 H 568 Q 576,260 576,252 V 80 Q 576,72 584,72 H 704" marker-end="url(#hare-explore-arrow)"/>
+            <text class="edge-label" x="640" y="60" text-anchor="middle">HTTPS / NIM</text>
+          </g>
+          <g data-from="agent" data-to="mcp" data-kind="local">
+            <path d="M 532,280 H 592 Q 600,280 600,272 V 188 Q 600,180 608,180 H 704" marker-end="url(#hare-explore-arrow)"/>
+            <text class="edge-label" x="652" y="168" text-anchor="middle">STDIO</text>
+          </g>
+          <g data-from="agent" data-to="sandbox" data-kind="core">
+            <path d="M 532,300 H 704" marker-end="url(#hare-explore-arrow)"/>
+            <text class="edge-label" x="648" y="288" text-anchor="middle">WS :7439</text>
+          </g>
+          <g data-from="agent" data-to="store" data-kind="store">
+            <path d="M 532,324 H 580 Q 588,324 588,332 V 420 Q 588,428 596,428 H 704" marker-end="url(#hare-explore-arrow)"/>
+            <text class="edge-label" x="646" y="416" text-anchor="middle">JSONL / GIT</text>
+          </g>
+          <g data-from="sandbox" data-to="store" data-kind="store">
+            <path d="M 812,340 V 396" marker-end="url(#hare-explore-arrow)"/>
+            <text class="edge-label" x="856" y="372" text-anchor="middle">SUBPATH PVC</text>
+          </g>
+
+          <!-- Service Nodes -->
+          <g data-node="client" data-role="entry" aria-label="hare chat / tui">
+            <rect class="node-box" x="40" y="112" width="172" height="72" rx="6"/>
+            <path class="glyph" transform="translate(52 126)" d="M3 5 L9 10 L3 15 M11 15 H17"/>
+            <text class="name" x="80" y="142">hare chat / tui</text>
+            <text class="purpose" x="52" y="168">cli/ · tui/ · rpc</text>
+          </g>
+
+          <g data-node="envoy" data-role="entry" aria-label="Envoy Gateway">
+            <rect class="node-box" x="40" y="304" width="172" height="72" rx="6"/>
+            <path class="glyph" transform="translate(52 318)" d="M2 10 H16 M10 4 L16 10 L10 16"/>
+            <text class="name" x="80" y="334">Envoy Gateway</text>
+            <text class="purpose" x="52" y="360">TLS :443 · IP list</text>
+          </g>
+
+          <g data-node="rpc" data-role="service" aria-label="RPC 與驗證閘道">
+            <rect class="node-box" x="324" y="112" width="208" height="72" rx="6"/>
+            <path class="glyph" transform="translate(336 126)" d="M10 2 L17 5 V10 C17 14 14 17 10 18 C6 17 3 14 3 10 V5 Z"/>
+            <text class="name" x="364" y="142">RPC 與驗證閘道</text>
+            <text class="purpose" x="336" y="168">core/ · protocol/ · WsGate</text>
+          </g>
+
+          <g data-node="agent" data-role="core" aria-label="Agent 與權限引擎">
+            <rect class="node-box" x="324" y="248" width="208" height="96" rx="6"/>
+            <path class="glyph" transform="translate(336 264)" d="M7 4 L2 10 L7 16 M13 4 L18 10 L13 16"/>
+            <text class="name" x="364" y="280">Agent 與權限引擎</text>
+            <text class="purpose" x="336" y="316">agent/ · policy · sandbox/mgr</text>
+          </g>
+
+          <g data-node="llm" data-role="service" aria-label="LLM 模型 API">
+            <rect class="node-box" x="704" y="40" width="216" height="64" rx="6"/>
+            <path class="glyph" transform="translate(716 52)" d="M10 2 V18 M2 10 H18 M4 4 L16 16 M16 4 L4 16"/>
+            <text class="name" x="744" y="66">LLM 模型 API</text>
+            <text class="purpose" x="716" y="88">NVIDIA NIM · EchoLLM</text>
+          </g>
+
+          <g data-node="mcp" data-role="optional" aria-label="MCP Server">
+            <rect class="node-box" x="704" y="148" width="216" height="64" rx="6"/>
+            <path class="glyph" transform="translate(716 160)" d="M4 6 H16 M4 10 H16 M4 14 H12"/>
+            <text class="name" x="744" y="174">MCP Server</text>
+            <text class="purpose" x="716" y="196">McpHub · stdio tools</text>
+          </g>
+
+          <g data-node="sandbox" data-role="sandbox" aria-label="沙箱 Pod（無核心金鑰）">
+            <rect class="node-box" x="704" y="260" width="216" height="80" rx="6"/>
+            <path class="glyph" transform="translate(716 274)" d="M3 7 L10 3 L17 7 V14 L10 18 L3 14 Z"/>
+            <text class="name" x="744" y="290">沙箱 Pod（無核心金鑰）</text>
+            <text class="purpose" x="716" y="320">sandbox/runner · K8s Pod</text>
+          </g>
+
+          <g data-node="store" data-role="store" aria-label="Session 與工作區儲存">
+            <rect class="node-box" x="704" y="396" width="216" height="64" rx="6"/>
+            <path class="glyph" transform="translate(716 408)" d="M3 5 C3 2 17 2 17 5 S3 8 3 5 Z M3 5 V15 C3 18 17 18 17 15 V5"/>
+            <text class="name" x="744" y="422">Session 與工作區儲存</text>
+            <text class="purpose" x="716" y="444">JSONL · tasks · git PVC</text>
+          </g>
+        </svg>
+      </div>
+      <p role="status" data-status data-explore-ui hidden data-overview="已顯示所有連線類型。" data-none="尚未勾選任何連線類型。">已顯示所有連線類型。</p>
+    </div>
+
+    <h2>元件說明目錄</h2>
+    <dl>
+      <div data-detail="client"><dt>hare chat / tui</dt><dd>本機 CLI 與滾屏式 TUI 用戶端（src/hare_code/cli/、tui/、rpc_client.py），透過 JSON-RPC 2.0 連線至 hare-core 並回應工具核准。</dd></div>
+      <div data-detail="envoy"><dt>Envoy Gateway</dt><dd>Kubernetes 公開入口（deploy/gateway/gateway.yaml），終結 TLS :443、執行來源 IP 白名單，並將 WebSocket 轉發至 hare-core :7438。</dd></div>
+      <div data-detail="rpc"><dt>RPC 與驗證閘道</dt><dd>SocketServer 與 WsGate（core/server.py、core/auth.py），同時服務本機 TCP :7437 與驗證後 WebSocket :7438，並依 token 擁有者隔離 session。</dd></div>
+      <div data-detail="agent"><dt>Agent 與權限引擎</dt><dd>hare-core 決策中樞（agent/loop.py、policy.py、sandbox/manager.py），持有 LLM 金鑰、判定放行／拒絕／詢問，並租用沙箱執行不可信工具。</dd></div>
+      <div data-detail="llm"><dt>LLM 模型 API</dt><dd>透過 OpenAIChatLLM（agent/openai_chat.py）呼叫 NVIDIA NIM HTTPS /chat/completions，或使用免金鑰的 EchoLLM。</dd></div>
+      <div data-detail="mcp"><dt>MCP Server</dt><dd>選用外部工具行程（agent/mcp/hub.py），於 hare-core 獨立執行緒以 stdio 啟動並轉譯為受權限保護的 Tool。</dd></div>
+      <div data-detail="sandbox"><dt>沙箱 Pod（無核心金鑰）</dt><dd>每個 session 獨立的隔離 Pod（sandbox/runner.py），僅掛載該 session 工作區 subPath，經叢集內 ws :7439 與單次 token 接收執行請求。</dd></div>
+      <div data-detail="store"><dt>Session 與工作區儲存</dt><dd>JsonlRecorder、TaskStore 與 GitCloner 寫入之資料與工作區 PVC（core/sessions.py、core/workspaces.py），支援重播與斷線恢復。</dd></div>
+    </dl>
+  </main>
+  <script data-diagram-explore>
+    (() => {
+      if (new URLSearchParams(location.search).get('motion') === 'static' || document.documentElement.dataset.motion === 'static') return;
+
+      for (const root of document.querySelectorAll('[data-explore-root]')) {
+        const diagram = root.querySelector('svg');
+        const nodes = [...diagram.querySelectorAll('g[data-node]')];
+        const edges = [...diagram.querySelectorAll('g[data-from][data-to][data-kind]')];
+        const filters = [...root.querySelectorAll('input[data-filter]')];
+        const details = new Map([...root.querySelectorAll('[data-detail]')].map(detail => [detail.dataset.detail, detail]));
+        const status = root.querySelector('[data-status]');
+        let pinned = null;
+        let hovered = null;
+        let focused = null;
+
+        function render() {
+          const active = pinned || hovered || focused;
+          const kindEnabled = new Map(filters.map(filter => [filter.dataset.filter, filter.checked]));
+          const neighbors = new Set([active]);
+          for (const edge of edges) {
+            const { from, to, kind } = edge.dataset;
+            const visible = kindEnabled.get(kind) !== false;
+            const connected = from === active || to === active;
+            edge.classList.toggle('is-filtered', !visible);
+            edge.classList.toggle('is-dimmed', Boolean(active) && !connected);
+            if (visible && connected) {
+              neighbors.add(from);
+              neighbors.add(to);
+            }
+          }
+          for (const node of nodes) {
+            node.classList.toggle('is-dimmed', Boolean(active) && !neighbors.has(node.dataset.node));
+            node.setAttribute('aria-pressed', String(node.dataset.node === pinned));
+          }
+          for (const [id, detail] of details) detail.classList.toggle('is-selected', id === pinned);
+          if (status) {
+            const detail = details.get(pinned);
+            const selected = nodes.find(node => node.dataset.node === pinned);
+            const names = filters.filter(filter => filter.checked).map(filter => filter.labels[0]?.textContent.trim() || filter.dataset.filter);
+            const summary = names.length === filters.length ? status.dataset.overview : names.join(' · ') || status.dataset.none;
+            const message = [selected?.getAttribute('aria-label'), detail?.querySelector('dd')?.textContent, summary].filter(Boolean).join(' · ');
+            if (status.textContent !== message) status.textContent = message;
+          }
+        }
+
+        function reset() {
+          pinned = hovered = focused = null;
+          for (const filter of filters) filter.checked = true;
+          render();
+        }
+
+        diagram.setAttribute('role', 'group');
+        for (const node of nodes) {
+          const id = node.dataset.node;
+          node.setAttribute('role', 'button');
+          node.setAttribute('tabindex', '0');
+          node.addEventListener('pointerenter', event => {
+            if (event.pointerType === 'touch') return;
+            hovered = id;
+            render();
+          });
+          node.addEventListener('pointerleave', () => {
+            hovered = null;
+            render();
+          });
+          node.addEventListener('focus', () => {
+            hovered = null;
+            focused = id;
+            render();
+          });
+          node.addEventListener('blur', () => {
+            focused = null;
+            render();
+          });
+          function pin() {
+            pinned = id;
+            render();
+          }
+          node.addEventListener('click', pin);
+          node.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              pin();
+            }
+          });
+        }
+        diagram.addEventListener('click', event => {
+          if (!event.target.closest('[data-node]')) reset();
+        });
+        root.addEventListener('keydown', event => {
+          if (event.key === 'Escape') reset();
+        });
+        root.querySelector('[data-reset]')?.addEventListener('click', reset);
+        for (const filter of filters) filter.addEventListener('change', render);
+        for (const control of root.querySelectorAll('[data-explore-ui]')) control.hidden = false;
+        render();
+      }
+    })();
+  </script>
+</body>
+</html>

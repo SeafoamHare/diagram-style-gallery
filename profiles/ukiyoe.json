@@ -1,0 +1,45 @@
+{
+  "id": "ukiyoe",
+  "name": "浮世繪和紙版畫",
+  "enName": "Ukiyo-e · Washi Woodblock Print",
+  "category": "art",
+  "mode": "light",
+  "inspiration": "江戶木版浮世繪・藍染與朱紅落款印章",
+  "summary": "細緻纖維肌理和紙底、雙層藍染線框、明朝襯線標題，右上角蓋有朱紅「兔」字落款印章。",
+  "tags": [
+    "藝術",
+    "印刷",
+    "紋理",
+    "襯線"
+  ],
+  "swatches": [
+    {
+      "name": "和紙底",
+      "hex": "#f4ebd9"
+    },
+    {
+      "name": "淡和紙",
+      "hex": "#fbf5e8"
+    },
+    {
+      "name": "江戶藍",
+      "hex": "#1b2a41"
+    },
+    {
+      "name": "朱紅印",
+      "hex": "#ae3120"
+    },
+    {
+      "name": "群青藍",
+      "hex": "#1f4875"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#f4ebd9",
+    "--color-ink": "#1b2a41",
+    "--color-muted": "#3b4d63",
+    "--color-accent": "#ae3120"
+  },
+  "spec": "纖維和紙底 #f4ebd9 配雙層江戶藍外框 #1b2a41、明朝襯線大標、朱紅 #ae3120 焦點與落款方印。",
+  "prompt": "請使用「浮世繪和紙版畫（Ukiyo-e · Washi Woodblock Print）」風格繪製這張圖表：\n- 靈感與氣質：江戶木版浮世繪・藍染與朱紅落款印章\n- 色票：和紙底 #f4ebd9 / 淡和紙 #fbf5e8 / 江戶藍 #1b2a41 / 朱紅印 #ae3120 / 群青藍 #1f4875\n- 視覺工藝：纖維和紙底 #f4ebd9 配雙層江戶藍外框 #1b2a41、明朝襯線大標、朱紅 #ae3120 焦點與落款方印。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

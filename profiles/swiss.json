@@ -1,0 +1,44 @@
+{
+  "id": "swiss",
+  "name": "瑞士國際主義地鐵圖",
+  "enName": "Swiss International · Transit System",
+  "category": "industrial",
+  "mode": "light",
+  "inspiration": "Massimo Vignelli 紐約地鐵圖與瑞士國際排印風格",
+  "summary": "頂部 5px 重黑橫條、加粗軌道連線、黑底與紅底反白車站膠囊標籤，掃描效率與視覺秩序滿分。",
+  "tags": [
+    "工業",
+    "高對比",
+    "極簡"
+  ],
+  "swatches": [
+    {
+      "name": "亮灰白",
+      "hex": "#f5f5f3"
+    },
+    {
+      "name": "純白",
+      "hex": "#ffffff"
+    },
+    {
+      "name": "軌道黑",
+      "hex": "#111111"
+    },
+    {
+      "name": "訊號紅",
+      "hex": "#c22020"
+    },
+    {
+      "name": "地鐵藍",
+      "hex": "#184f94"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#f5f5f3",
+    "--color-ink": "#111111",
+    "--color-muted": "#454545",
+    "--color-accent": "#c22020"
+  },
+  "spec": "亮灰白 #f5f5f3 配頂部 5px 黑線、反白車站標籤膠囊與加粗 2.2px 訊號紅 #c22020／地鐵藍 #184f94 路線箭頭。",
+  "prompt": "請使用「瑞士國際主義地鐵圖（Swiss International · Transit System）」風格繪製這張圖表：\n- 靈感與氣質：Massimo Vignelli 紐約地鐵圖與瑞士國際排印風格\n- 色票：亮灰白 #f5f5f3 / 純白 #ffffff / 軌道黑 #111111 / 訊號紅 #c22020 / 地鐵藍 #184f94\n- 視覺工藝：亮灰白 #f5f5f3 配頂部 5px 黑線、反白車站標籤膠囊與加粗 2.2px 訊號紅 #c22020／地鐵藍 #184f94 路線箭頭。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

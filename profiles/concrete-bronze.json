@@ -1,0 +1,47 @@
+{
+  "id": "concrete-bronze",
+  "name": "茶色玻璃 × 暖橡木家具",
+  "enName": "Bronze Tea Glass & Oak Furniture",
+  "category": "concrete",
+  "mode": "light",
+  "inspiration": "京都建築旅宿 × 煙燻茶玻與實木層板",
+  "summary": "純清水模牆疊加暖煙燻茶玻隔間，節點採暖白灰泥面搭配底部 1.8px 實木橡木收邊，沉靜溫潤且立體分明。",
+  "tags": [
+    "清水模",
+    "玻璃",
+    "茶玻",
+    "木作",
+    "家具掛飾",
+    "極簡"
+  ],
+  "swatches": [
+    {
+      "name": "清水模",
+      "hex": "#dbd9d4"
+    },
+    {
+      "name": "茶玻",
+      "hex": "#cdc5b9"
+    },
+    {
+      "name": "暖灰泥",
+      "hex": "#f9f7f2"
+    },
+    {
+      "name": "深橡木",
+      "hex": "#7b3d16"
+    },
+    {
+      "name": "氧化青",
+      "hex": "#2c4c48"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#dbd9d4",
+    "--color-ink": "#1e1c1a",
+    "--color-muted": "#423e39",
+    "--color-accent": "#7b3d16"
+  },
+  "spec": "純清水模 #dbd9d4 底牆搭配暖煙燻茶色玻璃隔間與斜向暖光折射；節點採不透明暖灰泥 #f9f7f2 與淡橡木核心面 #f6ecdc，底部附 1.8px 實木收邊條 #9c6d42 與柔和離牆陰影。",
+  "prompt": "請使用「茶色玻璃 × 暖橡木家具（Bronze Tea Glass & Oak Furniture）」風格繪製這張圖表：\n- 靈感與氣質：京都建築旅宿 × 煙燻茶玻與實木層板\n- 色票：清水模 #dbd9d4 / 茶玻 #cdc5b9 / 暖灰泥 #f9f7f2 / 深橡木 #7b3d16 / 氧化青 #2c4c48\n- 視覺工藝：純清水模 #dbd9d4 底牆搭配暖煙燻茶色玻璃隔間與斜向暖光折射；節點採不透明暖灰泥 #f9f7f2 與淡橡木核心面 #f6ecdc，底部附 1.8px 實木收邊條 #9c6d42 與柔和離牆陰影。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "concrete-glass",
+  "name": "清水模 × 清玻璃幕牆",
+  "enName": "Concrete · Low-Iron Frosted Curtain",
+  "category": "concrete",
+  "mode": "light",
+  "inspiration": "21_21 Design Sight 銀灰混凝土與低鐵玻璃幕牆",
+  "summary": "冷銀灰清水模搭配冰青低鐵磨砂玻璃隔間、45° 斜反光紋與柔和玻璃浮雕陰影，清透冷靜。",
+  "tags": [
+    "清水模",
+    "玻璃",
+    "極簡"
+  ],
+  "swatches": [
+    {
+      "name": "銀灰模",
+      "hex": "#d6dbdc"
+    },
+    {
+      "name": "冰玻璃",
+      "hex": "#f2f8f8"
+    },
+    {
+      "name": "玻璃青",
+      "hex": "#175961"
+    },
+    {
+      "name": "冷鋼藍",
+      "hex": "#21486b"
+    },
+    {
+      "name": "墨青",
+      "hex": "#172226"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#d6dbdc",
+    "--color-ink": "#172226",
+    "--color-muted": "#3a4b52",
+    "--color-accent": "#175961"
+  },
+  "spec": "冷銀灰清水模 #d6dbdc 配低鐵微青磨砂玻璃分區、45° 反光條紋與 1px 白色高光頂邊；核心路徑採玻璃青 #175961。",
+  "prompt": "請使用「清水模 × 清玻璃幕牆（Concrete · Low-Iron Frosted Curtain）」風格繪製這張圖表：\n- 靈感與氣質：21_21 Design Sight 銀灰混凝土與低鐵玻璃幕牆\n- 色票：銀灰模 #d6dbdc / 冰玻璃 #f2f8f8 / 玻璃青 #175961 / 冷鋼藍 #21486b / 墨青 #172226\n- 視覺工藝：冷銀灰清水模 #d6dbdc 配低鐵微青磨砂玻璃分區、45° 反光條紋與 1px 白色高光頂邊；核心路徑採玻璃青 #175961。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

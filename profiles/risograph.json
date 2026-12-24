@@ -1,0 +1,45 @@
+{
+  "id": "risograph",
+  "name": "Risograph 雙色油印",
+  "enName": "Risograph · 2-Ink Cobalt & Coral",
+  "category": "art",
+  "mode": "light",
+  "inspiration": "獨立出版孔版雙色油印（鈷藍＋珊瑚紅錯版套印）",
+  "summary": "再生米紙網點肌理，僅用鈷藍與珊瑚紅兩色油墨印製，每個節點皆帶 4px 錯版紅墨位移套印效果。",
+  "tags": [
+    "藝術",
+    "印刷",
+    "紋理",
+    "襯線"
+  ],
+  "swatches": [
+    {
+      "name": "再生紙",
+      "hex": "#f7f2e7"
+    },
+    {
+      "name": "淡米白",
+      "hex": "#fcf9f2"
+    },
+    {
+      "name": "鈷藍墨",
+      "hex": "#1d4499"
+    },
+    {
+      "name": "珊瑚紅",
+      "hex": "#c43326"
+    },
+    {
+      "name": "藍灰墨",
+      "hex": "#2b4f9e"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#f7f2e7",
+    "--color-ink": "#1d4499",
+    "--color-muted": "#2b4f9e",
+    "--color-accent": "#c43326"
+  },
+  "spec": "再生米紙 #f7f2e7 疊加雙色細網點，全圖僅用鈷藍 #1d4499 與珊瑚紅 #c43326 雙墨，節點套用 4px 錯版紅墨偏移濾鏡。",
+  "prompt": "請使用「Risograph 雙色油印（Risograph · 2-Ink Cobalt & Coral）」風格繪製這張圖表：\n- 靈感與氣質：獨立出版孔版雙色油印（鈷藍＋珊瑚紅錯版套印）\n- 色票：再生紙 #f7f2e7 / 淡米白 #fcf9f2 / 鈷藍墨 #1d4499 / 珊瑚紅 #c43326 / 藍灰墨 #2b4f9e\n- 視覺工藝：再生米紙 #f7f2e7 疊加雙色細網點，全圖僅用鈷藍 #1d4499 與珊瑚紅 #c43326 雙墨，節點套用 4px 錯版紅墨偏移濾鏡。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

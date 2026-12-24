@@ -1,0 +1,46 @@
+{
+  "id": "concrete-clear",
+  "name": "超白清玻璃 × 黑鐵石材",
+  "enName": "Ultra-Clear Low-Iron Glass & Black Steel",
+  "category": "concrete",
+  "mode": "light",
+  "inspiration": "極簡點支式玻璃幕牆 × 黑鐵礦物石材量體",
+  "summary": "高透超白低鐵清玻完整透出後方 P-cone 清水模，四角綴以極簡點支式不鏽鋼五金角釘，搭配冷白石材與極細黑鐵框。",
+  "tags": [
+    "清水模",
+    "玻璃",
+    "清玻",
+    "家具掛飾",
+    "極簡"
+  ],
+  "swatches": [
+    {
+      "name": "冷灰模",
+      "hex": "#dadbd9"
+    },
+    {
+      "name": "清玻青",
+      "hex": "#dce4e3"
+    },
+    {
+      "name": "礦物白",
+      "hex": "#f9fafa"
+    },
+    {
+      "name": "氧化青",
+      "hex": "#185861"
+    },
+    {
+      "name": "鋼鐵藍",
+      "hex": "#224668"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#dadbd9",
+    "--color-ink": "#181b1d",
+    "--color-muted": "#3d4448",
+    "--color-accent": "#185861"
+  },
+  "spec": "冷灰清水模 #dadbd9 底牆搭配高透低鐵清玻與四角點支式不鏽鋼圓釘；節點採礦物冷白 #f9fafa 與霧黑鐵細框，核心焦點採氧化青鋼 #185861 雙線框。",
+  "prompt": "請使用「超白清玻璃 × 黑鐵石材（Ultra-Clear Low-Iron Glass & Black Steel）」風格繪製這張圖表：\n- 靈感與氣質：極簡點支式玻璃幕牆 × 黑鐵礦物石材量體\n- 色票：冷灰模 #dadbd9 / 清玻青 #dce4e3 / 礦物白 #f9fafa / 氧化青 #185861 / 鋼鐵藍 #224668\n- 視覺工藝：冷灰清水模 #dadbd9 底牆搭配高透低鐵清玻與四角點支式不鏽鋼圓釘；節點採礦物冷白 #f9fafa 與霧黑鐵細框，核心焦點採氧化青鋼 #185861 雙線框。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

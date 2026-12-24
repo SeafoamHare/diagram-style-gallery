@@ -1,0 +1,45 @@
+{
+  "id": "motion",
+  "name": "動態流動演示（Motion）",
+  "enName": "Animated Flow & Sequence Playback",
+  "category": "interactive",
+  "mode": "light",
+  "inspiration": "逐步引導式動畫流程與時序圖",
+  "summary": "內建 CSS 流動虛線與漸進高亮動畫（支援減少動態偏好），一眼看懂資料流向與時序先後。",
+  "tags": [
+    "互動",
+    "動畫"
+  ],
+  "swatches": [
+    {
+      "name": "藍圖紙",
+      "hex": "#f4f7fb"
+    },
+    {
+      "name": "純白",
+      "hex": "#ffffff"
+    },
+    {
+      "name": "藏青墨",
+      "hex": "#1a2744"
+    },
+    {
+      "name": "流光藍",
+      "hex": "#1b4f9c"
+    },
+    {
+      "name": "柔灰藍",
+      "hex": "#3d4f72"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#f5f5f5",
+    "--color-ink": "#2d3142",
+    "--color-muted": "#4f5d75",
+    "--color-soft": "#5a6580",
+    "--color-accent": "#bf4520",
+    "--color-rule": "rgba(45,49,66,0.12)"
+  },
+  "spec": "純 CSS 路徑流動與階段揭示動畫，支援播放/暫停與 prefers-reduced-motion 無障礙回退。",
+  "prompt": "請使用「動態流動演示（Motion）（Animated Flow & Sequence Playback）」風格繪製這張圖表：\n- 靈感與氣質：逐步引導式動畫流程與時序圖\n- 色票：藍圖紙 #f4f7fb / 純白 #ffffff / 藏青墨 #1a2744 / 流光藍 #1b4f9c / 柔灰藍 #3d4f72\n- 視覺工藝：純 CSS 路徑流動與階段揭示動畫，支援播放/暫停與 prefers-reduced-motion 無障礙回退。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "braun",
+  "name": "Braun 德國功能主義",
+  "enName": "Braun · Dieter Rams Functionalism",
+  "category": "industrial",
+  "mode": "light",
+  "inspiration": "Dieter Rams 1960s 德國百靈經典工業設計",
+  "summary": "霧面鋁灰機殼底色、頂部精密旋鈕刻度線，右上角點綴百靈標誌性橘紅／儀表綠／黑三顆圓鈕。",
+  "tags": [
+    "工業",
+    "極簡"
+  ],
+  "swatches": [
+    {
+      "name": "鋁殼灰",
+      "hex": "#e8e7e2"
+    },
+    {
+      "name": "霧白面",
+      "hex": "#f6f6f3"
+    },
+    {
+      "name": "百靈黑",
+      "hex": "#1f2022"
+    },
+    {
+      "name": "按鈕橘",
+      "hex": "#b83614"
+    },
+    {
+      "name": "儀表綠",
+      "hex": "#205c40"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#e8e7e2",
+    "--color-ink": "#1f2022",
+    "--color-muted": "#45474a",
+    "--color-accent": "#b83614"
+  },
+  "spec": "陽極鋁灰 #e8e7e2 底色搭配頂部精密刻度線與紅／綠／黑三圓鈕徽標；按鈕橘 #b83614 與儀表綠 #205c40 區分焦點與遠端連線。",
+  "prompt": "請使用「Braun 德國功能主義（Braun · Dieter Rams Functionalism）」風格繪製這張圖表：\n- 靈感與氣質：Dieter Rams 1960s 德國百靈經典工業設計\n- 色票：鋁殼灰 #e8e7e2 / 霧白面 #f6f6f3 / 百靈黑 #1f2022 / 按鈕橘 #b83614 / 儀表綠 #205c40\n- 視覺工藝：陽極鋁灰 #e8e7e2 底色搭配頂部精密刻度線與紅／綠／黑三圓鈕徽標；按鈕橘 #b83614 與儀表綠 #205c40 區分焦點與遠端連線。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

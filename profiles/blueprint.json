@@ -1,0 +1,44 @@
+{
+  "id": "blueprint",
+  "name": "工程藍圖（淺）",
+  "enName": "Blueprint · Light Preset",
+  "category": "presets",
+  "mode": "light",
+  "inspiration": "傳統建築工程藍圖與系統白皮書",
+  "summary": "清爽淡藍紙底與沉穩藏青線條，高辨識度、零干擾，最適合日常工程設計文件與 README。",
+  "tags": [
+    "工程",
+    "預設",
+    "極簡"
+  ],
+  "swatches": [
+    {
+      "name": "藍圖紙",
+      "hex": "#f4f7fb"
+    },
+    {
+      "name": "純白",
+      "hex": "#ffffff"
+    },
+    {
+      "name": "藏青墨",
+      "hex": "#1a2744"
+    },
+    {
+      "name": "藍圖藍",
+      "hex": "#1b4f9c"
+    },
+    {
+      "name": "石青灰",
+      "hex": "#3d4f72"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#f4f7fb",
+    "--color-ink": "#1a2744",
+    "--color-muted": "#3d4f72",
+    "--color-accent": "#1b4f9c"
+  },
+  "spec": "藍圖淡藍紙底 #f4f7fb、藏青主墨 #1a2744、工程藍強調色 #1b4f9c，簡潔圓角與正交連線。",
+  "prompt": "請使用「工程藍圖（淺）（Blueprint · Light Preset）」風格繪製這張圖表：\n- 靈感與氣質：傳統建築工程藍圖與系統白皮書\n- 色票：藍圖紙 #f4f7fb / 純白 #ffffff / 藏青墨 #1a2744 / 藍圖藍 #1b4f9c / 石青灰 #3d4f72\n- 視覺工藝：藍圖淡藍紙底 #f4f7fb、藏青主墨 #1a2744、工程藍強調色 #1b4f9c，簡潔圓角與正交連線。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

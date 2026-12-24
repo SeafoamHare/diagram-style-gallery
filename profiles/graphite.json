@@ -1,0 +1,44 @@
+{
+  "id": "graphite",
+  "name": "石墨銅色（淺）",
+  "enName": "Graphite Copper · Light Preset",
+  "category": "presets",
+  "mode": "light",
+  "inspiration": "精密製圖石墨筆芯與氧化紅銅",
+  "summary": "微冷石墨灰紙底搭配沉穩紅銅色與冷鋼藍，俐落克制的現代工程美學。",
+  "tags": [
+    "金屬",
+    "預設",
+    "極簡"
+  ],
+  "swatches": [
+    {
+      "name": "石墨紙",
+      "hex": "#f3f4f6"
+    },
+    {
+      "name": "亮白",
+      "hex": "#ffffff"
+    },
+    {
+      "name": "石墨墨",
+      "hex": "#1e2126"
+    },
+    {
+      "name": "紅銅",
+      "hex": "#a64c2e"
+    },
+    {
+      "name": "冷藍灰",
+      "hex": "#4b5563"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#f3f1ec",
+    "--color-ink": "#1c1b19",
+    "--color-muted": "#4f4b44",
+    "--color-accent": "#a2572c"
+  },
+  "spec": "微冷石墨灰 #f3f4f6、石墨墨 #1e2126 與沉穩紅銅 #a64c2e 焦點強調。",
+  "prompt": "請使用「石墨銅色（淺）（Graphite Copper · Light Preset）」風格繪製這張圖表：\n- 靈感與氣質：精密製圖石墨筆芯與氧化紅銅\n- 色票：石墨紙 #f3f4f6 / 亮白 #ffffff / 石墨墨 #1e2126 / 紅銅 #a64c2e / 冷藍灰 #4b5563\n- 視覺工藝：微冷石墨灰 #f3f4f6、石墨墨 #1e2126 與沉穩紅銅 #a64c2e 焦點強調。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

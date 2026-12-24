@@ -1,0 +1,45 @@
+{
+  "id": "default-dark",
+  "name": "編輯部深炭紙（深）",
+  "enName": "Default Editorial · Dark Preset",
+  "category": "presets",
+  "mode": "dark",
+  "inspiration": "深夜書房精裝出版風",
+  "summary": "溫潤深炭紙色搭配柔白襯線標題與暖赤陶強調色，低刺眼且富有質感。",
+  "tags": [
+    "編輯部",
+    "預設",
+    "深色",
+    "襯線"
+  ],
+  "swatches": [
+    {
+      "name": "深炭紙",
+      "hex": "#141413"
+    },
+    {
+      "name": "暗炭卡",
+      "hex": "#1d1c1a"
+    },
+    {
+      "name": "暖紙白",
+      "hex": "#efede8"
+    },
+    {
+      "name": "赤陶亮",
+      "hex": "#e07a5f"
+    },
+    {
+      "name": "暖灰字",
+      "hex": "#a6a29a"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#2d3142",
+    "--color-ink": "#f5f5f5",
+    "--color-muted": "#bfc0c0",
+    "--color-accent": "#f08a59"
+  },
+  "spec": "深炭底 #141413、暖紙白 #efede8、赤陶強調色 #e07a5f 與襯線標題。",
+  "prompt": "請使用「編輯部深炭紙（深）（Default Editorial · Dark Preset）」風格繪製這張圖表：\n- 靈感與氣質：深夜書房精裝出版風\n- 色票：深炭紙 #141413 / 暗炭卡 #1d1c1a / 暖紙白 #efede8 / 赤陶亮 #e07a5f / 暖灰字 #a6a29a\n- 視覺工藝：深炭底 #141413、暖紙白 #efede8、赤陶強調色 #e07a5f 與襯線標題。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

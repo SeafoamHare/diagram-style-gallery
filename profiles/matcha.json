@@ -1,0 +1,44 @@
+{
+  "id": "matcha",
+  "name": "抹茶綠 × 米白紙",
+  "enName": "Matcha Green & Warm Cream Paper",
+  "category": "custom",
+  "mode": "light",
+  "inspiration": "京都抹茶茶室 × 溫暖手工棉紙",
+  "summary": "柔和米白紙底配深抹茶綠與茶褐強調色，閱讀久了最不疲勞的溫潤自然風格。",
+  "tags": [
+    "客製",
+    "自然",
+    "極簡"
+  ],
+  "swatches": [
+    {
+      "name": "米白紙",
+      "hex": "#f7f5ee"
+    },
+    {
+      "name": "宣紙白",
+      "hex": "#fdfcf8"
+    },
+    {
+      "name": "墨松綠",
+      "hex": "#1f2e24"
+    },
+    {
+      "name": "抹茶綠",
+      "hex": "#2f6b47"
+    },
+    {
+      "name": "焙茶棕",
+      "hex": "#7a5230"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#f6f4ec",
+    "--color-ink": "#232d25",
+    "--color-muted": "#445347",
+    "--color-accent": "#2f6b3e"
+  },
+  "spec": "米白紙底 #f7f5ee、墨松綠主字 #1f2e24、抹茶綠 #2f6b47 焦點與焙茶棕 #7a5230 輔助點綴。",
+  "prompt": "請使用「抹茶綠 × 米白紙（Matcha Green & Warm Cream Paper）」風格繪製這張圖表：\n- 靈感與氣質：京都抹茶茶室 × 溫暖手工棉紙\n- 色票：米白紙 #f7f5ee / 宣紙白 #fdfcf8 / 墨松綠 #1f2e24 / 抹茶綠 #2f6b47 / 焙茶棕 #7a5230\n- 視覺工藝：米白紙底 #f7f5ee、墨松綠主字 #1f2e24、抹茶綠 #2f6b47 焦點與焙茶棕 #7a5230 輔助點綴。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

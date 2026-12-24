@@ -1,0 +1,49 @@
+{
+  "id": "terminal",
+  "name": "終端機 ASCII 面板",
+  "enName": "CLI Terminal / TUI Box Drawing",
+  "category": "interactive",
+  "mode": "dark",
+  "inspiration": "現代 CLI / TUI 終端機視窗介面",
+  "summary": "深墨終端機視窗框架搭配等寬字體與霓虹青綠語法配色，與 CLI 開發工具氣質天然契合。",
+  "tags": [
+    "終端",
+    "深色",
+    "極簡"
+  ],
+  "swatches": [
+    {
+      "name": "終端黑",
+      "hex": "#0d1117"
+    },
+    {
+      "name": "視窗灰",
+      "hex": "#161b22"
+    },
+    {
+      "name": "亮白字",
+      "hex": "#e6edf3"
+    },
+    {
+      "name": "終端綠",
+      "hex": "#3fb950"
+    },
+    {
+      "name": "指令青",
+      "hex": "#58a6ff"
+    }
+  ],
+  "cssVars": {
+    "--color-page": "#0a0a0a",
+    "--color-paper": "#141414",
+    "--color-bar": "#1b1b1b",
+    "--color-border": "#2b2b2b",
+    "--color-ink": "#f5f5f5",
+    "--color-muted": "#9a9a9a",
+    "--color-soft": "#5c5c5c",
+    "--color-accent": "#ff5a36",
+    "--color-accent-tint": "rgba(255,90,54,0.12)"
+  },
+  "spec": "macOS/Linux 終端機視窗外框、深墨底 #0d1117、全等寬字體與終端綠 #3fb950／指令青 #58a6ff 強調色。",
+  "prompt": "請使用「終端機 ASCII 面板（CLI Terminal / TUI Box Drawing）」風格繪製這張圖表：\n- 靈感與氣質：現代 CLI / TUI 終端機視窗介面\n- 色票：終端黑 #0d1117 / 視窗灰 #161b22 / 亮白字 #e6edf3 / 終端綠 #3fb950 / 指令青 #58a6ff\n- 視覺工藝：macOS/Linux 終端機視窗外框、深墨底 #0d1117、全等寬字體與終端綠 #3fb950／指令青 #58a6ff 強調色。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

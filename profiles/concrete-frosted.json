@@ -1,0 +1,46 @@
+{
+  "id": "concrete-frosted",
+  "name": "霧面玉砂玻璃 × 無印白灰",
+  "enName": "Acid-Etched Frosted Glass & Matte Objects",
+  "category": "concrete",
+  "mode": "light",
+  "inspiration": "無印極簡建築 × 柔霧玉砂玻璃隔屏",
+  "summary": "乳白細噴砂玉砂玻璃柔化後方清水模孔洞，搭配純霧白與淺灰白極簡物件與低飽和紅磚焦點。",
+  "tags": [
+    "清水模",
+    "玻璃",
+    "霧玻",
+    "家具掛飾",
+    "極簡"
+  ],
+  "swatches": [
+    {
+      "name": "清水模",
+      "hex": "#d9d8d4"
+    },
+    {
+      "name": "玉砂霧",
+      "hex": "#ecebe8"
+    },
+    {
+      "name": "純霧白",
+      "hex": "#ffffff"
+    },
+    {
+      "name": "磚陶紅",
+      "hex": "#8d3c1f"
+    },
+    {
+      "name": "北歐藍",
+      "hex": "#24495e"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#d9d8d4",
+    "--color-ink": "#1b1c1e",
+    "--color-muted": "#424448",
+    "--color-accent": "#8d3c1f"
+  },
+  "spec": "純清水模 #d9d8d4 底牆搭配柔霧乳白玉砂玻璃隔間與白光頂邊；節點皆為霧白 #ffffff／淺灰白不透明實體＋微浮雕陰影；核心焦點採低飽和磚陶紅 #8d3c1f 雙線畫框。",
+  "prompt": "請使用「霧面玉砂玻璃 × 無印白灰（Acid-Etched Frosted Glass & Matte Objects）」風格繪製這張圖表：\n- 靈感與氣質：無印極簡建築 × 柔霧玉砂玻璃隔屏\n- 色票：清水模 #d9d8d4 / 玉砂霧 #ecebe8 / 純霧白 #ffffff / 磚陶紅 #8d3c1f / 北歐藍 #24495e\n- 視覺工藝：純清水模 #d9d8d4 底牆搭配柔霧乳白玉砂玻璃隔間與白光頂邊；節點皆為霧白 #ffffff／淺灰白不透明實體＋微浮雕陰影；核心焦點採低飽和磚陶紅 #8d3c1f 雙線畫框。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}
