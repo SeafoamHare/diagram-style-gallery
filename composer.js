@@ -11,6 +11,7 @@
   const STORAGE_CUSTOM = "dsg_custom_styles_v1";
   const STORAGE_MINE = "dsg_my_diagram_v1";
   const STORAGE_MINE_KEPT = "dsg_my_diagram_kept_v1";
+  const SESSION_RECIPE = "dsg_open_recipe_v1"; // this tab's recipe, so a reload keeps it
   const byId = (id) => document.getElementById(id);
   const toast = (msg) => window.GalleryApp && window.GalleryApp.showToast(msg);
 
@@ -371,6 +372,19 @@
       if (Array.isArray(list)) return list.filter((m) => m && typeof m.source === "string").map((m) => ({ source: m.source, title: String(m.title || "") }));
     } catch {}
     return [];
+  }
+
+  function storeSession() {
+    const { recipe, name, editingCustomId } = cState;
+    try { sessionStorage.setItem(SESSION_RECIPE, JSON.stringify({ recipe, name, editingCustomId })); } catch {}
+  }
+
+  function restoreSession() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(SESSION_RECIPE));
+      const { recipe, invalid } = E.sanitizeRecipe(saved.recipe, BASE_RECIPE);
+      if (!invalid.length) Object.assign(cState, { recipe, name: String(saved.name || ""), editingCustomId: saved.editingCustomId || null });
+    } catch {}
   }
 
   function store(key, value) {
@@ -770,14 +784,42 @@
     return `${slugify(cState.name) || "custom"}-${cState.diagram}`;
   }
 
+  // Links and files must hold what the visitor sees, which a source with an error cannot give.
+  function blockedByError() {
+    if (cState.diagram !== "mine" || !cState.mine.error) return false;
+    toast(t("請先修正 Mermaid 語法，再匯出或分享"));
+    return true;
+  }
+
+  /* ---- Enlarged view ---- */
+  const zoom = { scale: 1, width: 0 };
+  function setZoom(scale) {
+    const body = byId("zoomBody");
+    const next = Math.min(4, Math.max(0.25, scale));
+    const midX = (body.scrollLeft + body.clientWidth / 2) / zoom.scale;
+    const midY = (body.scrollTop + body.clientHeight / 2) / zoom.scale;
+    zoom.scale = next;
+    body.querySelector("svg").style.width = `${Math.round(zoom.width * next)}px`;
+    body.scrollTo(midX * next - body.clientWidth / 2, midY * next - body.clientHeight / 2);
+    byId("zoomLevel").textContent = `${Math.round(next * 100)}%`;
+  }
+
+  function openZoom() {
+    const body = byId("zoomBody");
+    body.style.background = cState.recipe.wallColor;
+    body.innerHTML = E.renderDiagramSVG(cState.diagram, cState.recipe, "zoom", cState.mine && { ...cState.mine, heading: true });
+    zoom.width = body.querySelector("svg").viewBox.baseVal.width;
+    byId("zoomDialog").showModal();
+    zoom.scale = 1;
+    setZoom(Math.max(1, Math.min(2, body.clientWidth / zoom.width)));
+    body.scrollTo(0, 0);
+  }
+
   async function downloadCurrent(kind) {
-    if (cState.diagram === "mine" && cState.mine.error) {
-      toast(t("請先修正 Mermaid 語法再匯出"));
-      return;
-    }
+    if (blockedByError()) return;
     const content = kind === "html"
       ? E.buildStandaloneHTML(cState.diagram, cState.recipe, "", cState.mine)
-      : E.renderDiagramSVG(cState.diagram, cState.recipe, "dsg", cState.mine);
+      : E.renderDiagramSVG(cState.diagram, cState.recipe, "dsg", cState.mine && { ...cState.mine, heading: true });
     try {
       toast(t("已下載 {0}", await Share.download(kind, exportBasename(), content)));
     } catch {
@@ -837,6 +879,7 @@
     const hWeight = r.titleFont === "serif" ? 400 : 500;
     const borderCol = E.isDarkHex(r.wallColor) ? "rgba(255,255,255,0.14)" : "rgba(24,26,28,0.16)";
     const drawable = !isMine || cState.mine.plan;
+    storeSession();
 
     const stageEl = byId("composerStage");
     stageEl.style.background = r.wallColor;
@@ -852,7 +895,8 @@
             ? E.renderDiagramSVG(cState.diagram, r, "live", cState.mine)
             : `<p class="mine-empty">${t("貼上 Mermaid 後，圖會出現在這裡。")}</p>`}
         </div>
-      </div>`;
+      </div>
+      ${drawable ? `<button class="btn btn-sm stage-zoom" data-zoom-open>⤢ ${t("放大")}</button>` : ""}`;
 
     byId("composerBom").textContent = buildBOMText(r);
     const wcag = E.evaluateRecipeContrast(r);
@@ -1140,6 +1184,7 @@
   }
 
   function initComposer() {
+    restoreSession();
     fillPresetSelect();
     byId("composerPresetSelect").onchange = (e) => {
       if (!e.target.value) return;
@@ -1153,6 +1198,7 @@
       if (!btn) return;
       cState.diagram = btn.dataset.cdiag;
       renderComposer();
+      window.GalleryApp.syncUrl("replace");
     };
 
     // My diagram
@@ -1191,7 +1237,9 @@
 
     // Export / Save Buttons
     byId("btnCompSave").onclick = saveCurrentAsCustom;
-    byId("btnCompShare").onclick = () => window.GalleryApp.shareLink(shareUrl(), cState.name || t("自訂材質風格"));
+    byId("btnCompShare").onclick = () => {
+      if (!blockedByError()) window.GalleryApp.shareLink(shareUrl(), cState.name || t("自訂材質風格"));
+    };
     byId("btnCompSubmit").onclick = openSubmitDialog;
     byId("submitForm").addEventListener("submit", (e) => { if (e.submitter && e.submitter.value === "send") sendSubmission(e); });
     byId("btnCompCopyPrompt").onclick = () => {
@@ -1220,7 +1268,12 @@
     };
 
     // Direct Click-to-Select Layer on the Live SVG Canvas!
+    byId("btnZoomIn").onclick = () => setZoom(zoom.scale * 1.25);
+    byId("btnZoomOut").onclick = () => setZoom(zoom.scale / 1.25);
+    byId("btnZoomClose").onclick = () => byId("zoomDialog").close();
+    byId("zoomDialog").addEventListener("close", () => { byId("zoomBody").innerHTML = ""; });
     byId("composerStage").addEventListener("click", (e) => {
+      if (e.target.closest("[data-zoom-open]")) { openZoom(); return; }
       const target = e.target.closest("[data-layer]");
       if (!target) return;
       const map = { wall: "wall", glass: "glass", nodes: "nodes", connectors: "colors" };
@@ -1374,6 +1427,7 @@
     deleteCustomStyle,
     openShared,
     render: renderComposer,
+    diagram: () => cState.diagram,
     setDiagram: (d) => { cState.diagram = d; renderComposer(); },
   };
 })();

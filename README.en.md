@@ -29,7 +29,7 @@ Make one in the Composer and press "Submit to gallery". It opens a GitHub issue 
 ## Limits
 
 - Automatic layout covers Mermaid `flowchart` / `graph`, up to 80 nodes and 160 links. Other diagram types are not supported yet.
-- Mermaid `style` and `classDef` lines are ignored, because the style decides the look. Nested subgraphs merge into the outermost one.
+- Mermaid `style` and `classDef` lines are ignored, because the style decides the look. A `class` named `external`, `db`, `cache`, `user` and so on maps to a node role. Nested subgraphs merge into the outermost one.
 - Built-in styles are rebuilt from five material layers in the Composer, so header ornaments and special frames can differ slightly from the originals.
 - Exported SVGs do not embed fonts and fall back to system fonts where Geist is missing. PNGs embed them.
 

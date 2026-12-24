@@ -15,6 +15,12 @@
   const MAX_EDGES = 160;
   const ROLES = ["core", "service", "input", "ext", "opt", "sandbox", "store"];
 
+  // Class names people already use in their own diagrams, so those keep their meaning.
+  const CLASS_ROLES = {
+    hero: "core", external: "ext", optional: "opt", sandboxed: "sandbox", user: "input", client: "input",
+    db: "store", database: "store", datastore: "store", storage: "store", cache: "store",
+  };
+
   const FONT = { title: 13, sub: 11, label: 11 };
   const LINE = { title: 18, sub: 15 };
 
@@ -53,7 +59,7 @@
     ["[(", [")]"], "store", "store"],
     ["[[", ["]]"], "box", "service"],
     ["((", ["))"], "pill", "input"],
-    ["{{", ["}}"], "box", "service"],
+    ["{{", ["}}"], "hex", "service"],
     ["[/", ["/]", "\\]"], "box", "input"],
     ["[\\", ["\\]", "/]"], "box", "input"],
     ["[", ["]"], "box", "service"],
@@ -69,6 +75,9 @@
     [/^\s*([<xo]?)==\s*("[^"]*"|[^\s=](?:.*?[^\s=])?)\s*(==+>|==+[xo](?=\s)|===*)/, "thick"],
     [/^\s*([<xo]?)-\.\s*("[^"]*"|[^\s.](?:.*?[^\s.])?)\s*(\.+->|\.+-[xo](?=\s)|\.+-)/, "dashed"],
   ];
+  // "arrow", "x" (cross), "o" (circle) or "" for a bare line end.
+  const headOf = (link) => (/>$/.test(link) ? "arrow" : (link.match(/[xo]$/) || [""])[0]);
+  const tailOf = (mark) => (mark === "<" ? "arrow" : mark);
   const IGNORED = /^(?:classDef|style|linkStyle|click|accTitle|accDescr|direction)\b/;
   const OTHER_DIAGRAM = /^(sequenceDiagram|classDiagram|stateDiagram(?:-v2)?|erDiagram|gantt|pie|journey|gitGraph|mindmap|timeline|quadrantChart|requirementDiagram|C4\w+|sankey-beta|xychart-beta|block-beta|architecture-beta|packet-beta|kanban)\b/;
 
@@ -173,10 +182,11 @@
     };
 
     const setRole = (node, name) => {
-      const role = name === "hero" ? "core" : name;
-      if (!ROLES.includes(role)) return;
+      const role = CLASS_ROLES[name.toLowerCase()] || name;
+      if (!ROLES.includes(role)) return false;
       node.role = role;
       node.explicitRole = true;
+      return true;
     };
 
     const parseNode = (st, text) => {
@@ -194,6 +204,7 @@
         if (node && label) node.lines = cleanLabel(label[1]);
         if (node && /^(?:cyl|db|database|cylinder|das|lin-cyl)/.test(shape)) Object.assign(node, { shape: "store", role: "store" });
         else if (node && /^(?:diam|diamond|decision|question)/.test(shape)) node.shape = "diamond";
+        else if (node && /^(?:hex|hexagon|prepare)/.test(shape)) node.shape = "hex";
         else if (node && /^(?:stadium|pill|terminal|circ|circle)/.test(shape)) Object.assign(node, { shape: "pill", role: "input" });
         rest = rest.slice(modern[0].length);
       } else {
@@ -252,13 +263,13 @@
           rest = rest.slice(pipe[0].length);
         }
         const kind = body.startsWith("~") ? "hidden" : body.startsWith("=") ? "thick" : body.includes(".") ? "dashed" : "solid";
-        return { link: { kind, label, head: /[>xo]$/.test(body), tail: plain[1] !== "" }, rest };
+        return { link: { kind, label, head: headOf(body), tail: tailOf(plain[1]) }, rest };
       }
       for (const [re, kind] of TEXT_LINK) {
         const m = text.match(re);
         if (m) {
           return {
-            link: { kind, label: cleanLabel(m[2]).join(" "), head: /[>xo]$/.test(m[3]), tail: m[1] !== "" },
+            link: { kind, label: cleanLabel(m[2]).join(" "), head: headOf(m[3]), tail: tailOf(m[1]) },
             rest: text.slice(m[0].length),
           };
         }
@@ -284,7 +295,9 @@
       }
       const cls = st.text.match(/^class\s+([\w,\s.-]+?)\s+([\w-]+)$/);
       if (cls) {
-        pendingRoles.push([cls[1].split(",").map((x) => x.trim()), cls[2]]);
+        const name = cls[2].toLowerCase();
+        if (CLASS_ROLES[name] || ROLES.includes(name)) pendingRoles.push([cls[1].split(",").map((x) => x.trim()), name]);
+        else ignored++;
         continue;
       }
       if (IGNORED.test(st.text)) { ignored++; continue; }
@@ -319,15 +332,15 @@
     if (nodeList.length > MAX_NODES) throw new ParseError(first.line, "toobig", `${nodeList.length} / ${MAX_NODES}`);
     if (flatEdges.length > MAX_EDGES) throw new ParseError(first.line, "toobig", `${flatEdges.length} / ${MAX_EDGES}`);
 
-    // Without any explicit role, the best-connected node becomes the focal point.
-    if (!nodeList.some((n) => n.explicitRole)) {
+    // Unless the author picked a focal node, the best-connected one without a role becomes it.
+    if (!nodeList.some((n) => n.explicitRole && n.role === "core")) {
       const degree = new Map(nodeList.map((n) => [n.id, 0]));
       for (const e of flatEdges) {
         degree.set(e.from, degree.get(e.from) + 1);
         degree.set(e.to, degree.get(e.to) + 1);
       }
       const top = nodeList
-        .filter((n) => n.shape === "box" || n.shape === "round")
+        .filter((n) => !n.explicitRole && (n.shape === "box" || n.shape === "round"))
         .reduce((best, n) => (!best || degree.get(n.id) > degree.get(best.id) ? n : best), null);
       if (top && degree.get(top.id) >= 3) top.role = "core";
     }
@@ -352,6 +365,8 @@
   const TRACK = 13;        // distance between parallel edge runs
   const ARROW = 20;        // straight run kept free in front of a node
   const MARGIN = 36;
+  const CYL_RY = 6;        // half height of a cylinder's lid
+  const HEX_INSET = 16;    // how far a hexagon's side points stick out
 
   function measure(node, horizontal, inLabels, outCount) {
     const maxW = node.shape === "diamond" ? 150 : 230;
@@ -371,6 +386,8 @@
       w = Math.max(132, tw + 40);
       h = Math.max(52, th + 30);
       if (node.shape === "pill") w = Math.max(w, tw + h);
+      if (node.shape === "store") h += CYL_RY * 2;
+      if (node.shape === "hex") w = Math.max(w, tw + 24 + HEX_INSET * 2);
     }
 
     // Leave room on each side for every port, and for labels sitting on incoming edges.
@@ -512,49 +529,62 @@
       s.to.links.push({ to: s.from, weight, down: false });
     }
 
-    /* ---- Blocks: a cluster moves as one item spanning its layers ---- */
+    /* ---- Blocks move as one: a cluster, a node outside any cluster, or the whole run of a long edge.
+       Keeping a run rigid makes long edges straight and stops them from cutting through clusters. ---- */
     const blocks = [];
-    for (const c of graph.clusters) {
-      const members = items.filter((it) => it.cluster === c.index);
-      blocks.push({
-        seq: members[0].seq, cluster: c, members, pos: 0, want: 0,
+    const addBlock = (members, cluster) => {
+      const b = {
+        seq: members[0].seq, cluster, members, pos: 0, want: 0,
         lo: Math.min(...members.map((m) => m.layer)), hi: Math.max(...members.map((m) => m.layer)),
-      });
+      };
+      const inside = new Set(members);
+      b.links = members.flatMap((m) => m.links.filter((l) => !inside.has(l.to)).map((l) => ({ m, ...l })));
+      blocks.push(b);
+    };
+    for (const c of graph.clusters) addBlock(items.filter((it) => it.cluster === c.index), c);
+    for (const it of items) if (it.cluster === null && !it.dummy) addBlock([it], null);
+    for (const e of flow) {
+      const run = e.chain.filter((it) => it.dummy && it.cluster === null);
+      if (run.length) addBlock(run, null);
     }
-    for (const it of items) if (it.cluster === null) blocks.push({ seq: it.seq, item: it, members: [it], lo: it.layer, hi: it.layer, pos: 0, want: 0 });
     const itemGap = (p, q) => (p.dummy || q.dummy ? GAP.dummy : GAP.node);
-    const blockGap = (p, q) => (p.cluster || q.cluster ? GAP.cluster : itemGap(p.item, q.item));
+    const blockGap = (p, q) => (p.cluster || q.cluster ? GAP.cluster : itemGap(p.members[0], q.members[0]));
     const crossPadStart = horizontal ? TITLE_PAD : PAD;
 
-    const refreshBlocks = () => {
-      for (const b of blocks) {
-        if (b.item) { b.pos = b.item.pos; b.before = b.item.before; b.after = b.item.after; continue; }
-        const lo = Math.min(...b.members.map((m) => m.pos - m.before));
-        const hi = Math.max(...b.members.map((m) => m.pos + m.after));
-        const titleW = horizontal ? 0 : textWidth(b.cluster.title, FONT.label, 0.68) + 24;
-        const slack = Math.max(0, titleW - (hi - lo) - PAD * 2);
-        b.pos = (lo + hi) / 2;
-        b.before = (hi - lo) / 2 + crossPadStart + slack / 2;
-        b.after = (hi - lo) / 2 + PAD + slack / 2;
+    const refreshBlock = (b) => {
+      if (!b.cluster) {
+        const [first] = b.members;
+        Object.assign(b, { pos: first.pos, before: first.before, after: first.after });
+        for (const m of b.members) m.pos = first.pos;
+        return;
       }
+      const lo = Math.min(...b.members.map((m) => m.pos - m.before));
+      const hi = Math.max(...b.members.map((m) => m.pos + m.after));
+      const titleW = horizontal ? 0 : textWidth(b.cluster.title, FONT.label, 0.68) + 24;
+      const slack = Math.max(0, titleW - (hi - lo) - PAD * 2);
+      b.pos = (lo + hi) / 2;
+      b.before = (hi - lo) / 2 + crossPadStart + slack / 2;
+      b.after = (hi - lo) / 2 + PAD + slack / 2;
     };
 
+    const average = (links, at, fallback) => {
+      const total = links.reduce((sum, l) => sum + l.weight, 0);
+      return total ? links.reduce((sum, l) => sum + at(l) * l.weight, 0) / total : fallback;
+    };
     const settle = (pickLinks) => {
-      for (const it of items) {
-        const links = it.links.filter(pickLinks);
-        const use = links.length ? links : it.links;
-        const total = use.reduce((s, l) => s + l.weight, 0);
-        it.want = total ? use.reduce((s, l) => s + l.to.pos * l.weight, 0) / total : it.pos;
+      const picked = (links) => { const some = links.filter(pickLinks); return some.length ? some : links; };
+      for (const b of blocks) {
+        if (!b.cluster) { b.want = average(picked(b.links), (l) => l.to.pos, b.members[0].pos); continue; }
+        for (const m of b.members) m.want = average(picked(m.links), (l) => l.to.pos, m.pos);
       }
-      for (const b of blocks) if (b.cluster) placeItems(b.members, itemGap);
-      refreshBlocks();
-      for (const b of blocks) b.want = b.item ? b.item.want : b.pos;
+      for (const b of blocks) {
+        if (b.cluster) placeItems(b.members, itemGap);
+        refreshBlock(b);
+        if (b.cluster) b.want = b.pos;
+      }
       const before = new Map(blocks.map((b) => [b, b.pos]));
       placeItems(blocks, blockGap);
-      for (const b of blocks) {
-        if (b.item) b.item.pos = b.pos;
-        else for (const m of b.members) m.pos += b.pos - before.get(b);
-      }
+      for (const b of blocks) for (const m of b.members) m.pos += b.pos - before.get(b);
     };
 
     const cost = () => {
@@ -571,47 +601,67 @@
       return c;
     };
 
-    // Start from input order, then alternate sweeps and keep the best arrangement seen.
-    const perLayer = new Array(layerCount).fill(0);
-    for (const it of items) { it.pos = perLayer[it.layer]; perLayer[it.layer] += 160; }
-    let best = null;
-    const sweeps = [(l) => !l.down, (l) => l.down, () => true, () => true];
-    for (let round = 0; round < 28; round++) {
-      settle(sweeps[round % sweeps.length]);
-      const c = cost();
-      if (!best || c < best.c - 0.01) best = { c, pos: items.map((it) => it.pos) };
-    }
-    items.forEach((it, i) => { it.pos = best.pos[i]; });
-    refreshBlocks();
-
-    // Averaging leaves slack. Keeping the order, slide each block toward the weighted median of its
-    // neighbours as far as the blocks beside it allow, so short links become straight.
-    const straighten = (b) => {
-      const inside = new Set(b.members);
-      const pulls = b.members.flatMap((m) => m.links.filter((l) => !inside.has(l.to)).map((l) => ({ at: b.pos + l.to.pos - m.pos, weight: l.weight })));
-      if (!pulls.length) return;
+    /* Averaging leaves slack. Keeping the order, slide each piece toward the weighted median of its
+       neighbours as far as the pieces beside it allow, so short links become straight. */
+    const slide = (piece, pulls, rivals, gapOf, lo, hi) => {
+      if (!pulls.length) return 0;
       pulls.sort((p, q) => p.at - q.at);
       const half = pulls.reduce((sum, l) => sum + l.weight, 0) / 2;
       let sum = 0;
       let k = 0;
       while (sum + pulls[k].weight < half) sum += pulls[k++].weight;
       const want = sum + pulls[k].weight === half ? (pulls[k].at + pulls[k + 1].at) / 2 : pulls[k].at;
-      let lo = -Infinity;
-      let hi = Infinity;
-      for (const o of blocks) {
-        if (o === b || o.lo > b.hi || b.lo > o.hi) continue;
-        if (o.pos < b.pos) lo = Math.max(lo, o.pos + o.after + blockGap(o, b) + b.before);
-        else hi = Math.min(hi, o.pos - o.before - blockGap(b, o) - b.after);
+      for (const o of rivals) {
+        if (o === piece || o.lo > piece.hi || piece.lo > o.hi) continue;
+        if (o.pos < piece.pos) lo = Math.max(lo, o.pos + o.after + gapOf(o, piece) + piece.before);
+        else hi = Math.min(hi, o.pos - o.before - gapOf(piece, o) - piece.after);
       }
-      if (lo > hi) return;
-      const move = Math.max(lo, Math.min(hi, want)) - b.pos;
-      b.pos += move;
-      for (const m of b.members) m.pos += move;
+      return lo > hi ? 0 : Math.max(lo, Math.min(hi, want)) - piece.pos;
     };
-    for (let round = 0; round < 8; round++) {
-      const order = blocks.slice().sort((p, q) => (round % 2 ? q.pos - p.pos : p.pos - q.pos) || p.seq - q.seq);
-      order.forEach(straighten);
+    const straighten = () => {
+      for (let round = 0; round < 16; round++) {
+        const inOrder = (list) => list.slice().sort((p, q) => (round % 2 ? q.pos - p.pos : p.pos - q.pos) || p.seq - q.seq);
+        for (const b of inOrder(blocks)) {
+          const move = slide(b, b.links.map((l) => ({ at: b.pos + l.to.pos - l.m.pos, weight: l.weight })), blocks, blockGap, -Infinity, Infinity);
+          b.pos += move;
+          for (const m of b.members) m.pos += move;
+          if (!b.cluster) continue;
+          // Members may close up but never push the frame outward into its neighbours.
+          const start = Math.min(...b.members.map((m) => m.pos - m.before));
+          const stop = Math.max(...b.members.map((m) => m.pos + m.after));
+          for (const m of inOrder(b.members)) {
+            m.pos += slide(m, m.links.map((l) => ({ at: l.to.pos, weight: l.weight })), b.members, itemGap, start + m.before, stop - m.after);
+          }
+          const { pos, before, after } = b;
+          refreshBlock(b);
+          // A frame widened for its title is centred on its members, so it can drift past its old edges.
+          if (b.pos - b.before < pos - before - 0.01 || b.pos + b.after > pos + after + 0.01) {
+            const shift = Math.max(pos - before - (b.pos - b.before), Math.min(0, pos + after - (b.pos + b.after)));
+            b.pos += shift;
+            for (const m of b.members) m.pos += shift;
+          }
+        }
+      }
+    };
+
+    // Start from input order, forward and backward, alternate sweeps and keep the best arrangement seen.
+    let best = null;
+    const sweeps = [(l) => !l.down, (l) => l.down, () => true, () => true];
+    for (const sign of [1, -1]) {
+      const perLayer = new Array(layerCount).fill(0);
+      for (const it of items) { it.pos = perLayer[it.layer] * sign; perLayer[it.layer] += 160; }
+      for (let round = 0; round < 28; round++) {
+        settle(sweeps[round % sweeps.length]);
+        const rough = items.map((it) => it.pos);
+        blocks.forEach(refreshBlock);
+        straighten();
+        const c = cost();
+        if (!best || c < best.c - 0.01) best = { c, pos: items.map((it) => it.pos) };
+        items.forEach((it, i) => { it.pos = rough[i]; });
+      }
     }
+    items.forEach((it, i) => { it.pos = best.pos[i]; });
+    blocks.forEach(refreshBlock);
 
     /* ---- Ports: spread edges along each node side, ordered by where they go ---- */
     for (const it of items) {
@@ -716,6 +766,11 @@
       const half = it.main / 2;
       const off = Math.min(Math.abs(v - it.pos), it.half);
       if (it.node.shape === "diamond") return half * (1 - off / it.half);
+      if (it.node.shape === "store" && !horizontal) return half - CYL_RY * (1 - Math.sqrt(1 - (off / it.half) ** 2));
+      if (it.node.shape === "hex") {
+        if (horizontal) return half - HEX_INSET * (off / it.half);
+        return off > it.half - HEX_INSET ? half * ((it.half - off) / HEX_INSET) : half;
+      }
       if (it.node.shape === "pill") {
         const r = Math.min(half, it.half);
         const into = off - (it.half - r);
@@ -802,5 +857,5 @@
     };
   }
 
-  globalThis.FlowLayout = { parse, layout, FONT, LINE, ROLES };
+  globalThis.FlowLayout = { parse, layout, wrapText, FONT, LINE, ROLES, CYL_RY, HEX_INSET };
 })();

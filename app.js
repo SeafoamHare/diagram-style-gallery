@@ -153,7 +153,9 @@
   function routeHash() {
     if (state.inspectorId) return `#style/${state.inspectorId}/${state.inspectorDiagram}`;
     if (state.compareOpen) return `#compare/${state.compareIds.join(",")}/${state.compareDiagram}`;
-    return state.viewMode === "composer" ? "#composer" : "";
+    if (state.viewMode !== "composer") return "";
+    const diagram = Composer.diagram(); // kept in the address so a reload shows the same diagram
+    return diagram === DIAGRAMS[0] ? "#composer" : `#composer/${diagram}`;
   }
 
   // push: a new step the Back button can undo. replace: the same step with other details.
@@ -898,7 +900,7 @@
     if (state.compareOpen) renderCompareModal();
   }
 
-  window.GalleryApp = { showToast, copyText, shareLink, refreshCustomStyles, styleName };
+  window.GalleryApp = { showToast, copyText, shareLink, refreshCustomStyles, styleName, syncUrl };
 
   /* ---- Boot ---- */
   initTheme();

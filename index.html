@@ -121,7 +121,7 @@
           </div>
           <details class="mine-help">
             <summary>語法提示</summary>
-            <p>支援節點形狀 [ ] ( ) { } [( )] ([ ])、虛線 -.-&gt;、粗線 ==&gt;、線上文字 --&gt;|文字|、subgraph。&lt;br/&gt; 之後的文字會變成副標。加上 :::core 指定主焦點，另有 :::ext、:::store、:::opt、:::sandbox、:::input。</p>
+            <p>支援節點形狀 [ ] ( ) { } [( )] {{ }} ([ ])、虛線 -.-&gt;、粗線 ==&gt;、線上文字 --&gt;|文字|、subgraph。&lt;br/&gt; 之後的文字會變成副標。加上 :::core 指定主焦點，另有 :::ext、:::store、:::opt、:::sandbox、:::input。class 名稱若是 external、db、cache、user 也看得懂。</p>
           </details>
         </section>
         <p class="composer-hint" id="composerHint">💡 直接點圖中的底牆、玻璃隔間、方框或連線，右側面板會跳到對應的材質層。</p>
@@ -245,6 +245,17 @@
         <button class="btn btn-primary" value="send">前往 GitHub 送出</button>
       </div>
     </form>
+  </dialog>
+
+  <!-- Enlarged diagram -->
+  <dialog class="zoom-dialog" id="zoomDialog" aria-label="放大檢視">
+    <div class="zoom-bar">
+      <button class="btn" id="btnZoomOut" aria-label="縮小">−</button>
+      <span id="zoomLevel" role="status">100%</span>
+      <button class="btn" id="btnZoomIn" aria-label="放大">+</button>
+      <button class="btn" id="btnZoomClose" aria-label="關閉">✕</button>
+    </div>
+    <div class="zoom-body" id="zoomBody" tabindex="0" role="region" aria-label="放大檢視"></div>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

@@ -31,21 +31,24 @@ test("shapes, labels and roles", () => {
 
 test("every link syntax", () => {
   const cases = {
-    "A-->B": ["solid", "", true, false],
-    "A --- B": ["solid", "", false, false],
-    "A ----> B": ["solid", "", true, false],
-    "A -.-> B": ["dashed", "", true, false],
-    "A -.- B": ["dashed", "", false, false],
-    "A ==> B": ["thick", "", true, false],
-    "A <--> B": ["solid", "", true, true],
-    "A -->|yes| B": ["solid", "yes", true, false],
-    'A -->|"a | b"| B': ["solid", "a | b", true, false],
-    "A -- text here --> B": ["solid", "text here", true, false],
-    "A--text-->B": ["solid", "text", true, false],
-    "A -- text --- B": ["solid", "text", false, false],
-    "A -. async .-> B": ["dashed", "async", true, false],
-    "A == big ==> B": ["thick", "big", true, false],
-    "A ~~~ B": ["hidden", "", false, false],
+    "A-->B": ["solid", "", "arrow", ""],
+    "A --- B": ["solid", "", "", ""],
+    "A ----> B": ["solid", "", "arrow", ""],
+    "A -.-> B": ["dashed", "", "arrow", ""],
+    "A -.- B": ["dashed", "", "", ""],
+    "A ==> B": ["thick", "", "arrow", ""],
+    "A <--> B": ["solid", "", "arrow", "arrow"],
+    "A -->|yes| B": ["solid", "yes", "arrow", ""],
+    'A -->|"a | b"| B': ["solid", "a | b", "arrow", ""],
+    "A -- text here --> B": ["solid", "text here", "arrow", ""],
+    "A--text-->B": ["solid", "text", "arrow", ""],
+    "A -- text --- B": ["solid", "text", "", ""],
+    "A -. async .-> B": ["dashed", "async", "arrow", ""],
+    "A == big ==> B": ["thick", "big", "arrow", ""],
+    "A ~~~ B": ["hidden", "", "", ""],
+    "A --x B": ["solid", "", "x", ""],
+    "A x-- no --x B": ["solid", "no", "x", "x"],
+    "A o--o B": ["solid", "", "o", "o"],
   };
   for (const [src, [kind, label, head, tail]] of Object.entries(cases)) {
     const [e] = ok(`graph TD\n${src}`).edges;
@@ -89,6 +92,23 @@ test("focal node: explicit role wins, otherwise the best-connected box", () => {
   const g = ok(`${src}\nclass A core`);
   assert.equal(node(g, "A").role, "core");
   assert.equal(node(g, "H").role, "service");
+});
+
+test("common class names, hexagons and cross or circle ends keep their meaning", () => {
+  const g = ok(`flowchart LR
+    a[(DB)] --> h{{Kafka}}
+    h --x s[Stripe]
+    s --o a
+    h <--> s
+    h --- s
+    classDef external fill:#fff
+    class s external
+    class a fancy`);
+  assert.equal(node(g, "h").shape, "hex");
+  assert.equal(node(g, "s").role, "ext");
+  assert.equal(node(g, "a").role, "store");
+  assert.deepEqual(g.edges.map((e) => [e.tail, e.head]), [["", "arrow"], ["", "x"], ["", "o"], ["arrow", "arrow"], ["", ""]]);
+  assert.equal(g.ignored, 2);
 });
 
 test("errors name the line and the reason", () => {
@@ -201,7 +221,7 @@ test("random graphs with clusters, cycles and labels stay clean", () => {
     const count = 2 + rnd(16);
     const dir = ["LR", "RL", "TD", "BT"][rnd(4)];
     const lines = [`flowchart ${dir}`];
-    const shapes = [["[", "]"], ["(", ")"], ["{", "}"], ["[(", ")]"], ["([", "])"]];
+    const shapes = [["[", "]"], ["(", ")"], ["{", "}"], ["[(", ")]"], ["([", "])"], ["{{", "}}"]];
     for (let i = 0; i < count; i++) {
       const [o, c] = shapes[rnd(shapes.length)];
       lines.push(`n${i}${o}${["服務", "Gateway", "很長很長的中文節點名稱需要自動換行才放得下", "x"][rnd(4)]} ${i}${c}`);

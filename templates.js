@@ -399,7 +399,7 @@
 
   /* ---- Helper: Render Furniture / Gallery Node Box ---- */
   function renderNodeBox(r, p, opts) {
-    // opts: { x, y, w, h, kind: 'primary'|'hero'|'input'|'ext'|'opt'|'sandbox'|'store', rxOverride?, tag?, title, sub? }
+    // opts: { x, y, w, h, kind: 'primary'|'hero'|'input'|'ext'|'opt'|'sandbox'|'store', shape?, rxOverride?, tag?, title, sub? }
     const { x, y, w, h, kind, tag, title, sub } = opts;
     const rx = opts.rxOverride !== undefined ? opts.rxOverride : r.nodeRadius;
     const inkRgb = hexToRgbStr(r.inkColor);
@@ -457,7 +457,15 @@
     // Decorative trim depending on nodeStyle
     let trim = "";
     const isPill = rx >= 16;
-    if (!isPill && !isDashed) {
+    const { CYL_RY: ry, HEX_INSET: hx } = window.FlowLayout || {};
+    let outline = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"`;
+    let lid = "";
+    if (opts.shape === "store") {
+      outline = `<path d="M${x} ${y + ry}A${w / 2} ${ry} 0 0 1 ${x + w} ${y + ry}V${y + h - ry}A${w / 2} ${ry} 0 0 1 ${x} ${y + h - ry}Z"`;
+      lid = `<path d="M${x} ${y + ry}A${w / 2} ${ry} 0 0 0 ${x + w} ${y + ry}" fill="none" stroke="${stroke}" stroke-width="${strokeW}"${dash}${sketchAttr}/>`;
+    } else if (opts.shape === "hex") {
+      outline = `<polygon points="${x + hx},${y} ${x + w - hx},${y} ${x + w},${y + h / 2} ${x + w - hx},${y + h} ${x + hx},${y + h} ${x},${y + h / 2}"`;
+    } else if (!isPill && !isDashed) {
       if (r.nodeStyle === "gallery") {
         if (isHero) {
           const matCol = `rgba(${accRgb},0.28)`;
@@ -487,7 +495,7 @@
     const cx = x + w / 2;
     let textMarkup = "";
     if (opts.titleLines) {
-      textMarkup = renderTextBlock(opts, titleFill, subFill, bodyFont);
+      textMarkup = renderTextBlock(lid ? { ...opts, y: y + ry } : opts, titleFill, subFill, bodyFont);
     } else if (tag) {
       const tagW = Math.max(28, tag.length * 5.6 + 10);
       const tagY = h <= 56 ? y + 4 : y + 8;
@@ -508,9 +516,9 @@
 
     return `
         <g data-layer="nodes" style="cursor:pointer">
-          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${r.wallColor}"${fxAttr}/>
-          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}"${dash}${sketchAttr}/>
-          ${trim}
+          ${outline} fill="${r.wallColor}"${fxAttr}/>
+          ${outline} fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}"${dash}${sketchAttr}/>
+          ${lid}${trim}
           ${textMarkup}
         </g>`;
   }
@@ -892,16 +900,22 @@
     return d;
   }
 
-  function renderUserDiagram(r, p, plan, title) {
-    const { FONT } = window.FlowLayout;
+  // `heading` draws the title into the picture, for files that leave the page without its HTML heading.
+  function renderUserDiagram(r, p, { plan, title, heading }) {
+    const { FONT, wrapText } = window.FlowLayout;
     const sw = Number(r.strokeWeight) || 1.1;
     const maskGlass = getGlassMaskColor(r);
     const rxSmall = Math.min(r.nodeRadius, 2);
     // Small graphs keep a sensible page around them instead of being blown up.
     const W = Math.max(plan.width, 640);
-    const H = Math.max(plan.height, 240);
+    const headLines = heading && title ? wrapText(title, 24, 0.6, W - 72) : [];
+    const headH = headLines.length ? headLines.length * 30 + 22 : 0;
+    const H = Math.max(plan.height, 240) + headH;
     const dx = (W - plan.width) / 2;
-    const dy = (H - plan.height) / 2;
+    const dy = headH + (H - headH - plan.height) / 2;
+    const headFont = r.titleFont === "serif" ? FONT_SERIF : r.titleFont === "mono" ? FONT_MONO : FONT_SANS;
+    const headText = headLines.map((line, i) =>
+      `<text x="36" y="${52 + i * 30}" fill="${r.inkColor}" font-size="24" font-weight="${r.titleFont === "serif" ? 400 : 500}" font-family="${headFont}">${escapeHtml(line)}</text>`).join("");
     const inGlass = (l) => plan.clusters.some((c) => l.x + l.w / 2 > c.x && l.x + l.w / 2 < c.x + c.w && l.y + l.h / 2 > c.y && l.y + l.h / 2 < c.y + c.h);
 
     const zones = plan.clusters.map((c) => {
@@ -912,11 +926,20 @@
     }).join("");
 
     const tone = { thick: ["accent", r.accentColor, sw + 0.3], dashed: ["", r.mutedColor, Math.max(0.95, sw - 0.1)], solid: ["link", r.linkColor, sw] };
+    const endMarks = new Map(); // cross and circle ends, defined only when used
     const connectors = plan.edges.map((e) => {
       const [name, color, width] = tone[e.kind];
-      const marker = `url(#${p}-arrow${name ? `-${name}` : ""})`;
+      const mark = (end) => {
+        const id = `${p}-${end === "arrow" ? "arrow" : `end-${end}`}${name ? `-${name}` : ""}`;
+        if (end !== "arrow") {
+          endMarks.set(id, `<marker id="${id}" markerWidth="10" markerHeight="10" refX="${end === "x" ? 6 : 8}" refY="5" orient="auto-start-reverse">${end === "x"
+            ? `<path d="M2 2 8 8M8 2 2 8" fill="none" stroke="${color}" stroke-width="1.4"/>`
+            : `<circle cx="5" cy="5" r="3" fill="${r.wallColor}" stroke="${color}" stroke-width="1.2"/>`}</marker>`);
+        }
+        return `url(#${id})`;
+      };
       return `<path d="${roundedPath(e.points, 8)}" fill="none" stroke="${color}" stroke-width="${+width.toFixed(2)}"` +
-        `${e.kind === "dashed" ? ' stroke-dasharray="4,3"' : ""}${e.head ? ` marker-end="${marker}"` : ""}${e.tail ? ` marker-start="${marker}"` : ""}/>`;
+        `${e.kind === "dashed" ? ' stroke-dasharray="4,3"' : ""}${e.head ? ` marker-end="${mark(e.head)}"` : ""}${e.tail ? ` marker-start="${mark(e.tail)}"` : ""}/>`;
     }).join("\n          ");
 
     const labels = plan.edges.filter((e) => e.label).map(({ kind, label: l }) =>
@@ -933,9 +956,10 @@
 
     return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${p}-title">
         <title id="${p}-title">${escapeHtml(title || "Diagram")}</title>
-        ${buildDefs(r, p)}
+        ${buildDefs(r, p)}${endMarks.size ? `<defs>${[...endMarks.values()].join("")}</defs>` : ""}
         <rect width="100%" height="100%" fill="${r.wallColor}" data-layer="wall" style="cursor:pointer"/>
         ${r.wallTexture !== "none" ? `<rect width="100%" height="100%" fill="url(#${p}-wall-tex)" data-layer="wall" style="cursor:pointer"/>` : ""}
+        ${headText}
         <g transform="translate(${dx} ${dy})">
         ${zones}
         <g data-layer="connectors" style="cursor:pointer">
@@ -961,10 +985,10 @@
       .replace(/(\s[\w-]+=")([^"]*[\u4e00-\u9fff][^"]*)"/g, (m, head, text) => `${head}${swap(text)}"`);
   }
 
-  // `mine` is { plan, title } and is only needed for the "mine" diagram type.
+  // `mine` is { plan, title, heading? } and is only needed for the "mine" diagram type.
   function renderDiagramSVG(diagramType, recipe, idPrefix, mine) {
     const p = idPrefix || `cmp-${diagramType}`;
-    if (diagramType === "mine") return renderUserDiagram(recipe, p, mine.plan, mine.title);
+    if (diagramType === "mine") return renderUserDiagram(recipe, p, mine);
     if (diagramType === "flowchart") return translateDiagram(renderFlowchart(recipe, p));
     if (diagramType === "sequence") return translateDiagram(renderSequence(recipe, p));
     return translateDiagram(renderArchitecture(recipe, p));
