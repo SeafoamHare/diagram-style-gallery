@@ -1,50 +1,61 @@
-# Diagram Style Gallery & Material Composer
+# Diagram Style Gallery
 
-一個零依賴、免打包的靜態視覺風格標本館與 **5 層材質自由組裝工坊**，收錄 **35 套圖表設計風格 × 102 份獨立 HTML 向量圖表**，並支援即時拆解更換底牆、光影、玻璃隔間、家具方框與色票，一鍵匯出獨立 `.html` 與可複用 Prompt／JSON。
+[English](README.en.md) · **[開啟網站](https://seafoamhare.github.io/diagram-style-gallery/)**
 
-- **GitHub Pages 線上展示（啟用 Pages 後）**：https://seafoamhare.github.io/diagram-style-gallery/
-- **直接開啟材質工坊**：https://seafoamhare.github.io/diagram-style-gallery/#composer
+35 套技術圖表的視覺風格。貼上 Mermaid 就能換上，也能複製規格交給 AI 照著畫。免費、免登入、零依賴。
 
-## 快速使用
+[![同一段 Mermaid 換上四套風格](assets/restyle.webp)](https://seafoamhare.github.io/diagram-style-gallery/#composer/mine/mondrian)
 
-### 1. 本機直接瀏覽（免伺服器）
-直接雙擊開啟 [`index.html`](./index.html) 即可完整使用全部功能（包含「圖鑑瀏覽 Gallery」與「✦ 材質工坊 Composer」）。
+## 可以做什麼
 
-或在本機啟動靜態伺服器：
-```bash
-python3 -m http.server 8080
-# 開啟 http://localhost:8080
-```
+- **[挑風格](https://seafoamhare.github.io/diagram-style-gallery/)**：35 套風格各有架構圖、流程圖、時序圖，內容相同，方便比較。可搜尋、收藏、並排或疊圖對比。
+- **[畫你的圖](https://seafoamhare.github.io/diagram-style-gallery/#composer/mine)**：貼上 Mermaid flowchart，自動排版並套用風格，匯出 SVG、PNG 或 HTML。內容只留在你的瀏覽器，除非你主動分享連結。
+- **[調出自己的風格](https://seafoamhare.github.io/diagram-style-gallery/#composer)**：分五層更換底牆、光影、玻璃、方框與配色，隨時檢查文字對比度。
+- **分享**：每套風格有自己的網址，自訂配方與你的圖會編進連結，對方打開就是同一套。
+- **交給 AI**：每套風格都有完整規格，含尺寸、字級、線寬與可貼用的 SVG 定義。
 
-### 2. 部署到 GitHub Pages
-推送到 GitHub 後，於 **Settings → Pages → Build and deployment** 選擇 `Deploy from a branch`（`main` / `/ (root)`），約 1 分鐘即可獲得線上展示站網址。
+## 給 AI agent
 
-## 兩大核心模式
-
-### 圖鑑瀏覽（Gallery）
-- **6 大風格系列**（清水模專題 11 / 經典預設 8 / 藝術史 5 / 工業儀器 4 / 特殊互動 5 / 客製氛圍 2）＋ 材質快篩與搜尋（`/`）。
-- **全域三圖切換**（系統架構圖 / Agent 流程圖 / 工具時序圖）。
-- **沉浸式燈箱**（`←`/`→` 切換、`1`/`2`/`3` 切圖、點擊色票複製 Hex）。
-- **並排格線對比（2–4 套）** 與 **⇄ 左右滑桿疊圖比對**。
-
-### ✦ 材質工坊（Composer）
-- **5 層正交材質拆解**：① 底牆材質（素面／P-cone 清水模／杉板紋／工程格線／點陣／和紙／CRT）· ② 空間光影（晨光／雙束天光／藝廊頂光＋軟／硬陰影／Riso 錯版）· ③ 玻璃隔間（長虹／茶玻／玉砂霧玻／超白清玻／煙燻玻＋鋁軌／點支五金）· ④ 家具與掛飾方框（美術館雙線畫框／實木層板／檜木紋核心／模組色條／實心焦點／手繪）· ⑤ 色彩、動線與字體。
-- **三張圖即時 0ms 連動**：架構圖、流程圖、時序圖共用同一套即時配方。
-- **直覺互動**：畫布點擊任意元件自動展開對應材質層、每層可獨立鎖定 🔒 搭配「🎲 混搭」、完整 Undo/Redo（`⌘Z`）、即時 **WCAG AA 對比度守衛** 與一鍵自動修正。
-- **多元匯出**：存入瀏覽器「我的自訂」分頁（支援與 35 套並排對比）、複製 5 層風格 Prompt、複製／匯入 JSON、以及 **一鍵下載單張或全套 3 張自包含獨立 `.html` 成品檔**。
-
-## 目錄結構
+把這句話貼給你的 agent，風格代號可在 [llms.txt](https://seafoamhare.github.io/diagram-style-gallery/llms.txt) 查到：
 
 ```text
-diagram-style-gallery/
-├── index.html          # 圖鑑與材質工坊入口
-├── styles.css          # 淺色工作室／深色暗房雙主題樣式
-├── app.js              # 圖鑑篩選、燈箱、收藏、並排對比與滑桿疊圖
-├── templates.js        # 三圖語意化即時 SVG 引擎、WCAG 守衛與獨立 HTML 匯出器
-├── composer.js         # 5 層材質工坊控制面板、鎖層混搭與自訂風格持久化
-├── catalog.js          # 靜態風格目錄資料（支援 file:// 直接載入）
-├── catalog.json        # 標準 JSON 目錄
-├── profiles/           # 35 份可複用風格配方 JSON
-├── thumbs/             # 102 張最佳化預覽縮圖
-└── specimens/          # 35 套風格 × 原始獨立 HTML 向量圖表（共 102 檔）
+請先閱讀 https://seafoamhare.github.io/diagram-style-gallery/profiles/risograph.md，再依照其中規格繪製我的圖表。
 ```
+
+## 投稿你的風格
+
+在材質工坊調好一套，按「投稿到圖鑑」，會開啟已填好的 GitHub 投稿單。不用 fork，也不用寫程式。收錄後卡片會標上你的帳號。細節見 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## 限制
+
+- 自動排版支援 Mermaid 的 `flowchart`／`graph`，單張上限 80 個節點、160 條連線。其他圖種（sequence、class、ER 等）還不支援。
+- Mermaid 的 `style`、`classDef` 會略過，外觀由風格決定。巢狀 subgraph 會併入最外層。
+- 內建風格帶進工坊時是用五層材質重組，頁首飾條與特殊邊框可能和原始標本略有不同。
+- 匯出的 SVG 不內嵌字型，檢視端沒有安裝 Geist 時會改用系統字型。PNG 會內嵌。
+
+## 在本機執行
+
+直接開啟 `index.html` 就能用。英文標本、複製完整規格與下載標本需要透過網址讀檔，請開一個靜態伺服器：
+
+```bash
+python3 -m http.server 8080
+```
+
+## 專案結構
+
+```text
+index.html  styles.css  app.js     圖鑑、檢視窗、對比、網址路由
+composer.js                        材質工坊與「我的圖」
+flow-layout.js                     Mermaid flowchart 解析與自動排版
+templates.js                       由配方產生 SVG、HTML 與 Prompt
+share.js                           分享連結、投稿連結、SVG／PNG 匯出
+i18n.js  i18n/                     介面、風格與圖中文字的英文版
+catalog.json  profiles/*.json      風格資料（來源）
+community/*.json                   社群投稿的風格（來源）
+specimens/  thumbs/                標本與縮圖
+tools/build.mjs                    產生 catalog.js、styles/、profiles/*.md、llms.txt、sitemap.xml
+```
+
+改過來源檔後執行 `node tools/build.mjs`，並把產生的檔案一起提交。
+
+[MIT](LICENSE)
