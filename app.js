@@ -942,7 +942,8 @@
 
   window.GalleryApp = {
     showToast, copyText, shareLink, refreshCustomStyles, styleName, syncUrl, isNarrow, getStyle, thumbnail, promptForAI, openZoom,
-    pickerStyles: () => interleaveFamilies(allStyles()),
+    // The interactive and the animated sample differ from "default" only in ways a picture cannot show.
+    pickerStyles: () => interleaveFamilies(allStyles()).filter((s) => !["explore", "motion"].includes(s.id)),
   };
 
   /* ---- Boot ---- */

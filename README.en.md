@@ -16,7 +16,7 @@ In stock? -> Ship it: yes
 In stock? -> Tell the customer: no
 ```
 
-A step ending in "?" becomes a decision, and words after ":" are written on the line. You can also paste a whole AI reply; the site finds the flowchart in it.
+A step ending in "?" becomes a decision, and words after ":" are written on the line. Numbered lists, spreadsheet rows and whole AI replies can be pasted as they are, and "if ..., otherwise ..." becomes two paths. Lines that are not steps are left out, and the site says how many.
 
 ## What you can do
 

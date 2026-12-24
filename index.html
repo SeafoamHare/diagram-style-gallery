@@ -78,13 +78,14 @@
         <div class="mine-foot">
           <span class="mine-status" id="mineStatus" role="status"></span>
           <button class="btn btn-sm" id="btnMineAsk" hidden>複製給 AI 畫</button>
+          <button class="btn btn-sm" id="btnMineClear" hidden>清空</button>
           <button class="btn btn-sm" id="btnMineRestore" hidden>↩ 換回我原本的圖</button>
         </div>
         <input type="text" id="mineTitle" maxlength="120" aria-label="標題（可不填）" placeholder="標題（可不填）" />
         <details class="mine-help">
           <summary>寫法說明</summary>
           <p>一行一個步驟，或用 -&gt; 連起來。結尾加「？」會變成判斷。「有貨？ -&gt; 出貨：有」會在線上寫「有」。</p>
-          <p>Mermaid 的 flowchart 可以直接貼，整段 AI 回覆也行。內容只存在你的瀏覽器。</p>
+          <p>編號清單、Excel 表格、Mermaid 的 flowchart、整段 AI 回覆都可以直接貼。「如果有貨就出貨，否則通知客戶」會畫成兩條路。內容只存在你的瀏覽器。</p>
           <button class="btn btn-sm" id="btnMineExample">放入 Mermaid 範例</button>
         </details>
       </section>

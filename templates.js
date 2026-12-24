@@ -91,7 +91,7 @@
   }
   function onSolid(fill) {
     return contrastRatio("#f9f8f4", fill) >= contrastRatio("#141517", fill)
-      ? { title: "#f9f8f4", sub: "#f1eee6", tag: "#ffffff", line: "rgba(255,255,255,0.75)" }
+      ? { title: "#f9f8f4", sub: contrastRatio("#f1eee6", fill) >= 4.5 ? "#f1eee6" : "#ffffff", tag: "#ffffff", line: "rgba(255,255,255,0.75)" }
       : { title: "#141517", sub: "#1f2124", tag: "#141517", line: "rgba(20,21,23,0.6)" };
   }
 

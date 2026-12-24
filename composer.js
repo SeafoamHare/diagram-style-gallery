@@ -478,13 +478,18 @@
     const sample = !source.trim();
     const res = Flow.parse(sample ? PLACEHOLDER[window.I18N.lang] : source);
     const prev = cState.mine;
-    cState.mine = { source, title, focus, dir, own, sample, plan: (prev && prev.plan) || null, stats: null, error: null };
+    cState.mine = { source, title, focus, dir, own, sample, plan: (prev && !prev.sample && prev.plan) || null, stats: null, error: null };
     if (!res.ok) { cState.mine.error = res.error; return; } // the last diagram that worked stays on screen
     const { graph } = res;
     applyFocus(graph, focus);
     if (graph.auto) graph.direction = dir || (uprightPhone.matches ? "TD" : graph.direction);
+    let plan = Flow.layout(graph);
+    if (graph.auto && !dir && graph.direction === "LR" && plan.width > 1500) { // a strip too long to read
+      graph.direction = "TD";
+      plan = Flow.layout(graph);
+    }
     cState.mine.stats = graph;
-    cState.mine.plan = { ...Flow.layout(graph), page: uprightPhone.matches ? 380 : 640 };
+    cState.mine.plan = { ...plan, page: uprightPhone.matches ? 380 : 640 };
   }
 
   // The visitor's own text is kept; shared diagrams and examples are not.
@@ -534,6 +539,7 @@
     byId("btnMineFlip").hidden = panel.hidden || cState.mine.sample;
     if (panel.hidden) return;
     const m = cState.mine;
+    byId("btnMineClear").hidden = !m.source.trim();
     byId("btnMineRestore").hidden = !otherKept().length;
     byId("btnMineAsk").hidden = !m.error || m.error.code !== "unsupported";
     byId("mineSource").placeholder = `${t("貼上 Mermaid，或直接打步驟：")}\n\n${PLACEHOLDER[window.I18N.lang]}`;
@@ -550,6 +556,7 @@
     }
     status.textContent = m.sample ? t("現在是範例，貼上或打字就會換成你的。") : [
       t("{0} 個方塊 · {1} 條線", m.stats.nodes.length, m.stats.edges.length),
+      m.stats.skipped ? t("略過 {0} 行不像步驟的文字", m.stats.skipped) : "",
       m.stats.ignored ? t("略過 {0} 行樣式設定，外觀由風格決定", m.stats.ignored) : "",
       m.stats.nested ? t("巢狀 subgraph 已併入最外層") : "",
     ].filter(Boolean).join(" · ");
@@ -742,7 +749,7 @@
   /* One colour for everything that carries emphasis. It is used exactly as given unless it would
      vanish against the background. Colour-block styles keep their other blocks. */
   function withMainColor(recipe, hex) {
-    const seen = E.adjustForContrast(hex, recipe.wallColor, 2.4);
+    const seen = E.adjustForContrast(hex, recipe.wallColor, E.isDarkHex(recipe.wallColor) ? 3.5 : 2.4);
     return {
       ...recipe,
       accentColor: seen,
@@ -1023,7 +1030,7 @@
         <div class="comp-svg-box${isMine ? " is-mine" : ""}" style="border:1px solid ${borderCol}">
           ${drawable
             ? E.renderDiagramSVG(cState.diagram, r, "live", cState.mine)
-            : `<p class="mine-empty">${t("貼上 Mermaid 後，圖會出現在這裡。")}</p>`}
+            : `<p class="mine-empty">${t("文字修好後，圖會出現在這裡。")}</p>`}
         </div>
       </div>`;
 
@@ -1418,6 +1425,7 @@
     };
     const onType = () => {
       const source = byId("mineSource").value;
+      typedHere = true;
       if (!source.trim()) cState.mine.focus = cState.mine.dir = undefined; // an empty box starts afresh
       Object.assign(cState.mine, { source, title: byId("mineTitle").value.trim(), own: true });
       store(STORAGE_MINE, readKept(cState.mine)); // kept even if the page closes right now
@@ -1427,12 +1435,14 @@
     };
     byId("mineSource").addEventListener("input", onType);
     byId("mineTitle").addEventListener("input", onType);
-    // A complete diagram pasted over an older one replaces it instead of landing in the middle of it.
+    // Pasting replaces what is left from the last visit, and a complete diagram replaces any older one.
+    // Neither should land in the middle of the old text.
+    let typedHere = false;
     byId("mineSource").addEventListener("paste", (e) => {
       const box = e.target;
       const text = e.clipboardData ? e.clipboardData.getData("text/plain") : "";
       const selected = box.selectionEnd - box.selectionStart;
-      if (!box.value.trim() || selected >= box.value.trim().length || !Flow.isWholeDiagram(text)) return;
+      if (!box.value.trim() || selected >= box.value.trim().length || !(Flow.isWholeDiagram(text) || (!typedHere && readsAsDiagram(text)))) return;
       e.preventDefault();
       useText(text);
       toast(t("已換成新貼的圖，舊的可以按「換回」"));
@@ -1455,6 +1465,10 @@
       renderComposer();
     };
     byId("btnMineRestore").onclick = restoreKept;
+    byId("btnMineClear").onclick = () => {
+      useText("");
+      byId("mineSource").focus();
+    };
 
     byId("btnCompShuffle").onclick = shuffleUnlocked;
     byId("btnCompUndo").onclick = () => {

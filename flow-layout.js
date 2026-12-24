@@ -112,6 +112,7 @@
     const lines = source.replace(/\r\n?/g, "\n").split("\n");
     lines.forEach((text, i) => {
       if (/^\s*(?:%%|```)/.test(text)) return;
+      const indent = text.search(/\S/);
       let depth = 0;
       let quoted = false;
       let cur = "";
@@ -120,14 +121,14 @@
         if (!quoted && "[({".includes(ch)) depth++;
         if (!quoted && "])}".includes(ch)) depth = Math.max(0, depth - 1);
         if (ch === ";" && !quoted && depth === 0) {
-          if (cur.trim()) out.push({ line: i + 1, text: cur.trim() });
+          if (cur.trim()) out.push({ line: i + 1, text: cur.trim(), indent });
           cur = "";
         } else {
           cur += ch;
         }
       }
       cur = cur.replace(/\s%%.*$/, "");
-      if (cur.trim()) out.push({ line: i + 1, text: cur.trim() });
+      if (cur.trim()) out.push({ line: i + 1, text: cur.trim(), indent });
     });
     return out;
   }
@@ -145,6 +146,8 @@
       if (/```\s*mermaid/i.test(lines[fences[k]]) || body.some((l) => HEADER.test(l))) return { text: body.join("\n"), skipped: fences[k] + 1 };
     }
     const head = lines.findIndex((l) => HEADER.test(l) && !/[，。：,:]/.test(l));
+    // A closing remark under a diagram: a sentence, without anything Mermaid would use.
+    while (head >= 0 && lines.length > head + 2 && (!lines[lines.length - 1].trim() || (/[。！？.!?：:]\s*$/.test(lines[lines.length - 1]) && !/--|==|-\.|[[\]{}|]|:::/.test(lines[lines.length - 1])))) lines.pop();
     if (head > 0 && lines[0].trim() !== "---" && lines.slice(0, head).some((l) => l.trim() && !/^\s*%%/.test(l))) {
       return { text: lines.slice(head).join("\n"), skipped: head };
     }
@@ -165,7 +168,7 @@
       else if (!quoted && "[({".includes(ch)) depth++;
       else if (!quoted && "])}".includes(ch)) depth = Math.max(0, depth - 1);
       if (!quoted && !piped && depth === 0) {
-        const arrow = text.slice(i).match(/^(?:[-－—–]+[>＞]|[→⟶➔➜➝])/);
+        const arrow = text.slice(i).match(/^(?:[-－—–]+[>＞]|[→⟶➔➜➝▶►➤])/);
         if (arrow && !/[-.=<]$/.test(out)) { out += arrow[0].length > 2 && /^-+>$/.test(arrow[0]) ? arrow[0] : "-->"; i += arrow[0].length - 1; continue; }
       }
       out += ch;
@@ -173,42 +176,174 @@
     return out;
   }
 
-  const STEP_ARROW = /\s*(<?[-－—–]+[>＞]+|<?[-－]\.+[-－][>＞]|<?[=＝]+[>＞]|[→⟶➔➜➝⇒]|\s[>＞](?=\s))\s*/;
+  // `A -yes-> B` means `A -- yes --> B`.
+  const oneDash = (text) => text.replace(/(^|[\s\])}])-\s*([^-.=<>\s|[\](){}"][^-<>|[\](){}"]*?)\s*->/g, "$1-- $2 -->");
+
+  const STEP_ARROW = /\s*(<?[-－—–]+[>＞]+|<?[-－]\.+[-－][>＞]|<?[=＝]+[>＞]|[→⟶➔➜➝⇒▶►➤]|\s[>＞](?=\s))\s*/;
   const OPEN_END = new RegExp(`(?:${STEP_ARROW.source})$`);
   const OPEN_START = new RegExp(`^(?:${STEP_ARROW.source})`);
-  const OTHERWISE = /^(?:否則|不然|若否|反之|otherwise\b|else\b)/i;
 
-  // Plain steps, one per line or joined by arrows. The text itself is the name, so repeating it links back.
-  function parseSteps(statementsOf, direction) {
+  /* ---- Plain steps ----
+     Reads what people actually paste: numbered answers with small talk around them, sub-items,
+     spreadsheet rows, and "if ... otherwise ...". What is left out is counted, never hidden. */
+  const NUM = "[一二三四五六七八九十]{1,3}";
+  const NUMBERED = new RegExp(`^(?:\\d+\\s*[.)、．](?!\\d)|[（(](?:\\d+|${NUM})[)）]|${NUM}\\s*[、.．]|[①-⑳]|第.{1,3}步\\s*[:：、]?|步驟\\s*(?:\\d+|${NUM})\\s*[:：.、]?|step\\s*\\d+\\s*[:：.]?)\\s*`, "i");
+  const BULLET = /^(?:[*•·・‧▪◦●○■□☐☑✅]|[-－–—](?![-－–—=＝>＞.]))\s*/;
+  const GREETING = /^(?:hi|hello|hey|dear|嗨|哈囉|您好|你好|大家好|各位)(?=$|[\s,，!！:：、~～])/i;
+  const SIGNOFF = /^(?:謝謝|感謝|多謝|謝啦|祝好|敬上|thanks|thank you|best(?: regards)?|regards|cheers)(?=$|[\s,，!！。.~～]|大家|各位|[您你])/i;
+  const SMALL_TALK = /^(?:好的|當然|沒問題|以下[是為]|希望(?:這|能|對)|如(?:果)?(?:有|需要)(?:任何|其他|需要|更)|sure\b|of course\b|certainly\b|here(?:'s| is| are)\b|let me know\b|(?:i )?hope\b)/i;
+  const OTHERWISE = /^(?:否則|不然|若否|反之|otherwise\b|else\b)\s*(?:的話)?\s*[，,:：]?\s*(?:就|則)?\s*/i;
+  const IF_AT = /(?:^|[，。；、,]\s*)(?=(?:如果|若是|若|假如|要是)\S|if\s)/i;
+  const IF = /^(?:如果|若是|若|假如|要是|if\s)\s*(.+?)\s*(?:[，,]\s*(?:那?就|則|便|then\s)?|就|則|\sthen\s)\s*(.+)$/i;
+  const CONNECTIVE = /^(?:首先|然後|接著|接下來|最後|(?:first|then|next|finally)\b)[，,:：]?\s*(?=\S{2})/i;
+  const CJK = /[\u3040-\u30ff\u3400-\u9fff]/;
+
+  // Spreadsheet cells arrive separated by tabs, tables in chat answers as | a | b |.
+  const TABLE_HEAD = /^(?:步驟|流程|項目|工作|作業|負責.*|人員|部門|單位|時間|期限|日期|說明|備註|名稱|編號|序號|從|到|起點|終點|來源|目的地?|目標|下一步|條件|標籤|steps?|tasks?|names?|owner|who|from|to|source|target|next|label|condition|no\.?|#|id|time|dates?|notes?|description)$/i;
+  function readTable(source) {
+    const lines = source.replace(/\r\n?/g, "\n").split("\n");
+    const piped = lines.filter((l) => /^\s*\|.*\|\s*$/.test(l)).length > 1;
+    const rows = [];
+    let others = 0;
+    lines.forEach((text, i) => {
+      if (piped ? !/^\s*\|.*\|\s*$/.test(text) : !text.trim().includes("\t")) { if (text.trim()) others++; return; }
+      if (piped && /^[\s|:-]+$/.test(text)) return;
+      const cells = (piped ? text.trim().slice(1, -1).split("|") : text.split("\t")).map((c) => c.trim());
+      rows.push({ line: i + 1, cells });
+    });
+    if (rows.length < 2 || others > rows.length) return null;
+    const known = rows[0].cells.filter((c) => TABLE_HEAD.test(c)).length;
+    const head = piped || known * 2 >= rows[0].cells.length ? rows.shift().cells : [];
+    const links = /^(?:從|起點|來源|from|source)$/i.test(head[0]) && head.length > 1;
+    const numbered = rows.every((r) => /^\d*$/.test(r.cells[0])) && rows.some((r) => r.cells[1]);
+    const items = rows.map(({ line, cells }) => {
+      if (links) return { line, text: `${cells[0]} --> ${cells[1]}${cells[2] ? `: ${cells[2]}` : ""}` };
+      const [text, ...rest] = cells.slice(numbered ? 1 : 0).filter(Boolean);
+      return { line, text: text || "", sub: rest.join(" · "), whole: true };
+    }).filter((r) => r.text);
+    return items.length ? { title: "", items, skipped: others } : null;
+  }
+
+  // Sorts lines into the title, the steps, details that belong to a step, and small talk.
+  function pickSteps(statements) {
+    let title = "";
+    let skipped = 0;
+    const rows = statements.map((s) => {
+      const heading = /^#{1,6}\s/.test(s.text);
+      const text = s.text.replace(/^#{1,6}\s+/, "").replace(/\*\*|`/g, "");
+      const bullet = !heading && BULLET.test(text);
+      const inner = (bullet ? text.replace(BULLET, "") : text).replace(/^\[[ xX]?\]\s*/, "");
+      const kind = NUMBERED.test(inner) && inner.replace(NUMBERED, "") ? "number" : heading ? "heading" : bullet ? "bullet" : "plain";
+      const bare = kind === "number" ? inner.replace(NUMBERED, "") : inner;
+      return { ...s, kind, text: bare, free: STEP_ARROW.test(bare) || IF.test(bare) || OTHERWISE.test(bare) };
+    });
+    const count = (kind) => rows.filter((r) => r.kind === kind).length;
+    const parents = rows.filter((r, i) => /plain|heading/.test(r.kind) && rows[i + 1] && rows[i + 1].kind === "bullet");
+    let marked = count("number") > 1 ? "number" : parents.length > 1 ? "parent" : count("bullet") > 1 ? "bullet" : "";
+    const depth = Math.min(...rows.filter((r) => r.kind === marked).map((r) => r.indent));
+    const isStep = (r) => (marked === "parent" ? parents.includes(r) : r.kind === marked && r.indent <= depth + 1) || (r.free && r.kind !== "bullet");
+
+    // A first line such as "Onboarding:" names the diagram.
+    const first = rows[0];
+    if (rows.length > 2 && !isStep(first) && first.text.length <= 40 && (first.kind === "heading" || /[:：]$/.test(first.text))) {
+      rows.shift();
+      if (first.kind === "heading" || !(SMALL_TALK.test(first.text) || /[，。！!]/.test(first.text))) title = first.text.replace(/[:：]$/, "").trim();
+      else skipped++;
+    }
+
+    const items = [];
+    if (marked) {
+      for (const r of rows) {
+        const last = items[items.length - 1];
+        if (isStep(r)) {
+          // "1. Pay: enter your card" is a step with a short explanation.
+          const [, name, detail] = (!r.free && r.text.match(/^(.{1,16}?)\s*[:：](?!\d)\s*(.{2,40})$/)) || [];
+          items.push(name ? { ...r, text: name, sub: detail } : { ...r });
+        }
+        else if (last && r.kind !== "heading" && (r.kind === "bullet" || r.indent > depth) && (last.sub || "").length + r.text.length <= 40) last.sub = [last.sub, r.text].filter(Boolean).join("、");
+        else skipped++;
+      }
+    } else {
+      let end = rows.length;
+      for (let i = Math.max(1, rows.length - 3); i < rows.length; i++) if (SIGNOFF.test(rows[i].text)) { end = i; break; }
+      rows.forEach((r, i) => {
+        const chat = rows.length > 2 && ((i < 2 && GREETING.test(r.text)) || ((i === 0 || i === end - 1) && SMALL_TALK.test(r.text)));
+        if (i >= end || chat || r.kind === "heading") skipped++;
+        else items.push(r);
+      });
+    }
+    return { title, items: items.length ? items : rows, skipped };
+  }
+
+  function parseSteps({ title, items, skipped }, direction) {
     const nodes = new Map();
     const edges = [];
-    const touch = (label) => {
+    const touch = (label, sub) => {
       const lines = cleanLabel(label);
       const key = lines.join("\n");
       if (!key) return null;
       if (!nodes.has(key)) {
         const asks = /[?？]$/.test(key);
-        nodes.set(key, { id: key, lines, shape: asks ? "diamond" : "box", role: "service", explicitRole: false, cluster: null });
+        nodes.set(key, { id: key, lines: sub ? [...lines, sub] : lines, shape: asks ? "diamond" : "box", role: "service", explicitRole: false, cluster: null });
       }
       return key;
     };
     const link = (from, to, label, kind, line) => {
       if (from && to) edges.push({ from, to, kind, label: label || "", head: "arrow", tail: "", line });
     };
-    let longest = 0;
-    let previous = null;
-    let before = null;
     // An arrow left at the end or start of a line continues to the line next to it.
     const joined = [];
-    for (const s of statementsOf) {
+    for (const s of items) {
       const last = joined[joined.length - 1];
       if (last && (OPEN_END.test(last.text) || OPEN_START.test(s.text)) && s.text.replace(OPEN_START, "").trim()) {
         last.text = `${last.text.replace(OPEN_END, "")} -> ${s.text.replace(OPEN_START, "")}`;
       } else joined.push({ ...s });
     }
-    for (const { text, line } of joined) {
-      const bare = text.replace(/^(?:[-*•·・]|\d+[.)、．]|[（(]\d+[)）]|第.{1,3}步[:：]?|step\s*\d+[:.]?)\s*/i, "");
-      const parts = bare.split(STEP_ARROW);
+
+    let longest = 0;
+    let previous = null;
+    let before = null; // the step ahead of `previous`
+    let asked = null; // the decision an "otherwise" belongs to
+    let answer = ""; // label for the next link, when it leaves that decision
+    const step = (text, line, sub) => {
+      const to = touch(text, sub);
+      if (!to) return;
+      link(previous, to, answer, "solid", line);
+      answer = "";
+      before = previous;
+      previous = to;
+      if (nodes.get(to).shape === "diamond") asked = to;
+    };
+    const say = (yes) => (CJK.test(asked) ? (yes ? "是" : "否") : yes ? "yes" : "no");
+    const otherwise = (text, line) => {
+      const to = touch(text.replace(OTHERWISE, "") || text);
+      link(asked, to, say(false), "solid", line);
+      const yes = edges.find((e) => e.from === asked && e.to !== to);
+      if (yes) yes.label = yes.label || say(true);
+      else answer = say(true);
+      asked = null; // the main path goes on from the "yes" side
+    };
+    const plain = (text, line) => {
+      for (const part of text.replace(/(否則|不然|若否|反之|otherwise|else)\s*[，,]/gi, "$1 ").split(/[，。；;、]|,(?!\d)/)) {
+        const bare = part.trim().replace(CONNECTIVE, "");
+        if (OTHERWISE.test(bare) && asked) otherwise(bare, line);
+        else if (OTHERWISE.test(bare) && before) { // no question asked: both ways leave the step before
+          previous = before;
+          step(bare, line);
+        }
+        else step(bare, line);
+      }
+    };
+    const condition = (text, line) => {
+      const [, when, then] = text.match(IF) || [];
+      if (!when) { plain(text, line); return; }
+      step(`${when.replace(/[?？]$/, "")}${CJK.test(when) ? "？" : "?"}`, line);
+      answer = say(true);
+      plain(then, line);
+    };
+
+    for (const { text, line, sub, whole } of joined) {
+      const parts = text.split(STEP_ARROW);
       if (parts.length > 1) {
         // `A -> B: yes` names the link, as in PlantUML and D2.
         const named = parts[parts.length - 1].match(/^(.+?)\s*(?:：\s*|:\s+)(.+)$/);
@@ -219,27 +354,30 @@
           const mark = parts[i - 1];
           const kind = mark.includes(".") ? "dashed" : /[=＝]{2}/.test(mark) ? "thick" : "solid";
           link(from, to, named && i === parts.length - 1 ? named[2] : "", kind, line);
-          if (to) { before = from; from = to; }
+          if (to) from = to;
         }
-        previous = null; // the next plain line starts a chain of its own
+        previous = before = asked = null; // the next plain line starts a chain of its own
+        answer = "";
         longest = Math.max(longest, (parts.length + 1) / 2);
         continue;
       }
-      for (const step of bare.split(/[，。；;、]|,(?!\d)/)) {
-        const to = touch(step.trim());
-        if (!to) continue;
-        const branch = OTHERWISE.test(to) && before;
-        link(branch ? before : previous, to, "", "solid", line);
-        if (!branch) before = previous;
-        previous = to;
-      }
+      const at = text.search(IF_AT);
+      if (whole) step(text, line, sub);
+      else if (at >= 0 && IF.test(text.slice(at).replace(/^[，。；、,]\s*/, ""))) {
+        if (at > 0) plain(text.slice(0, at), line);
+        const [rule, ...after] = text.slice(at).replace(/^[，。；、,]\s*/, "").split("。");
+        condition(rule, line);
+        if (after.join("").trim()) plain(after.join("。"), line);
+      } else if (OTHERWISE.test(text) && asked) plain(text, line);
+      else if (sub) step(text, line, sub);
+      else plain(text, line);
       longest = Math.max(longest, nodes.size);
     }
     // The step everything starts from gets the rounded start shape people expect.
     for (const n of nodes.values()) {
       if (n.shape === "box" && !edges.some((e) => e.to === n.id) && edges.some((e) => e.from === n.id)) Object.assign(n, { shape: "pill", role: "input" });
     }
-    return { title: "", auto: !direction, direction: direction || (longest > 6 ? "TD" : "LR"), nodes: [...nodes.values()], clusters: [], edges, ignored: 0, nested: false, steps: true };
+    return { title, auto: !direction, direction: direction || (longest > 6 ? "TD" : "LR"), nodes: [...nodes.values()], clusters: [], edges, ignored: 0, skipped, nested: false, steps: true };
   }
 
   function parse(source) {
@@ -264,9 +402,12 @@
       source = source.slice(front[0].length);
     }
 
+    const table = readTable(source);
+    if (table) return { ...parseSteps(table), title };
+
     const typed = splitStatements(source).map((s) => ({ ...s, line: s.line + lineOffset }));
     if (!typed.length) throw new ParseError(1, "empty");
-    const statements = typed.map((s) => ({ ...s, text: normalizeMarks(s.text) }));
+    const statements = typed.map((s) => ({ ...s, text: normalizeMarks(oneDash(s.text)) }));
 
     const first = statements[0];
     const other = first.text.match(OTHER_DIAGRAM);
@@ -278,10 +419,12 @@
       else { statements.shift(); typed.shift(); }
     }
     // Brackets, |labels| and keywords mean Mermaid. Anything else reads as plain steps.
-    const mermaid = statements.some((s) => /[[{|]|^(?:subgraph|end|class|classDef|style|linkStyle)\b|:::|\s&\s|--[^->\s]|--\s+\S.*--|~~~/.test(s.text));
+    const linked = statements.some((s) => /--|==|-\.|~~~|^\w[\w-]*\s*[[({]/.test(s.text));
+    const mermaid = statements.some((s) => /^(?:subgraph|class|classDef|style|linkStyle)\s|:::/.test(s.text) || ((head || linked) && /[[{|]|\s&\s|--[^->\s]|--\s+\S.*--|~~~/.test(s.text)));
     if (!mermaid && (!head || statements.some((s) => !/[-=.]{2,}/.test(s.text) || /[-=.]>\s*[^\s>-]+\s+[^\s<=.-]/.test(s.text)))) {
       if (!typed.length) throw new ParseError(first.line, "empty");
-      return { ...parseSteps(typed, direction), title };
+      const steps = parseSteps(pickSteps(typed), direction);
+      return { ...steps, title: title || steps.title };
     }
 
     const nodes = new Map();
@@ -455,6 +598,7 @@
 
     return {
       title,
+      auto: !direction,
       direction: direction || "LR",
       nodes: nodeList,
       clusters: clusters.filter((c) => c.parent === null && nodeList.some((n) => n.cluster === c.index)),

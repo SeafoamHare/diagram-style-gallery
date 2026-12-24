@@ -269,3 +269,64 @@ test("random graphs with clusters, cycles and labels stay clean", () => {
     assertClean(lines.join("\n"), `round ${round}\n${lines.join("\n")}\n`);
   }
 });
+
+/* Writes a graph as "a -label-> b" pairs. "?" marks decisions, "/" a second line in the box. */
+const story = (src) => {
+  const g = ok(src);
+  const name = (id) => node(g, id).lines.join("/");
+  return g.edges.map((e) => `${name(e.from)} -${e.label}-> ${name(e.to)}`).join(", ");
+};
+
+test("small talk around a pasted answer is left out and counted", () => {
+  const answer = "好的！以下是客戶下單的流程：\n\n1. **下單**：在網站送出\n2. 確認付款\n3. 揀貨\n   - 核對品項\n   - 貼標籤\n\n希望對你有幫助！";
+  assert.equal(story(answer), "下單/在網站送出 --> 確認付款, 確認付款 --> 揀貨/核對品項、貼標籤");
+  assert.equal(ok(answer).skipped, 2);
+  assert.equal(story("Hi 大家,\n先收到訂單，然後確認庫存，最後出貨。\n謝謝！\nAmy"), "先收到訂單 --> 確認庫存, 確認庫存 --> 出貨");
+  assert.equal(ok("新人報到流程：\n1. 繳資料\n2. 開帳號").title, "新人報到流程");
+  assert.equal(ok("## 部署流程\n**Step 1:** 打包\n**Step 2:** 上傳").title, "部署流程");
+  assert.equal(story("flowchart TD\n A[下單] --> B[出貨]\n\n你可以貼到任何支援 Mermaid 的工具。"), "下單 --> 出貨");
+});
+
+test("every common way of numbering steps", () => {
+  for (const src of ["一、甲\n二、乙", "（一）甲\n（二）乙", "① 甲\n② 乙", "第一步：甲\n第二步：乙", "- [ ] 甲\n- [x] 乙", "1、甲\n2、乙", "Step 1: 甲\nStep 2: 乙", "甲 ▶ 乙", "甲,乙"]) {
+    assert.equal(story(src), "甲 --> 乙", src);
+  }
+  assert.equal(story("9:00 開會\n10:30 訪客"), "9:00 開會 --> 10:30 訪客");
+  assert.equal(story("升級到 2.0\n營收 1,000 元"), "升級到 2.0 --> 營收 1,000 元");
+});
+
+test("if and otherwise become a decision with two labelled ways", () => {
+  const two = "有貨？ -是-> 出貨, 有貨？ -否-> 通知客戶";
+  assert.equal(story("如果有貨就出貨，否則通知客戶"), two);
+  assert.equal(story("如果有貨，則出貨\n否則，就通知客戶"), two);
+  assert.equal(story("有貨？\n出貨\n否則通知客戶"), two);
+  assert.equal(story("如果有貨就出貨，否則通知客戶\n結案"), `${two}, 出貨 --> 結案`);
+  assert.equal(story("If paid, ship it, otherwise send a reminder"), "paid? -yes-> ship it, paid? -no-> send a reminder");
+});
+
+test("spreadsheet rows and chat tables", () => {
+  assert.equal(story("步驟\t負責人\t期限\n收單\t業務\t當天\n出貨\t物流\t2 天"), "收單/業務 · 當天 --> 出貨/物流 · 2 天");
+  assert.equal(story("編號\t步驟\n1\t收單\n2\t出貨"), "收單 --> 出貨");
+  assert.equal(story("從\t到\t條件\n首頁\t登入\t\n登入\t後台\t成功"), "首頁 --> 登入, 登入 -成功-> 後台");
+  assert.equal(story("| 步驟 | 負責人 |\n|---|---|\n| 收單 | 業務 |\n| 出貨 | 倉庫 |"), "收單/業務 --> 出貨/倉庫");
+});
+
+test("a link label between single dashes", () => {
+  assert.equal(story("C -是-> D\nC -否-> E"), "C -是-> D, C -否-> E");
+});
+
+test("odd input neither throws nor hangs", () => {
+  const bits = ["如果", "否則", "就", "，", "。", "\n", "\t", "|", "-", "->", "- ", "1. ", "一、", "？", "[", "]", "**", "# ", "甲", "if ", " then ", "flowchart LR\n", "```", " "];
+  let seed = 7;
+  const next = (n) => (seed = (seed * 48271) % 2147483647) % n;
+  for (let i = 0; i < 4000; i++) {
+    const src = Array.from({ length: 1 + next(30) }, () => bits[next(bits.length)]).join("");
+    const res = parse(src);
+    if (res.ok) layout(res.graph);
+  }
+  for (const bit of bits) {
+    const start = performance.now();
+    parse(bit.repeat(4000));
+    assert.ok(performance.now() - start < 1500, `${JSON.stringify(bit)} repeated took ${Math.round(performance.now() - start)} ms`);
+  }
+});
