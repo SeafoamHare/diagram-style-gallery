@@ -30,17 +30,20 @@
     return new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
   }
 
-  // `mine` ({ source, title }) travels along only when that diagram is on screen.
+  // `mine` ({ source, title, focus }) travels along only when that diagram is on screen and is not the sample.
   function encodeRecipe({ name, diagram, recipe, mine }) {
     const data = [1, name || "", DIAGRAMS.indexOf(diagram), LINK_KEYS.map((k) => recipe[k])];
-    if (diagram === "mine") data.push(mine.source, mine.title);
+    if (diagram === "mine" && mine && mine.source.trim()) {
+      data.push(mine.source, mine.title);
+      if (mine.focus !== undefined) data.push(mine.focus);
+    }
     return toBase64Url(JSON.stringify(data));
   }
 
   // Links come from strangers: every field is validated, and null means "do not use any of it".
   function decodeRecipe(code, base) {
     try {
-      const [version, name, diagram, values, source, title] = JSON.parse(fromBase64Url(code));
+      const [version, name, diagram, values, source, title, focus] = JSON.parse(fromBase64Url(code));
       if (version !== 1 || !Array.isArray(values)) return null;
       const raw = {};
       LINK_KEYS.forEach((k, i) => { if (values[i] !== undefined && values[i] !== null) raw[k] = values[i]; });
@@ -49,9 +52,9 @@
       const hasMine = typeof source === "string";
       return {
         name: String(name || "").slice(0, 60),
-        diagram: DIAGRAMS[diagram] && (diagram !== 3 || hasMine) ? DIAGRAMS[diagram] : "architecture",
+        diagram: DIAGRAMS[diagram] || "architecture",
         recipe,
-        mine: hasMine ? { source: source.slice(0, 20000), title: String(title || "").slice(0, 120) } : null,
+        mine: hasMine ? { source: source.slice(0, 20000), title: String(title || "").slice(0, 120), ...(typeof focus === "string" && { focus: focus.slice(0, 200) }) } : null,
       };
     } catch { return null; }
   }
@@ -67,13 +70,13 @@
   }
 
   function submissionUrl({ name, inspiration, author, recipe }) {
-    const entry = { name, inspiration, author, recipe };
+    const entry = { name, inspiration, ...(author && { author }), recipe };
     const q = new URLSearchParams({
       template: "submit-style.yml",
       title: `[Style] ${name}`,
       style: name,
       inspiration,
-      author,
+      ...(author && { author }),
       recipe: JSON.stringify(entry, null, 1),
     });
     return `${REPO}/issues/new?${q}`;
@@ -93,6 +96,7 @@
     svg.setAttribute("height", h);
     for (const el of svg.querySelectorAll("[data-layer]")) {
       el.removeAttribute("data-layer");
+      el.removeAttribute("data-node");
       el.removeAttribute("style");
     }
     return { text: `${new XMLSerializer().serializeToString(svg)}\n`, w, h };
@@ -180,6 +184,8 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  const pngBlob = (markup) => toPNG(standaloneSVG(markup));
+
   // kind: "svg" | "png" | "html"
   async function download(kind, basename, content) {
     const filename = `${basename}.${kind}`;
@@ -214,6 +220,6 @@
   window.ShareKit = {
     SITE, REPO, GITHUB_HANDLE, LINK_KEYS,
     encodeRecipe, decodeRecipe, siteBase, styleUrl, submissionUrl,
-    download, fetchSpecimen, specimenSVG,
+    download, pngBlob, saveBlob, fetchSpecimen, specimenSVG,
   };
 })();

@@ -13,8 +13,8 @@ h2 { font-size: 1.1rem; margin: 2rem 0 0.6rem; }
 header p { max-width: 68ch; }
 header p[lang] { color: var(--muted); }
 nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; margin-top: 1.2rem; }
-.cta { padding: 0.6rem 1.1rem; border: 1.5px solid currentColor; border-radius: 6px; font-weight: 600; text-decoration: none; }
-.cta:hover { background: var(--ink); color: var(--paper); }
+.cta { padding: 0.65rem 1.2rem; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; }
+.cta:hover { background: transparent; color: var(--ink); }
 figure { margin-bottom: 2rem; }
 figure img { display: block; width: 100%; height: auto; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
 figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.4rem; }

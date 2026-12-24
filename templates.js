@@ -78,6 +78,9 @@
     return target;
   }
 
+  // Text drawn in a line colour. Lines and boxes keep the exact colour; only the letters darken when needed.
+  const legible = (color, bg) => adjustForContrast(color, bg, 4.5);
+
   // Fully saturated faces: the role's own colour with reversed text. Null means a normal material face.
   function solidFace(r, kind) {
     if (r.nodeStyle === "solid-hero") return kind === "hero" ? r.accentColor : null;
@@ -100,8 +103,6 @@
       { label: "焦點節點", fg: heroSolid ? onSolid(heroSolid).sub : r.inkColor, bg: heroSolid || r.nodeHeroFill },
       ...["input", "sandbox"].map((kind) => solidFace(r, kind)).filter(Boolean).map((bg) => ({ label: "色塊節點", fg: onSolid(bg).sub, bg })),
       { label: "牆面標籤", fg: r.mutedColor, bg: r.wallColor },
-      { label: "核心路徑標籤", fg: r.accentColor, bg: r.wallColor },
-      { label: "遠端路徑標籤", fg: r.linkColor, bg: r.wallColor },
       { label: "玻璃內標籤", fg: r.mutedColor, bg: glassBlend },
     ];
     let worst = checks[0];
@@ -133,8 +134,6 @@
     const glassBlend = r.glassType === "none" ? r.wallColor : blendHex(r.wallColor, r.glassColor, r.glassOpacity * 0.85);
     r.mutedColor = adjustForContrast(r.mutedColor, r.wallColor, 4.7);
     r.mutedColor = adjustForContrast(r.mutedColor, glassBlend, 4.7);
-    r.accentColor = adjustForContrast(r.accentColor, r.wallColor, 4.7);
-    r.linkColor = adjustForContrast(r.linkColor, r.wallColor, 4.7);
     if (r.nodeStyle === "color-block" && contrastRatio(onSolid(r.trimColor).sub, r.trimColor) < 4.5) {
       r.trimColor = adjustForContrast(r.trimColor, onSolid(r.trimColor).sub, 4.7);
     }
@@ -397,6 +396,9 @@
     return out.join("");
   }
 
+  // Lets the page tell which of the visitor's own boxes was clicked. Exports drop it.
+  const nodeRef = (n) => (n && n.id !== undefined ? ` data-node="${escapeHtml(n.id)}"` : "");
+
   /* ---- Helper: Render Furniture / Gallery Node Box ---- */
   function renderNodeBox(r, p, opts) {
     // opts: { x, y, w, h, kind: 'primary'|'hero'|'input'|'ext'|'opt'|'sandbox'|'store', shape?, rxOverride?, tag?, title, sub? }
@@ -451,7 +453,7 @@
     const accented = kind === "hero" || kind === "sandbox";
     const titleFill = rev ? rev.title : r.inkColor;
     const subFill = rev ? rev.sub : r.mutedColor;
-    const tagFill = rev ? rev.tag : accented ? r.accentColor : r.mutedColor;
+    const tagFill = rev ? rev.tag : accented ? (/^#/.test(fill) ? legible(r.accentColor, fill) : r.accentColor) : r.mutedColor;
     const tagStroke = rev ? rev.line : accented ? `rgba(${accRgb},0.50)` : `rgba(${inkRgb},0.28)`;
 
     // Decorative trim depending on nodeStyle
@@ -515,7 +517,7 @@
     }
 
     return `
-        <g data-layer="nodes" style="cursor:pointer">
+        <g data-layer="nodes"${nodeRef(opts)} style="cursor:pointer">
           ${outline} fill="${r.wallColor}"${fxAttr}/>
           ${outline} fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}"${dash}${sketchAttr}/>
           ${lid}${trim}
@@ -528,8 +530,8 @@
     const pts = `${cx},${cy - ryHalf} ${cx + rxHalf},${cy} ${cx},${cy + ryHalf} ${cx - rxHalf},${cy}`;
     const fxAttr = r.shadowMode !== "none" ? ` filter="url(#${p}-node-fx)"` : "";
     const sketchAttr = r.nodeStyle === "sketchy" ? ` filter="url(#${p}-sketch)"` : "";
-    const solid = isHero ? solidFace(r, "hero") : null;
-    const fill = isHero
+    const solid = solidFace(r, isHero ? "hero" : "sandbox"); // decisions take the third block colour
+    const fill = solid || isHero
       ? solid || (r.nodeStyle === "wood-core" ? `url(#${p}-wood-grain)` : r.nodeHeroFill)
       : r.nodeSurface;
     const stroke = isHero && !solid ? r.accentColor : r.inkColor;
@@ -538,7 +540,7 @@
     const bodyFont = r.titleFont === "mono" ? FONT_MONO : FONT_SANS;
 
     return `
-        <g data-layer="nodes" style="cursor:pointer">
+        <g data-layer="nodes"${nodeRef(block)} style="cursor:pointer">
           <polygon points="${pts}" fill="${r.wallColor}"${fxAttr}/>
           <polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${sketchAttr}/>
           ${block
@@ -613,7 +615,7 @@
         </g>`;
 
     const lbl = (x, y, w, text, col, bg) =>
-      `<rect x="${x}" y="${y}" width="${w}" height="12" rx="${rxSmall}" fill="${bg}"/><text x="${x + w / 2}" y="${y + 9}" fill="${col}" font-size="8" font-family="${FONT_MONO}" text-anchor="middle" letter-spacing="0.06em">${text}</text>`;
+      `<rect x="${x}" y="${y}" width="${w}" height="12" rx="${rxSmall}" fill="${bg}"/><text x="${x + w / 2}" y="${y + 9}" fill="${legible(col, bg)}" font-size="8" font-family="${FONT_MONO}" text-anchor="middle" letter-spacing="0.06em">${text}</text>`;
 
     const labels = [
       lbl(136, 256, 56, "WSS :443", r.linkColor, maskGlass),
@@ -712,7 +714,7 @@
         </g>`;
 
     const flbl = (x, y, w, text, col) =>
-      `<rect x="${x}" y="${y}" width="${w}" height="16" rx="${rxSmall}" fill="${r.wallColor}"/><text x="${x + w / 2}" y="${y + 12}" fill="${col}" font-size="12" font-weight="500" font-family="${bodyFont}" text-anchor="middle">${text}</text>`;
+      `<rect x="${x}" y="${y}" width="${w}" height="16" rx="${rxSmall}" fill="${r.wallColor}"/><text x="${x + w / 2}" y="${y + 12}" fill="${legible(col, r.wallColor)}" font-size="12" font-weight="500" font-family="${bodyFont}" text-anchor="middle">${text}</text>`;
 
     const labels = [
       flbl(324, 216, 28, "否", r.accentColor),
@@ -819,7 +821,7 @@
       return (
         `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="${wLine}"${dAttr} marker-end="url(#${p}-${marker})"/>` +
         `<rect x="${lx}" y="${y - 20}" width="${lw}" height="12" rx="${rxSmall}" fill="${maskBg}"/>` +
-        `<text x="${lx + lw / 2}" y="${y - 11}" fill="${col}" font-size="8" font-family="${FONT_MONO}" text-anchor="middle" letter-spacing="0.06em">${text}</text>`
+        `<text x="${lx + lw / 2}" y="${y - 11}" fill="${legible(col, maskBg)}" font-size="8" font-family="${FONT_MONO}" text-anchor="middle" letter-spacing="0.06em">${text}</text>`
       );
     };
 
@@ -944,7 +946,7 @@
 
     const labels = plan.edges.filter((e) => e.label).map(({ kind, label: l }) =>
       `<rect x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="${rxSmall}" fill="${inGlass(l) ? maskGlass : r.wallColor}"/>` +
-      `<text x="${l.x + l.w / 2}" y="${l.y + 13}" fill="${tone[kind][1]}" font-size="${FONT.label}" font-family="${FONT_MONO}" text-anchor="middle">${escapeHtml(l.text)}</text>`
+      `<text x="${l.x + l.w / 2}" y="${l.y + 13}" fill="${legible(tone[kind][1], inGlass(l) ? maskGlass : r.wallColor)}" font-size="${FONT.label}" font-family="${FONT_MONO}" text-anchor="middle">${escapeHtml(l.text)}</text>`
     ).join("\n        ");
 
     const kinds = { core: "hero", service: "primary", input: "input", ext: "ext", opt: "opt", sandbox: "sandbox", store: "store" };
@@ -1274,6 +1276,7 @@
   }
 
   window.DiagramEngine = {
+    adjustForContrast,
     label,
     shortLabel,
     materialEyebrow,

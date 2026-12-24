@@ -96,7 +96,7 @@ const community = readdirSync(join(ROOT, "community")).filter((f) => f.endsWith(
   if (invalid.length) problems.push(`${where}: recipe has invalid values in ${invalid.join(", ")}`);
   if (!missing.length && !invalid.length) {
     const { ok, minRatio, worst } = Engine.evaluateRecipeContrast(clean);
-    if (!ok) problems.push(`${where}: contrast ${minRatio.toFixed(1)}:1 is below 4.5:1 (${worst.fg} on ${worst.bg}); press the contrast badge in the Composer to fix it`);
+    if (!ok) problems.push(`${where}: contrast ${minRatio.toFixed(1)}:1 is below 4.5:1 (${worst.fg} on ${worst.bg}); press "Some text is hard to read" on the site to fix it`);
   }
   return { id, name, inspiration, author: author || "", recipe: clean };
 }).filter(Boolean);
@@ -166,7 +166,7 @@ function stylePage(s, i) {
     <p>${esc(s.summary)}</p>
     <p lang="en">${esc(s.en.summary)}</p>
     <nav>
-      <a class="cta" href="../#composer/mine/${s.id}">✎ 用這套畫我的圖 <span lang="en">Restyle my diagram</span></a>
+      <a class="cta" href="../#composer/mine/${s.id}">用這套畫我的圖 <span lang="en">Use this for my diagram</span></a>
       <a href="../#style/${s.id}">在圖鑑開啟 <span lang="en">Open in gallery</span></a>
       <a href="../profiles/${s.id}.md">完整規格</a>
       <a href="../profiles/${s.id}.en.md" lang="en">Full spec</a>
