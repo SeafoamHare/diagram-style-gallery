@@ -1,0 +1,457 @@
+{
+  "concrete-fluted": {
+    "inspiration": "Minimalist concrete homes × frameless museum hanging",
+    "summary": "Form-tie concrete wall with 7px vertical fluted glass and matte-black rails. Every box hangs off the wall like a gallery piece; the core node gets a double-line mat.",
+    "bestFor": "Architecture design docs, design-system showcases, polished technical decks",
+    "spec": "Base wall is plain concrete #dad9d4 with 192×120 formwork joints and six tie holes per panel; zones are vertically fluted glass between black aluminium top and bottom rails; nodes are opaque off-white or pale stone with a 1.8px bottom edge and a soft wall-lift shadow; the focal node has a walnut #85421a border with a 4px inset double-line mat.",
+    "swatches": [
+      "Concrete",
+      "Gallery white",
+      "Fluted glass",
+      "Walnut",
+      "Slate blue"
+    ]
+  },
+  "concrete-bronze": {
+    "inspiration": "Kyoto design inns × smoked tea glass and oak shelving",
+    "summary": "Plain concrete with warm smoked-tea glass partitions. Nodes are warm plaster on a 1.8px solid-oak edge: calm, warm and clearly layered.",
+    "bestFor": "Product architecture proposals, comfortable long reads, portfolios",
+    "spec": "Plain concrete #dbd9d4 wall with warm smoked-bronze glass zones and a diagonal warm sheen; nodes are opaque warm plaster #f9f7f2, the core is pale oak #f6ecdc, each with a 1.8px solid-wood bottom edge #9c6d42 and a soft wall-lift shadow.",
+    "swatches": [
+      "Concrete",
+      "Tea glass",
+      "Warm plaster",
+      "Dark oak",
+      "Oxide green"
+    ]
+  },
+  "concrete-frosted": {
+    "inspiration": "Quiet Japanese minimalism × acid-etched screens",
+    "summary": "Milky etched glass softens the concrete behind it, with matte white and pale grey objects and a low-saturation brick focal colour.",
+    "bestFor": "Clean modern technical docs, minimal product explainers, white papers",
+    "spec": "Plain concrete #d9d8d4 wall with soft milky etched-glass zones and a bright top edge; nodes are opaque matte white #ffffff or pale grey with a soft relief shadow; the focal node uses a muted terracotta #8d3c1f double-line frame.",
+    "swatches": [
+      "Concrete",
+      "Etched frost",
+      "Matte white",
+      "Terracotta",
+      "Nordic blue"
+    ]
+  },
+  "concrete-clear": {
+    "inspiration": "Point-fixed glass façades × blackened steel and stone",
+    "summary": "Low-iron clear glass lets the tie-hole concrete show through, pinned at four corners with stainless fixings, plus cool stone and hairline black steel.",
+    "bestFor": "Engineering blueprints, cloud security architecture, minimal tech showcases",
+    "spec": "Cool grey concrete #dadbd9 wall with highly transparent low-iron glass pinned by round stainless fixings at each corner; nodes are mineral white #f9fafa with thin matte-black steel lines; the focal node uses an oxide-teal #185861 double-line frame.",
+    "swatches": [
+      "Cool concrete",
+      "Clear glass",
+      "Mineral white",
+      "Oxide teal",
+      "Steel blue"
+    ]
+  },
+  "concrete-atelier": {
+    "inspiration": "A minimalist studio: Ando light × low-iron glass × hinoki",
+    "summary": "Tie-hole concrete, slanted morning light, frosted zones and a hinoki-grain core in one piece. The richest sense of space in the set.",
+    "bestFor": "Flagship system overviews, keynote visuals, brand engineering stories",
+    "spec": "Concrete #dad8d2 base with a slanted morning-light gradient; zones are low-iron frosted glass with a hint of teal; the core node uses pale straight-grain hinoki with a 4.5px solid-wood left edge #8b4b1e; objects cast a 3×4px sunlight shadow.",
+    "swatches": [
+      "Gallery grey",
+      "Pale hinoki",
+      "Oak brown",
+      "Glass teal",
+      "Charcoal"
+    ]
+  },
+  "concrete-shadow": {
+    "inspiration": "Zumthor's Therme Vals × a concrete gallery at night",
+    "summary": "Dark basalt concrete lit by one slanted beam of warm gallery light, with smoked glass, a back-lit amber-wood core and moonlit teal for remote links.",
+    "bestFor": "Dark-mode docs, dim-room presentations, developer dashboards",
+    "spec": "Dark basalt concrete #1b1d1f with recessed tie holes; one slanted warm gallery beam crosses the wall; zones are smoked glass with a faint lit top edge; the core is back-lit amber wood #e2a45c with a solid-wood light strip on its left; remote APIs use moonlight teal #7ac0cc.",
+    "swatches": [
+      "Basalt black",
+      "Dark stone",
+      "Limestone white",
+      "Warm wood gold",
+      "Moonlight teal"
+    ]
+  },
+  "concrete-light": {
+    "inspiration": "Tadao Ando's Church of the Light: slanted sun, hard shadows",
+    "summary": "Two 35° beams of warm morning light cut across plain concrete, boxes drop crisp 4×5px sun shadows, and the header carries a slit of light.",
+    "bestFor": "System diagrams that need depth and structure",
+    "spec": "Plain concrete #d9d8d3 with two slanted warm light shafts and a faint lower-right shade; nodes cast a hard 4×5px sunlight shadow; bronze #7c3c0a marks the core and shadow-rock blue #24435e marks remote paths.",
+    "swatches": [
+      "Concrete",
+      "Lit face",
+      "Warm skylight",
+      "Bronze",
+      "Shadow blue"
+    ]
+  },
+  "concrete-glass": {
+    "inspiration": "21_21 Design Sight: silver concrete and low-iron curtain wall",
+    "summary": "Cool silver concrete with icy low-iron frosted partitions, 45° reflections and a soft glass relief shadow. Clear and calm.",
+    "bestFor": "Cloud architecture, security boundaries, modern SaaS diagrams",
+    "spec": "Cool silver concrete #d6dbdc with faintly teal low-iron frosted zones, 45° reflection stripes and a 1px white highlight along the top edge; core paths use glass teal #175961.",
+    "swatches": [
+      "Silver concrete",
+      "Ice glass",
+      "Glass teal",
+      "Cold steel blue",
+      "Ink teal"
+    ]
+  },
+  "concrete-wood": {
+    "inspiration": "Kengo Kuma's timber louvres × concrete houses",
+    "summary": "Fine hinoki louvres line both sides and the header; the core decision node warms things up with pale straight grain and a dark cedar edge.",
+    "bestFor": "Human-centred projects, Japanese-style decks, friendly guided tours",
+    "spec": "Warm grey concrete #ddd9d0 with vertical timber louvres on both edges and in the header; the core node uses pale straight-grain hinoki #f4e8d4 with a 4.5px solid cedar strip #8b4b1e on its left.",
+    "swatches": [
+      "Warm concrete",
+      "Pale hinoki",
+      "Cedar brown",
+      "Moss green",
+      "Ink charcoal"
+    ]
+  },
+  "concrete-cedar": {
+    "inspiration": "Board-formed concrete × black steel and walnut",
+    "summary": "The grain of rough-sawn cedar boards printed straight into the concrete, framed by matte-black steel with dark walnut trim.",
+    "bestFor": "Low-level architecture and infrastructure where craft and weight matter",
+    "spec": "Wall #dbd8d1 with alternating 36px horizontal grey bands of board-formed cedar grain; 1.2px matte-black steel outlines, dark walnut #6d3a1c trim and a crisp 2×3px shadow.",
+    "swatches": [
+      "Cedar grey",
+      "Plaster white",
+      "Dark walnut",
+      "Black-steel blue",
+      "Matte black"
+    ]
+  },
+  "concrete": {
+    "inspiration": "Tadao Ando's bare concrete × weathering-steel red",
+    "summary": "The plainest tie-hole concrete baseline: square corners, no ornament, and weathering-steel rust to pick out the core path.",
+    "bestFor": "Very restrained technical docs; the reference for the concrete series",
+    "spec": "Plain concrete #dfdeda with 192×120 formwork joints and six tie holes, square corners (rx=0); weathering-steel rust #9e3b20 for the core and cold steel blue #2a435c for remote APIs.",
+    "swatches": [
+      "Concrete",
+      "Pale stone",
+      "Weathered rust",
+      "Cold steel blue",
+      "Dark charcoal"
+    ]
+  },
+  "blueprint": {
+    "inspiration": "Classic engineering blueprints and system white papers",
+    "summary": "Pale blue paper and steady navy lines. Highly legible, zero distraction, and the best everyday choice for design docs and READMEs.",
+    "bestFor": "System design docs, RFCs, engineering blogs, team collaboration",
+    "spec": "Pale blueprint paper #f4f7fb, navy ink #1a2744 and engineering-blue accent #1b4f9c, with modest rounded corners and orthogonal connectors.",
+    "swatches": [
+      "Blueprint paper",
+      "Pure white",
+      "Navy ink",
+      "Blueprint blue",
+      "Azurite grey"
+    ]
+  },
+  "blueprint-dark": {
+    "inspiration": "Reading a deep-sea blueprint at night",
+    "summary": "Deep navy canvas with bright sky-blue core lines. Easy on the eyes for long sessions, dark-theme docs and slides.",
+    "bestFor": "Dark-mode docs, evening presentations, monitoring runbooks",
+    "spec": "Deep navy background #1b2436, snow-white text #f4f7fb and sky-blue accent #7eb3f0, with every text at WCAG AA contrast or better.",
+    "swatches": [
+      "Deep blueprint",
+      "Navy card",
+      "Snow text",
+      "Sky light",
+      "Soft blue grey"
+    ]
+  },
+  "default": {
+    "inspiration": "Academic papers and design criticism magazines",
+    "summary": "Pale grey paper with an elegant serif title and a touch of brick orange: the calm of a well-made journal.",
+    "bestFor": "Long technical articles, white papers, architecture retrospectives",
+    "spec": "Pale grey paper #f5f5f5, large serif title, slate ink #2d3142 and brick-orange #bf4520 focal colour; remote links use steel blue #2e5aa8.",
+    "swatches": [
+      "Pale paper",
+      "Pure white",
+      "Slate ink",
+      "Brick orange",
+      "Steel blue"
+    ]
+  },
+  "default-dark": {
+    "inspiration": "A hardback edition in a late-night study",
+    "summary": "Slate-blue ground with a soft white serif title and a warm bright orange accent. Low glare, high quality.",
+    "bestFor": "Dark blogs, talk slides",
+    "spec": "Slate-blue background #2d3142, off-white #f5f5f5, bright orange accent #f08a59 and a serif title.",
+    "swatches": [
+      "Slate blue",
+      "Slate card",
+      "Off-white",
+      "Bright orange",
+      "Sky blue"
+    ]
+  },
+  "graphite": {
+    "inspiration": "Drafting graphite and oxidised copper",
+    "summary": "Warm graphite paper with steady copper and deep-bronze connectors: a crisp, restrained modern engineering look.",
+    "bestFor": "Developer-tool architecture, API specs, engineering decks",
+    "spec": "Warm graphite paper #f3f1ec, graphite ink #1c1b19 and steady copper #a2572c for emphasis.",
+    "swatches": [
+      "Warm graphite paper",
+      "Bright white",
+      "Graphite ink",
+      "Copper",
+      "Deep bronze"
+    ]
+  },
+  "graphite-dark": {
+    "inspiration": "Anodised dark aluminium with bright copper",
+    "summary": "Deep graphite ground with warm bright-copper accent lines. Technical and refined at once.",
+    "bestFor": "Developer-tool sites, dark product pages",
+    "spec": "Deep graphite background #1c1b19, warm white text #f3f1ec and warm bright-copper #e89a5c focal lines.",
+    "swatches": [
+      "Deep graphite",
+      "Graphite card",
+      "Warm white",
+      "Bright copper",
+      "Light bronze"
+    ]
+  },
+  "mono-print": {
+    "inspiration": "Laser copies and textbook plates",
+    "summary": "Pure greyscale. Line weight, dashes and fill density do all the layering, so a black-and-white printout loses nothing.",
+    "bestFor": "PDF papers, printable specs, patent figures",
+    "spec": "Fully achromatic greyscale; pure black #111111, line weight and dash patterns carry the hierarchy, so it survives black-and-white printing.",
+    "swatches": [
+      "Print paper",
+      "Pure white",
+      "Charcoal text",
+      "Pure black",
+      "Mid grey"
+    ]
+  },
+  "mono-print-dark": {
+    "inspiration": "Film negatives and high-contrast woodcuts",
+    "summary": "Near-black ground with crisp white lines and grey blocks: an uncompromising achromatic dark version.",
+    "bestFor": "Minimal dark decks, black-and-white sites",
+    "spec": "Achromatic charcoal background #1c1c1c with bright #f0f0f0 lines and a greyscale hierarchy.",
+    "swatches": [
+      "Charcoal",
+      "Dark grey card",
+      "Soft white",
+      "Bright line",
+      "Silver grey"
+    ]
+  },
+  "mondrian": {
+    "inspiration": "De Stijl: Mondrian's primary-colour grid",
+    "summary": "A 2px heavy black orthogonal grid locks in solid red, yellow and blue blocks, with a three-primary bar in the header. Maximum impact.",
+    "bestFor": "Creative talks, highly recognisable architecture posters",
+    "spec": "Warm white canvas #f6f4ec, square corners and heavy black lines #111111; solid red #c21e26, yellow #f2c900 and blue #184799 mark the key role blocks.",
+    "swatches": [
+      "Canvas white",
+      "De Stijl red",
+      "Primary yellow",
+      "Primary blue",
+      "Grid black"
+    ]
+  },
+  "constructivism": {
+    "inspiration": "1925 Soviet Constructivist posters (Rodchenko, El Lissitzky)",
+    "summary": "A heavy black banner with a red edge, red and black triangles cutting the corners, and solid red and black blocks with reversed text.",
+    "bestFor": "Technical manifestos, launch covers, diagrams people remember",
+    "spec": "Aged poster paper #efe5cf, a black top banner with a red edge, geometric triangles cutting the four corners; core and gateway are solid constructivist red #b21b16 and charcoal #141414 with reversed text.",
+    "swatches": [
+      "Aged newsprint",
+      "Constructivist red",
+      "Charcoal",
+      "Cream text",
+      "Deep taupe"
+    ]
+  },
+  "bauhaus": {
+    "inspiration": "The Bauhaus school: red circle, blue square, yellow triangle",
+    "summary": "Warm paper with the red-circle, blue-square, yellow-triangle mark, and a 5px red, blue or yellow module bar on each box. Calmer than Mondrian.",
+    "bestFor": "Modern design systems, teaching diagrams, design-engineering teams",
+    "spec": "Warm paper #f4efe2, square white boxes with a 5px solid red, blue or yellow module bar on the left; the header carries the three classic shapes.",
+    "swatches": [
+      "Dessau paper",
+      "Pure white",
+      "Bauhaus red",
+      "Bauhaus blue",
+      "Bauhaus yellow"
+    ]
+  },
+  "ukiyoe": {
+    "inspiration": "Edo woodblock prints: indigo dye and a vermilion seal",
+    "summary": "Fine washi fibres, double indigo outlines and a Ming-style serif title, signed with a vermilion rabbit seal in the top-right corner.",
+    "bestFor": "East-Asian aesthetics decks, article illustrations, brand storytelling",
+    "spec": "Fibrous washi paper #f4ebd9 with double Edo-indigo outlines #1b2a41, a large Ming-style serif title, vermilion #ae3120 focus and a square signature seal.",
+    "swatches": [
+      "Washi",
+      "Light washi",
+      "Edo indigo",
+      "Vermilion seal",
+      "Ultramarine"
+    ]
+  },
+  "risograph": {
+    "inspiration": "Indie two-ink risograph printing, slightly out of register",
+    "summary": "Dotted recycled paper printed with only cobalt and coral. Every node carries a 4px misregistered red plate.",
+    "bestFor": "Creative side projects, tech newsletters, lively architecture diagrams",
+    "spec": "Recycled paper #f7f2e7 with a fine two-colour dot grain; only cobalt #1d4499 and coral #c43326 inks are used; nodes have a 4px misregistration filter in translucent red.",
+    "swatches": [
+      "Recycled paper",
+      "Pale cream",
+      "Cobalt ink",
+      "Coral ink",
+      "Blue-grey ink"
+    ]
+  },
+  "apollo": {
+    "inspiration": "1969 Apollo flight-system manuals",
+    "summary": "A full A–D / 1–3 coordinate frame, a 40px drafting grid and a proper title block (TITLE / DWG NO / REV) along the bottom.",
+    "bestFor": "Hardcore engineering, specifications, hardware, embedded and systems work",
+    "spec": "Archive paper #f2efe4 inside an A–D / 1–3 coordinate frame, a fine 40px drafting grid and an engineering title block at the bottom; NASA orange #b83f0b and flight blue #1b4d78 mark key channels.",
+    "swatches": [
+      "Archive paper",
+      "Drawing white",
+      "Ink black",
+      "Aerospace orange",
+      "Flight blue"
+    ]
+  },
+  "braun": {
+    "inspiration": "Dieter Rams' 1960s Braun products",
+    "summary": "A matte aluminium body, precise dial ticks along the top, and the signature orange-red, green and black buttons in the corner.",
+    "bestFor": "Software architecture where functional clarity and precision matter most",
+    "spec": "Anodised aluminium grey #e8e7e2 with precise tick marks along the top and a red, green and black three-button mark; button orange #b83614 marks the focus and instrument green #205c40 marks remote links.",
+    "swatches": [
+      "Aluminium",
+      "Matte white",
+      "Braun black",
+      "Button orange",
+      "Instrument green"
+    ]
+  },
+  "swiss": {
+    "inspiration": "Vignelli's New York subway map and Swiss typography",
+    "summary": "A heavy 5px top bar, bold track lines, and reversed black and red station pills. Fast to scan and strictly ordered.",
+    "bestFor": "Multi-node data flows, microservice topologies, operations overviews",
+    "spec": "Bright off-white #f5f5f3 with a 5px black top bar, reversed station-pill tags and bold 2.2px route arrows in signal red #c22020 and subway blue #184f94.",
+    "swatches": [
+      "Off-white",
+      "Pure white",
+      "Track black",
+      "Signal red",
+      "Subway blue"
+    ]
+  },
+  "crt": {
+    "inspiration": "A lab oscilloscope with a P31 green phosphor tube",
+    "summary": "A rounded screen bezel, a 48px graticule and fine scan lines, all in monospace, with bright phosphor green and amber triggers.",
+    "bestFor": "Security, monitoring, low-level systems, retro developer talks",
+    "spec": "Dark green screen #0a130e with a 48px graticule and horizontal scan lines; monospace throughout; P31 phosphor green #86f5ac with amber #f2b83e focus.",
+    "swatches": [
+      "Phosphor black",
+      "Deep green screen",
+      "P31 green",
+      "Trigger amber",
+      "Cyan line"
+    ]
+  },
+  "matcha": {
+    "inspiration": "Kyoto tea rooms × warm handmade paper",
+    "summary": "Soft cream paper with deep matcha and pine-green connectors: a warm, natural style that stays easy to read.",
+    "bestFor": "Knowledge bases, personal notes, relaxed technical reads",
+    "spec": "Cream paper #f6f4ec, dark pine text #232d25, matcha green #2f6b3e focus and pine-teal #2a614f connectors.",
+    "swatches": [
+      "Cream paper",
+      "Pure white",
+      "Dark pine",
+      "Matcha green",
+      "Pine teal"
+    ]
+  },
+  "indigo-amber": {
+    "inspiration": "A midnight indigo sky with amber light",
+    "summary": "Deep midnight indigo with an amber-gold core path and clear-sky blue remote links. Elegant and technical.",
+    "bestFor": "AI product sites, keynotes, dark technical docs",
+    "spec": "Midnight indigo background #141b2d, moon-white text #eef1f8, amber gold #e5a93c core path and clear-sky blue #7aa2e3 remote links.",
+    "swatches": [
+      "Midnight indigo",
+      "Indigo card",
+      "Moon white",
+      "Amber gold",
+      "Clear-sky blue"
+    ]
+  },
+  "explore": {
+    "inspiration": "Interactive technical tours with a built-in inspector",
+    "summary": "Click any component to open its notes, real source paths and security boundary. Good for onboarding.",
+    "bestFor": "Onboarding, interactive architecture docs, live demos",
+    "spec": "A static SVG with a small vanilla-JS click inspector: select a node to expand its description and highlight the paths connected to it.",
+    "swatches": [
+      "Pale paper",
+      "Pure white",
+      "Slate ink",
+      "Brick orange",
+      "Link blue"
+    ]
+  },
+  "motion": {
+    "inspiration": "Step-by-step animated flows and sequences",
+    "summary": "Moving dashes and progressive highlights (with reduced-motion support) make data flow and ordering obvious at a glance.",
+    "bestFor": "Live presentations, teaching async sequences, animated product pages",
+    "spec": "Pure-CSS path flow and staged reveal animation, with play and pause and a prefers-reduced-motion fallback.",
+    "swatches": [
+      "Pale paper",
+      "Pure white",
+      "Slate ink",
+      "Flow orange",
+      "Link blue"
+    ]
+  },
+  "sketchy": {
+    "inspiration": "Excalidraw and team whiteboard sketches",
+    "summary": "An SVG feTurbulence displacement filter gives tidy geometry a natural hand-drawn wobble. Friendly and informal.",
+    "bestFor": "Brainstorms, early architecture discussions, relaxed tutorials",
+    "spec": "Hand-drawn strokes from SVG feTurbulence plus feDisplacementMap, applied to shapes only so text stays sharp.",
+    "swatches": [
+      "Whiteboard grey",
+      "Pure white",
+      "Slate ink",
+      "Orange-red pen",
+      "Blue pen"
+    ]
+  },
+  "terminal": {
+    "inspiration": "Modern CLI and TUI windows",
+    "summary": "A dark terminal window frame with monospace type and a single bright orange accent. A natural match for command-line tools.",
+    "bestFor": "CLI tool READMEs, posts for terminal people",
+    "spec": "A macOS/Linux terminal window frame, dark ink background #141414, monospace throughout and one bright orange #ff5a36 accent.",
+    "swatches": [
+      "Terminal black",
+      "Title-bar grey",
+      "Bright text",
+      "Bright orange",
+      "Signal grey"
+    ]
+  },
+  "full-dotted": {
+    "inspiration": "A full-bleed dot-grid engineering notebook",
+    "summary": "A dot grid fills the viewport behind a centred, thinly framed diagram card. Works well in full-width pages.",
+    "bestFor": "Full-screen slides, standalone project pages, workshop notes",
+    "spec": "A full-bleed CSS dot grid carries a floating white-framed diagram card, keeping generous margins and print compatibility.",
+    "swatches": [
+      "Dot-grid ground",
+      "Card white",
+      "Slate ink",
+      "Brick orange",
+      "Link blue"
+    ]
+  }
+}
