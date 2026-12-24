@@ -111,11 +111,42 @@ test("common class names, hexagons and cross or circle ends keep their meaning",
   assert.equal(g.ignored, 2);
 });
 
+test("plain steps work without knowing Mermaid", () => {
+  const read = (src) => {
+    const g = ok(src);
+    const name = (id) => node(g, id).lines.join("/");
+    return g.edges.map((e) => `${name(e.from)}>${name(e.to)}${e.label ? `:${e.label}` : ""}`).join(" ") || g.nodes.map((n) => n.lines[0]).join(" ");
+  };
+  const chain = "下單>查庫存 查庫存>出貨";
+  for (const src of [
+    "下單 -> 查庫存 -> 出貨", "下單 → 查庫存 → 出貨", "下單 －－＞ 查庫存 => 出貨", "下單 > 查庫存 > 出貨",
+    "下單\n查庫存\n出貨", "- 下單\n- 查庫存\n- 出貨", "1. 下單\n2. 查庫存\n3. 出貨", "下單，查庫存，出貨",
+    "flowchart LR\n下單 -> 查庫存 -> 出貨", "［下單］ --> ［查庫存］ --> ［出貨］", "flowchart LR\n［下單］ --> ［查庫存］ --> ［出貨］",
+  ]) assert.equal(read(src), chain, src);
+  assert.equal(read("下單，查庫存，有貨就出貨，否則通知客戶"), "下單>查庫存 查庫存>有貨就出貨 查庫存>否則通知客戶");
+  assert.equal(read("有貨？ -> 出貨: 有\n有貨？ -> 通知客戶：沒有"), "有貨？>出貨:有 有貨？>通知客戶:沒有");
+  assert.equal(node(ok("下單 -> 有貨？"), "有貨？").shape, "diamond");
+  assert.equal(read("Check stock > Ship to R&D"), "Check stock>Ship to R&D");
+  assert.equal(read("hello"), "hello");
+});
+
+test("a pasted chat answer is reduced to its diagram, with the right line numbers", () => {
+  const chat = (code) => `好的，這是流程圖：\n\n\`\`\`mermaid\n${code}\n\`\`\`\n\n希望有幫助！`;
+  assert.deepEqual(edgeList(ok(chat("flowchart TD\nA --> B"))), ["A>B"]);
+  assert.deepEqual(edgeList(ok("如下：\nflowchart LR\nA --> B")), ["A>B"]);
+  assert.deepEqual(parse(chat("flowchart TD\nA[oops --> B")).error.line, 5);
+  assert.equal(parse(chat("sequenceDiagram\nA->>B: hi")).error.code, "unsupported");
+});
+
+test("no text is dropped from names with brackets, and labels keep their arrows", () => {
+  const g = ok("flowchart LR\n出貨(黑貓) --> B[x -> y]\ndb(Postgres) --> B");
+  assert.deepEqual(g.nodes.map((n) => n.lines[0]), ["出貨(黑貓)", "x -> y", "Postgres"]);
+});
+
 test("errors name the line and the reason", () => {
   const fail = (src) => { const r = parse(src); assert.equal(r.ok, false, src); return [r.error.line, r.error.code]; };
   assert.deepEqual(fail(""), [1, "empty"]);
   assert.deepEqual(fail("sequenceDiagram\nA->>B: hi"), [1, "unsupported"]);
-  assert.deepEqual(fail("hello"), [1, "header"]);
   assert.deepEqual(fail("graph TD\nA-->B\nA-->[oops"), [3, "syntax"]);
   assert.deepEqual(fail("graph TD\nA[no close-->B"), [2, "unclosed"]);
   assert.deepEqual(fail("graph TD\nA-->"), [2, "dangling"]);

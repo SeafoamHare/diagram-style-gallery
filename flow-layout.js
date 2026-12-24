@@ -132,37 +132,147 @@
     return out;
   }
 
+  /* ---- Forgiving input ----
+     People paste a whole chat answer, type `A -> B`, use full-width punctuation, or just list steps. */
+  const HEADER = /^\s*(?:flowchart(?:-elk)?|graph)\b/;
+
+  // Keeps only the diagram out of a longer text. `skipped` keeps line numbers in errors right.
+  function extractDiagram(source) {
+    const lines = source.replace(/\r\n?/g, "\n").split("\n");
+    const fences = lines.flatMap((l, i) => (/^\s*```/.test(l) ? [i] : []));
+    for (let k = 0; k < fences.length; k += 2) {
+      const body = lines.slice(fences[k] + 1, fences[k + 1]);
+      if (/```\s*mermaid/i.test(lines[fences[k]]) || body.some((l) => HEADER.test(l))) return { text: body.join("\n"), skipped: fences[k] + 1 };
+    }
+    const head = lines.findIndex((l) => HEADER.test(l) && !/[，。：,:]/.test(l));
+    if (head > 0 && lines[0].trim() !== "---" && lines.slice(0, head).some((l) => l.trim() && !/^\s*%%/.test(l))) {
+      return { text: lines.slice(head).join("\n"), skipped: head };
+    }
+    return { text: lines.join("\n"), skipped: 0 };
+  }
+
+  // Full-width punctuation and one-dash arrows, left alone inside quotes, brackets and |labels|.
+  const WIDE_MARKS = { "［": "[", "］": "]", "｛": "{", "｝": "}", "｜": "|", "（": "(", "）": ")" };
+  function normalizeMarks(text) {
+    let out = "";
+    let depth = 0;
+    let quoted = false;
+    let piped = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = WIDE_MARKS[text[i]] && !quoted ? WIDE_MARKS[text[i]] : text[i];
+      if (ch === '"') quoted = !quoted;
+      else if (!quoted && ch === "|") piped = !piped;
+      else if (!quoted && "[({".includes(ch)) depth++;
+      else if (!quoted && "])}".includes(ch)) depth = Math.max(0, depth - 1);
+      if (!quoted && !piped && depth === 0) {
+        const arrow = text.slice(i).match(/^(?:[-－—–]+[>＞]|[→⟶➔➜➝])/);
+        if (arrow && !/[-.=<]$/.test(out)) { out += arrow[0].length > 2 && /^-+>$/.test(arrow[0]) ? arrow[0] : "-->"; i += arrow[0].length - 1; continue; }
+      }
+      out += ch;
+    }
+    return out;
+  }
+
+  const STEP_ARROW = /\s*(<?[-－—–]+[>＞]+|<?[-－]\.+[-－][>＞]|<?[=＝]+[>＞]|[→⟶➔➜➝⇒]|\s[>＞](?=\s))\s*/;
+  const OTHERWISE = /^(?:否則|不然|若否|反之|otherwise\b|else\b)/i;
+
+  // Plain steps, one per line or joined by arrows. The text itself is the name, so repeating it links back.
+  function parseSteps(statementsOf, direction) {
+    const nodes = new Map();
+    const edges = [];
+    const touch = (label) => {
+      const lines = cleanLabel(label);
+      const key = lines.join("\n");
+      if (!key) return null;
+      if (!nodes.has(key)) {
+        const asks = /[?？]$/.test(key);
+        nodes.set(key, { id: key, lines, shape: asks ? "diamond" : "box", role: "service", explicitRole: false, cluster: null });
+      }
+      return key;
+    };
+    const link = (from, to, label, kind, line) => {
+      if (from && to) edges.push({ from, to, kind, label: label || "", head: "arrow", tail: "", line });
+    };
+    let longest = 0;
+    let previous = null;
+    let before = null;
+    for (const { text, line } of statementsOf) {
+      const bare = text.replace(/^(?:[-*•·・]|\d+[.)、．]|[（(]\d+[)）]|第.{1,3}步[:：]?|step\s*\d+[:.]?)\s*/i, "");
+      const parts = bare.split(STEP_ARROW);
+      if (parts.length > 1) {
+        // `A -> B: yes` names the link, as in PlantUML and D2.
+        const named = parts[parts.length - 1].match(/^(.+?)\s*(?:：\s*|:\s+)(.+)$/);
+        if (named) parts[parts.length - 1] = named[1];
+        let from = touch(parts[0]);
+        for (let i = 2; i < parts.length; i += 2) {
+          const to = touch(parts[i]);
+          const mark = parts[i - 1];
+          const kind = mark.includes(".") ? "dashed" : /[=＝]{2}/.test(mark) ? "thick" : "solid";
+          link(from, to, named && i === parts.length - 1 ? named[2] : "", kind, line);
+          if (to) { before = from; from = to; }
+        }
+        previous = null; // the next plain line starts a chain of its own
+        longest = Math.max(longest, (parts.length + 1) / 2);
+        continue;
+      }
+      for (const step of bare.split(/[，。；;、]|,\s/)) {
+        const to = touch(step.trim());
+        if (!to) continue;
+        const branch = OTHERWISE.test(to) && before;
+        link(branch ? before : previous, to, "", "solid", line);
+        if (!branch) before = previous;
+        previous = to;
+      }
+      longest = Math.max(longest, nodes.size);
+    }
+    // The step everything starts from gets the rounded start shape people expect.
+    for (const n of nodes.values()) {
+      if (n.shape === "box" && !edges.some((e) => e.to === n.id) && edges.some((e) => e.from === n.id)) Object.assign(n, { shape: "pill", role: "input" });
+    }
+    return { title: "", direction: direction || (longest > 6 ? "TD" : "LR"), nodes: [...nodes.values()], clusters: [], edges, ignored: 0, nested: false, steps: true };
+  }
+
   function parse(source) {
     try {
-      return { ok: true, graph: parseGraph(String(source)) };
+      return { ok: true, graph: finish(parseGraph(String(source))) };
     } catch (err) {
       if (err instanceof ParseError) return { ok: false, error: { line: err.line, code: err.code, detail: err.detail } };
       throw err;
     }
   }
 
-  function parseGraph(source) {
+  function parseGraph(raw) {
     let title = "";
-    let lineOffset = 0;
+    const extracted = extractDiagram(raw);
+    let source = extracted.text;
+    let lineOffset = extracted.skipped;
     const front = source.match(/^\s*(?:```\w*\s*\n)?---\s*\n([\s\S]*?)\n---\s*\n/);
     if (front) {
       const t = front[1].match(/^\s*title:\s*(.+)$/m);
       if (t) title = t[1].trim().replace(/^["']|["']$/g, "");
-      lineOffset = front[0].split("\n").length - 1;
+      lineOffset += front[0].split("\n").length - 1;
       source = source.slice(front[0].length);
     }
 
-    const statements = splitStatements(source).map((s) => ({ ...s, line: s.line + lineOffset }));
-    if (!statements.length) throw new ParseError(1, "empty");
+    const typed = splitStatements(source).map((s) => ({ ...s, line: s.line + lineOffset }));
+    if (!typed.length) throw new ParseError(1, "empty");
+    const statements = typed.map((s) => ({ ...s, text: normalizeMarks(s.text) }));
 
     const first = statements[0];
     const other = first.text.match(OTHER_DIAGRAM);
     if (other) throw new ParseError(first.line, "unsupported", other[1]);
     const head = first.text.match(/^(?:flowchart(?:-elk)?|graph)\b\s*(TB|TD|BT|LR|RL)?\s*(.*)$/);
-    if (!head) throw new ParseError(first.line, "header", first.text.slice(0, 40));
-    const direction = head[1] === "TB" || !head[1] ? "TD" : head[1];
-    if (head[2]) first.text = head[2];
-    else statements.shift();
+    const direction = !head ? null : head[1] === "TB" || !head[1] ? "TD" : head[1];
+    if (head) {
+      if (head[2]) typed[0] = { ...first, text: (first.text = head[2]) };
+      else { statements.shift(); typed.shift(); }
+    }
+    // Brackets, |labels| and keywords mean Mermaid. Anything else reads as plain steps.
+    const mermaid = statements.some((s) => /[[{|]|^(?:subgraph|end|class|classDef|style|linkStyle)\b|:::|\s&\s|--[^->\s]|--\s+\S.*--|~~~/.test(s.text));
+    if (!mermaid && (!head || statements.some((s) => !/[-=.]{2,}/.test(s.text) || /[-=.]>\s*[^\s>-]+\s+[^\s<=.-]/.test(s.text)))) {
+      if (!typed.length) throw new ParseError(first.line, "empty");
+      return { ...parseSteps(typed, direction), title };
+    }
 
     const nodes = new Map();
     const clusters = [];
@@ -190,10 +300,12 @@
     };
 
     const parseNode = (st, text) => {
-      const m = text.match(ID);
+      // 「[下單] --> [出貨]」 has no ids: the text names the box.
+      const nameless = text.match(/^(?=\[([^[\]()/\\]+)\])/);
+      const m = nameless ? [nameless[1].trim()] : text.match(ID);
       if (!m) throw new ParseError(st.line, "syntax", text.slice(0, 40) || st.text.slice(0, 40));
       const id = m[0];
-      let rest = text.slice(id.length);
+      let rest = text.slice(nameless ? 0 : id.length);
       const asCluster = clusters.find((c) => c.id === id);
       const node = asCluster ? null : touchNode(id);
 
@@ -221,8 +333,11 @@
           }
           if (end < 0) throw new ParseError(st.line, "unclosed", (id + rest).slice(0, 40));
           if (node) {
-            const lines = cleanLabel(body.slice(0, end));
+            // In 「出貨(黑貓)」 the brackets are part of the name; Mermaid would keep only the inside.
+            const spoken = open === "(" && !quoted && WIDE.test(id);
+            const lines = cleanLabel(spoken ? `${id}(${body.slice(0, end)})` : body.slice(0, end));
             node.lines = lines.length ? lines : [id];
+            if (spoken) { rest = body.slice(end + closer.length); return { ref: { node: id }, rest }; }
             node.shape = shape;
             if (!node.explicitRole) node.role = role;
           }
@@ -328,32 +443,41 @@
       .map((e) => ({ ...e, from: resolve(e.from), to: resolve(e.to) }))
       .filter((e) => e.from !== null && e.to !== null);
 
-    if (!nodeList.length) throw new ParseError(first.line, "empty");
-    if (nodeList.length > MAX_NODES) throw new ParseError(first.line, "toobig", `${nodeList.length} / ${MAX_NODES}`);
-    if (flatEdges.length > MAX_EDGES) throw new ParseError(first.line, "toobig", `${flatEdges.length} / ${MAX_EDGES}`);
-
-    // Unless the author picked a focal node, the best-connected one without a role becomes it.
-    if (!nodeList.some((n) => n.explicitRole && n.role === "core")) {
-      const degree = new Map(nodeList.map((n) => [n.id, 0]));
-      for (const e of flatEdges) {
-        degree.set(e.from, degree.get(e.from) + 1);
-        degree.set(e.to, degree.get(e.to) + 1);
-      }
-      const top = nodeList
-        .filter((n) => !n.explicitRole && (n.shape === "box" || n.shape === "round"))
-        .reduce((best, n) => (!best || degree.get(n.id) > degree.get(best.id) ? n : best), null);
-      if (top && degree.get(top.id) >= 3) top.role = "core";
-    }
-
     return {
       title,
-      direction,
+      direction: direction || "LR",
       nodes: nodeList,
       clusters: clusters.filter((c) => c.parent === null && nodeList.some((n) => n.cluster === c.index)),
       edges: flatEdges,
       ignored,
       nested: clusters.some((c) => c.parent !== null),
     };
+  }
+
+  // True when the text is a diagram on its own, so pasting it should replace what was there.
+  const isWholeDiagram = (text) => /```\s*mermaid/i.test(text) || text.split("\n").some((l) => HEADER.test(l) && !/[，。：,:]/.test(l));
+
+  function finish(graph) {
+    const { nodes, edges } = graph;
+    if (!nodes.length) throw new ParseError(1, "empty");
+    if (nodes.length > MAX_NODES) throw new ParseError(1, "toobig", `${nodes.length} / ${MAX_NODES}`);
+    if (edges.length > MAX_EDGES) throw new ParseError(1, "toobig", `${edges.length} / ${MAX_EDGES}`);
+
+    // Unless the author picked a focal node, the best-connected one without a role becomes it.
+    if (!nodes.some((n) => n.explicitRole && n.role === "core")) {
+      const degree = new Map(nodes.map((n) => [n.id, 0]));
+      for (const e of edges) {
+        degree.set(e.from, degree.get(e.from) + 1);
+        degree.set(e.to, degree.get(e.to) + 1);
+      }
+      const busiest = (shapes) => nodes
+        .filter((n) => !n.explicitRole && shapes.includes(n.shape) && degree.get(n.id) >= 3)
+        .reduce((best, n) => (!best || degree.get(n.id) > degree.get(best.id) ? n : best), null);
+      const top = busiest(["box", "round"]) || busiest(["diamond"]);
+      if (top) top.role = "core";
+    }
+
+    return graph;
   }
 
   /* ========================================================================
@@ -857,5 +981,5 @@
     };
   }
 
-  globalThis.FlowLayout = { parse, layout, wrapText, FONT, LINE, ROLES, CYL_RY, HEX_INSET };
+  globalThis.FlowLayout = { parse, layout, isWholeDiagram, wrapText, FONT, LINE, ROLES, CYL_RY, HEX_INSET };
 })();
