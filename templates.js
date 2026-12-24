@@ -14,6 +14,13 @@
     "&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;600;700" +
     "&family=Noto+Serif+TC:wght@400;600&display=swap";
 
+  /* ---- HTML Escaping (text nodes and quoted attributes) ---- */
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
   /* ---- Color & WCAG Math ---- */
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
@@ -899,7 +906,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${customTitle || meta.title}</title>
+  <title>${escapeHtml(customTitle || meta.title)}</title>
   <link href="${GOOGLE_FONTS_LINK}" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -952,7 +959,7 @@
 <body>
   <div class="frame">
     ${hbar.html}
-    <p class="eyebrow">${meta.eyebrow} · ${tag}</p>
+    <p class="eyebrow">${meta.eyebrow} · ${escapeHtml(tag)}</p>
     <h1>${meta.title}</h1>
     <div class="diagram-container">
       ${svg}
@@ -963,7 +970,7 @@
 `;
   }
 
-  /* ---- Build Dynamic Traditional Chinese Prompt from 5-layer Recipe ---- */
+  /* ---- Recipe Fields: Labels & Validation ---- */
   const LABELS = {
     wallTexture: { none: "素面純紙", pcone: "P-cone 模板清水模（192×120 分割縫＋六孔拉桿孔）", cedar: "水平杉板紋板模清水模", grid: "40px 工程製圖格線", dots: "20px 點陣工作紙", washi: "纖維紋理和紙", crt: "CRT 示波器刻度格線與掃描線" },
     lightMode: { none: "無額外光束", skylight: "單道斜射晨光柱（光之教堂風）", "dual-beam": "雙束 35° 斜射天光", "gallery-cone": "藝廊斜射頂光" },
@@ -974,6 +981,51 @@
     titleFont: { sans: "現代無襯線（Geist / Noto Sans TC）", serif: "編輯部襯線（Instrument Serif / Noto Serif TC）", mono: "工程等寬（Geist Mono）" },
   };
 
+  const oneOf = (options) => (v) => (typeof v === "string" && options.includes(v) ? v : undefined);
+  const inRange = (lo, hi) => (v) => (typeof v === "number" && Number.isFinite(v) ? clamp(v, lo, hi) : undefined);
+  const hexColor = (v) => {
+    if (typeof v !== "string" || !/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)) return undefined;
+    return rgbToHex(...hexToRgb(v));
+  };
+
+  // Each parser returns a normalized value, or undefined when the input is invalid.
+  const RECIPE_FIELDS = {
+    wallTexture: oneOf(Object.keys(LABELS.wallTexture)),
+    lightMode: oneOf(Object.keys(LABELS.lightMode)),
+    shadowMode: oneOf(Object.keys(LABELS.shadowMode)),
+    glassType: oneOf(Object.keys(LABELS.glassType)),
+    glassHardware: oneOf(Object.keys(LABELS.glassHardware)),
+    nodeStyle: oneOf(Object.keys(LABELS.nodeStyle)),
+    titleFont: oneOf(Object.keys(LABELS.titleFont)),
+    headerBar: oneOf(["none", "rule", "fluted", "bronze", "triad", "light-slit", "wood", "clear"]),
+    wallIntensity: inRange(0.02, 0.35),
+    lightOpacity: inRange(0.04, 0.55),
+    shadowStrength: inRange(0.04, 0.45),
+    glassOpacity: inRange(0.08, 0.92),
+    nodeRadius: inRange(0, 24),
+    strokeWeight: inRange(0.5, 4),
+    eyebrowTag: (v) => (typeof v === "string" ? v.slice(0, 80) : undefined),
+  };
+  for (const key of [
+    "wallColor", "lightColor", "glassColor", "glassBorderColor", "nodeSurface", "nodeSecondary",
+    "nodeHeroFill", "trimColor", "inkColor", "mutedColor", "accentColor", "linkColor",
+  ]) RECIPE_FIELDS[key] = hexColor;
+
+  // Recipes from JSON import or localStorage end up in innerHTML and exported files, so only known,
+  // validated fields are copied over `base`. Unknown keys are dropped; bad values are listed in `invalid`.
+  function sanitizeRecipe(raw, base) {
+    const recipe = { ...base };
+    const invalid = [];
+    for (const [key, parse] of Object.entries(RECIPE_FIELDS)) {
+      if (!Object.hasOwn(raw, key)) continue;
+      const value = parse(raw[key]);
+      if (value === undefined) invalid.push(key);
+      else recipe[key] = value;
+    }
+    return { recipe, invalid };
+  }
+
+  /* ---- Build Dynamic Traditional Chinese Prompt from 5-layer Recipe ---- */
   function buildPromptFromRecipe(r, name) {
     const title = name || "自訂建築材質風格";
     return [
@@ -993,6 +1045,8 @@
     FONT_SANS,
     FONT_SERIF,
     FONT_MONO,
+    escapeHtml,
+    sanitizeRecipe,
     hexToRgb,
     blendHex,
     contrastRatio,

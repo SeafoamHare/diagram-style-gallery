@@ -8,6 +8,7 @@
     return;
   }
 
+  const { escapeHtml } = E;
   const STORAGE_FAV = "dsg_favorites_v1";
   const STORAGE_THEME = "dsg_theme_v1";
   const MATERIAL_CHIPS = ["清水模", "玻璃", "木作", "光影", "家具掛飾", "印刷", "互動"];
@@ -220,7 +221,7 @@
 
       const stageMedia = s.isUserCustom
         ? `<div class="custom-svg-thumb" style="background:${s.recipe.wallColor}">${E.renderDiagramSVG(diag, s.recipe, `card-${s.id}`)}</div>`
-        : `<img src="${s.thumbs[diag]}" alt="${s.name} - ${DATA.diagramLabels[diag]}" loading="lazy" />`;
+        : `<img src="${s.thumbs[diag]}" alt="${escapeHtml(s.name)} - ${DATA.diagramLabels[diag]}" loading="lazy" />`;
 
       const swatches = s.swatches.map((w) =>
         `<button class="swatch" style="background:${w.hex}" title="${w.name} ${w.hex}（點擊複製）" data-copy-hex="${w.hex}" data-copy-name="${w.name}"></button>`
@@ -250,7 +251,7 @@
           <div class="card-body">
             <div class="card-title-row">
               <div>
-                <h2 class="card-title" data-open-id="${s.id}" data-open-diag="${diag}">${s.name}</h2>
+                <h2 class="card-title" data-open-id="${s.id}" data-open-diag="${diag}">${escapeHtml(s.name)}</h2>
                 <div class="card-en">${s.enName}</div>
               </div>
               ${s.isUserCustom ? `<button class="btn btn-sm btn-ghost" data-del-custom="${s.id}" title="刪除此自訂風格">刪除</button>` : ""}
@@ -329,7 +330,7 @@
     chips.innerHTML = state.compareIds.map((id) => {
       const s = getStyle(id);
       if (!s) return "";
-      return `<span class="dock-chip">${s.name} <button data-remove-cmp="${id}" aria-label="移除">×</button></span>`;
+      return `<span class="dock-chip">${escapeHtml(s.name)} <button data-remove-cmp="${id}" aria-label="移除">×</button></span>`;
     }).join("");
 
     goBtn.disabled = state.compareIds.length < 2;
@@ -398,11 +399,11 @@
     const wrap = document.getElementById("inspectorStageWrap");
     if (s.isUserCustom) {
       const blobHtml = E.buildStandaloneHTML(diag, s.recipe, s.name);
-      wrap.innerHTML = `<iframe srcdoc="${escapeAttr(blobHtml)}" title="${s.name}"></iframe>`;
+      wrap.innerHTML = `<iframe srcdoc="${escapeHtml(blobHtml)}" title="${escapeHtml(s.name)}"></iframe>`;
     } else if (state.inspectorView === "iframe") {
-      wrap.innerHTML = `<iframe src="${s.files[diag]}" title="${s.name} ${DATA.diagramLabels[diag]}"></iframe>`;
+      wrap.innerHTML = `<iframe src="${s.files[diag]}" title="${escapeHtml(s.name)} ${DATA.diagramLabels[diag]}"></iframe>`;
     } else {
-      wrap.innerHTML = `<img class="preview-hi" src="${s.thumbs[diag]}" alt="${s.name}" />`;
+      wrap.innerHTML = `<img class="preview-hi" src="${s.thumbs[diag]}" alt="${escapeHtml(s.name)}" />`;
     }
 
     const isCmp = state.compareIds.includes(s.id);
@@ -509,17 +510,17 @@
         const diag = resolveDiagram(s, state.compareDiagram);
         let content;
         if (s.isUserCustom) {
-          content = `<iframe srcdoc="${escapeAttr(E.buildStandaloneHTML(diag, s.recipe, s.name))}" title="${s.name}"></iframe>`;
+          content = `<iframe srcdoc="${escapeHtml(E.buildStandaloneHTML(diag, s.recipe, s.name))}" title="${escapeHtml(s.name)}"></iframe>`;
         } else {
           content = state.compareRender === "iframe"
-            ? `<iframe src="${s.files[diag]}" title="${s.name}"></iframe>`
-            : `<img src="${s.thumbs[diag]}" alt="${s.name}" />`;
+            ? `<iframe src="${s.files[diag]}" title="${escapeHtml(s.name)}"></iframe>`
+            : `<img src="${s.thumbs[diag]}" alt="${escapeHtml(s.name)}" />`;
         }
         const note = diag !== state.compareDiagram ? `（無此圖，顯示${DATA.diagramLabels[diag]}）` : "";
         return `
           <div class="compare-cell">
             <div class="compare-cell-head">
-              <span>${s.name} <span style="font-weight:400;color:var(--soft);font-size:0.76rem">${note}</span></span>
+              <span>${escapeHtml(s.name)} <span style="font-weight:400;color:var(--soft);font-size:0.76rem">${note}</span></span>
               <div style="display:flex;gap:0.35rem">
                 <button class="btn btn-sm" data-remix="${s.id}">✦ 微調</button>
                 <button class="btn btn-sm" data-copy-prompt="${s.id}">Prompt</button>
@@ -539,7 +540,7 @@
 
     const opts = (selId) => state.compareIds.map((id) => {
       const s = getStyle(id);
-      return `<option value="${id}" ${id === selId ? "selected" : ""}>${s.name}</option>`;
+      return `<option value="${id}" ${id === selId ? "selected" : ""}>${escapeHtml(s.name)}</option>`;
     }).join("");
 
     body.innerHTML = `
@@ -550,15 +551,15 @@
           <span>右側：</span><select id="selSplitRight">${opts(rightS.id)}</select>
         </div>
         <div class="split-stage" id="splitStage">
-          <img src="${rightS.thumbs[rightDiag]}" alt="${rightS.name}" />
+          <img src="${rightS.thumbs[rightDiag]}" alt="${escapeHtml(rightS.name)}" />
           <div class="split-top" id="splitTop" style="clip-path:inset(0 ${100 - state.splitPct}% 0 0)">
-            <img src="${leftS.thumbs[leftDiag]}" alt="${leftS.name}" />
+            <img src="${leftS.thumbs[leftDiag]}" alt="${escapeHtml(leftS.name)}" />
           </div>
           <div class="split-handle" id="splitHandle" style="left:${state.splitPct}%">
             <div class="split-knob">⇄</div>
           </div>
-          <span class="split-label left">${leftS.name}</span>
-          <span class="split-label right">${rightS.name}</span>
+          <span class="split-label left">${escapeHtml(leftS.name)}</span>
+          <span class="split-label right">${escapeHtml(rightS.name)}</span>
         </div>
       </div>`;
 
@@ -581,14 +582,6 @@
     stage.onpointerdown = (e) => { dragging = true; stage.setPointerCapture(e.pointerId); moveAt(e.clientX); };
     stage.onpointermove = (e) => { if (dragging) moveAt(e.clientX); };
     stage.onpointerup = () => { dragging = false; };
-  }
-
-  function escapeHtml(str) {
-    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  }
-
-  function escapeAttr(str) {
-    return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   }
 
   /* ---- Global Events ---- */
