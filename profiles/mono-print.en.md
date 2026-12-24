@@ -23,13 +23,30 @@ Fully achromatic greyscale; pure black #111111, line weight and dash patterns ca
 | Pure black | `#111111` |
 | Mid grey | `#4a4a4a` |
 
+Extra text shades: `#5c5c5c`
+
+## Page skeleton
+
+Fonts: https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap
+
+A small uppercase caption (class "eyebrow") sits above the title. The specimen reads "ARCHITECTURE · 2F7FE32 · MONO-PRINT"
+
 ```css
 :root {
   --color-paper: #f7f7f4;
   --color-ink: #2b2b2b;
   --color-muted: #4a4a4a;
   --color-accent: #111111;
+  --font-sans: 'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif TC', serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
 }
+body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+.frame { max-width: 1200px; width: 100%; min-width: 0; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; color: var(--color-ink); margin-bottom: 1.5rem; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 960px; display: block; }
 ```
 
 ## Layout
@@ -41,15 +58,17 @@ Fully achromatic greyscale; pure black #111111, line weight and dash patterns ca
 
 ## Nodes
 
-| Role | Size | Fill | Outline | Radius | Dash | Filter |
-| --- | --- | --- | --- | --- | --- | --- |
-| Focal node (exactly one) | 200×96 | `rgba(17,17,17,0.08)` | `#111111` 1.2px | 6px |  |  |
-| Service | 200×72 | `#ffffff` | `#2b2b2b` 1px | 6px |  |  |
-| User or input | 152×72 | `rgba(74,74,74,0.10)` | `#5c5c5c` 1px | 6px |  |  |
-| External system | 216×64 | `rgba(26,26,26,0.03)` | `rgba(26,26,26,0.30)` 1px | 6px |  |  |
-| Optional component | 216×64 | `rgba(26,26,26,0.02)` | `rgba(26,26,26,0.20)` 1px | 6px | `4,3` |  |
-| Isolated / sandboxed | 216×80 | `rgba(17,17,17,0.05)` | `rgba(17,17,17,0.50)` 1.2px | 6px | `4,4` |  |
-| Data store | 216×64 | `rgba(26,26,26,0.05)` | `#4a4a4a` 1px | 6px |  |  |
+| Role | Size | Fill | Outline | Radius | Dash | Filter | Tag | Title / subtitle y |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Focal node (exactly one) | 200×96 | `rgba(17,17,17,0.08)` | `#111111` 1.2px | 6px |  |  | CORE | 48 / 68 |
+| Service | 200×72 | `#ffffff` | `#2b2b2b` 1px | 6px |  |  | GATEWAY | 40 / 56 |
+| User or input | 152×72 | `rgba(74,74,74,0.10)` | `#5c5c5c` 1px | 6px |  |  | CLI / TUI | 40 / 56 |
+| External system | 216×64 | `rgba(26,26,26,0.03)` | `rgba(26,26,26,0.30)` 1px | 6px |  |  | EXT | 36 / 52 |
+| Optional component | 216×64 | `rgba(26,26,26,0.02)` | `rgba(26,26,26,0.20)` 1px | 6px | `4,3` |  | OPT | 36 / 52 |
+| Isolated / sandboxed | 216×80 | `rgba(17,17,17,0.05)` | `rgba(17,17,17,0.50)` 1.2px | 6px | `4,4` |  | SANDBOX | 44 / 60 |
+| Data store | 216×64 | `rgba(26,26,26,0.05)` | `#4a4a4a` 1px | 6px |  |  | STORE | 36 / 52 |
+
+y is measured from the node's top edge; text is centred. The tag sits 8px inside the top-left corner and is 12px high. Widths may follow the content, but keep one width per column.
 
 ## Connectors
 
@@ -60,6 +79,8 @@ Fully achromatic greyscale; pure black #111111, line weight and dash patterns ca
 | `#111111` | 1.4px |  | 3× |
 | `#4a4a4a` | 1.2px |  | 2× |
 
+The legend at the end shows what each colour means. Use the marker whose colour matches the line.
+
 ## Type
 
 - Page title: var(--font-serif); clamp(1.5rem, 2.4vw + 0.75rem, 2rem); weight 400; letter-spacing -0.02em
@@ -67,8 +88,8 @@ Fully achromatic greyscale; pure black #111111, line weight and dash patterns ca
 
 | Family | Size | Weight | Spacing | Colours | Used for |
 | --- | --- | --- | --- | --- | --- |
-| sans | 12px | 600 |  | `#2b2b2b` | hare chat / tui, Envoy Gateway, RPC 與驗證閘道 |
-| sans | 12px | 500 |  | `#4a4a4a` | 核心決策, 隔離沙箱, 內部服務 |
+| sans | 12px | 600 |  | `#2b2b2b` | hare chat / tui, Envoy Gateway, RPC & Auth Gateway |
+| sans | 12px | 500 |  | `#4a4a4a` | Core, Sandbox, Service |
 | mono | 9px | 400 |  | `#4a4a4a` | cli/ · tui/ · rpc, TLS :443 · IP list, core/ · protocol/ · WsGate |
 | mono | 8px | 400 | 0.06em | `#111111` `#5c5c5c` `#4a4a4a` | WSS :443, TCP :7437, WS :7438 |
 | mono | 7px | 400 | 0.14em | `#5c5c5c` `#2b2b2b` `#111111` `#4a4a4a` | CLIENT & INGRESS, HARE-CORE POD, CLI / TUI |
@@ -91,11 +112,15 @@ Small Latin text is 7–9px, which suits full-width display. If the drawing will
 </defs>
 ```
 
-## Backdrop and zone
+## Backdrop, zone and zone label
+
+A zone is larger than its content: 12px left and right, 40px above (including the label), at least 28px below.
 
 ```svg
 <rect width="100%" height="100%" fill="#f7f7f4"/>
 <rect x="40" y="92" width="176" height="332" rx="8" fill="rgba(26,26,26,0.02)" stroke="rgba(26,26,26,0.10)" stroke-width="0.8"/>
+<rect x="80" y="96" width="96" height="12" rx="2" fill="#f7f7f4"/>
+<text x="128" y="105" fill="#5c5c5c" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">CLIENT &amp; INGRESS</text>
 ```
 
 ## Excerpt: a service node, the core link and the focal node
@@ -109,12 +134,35 @@ Small Latin text is 7–9px, which suits full-width display. If the drawing will
 <rect x="332" y="132" width="200" height="72" rx="6" fill="#ffffff" stroke="#2b2b2b" stroke-width="1"/>
 <rect x="340" y="140" width="44" height="12" rx="2" fill="transparent" stroke="rgba(26,26,26,0.40)" stroke-width="0.8"/>
 <text x="362" y="149" fill="#2b2b2b" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">GATEWAY</text>
-<text x="432" y="172" fill="#2b2b2b" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">RPC 與驗證閘道</text>
+<text x="432" y="172" fill="#2b2b2b" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">RPC &amp; Auth Gateway</text>
 <text x="432" y="188" fill="#4a4a4a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">core/ · protocol/ · WsGate</text>
 <rect x="332" y="268" width="200" height="96" rx="6" fill="#f7f7f4"/>
 <rect x="332" y="268" width="200" height="96" rx="6" fill="rgba(17,17,17,0.08)" stroke="#111111" stroke-width="1.2"/>
 <rect x="340" y="276" width="32" height="12" rx="2" fill="transparent" stroke="rgba(17,17,17,0.50)" stroke-width="0.8"/>
 <text x="356" y="285" fill="#111111" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
-<text x="432" y="316" fill="#2b2b2b" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">Agent 與權限引擎</text>
+<text x="432" y="316" fill="#2b2b2b" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">Agent &amp; Policy Engine</text>
 <text x="432" y="336" fill="#4a4a4a" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">agent/ · policy · sandbox/mgr</text>
+```
+
+## Legend
+
+```svg
+<line x1="40" y1="524" x2="920" y2="524" stroke="rgba(26,26,26,0.12)" stroke-width="0.8"/>
+<text x="40" y="540" fill="#4a4a4a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="40" y="556" width="16" height="12" rx="2" fill="rgba(17,17,17,0.08)" stroke="#111111" stroke-width="1"/>
+<text x="64" y="566" fill="#4a4a4a" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">Core</text>
+<rect x="136" y="556" width="16" height="12" rx="2" fill="rgba(17,17,17,0.05)" stroke="rgba(17,17,17,0.50)" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="160" y="566" fill="#4a4a4a" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">Sandbox</text>
+<rect x="232" y="556" width="16" height="12" rx="2" fill="#ffffff" stroke="#2b2b2b" stroke-width="1"/>
+<text x="256" y="566" fill="#4a4a4a" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">Service</text>
+<rect x="328" y="556" width="16" height="12" rx="2" fill="rgba(26,26,26,0.05)" stroke="#4a4a4a" stroke-width="1"/>
+<text x="352" y="566" fill="#4a4a4a" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">Store</text>
+<rect x="404" y="556" width="16" height="12" rx="2" fill="rgba(26,26,26,0.03)" stroke="rgba(26,26,26,0.30)" stroke-width="1"/>
+<text x="428" y="566" fill="#4a4a4a" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">External</text>
+<line x1="504" y1="562" x2="532" y2="562" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<text x="540" y="566" fill="#4a4a4a" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">Main / remote</text>
+<line x1="652" y1="562" x2="680" y2="562" stroke="#4a4a4a" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="688" y="566" fill="#4a4a4a" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">Internal</text>
+<line x1="764" y1="562" x2="792" y2="562" stroke="#4a4a4a" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+<text x="800" y="566" fill="#4a4a4a" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">Local / opt.</text>
 ```

@@ -23,13 +23,19 @@ export function readSpecimen(html) {
   const defs = (svg.match(/<defs>[\s\S]*?<\/defs>/) || [""])[0];
   const viewBox = (svg.match(/viewBox="([^"]+)"/) || [, "0 0 960 600"])[1];
 
+  const texts = [...drawn.matchAll(/<text\b([^>]*)>([^<]*)</g)].map((m) => ({ ...attrs(m[1]), text: m[2].trim() }));
   const rects = [...drawn.matchAll(/<rect\b[^>]*>/g)].map((m) => attrs(m[0]));
   const nodes = [];
   for (const [role, x, y, zh, en] of ROLES) {
     const here = rects.filter((r) => Number(r.x) === x && Number(r.y) === y && Number(r.width) > 100);
     const face = here.filter((r) => r.stroke && r.stroke !== "none").at(-1) || here.at(-1);
     if (!face) continue;
+    // Where each line of text sits, measured down from the node's top edge.
+    const inside = texts.filter((t) => Number(t.x) > x && Number(t.x) < x + Number(face.width) && Number(t.y) > y && Number(t.y) < y + Number(face.height));
+    const lineAt = (small, large) => inside.filter((t) => Number(t["font-size"]) >= small && Number(t["font-size"]) <= large).map((t) => Number(t.y) - y);
     nodes.push({
+      tag: (inside.find((t) => Number(t["font-size"]) <= 7.5) || {}).text || "",
+      textAt: [...lineAt(11, 20).slice(0, 1), ...lineAt(8, 10.5).slice(-1)].join(" / "),
       role, zh, en, w: face.width, h: face.height, rx: face.rx || "0", fill: face.fill, stroke: face.stroke || "none",
       width: face["stroke-width"] || "1", dash: face["stroke-dasharray"] || "", filter: (here.find((r) => r.filter) || {}).filter || "",
     });
@@ -58,7 +64,9 @@ export function readSpecimen(html) {
   const elements = [...drawn.replace(/<svg[^>]*>|<\/svg>|<title[\s\S]*?<\/title>|<desc[\s\S]*?<\/desc>/g, "").matchAll(/<text\b[\s\S]*?<\/text>|<[a-z][^>]*\/>|<g\b[^>]*>|<\/g>/g)].map((m) => m[0].replace(/\s+/g, " "));
   const firstZone = elements.findIndex((e) => e.startsWith("<rect") && Number(attrs(e).x) === 40 && Number(attrs(e).y) === 92);
   const backdrop = firstZone > 0 ? elements.slice(0, firstZone).filter((e) => !/^<\/?g/.test(e)) : [];
-  const zone = firstZone >= 0 ? elements[firstZone] : "";
+  const zone = firstZone >= 0 ? elements.slice(firstZone, firstZone + 3).filter((e) => /^<(rect|text)/.test(e)) : [];
+  const legendAt = elements.findIndex((e) => />LEGEND/.test(e));
+  const legend = legendAt > 0 ? elements.slice(legendAt - 1).filter((e) => /^<(rect|text|line|path|polygon)/.test(e)) : [];
   const within = (e) => {
     const a = attrs(e);
     const num = (v) => (v === undefined ? NaN : Number(v));
@@ -77,7 +85,14 @@ export function readSpecimen(html) {
       return cls && new RegExp(`class="[^"]*\\b${cls}\\b`).test(body);
     }));
 
+  const rule = (sel) => (css.match(new RegExp(`(?:^|\\n)\\s*${sel.replace(".", "\\.")}\\s*\\{[^}]*\\}`)) || [""])[0].trim().replace(/\s+/g, " ");
+  const page = ["body", ".frame", ".eyebrow", "h1", ".diagram-container", "svg"].map(rule).filter(Boolean);
+  const fonts = (html.match(/https:\/\/fonts\.googleapis\.com\/css2[^"]*/) || [""])[0].replace(/&amp;/g, "&");
+  const eyebrow = (html.match(/class="eyebrow"[^>]*>([^<]*)</) || [, ""])[1].trim();
+  const vars = [...css.matchAll(/(--font-[\w-]+):\s*([^;]+);/g)].map((m) => `${m[1]}: ${m[2].trim()};`);
+
   return {
+    page, fonts, eyebrow, vars, legend,
     viewBox, defs, nodes, connectors: [...connectors.values()].sort((a, b) => b.count - a.count),
     type: [...type.values()].map((t) => ({ ...t, fills: [...t.fills] })).sort((a, b) => Number(b.size) - Number(a.size)),
     title: { font: prop(h1, "font-family"), size: prop(h1, "font-size"), weight: prop(h1, "font-weight"), spacing: prop(h1, "letter-spacing") },
@@ -132,7 +147,13 @@ export function specMarkdown(s, lang, site) {
 
   out.push(`## ${T("色彩", "Colour")}`, "", row(T("名稱", "Name"), "Hex"), row("---", "---"));
   s.swatches.forEach((w, i) => out.push(row(en ? s.en.swatches[i] : w.name, code(w.hex))));
-  out.push("", "```css", ":root {", ...Object.entries(s.cssVars).map(([k, v]) => `  ${k}: ${v};`), "}", "```", "");
+  const listed = new Set(s.swatches.map((w) => w.hex.toLowerCase()));
+  const shades = [...new Set(sp.type.flatMap((t) => t.fills).filter((c) => /^#/.test(c) && !listed.has(c.toLowerCase())))];
+  if (shades.length) out.push("", `${T("文字另外用到的深淺", "Extra text shades")}: ${shades.map(code).join(" ")}`);
+  out.push("", `## ${T("頁面骨架", "Page skeleton")}`, "");
+  if (sp.fonts) out.push(`${T("字型", "Fonts")}: ${sp.fonts}`, "");
+  if (sp.eyebrow) out.push(`${T("標題上方有一行大寫小標（class \"eyebrow\"），標本寫的是", "A small uppercase caption (class \"eyebrow\") sits above the title. The specimen reads")} "${sp.eyebrow}"`, "");
+  out.push("```css", ":root {", ...Object.entries(s.cssVars).map(([k, v]) => `  ${k}: ${v};`), ...sp.vars.map((v) => `  ${v}`), "}", ...sp.page, "```", "");
 
   out.push(`## ${T("版面", "Layout")}`, "");
   out.push(`- ${T("畫布", "Canvas")}: \`viewBox="${sp.viewBox}"\`${T("，外圍留白 40px，座標對齊 4px 網格", ", 40px outer margin, coordinates on a 4px grid")}`);
@@ -142,14 +163,14 @@ export function specMarkdown(s, lang, site) {
 
   if (sp.nodes.length) {
     out.push(`## ${T("節點", "Nodes")}`, "");
-    out.push(row(T("角色", "Role"), T("尺寸", "Size"), T("填色", "Fill"), T("外框", "Outline"), T("圓角", "Radius"), T("虛線", "Dash"), T("濾鏡", "Filter")), row("---", "---", "---", "---", "---", "---", "---"));
-    for (const n of sp.nodes) out.push(row(en ? n.en : n.zh, `${n.w}×${n.h}`, code(n.fill), `${code(n.stroke)} ${n.width}px`, `${n.rx}px`, code(n.dash), code(n.filter)));
-    out.push("");
+    out.push(row(T("角色", "Role"), T("尺寸", "Size"), T("填色", "Fill"), T("外框", "Outline"), T("圓角", "Radius"), T("虛線", "Dash"), T("濾鏡", "Filter"), T("角標", "Tag"), T("主字／副標的 y", "Title / subtitle y")), row(...Array(9).fill("---")));
+    for (const n of sp.nodes) out.push(row(en ? n.en : n.zh, `${n.w}×${n.h}`, code(n.fill), `${code(n.stroke)} ${n.width}px`, `${n.rx}px`, code(n.dash), code(n.filter), n.tag, n.textAt));
+    out.push("", T("y 從節點上緣量起，文字水平置中。角標在節點內左上 8px 處，高 12px。寬度可依內容調整，同一欄保持一致。", "y is measured from the node's top edge; text is centred. The tag sits 8px inside the top-left corner and is 12px high. Widths may follow the content, but keep one width per column."), "");
   }
   if (sp.connectors.length) {
     out.push(`## ${T("連線", "Connectors")}`, "", row(T("顏色", "Colour"), T("線寬", "Width"), T("虛線", "Dash"), T("標本中的數量", "Used")), row("---", "---", "---", "---"));
     for (const c of sp.connectors) out.push(row(code(c.stroke), `${c.width}px`, code(c.dash), `${c.count}×`));
-    out.push("");
+    out.push("", T("各顏色代表什麼，見文末圖例。箭頭用與線同色的 marker。", "The legend at the end shows what each colour means. Use the marker whose colour matches the line."), "");
   }
   out.push(`## ${T("字體", "Type")}`, "");
   out.push(`- ${T("頁面標題", "Page title")}: ${sp.title.font || "—"}${sp.title.size ? `; ${sp.title.size}` : ""}${sp.title.weight ? `; weight ${sp.title.weight}` : ""}${sp.title.spacing ? `; letter-spacing ${sp.title.spacing}` : ""}`);
@@ -164,11 +185,14 @@ export function specMarkdown(s, lang, site) {
     out.push(`## ${T("圖框外的裝飾（CSS）", "Page furniture around the drawing (CSS)")}`, "", "```css", ...sp.furniture.map(([sel, body]) => `${sel} { ${body} }`), "```", "");
   }
   if (sp.defs) out.push(`## ${T("可直接貼用的 SVG 定義", "Paste-ready SVG defs")}`, "", "```svg", sp.defs.replace(/^ {8}/gm, ""), "```", "");
-  if (sp.backdrop.length || sp.zone) {
-    out.push(`## ${T("底牆與分區", "Backdrop and zone")}`, "", "```svg", ...sp.backdrop.slice(0, 60), sp.zone, "```", "");
+  if (sp.backdrop.length || sp.zone.length) {
+    out.push(`## ${T("底牆、分區與分區標籤", "Backdrop, zone and zone label")}`, "", T("分區框比內容大：左右各 12px、上方 40px（含標籤）、下方至少 28px。", "A zone is larger than its content: 12px left and right, 40px above (including the label), at least 28px below."), "", "```svg", ...sp.backdrop.slice(0, 60), ...sp.zone, "```", "");
   }
   if (sp.excerpt.length) {
     out.push(`## ${T("節錄：一般節點、核心連線與主焦點", "Excerpt: a service node, the core link and the focal node")}`, "", "```svg", ...sp.excerpt, "```", "");
+  }
+  if (sp.legend.length) {
+    out.push(`## ${T("圖例", "Legend")}`, "", "```svg", ...sp.legend, "```", "");
   }
   if (sp.interactive) out.push(T("> 這套風格的重點是互動行為，請直接參考官方標本的原始碼。", "> The point of this style is its interaction. Read the specimen source for the script."), "");
   return `${out.join("\n").trimEnd()}\n`;

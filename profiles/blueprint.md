@@ -23,13 +23,29 @@
 | 藍圖藍 | `#1b4f9c` |
 | 石青灰 | `#3d4f72` |
 
+文字另外用到的深淺: `#4a6285`
+
+## 頁面骨架
+
+字型: https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap
+
+標題上方有一行大寫小標（class "eyebrow"），標本寫的是 "ARCHITECTURE · 2F7FE32 · BLUEPRINT"
+
 ```css
 :root {
   --color-paper: #f4f7fb;
   --color-ink: #1a2744;
   --color-muted: #3d4f72;
   --color-accent: #1b4f9c;
+  --font-sans: 'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
 }
+body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+.frame { max-width: 1200px; width: 100%; min-width: 0; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+h1 { font-family: var(--font-sans); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; color: var(--color-ink); margin-bottom: 1.5rem; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 960px; display: block; }
 ```
 
 ## 版面
@@ -41,15 +57,17 @@
 
 ## 節點
 
-| 角色 | 尺寸 | 填色 | 外框 | 圓角 | 虛線 | 濾鏡 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 主焦點（全圖唯一） | 200×96 | `rgba(27,79,156,0.08)` | `#1b4f9c` 1.2px | 6px |  |  |
-| 一般服務 | 200×72 | `#ffffff` | `#1a2744` 1px | 6px |  |  |
-| 使用者／輸入端 | 152×72 | `rgba(61,79,114,0.10)` | `#4a6285` 1px | 6px |  |  |
-| 外部系統 | 216×64 | `rgba(26,39,68,0.03)` | `rgba(26,39,68,0.30)` 1px | 6px |  |  |
-| 選用元件 | 216×64 | `rgba(26,39,68,0.02)` | `rgba(26,39,68,0.20)` 1px | 6px | `4,3` |  |
-| 隔離沙箱 | 216×80 | `rgba(27,79,156,0.05)` | `rgba(27,79,156,0.50)` 1.2px | 6px | `4,4` |  |
-| 儲存 | 216×64 | `rgba(26,39,68,0.05)` | `#3d4f72` 1px | 6px |  |  |
+| 角色 | 尺寸 | 填色 | 外框 | 圓角 | 虛線 | 濾鏡 | 角標 | 主字／副標的 y |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 主焦點（全圖唯一） | 200×96 | `rgba(27,79,156,0.08)` | `#1b4f9c` 1.2px | 6px |  |  | CORE | 48 / 68 |
+| 一般服務 | 200×72 | `#ffffff` | `#1a2744` 1px | 6px |  |  | GATEWAY | 40 / 56 |
+| 使用者／輸入端 | 152×72 | `rgba(61,79,114,0.10)` | `#4a6285` 1px | 6px |  |  | CLI / TUI | 40 / 56 |
+| 外部系統 | 216×64 | `rgba(26,39,68,0.03)` | `rgba(26,39,68,0.30)` 1px | 6px |  |  | EXT | 36 / 52 |
+| 選用元件 | 216×64 | `rgba(26,39,68,0.02)` | `rgba(26,39,68,0.20)` 1px | 6px | `4,3` |  | OPT | 36 / 52 |
+| 隔離沙箱 | 216×80 | `rgba(27,79,156,0.05)` | `rgba(27,79,156,0.50)` 1.2px | 6px | `4,4` |  | SANDBOX | 44 / 60 |
+| 儲存 | 216×64 | `rgba(26,39,68,0.05)` | `#3d4f72` 1px | 6px |  |  | STORE | 36 / 52 |
+
+y 從節點上緣量起，文字水平置中。角標在節點內左上 8px 處，高 12px。寬度可依內容調整，同一欄保持一致。
 
 ## 連線
 
@@ -59,6 +77,8 @@
 | `#1b4f9c` | 1.2px |  | 3× |
 | `#1b4f9c` | 1.4px |  | 3× |
 | `#3d4f72` | 1.2px |  | 2× |
+
+各顏色代表什麼，見文末圖例。箭頭用與線同色的 marker。
 
 ## 字體
 
@@ -91,11 +111,15 @@
 </defs>
 ```
 
-## 底牆與分區
+## 底牆、分區與分區標籤
+
+分區框比內容大：左右各 12px、上方 40px（含標籤）、下方至少 28px。
 
 ```svg
 <rect width="100%" height="100%" fill="#f4f7fb"/>
 <rect x="40" y="92" width="176" height="332" rx="8" fill="rgba(26,39,68,0.02)" stroke="rgba(26,39,68,0.10)" stroke-width="0.8"/>
+<rect x="80" y="96" width="96" height="12" rx="2" fill="#f4f7fb"/>
+<text x="128" y="105" fill="#4a6285" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">CLIENT &amp; INGRESS</text>
 ```
 
 ## 節錄：一般節點、核心連線與主焦點
@@ -117,4 +141,27 @@
 <text x="356" y="285" fill="#1b4f9c" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
 <text x="432" y="316" fill="#1a2744" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">Agent 與權限引擎</text>
 <text x="432" y="336" fill="#3d4f72" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">agent/ · policy · sandbox/mgr</text>
+```
+
+## 圖例
+
+```svg
+<line x1="40" y1="524" x2="920" y2="524" stroke="rgba(26,39,68,0.12)" stroke-width="0.8"/>
+<text x="40" y="540" fill="#3d4f72" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="40" y="556" width="16" height="12" rx="2" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="1"/>
+<text x="64" y="566" fill="#3d4f72" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">核心決策</text>
+<rect x="136" y="556" width="16" height="12" rx="2" fill="rgba(27,79,156,0.05)" stroke="rgba(27,79,156,0.50)" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="160" y="566" fill="#3d4f72" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">隔離沙箱</text>
+<rect x="232" y="556" width="16" height="12" rx="2" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="256" y="566" fill="#3d4f72" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">內部服務</text>
+<rect x="328" y="556" width="16" height="12" rx="2" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="352" y="566" fill="#3d4f72" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">儲存</text>
+<rect x="404" y="556" width="16" height="12" rx="2" fill="rgba(26,39,68,0.03)" stroke="rgba(26,39,68,0.30)" stroke-width="1"/>
+<text x="428" y="566" fill="#3d4f72" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">外部系統</text>
+<line x1="504" y1="562" x2="532" y2="562" stroke="#1b4f9c" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<text x="540" y="566" fill="#3d4f72" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">主要／遠端通道</text>
+<line x1="652" y1="562" x2="680" y2="562" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="688" y="566" fill="#3d4f72" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">內部寫入</text>
+<line x1="764" y1="562" x2="792" y2="562" stroke="#3d4f72" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+<text x="800" y="566" fill="#3d4f72" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">本機／選用</text>
 ```

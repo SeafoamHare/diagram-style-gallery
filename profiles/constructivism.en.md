@@ -23,13 +23,29 @@ Aged poster paper #efe5cf, a black top banner with a red edge, geometric triangl
 | Cream text | `#f7f1e1` |
 | Deep taupe | `#3f3a32` |
 
+Extra text shades: `#d6cab0` `#544d41`
+
+## Page skeleton
+
+Fonts: https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&display=swap
+
+A small uppercase caption (class "eyebrow") sits above the title. The specimen reads "ARCHITECTURE · 2F7FE32 · SOVIET CONSTRUCTIVISM · 1925"
+
 ```css
 :root {
   --color-paper: #efe5cf;
   --color-ink: #141414;
   --color-muted: #3f3a32;
   --color-accent: #b21b16;
+  --font-sans: 'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
 }
+body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+.frame { max-width: 1200px; width: 100%; min-width: 0; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+h1 { font-family: 'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif; font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: var(--color-ink); margin-bottom: 1.5rem; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 100%; min-width: 960px; display: block; }
 ```
 
 ## Layout
@@ -41,15 +57,17 @@ Aged poster paper #efe5cf, a black top banner with a red edge, geometric triangl
 
 ## Nodes
 
-| Role | Size | Fill | Outline | Radius | Dash | Filter |
-| --- | --- | --- | --- | --- | --- | --- |
-| Focal node (exactly one) | 200×96 | `#b21b16` | `#141414` 2px | 0px |  |  |
-| Service | 200×72 | `#141414` | `#141414` 1.8px | 0px |  |  |
-| User or input | 152×72 | `rgba(63,58,50,0.10)` | `#544d41` 1.8px | 0px |  |  |
-| External system | 216×64 | `rgba(20,20,20,0.03)` | `rgba(20,20,20,0.30)` 1.8px | 0px |  |  |
-| Optional component | 216×64 | `rgba(20,20,20,0.02)` | `rgba(20,20,20,0.20)` 1.8px | 0px | `4,3` |  |
-| Isolated / sandboxed | 216×80 | `rgba(178,27,22,0.05)` | `rgba(178,27,22,0.50)` 2px | 0px | `4,4` |  |
-| Data store | 216×64 | `rgba(20,20,20,0.05)` | `#3f3a32` 1.8px | 0px |  |  |
+| Role | Size | Fill | Outline | Radius | Dash | Filter | Tag | Title / subtitle y |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Focal node (exactly one) | 200×96 | `#b21b16` | `#141414` 2px | 0px |  |  | CORE | 48 / 68 |
+| Service | 200×72 | `#141414` | `#141414` 1.8px | 0px |  |  | GATEWAY | 40 / 56 |
+| User or input | 152×72 | `rgba(63,58,50,0.10)` | `#544d41` 1.8px | 0px |  |  | CLI / TUI | 40 / 56 |
+| External system | 216×64 | `rgba(20,20,20,0.03)` | `rgba(20,20,20,0.30)` 1.8px | 0px |  |  | EXT | 36 / 52 |
+| Optional component | 216×64 | `rgba(20,20,20,0.02)` | `rgba(20,20,20,0.20)` 1.8px | 0px | `4,3` |  | OPT | 36 / 52 |
+| Isolated / sandboxed | 216×80 | `rgba(178,27,22,0.05)` | `rgba(178,27,22,0.50)` 2px | 0px | `4,4` |  | SANDBOX | 44 / 60 |
+| Data store | 216×64 | `rgba(20,20,20,0.05)` | `#3f3a32` 1.8px | 0px |  |  | STORE | 36 / 52 |
+
+y is measured from the node's top edge; text is centred. The tag sits 8px inside the top-left corner and is 12px high. Widths may follow the content, but keep one width per column.
 
 ## Connectors
 
@@ -60,6 +78,8 @@ Aged poster paper #efe5cf, a black top banner with a red edge, geometric triangl
 | `#b21b16` | 2.4px |  | 3× |
 | `#3f3a32` | 2px |  | 2× |
 
+The legend at the end shows what each colour means. Use the marker whose colour matches the line.
+
 ## Type
 
 - Page title: 'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif; clamp(1.5rem, 2.4vw + 0.75rem, 2rem); weight 700; letter-spacing -0.02em
@@ -67,8 +87,8 @@ Aged poster paper #efe5cf, a black top banner with a red edge, geometric triangl
 
 | Family | Size | Weight | Spacing | Colours | Used for |
 | --- | --- | --- | --- | --- | --- |
-| sans | 12px | 600 |  | `#141414` `#f7f1e1` | hare chat / tui, Envoy Gateway, RPC 與驗證閘道 |
-| sans | 12px | 500 |  | `#3f3a32` | 核心決策, 隔離沙箱, 內部服務 |
+| sans | 12px | 600 |  | `#141414` `#f7f1e1` | hare chat / tui, Envoy Gateway, RPC & Auth Gateway |
+| sans | 12px | 500 |  | `#3f3a32` | Core, Sandbox, Service |
 | mono | 9px | 400 |  | `#3f3a32` `#d6cab0` `#efe5cf` | cli/ · tui/ · rpc, TLS :443 · IP list, core/ · protocol/ · WsGate |
 | mono | 8px | 400 | 0.06em | `#141414` `#544d41` `#b21b16` `#3f3a32` | WSS :443, TCP :7437, WS :7438 |
 | mono | 7px | 400 | 0.14em | `#544d41` `#efe5cf` `#f7f1e1` `#b21b16` `#3f3a32` | CLIENT & INGRESS, HARE-CORE POD, CLI / TUI |
@@ -100,13 +120,17 @@ Small Latin text is 7–9px, which suits full-width display. If the drawing will
 </defs>
 ```
 
-## Backdrop and zone
+## Backdrop, zone and zone label
+
+A zone is larger than its content: 12px left and right, 40px above (including the label), at least 28px below.
 
 ```svg
 <rect width="100%" height="100%" fill="#efe5cf"/>
 <polygon points="960,0 916,0 960,44" fill="#b21b16"/>
 <polygon points="0,600 0,564 36,600" fill="#141414"/>
 <rect x="40" y="92" width="176" height="332" rx="0" fill="rgba(20,20,20,0.02)" stroke="rgba(20,20,20,0.10)" stroke-width="0.8"/>
+<rect x="80" y="96" width="96" height="12" rx="0" fill="#efe5cf"/>
+<text x="128" y="105" fill="#544d41" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">CLIENT &amp; INGRESS</text>
 ```
 
 ## Excerpt: a service node, the core link and the focal node
@@ -120,12 +144,35 @@ Small Latin text is 7–9px, which suits full-width display. If the drawing will
 <rect x="332" y="132" width="200" height="72" rx="0" fill="#141414" stroke="#141414" stroke-width="1.8"/>
 <rect x="340" y="140" width="44" height="12" rx="0" fill="transparent" stroke="#efe5cf" stroke-width="0.8"/>
 <text x="362" y="149" fill="#efe5cf" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">GATEWAY</text>
-<text x="432" y="172" fill="#f7f1e1" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">RPC 與驗證閘道</text>
+<text x="432" y="172" fill="#f7f1e1" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">RPC &amp; Auth Gateway</text>
 <text x="432" y="188" fill="#d6cab0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">core/ · protocol/ · WsGate</text>
 <rect x="332" y="268" width="200" height="96" rx="0" fill="#efe5cf"/>
 <rect x="332" y="268" width="200" height="96" rx="0" fill="#b21b16" stroke="#141414" stroke-width="2"/>
 <rect x="340" y="276" width="32" height="12" rx="0" fill="transparent" stroke="#f7f1e1" stroke-width="0.8"/>
 <text x="356" y="285" fill="#f7f1e1" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
-<text x="432" y="316" fill="#f7f1e1" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">Agent 與權限引擎</text>
+<text x="432" y="316" fill="#f7f1e1" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">Agent &amp; Policy Engine</text>
 <text x="432" y="336" fill="#efe5cf" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">agent/ · policy · sandbox/mgr</text>
+```
+
+## Legend
+
+```svg
+<line x1="40" y1="524" x2="920" y2="524" stroke="rgba(20,20,20,0.12)" stroke-width="0.8"/>
+<text x="40" y="540" fill="#3f3a32" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="40" y="556" width="16" height="12" rx="0" fill="#b21b16" stroke="#141414" stroke-width="1.8"/>
+<text x="64" y="566" fill="#3f3a32" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">Core</text>
+<rect x="136" y="556" width="16" height="12" rx="0" fill="rgba(178,27,22,0.05)" stroke="rgba(178,27,22,0.50)" stroke-width="1.8" stroke-dasharray="3,2"/>
+<text x="160" y="566" fill="#3f3a32" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">Sandbox</text>
+<rect x="232" y="556" width="16" height="12" rx="0" fill="#f7f1e1" stroke="#141414" stroke-width="1.8"/>
+<text x="256" y="566" fill="#3f3a32" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">Service</text>
+<rect x="328" y="556" width="16" height="12" rx="0" fill="rgba(20,20,20,0.05)" stroke="#3f3a32" stroke-width="1.8"/>
+<text x="352" y="566" fill="#3f3a32" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">Store</text>
+<rect x="404" y="556" width="16" height="12" rx="0" fill="rgba(20,20,20,0.03)" stroke="rgba(20,20,20,0.30)" stroke-width="1.8"/>
+<text x="428" y="566" fill="#3f3a32" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">External</text>
+<line x1="504" y1="562" x2="532" y2="562" stroke="#b21b16" stroke-width="2.4" marker-end="url(#arrow-accent)"/>
+<text x="540" y="566" fill="#3f3a32" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">Main / remote</text>
+<line x1="652" y1="562" x2="680" y2="562" stroke="#3f3a32" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="688" y="566" fill="#3f3a32" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">Internal</text>
+<line x1="764" y1="562" x2="792" y2="562" stroke="#3f3a32" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+<text x="800" y="566" fill="#3f3a32" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">Local / opt.</text>
 ```

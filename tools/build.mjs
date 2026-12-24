@@ -24,6 +24,8 @@ const outputs = new Map();
 
 /* ---- The browser engine doubles as the recipe validator ---- */
 globalThis.window = globalThis;
+globalThis.I18N = { lang: "en" }; // translateDiagram() turns specimens into English
+globalThis.DIAGRAM_TEXT_EN = json("i18n/diagram-text.en.json");
 await import("../flow-layout.js");
 await import("../templates.js");
 const Engine = globalThis.DiagramEngine;
@@ -49,17 +51,18 @@ const styles = catalog.styles.map((s) => {
   for (const key of ["name", "enName", "mode", "inspiration", "summary", "tags", "swatches", "cssVars", "prompt"]) {
     if (JSON.stringify(profile[key]) !== JSON.stringify(s[key])) problems.push(`${s.profilePath}: "${key}" differs from catalog.json`);
   }
-  const specimen = readSpecimen(read(s.files[s.diagrams[0]]));
+  const html = read(s.files[s.diagrams[0]]);
+  const specimen = { zh: readSpecimen(html), en: readSpecimen(Engine.translateDiagram(html)) };
   const enPrompt = [
     `Draw this diagram in the “${s.enName}” style. Output one self-contained SVG (or HTML with inline SVG).`,
     `- Character: ${en.inspiration}`,
     `- Palette: ${s.swatches.map((w, i) => `${en.swatches[i]} ${w.hex}`).join(" / ")}`,
     `- Craft: ${en.spec}`,
-    ...promptDetails(specimen, "en"),
+    ...promptDetails(specimen.en, "en"),
     `- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1.`,
   ].join("\n");
   const [first, ...rest] = s.prompt.split("\n");
-  const zhPrompt = [first, ...rest.slice(0, -1), ...promptDetails(specimen, "zh"), rest.at(-1)].join("\n");
+  const zhPrompt = [first, ...rest.slice(0, -1), ...promptDetails(specimen.zh, "zh"), rest.at(-1)].join("\n");
   const { thumbs, ...kept } = s;
   return {
     ...kept,
@@ -119,8 +122,8 @@ window.DIAGRAM_TEXT_EN = ${JSON.stringify(json("i18n/diagram-text.en.json"), nul
 /* ---- Full specs for people and agents ---- */
 for (const s of styles) {
   if (!s.specimen) continue;
-  outputs.set(`profiles/${s.id}.md`, specMarkdown(s, "zh", SITE));
-  outputs.set(`profiles/${s.id}.en.md`, specMarkdown(s, "en", SITE));
+  outputs.set(`profiles/${s.id}.md`, specMarkdown({ ...s, specimen: s.specimen.zh }, "zh", SITE));
+  outputs.set(`profiles/${s.id}.en.md`, specMarkdown({ ...s, specimen: s.specimen.en }, "en", SITE));
 }
 
 /* ---- One static page per style, so links get their own preview image and search result ---- */

@@ -23,6 +23,14 @@
 | 流動橘 | `#bf4520` |
 | 連線藍 | `#2e5aa8` |
 
+文字另外用到的深淺: `#4f5d75`
+
+## 頁面骨架
+
+字型: https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap
+
+標題上方有一行大寫小標（class "eyebrow"），標本寫的是 "FLOWCHART · 2F7FE32 · STEP MOTION"
+
 ```css
 :root {
   --color-paper: #f5f5f5;
@@ -31,7 +39,15 @@
   --color-soft: #5a6580;
   --color-accent: #bf4520;
   --color-rule: rgba(45,49,66,0.12);
+  --font-sans: 'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif TC', serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
 }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 40px 32px; color: var(--color-ink); background: var(--color-paper); font-family: var(--font-sans); }
+.eyebrow { margin: 0 0 8px; color: var(--color-muted); font: 500 12px/1.4 var(--font-mono); letter-spacing: .18em; text-transform: uppercase; }
+h1 { margin: 0 0 20px; font: 400 32px/1.15 var(--font-serif); }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { display: block; width: 100%; min-width: 960px; }
 ```
 
 ## 版面
@@ -48,6 +64,8 @@
 | `#4f5d75` | 1.2px |  | 7× |
 | `#bf4520` | 1.4px |  | 4× |
 | `#4f5d75` | 1px | `4,3` | 4× |
+
+各顏色代表什麼，見文末圖例。箭頭用與線同色的 marker。
 
 ## 字體
 
@@ -91,6 +109,27 @@
 <text x="480" y="156" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">compact · llm.complete</text>
 <text x="480" y="244" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">需要呼叫工具？</text>
 <text x="480" y="356" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">Policy 權限判定</text>
+```
+
+## 圖例
+
+```svg
+<line x1="40" y1="524" x2="920" y2="524" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="40" y="540" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND · SHAPE CARRIES TYPE</text>
+<rect x="40" y="556" width="24" height="12" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="72" y="566" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">起點／終點</text>
+<rect x="160" y="556" width="24" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="192" y="566" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">執行步驟</text>
+<polygon points="272,562 284,556 296,562 284,568" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="304" y="566" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">條件判斷</text>
+<rect x="384" y="556" width="16" height="12" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="408" y="566" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">焦點節點</text>
+<line x1="488" y1="562" x2="516" y2="562" stroke="#bf4520" stroke-width="1.4" marker-end="url(#hare-flowchart-motion-accent)"/>
+<text x="524" y="566" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">放行／完成路徑</text>
+<line x1="636" y1="562" x2="664" y2="562" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#hare-flowchart-motion-arrow)"/>
+<text x="672" y="566" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">一般分支</text>
+<line x1="748" y1="562" x2="776" y2="562" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#hare-flowchart-motion-arrow)"/>
+<text x="784" y="566" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">回到下一輪 LLM</text>
 ```
 
 > 這套風格的重點是互動行為，請直接參考官方標本的原始碼。

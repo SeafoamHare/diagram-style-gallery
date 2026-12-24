@@ -23,6 +23,12 @@
 | 磚橘 | `#bf4520` |
 | 連線藍 | `#2e5aa8` |
 
+## 頁面骨架
+
+字型: https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap
+
+標題上方有一行大寫小標（class "eyebrow"），標本寫的是 "ARCHITECTURE · 2F7FE32 · INTERACTIVE EXPLORER"
+
 ```css
 :root {
   --color-paper: #f5f5f5;
@@ -33,7 +39,15 @@
   --color-rule-solid: #bfc0c0;
   --color-accent: #bf4520;
   --color-link: #2e5aa8;
+  --font-sans: 'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif TC', serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
 }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 1rem/1.55 var(--font-sans); }
+.eyebrow { margin: 0 0 .5rem; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); }
+h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400; letter-spacing: -0.02em; }
+.diagram-container { overflow-x: auto; background-color: var(--color-paper); background-image: radial-gradient(var(--color-rule-solid) .7px, transparent .8px); background-size: 16px 16px; }
+svg { display: block; width: 100%; min-width: 960px; }
 ```
 
 ## 版面
@@ -48,6 +62,8 @@
 | 顏色 | 線寬 | 虛線 | 標本中的數量 |
 | --- | --- | --- | --- |
 |  | undefinedpx |  | 9× |
+
+各顏色代表什麼，見文末圖例。箭頭用與線同色的 marker。
 
 ## 字體
 

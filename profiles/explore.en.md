@@ -23,6 +23,12 @@ A static SVG with a small vanilla-JS click inspector: select a node to expand it
 | Brick orange | `#bf4520` |
 | Link blue | `#2e5aa8` |
 
+## Page skeleton
+
+Fonts: https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap
+
+A small uppercase caption (class "eyebrow") sits above the title. The specimen reads "ARCHITECTURE · 2F7FE32 · INTERACTIVE EXPLORER"
+
 ```css
 :root {
   --color-paper: #f5f5f5;
@@ -33,7 +39,15 @@ A static SVG with a small vanilla-JS click inspector: select a node to expand it
   --color-rule-solid: #bfc0c0;
   --color-accent: #bf4520;
   --color-link: #2e5aa8;
+  --font-sans: 'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', 'Noto Serif', 'Noto Serif TC', serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
 }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 1rem/1.55 var(--font-sans); }
+.eyebrow { margin: 0 0 .5rem; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); }
+h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400; letter-spacing: -0.02em; }
+.diagram-container { overflow-x: auto; background-color: var(--color-paper); background-image: radial-gradient(var(--color-rule-solid) .7px, transparent .8px); background-size: 16px 16px; }
+svg { display: block; width: 100%; min-width: 960px; }
 ```
 
 ## Layout
@@ -48,6 +62,8 @@ A static SVG with a small vanilla-JS click inspector: select a node to expand it
 | Colour | Width | Dash | Used |
 | --- | --- | --- | --- |
 |  | undefinedpx |  | 9× |
+
+The legend at the end shows what each colour means. Use the marker whose colour matches the line.
 
 ## Type
 
@@ -81,9 +97,9 @@ A static SVG with a small vanilla-JS click inspector: select a node to expand it
 
 ```svg
 <text class="edge-label" x="468" y="220" text-anchor="middle">JSON-RPC</text>
-<text class="name" x="364" y="142">RPC 與驗證閘道</text>
+<text class="name" x="364" y="142">RPC &amp; Auth Gateway</text>
 <text class="purpose" x="336" y="168">core/ · protocol/ · WsGate</text>
-<text class="name" x="364" y="280">Agent 與權限引擎</text>
+<text class="name" x="364" y="280">Agent &amp; Policy Engine</text>
 <text class="purpose" x="336" y="316">agent/ · policy · sandbox/mgr</text>
 ```
 
