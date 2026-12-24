@@ -24,3 +24,4 @@ figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.4rem; }
 .palette span { color: var(--muted); }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 0.85rem/1.7 ui-monospace, monospace; padding: 1rem; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); border-radius: 6px; }
 footer { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9rem; padding-bottom: 3rem; }
+@media (max-width: 640px) { nav a, header > a, footer a { display: inline-block; padding-block: 0.65rem; } }

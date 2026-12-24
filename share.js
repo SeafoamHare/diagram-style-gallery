@@ -8,6 +8,7 @@
   const SITE = "https://seafoamhare.github.io/diagram-style-gallery/";
   const REPO = "https://github.com/SeafoamHare/diagram-style-gallery";
   const DIAGRAMS = ["architecture", "flowchart", "sequence", "mine"];
+  const MAX_SOURCE = 20000; // characters of diagram text a link may carry
   const GITHUB_HANDLE = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
 
   /* ---- Recipe links: #r/<base64url(JSON array)> ----
@@ -34,8 +35,8 @@
   function encodeRecipe({ name, diagram, recipe, mine }) {
     const data = [1, name || "", DIAGRAMS.indexOf(diagram), LINK_KEYS.map((k) => recipe[k])];
     if (diagram === "mine" && mine && mine.source.trim()) {
-      data.push(mine.source, mine.title);
-      if (mine.focus !== undefined) data.push(mine.focus);
+      // `dir` only applies to text that does not say its direction itself.
+      data.push(mine.source, mine.title, mine.focus === undefined ? null : mine.focus, mine.dir || "");
     }
     return toBase64Url(JSON.stringify(data));
   }
@@ -43,7 +44,7 @@
   // Links come from strangers: every field is validated, and null means "do not use any of it".
   function decodeRecipe(code, base) {
     try {
-      const [version, name, diagram, values, source, title, focus] = JSON.parse(fromBase64Url(code));
+      const [version, name, diagram, values, source, title, focus, dir] = JSON.parse(fromBase64Url(code));
       if (version !== 1 || !Array.isArray(values)) return null;
       const raw = {};
       LINK_KEYS.forEach((k, i) => { if (values[i] !== undefined && values[i] !== null) raw[k] = values[i]; });
@@ -54,7 +55,7 @@
         name: String(name || "").slice(0, 60),
         diagram: DIAGRAMS[diagram] || "architecture",
         recipe,
-        mine: hasMine ? { source: source.slice(0, 20000), title: String(title || "").slice(0, 120), ...(typeof focus === "string" && { focus: focus.slice(0, 200) }) } : null,
+        mine: hasMine ? { source: source.slice(0, MAX_SOURCE), title: String(title || "").slice(0, 120), ...(typeof focus === "string" && { focus: focus.slice(0, 200) }), ...(/^(?:LR|TD)$/.test(dir) && { dir }) } : null,
       };
     } catch { return null; }
   }
@@ -218,7 +219,7 @@
   }
 
   window.ShareKit = {
-    SITE, REPO, GITHUB_HANDLE, LINK_KEYS,
+    SITE, REPO, GITHUB_HANDLE, MAX_SOURCE, LINK_KEYS,
     encodeRecipe, decodeRecipe, siteBase, styleUrl, submissionUrl,
     download, pngBlob, saveBlob, fetchSpecimen, specimenSVG,
   };

@@ -18,6 +18,7 @@
   /* ---- HTML Escaping (text nodes and quoted attributes) ---- */
   function escapeHtml(value) {
     return String(value)
+      .replace(/[\0-\x08\x0b\x0c\x0e-\x1f]/g, "") // not allowed in SVG files
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
@@ -79,7 +80,8 @@
   }
 
   // Text drawn in a line colour. Lines and boxes keep the exact colour; only the letters darken when needed.
-  const legible = (color, bg) => adjustForContrast(color, bg, 4.5);
+  // The margin above 4.5 covers light beams and wood grain, which the flat `bg` does not show.
+  const legible = (color, bg) => adjustForContrast(color, bg, 5.6);
 
   // Fully saturated faces: the role's own colour with reversed text. Null means a normal material face.
   function solidFace(r, kind) {
@@ -453,7 +455,7 @@
     const accented = kind === "hero" || kind === "sandbox";
     const titleFill = rev ? rev.title : r.inkColor;
     const subFill = rev ? rev.sub : r.mutedColor;
-    const tagFill = rev ? rev.tag : accented ? (/^#/.test(fill) ? legible(r.accentColor, fill) : r.accentColor) : r.mutedColor;
+    const tagFill = rev ? rev.tag : accented ? legible(r.accentColor, /^#/.test(fill) ? fill : r.nodeHeroFill) : r.mutedColor;
     const tagStroke = rev ? rev.line : accented ? `rgba(${accRgb},0.50)` : `rgba(${inkRgb},0.28)`;
 
     // Decorative trim depending on nodeStyle
@@ -909,7 +911,7 @@
     const maskGlass = getGlassMaskColor(r);
     const rxSmall = Math.min(r.nodeRadius, 2);
     // Small graphs keep a sensible page around them instead of being blown up.
-    const W = Math.max(plan.width, 640);
+    const W = Math.max(plan.width, plan.page || 640);
     const headLines = heading && title ? wrapText(title, 24, 0.6, W - 72) : [];
     const headH = headLines.length ? headLines.length * 30 + 22 : 0;
     const H = Math.max(plan.height, 240) + headH;
@@ -1073,7 +1075,8 @@
     const hFont = recipe.titleFont === "serif" ? FONT_SERIF : recipe.titleFont === "mono" ? FONT_MONO : FONT_SANS;
     const hWeight = recipe.titleFont === "serif" ? 400 : 500;
     const hbar = getHeaderBarMarkup(recipe);
-    const svg = renderDiagramSVG(diagramType, recipe, `custom-${diagramType}`, mine);
+    const svg = renderDiagramSVG(diagramType, recipe, `custom-${diagramType}`, mine)
+      .replace(/ data-(?:node|layer)="[^"]*"| style="cursor:pointer"/g, "");
     const tag = (recipe.eyebrowTag || "CUSTOM STUDIO RECIPE").toUpperCase();
     const borderCol = isDarkHex(recipe.wallColor) ? "rgba(255,255,255,0.12)" : "rgba(24,26,28,0.16)";
 

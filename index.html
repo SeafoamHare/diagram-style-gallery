@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body data-view="gallery">
   <a class="skip-link" href="#galleryGrid">跳到圖鑑</a>
 
   <header class="site-header" data-bg>
@@ -94,7 +94,7 @@
           <button class="btn btn-sm" id="btnZoom">⤢ 放大</button>
           <button class="btn btn-sm" id="btnMineFlip">⇄ 換方向</button>
           <div class="preview-actions">
-            <button class="btn" id="btnCompShare">分享</button>
+            <button class="btn" id="btnCompShare">分享連結</button>
             <button class="btn" id="btnCompCopyImage">複製圖片</button>
             <button class="btn btn-accent" id="btnCompPng">下載 PNG</button>
             <details class="menu" id="moreMenu">
@@ -231,7 +231,7 @@
       <label><span>靈感來源（可不填）</span><input type="text" id="submitInspiration" maxlength="120" placeholder="例如：孟菲斯設計團體 1981" /></label>
       <p class="form-error" id="submitError" role="alert"></p>
       <div class="form-actions">
-        <button class="btn" value="cancel">取消</button>
+        <button type="button" class="btn" id="btnSubmitCancel">取消</button>
         <button class="btn btn-primary" value="send">前往 GitHub 送出</button>
       </div>
     </form>

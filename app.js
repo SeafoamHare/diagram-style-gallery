@@ -25,7 +25,7 @@
     mode: "all",
     query: "",
     onlyFavs: false,
-    favorites: new Set(loadJson(STORAGE_FAV, [])),
+    favorites: new Set([loadJson(STORAGE_FAV, [])].flat()),
     customStyles: [],
     communityStyles: [],
     compareIds: [],
@@ -54,6 +54,7 @@
   function initTheme() {
     let saved = null;
     try { saved = localStorage.getItem(STORAGE_THEME); } catch {}
+    if (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches) saved = "dark";
     document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
   }
 
@@ -106,9 +107,9 @@
   // Phones get the system share sheet; everywhere else the link goes to the clipboard.
   function shareLink(url, title) {
     if (navigator.share && isNarrow()) {
-      navigator.share({ title, url }).catch((err) => { if (err.name !== "AbortError") copyText(url, t("分享連結")); });
+      navigator.share({ title, url }).catch((err) => { if (err.name !== "AbortError") copyText(url, t("連結")); });
     } else {
-      copyText(url, t("分享連結"));
+      copyText(url, t("連結"));
     }
   }
 
@@ -157,6 +158,7 @@
     if (state.inspectorId) return `#style/${state.inspectorId}/${state.inspectorDiagram}`;
     if (state.compareOpen) return `#compare/${state.compareIds.join(",")}/${state.compareDiagram}`;
     if (state.viewMode !== "composer") return "";
+    if (Composer.isBorrowed() && location.hash.startsWith("#r/")) return location.hash; // until the visitor changes something
     const diagram = Composer.diagram(); // kept in the address so a reload shows the same diagram
     return diagram === "mine" ? "#composer" : `#composer/${diagram}`;
   }
@@ -177,7 +179,6 @@
     else { close(); syncUrl("replace"); }
   }
 
-  let openedRecipe = null;
   function applyRoute() {
     const [head, ...rest] = location.hash.slice(1).split("/");
     if (head === "style" && getStyle(rest[0])) {
@@ -200,11 +201,9 @@
 
     if (head === "r") {
       setViewMode("composer");
-      if (rest[0] === openedRecipe) return; // Back to a link already opened: keep the edits made since.
       const shared = Share.decodeRecipe(rest[0] || "", Composer.BASE_RECIPE);
       if (shared) Composer.openShared(shared);
       else syncUrl("replace");
-      openedRecipe = shared ? rest[0] : null;
       showToast(t(shared ? "已開啟分享的配方" : "連結中的配方無法讀取"));
       return;
     }
@@ -230,6 +229,8 @@
     byId("galleryView").classList.toggle("active", mode === "gallery");
     byId("composerView").classList.toggle("active", mode === "composer");
     if (mode === "composer") Composer.render();
+    // The button that switched views is gone now; its counterpart sits in the same place.
+    if (changed && !document.activeElement.getClientRects().length) byId(mode === "composer" ? "btnModeGallery" : "btnModeComposer").focus({ preventScroll: true });
     renderCompareDock();
     if (changed) window.scrollTo({ top: 0 });
   }
@@ -538,10 +539,17 @@
     zoom.width = svg ? svg.viewBox.baseVal.width : 960;
     zoom.scale = 1;
     byId("zoomDialog").showModal();
+    // A step of its own in the history, so Back closes the picture and not the page under it.
+    try { history.pushState({ depth: ((history.state && history.state.depth) || 0) + 1, zoom: true }, ""); } catch { /* file:// in some browsers */ }
     const fit = body.clientWidth / zoom.width;
     // Phones start with about half the picture across, large enough to read without losing the whole.
     setZoom(isNarrow() ? Math.max(0.65, Math.min(1, fit * 2)) : Math.max(1, Math.min(2, fit)));
     body.scrollTo(0, 0);
+  }
+
+  function closeZoom() {
+    if (history.state && history.state.zoom) history.back();
+    else byId("zoomDialog").close();
   }
 
   async function zoomInspected() {
@@ -853,7 +861,8 @@
     };
     byId("btnZoomIn").onclick = () => setZoom(zoom.scale * 1.25);
     byId("btnZoomOut").onclick = () => setZoom(zoom.scale / 1.25);
-    byId("btnZoomClose").onclick = () => byId("zoomDialog").close();
+    byId("btnZoomClose").onclick = closeZoom;
+    byId("zoomDialog").addEventListener("cancel", (e) => { e.preventDefault(); closeZoom(); });
     byId("zoomDialog").addEventListener("close", () => { byId("zoomBody").innerHTML = ""; });
 
     byId("btnCloseCompare").onclick = closeCompare;
@@ -872,7 +881,11 @@
     byId("btnCmpSplit").onclick = () => { state.compareView = "split"; renderCompareModal(); };
     // Menus close like menus: on a choice, a click elsewhere, or Escape.
     const menu = byId("moreMenu");
-    document.addEventListener("click", (e) => { if (menu.open && !e.target.closest("#moreMenu > summary")) menu.open = false; });
+    document.addEventListener("click", (e) => {
+      if (!menu.open || e.target.closest("#moreMenu > summary")) return;
+      if (menu.contains(document.activeElement)) menu.querySelector("summary").focus({ preventScroll: true });
+      menu.open = false;
+    });
     menu.addEventListener("keydown", (e) => {
       if (e.key === "Escape") { menu.open = false; menu.querySelector("summary").focus(); }
     });
@@ -909,7 +922,10 @@
       }
     });
 
-    window.addEventListener("popstate", applyRoute);
+    window.addEventListener("popstate", () => {
+      if (byId("zoomDialog").open) byId("zoomDialog").close();
+      else applyRoute();
+    });
     window.addEventListener("hashchange", () => { if (location.hash !== routeHash()) applyRoute(); });
     window.matchMedia("(max-width: 960px)").addEventListener("change", () => { if (state.inspectorId) renderInspector(); });
     window.I18N.onChange(renderAll);

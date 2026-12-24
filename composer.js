@@ -369,8 +369,14 @@
   };
 
   // focus: the id of the box picked as the focal point, "" for none, undefined to let the parser decide.
+  // dir: "LR" or "TD" once the visitor turned a diagram whose text names no direction.
   function readKept(m) {
-    return { source: m.source, title: String(m.title || ""), focus: typeof m.focus === "string" ? m.focus : undefined };
+    return {
+      source: m.source,
+      title: String(m.title || ""),
+      focus: typeof m.focus === "string" ? m.focus : undefined,
+      dir: /^(?:LR|TD)$/.test(m.dir) ? m.dir : undefined,
+    };
   }
 
   function loadMine() {
@@ -389,10 +395,24 @@
     return [];
   }
 
-  function storeDraft() {
-    if (cState.borrowed) return;
+  let savedDraft = "";
+  const draftText = () => {
     const { recipe, name, editingCustomId, baseId, original, mainColor } = cState;
-    store(STORAGE_DRAFT, { recipe, name, editingCustomId, baseId, original, mainColor });
+    return JSON.stringify({ recipe, name, editingCustomId, baseId, original, mainColor });
+  };
+  // Written only when it changed here, so a second tab never puts an older style back.
+  function storeDraft() {
+    const text = draftText();
+    if (cState.borrowed || text === savedDraft) return;
+    savedDraft = text;
+    try { localStorage.setItem(STORAGE_DRAFT, text); } catch {}
+  }
+
+  // The visitor changed something: from here on it is their own work and no longer the shared link.
+  function claim() {
+    if (!cState.borrowed) return;
+    cState.borrowed = false;
+    if (location.hash.startsWith("#r/")) window.GalleryApp.syncUrl("replace");
   }
 
   function restoreDraft() {
@@ -408,6 +428,7 @@
         mainColor: /^#[\da-f]{6}$/i.test(saved.mainColor) ? saved.mainColor : "",
         editingCustomId: saved.editingCustomId || null,
       });
+      savedDraft = draftText();
       return true;
     } catch { return false; }
   }
@@ -424,19 +445,20 @@
     store(STORAGE_MINE_KEPT, cState.mineKept);
   }
 
-  function showBorrowed(source, title, focus) {
+  function showBorrowed(input) {
     setAside();
-    setMine(source, title, false, focus);
+    setMine({ ...input, own: false });
   }
 
   // Pressing the button again walks through every diagram kept.
+  const otherKept = () => cState.mineKept.filter((m) => m.source !== cState.mine.source);
   function restoreKept() {
-    const { mine, mineKept } = cState;
-    const next = mineKept[mineKept.length - 1];
-    const rest = mineKept.slice(0, -1).filter((m) => m.source !== mine.source);
+    const { mine } = cState;
+    const rest = otherKept();
+    const next = rest.pop();
     cState.mineKept = mine.own && mine.source.trim() ? [readKept(mine), ...rest] : rest;
     store(STORAGE_MINE_KEPT, cState.mineKept);
-    setMine(next.source, next.title, true, next.focus);
+    setMine({ ...next, own: true });
     renderComposer();
   }
 
@@ -448,38 +470,44 @@
     }
   }
 
-  // `own` marks text the visitor wrote. Only that is saved. Without any text, a sample shows what will happen.
-  function setMine(source, title, own, focus) {
+  // Upright phones get diagrams that run downwards on a narrow page, so the words stay readable.
+  const uprightPhone = window.matchMedia("(max-width: 640px) and (orientation: portrait)");
+
+  // `own` marks text the visitor wrote. Without any text, a sample shows what will happen.
+  function drawMine({ source, title = "", focus, dir, own = false }) {
     const sample = !source.trim();
     const res = Flow.parse(sample ? PLACEHOLDER[window.I18N.lang] : source);
-    if (res.ok) applyFocus(res.graph, focus);
     const prev = cState.mine;
-    cState.mine = {
-      source,
-      title,
-      own,
-      focus,
-      sample,
-      // While the text has an error, keep showing the last diagram that worked.
-      plan: res.ok ? Flow.layout(res.graph) : (prev && prev.plan) || null,
-      stats: res.ok ? res.graph : null,
-      error: res.ok ? null : res.error,
-    };
-    if (res.ok && res.graph.title && !title) cState.mine.title = res.graph.title;
-    if (own) store(STORAGE_MINE, readKept(cState.mine));
+    cState.mine = { source, title, focus, dir, own, sample, plan: (prev && prev.plan) || null, stats: null, error: null };
+    if (!res.ok) { cState.mine.error = res.error; return; } // the last diagram that worked stays on screen
+    const { graph } = res;
+    applyFocus(graph, focus);
+    if (graph.auto) graph.direction = dir || (uprightPhone.matches ? "TD" : graph.direction);
+    cState.mine.stats = graph;
+    cState.mine.plan = { ...Flow.layout(graph), page: uprightPhone.matches ? 380 : 640 };
   }
+
+  // The visitor's own text is kept; shared diagrams and examples are not.
+  function setMine(input) {
+    drawMine(input);
+    if (cState.mine.own) store(STORAGE_MINE, readKept(cState.mine));
+  }
+
+  // The title field wins over a title written in the Mermaid text.
+  const mineTitle = () => cState.mine.title || (cState.mine.stats && cState.mine.stats.title) || "";
 
   function ensureMine() {
     const m = cState.mine;
-    if (!m) setMine("", "", false);
-    else if (!m.plan && !m.error) setMine(m.source, m.title, m.own, m.focus);
+    if (!m) drawMine({ source: "" });
+    else if (!m.plan && !m.error) drawMine(m);
   }
 
   // Used by the gallery page too: pasting anywhere starts a diagram.
   function useText(text) {
     setAside();
-    setMine(text, "", true);
+    setMine({ source: text, own: true });
     cState.diagram = "mine";
+    claim();
     renderComposer();
   }
 
@@ -506,7 +534,7 @@
     byId("btnMineFlip").hidden = panel.hidden || cState.mine.sample;
     if (panel.hidden) return;
     const m = cState.mine;
-    byId("btnMineRestore").hidden = !cState.mineKept.length;
+    byId("btnMineRestore").hidden = !otherKept().length;
     byId("btnMineAsk").hidden = !m.error || m.error.code !== "unsupported";
     byId("mineSource").placeholder = `${t("貼上 Mermaid，或直接打步驟：")}\n\n${PLACEHOLDER[window.I18N.lang]}`;
     if (resetText) {
@@ -541,7 +569,6 @@
   }
 
   function pushHistory() {
-    cState.borrowed = false; // from here on it is the visitor's own work
     cState.history.push(snapshot());
     if (cState.history.length > 40) cState.history.shift();
     cState.future = [];
@@ -556,6 +583,7 @@
 
   function mutateRecipe(patch) {
     pushHistory();
+    claim();
     const before = { ...cState.recipe };
     Object.assign(cState.recipe, patch);
     syncEyebrow(before);
@@ -564,6 +592,7 @@
 
   function smartSetWallColor(hex) {
     pushHistory();
+    claim();
     const before = { ...cState.recipe };
     const wasDark = E.isDarkHex(cState.recipe.wallColor);
     const nowDark = E.isDarkHex(hex);
@@ -722,6 +751,11 @@
     };
   }
 
+  function changeMainColor(hex) {
+    claim();
+    setMainColor(hex);
+  }
+
   function setMainColor(hex) {
     cState.mainColor = hex;
     const { accentColor, linkColor, nodeHeroFill } = cState.original;
@@ -731,7 +765,8 @@
   // `keepColor`: a gallery style takes on the visitor's main colour, a shared or saved one stays as it is.
   function loadRecipe(recipe, { name = "", editingCustomId = null, baseId = "", keepColor = true, borrowed = false } = {}) {
     pushHistory();
-    cState.borrowed = borrowed;
+    if (borrowed) cState.borrowed = true;
+    else claim();
     Object.assign(cState, { recipe: cloneRecipe(recipe), original: cloneRecipe(recipe), editingCustomId, name, baseId });
     setMainColor(keepColor ? cState.mainColor : "");
     renderComposer();
@@ -842,7 +877,7 @@
   function renameCustomStyle(id, name) {
     const list = loadCustomStyles().map((x) => (x.id === id ? buildCustomEntry(id, name, x.recipe, x.savedAt) : x));
     if (!saveCustomStyles(list)) return;
-    if (cState.editingCustomId === id) cState.name = name;
+    if (cState.editingCustomId === id) { cState.name = name; storeDraft(); }
     window.GalleryApp.refreshCustomStyles();
   }
 
@@ -862,7 +897,7 @@
   const slugify = (name) => name.trim().toLowerCase().replace(/[\s/\\:*?"<>|]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
 
   function exportBasename() {
-    if (cState.diagram === "mine") return slugify(cState.mine.title) || "diagram";
+    if (cState.diagram === "mine") return slugify(mineTitle()) || "diagram";
     return `${slugify(cState.name) || "custom"}-${cState.diagram}`;
   }
 
@@ -874,9 +909,11 @@
   }
 
   // What leaves the page: the visitor's title is drawn into the picture.
-  const pictureOf = (prefix) => E.renderDiagramSVG(cState.diagram, cState.recipe, prefix, cState.mine && { ...cState.mine, heading: true });
+  const pictureOf = (prefix) => E.renderDiagramSVG(cState.diagram, cState.recipe, prefix, cState.mine && { ...cState.mine, title: mineTitle(), heading: true });
 
   // Phones hand the picture to the share sheet, where "save image" puts it in the photo album.
+  const canSendPicture = () => window.GalleryApp && window.GalleryApp.isNarrow() && Boolean(navigator.canShare)
+    && navigator.canShare({ files: [new File([""], "a.png", { type: "image/png" })] });
   async function savePng() {
     if (blockedByError()) return;
     toast(t("正在產生圖片…"));
@@ -884,7 +921,7 @@
       const blob = await Share.pngBlob(pictureOf("dsg"));
       const filename = `${exportBasename()}.png`;
       const files = [new File([blob], filename, { type: "image/png" })];
-      if (window.GalleryApp.isNarrow() && navigator.canShare && navigator.canShare({ files })) {
+      if (canSendPicture()) {
         try { await navigator.share({ files }); return; } catch (err) { if (err.name === "AbortError") return; }
       }
       Share.saveBlob(filename, blob);
@@ -922,7 +959,7 @@
   }
 
   function shareUrl() {
-    return `${Share.siteBase()}#r/${Share.encodeRecipe({ name: cState.name, diagram: cState.diagram, recipe: cState.recipe, mine: cState.mine })}`;
+    return `${Share.siteBase()}#r/${Share.encodeRecipe({ name: cState.name, diagram: cState.diagram, recipe: cState.recipe, mine: { ...cState.mine, dir: cState.mine.stats && cState.mine.stats.auto ? cState.mine.stats.direction : "" } })}`;
   }
 
   /* ---- Submit to the gallery: a pre-filled GitHub issue ---- */
@@ -966,7 +1003,7 @@
     const r = cState.recipe;
     const isMine = cState.diagram === "mine";
     if (isMine) ensureMine();
-    const meta = isMine ? { title: cState.mine.title } : E.diagramMeta(cState.diagram);
+    const meta = isMine ? { title: mineTitle() } : E.diagramMeta(cState.diagram);
     const hbar = E.getHeaderBarMarkup(r);
     const hFont = r.titleFont === "serif" ? E.FONT_SERIF : r.titleFont === "mono" ? E.FONT_MONO : E.FONT_SANS;
     const hWeight = r.titleFont === "serif" ? 400 : 500;
@@ -996,6 +1033,17 @@
     stageEl.dataset.note = stale && drawable ? t("上一版的圖，文字有誤") : isMine && cState.mine.sample ? t("範例") : "";
     byId("previewHint").hidden = !isMine || stale;
 
+    // One tab stop for the whole picture; the arrow keys walk from box to box.
+    const boxes = [...stageEl.querySelectorAll("[data-node]")];
+    if (isMine && !stale) {
+      const start = boxes.find((b) => b.dataset.node === cState.mine.focus) || boxes[0];
+      for (const b of boxes) {
+        b.setAttribute("tabindex", b === start ? 0 : -1);
+        b.setAttribute("role", "button");
+        b.setAttribute("aria-label", b.dataset.node.length > 40 || !cState.mine.stats.steps ? b.textContent.trim().replace(/\s+/g, " ") : b.dataset.node);
+      }
+    }
+
     const wcag = E.evaluateRecipeContrast(r);
     byId("wcagBadge").hidden = wcag.ok;
     byId("wcagBadge").textContent = t("有些字看不清楚，幫我修正");
@@ -1024,7 +1072,7 @@
     const app = window.GalleryApp;
     if (!app) return;
     const styles = app.pickerStyles();
-    const key = `${window.I18N.lang}|${styles.map((s) => `${s.id}${s.savedAt || ""}`).join()}`;
+    const key = `${window.I18N.lang}|${styles.map((s) => `${s.id}${s.savedAt || ""}${s.recipe ? s.name : ""}`).join()}`;
     const box = byId("stylePicker");
     if (key !== pickerKey) {
       pickerKey = key;
@@ -1067,6 +1115,7 @@
       b.setAttribute("aria-pressed", on);
     });
     byId("maker").classList.toggle("no-text", cState.diagram !== "mine");
+    byId("btnCompPng").textContent = t(canSendPicture() ? "傳送或儲存圖片" : "下載 PNG");
     byId("btnCompUndo").hidden = cState.history.length === 0;
     byId("btnCompRedo").hidden = cState.future.length === 0;
     byId("btnCompSave").textContent = t(cState.editingCustomId ? "更新這套風格" : "存成我的風格");
@@ -1338,14 +1387,14 @@
       if (!btn) return;
       const { main } = btn.dataset;
       pushHistory();
-      setMainColor(main);
+      changeMainColor(main);
       renderComposer();
       byId("mainColor").querySelector(`[data-main="${main}"]`).focus();
     };
     let choosing = false;
     byId("mainColor").addEventListener("input", (e) => {
       if (!choosing) { pushHistory(); choosing = true; } // one undo step for the whole drag
-      setMainColor(e.target.value);
+      changeMainColor(e.target.value);
       renderStage();
     });
     byId("mainColor").addEventListener("change", () => { choosing = false; renderComposer(); });
@@ -1363,12 +1412,16 @@
     let typing = null;
     const readMine = () => {
       clearTimeout(typing);
-      setMine(byId("mineSource").value, byId("mineTitle").value.trim(), true, cState.mine.focus);
+      setMine(cState.mine);
       renderStage();
       renderMinePanel(false);
     };
     const onType = () => {
-      store(STORAGE_MINE, { source: byId("mineSource").value, title: byId("mineTitle").value.trim(), focus: cState.mine.focus }); // kept even if the page closes right now
+      const source = byId("mineSource").value;
+      if (!source.trim()) cState.mine.focus = cState.mine.dir = undefined; // an empty box starts afresh
+      Object.assign(cState.mine, { source, title: byId("mineTitle").value.trim(), own: true });
+      store(STORAGE_MINE, readKept(cState.mine)); // kept even if the page closes right now
+      claim();
       clearTimeout(typing);
       typing = setTimeout(readMine, 160);
     };
@@ -1386,16 +1439,19 @@
     });
     byId("btnMineAsk").onclick = () => window.GalleryApp.copyText(promptText(), t("給 AI 的說明"));
     byId("btnMineFlip").onclick = () => {
-      const box = byId("mineSource");
+      const { mine } = cState;
       const flip = { LR: "TD", RL: "TD", TD: "LR", TB: "LR", BT: "LR" };
-      const header = /^(\s*(?:flowchart|graph))\b(?:([ \t]+)(LR|RL|TD|TB|BT)\b)?/m;
-      if (header.test(box.value)) box.value = box.value.replace(header, (m, head, gap, dir) => `${head} ${flip[dir] || "LR"}`);
-      else box.value = `flowchart ${cState.mine.stats && cState.mine.stats.direction === "LR" ? "TD" : "LR"}\n${box.value}`;
-      readMine();
+      if (!mine.stats) return;
+      if (mine.stats.auto) mine.dir = flip[mine.stats.direction];
+      else mine.source = mine.source.replace(/^(\s*(?:flowchart|graph))\b(?:([ \t]+)(LR|RL|TD|TB|BT)\b)?/m, (m, head, gap, dir) => `${head} ${flip[dir] || "LR"}`);
+      claim();
+      setMine(mine);
+      renderStage();
+      renderMinePanel(true);
     };
     byId("btnMineExample").onclick = () => {
       const ex = EXAMPLE[window.I18N.lang];
-      showBorrowed(ex.source, ex.title);
+      showBorrowed(ex);
       renderComposer();
     };
     byId("btnMineRestore").onclick = restoreKept;
@@ -1404,21 +1460,29 @@
     byId("btnCompUndo").onclick = () => {
       if (!cState.history.length) return;
       cState.future.push(snapshot());
+      claim();
       restoreSnapshot(cState.history.pop());
+      if (byId("btnCompUndo").hidden) byId("btnCompRedo").focus();
     };
     byId("btnCompRedo").onclick = () => {
       if (!cState.future.length) return;
       cState.history.push(snapshot());
+      claim();
       restoreSnapshot(cState.future.pop());
+      if (byId("btnCompRedo").hidden) byId("btnCompUndo").focus();
     };
 
     // Export / Save Buttons
     byId("btnCompSave").onclick = () => saveCurrentAsCustom(false);
     byId("btnCompSaveNew").onclick = () => saveCurrentAsCustom(true);
     byId("btnCompShare").onclick = () => {
-      if (!blockedByError()) window.GalleryApp.shareLink(shareUrl(), cState.name || t("自訂材質風格"));
+      if (blockedByError()) return;
+      if (cState.diagram === "mine" && cState.mine.source.length > Share.MAX_SOURCE) toast(t("圖太大，連結放不下，請改傳圖片"));
+      else window.GalleryApp.shareLink(shareUrl(), cState.name || t("自訂風格"));
     };
     byId("btnCompSubmit").onclick = openSubmitDialog;
+    byId("btnSubmitCancel").onclick = () => byId("submitDialog").close();
+    byId("submitDialog").addEventListener("close", () => document.querySelector("#moreMenu > summary").focus({ preventScroll: true }));
     byId("submitForm").addEventListener("submit", (e) => { if (e.submitter && e.submitter.value === "send") sendSubmission(e); });
     byId("btnCompCopyPrompt").onclick = () => window.GalleryApp.copyText(promptText(), t("給 AI 的說明"));
     byId("btnCompPng").onclick = savePng;
@@ -1449,15 +1513,34 @@
       }
     };
 
+    const focusBox = (id) => {
+      for (const b of byId("composerStage").querySelectorAll("[data-node]")) {
+        b.setAttribute("tabindex", b.dataset.node === id ? 0 : -1);
+        if (b.dataset.node === id) b.focus({ preventScroll: true });
+      }
+    };
+    byId("composerStage").addEventListener("keydown", (e) => {
+      const box = e.target.closest("[data-node]");
+      if (!box) return;
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      const all = [...byId("composerStage").querySelectorAll("[data-node]")];
+      if (step) focusBox(all[(all.indexOf(box) + step + all.length) % all.length].dataset.node);
+      else if (e.key === "Enter" || e.key === " ") box.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 0 }));
+      else return;
+      e.preventDefault();
+    });
+
     // Click a box of your own diagram to make it the focal point, or the current one to clear it.
     // With the advanced settings open, a click elsewhere jumps to that material.
     byId("composerStage").addEventListener("click", (e) => {
       const box = e.target.closest("[data-node]");
       if (box && cState.diagram === "mine" && !cState.mine.error) {
-        const { source, title, own } = cState.mine;
-        const isFocus = cState.mine.stats.nodes.some((n) => n.id === box.dataset.node && n.role === "core");
-        setMine(source, title, own, isFocus ? "" : box.dataset.node);
+        const id = box.dataset.node;
+        const isFocus = cState.mine.stats.nodes.some((n) => n.id === id && n.role === "core");
+        claim();
+        setMine({ ...cState.mine, focus: isFocus ? "" : id });
         renderStage();
+        if (e.detail === 0) focusBox(id); // came from the keyboard
         return;
       }
       if (!byId("advanced").open) return;
@@ -1597,14 +1680,30 @@
 
   // Opens a decoded share link: recipe, name, diagram and optionally the sender's own diagram.
   function openShared({ name, diagram, recipe, mine }) {
-    if (mine) showBorrowed(mine.source, mine.title, mine.focus);
+    if (mine) showBorrowed(mine);
     cState.diagram = diagram;
     loadRecipe(recipe, { name, keepColor: false, borrowed: true });
   }
 
   window.I18N.onChange(() => {
-    const m = cState.mine;
-    if (m && m.sample) setMine("", m.title, m.own); // the sample speaks the page's language
+    if (cState.mine) drawMine(cState.mine); // the sample speaks the page's language
+    renderComposer();
+  });
+
+  uprightPhone.addEventListener("change", () => {
+    if (cState.mine) drawMine(cState.mine);
+    renderStage();
+  });
+
+  // Another tab saved something: take it over, so this one never writes an older version back.
+  window.addEventListener("storage", (e) => {
+    if (e.key === STORAGE_MINE || e.key === STORAGE_MINE_KEPT) {
+      cState.mineKept = loadKept();
+      if (cState.mine && (cState.mine.own || cState.mine.sample)) drawMine(loadMine() || { source: "" });
+    } else if (e.key === STORAGE_DRAFT) {
+      if (cState.borrowed || !restoreDraft()) return;
+    } else if (e.key === STORAGE_CUSTOM) window.GalleryApp.refreshCustomStyles();
+    else return;
     renderComposer();
   });
 
@@ -1622,6 +1721,7 @@
     openShared,
     render: renderComposer,
     diagram: () => cState.diagram,
+    isBorrowed: () => cState.borrowed,
     setDiagram: (d) => { cState.diagram = d; renderComposer(); },
   };
 })();

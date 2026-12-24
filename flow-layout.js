@@ -174,6 +174,8 @@
   }
 
   const STEP_ARROW = /\s*(<?[-－—–]+[>＞]+|<?[-－]\.+[-－][>＞]|<?[=＝]+[>＞]|[→⟶➔➜➝⇒]|\s[>＞](?=\s))\s*/;
+  const OPEN_END = new RegExp(`(?:${STEP_ARROW.source})$`);
+  const OPEN_START = new RegExp(`^(?:${STEP_ARROW.source})`);
   const OTHERWISE = /^(?:否則|不然|若否|反之|otherwise\b|else\b)/i;
 
   // Plain steps, one per line or joined by arrows. The text itself is the name, so repeating it links back.
@@ -196,7 +198,15 @@
     let longest = 0;
     let previous = null;
     let before = null;
-    for (const { text, line } of statementsOf) {
+    // An arrow left at the end or start of a line continues to the line next to it.
+    const joined = [];
+    for (const s of statementsOf) {
+      const last = joined[joined.length - 1];
+      if (last && (OPEN_END.test(last.text) || OPEN_START.test(s.text)) && s.text.replace(OPEN_START, "").trim()) {
+        last.text = `${last.text.replace(OPEN_END, "")} -> ${s.text.replace(OPEN_START, "")}`;
+      } else joined.push({ ...s });
+    }
+    for (const { text, line } of joined) {
       const bare = text.replace(/^(?:[-*•·・]|\d+[.)、．]|[（(]\d+[)）]|第.{1,3}步[:：]?|step\s*\d+[:.]?)\s*/i, "");
       const parts = bare.split(STEP_ARROW);
       if (parts.length > 1) {
@@ -215,7 +225,7 @@
         longest = Math.max(longest, (parts.length + 1) / 2);
         continue;
       }
-      for (const step of bare.split(/[，。；;、]|,\s/)) {
+      for (const step of bare.split(/[，。；;、]|,(?!\d)/)) {
         const to = touch(step.trim());
         if (!to) continue;
         const branch = OTHERWISE.test(to) && before;
@@ -229,7 +239,7 @@
     for (const n of nodes.values()) {
       if (n.shape === "box" && !edges.some((e) => e.to === n.id) && edges.some((e) => e.from === n.id)) Object.assign(n, { shape: "pill", role: "input" });
     }
-    return { title: "", direction: direction || (longest > 6 ? "TD" : "LR"), nodes: [...nodes.values()], clusters: [], edges, ignored: 0, nested: false, steps: true };
+    return { title: "", auto: !direction, direction: direction || (longest > 6 ? "TD" : "LR"), nodes: [...nodes.values()], clusters: [], edges, ignored: 0, nested: false, steps: true };
   }
 
   function parse(source) {
