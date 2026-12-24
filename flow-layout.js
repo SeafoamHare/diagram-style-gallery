@@ -1,0 +1,806 @@
+/* ==========================================================================
+   Diagram Style Gallery — Mermaid flowchart parser & layered auto-layout
+   Pure data in, pure data out (no DOM), so it also runs under `node --test`.
+
+   parse(source)  -> { ok, graph } | { ok: false, error: { line, code, detail } }
+   layout(graph)  -> { width, height, nodes, clusters, edges }
+
+   Geometry is computed on two abstract axes: `main` (the direction layers advance)
+   and `cross` (the direction siblings spread). LR/RL/TD/BT are only a final mapping.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  const MAX_NODES = 80;
+  const MAX_EDGES = 160;
+  const ROLES = ["core", "service", "input", "ext", "opt", "sandbox", "store"];
+
+  const FONT = { title: 13, sub: 11, label: 11 };
+  const LINE = { title: 18, sub: 15 };
+
+  /* ---- Text measuring (deterministic estimate; CJK is full width) ---- */
+  const WIDE = /[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe4f\uff00-\uff60\uffe0-\uffe6]/;
+  function textWidth(text, size, latinEm) {
+    let em = 0;
+    for (const ch of text) em += WIDE.test(ch) || ch.codePointAt(0) > 0xffff ? 1.02 : latinEm;
+    return em * size;
+  }
+
+  function wrapText(text, size, latinEm, maxWidth) {
+    // Break on spaces, or between any two CJK characters.
+    const pieces = text.match(/[\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\uff00-\uff60]|[^\s\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\uff00-\uff60]+|\s+/g) || [];
+    const lines = [];
+    let cur = "";
+    for (const piece of pieces) {
+      if (cur.trim() && textWidth(cur + piece, size, latinEm) > maxWidth) {
+        lines.push(cur.trim());
+        cur = piece.trim() ? piece : "";
+      } else {
+        cur += piece;
+      }
+    }
+    if (cur.trim()) lines.push(cur.trim());
+    return lines.length ? lines : [""];
+  }
+
+  /* ========================================================================
+     Parser
+     ======================================================================== */
+  const SHAPES = [
+    // [open, closers, shape, default role]
+    ["(((", [")))"], "pill", "input"],
+    ["([", ["])"], "pill", "input"],
+    ["[(", [")]"], "store", "store"],
+    ["[[", ["]]"], "box", "service"],
+    ["((", ["))"], "pill", "input"],
+    ["{{", ["}}"], "box", "service"],
+    ["[/", ["/]", "\\]"], "box", "input"],
+    ["[\\", ["\\]", "/]"], "box", "input"],
+    ["[", ["]"], "box", "service"],
+    ["(", [")"], "round", "service"],
+    ["{", ["}"], "diamond", "service"],
+    [">", ["]"], "box", "ext"],
+  ];
+
+  const ID = /^[\p{L}\p{N}_]+(?:[-.](?![-.=>])[\p{L}\p{N}_]+)*/u;
+  const PLAIN_LINK = /^\s*([<xo]?)(--+>|--+[xo](?=[\s|])|---+|==+>|==+[xo](?=[\s|])|===+|-\.+->|-\.+-[xo](?=[\s|])|-\.+-|~~~+)/;
+  const TEXT_LINK = [
+    [/^\s*([<xo]?)--\s*("[^"]*"|[^\s-](?:.*?[^\s-])?)\s*(--+>|--+[xo](?=\s)|---*)/, "solid"],
+    [/^\s*([<xo]?)==\s*("[^"]*"|[^\s=](?:.*?[^\s=])?)\s*(==+>|==+[xo](?=\s)|===*)/, "thick"],
+    [/^\s*([<xo]?)-\.\s*("[^"]*"|[^\s.](?:.*?[^\s.])?)\s*(\.+->|\.+-[xo](?=\s)|\.+-)/, "dashed"],
+  ];
+  const IGNORED = /^(?:classDef|style|linkStyle|click|accTitle|accDescr|direction)\b/;
+  const OTHER_DIAGRAM = /^(sequenceDiagram|classDiagram|stateDiagram(?:-v2)?|erDiagram|gantt|pie|journey|gitGraph|mindmap|timeline|quadrantChart|requirementDiagram|C4\w+|sankey-beta|xychart-beta|block-beta|architecture-beta|packet-beta|kanban)\b/;
+
+  function decodeEntities(s) {
+    return s
+      .replace(/#quot;|&quot;/g, '"').replace(/#lt;|&lt;/g, "<").replace(/#gt;|&gt;/g, ">")
+      .replace(/#35;/g, "#").replace(/&amp;|#amp;/g, "&");
+  }
+
+  function cleanLabel(raw) {
+    let s = raw.trim();
+    if (s.length >= 2 && s.startsWith('"') && s.endsWith('"')) s = s.slice(1, -1);
+    s = s.replace(/^`|`$/g, "");
+    return s
+      .split(/<br\s*\/?>|\\n|\n/i)
+      .map((line) => decodeEntities(line.replace(/<\/?[a-z][^>]*>/gi, "").replace(/\*\*(.+?)\*\*/g, "$1")).trim())
+      .filter(Boolean);
+  }
+
+  class ParseError extends Error {
+    constructor(line, code, detail) {
+      super(code);
+      this.line = line;
+      this.code = code;
+      this.detail = detail || "";
+    }
+  }
+
+  // Statements end at a newline or `;`, except inside quotes or brackets.
+  function splitStatements(source) {
+    const out = [];
+    const lines = source.replace(/\r\n?/g, "\n").split("\n");
+    lines.forEach((text, i) => {
+      if (/^\s*(?:%%|```)/.test(text)) return;
+      let depth = 0;
+      let quoted = false;
+      let cur = "";
+      for (const ch of text) {
+        if (ch === '"') quoted = !quoted;
+        if (!quoted && "[({".includes(ch)) depth++;
+        if (!quoted && "])}".includes(ch)) depth = Math.max(0, depth - 1);
+        if (ch === ";" && !quoted && depth === 0) {
+          if (cur.trim()) out.push({ line: i + 1, text: cur.trim() });
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      cur = cur.replace(/\s%%.*$/, "");
+      if (cur.trim()) out.push({ line: i + 1, text: cur.trim() });
+    });
+    return out;
+  }
+
+  function parse(source) {
+    try {
+      return { ok: true, graph: parseGraph(String(source)) };
+    } catch (err) {
+      if (err instanceof ParseError) return { ok: false, error: { line: err.line, code: err.code, detail: err.detail } };
+      throw err;
+    }
+  }
+
+  function parseGraph(source) {
+    let title = "";
+    let lineOffset = 0;
+    const front = source.match(/^\s*(?:```\w*\s*\n)?---\s*\n([\s\S]*?)\n---\s*\n/);
+    if (front) {
+      const t = front[1].match(/^\s*title:\s*(.+)$/m);
+      if (t) title = t[1].trim().replace(/^["']|["']$/g, "");
+      lineOffset = front[0].split("\n").length - 1;
+      source = source.slice(front[0].length);
+    }
+
+    const statements = splitStatements(source).map((s) => ({ ...s, line: s.line + lineOffset }));
+    if (!statements.length) throw new ParseError(1, "empty");
+
+    const first = statements[0];
+    const other = first.text.match(OTHER_DIAGRAM);
+    if (other) throw new ParseError(first.line, "unsupported", other[1]);
+    const head = first.text.match(/^(?:flowchart(?:-elk)?|graph)\b\s*(TB|TD|BT|LR|RL)?\s*(.*)$/);
+    if (!head) throw new ParseError(first.line, "header", first.text.slice(0, 40));
+    const direction = head[1] === "TB" || !head[1] ? "TD" : head[1];
+    if (head[2]) first.text = head[2];
+    else statements.shift();
+
+    const nodes = new Map();
+    const clusters = [];
+    const edges = [];
+    const pendingRoles = [];
+    const stack = [];
+    let ignored = 0;
+
+    const touchNode = (id) => {
+      if (!nodes.has(id)) {
+        nodes.set(id, { id, lines: [id], shape: "box", role: "service", explicitRole: false, cluster: null });
+      }
+      const node = nodes.get(id);
+      // Nested subgraphs are flattened into the outermost one.
+      if (stack.length && node.cluster === null) node.cluster = stack[0].index;
+      return node;
+    };
+
+    const setRole = (node, name) => {
+      const role = name === "hero" ? "core" : name;
+      if (!ROLES.includes(role)) return;
+      node.role = role;
+      node.explicitRole = true;
+    };
+
+    const parseNode = (st, text) => {
+      const m = text.match(ID);
+      if (!m) throw new ParseError(st.line, "syntax", text.slice(0, 40) || st.text.slice(0, 40));
+      const id = m[0];
+      let rest = text.slice(id.length);
+      const asCluster = clusters.find((c) => c.id === id);
+      const node = asCluster ? null : touchNode(id);
+
+      const modern = rest.match(/^@\{([^}]*)\}/);
+      if (modern) {
+        const label = modern[1].match(/label:\s*("[^"]*"|[^,]+)/);
+        const shape = (modern[1].match(/shape:\s*([\w-]+)/) || [])[1] || "";
+        if (node && label) node.lines = cleanLabel(label[1]);
+        if (node && /^(?:cyl|db|database|cylinder|das|lin-cyl)/.test(shape)) Object.assign(node, { shape: "store", role: "store" });
+        else if (node && /^(?:diam|diamond|decision|question)/.test(shape)) node.shape = "diamond";
+        else if (node && /^(?:stadium|pill|terminal|circ|circle)/.test(shape)) Object.assign(node, { shape: "pill", role: "input" });
+        rest = rest.slice(modern[0].length);
+      } else {
+        const def = SHAPES.find(([open]) => rest.startsWith(open));
+        if (def) {
+          const [open, closers, shape, role] = def;
+          const body = rest.slice(open.length);
+          const quoted = body.match(/^\s*"[^"]*"\s*/);
+          let end = -1;
+          let closer = "";
+          for (const c of closers) {
+            const at = quoted ? (body.startsWith(c, quoted[0].length) ? quoted[0].length : -1) : body.indexOf(c);
+            if (at >= 0 && (end < 0 || at < end)) { end = at; closer = c; }
+          }
+          if (end < 0) throw new ParseError(st.line, "unclosed", (id + rest).slice(0, 40));
+          if (node) {
+            const lines = cleanLabel(body.slice(0, end));
+            node.lines = lines.length ? lines : [id];
+            node.shape = shape;
+            if (!node.explicitRole) node.role = role;
+          }
+          rest = body.slice(end + closer.length);
+        }
+      }
+      const cls = rest.match(/^:::([\w-]+)/);
+      if (cls) {
+        if (node) setRole(node, cls[1]);
+        rest = rest.slice(cls[0].length);
+      }
+      return { ref: asCluster ? { cluster: asCluster.index } : { node: id }, rest };
+    };
+
+    const parseGroup = (st, text) => {
+      const refs = [];
+      let rest = text;
+      for (;;) {
+        const r = parseNode(st, rest.trimStart());
+        refs.push(r.ref);
+        rest = r.rest;
+        const amp = rest.match(/^\s*&\s*/);
+        if (!amp) return { refs, rest };
+        rest = rest.slice(amp[0].length);
+      }
+    };
+
+    const parseLink = (st, text) => {
+      // `A -- text --> B` must be tried before `A --- B` only when text follows the dashes.
+      const plain = text.match(PLAIN_LINK);
+      if (plain) {
+        const body = plain[2];
+        let rest = text.slice(plain[0].length);
+        let label = "";
+        const pipe = rest.match(/^\s*\|((?:"[^"]*"|[^|])*)\|/);
+        if (pipe) {
+          label = cleanLabel(pipe[1]).join(" ");
+          rest = rest.slice(pipe[0].length);
+        }
+        const kind = body.startsWith("~") ? "hidden" : body.startsWith("=") ? "thick" : body.includes(".") ? "dashed" : "solid";
+        return { link: { kind, label, head: /[>xo]$/.test(body), tail: plain[1] !== "" }, rest };
+      }
+      for (const [re, kind] of TEXT_LINK) {
+        const m = text.match(re);
+        if (m) {
+          return {
+            link: { kind, label: cleanLabel(m[2]).join(" "), head: /[>xo]$/.test(m[3]), tail: m[1] !== "" },
+            rest: text.slice(m[0].length),
+          };
+        }
+      }
+      throw new ParseError(st.line, "syntax", text.trim().slice(0, 40));
+    };
+
+    for (const st of statements) {
+      const sub = st.text.match(/^subgraph\b\s*(.*)$/);
+      if (sub) {
+        const m = sub[1].match(/^([\p{L}\p{N}_.-]+)\s*\[(.*)\]\s*$/u);
+        const index = clusters.length;
+        const label = (m ? cleanLabel(m[2]) : cleanLabel(sub[1])).join(" ");
+        const id = m ? m[1] : sub[1].trim().replace(/^"|"$/g, "") || `subgraph-${index + 1}`;
+        clusters.push({ index, id, title: label, parent: stack.length ? stack[0].index : null });
+        stack.push(clusters[index]);
+        continue;
+      }
+      if (/^end$/.test(st.text)) {
+        if (!stack.length) throw new ParseError(st.line, "end");
+        stack.pop();
+        continue;
+      }
+      const cls = st.text.match(/^class\s+([\w,\s.-]+?)\s+([\w-]+)$/);
+      if (cls) {
+        pendingRoles.push([cls[1].split(",").map((x) => x.trim()), cls[2]]);
+        continue;
+      }
+      if (IGNORED.test(st.text)) { ignored++; continue; }
+
+      let { refs, rest } = parseGroup(st, st.text);
+      while (rest.trim()) {
+        const { link, rest: afterLink } = parseLink(st, rest);
+        if (!afterLink.trim()) throw new ParseError(st.line, "dangling", st.text.slice(-40));
+        const next = parseGroup(st, afterLink);
+        for (const from of refs) for (const to of next.refs) edges.push({ from, to, ...link, line: st.line });
+        refs = next.refs;
+        rest = next.rest;
+      }
+    }
+    if (stack.length) throw new ParseError(statements[statements.length - 1].line, "noend", stack[stack.length - 1].title);
+
+    for (const [ids, name] of pendingRoles) for (const id of ids) if (nodes.has(id)) setRole(nodes.get(id), name);
+
+    // An edge that names a subgraph attaches to that subgraph's first node.
+    const nodeList = [...nodes.values()];
+    const rootOf = (i) => (clusters[i].parent === null ? i : clusters[i].parent);
+    const resolve = (ref) => {
+      if (ref.node !== undefined) return ref.node;
+      const member = nodeList.find((n) => n.cluster === rootOf(ref.cluster));
+      return member ? member.id : null;
+    };
+    const flatEdges = edges
+      .map((e) => ({ ...e, from: resolve(e.from), to: resolve(e.to) }))
+      .filter((e) => e.from !== null && e.to !== null);
+
+    if (!nodeList.length) throw new ParseError(first.line, "empty");
+    if (nodeList.length > MAX_NODES) throw new ParseError(first.line, "toobig", `${nodeList.length} / ${MAX_NODES}`);
+    if (flatEdges.length > MAX_EDGES) throw new ParseError(first.line, "toobig", `${flatEdges.length} / ${MAX_EDGES}`);
+
+    // Without any explicit role, the best-connected node becomes the focal point.
+    if (!nodeList.some((n) => n.explicitRole)) {
+      const degree = new Map(nodeList.map((n) => [n.id, 0]));
+      for (const e of flatEdges) {
+        degree.set(e.from, degree.get(e.from) + 1);
+        degree.set(e.to, degree.get(e.to) + 1);
+      }
+      const top = nodeList
+        .filter((n) => n.shape === "box" || n.shape === "round")
+        .reduce((best, n) => (!best || degree.get(n.id) > degree.get(best.id) ? n : best), null);
+      if (top && degree.get(top.id) >= 3) top.role = "core";
+    }
+
+    return {
+      title,
+      direction,
+      nodes: nodeList,
+      clusters: clusters.filter((c) => c.parent === null && nodeList.some((n) => n.cluster === c.index)),
+      edges: flatEdges,
+      ignored,
+      nested: clusters.some((c) => c.parent !== null),
+    };
+  }
+
+  /* ========================================================================
+     Layout
+     ======================================================================== */
+  const GAP = { node: 30, dummy: 16, cluster: 34 };
+  const PAD = 18;          // cluster padding
+  const TITLE_PAD = 34;    // cluster padding on the side that carries its title
+  const TRACK = 13;        // distance between parallel edge runs
+  const ARROW = 20;        // straight run kept free in front of a node
+  const MARGIN = 36;
+
+  function measure(node, horizontal, inLabels, outCount) {
+    const maxW = node.shape === "diamond" ? 150 : 230;
+    const titleLines = wrapText(node.lines[0], FONT.title, 0.58, maxW);
+    const subLines = node.lines.slice(1).flatMap((l) => wrapText(l, FONT.sub, 0.6, maxW + 10));
+    const tw = Math.max(
+      ...titleLines.map((l) => textWidth(l, FONT.title, 0.58)),
+      ...subLines.map((l) => textWidth(l, FONT.sub, 0.6)),
+    );
+    const th = titleLines.length * LINE.title + subLines.length * LINE.sub;
+    let w;
+    let h;
+    if (node.shape === "diamond") {
+      w = Math.max(132, tw * 1.35 + 56);
+      h = Math.max(72, th * 1.5 + 40);
+    } else {
+      w = Math.max(132, tw + 40);
+      h = Math.max(52, th + 30);
+      if (node.shape === "pill") w = Math.max(w, tw + h);
+    }
+
+    // Leave room on each side for every port, and for labels sitting on incoming edges.
+    const slots = horizontal ? inLabels.map(() => 20) : inLabels.map((lw) => Math.max(22, lw + 12));
+    const inNeed = slots.reduce((a, b) => a + b, 0) + 16;
+    const outNeed = outCount * (horizontal ? 20 : 24) + 16;
+    const need = Math.max(inNeed, outNeed) * (node.shape === "diamond" ? 1.35 : 1);
+    if (horizontal) h = Math.max(h, need);
+    else w = Math.max(w, need);
+    return { w: Math.ceil(w / 4) * 4, h: Math.ceil(h / 4) * 4, titleLines, subLines };
+  }
+
+  function breakCycles(n, edges) {
+    const out = Array.from({ length: n }, () => []);
+    edges.forEach((e, i) => { if (e.a !== e.b) out[e.a].push(i); });
+    const mark = new Array(n).fill(0);
+    for (let root = 0; root < n; root++) {
+      if (mark[root]) continue;
+      const stack = [[root, 0]];
+      mark[root] = 1;
+      while (stack.length) {
+        const top = stack[stack.length - 1];
+        const [v, k] = top;
+        if (k >= out[v].length) { mark[v] = 2; stack.pop(); continue; }
+        top[1]++;
+        const e = edges[out[v][k]];
+        if (mark[e.b] === 1) e.reversed = true;
+        else if (mark[e.b] === 0) { mark[e.b] = 1; stack.push([e.b, 0]); }
+      }
+    }
+    for (const e of edges) if (e.reversed) [e.a, e.b] = [e.b, e.a];
+  }
+
+  function assignLayers(n, edges) {
+    const layer = new Array(n).fill(0);
+    const real = edges.filter((e) => e.a !== e.b);
+    const indeg = new Array(n).fill(0);
+    real.forEach((e) => indeg[e.b]++);
+    const order = [];
+    const queue = [];
+    for (let i = 0; i < n; i++) if (!indeg[i]) queue.push(i);
+    while (queue.length) {
+      const v = queue.shift();
+      order.push(v);
+      for (const e of real) {
+        if (e.a !== v) continue;
+        layer[e.b] = Math.max(layer[e.b], layer[v] + 1);
+        if (--indeg[e.b] === 0) queue.push(e.b);
+      }
+    }
+    // Pull sources next to their nearest successor so edges stay short.
+    for (const v of order.slice().reverse()) {
+      if (real.some((e) => e.b === v)) continue;
+      const succ = real.filter((e) => e.a === v).map((e) => layer[e.b]);
+      if (succ.length) layer[v] = Math.min(...succ) - 1;
+    }
+    const lo = Math.min(...layer);
+    return layer.map((l) => l - lo);
+  }
+
+  /* Place items on the cross axis near their desired centers. Items conflict when their layer
+     ranges overlap. The result averages a forward and a backward pass that share one ordering,
+     so every separation constraint holds in the average as well. */
+  function placeItems(items, gapOf) {
+    const order = items.slice().sort((p, q) => p.want - q.want || p.pos - q.pos || p.seq - q.seq);
+    const clash = (p, q) => p.lo <= q.hi && q.lo <= p.hi;
+    const fwd = new Map();
+    const bwd = new Map();
+    for (let i = 0; i < order.length; i++) {
+      const it = order[i];
+      let x = it.want;
+      for (let j = 0; j < i; j++) {
+        const o = order[j];
+        if (clash(it, o)) x = Math.max(x, fwd.get(o) + o.after + gapOf(it, o) + it.before);
+      }
+      fwd.set(it, x);
+    }
+    for (let i = order.length - 1; i >= 0; i--) {
+      const it = order[i];
+      let x = it.want;
+      for (let j = order.length - 1; j > i; j--) {
+        const o = order[j];
+        if (clash(it, o)) x = Math.min(x, bwd.get(o) - o.before - gapOf(it, o) - it.after);
+      }
+      bwd.set(it, x);
+    }
+    for (const it of order) it.pos = (fwd.get(it) + bwd.get(it)) / 2;
+  }
+
+  function layout(graph) {
+    const horizontal = graph.direction === "LR" || graph.direction === "RL";
+    const mirrored = graph.direction === "RL" || graph.direction === "BT";
+    const index = new Map(graph.nodes.map((n, i) => [n.id, i]));
+    const n = graph.nodes.length;
+
+    const edges = graph.edges.map((e, i) => ({
+      id: i, src: e, a: index.get(e.from), b: index.get(e.to), reversed: false,
+      labelW: e.label && e.kind !== "hidden" ? textWidth(e.label, FONT.label, 0.6) + 12 : 0,
+    }));
+    const loops = edges.filter((e) => e.a === e.b);
+    breakCycles(n, edges);
+    const layerOf = assignLayers(n, edges);
+    const flow = edges.filter((e) => e.a !== e.b);
+    const layerCount = Math.max(...layerOf) + 1;
+
+    /* ---- Items: real nodes, then one dummy per layer an edge passes through ---- */
+    const items = graph.nodes.map((node, i) => {
+      const incoming = flow.filter((e) => e.b === i);
+      const size = measure(node, horizontal, incoming.map((e) => e.labelW), flow.filter((e) => e.a === i).length);
+      const cross = horizontal ? size.h : size.w;
+      const hasLoop = loops.some((e) => e.a === i);
+      return {
+        seq: i, node, size, dummy: false, cluster: node.cluster, layer: layerOf[i], lo: layerOf[i], hi: layerOf[i],
+        before: cross / 2, after: cross / 2 + (hasLoop ? 30 : 0), half: cross / 2,
+        main: horizontal ? size.w : size.h, links: [], pos: 0, want: 0,
+      };
+    });
+    const segments = [];
+    for (const e of flow) {
+      const same = items[e.a].cluster !== null && items[e.a].cluster === items[e.b].cluster;
+      let prev = items[e.a];
+      e.chain = [prev];
+      for (let l = layerOf[e.a] + 1; l < layerOf[e.b]; l++) {
+        const d = {
+          seq: items.length, dummy: true, cluster: same ? items[e.a].cluster : null, layer: l, lo: l, hi: l,
+          before: 4, after: 4, half: 4, main: 0, links: [], pos: 0, want: 0,
+        };
+        items.push(d);
+        segments.push({ e, from: prev, to: d });
+        e.chain.push(d);
+        prev = d;
+      }
+      segments.push({ e, from: prev, to: items[e.b], last: true });
+      e.chain.push(items[e.b]);
+    }
+    for (const s of segments) {
+      const weight = s.from.dummy && s.to.dummy ? 4 : s.from.dummy || s.to.dummy ? 2 : 1;
+      s.from.links.push({ to: s.to, weight, down: true });
+      s.to.links.push({ to: s.from, weight, down: false });
+    }
+
+    /* ---- Blocks: a cluster moves as one item spanning its layers ---- */
+    const blocks = [];
+    for (const c of graph.clusters) {
+      const members = items.filter((it) => it.cluster === c.index);
+      blocks.push({
+        seq: members[0].seq, cluster: c, members, pos: 0, want: 0,
+        lo: Math.min(...members.map((m) => m.layer)), hi: Math.max(...members.map((m) => m.layer)),
+      });
+    }
+    for (const it of items) if (it.cluster === null) blocks.push({ seq: it.seq, item: it, members: [it], lo: it.layer, hi: it.layer, pos: 0, want: 0 });
+    const itemGap = (p, q) => (p.dummy || q.dummy ? GAP.dummy : GAP.node);
+    const blockGap = (p, q) => (p.cluster || q.cluster ? GAP.cluster : itemGap(p.item, q.item));
+    const crossPadStart = horizontal ? TITLE_PAD : PAD;
+
+    const refreshBlocks = () => {
+      for (const b of blocks) {
+        if (b.item) { b.pos = b.item.pos; b.before = b.item.before; b.after = b.item.after; continue; }
+        const lo = Math.min(...b.members.map((m) => m.pos - m.before));
+        const hi = Math.max(...b.members.map((m) => m.pos + m.after));
+        const titleW = horizontal ? 0 : textWidth(b.cluster.title, FONT.label, 0.68) + 24;
+        const slack = Math.max(0, titleW - (hi - lo) - PAD * 2);
+        b.pos = (lo + hi) / 2;
+        b.before = (hi - lo) / 2 + crossPadStart + slack / 2;
+        b.after = (hi - lo) / 2 + PAD + slack / 2;
+      }
+    };
+
+    const settle = (pickLinks) => {
+      for (const it of items) {
+        const links = it.links.filter(pickLinks);
+        const use = links.length ? links : it.links;
+        const total = use.reduce((s, l) => s + l.weight, 0);
+        it.want = total ? use.reduce((s, l) => s + l.to.pos * l.weight, 0) / total : it.pos;
+      }
+      for (const b of blocks) if (b.cluster) placeItems(b.members, itemGap);
+      refreshBlocks();
+      for (const b of blocks) b.want = b.item ? b.item.want : b.pos;
+      const before = new Map(blocks.map((b) => [b, b.pos]));
+      placeItems(blocks, blockGap);
+      for (const b of blocks) {
+        if (b.item) b.item.pos = b.pos;
+        else for (const m of b.members) m.pos += b.pos - before.get(b);
+      }
+    };
+
+    const cost = () => {
+      let c = 0;
+      for (let i = 0; i < segments.length; i++) {
+        const s = segments[i];
+        c += Math.abs(s.from.pos - s.to.pos) * (s.from.dummy || s.to.dummy ? 0.6 : 0.4);
+        for (let j = i + 1; j < segments.length; j++) {
+          const t = segments[j];
+          if (s.from.layer !== t.from.layer) continue;
+          if ((s.from.pos - t.from.pos) * (s.to.pos - t.to.pos) < 0) c += 160;
+        }
+      }
+      return c;
+    };
+
+    // Start from input order, then alternate sweeps and keep the best arrangement seen.
+    const perLayer = new Array(layerCount).fill(0);
+    for (const it of items) { it.pos = perLayer[it.layer]; perLayer[it.layer] += 160; }
+    let best = null;
+    const sweeps = [(l) => !l.down, (l) => l.down, () => true, () => true];
+    for (let round = 0; round < 28; round++) {
+      settle(sweeps[round % sweeps.length]);
+      const c = cost();
+      if (!best || c < best.c - 0.01) best = { c, pos: items.map((it) => it.pos) };
+    }
+    items.forEach((it, i) => { it.pos = best.pos[i]; });
+    refreshBlocks();
+
+    // Averaging leaves slack. Keeping the order, slide each block toward the weighted median of its
+    // neighbours as far as the blocks beside it allow, so short links become straight.
+    const straighten = (b) => {
+      const inside = new Set(b.members);
+      const pulls = b.members.flatMap((m) => m.links.filter((l) => !inside.has(l.to)).map((l) => ({ at: b.pos + l.to.pos - m.pos, weight: l.weight })));
+      if (!pulls.length) return;
+      pulls.sort((p, q) => p.at - q.at);
+      const half = pulls.reduce((sum, l) => sum + l.weight, 0) / 2;
+      let sum = 0;
+      let k = 0;
+      while (sum + pulls[k].weight < half) sum += pulls[k++].weight;
+      const want = sum + pulls[k].weight === half ? (pulls[k].at + pulls[k + 1].at) / 2 : pulls[k].at;
+      let lo = -Infinity;
+      let hi = Infinity;
+      for (const o of blocks) {
+        if (o === b || o.lo > b.hi || b.lo > o.hi) continue;
+        if (o.pos < b.pos) lo = Math.max(lo, o.pos + o.after + blockGap(o, b) + b.before);
+        else hi = Math.min(hi, o.pos - o.before - blockGap(b, o) - b.after);
+      }
+      if (lo > hi) return;
+      const move = Math.max(lo, Math.min(hi, want)) - b.pos;
+      b.pos += move;
+      for (const m of b.members) m.pos += move;
+    };
+    for (let round = 0; round < 8; round++) {
+      const order = blocks.slice().sort((p, q) => (round % 2 ? q.pos - p.pos : p.pos - q.pos) || p.seq - q.seq);
+      order.forEach(straighten);
+    }
+
+    /* ---- Ports: spread edges along each node side, ordered by where they go ---- */
+    for (const it of items) {
+      if (it.dummy) continue;
+      for (const [side, mine, other, seg] of [
+        ["in", "to", "from", segments.filter((s) => s.to === it)],
+        ["out", "from", "to", segments.filter((s) => s.from === it)],
+      ]) {
+        seg.sort((p, q) => p[other].pos - q[other].pos || p.e.id - q.e.id);
+        const room = seg.map((s) => (side === "in" && !horizontal && s.last && s.e.labelW ? s.e.labelW + 12 : horizontal ? 20 : 24));
+        const total = room.reduce((a, b) => a + b, 0);
+        let at = it.pos - total / 2;
+        seg.forEach((s, i) => {
+          s[`${mine}Port`] = at + room[i] / 2;
+          s[`${mine}Solo`] = seg.length === 1;
+          at += room[i];
+        });
+      }
+    }
+    for (const s of segments) {
+      if (s.from.dummy) { s.fromPort = s.from.pos; s.fromSolo = false; }
+      if (s.to.dummy) { s.toPort = s.to.pos; s.toSolo = false; }
+    }
+    // Remove tiny jogs: a lone port may slide along its side to meet the other end.
+    for (const s of segments) {
+      const d = s.toPort - s.fromPort;
+      if (!d || Math.abs(d) > 26) continue;
+      const fits = (it, v) => !it.dummy && it.node.shape !== "diamond" && Math.abs(v - it.pos) <= it.half - 14;
+      if (s.toSolo && fits(s.to, s.fromPort) && !(s.last && s.e.labelW && !horizontal)) s.toPort = s.fromPort;
+      else if (s.fromSolo && fits(s.from, s.toPort)) s.fromPort = s.toPort;
+    }
+
+    // Sub-pixel differences would draw as slanted lines; carry one value down the whole chain instead.
+    segments.forEach((s, i) => {
+      if (Math.abs(s.toPort - s.fromPort) > 0.5) return;
+      s.toPort = s.fromPort;
+      if (s.to.dummy) segments[i + 1].fromPort = s.toPort;
+    });
+
+    /* ---- Tracks: overlapping cross-axis runs in one gap never share a line ---- */
+    const gaps = Array.from({ length: Math.max(0, layerCount - 1) }, () => []);
+    for (const s of segments) if (Math.abs(s.toPort - s.fromPort) > 0.5) gaps[s.from.layer].push(s);
+    const within = (v, s) => v > Math.min(s.fromPort, s.toPort) - 1 && v < Math.max(s.fromPort, s.toPort) + 1;
+    const near = (u, v) => Math.abs(u - v) < 7;
+    // Crossings (and, much worse, collinear overlaps) caused by putting p on an earlier track than q.
+    const penalty = (p, q) =>
+      (within(p.toPort, q) ? 1 : 0) + (within(q.fromPort, p) ? 1 : 0) + (near(p.toPort, q.fromPort) ? 50 : 0);
+    const trackCount = gaps.map((list) => {
+      const order = [];
+      for (const s of list) {
+        let bestAt = 0;
+        let bestCost = Infinity;
+        for (let at = 0; at <= order.length; at++) {
+          let c = 0;
+          order.forEach((o, i) => { c += i < at ? penalty(o, s) : penalty(s, o); });
+          if (c < bestCost) { bestCost = c; bestAt = at; }
+        }
+        order.splice(bestAt, 0, s);
+      }
+      let used = 0;
+      order.forEach((s, i) => {
+        s.track = 0;
+        const lo = Math.min(s.fromPort, s.toPort) - 9;
+        const hi = Math.max(s.fromPort, s.toPort) + 9;
+        for (let j = 0; j < i; j++) {
+          const o = order[j];
+          if (Math.min(o.fromPort, o.toPort) < hi && Math.max(o.fromPort, o.toPort) > lo) s.track = Math.max(s.track, o.track + 1);
+        }
+        used = Math.max(used, s.track + 1);
+      });
+      return used;
+    });
+
+    /* ---- Main axis: each gap holds [cluster end][tracks][labels][cluster start][arrow] ---- */
+    const titleAtStart = !horizontal && !mirrored;
+    const titleAtEnd = !horizontal && mirrored;
+    const thick = Array.from({ length: layerCount }, (_, l) => Math.max(0, ...items.filter((it) => it.layer === l).map((it) => it.main)));
+    const clusterBlocks = blocks.filter((b) => b.cluster);
+    const startPad = (l) => (clusterBlocks.some((b) => b.lo === l) ? (titleAtStart ? TITLE_PAD : PAD) : 0);
+    const endPad = (l) => (clusterBlocks.some((b) => b.hi === l) ? (titleAtEnd ? TITLE_PAD : PAD) : 0);
+    const layerStart = [];
+    const trackBase = [];
+    const labelZone = [];
+    let main = startPad(0);
+    for (let l = 0; l < layerCount; l++) {
+      layerStart[l] = main;
+      main += thick[l];
+      if (l === layerCount - 1) break;
+      const labels = segments.filter((s) => s.last && s.to.layer === l + 1 && s.e.labelW);
+      labelZone[l + 1] = labels.length ? (horizontal ? Math.max(...labels.map((s) => s.e.labelW)) + 6 : 20) : 0;
+      main += endPad(l) + 14;
+      trackBase[l] = main;
+      main += Math.max(0, trackCount[l] - 1) * TRACK + 12 + labelZone[l + 1] + startPad(l + 1) + ARROW;
+    }
+    const mainSize = main + endPad(layerCount - 1);
+
+    /* ---- Emit geometry on abstract axes ---- */
+    const centerMain = (it) => layerStart[it.layer] + thick[it.layer] / 2;
+    // Distance from a node's center line to its outline at a given cross offset.
+    const outline = (it, v) => {
+      if (it.dummy) return 0;
+      const half = it.main / 2;
+      const off = Math.min(Math.abs(v - it.pos), it.half);
+      if (it.node.shape === "diamond") return half * (1 - off / it.half);
+      if (it.node.shape === "pill") {
+        const r = Math.min(half, it.half);
+        const into = off - (it.half - r);
+        return into > 0 ? half - r + Math.sqrt(Math.max(0, r * r - into * into)) : half;
+      }
+      return half;
+    };
+
+    const crossLo = Math.min(...blocks.map((b) => b.pos - b.before));
+    const crossHi = Math.max(...blocks.map((b) => b.pos + b.after));
+    const crossSize = crossHi - crossLo;
+    const point = (m, c) => {
+      const mm = (mirrored ? mainSize - m : m) + MARGIN;
+      const cc = c - crossLo + MARGIN;
+      return horizontal ? [mm, cc] : [cc, mm];
+    };
+    const rect = (m0, m1, c0, c1) => {
+      const [x0, y0] = point(m0, c0);
+      const [x1, y1] = point(m1, c1);
+      return { x: Math.min(x0, x1), y: Math.min(y0, y1), w: Math.abs(x1 - x0), h: Math.abs(y1 - y0) };
+    };
+
+    const outNodes = items.filter((it) => !it.dummy).map((it) => {
+      const m = centerMain(it);
+      return {
+        ...rect(m - it.main / 2, m + it.main / 2, it.pos - it.half, it.pos + it.half),
+        id: it.node.id, shape: it.node.shape, role: it.node.role,
+        titleLines: it.size.titleLines, subLines: it.size.subLines,
+      };
+    });
+    const outClusters = clusterBlocks.map((b) => ({
+      ...rect(
+        layerStart[b.lo] - (titleAtStart ? TITLE_PAD : PAD),
+        layerStart[b.hi] + thick[b.hi] + (titleAtEnd ? TITLE_PAD : PAD),
+        b.pos - b.before, b.pos + b.after,
+      ),
+      title: b.cluster.title,
+    }));
+
+    const outEdges = [];
+    for (const e of flow) {
+      if (e.src.kind === "hidden") continue;
+      const segs = segments.filter((s) => s.e === e);
+      const pts = [];
+      for (const s of segs) {
+        if (!s.from.dummy) pts.push([centerMain(s.from) + outline(s.from, s.fromPort), s.fromPort]);
+        if (s.track !== undefined) {
+          const t = trackBase[s.from.layer] + s.track * TRACK;
+          pts.push([t, s.fromPort], [t, s.toPort]);
+        }
+        if (!s.to.dummy) pts.push([centerMain(s.to) - outline(s.to, s.toPort), s.toPort]);
+      }
+      let label = null;
+      if (e.labelW) {
+        const lastSeg = segs[segs.length - 1];
+        const l = lastSeg.to.layer;
+        const zoneEnd = layerStart[l] - ARROW - startPad(l);
+        const [cx, cy] = point(zoneEnd - labelZone[l] / 2, lastSeg.toPort);
+        label = { text: e.src.label, x: cx - e.labelW / 2, y: cy - 9, w: e.labelW, h: 18 };
+      }
+      const points = pts.map(([m, c]) => point(m, c));
+      if (e.reversed) points.reverse();
+      outEdges.push({ points, kind: e.src.kind, head: e.src.head, tail: e.src.tail, label, from: e.src.from, to: e.src.to });
+    }
+    for (const e of loops) {
+      if (e.src.kind === "hidden") continue;
+      const it = items[e.a];
+      const m = centerMain(it);
+      const reach = Math.min(16, it.main / 4);
+      const edge = it.pos + it.half;
+      outEdges.push({
+        points: [[m - reach, edge], [m - reach, edge + 20], [m + reach, edge + 20], [m + reach, edge]].map(([a, b]) => point(a, b)),
+        kind: e.src.kind, head: e.src.head, tail: e.src.tail, label: null, from: e.src.from, to: e.src.to,
+      });
+    }
+
+    return {
+      width: Math.ceil((horizontal ? mainSize : crossSize) + MARGIN * 2),
+      height: Math.ceil((horizontal ? crossSize : mainSize) + MARGIN * 2),
+      horizontal,
+      nodes: outNodes,
+      clusters: outClusters,
+      edges: outEdges,
+    };
+  }
+
+  globalThis.FlowLayout = { parse, layout, FONT, LINE, ROLES };
+})();

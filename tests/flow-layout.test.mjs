@@ -1,0 +1,220 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import "../flow-layout.js";
+
+const { parse, layout } = globalThis.FlowLayout;
+
+const ok = (src) => {
+  const res = parse(src);
+  assert.ok(res.ok, `expected to parse: ${JSON.stringify(res.error)}\n${src}`);
+  return res.graph;
+};
+const edgeList = (g) => g.edges.map((e) => `${e.from}>${e.to}`);
+const node = (g, id) => g.nodes.find((n) => n.id === id);
+
+/* ---- Parser ---- */
+test("shapes, labels and roles", () => {
+  const g = ok(`flowchart LR
+    U([使用者]) --> A[API Gateway<br/>TLS :443]
+    A --> D[(PostgreSQL)]
+    A --> Q{已登入?}
+    A --> S("round")
+    A --> X["quoted (with) [brackets]"]:::ext`);
+  assert.equal(g.direction, "LR");
+  assert.deepEqual(node(g, "A").lines, ["API Gateway", "TLS :443"]);
+  assert.equal(node(g, "D").role, "store");
+  assert.equal(node(g, "Q").shape, "diamond");
+  assert.equal(node(g, "U").shape, "pill");
+  assert.deepEqual(node(g, "X").lines, ["quoted (with) [brackets]"]);
+  assert.equal(node(g, "X").role, "ext");
+});
+
+test("every link syntax", () => {
+  const cases = {
+    "A-->B": ["solid", "", true, false],
+    "A --- B": ["solid", "", false, false],
+    "A ----> B": ["solid", "", true, false],
+    "A -.-> B": ["dashed", "", true, false],
+    "A -.- B": ["dashed", "", false, false],
+    "A ==> B": ["thick", "", true, false],
+    "A <--> B": ["solid", "", true, true],
+    "A -->|yes| B": ["solid", "yes", true, false],
+    'A -->|"a | b"| B': ["solid", "a | b", true, false],
+    "A -- text here --> B": ["solid", "text here", true, false],
+    "A--text-->B": ["solid", "text", true, false],
+    "A -- text --- B": ["solid", "text", false, false],
+    "A -. async .-> B": ["dashed", "async", true, false],
+    "A == big ==> B": ["thick", "big", true, false],
+    "A ~~~ B": ["hidden", "", false, false],
+  };
+  for (const [src, [kind, label, head, tail]] of Object.entries(cases)) {
+    const [e] = ok(`graph TD\n${src}`).edges;
+    assert.deepEqual([e.kind, e.label, e.head, e.tail, e.from, e.to], [kind, label, head, tail, "A", "B"], src);
+  }
+});
+
+test("chains, groups, semicolons, hyphenated ids, comments, fences, front matter", () => {
+  assert.deepEqual(edgeList(ok("graph LR; A-->B-->C; A-->C")), ["A>B", "B>C", "A>C"]);
+  assert.deepEqual(edgeList(ok("graph LR\nA & B --> C & D")), ["A>C", "A>D", "B>C", "B>D"]);
+  assert.deepEqual(edgeList(ok("graph LR\norder-svc-->user.db %% note")), ["order-svc>user.db"]);
+  const g = ok("```mermaid\n---\ntitle: 訂單系統\n---\nflowchart TB\n%% hi\nA-->B\n```");
+  assert.equal(g.title, "訂單系統");
+  assert.equal(g.direction, "TD");
+});
+
+test("subgraphs, including nested ones and edges that point at them", () => {
+  const g = ok(`flowchart TD
+    subgraph core [核心服務]
+      A --> B
+      subgraph inner
+        C
+      end
+    end
+    subgraph Data
+      D[(db)]
+    end
+    B --> Data
+    style A fill:#f00
+    classDef x fill:#fff`);
+  assert.deepEqual(g.clusters.map((c) => c.title), ["核心服務", "Data"]);
+  assert.equal(node(g, "C").cluster, node(g, "A").cluster);
+  assert.ok(edgeList(g).includes("B>D"));
+  assert.equal(g.ignored, 2);
+  assert.equal(g.nested, true);
+});
+
+test("focal node: explicit role wins, otherwise the best-connected box", () => {
+  const src = "flowchart LR\nA-->H\nB-->H\nH-->C";
+  assert.equal(node(ok(src), "H").role, "core");
+  const g = ok(`${src}\nclass A core`);
+  assert.equal(node(g, "A").role, "core");
+  assert.equal(node(g, "H").role, "service");
+});
+
+test("errors name the line and the reason", () => {
+  const fail = (src) => { const r = parse(src); assert.equal(r.ok, false, src); return [r.error.line, r.error.code]; };
+  assert.deepEqual(fail(""), [1, "empty"]);
+  assert.deepEqual(fail("sequenceDiagram\nA->>B: hi"), [1, "unsupported"]);
+  assert.deepEqual(fail("hello"), [1, "header"]);
+  assert.deepEqual(fail("graph TD\nA-->B\nA-->[oops"), [3, "syntax"]);
+  assert.deepEqual(fail("graph TD\nA[no close-->B"), [2, "unclosed"]);
+  assert.deepEqual(fail("graph TD\nA-->"), [2, "dangling"]);
+  assert.deepEqual(fail("graph TD\nsubgraph X\nA"), [3, "noend"]);
+  assert.deepEqual(fail("---\ntitle: t\n---\ngraph TD\nA[no close"), [5, "unclosed"]);
+  assert.equal(fail(`graph TD\n${Array.from({ length: 90 }, (_, i) => `n${i}-->n${i + 1}`).join("\n")}`)[1], "toobig");
+});
+
+/* ---- Layout invariants ---- */
+const overlap = (a, b, slack = 0) =>
+  a.x < b.x + b.w - slack && b.x < a.x + a.w - slack && a.y < b.y + b.h - slack && b.y < a.y + a.h - slack;
+const inside = (a, b) => a.x >= b.x - 0.01 && a.y >= b.y - 0.01 && a.x + a.w <= b.x + b.w + 0.01 && a.y + a.h <= b.y + b.h + 0.01;
+
+function assertClean(src, what = src) {
+  const g = ok(src);
+  const L = layout(g);
+  const page = { x: 0, y: 0, w: L.width, h: L.height };
+  const byId = new Map(L.nodes.map((n) => [n.id, n]));
+  for (const v of [L.width, L.height]) assert.ok(Number.isFinite(v), what);
+
+  L.nodes.forEach((a, i) => {
+    assert.ok(inside(a, page), `${what}: ${a.id} leaves the page`);
+    L.nodes.slice(i + 1).forEach((b) => assert.ok(!overlap(a, b), `${what}: ${a.id} overlaps ${b.id}`));
+  });
+  L.clusters.forEach((c, i) => {
+    assert.ok(inside(c, page), `${what}: cluster ${c.title} leaves the page`);
+    L.clusters.slice(i + 1).forEach((d) => assert.ok(!overlap(c, d), `${what}: clusters ${c.title}/${d.title} overlap`));
+    const id = g.clusters[i].index;
+    for (const n of g.nodes) {
+      const box = byId.get(n.id);
+      if (n.cluster === id) assert.ok(inside(box, c), `${what}: ${n.id} outside its cluster`);
+      else assert.ok(!overlap(box, c), `${what}: ${n.id} intrudes into ${c.title}`);
+    }
+  });
+
+  const labels = L.edges.filter((e) => e.label).map((e) => e.label);
+  labels.forEach((a, i) => {
+    labels.slice(i + 1).forEach((b) => assert.ok(!overlap(a, b), `${what}: labels "${a.text}" / "${b.text}" overlap`));
+    L.nodes.forEach((n) => assert.ok(!overlap(a, n), `${what}: label "${a.text}" covers ${n.id}`));
+  });
+
+  for (const e of L.edges) {
+    for (let i = 1; i < e.points.length; i++) {
+      const [x1, y1] = e.points[i - 1];
+      const [x2, y2] = e.points[i];
+      assert.ok(Math.abs(x1 - x2) < 0.01 || Math.abs(y1 - y2) < 0.01, `${what}: ${e.from}>${e.to} is not orthogonal`);
+      const seg = { x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x1 - x2), h: Math.abs(y1 - y2) };
+      for (const n of L.nodes) {
+        if (n.id === e.from || n.id === e.to) continue;
+        assert.ok(!overlap(seg, n), `${what}: ${e.from}>${e.to} runs through ${n.id}`);
+      }
+    }
+  }
+  return L;
+}
+
+const SAMPLES = {
+  order: `flowchart LR
+    C([顧客 App]) -->|HTTPS| G[API Gateway]
+    subgraph svc [訂單領域]
+      G --> O[訂單服務<br/>order-svc]
+      O --> P[付款服務]
+    end
+    O --> D[(PostgreSQL)]
+    O -.->|事件| K[[Kafka]]
+    K -.-> N[通知服務]
+    N --> C`,
+  decision: `flowchart TD
+    A([開始]) --> B{需要核准?}
+    B -->|是| C[送主管審核]
+    B -->|否，自動放行| D[執行]
+    C --> E{核准?}
+    E -->|是| D
+    E -->|否| F([結束])
+    D --> F
+    D --> D`,
+  mesh: `flowchart TD
+    A --> D & E & F
+    B --> D & E & F
+    C --> D & E & F
+    A --> G
+    F --> G`,
+};
+
+test("sample diagrams have no overlaps in any direction", () => {
+  for (const [name, src] of Object.entries(SAMPLES)) {
+    for (const dir of ["LR", "RL", "TD", "BT"]) assertClean(src.replace(/flowchart \w+/, `flowchart ${dir}`), `${name}/${dir}`);
+  }
+});
+
+test("direction controls which way edges advance", () => {
+  const at = (dir) => { const L = layout(ok(`flowchart ${dir}\nA-->B`)); return L.nodes; };
+  assert.ok(at("LR")[0].x < at("LR")[1].x);
+  assert.ok(at("RL")[0].x > at("RL")[1].x);
+  assert.ok(at("TD")[0].y < at("TD")[1].y);
+  assert.ok(at("BT")[0].y > at("BT")[1].y);
+});
+
+test("random graphs with clusters, cycles and labels stay clean", () => {
+  let seed = 20261224;
+  const rnd = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor((seed / 2147483648) * n); };
+  for (let round = 0; round < 240; round++) {
+    const count = 2 + rnd(16);
+    const dir = ["LR", "RL", "TD", "BT"][rnd(4)];
+    const lines = [`flowchart ${dir}`];
+    const shapes = [["[", "]"], ["(", ")"], ["{", "}"], ["[(", ")]"], ["([", "])"]];
+    for (let i = 0; i < count; i++) {
+      const [o, c] = shapes[rnd(shapes.length)];
+      lines.push(`n${i}${o}${["服務", "Gateway", "很長很長的中文節點名稱需要自動換行才放得下", "x"][rnd(4)]} ${i}${c}`);
+    }
+    const groups = rnd(4);
+    for (let k = 0; k < groups; k++) {
+      lines.push(`subgraph g${k} [群組 ${k}]`);
+      for (let i = 0; i < count; i++) if (i % 4 === k) lines.push(`n${i}`);
+      lines.push("end");
+    }
+    for (let k = 0; k < count + rnd(count); k++) {
+      lines.push(`n${rnd(count)} ${["-->", "-.->", "-->|標籤|", "-->|a longer label|", "<-->"][rnd(5)]} n${rnd(count)}`);
+    }
+    assertClean(lines.join("\n"), `round ${round}\n${lines.join("\n")}\n`);
+  }
+});
