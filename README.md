@@ -2,6 +2,9 @@
 
 一個零依賴、免打包的靜態視覺風格標本館與 **5 層材質自由組裝工坊**，收錄 **35 套圖表設計風格 × 102 份獨立 HTML 向量圖表**，並支援即時拆解更換底牆、光影、玻璃隔間、家具方框與色票，一鍵匯出獨立 `.html` 與可複用 Prompt／JSON。
 
+- **GitHub Pages 線上展示（啟用 Pages 後）**：https://seafoamhare.github.io/diagram-style-gallery/
+- **直接開啟材質工坊**：https://seafoamhare.github.io/diagram-style-gallery/#composer
+
 ## 快速使用
 
 ### 1. 本機直接瀏覽（免伺服器）
