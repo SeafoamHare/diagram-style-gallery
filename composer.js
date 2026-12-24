@@ -5,7 +5,14 @@
   "use strict";
 
   const E = window.DiagramEngine;
+  const Flow = window.FlowLayout;
+  const Share = window.ShareKit;
+  const { t, localize } = window.I18N;
   const STORAGE_CUSTOM = "dsg_custom_styles_v1";
+  const STORAGE_MINE = "dsg_my_diagram_v1";
+  const STORAGE_MINE_KEPT = "dsg_my_diagram_kept_v1";
+  const byId = (id) => document.getElementById(id);
+  const toast = (msg) => window.GalleryApp && window.GalleryApp.showToast(msg);
 
   /* ---- Base Presets Mapped Directly to 5-Layer Recipes ---- */
   const PRESET_RECIPES = {
@@ -140,9 +147,18 @@
       lightMode: "none", lightColor: "#ffffff", lightOpacity: 0.15,
       shadowMode: "none", shadowStrength: 0.12,
       glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#111111", glassHardware: "none",
-      nodeStyle: "solid-hero", nodeSurface: "#ffffff", nodeSecondary: "#f2c900", nodeHeroFill: "#c21e26", nodeRadius: 0, trimColor: "#111111",
+      nodeStyle: "color-block", nodeSurface: "#ffffff", nodeSecondary: "#edebe3", nodeHeroFill: "#c21e26", nodeRadius: 0, trimColor: "#f2c900",
       inkColor: "#111111", mutedColor: "#383838", accentColor: "#c21e26", linkColor: "#184799",
-      strokeWeight: 1.9, titleFont: "sans", eyebrowTag: "DE STIJL · NEO-PLASTICISM", headerBar: "triad",
+      strokeWeight: 1.9, titleFont: "sans", eyebrowTag: "DE STIJL · NEO-PLASTICISM", headerBar: "primaries",
+    },
+    "constructivism": {
+      wallTexture: "none", wallColor: "#efe5cf", wallIntensity: 0.08,
+      lightMode: "none", lightColor: "#ffffff", lightOpacity: 0.15,
+      shadowMode: "none", shadowStrength: 0.12,
+      glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#141414", glassHardware: "none",
+      nodeStyle: "solid-hero", nodeSurface: "#f5eedd", nodeSecondary: "#e2d8c2", nodeHeroFill: "#b21b16", nodeRadius: 0, trimColor: "#141414",
+      inkColor: "#141414", mutedColor: "#3f3a32", accentColor: "#b21b16", linkColor: "#141414",
+      strokeWeight: 2, titleFont: "sans", eyebrowTag: "SOVIET CONSTRUCTIVISM · 1925", headerBar: "poster",
     },
     "risograph": {
       wallTexture: "dots", wallColor: "#f7f2e7", wallIntensity: 0.14,
@@ -259,6 +275,7 @@
     { id: "stripe", label: "左側模組條" },
     { id: "flat", label: "極簡扁平框" },
     { id: "solid-hero", label: "實心焦點塊" },
+    { id: "color-block", label: "角色色塊" },
     { id: "sketchy", label: "手繪白板框" },
   ];
 
@@ -289,28 +306,171 @@
     { name: "風格紅 × 鈷藍", accent: "#c21e26", link: "#184799", hero: "#fbefef" },
   ];
 
+  const BASE_RECIPE = PRESET_RECIPES["concrete-fluted"];
+
   /* ---- Composer State ---- */
   const cState = {
     diagram: "architecture",
-    recipe: { ...PRESET_RECIPES["concrete-fluted"] },
+    recipe: { ...BASE_RECIPE },
     locks: { wall: false, light: false, glass: false, nodes: false, colors: false },
     openLayers: { wall: true, light: false, glass: true, nodes: false, colors: false },
     activeLayer: "glass",
     history: [],
     future: [],
     editingCustomId: null,
+    name: "", // what this recipe is called in prompts, links and filenames
+    mine: loadMine(),
+    mineKept: loadKept(), // the visitor's own diagrams set aside by shared ones and examples, newest last
   };
+
+  /* ---- "My diagram": Mermaid source kept in this browser only ---- */
+  const EXAMPLE = {
+    zh: {
+      title: "訂單系統",
+      source: `flowchart LR
+  user([顧客]) -->|HTTPS| gw[API Gateway<br/>TLS :443]
+  subgraph core [訂單領域]
+    order[訂單服務<br/>order-svc]:::core
+    pay[付款服務<br/>payment-svc]
+    order ==>|扣款| pay
+  end
+  gw --> order
+  order --> db[(PostgreSQL)]
+  order -.->|事件| bus[[Kafka]]
+  bus -.-> mail[通知服務<br/>Email · 簡訊]
+  pay --> bank[銀行 API]:::ext`,
+    },
+    en: {
+      title: "Order system",
+      source: `flowchart LR
+  user([Customer]) -->|HTTPS| gw[API Gateway<br/>TLS :443]
+  subgraph core [Order domain]
+    order[Order service<br/>order-svc]:::core
+    pay[Payment service<br/>payment-svc]
+    order ==>|charge| pay
+  end
+  gw --> order
+  order --> db[(PostgreSQL)]
+  order -.->|events| bus[[Kafka]]
+  bus -.-> mail[Notifications<br/>Email · SMS]
+  pay --> bank[Bank API]:::ext`,
+    },
+  };
+
+  function loadMine() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_MINE));
+      if (saved && typeof saved.source === "string") return { source: saved.source, title: String(saved.title || ""), own: true, plan: null, stats: null, error: null };
+    } catch {}
+    return null;
+  }
+
+  function loadKept() {
+    try {
+      const list = JSON.parse(localStorage.getItem(STORAGE_MINE_KEPT));
+      if (Array.isArray(list)) return list.filter((m) => m && typeof m.source === "string").map((m) => ({ source: m.source, title: String(m.title || "") }));
+    } catch {}
+    return [];
+  }
+
+  function store(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+  }
+
+  // Shared diagrams and examples never overwrite what the visitor wrote; it stays a click away.
+  function showBorrowed(source, title) {
+    const { mine, mineKept } = cState;
+    if (mine && mine.own && mine.source.trim()) {
+      cState.mineKept = [...mineKept.filter((m) => m.source !== mine.source), { source: mine.source, title: mine.title }].slice(-10);
+      store(STORAGE_MINE_KEPT, cState.mineKept);
+    }
+    setMine(source, title, false);
+  }
+
+  // Pressing the button again walks through every diagram kept.
+  function restoreKept() {
+    const { mine, mineKept } = cState;
+    const next = mineKept[mineKept.length - 1];
+    const rest = mineKept.slice(0, -1).filter((m) => m.source !== mine.source);
+    cState.mineKept = mine.own ? [{ source: mine.source, title: mine.title }, ...rest] : rest;
+    store(STORAGE_MINE_KEPT, cState.mineKept);
+    setMine(next.source, next.title, true);
+    renderComposer();
+  }
+
+  // `own` marks text the visitor wrote. Only that is saved.
+  function setMine(source, title, own) {
+    const res = Flow.parse(source);
+    const prev = cState.mine;
+    cState.mine = {
+      source,
+      title,
+      own,
+      // While the text has an error, keep showing the last diagram that worked.
+      plan: res.ok ? Flow.layout(res.graph) : (prev && prev.plan) || null,
+      stats: res.ok ? res.graph : null,
+      error: res.ok ? null : res.error,
+    };
+    if (res.ok && res.graph.title && !title) cState.mine.title = res.graph.title;
+    if (own) store(STORAGE_MINE, { source, title: cState.mine.title });
+  }
+
+  function ensureMine() {
+    if (!cState.mine) {
+      const ex = EXAMPLE[window.I18N.lang];
+      setMine(ex.source, ex.title, false);
+    } else if (!cState.mine.plan && !cState.mine.error) {
+      setMine(cState.mine.source, cState.mine.title, cState.mine.own);
+    }
+  }
+
+  const PARSE_ERRORS = {
+    empty: "還沒有內容",
+    unsupported: "目前只支援 flowchart／graph，還不支援 {0}",
+    header: "第一行請寫 flowchart LR 或 graph TD",
+    syntax: "看不懂「{0}」",
+    unclosed: "括號或引號沒有收尾：「{0}」",
+    dangling: "連線後面缺少節點：「{0}」",
+    end: "多了一個 end",
+    noend: "subgraph「{0}」缺少 end",
+    toobig: "圖太大（{0}），請拆成幾張",
+  };
+
+  function renderMinePanel(resetText) {
+    const panel = byId("minePanel");
+    panel.hidden = cState.diagram !== "mine";
+    if (panel.hidden) return;
+    byId("btnMineRestore").hidden = !cState.mineKept.length;
+    const m = cState.mine;
+    if (resetText) {
+      byId("mineSource").value = m.source;
+      byId("mineTitle").value = m.title;
+    }
+    const status = byId("mineStatus");
+    status.classList.toggle("error", Boolean(m.error));
+    if (m.error) {
+      const why = t(PARSE_ERRORS[m.error.code], m.error.detail);
+      status.textContent = m.error.code === "empty" ? why : t("第 {0} 行：{1}", m.error.line, why);
+      return;
+    }
+    status.textContent = [
+      t("{0} 個節點 · {1} 條連線", m.stats.nodes.length, m.stats.edges.length),
+      m.stats.ignored ? t("已忽略 {0} 行 style／classDef，外觀由風格決定", m.stats.ignored) : "",
+      m.stats.nested ? t("巢狀 subgraph 已併入最外層") : "",
+    ].filter(Boolean).join(" · ");
+  }
 
   function cloneRecipe(r) { return JSON.parse(JSON.stringify(r)); }
 
   // Undo/redo also restores which saved style is being edited, so saving never targets the wrong one.
   function snapshot() {
-    return { recipe: cloneRecipe(cState.recipe), editingCustomId: cState.editingCustomId };
+    return { recipe: cloneRecipe(cState.recipe), editingCustomId: cState.editingCustomId, name: cState.name };
   }
 
   function restoreSnapshot(snap) {
     cState.recipe = snap.recipe;
     cState.editingCustomId = snap.editingCustomId;
+    cState.name = snap.name;
     renderComposer();
   }
 
@@ -320,14 +480,24 @@
     cState.future = [];
   }
 
-  function mutateRecipe(patch, skipHistory) {
-    if (!skipHistory) pushHistory();
+  const EYEBROW_FIELDS = ["wallTexture", "glassType", "nodeStyle"];
+
+  // Once the materials change, a caption naming the preset's materials would be wrong.
+  function syncEyebrow(before) {
+    if (EYEBROW_FIELDS.some((k) => before[k] !== cState.recipe[k])) cState.recipe.eyebrowTag = E.materialEyebrow(cState.recipe);
+  }
+
+  function mutateRecipe(patch) {
+    pushHistory();
+    const before = { ...cState.recipe };
     Object.assign(cState.recipe, patch);
+    syncEyebrow(before);
     renderComposer();
   }
 
   function smartSetWallColor(hex) {
     pushHistory();
+    const before = { ...cState.recipe };
     const wasDark = E.isDarkHex(cState.recipe.wallColor);
     const nowDark = E.isDarkHex(hex);
     cState.recipe.wallColor = hex;
@@ -374,6 +544,7 @@
         }
       }
     }
+    syncEyebrow(before);
     renderComposer();
   }
 
@@ -381,6 +552,7 @@
     pushHistory();
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
     const r = cState.recipe;
+    const before = { ...r };
     if (!cState.locks.wall) {
       r.wallTexture = pick(["pcone", "pcone", "cedar", "none", "dots", "grid", "washi"]);
       const wc = pick(WALL_COLORS);
@@ -404,7 +576,7 @@
       else if (r.glassType === "smoked") { r.glassColor = "#cde6eb"; r.glassOpacity = 0.12; r.glassHardware = "none"; r.glassBorderColor = "#b8d4da"; }
     }
     if (!cState.locks.nodes) {
-      r.nodeStyle = pick(["gallery", "shelf", "wood-core", "stripe", "flat", "solid-hero"]);
+      r.nodeStyle = pick(["gallery", "shelf", "wood-core", "stripe", "flat", "solid-hero", "color-block"]);
       r.nodeRadius = pick([0, 0, 2, 6]);
       if (dark) {
         r.nodeSurface = E.blendHex(r.wallColor, "#ffffff", 0.06);
@@ -429,10 +601,12 @@
         if (!cState.locks.nodes) r.nodeHeroFill = pair.hero;
       }
       r.titleFont = pick(["sans", "sans", "serif", "mono"]);
+      r.headerBar = { fluted: "fluted", bronze: "bronze", clear: "clear" }[r.glassType] || (r.nodeStyle === "wood-core" ? "wood" : "rule");
     }
     cState.recipe = E.autoFixContrast(cState.recipe);
+    syncEyebrow(before);
     renderComposer();
-    window.GalleryApp && window.GalleryApp.showToast("已依未鎖定圖層混搭新組合 🎲");
+    toast(t("已依未鎖定圖層混搭新組合 🎲"));
   }
 
   function loadPreset(slug) {
@@ -463,17 +637,17 @@
         };
       }
     }
-    if (!base) return;
-    pushHistory();
-    cState.recipe = cloneRecipe(base);
-    cState.editingCustomId = null;
-    renderComposer();
+    if (!base) return false;
+    const meta = window.DIAGRAM_GALLERY_CATALOG.styles.find((s) => s.id === slug);
+    loadRecipe(base, meta ? window.GalleryApp ? window.GalleryApp.styleName(meta) : meta.name : "", null);
+    return true;
   }
 
-  function loadCustomRecipe(customObj) {
+  function loadRecipe(recipe, name, editingCustomId) {
     pushHistory();
-    cState.recipe = cloneRecipe(customObj.recipe);
-    cState.editingCustomId = customObj.id;
+    cState.recipe = cloneRecipe(recipe);
+    cState.editingCustomId = editingCustomId || null;
+    cState.name = name || "";
     renderComposer();
   }
 
@@ -483,7 +657,7 @@
     return {
       id,
       name,
-      enName: "Custom Studio Recipe",
+      enName: "Custom studio recipe",
       category: "custom-user",
       mode: E.isDarkHex(r.wallColor) ? "dark" : "light",
       featured: false,
@@ -496,15 +670,15 @@
         ...(r.nodeStyle === "wood-core" || r.nodeStyle === "shelf" ? ["木作"] : []),
         ...(r.nodeStyle === "gallery" ? ["家具掛飾"] : []),
       ],
-      inspiration: "使用者於材質工坊自訂組裝",
+      inspiration: t("使用者於材質工坊自訂組裝"),
       summary: buildBOMText(r),
-      bestFor: "自訂專案架構、流程與時序圖表",
+      bestFor: t("自訂專案架構、流程與時序圖表"),
       swatches: [
-        { name: "底牆", hex: r.wallColor },
-        { name: "玻璃", hex: r.glassColor },
-        { name: "節點", hex: r.nodeSurface },
-        { name: "焦點", hex: r.accentColor },
-        { name: "遠端", hex: r.linkColor },
+        { name: t("底牆"), hex: r.wallColor },
+        { name: t("玻璃"), hex: r.glassColor },
+        { name: t("節點"), hex: r.nodeSurface },
+        { name: t("焦點"), hex: r.accentColor },
+        { name: t("遠端"), hex: r.linkColor },
       ],
       diagrams: ["architecture", "flowchart", "sequence"],
       recipe: r,
@@ -523,9 +697,22 @@
       .map((x) => buildCustomEntry(
         x.id,
         String(x.name),
-        E.sanitizeRecipe(x.recipe, PRESET_RECIPES["concrete-fluted"]).recipe,
+        E.sanitizeRecipe(x.recipe, BASE_RECIPE).recipe,
         x.savedAt,
       ));
+  }
+
+  // Accepted submissions live in community/*.json and reach the page through catalog.js.
+  function loadCommunityStyles() {
+    return (window.DIAGRAM_GALLERY_CATALOG.community || []).map((x) => ({
+      ...buildCustomEntry(x.id, x.name, E.sanitizeRecipe(x.recipe, BASE_RECIPE).recipe),
+      enName: "",
+      category: "community",
+      isUserCustom: false,
+      isCommunity: true,
+      inspiration: x.inspiration,
+      author: Share.GITHUB_HANDLE.test(x.author) ? x.author : "",
+    }));
   }
 
   // Returns false when the browser refuses to store (quota exceeded, storage disabled).
@@ -541,9 +728,9 @@
     const editing = list.find((x) => x.id === cState.editingCustomId);
     const name = window.prompt(
       editing
-        ? `為這套自訂材質風格命名（沿用「${editing.name}」會更新原本那套，改名則另存成新的一套）：`
-        : "為這套自訂材質風格命名：",
-      editing ? editing.name : `我的材質組合 #${list.length + 1}`,
+        ? t("為這套自訂材質風格命名（沿用「{0}」會更新原本那套，改名則另存成新的一套）：", editing.name)
+        : t("為這套自訂材質風格命名："),
+      editing ? editing.name : t("我的材質組合 #{0}", list.length + 1),
     );
     if (!name || !name.trim()) return;
     const cleanName = name.trim();
@@ -552,123 +739,149 @@
     const entry = buildCustomEntry(id, cleanName, cState.recipe, new Date().toISOString());
     const next = isUpdate ? list.map((x) => (x.id === id ? entry : x)) : [entry, ...list];
     if (!saveCustomStyles(next)) {
-      window.GalleryApp && window.GalleryApp.showToast("儲存失敗：瀏覽器空間不足或已停用儲存，請先用「複製 JSON」備份");
+      toast(t("儲存失敗：瀏覽器空間不足或已停用儲存，請先用「複製 JSON」備份"));
       return;
     }
     cState.editingCustomId = id;
+    cState.name = cleanName;
     if (window.GalleryApp) {
       window.GalleryApp.refreshCustomStyles();
-      window.GalleryApp.showToast(isUpdate ? `已更新「${cleanName}」✓` : `已儲存「${cleanName}」到展示站「我的自訂」✓`);
+      toast(t(isUpdate ? "已更新「{0}」✓" : "已儲存「{0}」到「我的自訂」✓", cleanName));
     }
   }
 
   function deleteCustomStyle(id) {
     if (!saveCustomStyles(loadCustomStyles().filter((x) => x.id !== id))) {
-      window.GalleryApp && window.GalleryApp.showToast("刪除失敗：瀏覽器已停用儲存");
+      toast(t("刪除失敗：瀏覽器已停用儲存"));
       return;
     }
     if (cState.editingCustomId === id) cState.editingCustomId = null;
     if (window.GalleryApp) {
       window.GalleryApp.refreshCustomStyles();
-      window.GalleryApp.showToast("已刪除自訂風格");
+      toast(t("已刪除自訂風格"));
     }
   }
 
-  /* ---- Download Standalone HTML / JSON ---- */
-  function triggerDownload(filename, content, mime) {
-    const blob = new Blob([content], { type: mime || "text/html;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  /* ---- Export ---- */
+  const slugify = (name) => name.trim().toLowerCase().replace(/[\s/\\:*?"<>|]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+
+  function exportBasename() {
+    if (cState.diagram === "mine") return slugify(cState.mine.title) || "diagram";
+    return `${slugify(cState.name) || "custom"}-${cState.diagram}`;
   }
 
-  function downloadCurrentHTML() {
-    const html = E.buildStandaloneHTML(cState.diagram, cState.recipe);
-    triggerDownload(`custom-${cState.diagram}.html`, html, "text/html;charset=utf-8");
-    window.GalleryApp && window.GalleryApp.showToast(`已下載 custom-${cState.diagram}.html`);
+  async function downloadCurrent(kind) {
+    if (cState.diagram === "mine" && cState.mine.error) {
+      toast(t("請先修正 Mermaid 語法再匯出"));
+      return;
+    }
+    const content = kind === "html"
+      ? E.buildStandaloneHTML(cState.diagram, cState.recipe, "", cState.mine)
+      : E.renderDiagramSVG(cState.diagram, cState.recipe, "dsg", cState.mine);
+    try {
+      toast(t("已下載 {0}", await Share.download(kind, exportBasename(), content)));
+    } catch {
+      toast(t("匯出失敗，請改用線上版網站再試"));
+    }
   }
 
   function downloadAll3HTML() {
     ["architecture", "flowchart", "sequence"].forEach((d, i) => {
-      setTimeout(() => {
-        const html = E.buildStandaloneHTML(d, cState.recipe);
-        triggerDownload(`custom-${d}.html`, html, "text/html;charset=utf-8");
-      }, i * 240);
+      setTimeout(() => Share.download("html", `${slugify(cState.name) || "custom"}-${d}`, E.buildStandaloneHTML(d, cState.recipe)), i * 240);
     });
-    window.GalleryApp && window.GalleryApp.showToast("正在下載全套 3 份獨立 HTML（架構 / 流程 / 時序）");
+    toast(t("正在下載全套 3 份獨立 HTML（架構 / 流程 / 時序）"));
+  }
+
+  function shareUrl() {
+    return `${Share.siteBase()}#r/${Share.encodeRecipe({ name: cState.name, diagram: cState.diagram, recipe: cState.recipe, mine: cState.mine })}`;
+  }
+
+  /* ---- Submit to the gallery: a pre-filled GitHub issue ---- */
+  function openSubmitDialog() {
+    byId("submitName").value = cState.name;
+    byId("submitError").textContent = "";
+    byId("submitDialog").showModal();
+  }
+
+  function sendSubmission(e) {
+    const name = byId("submitName").value.trim();
+    const inspiration = byId("submitInspiration").value.trim();
+    const author = byId("submitAuthor").value.trim().replace(/^@/, "");
+    const problem = !name || !inspiration ? "請填寫風格名稱與靈感來源" : author && !Share.GITHUB_HANDLE.test(author) ? "GitHub 帳號格式不正確" : "";
+    if (problem) {
+      e.preventDefault();
+      byId("submitError").textContent = t(problem);
+      return;
+    }
+    window.open(Share.submissionUrl({ name, inspiration, author, recipe: cState.recipe }), "_blank", "noopener");
   }
 
   function buildBOMText(r) {
-    const L = E.LABELS;
-    const parts = [
-      `牆：${L.wallTexture[r.wallTexture].split("（")[0]} ${r.wallColor}`,
-      `玻：${r.glassType === "none" ? "無" : L.glassType[r.glassType]}`,
-      `框：${L.nodeStyle[r.nodeStyle].split("（")[0]} ${r.nodeSurface}`,
-      `光：${r.lightMode === "none" ? "無" : L.lightMode[r.lightMode]} / ${L.shadowMode[r.shadowMode]}`,
-      `主色：${r.accentColor}`,
-    ];
-    return parts.join(" · ");
+    return [
+      `${t("牆：")}${E.shortLabel("wallTexture", r.wallTexture)} ${r.wallColor}`,
+      `${t("玻：")}${r.glassType === "none" ? t("無") : E.shortLabel("glassType", r.glassType)}`,
+      `${t("框：")}${E.shortLabel("nodeStyle", r.nodeStyle)} ${r.nodeSurface}`,
+      `${t("光：")}${r.lightMode === "none" ? t("無") : E.shortLabel("lightMode", r.lightMode)} / ${E.shortLabel("shadowMode", r.shadowMode)}`,
+      `${t("主色：")}${r.accentColor}`,
+    ].join(" · ");
   }
 
   /* ---- Render Composer Stage + 5-Layer Sample Drawer ---- */
-  function renderComposer() {
-    const root = document.getElementById("composerView");
-    if (!root) return;
+  function renderStage() {
     const r = cState.recipe;
-    const wcag = E.evaluateRecipeContrast(r);
-    const meta = E.DIAGRAM_META[cState.diagram];
+    const isMine = cState.diagram === "mine";
+    if (isMine) ensureMine();
+    const meta = isMine ? { title: cState.mine.title } : E.diagramMeta(cState.diagram);
     const hbar = E.getHeaderBarMarkup(r);
     const hFont = r.titleFont === "serif" ? E.FONT_SERIF : r.titleFont === "mono" ? E.FONT_MONO : E.FONT_SANS;
     const hWeight = r.titleFont === "serif" ? 400 : 500;
     const borderCol = E.isDarkHex(r.wallColor) ? "rgba(255,255,255,0.14)" : "rgba(24,26,28,0.16)";
+    const drawable = !isMine || cState.mine.plan;
 
-    // Live SVG Canvas Card
-    const stageEl = document.getElementById("composerStage");
+    const stageEl = byId("composerStage");
     stageEl.style.background = r.wallColor;
     stageEl.style.color = r.inkColor;
     stageEl.innerHTML = `
       <style>.comp-preview-frame ${hbar.css}</style>
-      <div class="comp-preview-frame">
+      <div class="comp-preview-frame" data-raw>
         ${hbar.html}
-        <p class="comp-eyebrow" style="color:${r.mutedColor}">${meta.eyebrow} · ${E.escapeHtml((r.eyebrowTag || "CUSTOM STUDIO").toUpperCase())}</p>
-        <h2 class="comp-h1" style="font-family:${hFont};font-weight:${hWeight};color:${r.inkColor}">${meta.title}</h2>
-        <div class="comp-svg-box" style="border:1px solid ${borderCol}">
-          ${E.renderDiagramSVG(cState.diagram, r, "live")}
+        ${isMine ? "" : `<p class="comp-eyebrow" style="color:${r.mutedColor}">${meta.eyebrow} · ${E.escapeHtml((r.eyebrowTag || "CUSTOM STUDIO").toUpperCase())}</p>`}
+        ${meta.title ? `<h2 class="comp-h1" style="font-family:${hFont};font-weight:${hWeight};color:${r.inkColor}">${E.escapeHtml(meta.title)}</h2>` : ""}
+        <div class="comp-svg-box${isMine ? " is-mine" : ""}" style="border:1px solid ${borderCol}">
+          ${drawable
+            ? E.renderDiagramSVG(cState.diagram, r, "live", cState.mine)
+            : `<p class="mine-empty">${t("貼上 Mermaid 後，圖會出現在這裡。")}</p>`}
         </div>
       </div>`;
 
-    // BOM Bar & Top Toolbar Sync
-    document.getElementById("composerBom").textContent = buildBOMText(r);
+    byId("composerBom").textContent = buildBOMText(r);
+    const wcag = E.evaluateRecipeContrast(r);
+    const badge = byId("wcagBadge");
+    badge.className = `wcag-pill ${wcag.ok ? "ok" : "warn"}`;
+    badge.innerHTML = wcag.ok
+      ? `WCAG AA ✓ <span>${wcag.minRatio.toFixed(1)}:1</span>`
+      : `⚠ ${t(wcag.worst.label)} ${wcag.minRatio.toFixed(1)}:1 · ${t("點擊自動修正")}`;
+    badge.title = t(wcag.ok ? "所有文字與底色皆通過 ≥ 4.5:1 對比檢查" : "點擊一鍵微調墨色與強調色至 WCAG AA ≥ 4.5:1");
+    badge.onclick = wcag.ok ? null : () => {
+      pushHistory();
+      cState.recipe = E.autoFixContrast(cState.recipe);
+      renderComposer();
+      toast(t("已自動修正對比度至 WCAG AA ✓"));
+    };
+  }
+
+  function renderComposer() {
+    renderStage();
+    renderMinePanel(true);
     document.querySelectorAll("#composerDiagSwitch button").forEach((b) => {
-      b.classList.toggle("active", b.dataset.cdiag === cState.diagram);
+      const on = b.dataset.cdiag === cState.diagram;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on);
     });
-    document.getElementById("btnCompUndo").disabled = cState.history.length === 0;
-    document.getElementById("btnCompRedo").disabled = cState.future.length === 0;
-
-    // WCAG Live Guard Pill
-    const badge = document.getElementById("wcagBadge");
-    if (wcag.ok) {
-      badge.className = "wcag-pill ok";
-      badge.innerHTML = `WCAG AA ✓ <span>${wcag.minRatio.toFixed(1)}:1</span>`;
-      badge.onclick = null;
-      badge.title = "所有文字與底色皆通過 ≥ 4.5:1 對比檢查";
-    } else {
-      badge.className = "wcag-pill warn";
-      badge.innerHTML = `⚠ ${wcag.worst.label} ${wcag.minRatio.toFixed(1)}:1 · 點擊自動修正`;
-      badge.title = "點擊一鍵微調墨色與強調色至 WCAG AA ≥ 4.5:1";
-      badge.onclick = () => {
-        pushHistory();
-        cState.recipe = E.autoFixContrast(cState.recipe);
-        renderComposer();
-        window.GalleryApp && window.GalleryApp.showToast("已自動修正對比度至 WCAG AA ✓");
-      };
-    }
-
+    byId("composerPresetSelect").options[0].textContent = cState.name ? t("基底：{0}", cState.name) : t("載入現成風格當基底…");
+    byId("composerHint").hidden = cState.diagram === "mine";
+    byId("btnCompUndo").disabled = cState.history.length === 0;
+    byId("btnCompRedo").disabled = cState.future.length === 0;
     renderDrawer();
   }
 
@@ -695,7 +908,7 @@
   function swatchStrip(list, currentHex, attrName, customPickerId) {
     const chips = list.map((c) => {
       const sel = currentHex.toLowerCase() === c.hex.toLowerCase() ? "selected" : "";
-      return `<button class="c-swatch ${sel}" style="background:${c.hex}" title="${c.name} ${c.hex}" data-swatch-field="${attrName}" data-swatch-val="${c.hex}"></button>`;
+      return `<button class="c-swatch ${sel}" style="background:${c.hex}" title="${t(c.name)} ${c.hex}" aria-label="${t(c.name)} ${c.hex}" data-swatch-field="${attrName}" data-swatch-val="${c.hex}"></button>`;
     }).join("");
     return `
       <div class="c-swatch-row">
@@ -710,8 +923,8 @@
 
   function renderDrawer() {
     const r = cState.recipe;
-    const L = E.LABELS;
-    const el = document.getElementById("composerDrawer");
+    const el = byId("composerDrawer");
+    const scrollTop = el.scrollTop;
 
     const wallDark = E.isDarkHex(r.wallColor);
     const tileInk = wallDark ? "rgba(255,255,255,0.34)" : "rgba(25,27,30,0.32)";
@@ -750,7 +963,7 @@
     ).join("");
 
     const pairBtns = ACCENT_PAIRS.map((p, i) => `
-      <button class="pair-btn" data-pair-idx="${i}" title="${p.name}">
+      <button class="pair-btn" data-pair-idx="${i}" title="${t(p.name)}">
         <span class="pair-dots"><i style="background:${p.accent}"></i><i style="background:${p.link}"></i></span>
         <span>${p.name}</span>
       </button>`).join("");
@@ -758,7 +971,7 @@
     el.innerHTML = `
       <!-- Layer 1: Wall -->
       <section class="layer-card ${cState.activeLayer === "wall" ? "highlight" : ""}" id="layer-wall">
-        ${renderLayerHead("wall", "01", "底牆材質 Wall", `${L.wallTexture[r.wallTexture].split("（")[0]} · ${r.wallColor}`)}
+        ${renderLayerHead("wall", "01", "底牆材質", `${E.shortLabel("wallTexture", r.wallTexture)} · ${r.wallColor}`)}
         ${cState.openLayers.wall ? `
           <div class="layer-body">
             <div class="mat-grid">${wallTiles}</div>
@@ -775,7 +988,7 @@
 
       <!-- Layer 2: Light & Shadow -->
       <section class="layer-card ${cState.activeLayer === "light" ? "highlight" : ""}" id="layer-light">
-        ${renderLayerHead("light", "02", "空間光影 Light & Shadow", `${L.lightMode[r.lightMode]} · ${L.shadowMode[r.shadowMode]}`)}
+        ${renderLayerHead("light", "02", "空間光影", `${E.shortLabel("lightMode", r.lightMode)} · ${E.shortLabel("shadowMode", r.shadowMode)}`)}
         ${cState.openLayers.light ? `
           <div class="layer-body">
             <div class="ctrl-label">自然採光光束</div>
@@ -801,7 +1014,7 @@
 
       <!-- Layer 3: Glass Partitions -->
       <section class="layer-card ${cState.activeLayer === "glass" ? "highlight" : ""}" id="layer-glass">
-        ${renderLayerHead("glass", "03", "玻璃隔間 Partitions", r.glassType === "none" ? "極簡細線（無玻璃）" : `${L.glassType[r.glassType]} · ${r.glassColor}`)}
+        ${renderLayerHead("glass", "03", "玻璃隔間", r.glassType === "none" ? "極簡細線（無玻璃）" : `${E.shortLabel("glassType", r.glassType)} · ${r.glassColor}`)}
         ${cState.openLayers.glass ? `
           <div class="layer-body">
             <div class="mat-grid mat-grid-3">${glassTiles}</div>
@@ -832,7 +1045,7 @@
 
       <!-- Layer 4: Nodes (Furniture & Wall-Art) -->
       <section class="layer-card ${cState.activeLayer === "nodes" ? "highlight" : ""}" id="layer-nodes">
-        ${renderLayerHead("nodes", "04", "家具與掛飾 Nodes", `${L.nodeStyle[r.nodeStyle].split("（")[0]} · rx ${r.nodeRadius}`)}
+        ${renderLayerHead("nodes", "04", "家具與掛飾", `${E.shortLabel("nodeStyle", r.nodeStyle)} · rx ${r.nodeRadius}`)}
         ${cState.openLayers.nodes ? `
           <div class="layer-body">
             <div class="ctrl-label">物件語彙與收邊工藝</div>
@@ -861,7 +1074,7 @@
 
       <!-- Layer 5: Colors, Routes & Typography -->
       <section class="layer-card ${cState.activeLayer === "colors" ? "highlight" : ""}" id="layer-colors">
-        ${renderLayerHead("colors", "05", "色彩、動線與字體 Type", `${r.accentColor} / ${r.linkColor} · ${r.titleFont}`)}
+        ${renderLayerHead("colors", "05", "色彩、動線與字體", `${r.accentColor} / ${r.linkColor} · ${r.titleFont}`)}
         ${cState.openLayers.colors ? `
           <div class="layer-body">
             <div class="ctrl-label">建築策展主題配色組合</div>
@@ -909,83 +1122,105 @@
             <div class="pill-grid" style="margin-top:0.35rem">
               ${[
                 ["none", "無飾條"], ["rule", "細黑線"], ["fluted", "長虹條"], ["bronze", "茶玻條"],
-                ["triad", "三材條"], ["light-slit", "光縫線"], ["wood", "木格柵"], ["clear", "清玻線"],
+                ["triad", "三材條"], ["light-slit", "光縫線"], ["wood", "木格柵"], ["clear", "清玻線"], ["primaries", "原色條"], ["poster", "海報帶"],
               ].map(([id, lb]) => `<button class="pill-choice ${r.headerBar === id ? "active" : ""}" data-field="headerBar" data-val="${id}">${lb}</button>`).join("")}
             </div>
           </div>` : ""}
       </section>`;
+    localize(el);
+    el.scrollTop = scrollTop;
   }
 
   /* ---- Populate Preset Selector & Bind All Composer Events ---- */
-  function initComposer() {
-    const sel = document.getElementById("composerPresetSelect");
-    if (sel && window.DIAGRAM_GALLERY_CATALOG) {
-      sel.innerHTML = `<option value="">載入現成風格當基底…</option>` +
-        window.DIAGRAM_GALLERY_CATALOG.styles.map((s) =>
-          `<option value="${s.id}">${s.name}（${s.enName}）</option>`
-        ).join("");
-      sel.onchange = (e) => {
-        if (e.target.value) {
-          loadPreset(e.target.value);
-          window.GalleryApp && window.GalleryApp.showToast(`已載入「${e.target.options[e.target.selectedIndex].text.split("（")[0]}」為基底`);
-          e.target.value = "";
-        }
-      };
-    }
+  function fillPresetSelect() {
+    byId("composerPresetSelect").innerHTML = `<option value="">${t("載入現成風格當基底…")}</option>` +
+      window.DIAGRAM_GALLERY_CATALOG.styles.map((s) =>
+        `<option value="${s.id}">${window.I18N.lang === "en" ? s.enName : `${s.name}（${s.enName}）`}</option>`
+      ).join("");
+  }
 
-    document.getElementById("composerDiagSwitch").onclick = (e) => {
+  function initComposer() {
+    fillPresetSelect();
+    byId("composerPresetSelect").onchange = (e) => {
+      if (!e.target.value) return;
+      loadPreset(e.target.value);
+      toast(t("已載入「{0}」為基底", cState.name));
+      e.target.value = "";
+    };
+
+    byId("composerDiagSwitch").onclick = (e) => {
       const btn = e.target.closest("[data-cdiag]");
       if (!btn) return;
       cState.diagram = btn.dataset.cdiag;
       renderComposer();
     };
 
-    document.getElementById("btnCompShuffle").onclick = shuffleUnlocked;
-    document.getElementById("btnCompUndo").onclick = () => {
+    // My diagram
+    let typing = null;
+    const readMine = () => {
+      setMine(byId("mineSource").value, byId("mineTitle").value.trim(), true);
+      renderStage();
+      renderMinePanel(false);
+    };
+    byId("mineSource").addEventListener("input", () => { clearTimeout(typing); typing = setTimeout(readMine, 160); });
+    byId("mineTitle").addEventListener("input", () => { clearTimeout(typing); typing = setTimeout(readMine, 160); });
+    byId("btnMineFlip").onclick = () => {
+      const box = byId("mineSource");
+      const flip = { LR: "TD", RL: "TD", TD: "LR", TB: "LR", BT: "LR" };
+      box.value = box.value.replace(/^(\s*(?:flowchart|graph))\b(?:([ \t]+)(LR|RL|TD|TB|BT)\b)?/m, (m, head, gap, dir) => `${head} ${flip[dir] || "LR"}`);
+      readMine();
+    };
+    byId("btnMineExample").onclick = () => {
+      const ex = EXAMPLE[window.I18N.lang];
+      showBorrowed(ex.source, ex.title);
+      renderComposer();
+    };
+    byId("btnMineRestore").onclick = restoreKept;
+
+    byId("btnCompShuffle").onclick = shuffleUnlocked;
+    byId("btnCompUndo").onclick = () => {
       if (!cState.history.length) return;
       cState.future.push(snapshot());
       restoreSnapshot(cState.history.pop());
     };
-    document.getElementById("btnCompRedo").onclick = () => {
+    byId("btnCompRedo").onclick = () => {
       if (!cState.future.length) return;
       cState.history.push(snapshot());
       restoreSnapshot(cState.future.pop());
     };
 
     // Export / Save Buttons
-    document.getElementById("btnCompSave").onclick = saveCurrentAsCustom;
-    document.getElementById("btnCompCopyPrompt").onclick = () => {
-      const prompt = E.buildPromptFromRecipe(cState.recipe);
-      window.GalleryApp && window.GalleryApp.copyText(prompt, "5 層自訂風格 Prompt");
+    byId("btnCompSave").onclick = saveCurrentAsCustom;
+    byId("btnCompShare").onclick = () => window.GalleryApp.shareLink(shareUrl(), cState.name || t("自訂材質風格"));
+    byId("btnCompSubmit").onclick = openSubmitDialog;
+    byId("submitForm").addEventListener("submit", (e) => { if (e.submitter && e.submitter.value === "send") sendSubmission(e); });
+    byId("btnCompCopyPrompt").onclick = () => {
+      const name = cState.name || t("自訂材質風格");
+      window.GalleryApp.copyText(E.buildPromptFromRecipe(cState.recipe, name), t("「{0}」風格 Prompt", name));
     };
-    document.getElementById("btnCompDownloadOne").onclick = downloadCurrentHTML;
-    document.getElementById("btnCompDownloadAll").onclick = downloadAll3HTML;
-    document.getElementById("btnCompCopyJson").onclick = () => {
-      window.GalleryApp && window.GalleryApp.copyText(JSON.stringify(cState.recipe, null, 2), "5 層配方 JSON");
-    };
-    document.getElementById("btnCompImportJson").onclick = () => {
-      const raw = window.prompt("貼上先前匯出的 5 層配方 JSON：");
+    for (const kind of ["svg", "png", "html"]) byId(`btnCompDl-${kind}`).onclick = () => downloadCurrent(kind);
+    byId("btnCompDownloadAll").onclick = downloadAll3HTML;
+    byId("btnCompCopyJson").onclick = () => window.GalleryApp.copyText(JSON.stringify(cState.recipe, null, 2), t("5 層配方 JSON"));
+    byId("btnCompImportJson").onclick = () => {
+      const raw = window.prompt(t("貼上先前匯出的 5 層配方 JSON："));
       if (!raw) return;
       try {
         const parsed = JSON.parse(raw);
         if (!parsed.wallColor || !parsed.inkColor) throw new Error("missing fields");
         const { recipe, invalid } = E.sanitizeRecipe(parsed, cState.recipe);
         if (invalid.length) {
-          window.GalleryApp && window.GalleryApp.showToast(`未匯入，JSON 欄位值無效：${invalid.join("、")}`);
+          toast(t("未匯入，JSON 欄位值無效：{0}", invalid.join(", ")));
           return;
         }
-        pushHistory();
-        cState.recipe = recipe;
-        cState.editingCustomId = null;
-        renderComposer();
-        window.GalleryApp && window.GalleryApp.showToast("已成功匯入配方 JSON ✓");
+        loadRecipe(recipe, "", null);
+        toast(t("已成功匯入配方 JSON ✓"));
       } catch {
-        window.GalleryApp && window.GalleryApp.showToast("JSON 格式錯誤，請確認後再試");
+        toast(t("JSON 格式錯誤，請確認後再試"));
       }
     };
 
     // Direct Click-to-Select Layer on the Live SVG Canvas!
-    document.getElementById("composerStage").addEventListener("click", (e) => {
+    byId("composerStage").addEventListener("click", (e) => {
       const target = e.target.closest("[data-layer]");
       if (!target) return;
       const map = { wall: "wall", glass: "glass", nodes: "nodes", connectors: "colors" };
@@ -994,12 +1229,12 @@
       cState.activeLayer = layer;
       cState.openLayers[layer] = true;
       renderDrawer();
-      const card = document.getElementById(`layer-${layer}`);
+      const card = byId(`layer-${layer}`);
       if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
 
     // Drawer Click & Input Delegation
-    const drawer = document.getElementById("composerDrawer");
+    const drawer = byId("composerDrawer");
     drawer.addEventListener("click", (e) => {
       const lockBtn = e.target.closest("[data-lock]");
       if (lockBtn) {
@@ -1082,7 +1317,7 @@
         // Live update without flooding undo stack; show readout live
         const valEl = e.target.parentElement.querySelector(".slider-val");
         if (valEl) valEl.textContent = `${Math.round(cState.recipe[prop] * 100)}%`;
-        renderComposerStageOnly();
+        renderStage();
       } else if (e.target.matches("[data-color-field]")) {
         const prop = e.target.dataset.colorField;
         const val = e.target.value;
@@ -1096,7 +1331,7 @@
         }
         const hexEl = e.target.closest(".c-swatch-row")?.querySelector(".c-hex-readout");
         if (hexEl) hexEl.textContent = val;
-        renderComposerStageOnly();
+        renderStage();
       }
     });
 
@@ -1109,55 +1344,35 @@
 
     // Keyboard Undo/Redo inside Composer
     document.addEventListener("keydown", (e) => {
-      if (!document.getElementById("composerView").classList.contains("active")) return;
+      if (!byId("composerView").classList.contains("active")) return;
+      if (e.target.matches("input[type=text], textarea")) return; // leave text undo to the field
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
         e.preventDefault();
-        if (e.shiftKey) document.getElementById("btnCompRedo").click();
-        else document.getElementById("btnCompUndo").click();
+        byId(e.shiftKey ? "btnCompRedo" : "btnCompUndo").click();
       }
     });
 
     renderComposer();
   }
 
-  function renderComposerStageOnly() {
-    const r = cState.recipe;
-    const meta = E.DIAGRAM_META[cState.diagram];
-    const hbar = E.getHeaderBarMarkup(r);
-    const hFont = r.titleFont === "serif" ? E.FONT_SERIF : r.titleFont === "mono" ? E.FONT_MONO : E.FONT_SANS;
-    const hWeight = r.titleFont === "serif" ? 400 : 500;
-    const borderCol = E.isDarkHex(r.wallColor) ? "rgba(255,255,255,0.14)" : "rgba(24,26,28,0.16)";
-    const stageEl = document.getElementById("composerStage");
-    stageEl.style.background = r.wallColor;
-    stageEl.style.color = r.inkColor;
-    stageEl.innerHTML = `
-      <style>.comp-preview-frame ${hbar.css}</style>
-      <div class="comp-preview-frame">
-        ${hbar.html}
-        <p class="comp-eyebrow" style="color:${r.mutedColor}">${meta.eyebrow} · ${E.escapeHtml((r.eyebrowTag || "CUSTOM STUDIO").toUpperCase())}</p>
-        <h2 class="comp-h1" style="font-family:${hFont};font-weight:${hWeight};color:${r.inkColor}">${meta.title}</h2>
-        <div class="comp-svg-box" style="border:1px solid ${borderCol}">
-          ${E.renderDiagramSVG(cState.diagram, r, "live")}
-        </div>
-      </div>`;
-    document.getElementById("composerBom").textContent = buildBOMText(r);
-    const wcag = E.evaluateRecipeContrast(r);
-    const badge = document.getElementById("wcagBadge");
-    if (wcag.ok) {
-      badge.className = "wcag-pill ok";
-      badge.innerHTML = `WCAG AA ✓ <span>${wcag.minRatio.toFixed(1)}:1</span>`;
-    } else {
-      badge.className = "wcag-pill warn";
-      badge.innerHTML = `⚠ ${wcag.worst.label} ${wcag.minRatio.toFixed(1)}:1 · 點擊自動修正`;
-    }
+  // Opens a decoded share link: recipe, name, diagram and optionally the sender's own diagram.
+  function openShared({ name, diagram, recipe, mine }) {
+    if (mine) showBorrowed(mine.source, mine.title);
+    cState.diagram = diagram;
+    loadRecipe(recipe, name, null);
   }
 
+  window.I18N.onChange(() => { fillPresetSelect(); renderComposer(); });
+
   window.StyleComposer = {
+    BASE_RECIPE,
     init: initComposer,
     loadPreset,
-    loadCustomRecipe,
+    loadCustomRecipe: (custom) => loadRecipe(custom.recipe, custom.name, custom.isUserCustom ? custom.id : null),
     loadCustomStyles,
+    loadCommunityStyles,
     deleteCustomStyle,
+    openShared,
     render: renderComposer,
     setDiagram: (d) => { cState.diagram = d; renderComposer(); },
   };

@@ -1,0 +1,175 @@
+/* Reads a specimen and describes how it is drawn: node roles, connectors, type and SVG defs.
+   Everything is measured from the drawing itself, so a spec can never disagree with it. */
+
+const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+
+// Every architecture specimen draws the same eight nodes at the same places.
+const ROLES = [
+  ["focal", 332, 268, "主焦點（全圖唯一）", "Focal node (exactly one)"],
+  ["service", 332, 132, "一般服務", "Service"],
+  ["input", 52, 132, "使用者／輸入端", "User or input"],
+  ["external", 704, 56, "外部系統", "External system"],
+  ["optional", 704, 164, "選用元件", "Optional component"],
+  ["sandbox", 704, 280, "隔離沙箱", "Isolated / sandboxed"],
+  ["store", 704, 412, "儲存", "Data store"],
+];
+
+export function readSpecimen(html) {
+  const css = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n");
+  const h1 = (css.match(/\bh1\s*\{([^}]*)\}/) || [, ""])[1];
+  const prop = (block, name) => (block.match(new RegExp(`${name}:\\s*([^;]+);`)) || [, ""])[1].trim();
+  const svg = (html.match(/<svg\b[\s\S]*?<\/svg>/) || [""])[0].replace(/<!--[\s\S]*?-->/g, "");
+  const drawn = svg.replace(/<defs>[\s\S]*?<\/defs>/, "");
+  const defs = (svg.match(/<defs>[\s\S]*?<\/defs>/) || [""])[0];
+  const viewBox = (svg.match(/viewBox="([^"]+)"/) || [, "0 0 960 600"])[1];
+
+  const rects = [...drawn.matchAll(/<rect\b[^>]*>/g)].map((m) => attrs(m[0]));
+  const nodes = [];
+  for (const [role, x, y, zh, en] of ROLES) {
+    const here = rects.filter((r) => Number(r.x) === x && Number(r.y) === y && Number(r.width) > 100);
+    const face = here.filter((r) => r.stroke && r.stroke !== "none").at(-1) || here.at(-1);
+    if (!face) continue;
+    nodes.push({
+      role, zh, en, w: face.width, h: face.height, rx: face.rx || "0", fill: face.fill, stroke: face.stroke || "none",
+      width: face["stroke-width"] || "1", dash: face["stroke-dasharray"] || "", filter: (here.find((r) => r.filter) || {}).filter || "",
+    });
+  }
+
+  const connectors = new Map();
+  for (const m of drawn.matchAll(/<(?:line|path)\b[^>]*marker-end="[^"]*"[^>]*>/g)) {
+    const a = attrs(m[0]);
+    const key = [a.stroke, a["stroke-width"], a["stroke-dasharray"] || ""].join("|");
+    connectors.set(key, { stroke: a.stroke, width: a["stroke-width"], dash: a["stroke-dasharray"] || "", count: (connectors.get(key)?.count || 0) + 1 });
+  }
+
+  const type = new Map();
+  for (const m of drawn.matchAll(/<text\b([^>]*)>([^<]*)</g)) {
+    const a = attrs(m[1]);
+    const family = /mono/i.test(a["font-family"] || "") ? "mono" : /serif/i.test((a["font-family"] || "").replace(/sans-serif/g, "")) ? "serif" : "sans";
+    const key = [family, a["font-size"], a["font-weight"] || "400"].join("|");
+    const seen = type.get(key) || { family, size: a["font-size"], weight: a["font-weight"] || "400", spacing: a["letter-spacing"] || "", fills: new Set(), samples: [] };
+    if (a.fill) seen.fills.add(a.fill);
+    const sample = m[2].trim().replace(/&amp;/g, "&");
+    if (seen.samples.length < 3 && sample && !seen.samples.includes(sample)) seen.samples.push(sample);
+    type.set(key, seen);
+  }
+
+  // Backdrop: whatever is painted before the first zone. Excerpt: gateway, focal node and their link.
+  const elements = [...drawn.replace(/<svg[^>]*>|<\/svg>|<title[\s\S]*?<\/title>|<desc[\s\S]*?<\/desc>/g, "").matchAll(/<text\b[\s\S]*?<\/text>|<[a-z][^>]*\/>|<g\b[^>]*>|<\/g>/g)].map((m) => m[0].replace(/\s+/g, " "));
+  const firstZone = elements.findIndex((e) => e.startsWith("<rect") && Number(attrs(e).x) === 40 && Number(attrs(e).y) === 92);
+  const backdrop = firstZone > 0 ? elements.slice(0, firstZone).filter((e) => !/^<\/?g/.test(e)) : [];
+  const zone = firstZone >= 0 ? elements[firstZone] : "";
+  const within = (e) => {
+    const a = attrs(e);
+    const num = (v) => (v === undefined ? NaN : Number(v));
+    const x = num(a.x ?? a.x1 ?? a.cx);
+    const y = num(a.y ?? a.y1 ?? a.cy);
+    return x >= 330 && x <= 534 && y >= 130 && y <= 366;
+  };
+  const excerpt = elements.filter((e) => /^<(rect|text|line|circle|polygon)/.test(e) && within(e));
+
+  // Page furniture outside the SVG: header bars, badges and frames.
+  const body = html.slice(html.indexOf("<body"), html.indexOf("<svg")).replace(/<!--[\s\S]*?-->/g, "");
+  const furniture = [...css.matchAll(/(?:^|\n)\s*(\.[\w-][^{}]*)\{([^{}]*)\}/g)]
+    .map((m) => [m[1].trim(), m[2].trim().replace(/\s+/g, " ")])
+    .filter(([sel]) => !/^\.(frame|diagram-container|eyebrow)$/.test(sel) && sel.split(",").some((one) => {
+      const cls = (one.match(/\.([\w-]+)/) || [])[1];
+      return cls && new RegExp(`class="[^"]*\\b${cls}\\b`).test(body);
+    }));
+
+  return {
+    viewBox, defs, nodes, connectors: [...connectors.values()].sort((a, b) => b.count - a.count),
+    type: [...type.values()].map((t) => ({ ...t, fills: [...t.fills] })).sort((a, b) => Number(b.size) - Number(a.size)),
+    title: { font: prop(h1, "font-family"), size: prop(h1, "font-size"), weight: prop(h1, "font-weight"), spacing: prop(h1, "letter-spacing") },
+    backdrop, zone, excerpt, furniture, interactive: /<script/.test(html),
+  };
+}
+
+const firstFont = (stack) => (stack.startsWith("var(--font-mono") ? "Geist Mono" : stack.startsWith("var(") || !stack ? "Geist" : stack.split(",")[0].replace(/['"]/g, ""));
+
+// The few measurements a short prompt cannot do without.
+export function promptDetails(sp, lang) {
+  const focal = sp.nodes.find((n) => n.role === "focal");
+  const service = sp.nodes.find((n) => n.role === "service");
+  if (!focal || !service) return [];
+  const main = sp.connectors.slice(0, 4).map((c) => `${c.stroke} ${c.width}px${c.dash ? (lang === "en" ? ` dashed ${c.dash}` : ` 虛線 ${c.dash}`) : ""}`).join(lang === "en" ? ", " : "、");
+  const nodeTitle = sp.type.find((t) => t.weight === "600") || sp.type[0];
+  const face = (n) => `${n.fill.startsWith("url(") ? (lang === "en" ? "patterned fill" : "紋理填色") : n.fill}, ${n.stroke} ${n.width}px`;
+  if (lang === "en") {
+    return [
+      `- Nodes: ${service.w}×${service.h}px, corner radius ${service.rx}px (service: ${face(service)}). One focal node, ${focal.w}×${focal.h}px: ${face(focal)}.`,
+      `- Connectors: ${main}; 8px rounded corners, 8×6px solid arrowheads.`,
+      `- Type: page title in ${firstFont(sp.title.font)} ${sp.title.weight || ""}; node titles ${nodeTitle.size}px/${nodeTitle.weight}; subtitles, tags and link labels in Geist Mono 7–9px on a ${sp.viewBox.split(" ").slice(2).join("×")} canvas. Scale all type up together if the drawing will be shown small.`,
+      `- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.`,
+    ];
+  }
+  return [
+    `- 節點：${service.w}×${service.h}px、圓角 ${service.rx}px（一般服務：${face(service)}）。全圖只有一個主焦點 ${focal.w}×${focal.h}px：${face(focal)}。`,
+    `- 連線：${main}；轉角圓弧 8px，箭頭為 8×6px 實心三角。`,
+    `- 字體：頁面標題 ${firstFont(sp.title.font)} ${sp.title.weight || ""}；節點主字 ${nodeTitle.size}px／${nodeTitle.weight}；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 ${sp.viewBox.split(" ").slice(2).join("×")} 畫布為準。圖會縮小顯示時，全部字級等比放大。`,
+    `- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。`,
+  ];
+}
+
+export function specMarkdown(s, lang, site) {
+  const en = lang === "en";
+  const sp = s.specimen;
+  const T = (zh, eng) => (en ? eng : zh);
+  const row = (...cells) => `| ${cells.join(" | ")} |`;
+  const code = (v) => (v ? `\`${v}\`` : "");
+  const out = [];
+  out.push(`# ${en ? s.enName : `${s.name}（${s.enName}）`}`, "");
+  out.push(en ? s.en.summary : s.summary, "");
+  out.push(T(
+    "照這份規格畫圖時：保留使用者的內容，只套用這裡的外觀。所有數值都量自官方標本。",
+    "When drawing from this spec, keep the user's content and apply only the look described here. Every number is measured from the official specimen.",
+  ), "");
+  out.push(`- ${T("靈感", "Inspiration")}: ${en ? s.en.inspiration : s.inspiration}`);
+  out.push(`- ${T("適合", "Best for")}: ${en ? s.en.bestFor : s.bestFor}`);
+  out.push(`- ${T("明暗", "Tone")}: ${s.mode}`);
+  out.push(`- ${T("官方標本", "Specimens")}: ${s.diagrams.map((d) => `${site}${s.files[d]}`).join(" · ")}`, "");
+  out.push(`## ${T("視覺工藝", "Craft")}`, "", s.spec[lang], "");
+
+  out.push(`## ${T("色彩", "Colour")}`, "", row(T("名稱", "Name"), "Hex"), row("---", "---"));
+  s.swatches.forEach((w, i) => out.push(row(en ? s.en.swatches[i] : w.name, code(w.hex))));
+  out.push("", "```css", ":root {", ...Object.entries(s.cssVars).map(([k, v]) => `  ${k}: ${v};`), "}", "```", "");
+
+  out.push(`## ${T("版面", "Layout")}`, "");
+  out.push(`- ${T("畫布", "Canvas")}: \`viewBox="${sp.viewBox}"\`${T("，外圍留白 40px，座標對齊 4px 網格", ", 40px outer margin, coordinates on a 4px grid")}`);
+  out.push(`- ${T("繪製順序：底牆 → 分區 → 連線 → 線上標籤 → 節點 → 圖例", "Paint order: backdrop → zones → connectors → link labels → nodes → legend")}`);
+  out.push(`- ${T("連線一律正交，轉角用 8px 圓弧；同一側有多條線時錯開接點", "Connectors are orthogonal with 8px rounded corners; spread the ports when several share a side")}`);
+  out.push(`- ${T("線上標籤墊一塊與背景同色、高 12px 的矩形", "Link labels sit on a 12px-high rectangle in the background colour")}`, "");
+
+  if (sp.nodes.length) {
+    out.push(`## ${T("節點", "Nodes")}`, "");
+    out.push(row(T("角色", "Role"), T("尺寸", "Size"), T("填色", "Fill"), T("外框", "Outline"), T("圓角", "Radius"), T("虛線", "Dash"), T("濾鏡", "Filter")), row("---", "---", "---", "---", "---", "---", "---"));
+    for (const n of sp.nodes) out.push(row(en ? n.en : n.zh, `${n.w}×${n.h}`, code(n.fill), `${code(n.stroke)} ${n.width}px`, `${n.rx}px`, code(n.dash), code(n.filter)));
+    out.push("");
+  }
+  if (sp.connectors.length) {
+    out.push(`## ${T("連線", "Connectors")}`, "", row(T("顏色", "Colour"), T("線寬", "Width"), T("虛線", "Dash"), T("標本中的數量", "Used")), row("---", "---", "---", "---"));
+    for (const c of sp.connectors) out.push(row(code(c.stroke), `${c.width}px`, code(c.dash), `${c.count}×`));
+    out.push("");
+  }
+  out.push(`## ${T("字體", "Type")}`, "");
+  out.push(`- ${T("頁面標題", "Page title")}: ${sp.title.font || "—"}${sp.title.size ? `; ${sp.title.size}` : ""}${sp.title.weight ? `; weight ${sp.title.weight}` : ""}${sp.title.spacing ? `; letter-spacing ${sp.title.spacing}` : ""}`);
+  out.push("- mono = `'Geist Mono', ui-monospace, monospace`, sans = `'Geist', 'Noto Sans TC', system-ui, sans-serif`, serif = `'Instrument Serif', 'Noto Serif TC', serif`", "");
+  if (sp.type.some((t) => t.size)) {
+    out.push(row(T("字族", "Family"), T("字級", "Size"), T("字重", "Weight"), T("字距", "Spacing"), T("顏色", "Colours"), T("用在", "Used for")), row("---", "---", "---", "---", "---", "---"));
+    for (const t of sp.type.filter((x) => x.size)) out.push(row(t.family, `${t.size}px`, t.weight, t.spacing, t.fills.slice(0, 5).map(code).join(" "), t.samples.map((x) => x.replace(/\|/g, "\\|")).join(", ")));
+    out.push("", T("標本的英數小字為 7–9px，適合全寬顯示。圖會縮小（例如放進 README）時，請把所有字級一起放大到至少 11px。", "Small Latin text is 7–9px, which suits full-width display. If the drawing will be shown smaller (in a README, for example), scale all type up together to at least 11px."), "");
+  }
+
+  if (sp.furniture.length) {
+    out.push(`## ${T("圖框外的裝飾（CSS）", "Page furniture around the drawing (CSS)")}`, "", "```css", ...sp.furniture.map(([sel, body]) => `${sel} { ${body} }`), "```", "");
+  }
+  if (sp.defs) out.push(`## ${T("可直接貼用的 SVG 定義", "Paste-ready SVG defs")}`, "", "```svg", sp.defs.replace(/^ {8}/gm, ""), "```", "");
+  if (sp.backdrop.length || sp.zone) {
+    out.push(`## ${T("底牆與分區", "Backdrop and zone")}`, "", "```svg", ...sp.backdrop.slice(0, 60), sp.zone, "```", "");
+  }
+  if (sp.excerpt.length) {
+    out.push(`## ${T("節錄：一般節點、核心連線與主焦點", "Excerpt: a service node, the core link and the focal node")}`, "", "```svg", ...sp.excerpt, "```", "");
+  }
+  if (sp.interactive) out.push(T("> 這套風格的重點是互動行為，請直接參考官方標本的原始碼。", "> The point of this style is its interaction. Read the specimen source for the script."), "");
+  return `${out.join("\n").trimEnd()}\n`;
+}

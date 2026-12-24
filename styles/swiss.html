@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiss International · Transit System｜瑞士國際主義地鐵圖 · Diagram Style Gallery</title>
+  <meta name="description" content="頂部 5px 重黑橫條、加粗軌道連線、黑底與紅底反白車站膠囊標籤，掃描效率與視覺秩序滿分。 A heavy 5px top bar, bold track lines, and reversed black and red station pills. Fast to scan and strictly ordered." />
+  <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/styles/swiss.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Diagram Style Gallery" />
+  <meta property="og:title" content="Swiss International · Transit System｜瑞士國際主義地鐵圖" />
+  <meta property="og:description" content="A heavy 5px top bar, bold track lines, and reversed black and red station pills. Fast to scan and strictly ordered." />
+  <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/styles/swiss.html" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/swiss-architecture.png" />
+  <meta property="og:image:width" content="960" />
+  <meta property="og:image:height" content="737" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="text/markdown" href="../profiles/swiss.md" title="完整規格 Full spec" />
+  <link rel="stylesheet" href="../assets/style-page.css" />
+</head>
+<body style="--paper:#f5f5f3;--ink:#111111;--muted:#454545;--accent:#c22020">
+  <header>
+    <a href="../">← Diagram Style Gallery</a>
+    <h1>瑞士國際主義地鐵圖<span lang="en">Swiss International · Transit System</span></h1>
+    <p>頂部 5px 重黑橫條、加粗軌道連線、黑底與紅底反白車站膠囊標籤，掃描效率與視覺秩序滿分。</p>
+    <p lang="en">A heavy 5px top bar, bold track lines, and reversed black and red station pills. Fast to scan and strictly ordered.</p>
+    <nav>
+      <a class="cta" href="../#composer/mine/swiss">✎ 用這套畫我的圖 <span lang="en">Restyle my diagram</span></a>
+      <a href="../#style/swiss">在圖鑑開啟 <span lang="en">Open in gallery</span></a>
+      <a href="../profiles/swiss.md">完整規格</a>
+      <a href="../profiles/swiss.en.md" lang="en">Full spec</a>
+    </nav>
+  </header>
+  <main>
+      <figure>
+        <a href="../specimens/swiss/architecture.html"><img src="../thumbs/swiss-architecture.webp" width="960" height="737" alt="Swiss International · Transit System: Architecture diagram" fetchpriority="high" /></a>
+        <figcaption>系統架構圖 · Architecture</figcaption>
+      </figure>
+      <figure>
+        <a href="../specimens/swiss/flowchart.html"><img src="../thumbs/swiss-flowchart.webp" width="960" height="737" alt="Swiss International · Transit System: Flowchart diagram" loading="lazy" /></a>
+        <figcaption>流程圖 · Flowchart</figcaption>
+      </figure>
+      <figure>
+        <a href="../specimens/swiss/sequence.html"><img src="../thumbs/swiss-sequence.webp" width="960" height="737" alt="Swiss International · Transit System: Sequence diagram" loading="lazy" /></a>
+        <figcaption>時序圖 · Sequence</figcaption>
+      </figure>
+    <section>
+      <h2>色票 Palette</h2>
+      <ul class="palette"><li><i style="background:#f5f5f3"></i>亮灰白 <span lang="en">Off-white</span> <code>#f5f5f3</code></li><li><i style="background:#ffffff"></i>純白 <span lang="en">Pure white</span> <code>#ffffff</code></li><li><i style="background:#111111"></i>軌道黑 <span lang="en">Track black</span> <code>#111111</code></li><li><i style="background:#c22020"></i>訊號紅 <span lang="en">Signal red</span> <code>#c22020</code></li><li><i style="background:#184f94"></i>地鐵藍 <span lang="en">Subway blue</span> <code>#184f94</code></li></ul>
+    </section>
+    <section>
+      <h2>Prompt（中文）</h2>
+      <pre>請使用「瑞士國際主義地鐵圖（Swiss International · Transit System）」風格繪製這張圖表：
+- 靈感與氣質：Massimo Vignelli 紐約地鐵圖與瑞士國際排印風格
+- 色票：亮灰白 #f5f5f3 / 純白 #ffffff / 軌道黑 #111111 / 訊號紅 #c22020 / 地鐵藍 #184f94
+- 視覺工藝：亮灰白 #f5f5f3 配頂部 5px 黑線、反白車站標籤膠囊與加粗 2.2px 訊號紅 #c22020／地鐵藍 #184f94 路線箭頭。
+- 節點：200×72px、圓角 6px（一般服務：#ffffff, #111111 1px）。全圖只有一個主焦點 200×96px：rgba(194,32,32,0.08), #c22020 1.2px。
+- 連線：#184f94 1.8px、#454545 1.4px 虛線 4,3、#c22020 2.2px、#454545 1.8px；轉角圓弧 8px，箭頭為 8×6px 實心三角。
+- 字體：頁面標題 Geist 700；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。
+- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。
+- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。</pre>
+      <h2 lang="en">Prompt (English)</h2>
+      <pre lang="en">Draw this diagram in the “Swiss International · Transit System” style. Output one self-contained SVG (or HTML with inline SVG).
+- Character: Vignelli's New York subway map and Swiss typography
+- Palette: Off-white #f5f5f3 / Pure white #ffffff / Track black #111111 / Signal red #c22020 / Subway blue #184f94
+- Craft: Bright off-white #f5f5f3 with a 5px black top bar, reversed station-pill tags and bold 2.2px route arrows in signal red #c22020 and subway blue #184f94.
+- Nodes: 200×72px, corner radius 6px (service: #ffffff, #111111 1px). One focal node, 200×96px: rgba(194,32,32,0.08), #c22020 1.2px.
+- Connectors: #184f94 1.8px, #454545 1.4px dashed 4,3, #c22020 2.2px, #454545 1.8px; 8px rounded corners, 8×6px solid arrowheads.
+- Type: page title in Geist 700; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.
+- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.
+- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1.</pre>
+    </section>
+  </main>
+  <footer>
+    <a href="braun.html">← Braun 德國功能主義</a>
+    <a href="https://github.com/SeafoamHare/diagram-style-gallery">GitHub</a>
+    <a href="crt.html">CRT 螢光示波器 →</a>
+  </footer>
+</body>
+</html>
