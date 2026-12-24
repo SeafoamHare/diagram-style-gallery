@@ -3,66 +3,124 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Diagram Style Gallery · 35 套視覺風格標本館</title>
+  <title>Diagram Style Gallery &amp; Material Composer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div>
-      <p class="brand-eyebrow">VISUAL STYLE SPECIMEN ARCHIVE · ZERO-DEPENDENCY STATIC SITE</p>
+      <p class="brand-eyebrow">VISUAL STYLE SPECIMEN ARCHIVE &amp; MATERIAL COMPOSER</p>
       <h1 class="brand-title">
         Diagram Style Gallery
         <span class="brand-count" id="headerCount">35 套風格 · 102 份圖表</span>
       </h1>
       <p class="brand-sub">
-        收錄清水模建築專題、經典工程預設、藝術平面史、工業儀器與互動圖表。點選色票即時複製 Hex、點開檢視無損向量原檔、勾選 2–4 套並排或拖曳滑桿疊圖比較，並可一鍵複製風格 Prompt 套用到任何新專案。
+        瀏覽 35 套跨領域圖表標本、並排與滑桿疊圖比較，或切至「材質工坊」自由拆解底牆、光影、玻璃隔間、家具方框與色票，即時套用至架構／流程／時序三圖並匯出獨立 HTML。
       </p>
     </div>
     <div class="header-actions">
+      <div class="mode-switch" role="tablist" aria-label="主要模式切換">
+        <button class="active" id="btnModeGallery" role="tab">圖鑑瀏覽 Gallery</button>
+        <button id="btnModeComposer" role="tab">✦ 材質工坊 Composer</button>
+      </div>
       <button class="btn" id="btnFavOnly">★ 收藏 (0)</button>
       <button class="btn" id="btnTheme">☾ 深色暗房</button>
     </div>
   </header>
 
-  <section class="controls-wrap" aria-label="篩選與切換控制列">
-    <div class="controls-inner">
-      <div class="controls-row">
-        <div class="category-tabs" id="categoryTabs" role="tablist"></div>
-        <div class="diagram-switch" id="globalDiagramSwitch" role="group" aria-label="全站示意圖類型">
-          <button class="active" data-diagram="architecture">系統架構圖</button>
-          <button data-diagram="flowchart">Agent 流程圖</button>
-          <button data-diagram="sequence">工具時序圖</button>
+  <!-- ==================== GALLERY MODE ==================== -->
+  <div id="galleryView" class="view-section active">
+    <section class="controls-wrap" aria-label="篩選與切換控制列">
+      <div class="controls-inner">
+        <div class="controls-row">
+          <div class="category-tabs" id="categoryTabs" role="tablist"></div>
+          <div class="diagram-switch" id="globalDiagramSwitch" role="group" aria-label="全站示意圖類型">
+            <button class="active" data-diagram="architecture">系統架構圖</button>
+            <button data-diagram="flowchart">Agent 流程圖</button>
+            <button data-diagram="sequence">工具時序圖</button>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="search-box">
+            <span class="icon">⌕</span>
+            <input type="search" id="searchInput" placeholder="搜尋風格、玻璃、木作、安藤、色票..." autocomplete="off" />
+            <span class="kbd">/</span>
+          </div>
+
+          <div class="chip-group" id="modeChips">
+            <button class="chip active" data-mode="all">全部明暗</button>
+            <button class="chip" data-mode="light">淺色 Light</button>
+            <button class="chip" data-mode="dark">深色 Dark</button>
+          </div>
+
+          <span class="divider-v" aria-hidden="true"></span>
+
+          <div class="chip-group" id="materialChips"></div>
+
+          <span class="result-meta" id="resultMeta"></span>
         </div>
       </div>
+    </section>
 
-      <div class="controls-row">
-        <div class="search-box">
-          <span class="icon">⌕</span>
-          <input type="search" id="searchInput" placeholder="搜尋風格、玻璃、木作、安藤、色票..." autocomplete="off" />
-          <span class="kbd">/</span>
+    <main class="gallery-main">
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </main>
+  </div>
+
+  <!-- ==================== COMPOSER STUDIO MODE ==================== -->
+  <div id="composerView" class="view-section">
+    <div class="composer-toolbar">
+      <div class="composer-toolbar-inner">
+        <div class="comp-tb-left">
+          <select id="composerPresetSelect" class="comp-select" aria-label="載入基底風格"></select>
+          <div class="diagram-switch" id="composerDiagSwitch" role="group" aria-label="工坊即時圖表切換">
+            <button class="active" data-cdiag="architecture">系統架構圖</button>
+            <button data-cdiag="flowchart">Agent 流程圖</button>
+            <button data-cdiag="sequence">工具時序圖</button>
+          </div>
         </div>
-
-        <div class="chip-group" id="modeChips">
-          <button class="chip active" data-mode="all">全部明暗</button>
-          <button class="chip" data-mode="light">淺色 Light</button>
-          <button class="chip" data-mode="dark">深色 Dark</button>
+        <div class="comp-tb-right">
+          <button class="wcag-pill ok" id="wcagBadge">WCAG AA ✓</button>
+          <button class="btn btn-sm" id="btnCompShuffle" title="僅隨機混搭未鎖定的圖層">🎲 混搭</button>
+          <button class="btn btn-sm" id="btnCompUndo" title="復原 (⌘Z)" disabled>↩</button>
+          <button class="btn btn-sm" id="btnCompRedo" title="重做 (⇧⌘Z)" disabled>↪</button>
         </div>
-
-        <span class="divider-v" aria-hidden="true"></span>
-
-        <div class="chip-group" id="materialChips"></div>
-
-        <span class="result-meta" id="resultMeta"></span>
       </div>
     </div>
-  </section>
 
-  <main class="gallery-main">
-    <div class="gallery-grid" id="galleryGrid"></div>
-  </main>
+    <div class="composer-shell">
+      <div class="composer-canvas-col">
+        <div class="composer-hint">
+          💡 提示：直接點擊下方圖表中的 <strong>底牆</strong>、<strong>玻璃隔間</strong>、<strong>方框物件</strong> 或 <strong>連線</strong>，右側面板會自動跳到對應材質層。
+        </div>
+        <div class="composer-stage" id="composerStage"></div>
+        <div class="composer-bom-bar">
+          <span class="bom-label">MATERIAL SPEC</span>
+          <span class="bom-text" id="composerBom"></span>
+        </div>
+      </div>
+
+      <aside class="composer-drawer-col">
+        <div class="composer-drawer" id="composerDrawer"></div>
+        <div class="composer-export-bar">
+          <div class="export-row-main">
+            <button class="btn btn-primary" id="btnCompSave">💾 存成自訂風格</button>
+            <button class="btn btn-accent" id="btnCompCopyPrompt">📋 複製 Prompt</button>
+          </div>
+          <div class="export-row-sub">
+            <button class="btn btn-sm" id="btnCompDownloadOne">⬇ 下載此圖 HTML</button>
+            <button class="btn btn-sm" id="btnCompDownloadAll">⬇ 全套 3 張 HTML</button>
+            <button class="btn btn-sm" id="btnCompCopyJson">{ } 複製 JSON</button>
+            <button class="btn btn-sm" id="btnCompImportJson">📥 匯入</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
 
   <!-- Floating Compare Dock -->
   <div class="compare-dock" id="compareDock" role="region" aria-label="對比清單">
@@ -123,6 +181,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="catalog.js"></script>
+  <script src="templates.js"></script>
+  <script src="composer.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

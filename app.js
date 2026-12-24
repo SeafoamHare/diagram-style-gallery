@@ -2,6 +2,7 @@
   "use strict";
 
   const DATA = window.DIAGRAM_GALLERY_CATALOG;
+  const E = window.DiagramEngine;
   if (!DATA) {
     document.body.innerHTML = "<p style='padding:2rem'>catalog.js 未載入。</p>";
     return;
@@ -12,19 +13,21 @@
   const MATERIAL_CHIPS = ["清水模", "玻璃", "木作", "光影", "家具掛飾", "印刷", "互動"];
 
   const state = {
+    viewMode: "gallery", // gallery | composer
     category: "all",
     diagram: "architecture",
-    mode: "all",       // all | light | dark
-    tag: "",           // quick material tag
+    mode: "all",
+    tag: "",
     query: "",
     onlyFavs: false,
     favorites: new Set(loadJson(STORAGE_FAV, [])),
-    compareIds: [],    // up to 4 style ids
+    customStyles: [],
+    compareIds: [],
     inspectorId: null,
     inspectorDiagram: "architecture",
-    inspectorView: "iframe", // iframe | image
-    compareView: "grid",     // grid | split
-    compareRender: "image",  // image | iframe
+    inspectorView: "iframe",
+    compareView: "grid",
+    compareRender: "image",
     compareDiagram: "architecture",
     splitLeft: null,
     splitRight: null,
@@ -35,15 +38,11 @@
     try {
       const raw = localStorage.getItem(key);
       return raw ? JSON.parse(raw) : fallback;
-    } catch {
-      return fallback;
-    }
+    } catch { return fallback; }
   }
 
   function saveFavorites() {
-    try {
-      localStorage.setItem(STORAGE_FAV, JSON.stringify([...state.favorites]));
-    } catch {}
+    try { localStorage.setItem(STORAGE_FAV, JSON.stringify([...state.favorites])); } catch {}
   }
 
   function initTheme() {
@@ -73,7 +72,7 @@
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
   }
 
   function copyText(text, label) {
@@ -96,8 +95,12 @@
     document.body.removeChild(ta);
   }
 
+  function allStyles() {
+    return [...state.customStyles, ...DATA.styles];
+  }
+
   function getStyle(id) {
-    return DATA.styles.find((s) => s.id === id);
+    return allStyles().find((s) => s.id === id);
   }
 
   function resolveDiagram(style, preferred) {
@@ -105,9 +108,45 @@
     return style.diagrams[0];
   }
 
+  function setViewMode(mode) {
+    state.viewMode = mode;
+    document.getElementById("galleryView").classList.toggle("active", mode === "gallery");
+    document.getElementById("composerView").classList.toggle("active", mode === "composer");
+    document.getElementById("btnModeGallery").classList.toggle("active", mode === "gallery");
+    document.getElementById("btnModeComposer").classList.toggle("active", mode === "composer");
+    document.getElementById("btnFavOnly").style.display = mode === "gallery" ? "inline-flex" : "none";
+    if (mode === "composer" && window.StyleComposer) {
+      window.StyleComposer.render();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function openInComposer(id) {
+    const s = getStyle(id);
+    if (!s || !window.StyleComposer) return;
+    if (state.inspectorId) closeInspector();
+    if (s.isUserCustom) {
+      window.StyleComposer.loadCustomRecipe(s);
+    } else {
+      window.StyleComposer.loadPreset(s.id);
+    }
+    window.StyleComposer.setDiagram(resolveDiagram(s, state.diagram));
+    setViewMode("composer");
+    showToast(`已在工坊載入「${s.name}」的材質層`);
+  }
+
+  function refreshCustomStyles() {
+    state.customStyles = window.StyleComposer ? window.StyleComposer.loadCustomStyles() : [];
+    const totalStyles = DATA.totalStyles + state.customStyles.length;
+    const totalDiags = DATA.totalDiagrams + state.customStyles.length * 3;
+    document.getElementById("headerCount").textContent = `${totalStyles} 套風格 · ${totalDiags} 份圖表`;
+    renderCategoryTabs();
+    renderGallery();
+  }
+
   function getFilteredStyles() {
     const q = state.query.trim().toLowerCase();
-    return DATA.styles.filter((s) => {
+    return allStyles().filter((s) => {
       if (state.onlyFavs && !state.favorites.has(s.id)) return false;
       if (state.category !== "all" && s.category !== state.category) return false;
       if (state.mode !== "all" && s.mode !== state.mode) return false;
@@ -125,10 +164,17 @@
 
   function renderCategoryTabs() {
     const el = document.getElementById("categoryTabs");
-    el.innerHTML = DATA.categories.map((cat) => {
+    const cats = [...DATA.categories];
+    if (state.customStyles.length > 0) {
+      cats.splice(1, 0, { id: "custom-user", label: "✦ 我的自訂", en: "Saved" });
+    } else if (state.category === "custom-user") {
+      state.category = "all";
+    }
+    const listAll = allStyles();
+    el.innerHTML = cats.map((cat) => {
       const count = cat.id === "all"
-        ? DATA.styles.length
-        : DATA.styles.filter((s) => s.category === cat.id).length;
+        ? listAll.length
+        : listAll.filter((s) => s.category === cat.id).length;
       const active = state.category === cat.id ? "active" : "";
       return `<button class="cat-tab ${active}" data-cat="${cat.id}">${cat.label}<span class="n">${count}</span></button>`;
     }).join("");
@@ -150,13 +196,13 @@
     favBtn.textContent = `★ 收藏 (${state.favorites.size})`;
     favBtn.classList.toggle("active", state.onlyFavs);
 
-    meta.textContent = `顯示 ${list.length} / ${DATA.totalStyles} 套風格`;
+    meta.textContent = `顯示 ${list.length} / ${allStyles().length} 套風格`;
 
     if (list.length === 0) {
       grid.innerHTML = `
         <div class="empty-state" style="grid-column:1/-1">
           <h3>沒有符合條件的風格</h3>
-          <p>試試清除關鍵字或切換其他分類／材質標籤。</p>
+          <p>試試清除關鍵字、切換分類，或切到「✦ 材質工坊」自己組裝一套全新風格。</p>
           <button class="btn" id="btnResetFilters" style="margin-top:0.85rem">重設全部篩選</button>
         </div>`;
       const reset = document.getElementById("btnResetFilters");
@@ -166,12 +212,15 @@
 
     grid.innerHTML = list.map((s) => {
       const diag = resolveDiagram(s, state.diagram);
-      const thumb = s.thumbs[diag];
       const isFav = state.favorites.has(s.id);
       const isCmp = state.compareIds.includes(s.id);
       const fallbackNote = diag !== state.diagram
         ? `<span class="pill pill-note">僅 ${s.diagrams.map((d) => DATA.diagramLabels[d].replace("Agent ", "").replace("系統", "").replace("工具", "")).join("/")}</span>`
         : "";
+
+      const stageMedia = s.isUserCustom
+        ? `<div class="custom-svg-thumb" style="background:${s.recipe.wallColor}">${E.renderDiagramSVG(diag, s.recipe, `card-${s.id}`)}</div>`
+        : `<img src="${s.thumbs[diag]}" alt="${s.name} - ${DATA.diagramLabels[diag]}" loading="lazy" />`;
 
       const swatches = s.swatches.map((w) =>
         `<button class="swatch" style="background:${w.hex}" title="${w.name} ${w.hex}（點擊複製）" data-copy-hex="${w.hex}" data-copy-name="${w.name}"></button>`
@@ -187,10 +236,10 @@
       return `
         <article class="card ${isCmp ? "in-compare" : ""}">
           <div class="card-stage" data-open-id="${s.id}" data-open-diag="${diag}">
-            <img src="${thumb}" alt="${s.name} - ${DATA.diagramLabels[diag]}" loading="lazy" />
+            ${stageMedia}
             <div class="stage-badges">
               <span class="pill">${s.mode === "dark" ? "DARK" : "LIGHT"}</span>
-              ${s.featured ? `<span class="pill pill-featured">精選</span>` : ""}
+              ${s.isUserCustom ? `<span class="pill pill-custom">自訂</span>` : s.featured ? `<span class="pill pill-featured">精選</span>` : ""}
               ${fallbackNote}
             </div>
             <div class="stage-quick">
@@ -204,6 +253,7 @@
                 <h2 class="card-title" data-open-id="${s.id}" data-open-diag="${diag}">${s.name}</h2>
                 <div class="card-en">${s.enName}</div>
               </div>
+              ${s.isUserCustom ? `<button class="btn btn-sm btn-ghost" data-del-custom="${s.id}" title="刪除此自訂風格">刪除</button>` : ""}
             </div>
             <p class="card-summary">${s.summary}</p>
             <div class="swatch-row">${swatches}</div>
@@ -211,8 +261,8 @@
             <div class="card-footer">
               <div class="diag-dots">${diagDots}</div>
               <div class="card-actions">
-                <button class="btn btn-sm" data-copy-prompt="${s.id}">複製 Prompt</button>
-                <button class="btn btn-sm btn-primary" data-open-id="${s.id}" data-open-diag="${diag}">檢視原圖</button>
+                <button class="btn btn-sm" data-remix="${s.id}" title="帶入材質工坊自由改色與換材質">✦ 微調</button>
+                <button class="btn btn-sm btn-primary" data-open-id="${s.id}" data-open-diag="${diag}">檢視</button>
               </div>
             </div>
           </div>
@@ -275,9 +325,10 @@
     const chips = document.getElementById("dockChips");
     const goBtn = document.getElementById("btnOpenCompare");
 
-    dock.classList.toggle("visible", state.compareIds.length > 0);
+    dock.classList.toggle("visible", state.compareIds.length > 0 && state.viewMode === "gallery");
     chips.innerHTML = state.compareIds.map((id) => {
       const s = getStyle(id);
+      if (!s) return "";
       return `<span class="dock-chip">${s.name} <button data-remove-cmp="${id}" aria-label="移除">×</button></span>`;
     }).join("");
 
@@ -324,9 +375,19 @@
     state.inspectorDiagram = diag;
 
     document.getElementById("inspectorTitle").textContent = `${s.name} · ${s.enName}`;
-    document.getElementById("inspectorOpenRaw").href = s.files[diag];
+    const rawLink = document.getElementById("inspectorOpenRaw");
+    const viewBtn = document.getElementById("btnInspViewToggle");
 
-    // Diagram switcher buttons inside inspector
+    if (s.isUserCustom) {
+      rawLink.style.display = "none";
+      viewBtn.style.display = "none";
+    } else {
+      rawLink.style.display = "inline-flex";
+      rawLink.href = s.files[diag];
+      viewBtn.style.display = "inline-flex";
+      viewBtn.textContent = state.inspectorView === "iframe" ? "切換靜態預覽" : "切換即時向量";
+    }
+
     const sw = document.getElementById("inspectorDiagramSwitch");
     sw.innerHTML = ["architecture", "flowchart", "sequence"].map((d) => {
       const avail = s.diagrams.includes(d);
@@ -334,18 +395,16 @@
       return `<button class="${active}" data-insp-diag="${d}" ${avail ? "" : "disabled style='opacity:0.35;cursor:not-allowed'"}>${DATA.diagramLabels[d]}</button>`;
     }).join("");
 
-    // Render view toggle
-    const viewBtn = document.getElementById("btnInspViewToggle");
-    viewBtn.textContent = state.inspectorView === "iframe" ? "切換靜態預覽" : "切換即時向量";
-
     const wrap = document.getElementById("inspectorStageWrap");
-    if (state.inspectorView === "iframe") {
+    if (s.isUserCustom) {
+      const blobHtml = E.buildStandaloneHTML(diag, s.recipe, s.name);
+      wrap.innerHTML = `<iframe srcdoc="${escapeAttr(blobHtml)}" title="${s.name}"></iframe>`;
+    } else if (state.inspectorView === "iframe") {
       wrap.innerHTML = `<iframe src="${s.files[diag]}" title="${s.name} ${DATA.diagramLabels[diag]}"></iframe>`;
     } else {
       wrap.innerHTML = `<img class="preview-hi" src="${s.thumbs[diag]}" alt="${s.name}" />`;
     }
 
-    // Sidebar Recipe Panel
     const isCmp = state.compareIds.includes(s.id);
     const isFav = state.favorites.has(s.id);
     const palettes = s.swatches.map((w) => `
@@ -357,15 +416,9 @@
         </span>
       </button>`).join("");
 
-    const profileJsonText = JSON.stringify({
-      id: s.id,
-      name: s.name,
-      enName: s.enName,
-      mode: s.mode,
-      swatches: s.swatches,
-      cssVars: s.cssVars,
-      tags: s.tags,
-      prompt: s.prompt,
+    const profileJsonText = JSON.stringify(s.isUserCustom ? s.recipe : {
+      id: s.id, name: s.name, enName: s.enName, mode: s.mode,
+      swatches: s.swatches, cssVars: s.cssVars, tags: s.tags, prompt: s.prompt,
     }, null, 2);
 
     document.getElementById("inspectorSidebar").innerHTML = `
@@ -384,19 +437,33 @@
         <div class="prompt-box">${escapeHtml(s.prompt)}</div>
       </div>
       <div class="side-btns">
+        <button class="btn btn-accent" id="btnSideRemix">✦ 在材質工坊微調此風格</button>
         <button class="btn btn-primary" id="btnSideCopyPrompt">複製風格 Prompt</button>
         <button class="btn" id="btnSideCopyJson">複製 Profile JSON</button>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem">
           <button class="btn ${isCmp ? "btn-accent" : ""}" id="btnSideCmp">${isCmp ? "✓ 已在對比" : "＋ 加入對比"}</button>
           <button class="btn" id="btnSideFav">${isFav ? "★ 已收藏" : "☆ 收藏"}</button>
         </div>
-        <a class="btn btn-ghost" href="${s.profilePath}" download="${s.id}.json" style="font-size:0.78rem">下載獨立配方檔 ${s.id}.json</a>
+        ${s.isUserCustom
+          ? `<button class="btn btn-ghost" id="btnSideDlCustom" style="font-size:0.78rem">⬇ 下載此張獨立 HTML</button>`
+          : `<a class="btn btn-ghost" href="${s.profilePath}" download="${s.id}.json" style="font-size:0.78rem">下載獨立配方檔 ${s.id}.json</a>`}
       </div>`;
 
+    document.getElementById("btnSideRemix").onclick = () => openInComposer(s.id);
     document.getElementById("btnSideCopyPrompt").onclick = () => copyText(s.prompt, `「${s.name}」風格 Prompt`);
     document.getElementById("btnSideCopyJson").onclick = () => copyText(profileJsonText, `${s.id} Profile JSON`);
     document.getElementById("btnSideCmp").onclick = () => toggleCompare(s.id);
     document.getElementById("btnSideFav").onclick = () => { toggleFavorite(s.id); renderInspector(); };
+    if (s.isUserCustom) {
+      document.getElementById("btnSideDlCustom").onclick = () => {
+        const html = E.buildStandaloneHTML(diag, s.recipe, s.name);
+        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = `${s.id}-${diag}.html`; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
+    }
   }
 
   /* ---- Compare Modal (Grid + Split Curtain) ---- */
@@ -421,8 +488,15 @@
     document.querySelectorAll("#compareDiagramSwitch button").forEach((b) => {
       b.classList.toggle("active", b.dataset.cmpDiag === state.compareDiagram);
     });
+    const hasCustom = state.compareIds.some((id) => getStyle(id)?.isUserCustom);
+    if (hasCustom && state.compareView === "split") state.compareView = "grid";
+
     document.getElementById("btnCmpGrid").classList.toggle("active", state.compareView === "grid");
-    document.getElementById("btnCmpSplit").classList.toggle("active", state.compareView === "split");
+    const splitBtn = document.getElementById("btnCmpSplit");
+    splitBtn.classList.toggle("active", state.compareView === "split");
+    splitBtn.disabled = hasCustom;
+    splitBtn.title = hasCustom ? "滑桿疊圖僅支援內建靜態預覽，自訂風格請用並排格線" : "";
+
     const renderBtn = document.getElementById("btnCmpRenderMode");
     renderBtn.style.display = state.compareView === "grid" ? "inline-flex" : "none";
     renderBtn.textContent = state.compareRender === "iframe" ? "切換靜態快覽" : "切換即時向量";
@@ -433,17 +507,22 @@
       const cells = state.compareIds.map((id) => {
         const s = getStyle(id);
         const diag = resolveDiagram(s, state.compareDiagram);
-        const content = state.compareRender === "iframe"
-          ? `<iframe src="${s.files[diag]}" title="${s.name}"></iframe>`
-          : `<img src="${s.thumbs[diag]}" alt="${s.name}" />`;
+        let content;
+        if (s.isUserCustom) {
+          content = `<iframe srcdoc="${escapeAttr(E.buildStandaloneHTML(diag, s.recipe, s.name))}" title="${s.name}"></iframe>`;
+        } else {
+          content = state.compareRender === "iframe"
+            ? `<iframe src="${s.files[diag]}" title="${s.name}"></iframe>`
+            : `<img src="${s.thumbs[diag]}" alt="${s.name}" />`;
+        }
         const note = diag !== state.compareDiagram ? `（無此圖，顯示${DATA.diagramLabels[diag]}）` : "";
         return `
           <div class="compare-cell">
             <div class="compare-cell-head">
               <span>${s.name} <span style="font-weight:400;color:var(--soft);font-size:0.76rem">${note}</span></span>
               <div style="display:flex;gap:0.35rem">
-                <button class="btn btn-sm" data-copy-prompt="${s.id}">複製 Prompt</button>
-                <a class="btn btn-sm" href="${s.files[diag]}" target="_blank" rel="noopener">原檔 ↗</a>
+                <button class="btn btn-sm" data-remix="${s.id}">✦ 微調</button>
+                <button class="btn btn-sm" data-copy-prompt="${s.id}">Prompt</button>
               </div>
             </div>
             <div class="compare-cell-stage">${content}</div>
@@ -453,7 +532,6 @@
       return;
     }
 
-    // Split Curtain Mode (pixel-aligned wipe between any 2 selected styles)
     const leftS = getStyle(state.splitLeft) || getStyle(state.compareIds[0]);
     const rightS = getStyle(state.splitRight) || getStyle(state.compareIds[1]);
     const leftDiag = resolveDiagram(leftS, state.compareDiagram);
@@ -509,8 +587,14 @@
     return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
-  /* ---- Global Event Delegation ---- */
+  function escapeAttr(str) {
+    return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  }
+
+  /* ---- Global Events ---- */
   function bindEvents() {
+    document.getElementById("btnModeGallery").onclick = () => { setViewMode("gallery"); renderCompareDock(); };
+    document.getElementById("btnModeComposer").onclick = () => { setViewMode("composer"); renderCompareDock(); };
     document.getElementById("btnTheme").onclick = toggleTheme;
     document.getElementById("btnFavOnly").onclick = () => {
       state.onlyFavs = !state.onlyFavs;
@@ -555,12 +639,30 @@
       renderGallery();
     };
 
-    // Click delegation across gallery & modals
     document.body.addEventListener("click", (e) => {
       const hexBtn = e.target.closest("[data-copy-hex]");
       if (hexBtn) {
         e.stopPropagation();
         copyText(hexBtn.dataset.copyHex, `${hexBtn.dataset.copyName} ${hexBtn.dataset.copyHex}`);
+        return;
+      }
+
+      const remixBtn = e.target.closest("[data-remix]");
+      if (remixBtn) {
+        e.stopPropagation();
+        if (document.getElementById("compareModal").classList.contains("open")) closeCompare();
+        openInComposer(remixBtn.dataset.remix);
+        return;
+      }
+
+      const delBtn = e.target.closest("[data-del-custom]");
+      if (delBtn) {
+        e.stopPropagation();
+        if (window.confirm("確定要刪除這套自訂風格嗎？")) {
+          state.compareIds = state.compareIds.filter((x) => x !== delBtn.dataset.delCustom);
+          window.StyleComposer && window.StyleComposer.deleteCustomStyle(delBtn.dataset.delCustom);
+          renderCompareDock();
+        }
         return;
       }
 
@@ -606,7 +708,6 @@
       }
     });
 
-    // Compare dock buttons
     document.getElementById("btnOpenCompare").onclick = openCompare;
     document.getElementById("btnClearCompare").onclick = () => {
       state.compareIds = [];
@@ -614,7 +715,6 @@
       renderGallery();
     };
 
-    // Inspector modal controls
     document.getElementById("btnCloseInspector").onclick = closeInspector;
     document.getElementById("inspectorModal").onclick = (e) => {
       if (e.target.id === "inspectorModal") closeInspector();
@@ -626,7 +726,6 @@
       renderInspector();
     };
 
-    // Compare modal controls
     document.getElementById("btnCloseCompare").onclick = closeCompare;
     document.getElementById("compareModal").onclick = (e) => {
       if (e.target.id === "compareModal") closeCompare();
@@ -644,9 +743,8 @@
       renderCompareModal();
     };
 
-    // Keyboard shortcuts
     document.addEventListener("keydown", (e) => {
-      if (e.key === "/" && document.activeElement !== searchInput && !state.inspectorId) {
+      if (e.key === "/" && state.viewMode === "gallery" && document.activeElement !== searchInput && !state.inspectorId) {
         e.preventDefault();
         searchInput.focus();
         return;
@@ -666,11 +764,26 @@
     });
   }
 
+  window.GalleryApp = {
+    showToast,
+    copyText,
+    refreshCustomStyles,
+    openInComposer,
+  };
+
   /* ---- Boot ---- */
   initTheme();
-  document.getElementById("headerCount").textContent = `${DATA.totalStyles} 套風格 · ${DATA.totalDiagrams} 份圖表`;
+  if (window.StyleComposer) window.StyleComposer.init();
+  refreshCustomStyles();
   syncFilterUI();
   renderCompareDock();
-  renderGallery();
   bindEvents();
+
+  // Support deep link #composer[/diagram[/preset]] for sharing & testing
+  if (window.location.hash.startsWith("#composer")) {
+    const parts = window.location.hash.slice(1).split("/");
+    if (parts[2] && window.StyleComposer) window.StyleComposer.loadPreset(parts[2]);
+    if (parts[1] && window.StyleComposer) window.StyleComposer.setDiagram(parts[1]);
+    setViewMode("composer");
+  }
 })();

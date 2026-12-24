@@ -1,0 +1,1007 @@
+/* ==========================================================================
+   Diagram Style Gallery — Semantic Live 3-Diagram SVG Engine & HTML Exporter
+   Renders Architecture, Flowchart, and Sequence diagrams in 0ms from any
+   5-layer architectural material recipe (Wall / Light / Glass / Nodes / Type).
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  const FONT_SANS = "'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif";
+  const FONT_SERIF = "'Instrument Serif', 'Noto Serif', 'Noto Serif TC', serif";
+  const FONT_MONO = "'Geist Mono', ui-monospace, monospace";
+  const GOOGLE_FONTS_LINK =
+    "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700" +
+    "&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;600;700" +
+    "&family=Noto+Serif+TC:wght@400;600&display=swap";
+
+  /* ---- Color & WCAG Math ---- */
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function hexToRgb(hex) {
+    let h = String(hex || "#000000").trim().replace(/^#/, "");
+    if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+    if (h.length !== 6 || !/^[0-9a-fA-F]{6}$/.test(h)) return [28, 29, 31];
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+
+  function rgbToHex(r, g, b) {
+    const f = (n) => clamp(Math.round(n), 0, 255).toString(16).padStart(2, "0");
+    return `#${f(r)}${f(g)}${f(b)}`;
+  }
+
+  function hexToRgbStr(hex) {
+    const [r, g, b] = hexToRgb(hex);
+    return `${r},${g},${b}`;
+  }
+
+  function blendHex(bgHex, fgHex, alpha) {
+    const [br, bg, bb] = hexToRgb(bgHex);
+    const [fr, fg, fb] = hexToRgb(fgHex);
+    const a = clamp(Number(alpha) || 0, 0, 1);
+    return rgbToHex(br * (1 - a) + fr * a, bg * (1 - a) + fg * a, bb * (1 - a) + fb * a);
+  }
+
+  function relLum(hex) {
+    const [r, g, b] = hexToRgb(hex).map((c) => {
+      const s = c / 255;
+      return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  function contrastRatio(c1, c2) {
+    const l1 = relLum(c1);
+    const l2 = relLum(c2);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function isDarkHex(hex) {
+    return relLum(hex) < 0.22;
+  }
+
+  function adjustForContrast(fgHex, bgHex, targetRatio) {
+    if (contrastRatio(fgHex, bgHex) >= targetRatio) return fgHex;
+    const bgDark = isDarkHex(bgHex);
+    const target = bgDark ? "#f4f3ef" : "#141517";
+    for (let step = 1; step <= 20; step++) {
+      const cand = blendHex(fgHex, target, step / 20);
+      if (contrastRatio(cand, bgHex) >= targetRatio) return cand;
+    }
+    return target;
+  }
+
+  function evaluateRecipeContrast(r) {
+    const glassBlend = r.glassType === "none" ? r.wallColor : blendHex(r.wallColor, r.glassColor, r.glassOpacity * 0.85);
+    const heroIsSolid = r.nodeStyle === "solid-hero";
+    const heroBg = heroIsSolid ? r.accentColor : r.nodeHeroFill;
+    const heroText = heroIsSolid ? (isDarkHex(r.accentColor) ? "#f9f8f4" : "#141517") : r.inkColor;
+
+    const checks = [
+      { label: "節點主字", fg: r.inkColor, bg: r.nodeSurface },
+      { label: "副標文字", fg: r.mutedColor, bg: r.nodeSurface },
+      { label: "焦點節點", fg: heroText, bg: heroBg },
+      { label: "牆面標籤", fg: r.mutedColor, bg: r.wallColor },
+      { label: "核心路徑標籤", fg: r.accentColor, bg: r.wallColor },
+      { label: "遠端路徑標籤", fg: r.linkColor, bg: r.wallColor },
+      { label: "玻璃內標籤", fg: r.mutedColor, bg: glassBlend },
+    ];
+    let worst = checks[0];
+    let worstRatio = contrastRatio(worst.fg, worst.bg);
+    for (const c of checks) {
+      const cr = contrastRatio(c.fg, c.bg);
+      c.ratio = cr;
+      if (cr < worstRatio) {
+        worstRatio = cr;
+        worst = c;
+      }
+    }
+    return { ok: worstRatio >= 4.5, minRatio: worstRatio, worst, checks };
+  }
+
+  function autoFixContrast(recipe) {
+    const r = { ...recipe };
+    const darkWall = isDarkHex(r.wallColor);
+    const darkNode = isDarkHex(r.nodeSurface);
+
+    if (darkNode) {
+      r.inkColor = adjustForContrast(r.inkColor, r.nodeSurface, 9.0);
+      r.mutedColor = adjustForContrast(r.mutedColor, r.nodeSurface, 5.2);
+    } else {
+      r.inkColor = adjustForContrast(r.inkColor, r.nodeSurface, 9.0);
+      r.mutedColor = adjustForContrast(r.mutedColor, r.nodeSurface, 5.2);
+    }
+    // Also ensure muted/accent/link pass against wallColor & blended glass
+    const glassBlend = r.glassType === "none" ? r.wallColor : blendHex(r.wallColor, r.glassColor, r.glassOpacity * 0.85);
+    r.mutedColor = adjustForContrast(r.mutedColor, r.wallColor, 4.7);
+    r.mutedColor = adjustForContrast(r.mutedColor, glassBlend, 4.7);
+    r.accentColor = adjustForContrast(r.accentColor, r.wallColor, 4.7);
+    r.linkColor = adjustForContrast(r.linkColor, r.wallColor, 4.7);
+    if (r.nodeStyle !== "solid-hero") {
+      if (contrastRatio(r.inkColor, r.nodeHeroFill) < 6.0) {
+        r.nodeHeroFill = darkWall ? blendHex(r.wallColor, r.accentColor, 0.14) : blendHex(r.nodeSurface, r.accentColor, 0.08);
+      }
+    }
+    return r;
+  }
+
+  /* ---- Helper: Build SVG <defs> from 5-layer recipe ---- */
+  function buildDefs(r, idPrefix) {
+    const darkWall = isDarkHex(r.wallColor);
+    const ti = clamp(Number(r.wallIntensity) || 0.12, 0.02, 0.35);
+    const lineCol = darkWall ? `rgba(255,255,255,${(ti * 0.55).toFixed(3)})` : `rgba(24,26,28,${(ti * 0.72).toFixed(3)})`;
+    const holeCol = darkWall ? `rgba(0,0,0,${Math.min(0.68, ti * 3.8).toFixed(3)})` : `rgba(24,26,28,${(ti * 1.05).toFixed(3)})`;
+    const rimCol = darkWall ? `rgba(255,255,255,${(ti * 0.9).toFixed(3)})` : `rgba(255,255,255,${Math.min(0.55, ti * 2.8).toFixed(3)})`;
+    const gRgb = hexToRgbStr(r.glassColor);
+    const gOp = clamp(Number(r.glassOpacity) || 0.5, 0.08, 0.92);
+    const lOp = clamp(Number(r.lightOpacity) || 0.25, 0.04, 0.55);
+    const shOp = clamp(Number(r.shadowStrength) || 0.13, 0.04, 0.45);
+    const accRgb = hexToRgbStr(r.accentColor);
+    const [ar, ag, ab] = hexToRgb(r.accentColor);
+
+    const p = idPrefix;
+    const defs = [];
+
+    // Arrow markers
+    defs.push(`
+          <marker id="${p}-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="${r.mutedColor}"/>
+          </marker>
+          <marker id="${p}-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="${r.accentColor}"/>
+          </marker>
+          <marker id="${p}-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="${r.linkColor}"/>
+          </marker>
+          <marker id="${p}-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline points="0 0, 8 3, 0 6" fill="none" stroke="${r.mutedColor}" stroke-width="1.2"/>
+          </marker>`);
+
+    // 1) Wall Textures
+    if (r.wallTexture === "pcone") {
+      const pts = [[24, 28], [96, 28], [168, 28], [24, 92], [96, 92], [168, 92]];
+      const holes = pts.map(([cx, cy]) =>
+        `<circle cx="${cx}" cy="${cy}" r="2.1" fill="${holeCol}"/><circle cx="${cx - 0.3}" cy="${cy - 0.3}" r="0.9" fill="${rimCol}"/>`
+      ).join("");
+      defs.push(`
+          <pattern id="${p}-wall-tex" width="192" height="120" patternUnits="userSpaceOnUse">
+            <rect width="192" height="120" fill="none" stroke="${lineCol}" stroke-width="0.8"/>
+            ${holes}
+          </pattern>`);
+    } else if (r.wallTexture === "cedar") {
+      const bandA = darkWall ? `rgba(255,255,255,${(ti * 0.28).toFixed(3)})` : `rgba(255,255,255,${(ti * 0.45).toFixed(3)})`;
+      const bandB = darkWall ? `rgba(0,0,0,${(ti * 0.65).toFixed(3)})` : `rgba(29,28,26,${(ti * 0.25).toFixed(3)})`;
+      const grain = darkWall ? `rgba(255,255,255,${(ti * 0.25).toFixed(3)})` : `rgba(29,28,26,${(ti * 0.38).toFixed(3)})`;
+      defs.push(`
+          <pattern id="${p}-wall-tex" width="240" height="144" patternUnits="userSpaceOnUse">
+            <rect x="0" y="0" width="240" height="36" fill="${bandA}"/>
+            <rect x="0" y="36" width="240" height="36" fill="${bandB}"/>
+            <rect x="0" y="72" width="240" height="36" fill="${bandA}"/>
+            <rect x="0" y="108" width="240" height="36" fill="${bandB}"/>
+            <line x1="0" y1="36" x2="240" y2="36" stroke="${lineCol}" stroke-width="0.8"/>
+            <line x1="0" y1="72" x2="240" y2="72" stroke="${lineCol}" stroke-width="0.8"/>
+            <line x1="0" y1="108" x2="240" y2="108" stroke="${lineCol}" stroke-width="0.8"/>
+            <line x1="0" y1="144" x2="240" y2="144" stroke="${lineCol}" stroke-width="0.8"/>
+            <line x1="120" y1="0" x2="120" y2="36" stroke="${grain}" stroke-width="0.7"/>
+            <line x1="200" y1="36" x2="200" y2="72" stroke="${grain}" stroke-width="0.7"/>
+            <line x1="60" y1="72" x2="60" y2="108" stroke="${grain}" stroke-width="0.7"/>
+            <line x1="0" y1="12" x2="102" y2="12" stroke="${grain}" stroke-width="0.6"/>
+            <line x1="22" y1="50" x2="180" y2="50" stroke="${grain}" stroke-width="0.6"/>
+            <line x1="72" y1="88" x2="228" y2="88" stroke="${grain}" stroke-width="0.6"/>
+            <circle cx="40" cy="18" r="1.8" fill="${holeCol}"/>
+            <circle cx="160" cy="90" r="1.8" fill="${holeCol}"/>
+          </pattern>`);
+    } else if (r.wallTexture === "grid") {
+      defs.push(`
+          <pattern id="${p}-wall-tex" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="${lineCol}" stroke-width="0.65"/>
+          </pattern>`);
+    } else if (r.wallTexture === "dots") {
+      defs.push(`
+          <pattern id="${p}-wall-tex" width="20" height="20" patternUnits="userSpaceOnUse">
+            <circle cx="10" cy="10" r="1.0" fill="${holeCol}"/>
+          </pattern>`);
+    } else if (r.wallTexture === "washi") {
+      defs.push(`
+          <pattern id="${p}-wall-tex" width="120" height="24" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="6" x2="48" y2="6" stroke="${lineCol}" stroke-width="0.8"/>
+            <line x1="64" y1="18" x2="112" y2="18" stroke="${lineCol}" stroke-width="0.7"/>
+          </pattern>`);
+    } else if (r.wallTexture === "crt") {
+      defs.push(`
+          <pattern id="${p}-wall-tex" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="${lineCol}" stroke-width="0.6"/>
+            <rect x="0" y="0" width="48" height="2" fill="rgba(0,0,0,0.16)"/>
+            <rect x="0" y="8" width="48" height="2" fill="rgba(0,0,0,0.16)"/>
+            <rect x="0" y="16" width="48" height="2" fill="rgba(0,0,0,0.16)"/>
+            <rect x="0" y="24" width="48" height="2" fill="rgba(0,0,0,0.16)"/>
+            <rect x="0" y="32" width="48" height="2" fill="rgba(0,0,0,0.16)"/>
+            <rect x="0" y="40" width="48" height="2" fill="rgba(0,0,0,0.16)"/>
+          </pattern>`);
+    }
+
+    // 2) Light Gradients
+    if (r.lightMode !== "none") {
+      defs.push(`
+          <linearGradient id="${p}-beam-1" x1="0%" y1="0%" x2="82%" y2="100%">
+            <stop offset="0%" stop-color="${r.lightColor}" stop-opacity="${lOp.toFixed(3)}"/>
+            <stop offset="56%" stop-color="${r.lightColor}" stop-opacity="${(lOp * 0.42).toFixed(3)}"/>
+            <stop offset="100%" stop-color="${r.lightColor}" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="${p}-beam-2" x1="0%" y1="0%" x2="82%" y2="100%">
+            <stop offset="0%" stop-color="${r.lightColor}" stop-opacity="${(lOp * 0.65).toFixed(3)}"/>
+            <stop offset="65%" stop-color="${r.lightColor}" stop-opacity="${(lOp * 0.22).toFixed(3)}"/>
+            <stop offset="100%" stop-color="${r.lightColor}" stop-opacity="0"/>
+          </linearGradient>`);
+    }
+
+    // 3) Shadow / Sketchy / Riso Filters
+    if (r.shadowMode === "soft") {
+      defs.push(`
+          <filter id="${p}-node-fx" x="-8%" y="-8%" width="120%" height="130%">
+            <feDropShadow dx="0" dy="3.5" stdDeviation="2.8" flood-color="#14161a" flood-opacity="${shOp.toFixed(3)}"/>
+            <feDropShadow dx="0" dy="1" stdDeviation="0.5" flood-color="#14161a" flood-opacity="${(shOp * 0.6).toFixed(3)}"/>
+          </filter>`);
+    } else if (r.shadowMode === "hard") {
+      defs.push(`
+          <filter id="${p}-node-fx" x="-6%" y="-6%" width="120%" height="126%">
+            <feDropShadow dx="4" dy="5" stdDeviation="0" flood-color="#14161a" flood-opacity="${Math.min(0.45, shOp * 1.15).toFixed(3)}"/>
+          </filter>`);
+    } else if (r.shadowMode === "riso") {
+      defs.push(`
+          <filter id="${p}-node-fx" x="-8%" y="-8%" width="122%" height="122%">
+            <feOffset in="SourceGraphic" dx="4" dy="4" result="shifted"/>
+            <feColorMatrix in="shifted" type="matrix"
+              values="0 0 0 0 ${(ar / 255).toFixed(2)}  0 0 0 0 ${(ag / 255).toFixed(2)}  0 0 0 0 ${(ab / 255).toFixed(2)}  0 0 0 ${Math.min(0.42, shOp * 1.9).toFixed(2)} 0" result="plate"/>
+            <feMerge><feMergeNode in="plate"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>`);
+    }
+    if (r.nodeStyle === "sketchy") {
+      defs.push(`
+          <filter id="${p}-sketch" x="-4%" y="-4%" width="108%" height="108%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>`);
+    }
+
+    // 4) Glass Patterns & Gradients
+    if (r.glassType === "fluted") {
+      defs.push(`
+          <pattern id="${p}-glass-fill" width="7" height="40" patternUnits="userSpaceOnUse">
+            <rect x="0" y="0" width="7" height="40" fill="rgba(${gRgb},${gOp.toFixed(3)})"/>
+            <rect x="0" y="0" width="2.2" height="40" fill="rgba(255,255,255,${Math.min(0.65, gOp * 0.85).toFixed(3)})"/>
+            <line x1="6.5" y1="0" x2="6.5" y2="40" stroke="rgba(34,42,46,0.14)" stroke-width="0.7"/>
+          </pattern>`);
+    } else if (r.glassType === "bronze" || r.glassType === "smoked") {
+      defs.push(`
+          <linearGradient id="${p}-glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="rgba(${gRgb},${(gOp * 0.72).toFixed(3)})"/>
+            <stop offset="55%" stop-color="rgba(${gRgb},${(gOp * 0.50).toFixed(3)})"/>
+            <stop offset="100%" stop-color="rgba(${gRgb},${(gOp * 0.78).toFixed(3)})"/>
+          </linearGradient>
+          <pattern id="${p}-glass-sheen" width="110" height="110" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <rect x="0" y="0" width="20" height="110" fill="rgba(255,248,236,0.11)"/>
+            <rect x="28" y="0" width="5" height="110" fill="rgba(255,248,236,0.06)"/>
+          </pattern>`);
+    } else if (r.glassType === "frosted") {
+      defs.push(`
+          <linearGradient id="${p}-glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="rgba(${gRgb},${Math.min(0.88, gOp * 1.15).toFixed(3)})"/>
+            <stop offset="100%" stop-color="rgba(${gRgb},${(gOp * 0.85).toFixed(3)})"/>
+          </linearGradient>
+          <pattern id="${p}-glass-sheen" width="12" height="12" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="3" r="0.55" fill="rgba(255,255,255,0.52)"/>
+            <circle cx="9" cy="8" r="0.5" fill="rgba(40,44,48,0.05)"/>
+          </pattern>`);
+    } else if (r.glassType === "clear") {
+      defs.push(`
+          <linearGradient id="${p}-glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="rgba(${gRgb},${(gOp * 0.55).toFixed(3)})"/>
+            <stop offset="50%" stop-color="rgba(${gRgb},${(gOp * 0.22).toFixed(3)})"/>
+            <stop offset="100%" stop-color="rgba(${gRgb},${(gOp * 0.48).toFixed(3)})"/>
+          </linearGradient>
+          <pattern id="${p}-glass-sheen" width="150" height="150" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <rect x="0" y="0" width="14" height="150" fill="rgba(255,255,255,0.22)"/>
+            <rect x="20" y="0" width="3" height="150" fill="rgba(255,255,255,0.14)"/>
+          </pattern>`);
+    }
+
+    // 5) Woodgrain pattern for Hinoki wood-core mode
+    if (r.nodeStyle === "wood-core") {
+      defs.push(`
+          <pattern id="${p}-wood-grain" width="24" height="60" patternUnits="userSpaceOnUse">
+            <rect width="24" height="60" fill="${r.nodeHeroFill}"/>
+            <line x1="5" y1="0" x2="5" y2="60" stroke="rgba(${accRgb},0.08)" stroke-width="0.9"/>
+            <line x1="14" y1="0" x2="14" y2="60" stroke="rgba(${accRgb},0.06)" stroke-width="0.7"/>
+            <line x1="20" y1="0" x2="20" y2="60" stroke="rgba(${accRgb},0.09)" stroke-width="0.9"/>
+          </pattern>`);
+    }
+
+    return `<defs>${defs.join("")}\n        </defs>`;
+  }
+
+  /* ---- Helper: Render Glass Partition Pane ---- */
+  function renderGlassPane(r, p, x, y, w, h) {
+    const rx = r.nodeRadius > 0 ? Math.min(r.nodeRadius, 4) : 0;
+    const darkWall = isDarkHex(r.wallColor);
+    const hit = `data-layer="glass" style="cursor:pointer"`;
+    if (r.glassType === "none") {
+      const fill = darkWall ? "rgba(255,255,255,0.03)" : "rgba(26,28,32,0.025)";
+      const stroke = darkWall ? "rgba(255,255,255,0.14)" : "rgba(26,28,32,0.14)";
+      return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="0.9" ${hit}/>`;
+    }
+    const borderRgb = hexToRgbStr(r.glassBorderColor);
+    const stroke = `rgba(${borderRgb},0.42)`;
+    const topHi = darkWall ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.85)";
+    const hasSheen = r.glassType !== "fluted";
+    const parts = [];
+    if (hasSheen) {
+      parts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="url(#${p}-glass-fill)" ${hit}/>`);
+      parts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="url(#${p}-glass-sheen)" stroke="${stroke}" stroke-width="1" ${hit}/>`);
+    } else {
+      parts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="url(#${p}-glass-fill)" stroke="${stroke}" stroke-width="1" ${hit}/>`);
+    }
+    parts.push(`<line x1="${x + 1}" y1="${y + 1}" x2="${x + w - 1}" y2="${y + 1}" stroke="${topHi}" stroke-width="1.1"/>`);
+    parts.push(`<line x1="${x + 1}" y1="${y + 1}" x2="${x + 1}" y2="${y + h - 1}" stroke="${topHi}" stroke-width="0.7"/>`);
+
+    if (r.glassHardware === "rail") {
+      parts.push(`<line x1="${x}" y1="${y}" x2="${x + w}" y2="${y}" stroke="${r.glassBorderColor}" stroke-width="2"/>`);
+      parts.push(`<line x1="${x}" y1="${y + h}" x2="${x + w}" y2="${y + h}" stroke="${r.glassBorderColor}" stroke-width="2"/>`);
+    } else if (r.glassHardware === "pins") {
+      const pyTop = h <= 20 ? y + h / 2 : y + 7;
+      const pyBot = h <= 20 ? null : y + h - 7;
+      const pts = pyBot ? [[x + 7, pyTop], [x + w - 7, pyTop], [x + 7, pyBot], [x + w - 7, pyBot]] : [[x + 7, pyTop], [x + w - 7, pyTop]];
+      for (const [cx, cy] of pts) {
+        parts.push(`<circle cx="${cx}" cy="${cy}" r="2.2" fill="#edf4f4" stroke="${r.glassBorderColor}" stroke-width="0.9"/>`);
+      }
+    }
+    return parts.join("\n        ");
+  }
+
+  /* ---- Helper: Render Furniture / Gallery Node Box ---- */
+  function renderNodeBox(r, p, opts) {
+    // opts: { x, y, w, h, kind: 'primary'|'hero'|'input'|'ext'|'opt'|'sandbox'|'store', rxOverride?, tag?, title, sub? }
+    const { x, y, w, h, kind, tag, title, sub } = opts;
+    const rx = opts.rxOverride !== undefined ? opts.rxOverride : r.nodeRadius;
+    const inkRgb = hexToRgbStr(r.inkColor);
+    const accRgb = hexToRgbStr(r.accentColor);
+    const fxAttr = r.shadowMode !== "none" ? ` filter="url(#${p}-node-fx)"` : "";
+    const sketchAttr = r.nodeStyle === "sketchy" ? ` filter="url(#${p}-sketch)"` : "";
+    const sw = r.strokeWeight >= 1.6 ? 1.5 : 1.05;
+    const heroSw = Math.max(1.2, sw + 0.25);
+
+    const isHero = kind === "hero";
+    const isSolidHero = isHero && r.nodeStyle === "solid-hero";
+    const isDashed = kind === "opt" || kind === "sandbox";
+
+    // Compute material face fill
+    let fill = r.nodeSurface;
+    let stroke = r.inkColor;
+    let dash = "";
+    let strokeW = sw;
+
+    if (kind === "hero") {
+      fill = isSolidHero ? r.accentColor : (r.nodeStyle === "wood-core" ? `url(#${p}-wood-grain)` : r.nodeHeroFill);
+      stroke = isSolidHero ? r.inkColor : r.accentColor;
+      strokeW = heroSw;
+    } else if (kind === "sandbox") {
+      fill = blendHex(r.nodeSurface, r.accentColor, isDarkHex(r.nodeSurface) ? 0.12 : 0.06);
+      stroke = `rgba(${accRgb},0.62)`;
+      dash = ' stroke-dasharray="4,4"';
+      strokeW = Math.max(1.1, sw);
+    } else if (kind === "input") {
+      fill = r.nodeSecondary;
+      stroke = r.mutedColor;
+    } else if (kind === "ext") {
+      fill = blendHex(r.nodeSurface, r.nodeSecondary, 0.55);
+      stroke = `rgba(${inkRgb},0.42)`;
+    } else if (kind === "opt") {
+      fill = r.nodeSecondary;
+      stroke = `rgba(${inkRgb},0.36)`;
+      dash = ' stroke-dasharray="4,3"';
+    } else if (kind === "store") {
+      fill = blendHex(r.nodeSecondary, r.wallColor, 0.28);
+      stroke = r.mutedColor;
+    }
+
+    // Text colors
+    const titleFill = isSolidHero ? (isDarkHex(r.accentColor) ? "#f9f8f4" : "#141517") : r.inkColor;
+    const subFill = isSolidHero ? (isDarkHex(r.accentColor) ? "#ece8df" : "#2d2f33") : r.mutedColor;
+    const tagFill = isSolidHero
+      ? (isDarkHex(r.accentColor) ? "#ffffff" : "#141517")
+      : (kind === "hero" || kind === "sandbox" ? r.accentColor : r.mutedColor);
+    const tagStroke = isSolidHero
+      ? (isDarkHex(r.accentColor) ? "rgba(255,255,255,0.75)" : "rgba(20,21,23,0.6)")
+      : (kind === "hero" || kind === "sandbox" ? `rgba(${accRgb},0.50)` : `rgba(${inkRgb},0.28)`);
+
+    // Decorative trim depending on nodeStyle
+    let trim = "";
+    const isPill = rx >= 16;
+    if (!isPill && !isDashed) {
+      if (r.nodeStyle === "gallery") {
+        if (isHero && !isSolidHero) {
+          const matCol = `rgba(${accRgb},0.28)`;
+          trim =
+            `<line x1="${x + 4}" y1="${y + 4}" x2="${x + w - 4}" y2="${y + 4}" stroke="${matCol}" stroke-width="0.7"/>` +
+            `<line x1="${x + 4}" y1="${y + h - 4}" x2="${x + w - 4}" y2="${y + h - 4}" stroke="${matCol}" stroke-width="0.7"/>` +
+            `<line x1="${x + 4}" y1="${y + 4}" x2="${x + 4}" y2="${y + h - 4}" stroke="${matCol}" stroke-width="0.7"/>` +
+            `<line x1="${x + w - 4}" y1="${y + 4}" x2="${x + w - 4}" y2="${y + h - 4}" stroke="${matCol}" stroke-width="0.7"/>` +
+            `<line x1="${x + 1}" y1="${y + h - 1.2}" x2="${x + w - 1}" y2="${y + h - 1.2}" stroke="${r.accentColor}" stroke-width="2"/>`;
+        } else {
+          trim =
+            `<line x1="${x + 1}" y1="${y + 1}" x2="${x + w - 1}" y2="${y + 1}" stroke="rgba(255,255,255,${isDarkHex(r.nodeSurface) ? "0.14" : "0.82"})" stroke-width="0.8"/>` +
+            `<line x1="${x + 1}" y1="${y + h - 1.2}" x2="${x + w - 1}" y2="${y + h - 1.2}" stroke="${r.trimColor}" stroke-width="1.8"/>`;
+        }
+      } else if (r.nodeStyle === "shelf") {
+        const shelfCol = isHero ? r.accentColor : r.trimColor;
+        trim = `<line x1="${x + 1}" y1="${y + h - 1.4}" x2="${x + w - 1}" y2="${y + h - 1.4}" stroke="${shelfCol}" stroke-width="2.4"/>`;
+      } else if (r.nodeStyle === "stripe" || r.nodeStyle === "wood-core") {
+        if (isHero || kind === "primary" || kind === "input") {
+          const barCol = isHero ? r.accentColor : (kind === "input" ? r.linkColor : r.trimColor);
+          trim = `<line x1="${x + 2.5}" y1="${y + 1}" x2="${x + 2.5}" y2="${y + h - 1}" stroke="${barCol}" stroke-width="4.5"/>`;
+        }
+      }
+    }
+
+    const bodyFont = r.titleFont === "mono" ? FONT_MONO : FONT_SANS;
+    const cx = x + w / 2;
+    let textMarkup = "";
+    if (tag) {
+      const tagW = Math.max(28, tag.length * 5.6 + 10);
+      const tagY = h <= 56 ? y + 4 : y + 8;
+      textMarkup += `<rect x="${x + 8}" y="${tagY}" width="${tagW}" height="12" rx="${Math.min(rx, 2)}" fill="transparent" stroke="${tagStroke}" stroke-width="0.8"/>`;
+      textMarkup += `<text x="${x + 8 + tagW / 2}" y="${tagY + 9}" fill="${tagFill}" font-size="7" font-family="${FONT_MONO}" text-anchor="middle" letter-spacing="0.08em">${tag}</text>`;
+    }
+
+    if (sub) {
+      const titleY = tag ? (h >= 90 ? y + 48 : h <= 56 ? y + 32 : y + 40) : (y + h / 2 - 2);
+      const subY = titleY + (h >= 90 ? 20 : h <= 56 ? 14 : 16);
+      textMarkup += `<text x="${cx}" y="${titleY}" fill="${titleFill}" font-size="12" font-weight="600" font-family="${bodyFont}" text-anchor="middle">${title}</text>`;
+      textMarkup += `<text x="${cx}" y="${subY}" fill="${subFill}" font-size="9" font-family="${FONT_MONO}" text-anchor="middle">${sub}</text>`;
+    } else {
+      textMarkup += `<text x="${cx}" y="${y + h / 2 + 4}" fill="${titleFill}" font-size="12" font-weight="600" font-family="${bodyFont}" text-anchor="middle">${title}</text>`;
+    }
+
+    return `
+        <g data-layer="nodes" style="cursor:pointer">
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${r.wallColor}"${fxAttr}/>
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}"${dash}${sketchAttr}/>
+          ${trim}
+          ${textMarkup}
+        </g>`;
+  }
+
+  /* ---- Helper: Render Diamond Decision Node ---- */
+  function renderDiamond(r, p, cx, cy, rxHalf, ryHalf, label, isHero) {
+    const pts = `${cx},${cy - ryHalf} ${cx + rxHalf},${cy} ${cx},${cy + ryHalf} ${cx - rxHalf},${cy}`;
+    const fxAttr = r.shadowMode !== "none" ? ` filter="url(#${p}-node-fx)"` : "";
+    const sketchAttr = r.nodeStyle === "sketchy" ? ` filter="url(#${p}-sketch)"` : "";
+    const isSolidHero = isHero && r.nodeStyle === "solid-hero";
+    const fill = isHero
+      ? (isSolidHero ? r.accentColor : (r.nodeStyle === "wood-core" ? `url(#${p}-wood-grain)` : r.nodeHeroFill))
+      : r.nodeSurface;
+    const stroke = isHero ? (isSolidHero ? r.inkColor : r.accentColor) : r.inkColor;
+    const txtFill = isSolidHero ? (isDarkHex(r.accentColor) ? "#f9f8f4" : "#141517") : r.inkColor;
+    const sw = isHero ? Math.max(1.2, r.strokeWeight + 0.15) : Math.max(1, r.strokeWeight);
+    const bodyFont = r.titleFont === "mono" ? FONT_MONO : FONT_SANS;
+
+    return `
+        <g data-layer="nodes" style="cursor:pointer">
+          <polygon points="${pts}" fill="${r.wallColor}"${fxAttr}/>
+          <polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${sketchAttr}/>
+          <text x="${cx}" y="${cy + 4}" fill="${txtFill}" font-size="12" font-weight="600" font-family="${bodyFont}" text-anchor="middle">${label}</text>
+        </g>`;
+  }
+
+  /* ---- Helper: Light Beam Final Overlay ---- */
+  function renderLightOverlay(r, p) {
+    if (r.lightMode === "none") return "";
+    if (r.lightMode === "skylight") {
+      return `<polygon points="0,0 440,0 160,600 0,600" fill="url(#${p}-beam-1)" style="pointer-events:none"/>`;
+    }
+    if (r.lightMode === "dual-beam") {
+      return (
+        `<polygon points="0,0 380,0 120,600 0,600" fill="url(#${p}-beam-1)" style="pointer-events:none"/>\n` +
+        `        <polygon points="440,0 600,0 340,600 180,600" fill="url(#${p}-beam-2)" style="pointer-events:none"/>`
+      );
+    }
+    if (r.lightMode === "gallery-cone") {
+      return `<polygon points="100,0 540,0 300,600 0,600" fill="url(#${p}-beam-1)" style="pointer-events:none"/>`;
+    }
+    return "";
+  }
+
+  /* ---- Helper: Mask color inside glass vs raw wall ---- */
+  function getGlassMaskColor(r) {
+    if (r.glassType === "none") return r.wallColor;
+    const factor = r.glassType === "clear" ? 0.38 : r.glassType === "bronze" || r.glassType === "smoked" ? 0.62 : 0.80;
+    return blendHex(r.wallColor, r.glassColor, clamp(r.glassOpacity * factor, 0.1, 0.9));
+  }
+
+  /* ========================================================================
+     1) ARCHITECTURE DIAGRAM
+     ======================================================================== */
+  function renderArchitecture(r, p) {
+    const sw = Number(r.strokeWeight) || 1.1;
+    const swAcc = +(sw + 0.3).toFixed(2);
+    const swDash = Math.max(0.95, +(sw - 0.1).toFixed(2));
+    const maskWall = r.wallColor;
+    const maskGlass = getGlassMaskColor(r);
+    const inkRgb = hexToRgbStr(r.inkColor);
+    const accRgb = hexToRgbStr(r.accentColor);
+    const rxSmall = Math.min(r.nodeRadius, 2);
+    const bodyFont = r.titleFont === "mono" ? FONT_MONO : FONT_SANS;
+
+    const bgWall = `
+        <rect width="100%" height="100%" fill="${r.wallColor}" data-layer="wall" style="cursor:pointer"/>
+        ${r.wallTexture !== "none" ? `<rect width="100%" height="100%" fill="url(#${p}-wall-tex)" data-layer="wall" style="cursor:pointer"/>` : ""}`;
+
+    const zones = `
+        ${renderGlassPane(r, p, 40, 92, 176, 332)}
+        <rect x="80" y="96" width="96" height="12" rx="${rxSmall}" fill="${maskGlass}"/>
+        <text x="128" y="105" fill="${r.mutedColor}" font-size="7" font-family="${FONT_MONO}" text-anchor="middle" letter-spacing="0.14em">CLIENT &amp; INGRESS</text>
+
+        ${renderGlassPane(r, p, 320, 92, 224, 332)}
+        <rect x="384" y="96" width="96" height="12" rx="${rxSmall}" fill="${maskGlass}"/>
+        <text x="432" y="105" fill="${r.mutedColor}" font-size="7" font-family="${FONT_MONO}" text-anchor="middle" letter-spacing="0.14em">HARE-CORE POD</text>`;
+
+    const connectors = `
+        <g data-layer="connectors" style="cursor:pointer">
+          <line x1="128" y1="204" x2="128" y2="324" stroke="${r.linkColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow-link)"/>
+          <line x1="204" y1="156" x2="332" y2="156" stroke="${r.mutedColor}" stroke-width="${swDash}" stroke-dasharray="4,3" marker-end="url(#${p}-arrow)"/>
+          <path d="M 204,360 H 236 Q 244,360 244,352 V 188 Q 244,180 252,180 H 332" fill="none" stroke="${r.linkColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow-link)"/>
+          <line x1="432" y1="204" x2="432" y2="268" stroke="${r.accentColor}" stroke-width="${swAcc}" marker-end="url(#${p}-arrow-accent)"/>
+          <path d="M 532,280 H 568 Q 576,280 576,272 V 96 Q 576,88 584,88 H 704" fill="none" stroke="${r.linkColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow-link)"/>
+          <path d="M 532,300 H 592 Q 600,300 600,292 V 204 Q 600,196 608,196 H 704" fill="none" stroke="${r.mutedColor}" stroke-width="${swDash}" stroke-dasharray="4,3" marker-end="url(#${p}-arrow)"/>
+          <line x1="532" y1="320" x2="704" y2="320" stroke="${r.accentColor}" stroke-width="${swAcc}" marker-end="url(#${p}-arrow-accent)"/>
+          <path d="M 532,344 H 580 Q 588,344 588,352 V 436 Q 588,444 596,444 H 704" fill="none" stroke="${r.mutedColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow)"/>
+          <line x1="812" y1="360" x2="812" y2="412" stroke="${r.mutedColor}" stroke-width="${swDash}" stroke-dasharray="4,3" marker-end="url(#${p}-arrow)"/>
+        </g>`;
+
+    const lbl = (x, y, w, text, col, bg) =>
+      `<rect x="${x}" y="${y}" width="${w}" height="12" rx="${rxSmall}" fill="${bg}"/><text x="${x + w / 2}" y="${y + 9}" fill="${col}" font-size="8" font-family="${FONT_MONO}" text-anchor="middle" letter-spacing="0.06em">${text}</text>`;
+
+    const labels = [
+      lbl(136, 256, 56, "WSS :443", r.linkColor, maskGlass),
+      lbl(236, 136, 64, "TCP :7437", r.mutedColor, maskWall),
+      lbl(252, 260, 56, "WS :7438", r.linkColor, maskWall),
+      lbl(440, 228, 60, "JSON-RPC", r.accentColor, maskGlass),
+      lbl(604, 68, 76, "HTTPS / NIM", r.linkColor, maskWall),
+      lbl(628, 176, 48, "STDIO", r.mutedColor, maskWall),
+      lbl(616, 300, 64, "WS :7439", r.accentColor, maskWall),
+      lbl(608, 424, 76, "JSONL / GIT", r.mutedColor, maskWall),
+      lbl(820, 380, 76, "SUBPATH PVC", r.mutedColor, maskWall),
+    ].join("\n        ");
+
+    const nodes = [
+      renderNodeBox(r, p, { x: 52, y: 132, w: 152, h: 72, kind: "input", tag: "CLI / TUI", title: "hare chat / tui", sub: "cli/ · tui/ · rpc" }),
+      renderNodeBox(r, p, { x: 52, y: 324, w: 152, h: 72, kind: "ext", tag: "INGRESS", title: "Envoy Gateway", sub: "TLS :443 · IP list" }),
+      renderNodeBox(r, p, { x: 332, y: 132, w: 200, h: 72, kind: "primary", tag: "GATEWAY", title: "RPC 與驗證閘道", sub: "core/ · protocol/ · WsGate" }),
+      renderNodeBox(r, p, { x: 332, y: 268, w: 200, h: 96, kind: "hero", tag: "CORE", title: "Agent 與權限引擎", sub: "agent/ · policy · sandbox/mgr" }),
+      renderNodeBox(r, p, { x: 704, y: 56, w: 216, h: 64, kind: "ext", tag: "EXT", title: "LLM 模型 API", sub: "NVIDIA NIM · EchoLLM" }),
+      renderNodeBox(r, p, { x: 704, y: 164, w: 216, h: 64, kind: "opt", tag: "OPT", title: "MCP Server", sub: "McpHub · stdio tools" }),
+      renderNodeBox(r, p, { x: 704, y: 280, w: 216, h: 80, kind: "sandbox", tag: "SANDBOX", title: "沙箱 Pod（無核心金鑰）", sub: "sandbox/runner · K8s Pod" }),
+      renderNodeBox(r, p, { x: 704, y: 412, w: 216, h: 64, kind: "store", tag: "STORE", title: "Session 與工作區儲存", sub: "JSONL · tasks · git PVC" }),
+    ].join("");
+
+    const heroSwatch = r.nodeStyle === "solid-hero" ? r.accentColor : r.nodeHeroFill;
+    const sandSwatch = blendHex(r.nodeSurface, r.accentColor, isDarkHex(r.nodeSurface) ? 0.12 : 0.06);
+    const storeSwatch = blendHex(r.nodeSecondary, r.wallColor, 0.28);
+    const extSwatch = blendHex(r.nodeSurface, r.nodeSecondary, 0.55);
+
+    const legend = `
+        <line x1="40" y1="524" x2="920" y2="524" stroke="rgba(${inkRgb},0.14)" stroke-width="0.8"/>
+        <text x="40" y="540" fill="${r.mutedColor}" font-size="8" font-family="${FONT_MONO}" letter-spacing="0.18em">LEGEND</text>
+        <rect x="40" y="556" width="16" height="12" rx="${rxSmall}" fill="${heroSwatch}" stroke="${r.accentColor}" stroke-width="1"/>
+        <text x="64" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">核心決策</text>
+        <rect x="128" y="556" width="16" height="12" rx="${rxSmall}" fill="${sandSwatch}" stroke="rgba(${accRgb},0.6)" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="152" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">隔離沙箱</text>
+        <rect x="216" y="556" width="16" height="12" rx="${rxSmall}" fill="${r.nodeSurface}" stroke="${r.inkColor}" stroke-width="1"/>
+        <text x="240" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">內部服務</text>
+        <rect x="304" y="556" width="16" height="12" rx="${rxSmall}" fill="${storeSwatch}" stroke="${r.mutedColor}" stroke-width="1"/>
+        <text x="328" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">儲存</text>
+        <rect x="368" y="556" width="16" height="12" rx="${rxSmall}" fill="${extSwatch}" stroke="rgba(${inkRgb},0.42)" stroke-width="1"/>
+        <text x="392" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">外部系統</text>
+        <line x1="456" y1="562" x2="484" y2="562" stroke="${r.accentColor}" stroke-width="${swAcc}" marker-end="url(#${p}-arrow-accent)"/>
+        <text x="492" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">核心路徑</text>
+        <line x1="560" y1="562" x2="588" y2="562" stroke="${r.linkColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow-link)"/>
+        <text x="596" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">遠端 API</text>
+        <line x1="668" y1="562" x2="696" y2="562" stroke="${r.mutedColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow)"/>
+        <text x="704" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">內部寫入</text>
+        <line x1="772" y1="562" x2="800" y2="562" stroke="${r.mutedColor}" stroke-width="${swDash}" stroke-dasharray="4,3" marker-end="url(#${p}-arrow)"/>
+        <text x="808" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">本機／選用</text>`;
+
+    return `<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${p}-title ${p}-desc">
+        <title id="${p}-title">hare_code 系統架構：決策與執行分離</title>
+        <desc id="${p}-desc">系統架構圖展示 hare chat 與 tui 透過本機 TCP 或遠端 Envoy Gateway 連入 hare-core，由核心引擎持有金鑰與權限決策，並將不可信指令隔離至沙箱 Pod 執行。</desc>
+        ${buildDefs(r, p)}
+        ${bgWall}
+        ${zones}
+        ${connectors}
+        ${labels}
+        ${nodes}
+        ${legend}
+        ${renderLightOverlay(r, p)}
+      </svg>`;
+  }
+
+  /* ========================================================================
+     2) FLOWCHART DIAGRAM
+     ======================================================================== */
+  function renderFlowchart(r, p) {
+    const sw = Number(r.strokeWeight) || 1.1;
+    const swAcc = +(sw + 0.3).toFixed(2);
+    const swDash = Math.max(0.95, +(sw - 0.1).toFixed(2));
+    const inkRgb = hexToRgbStr(r.inkColor);
+    const rxSmall = Math.min(r.nodeRadius, 2);
+    const bodyFont = r.titleFont === "mono" ? FONT_MONO : FONT_SANS;
+
+    const bgWall = `
+        <rect width="100%" height="100%" fill="${r.wallColor}" data-layer="wall" style="cursor:pointer"/>
+        ${r.wallTexture !== "none" ? `<rect width="100%" height="100%" fill="url(#${p}-wall-tex)" data-layer="wall" style="cursor:pointer"/>` : ""}
+        ${r.glassType !== "none" ? renderGlassPane(r, p, 40, 10, 880, 14) : ""}`;
+
+    const connectors = `
+        <g data-layer="connectors" style="cursor:pointer">
+          <line x1="480" y1="84" x2="480" y2="116" stroke="${r.mutedColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow)"/>
+          <line x1="480" y1="168" x2="480" y2="204" stroke="${r.mutedColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow)"/>
+          <line x1="384" y1="240" x2="288" y2="240" stroke="${r.accentColor}" stroke-width="${swAcc}" marker-end="url(#${p}-arrow-accent)"/>
+          <line x1="480" y1="276" x2="480" y2="316" stroke="${r.mutedColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow)"/>
+          <line x1="384" y1="352" x2="288" y2="352" stroke="${r.mutedColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow)"/>
+          <line x1="480" y1="388" x2="480" y2="432" stroke="${r.accentColor}" stroke-width="${swAcc}" marker-end="url(#${p}-arrow-accent)"/>
+          <line x1="576" y1="352" x2="672" y2="352" stroke="${r.mutedColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow)"/>
+          <path d="M 764,388 V 452 Q 764,460 756,460 H 580" fill="none" stroke="${r.accentColor}" stroke-width="${swAcc}" marker-end="url(#${p}-arrow-accent)"/>
+          <line x1="764" y1="316" x2="764" y2="264" stroke="${r.mutedColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow)"/>
+          <path d="M 764,216 V 148 Q 764,140 756,140 H 580" fill="none" stroke="${r.mutedColor}" stroke-width="${swDash}" stroke-dasharray="4,3" marker-end="url(#${p}-arrow)"/>
+          <path d="M 104,352 H 76 Q 68,352 68,344 V 160 Q 68,152 76,152 H 380" fill="none" stroke="${r.mutedColor}" stroke-width="${swDash}" stroke-dasharray="4,3" marker-end="url(#${p}-arrow)"/>
+          <path d="M 380,460 H 52 Q 44,460 44,452 V 140 Q 44,132 52,132 H 380" fill="none" stroke="${r.mutedColor}" stroke-width="${swDash}" stroke-dasharray="4,3" marker-end="url(#${p}-arrow)"/>
+        </g>`;
+
+    const flbl = (x, y, w, text, col) =>
+      `<rect x="${x}" y="${y}" width="${w}" height="16" rx="${rxSmall}" fill="${r.wallColor}"/><text x="${x + w / 2}" y="${y + 12}" fill="${col}" font-size="12" font-weight="500" font-family="${bodyFont}" text-anchor="middle">${text}</text>`;
+
+    const labels = [
+      flbl(324, 216, 28, "否", r.accentColor),
+      flbl(488, 288, 28, "是", r.mutedColor),
+      flbl(316, 328, 40, "拒絕", r.mutedColor),
+      flbl(488, 400, 40, "放行", r.accentColor),
+      flbl(604, 328, 40, "詢問", r.mutedColor),
+      flbl(772, 412, 40, "核准", r.accentColor),
+      flbl(772, 280, 76, "拒絕／逾時", r.mutedColor),
+      flbl(640, 116, 64, "寫回錯誤", r.mutedColor),
+      flbl(164, 436, 64, "寫回結果", r.mutedColor),
+    ].join("\n        ");
+
+    const nodes = [
+      renderNodeBox(r, p, { x: 388, y: 40, w: 184, h: 44, kind: "ext", rxOverride: 20, title: "收到使用者訊息" }),
+      renderNodeBox(r, p, { x: 380, y: 116, w: 200, h: 52, kind: "primary", title: "壓縮檢查並呼叫 LLM", sub: "compact · llm.complete" }),
+      renderDiamond(r, p, 480, 240, 96, 36, "需要呼叫工具？", false),
+      renderNodeBox(r, p, { x: 104, y: 216, w: 184, h: 48, kind: "hero", rxOverride: 20, title: "輸出最終回覆", sub: "turn.finished" }),
+      renderDiamond(r, p, 480, 352, 96, 36, "Policy 權限判定", true),
+      renderNodeBox(r, p, { x: 104, y: 328, w: 184, h: 48, kind: "primary", title: "回傳規則拒絕錯誤", sub: "is_error · deny rule" }),
+      renderDiamond(r, p, 764, 352, 92, 36, "使用者核准？", false),
+      renderNodeBox(r, p, { x: 672, y: 216, w: 184, h: 48, kind: "primary", title: "回傳拒絕／逾時錯誤", sub: "is_error · deny / timeout" }),
+      renderNodeBox(r, p, { x: 380, y: 432, w: 200, h: 56, kind: "primary", title: "執行工具並寫回結果", sub: "Local / Sandbox Pod" }),
+    ].join("");
+
+    const heroSwatch = r.nodeStyle === "solid-hero" ? r.accentColor : r.nodeHeroFill;
+    const extSwatch = blendHex(r.nodeSurface, r.nodeSecondary, 0.55);
+
+    const legend = `
+        <line x1="40" y1="524" x2="920" y2="524" stroke="rgba(${inkRgb},0.14)" stroke-width="0.8"/>
+        <text x="40" y="540" fill="${r.mutedColor}" font-size="8" font-family="${FONT_MONO}" letter-spacing="0.18em">LEGEND · SHAPE CARRIES TYPE</text>
+        <rect x="40" y="556" width="24" height="12" rx="6" fill="${extSwatch}" stroke="rgba(${inkRgb},0.42)" stroke-width="1"/>
+        <text x="72" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">起點／終點</text>
+        <rect x="160" y="556" width="24" height="12" rx="${rxSmall}" fill="${r.nodeSurface}" stroke="${r.inkColor}" stroke-width="1"/>
+        <text x="192" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">執行步驟</text>
+        <polygon points="272,562 284,556 296,562 284,568" fill="${r.nodeSurface}" stroke="${r.inkColor}" stroke-width="1"/>
+        <text x="304" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">條件判斷</text>
+        <rect x="384" y="556" width="16" height="12" rx="${rxSmall}" fill="${heroSwatch}" stroke="${r.accentColor}" stroke-width="1"/>
+        <text x="408" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">焦點節點</text>
+        <line x1="488" y1="562" x2="516" y2="562" stroke="${r.accentColor}" stroke-width="${swAcc}" marker-end="url(#${p}-arrow-accent)"/>
+        <text x="524" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">放行／完成路徑</text>
+        <line x1="636" y1="562" x2="664" y2="562" stroke="${r.mutedColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow)"/>
+        <text x="672" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">一般分支</text>
+        <line x1="748" y1="562" x2="776" y2="562" stroke="${r.mutedColor}" stroke-width="${swDash}" stroke-dasharray="4,3" marker-end="url(#${p}-arrow)"/>
+        <text x="784" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">回到下一輪 LLM</text>`;
+
+    return `<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${p}-title ${p}-desc">
+        <title id="${p}-title">Agent Turn 執行與工具權限判定流程</title>
+        <desc id="${p}-desc">流程圖展示單一 Agent Turn 如何壓縮、呼叫 LLM、依 Policy 規則放行或詢問使用者核准，並循環回寫直到輸出最終回覆。</desc>
+        ${buildDefs(r, p)}
+        ${bgWall}
+        ${connectors}
+        ${labels}
+        ${nodes}
+        ${legend}
+        ${renderLightOverlay(r, p)}
+      </svg>`;
+  }
+
+  /* ========================================================================
+     3) SEQUENCE DIAGRAM
+     ======================================================================== */
+  function renderSequence(r, p) {
+    const sw = Number(r.strokeWeight) || 1.1;
+    const swAcc = +(sw + 0.3).toFixed(2);
+    const inkRgb = hexToRgbStr(r.inkColor);
+    const accRgb = hexToRgbStr(r.accentColor);
+    const rxSmall = Math.min(r.nodeRadius, 2);
+    const maskWall = r.wallColor;
+    const maskGlass = getGlassMaskColor(r);
+    const bodyFont = r.titleFont === "mono" ? FONT_MONO : FONT_SANS;
+    const actFill = blendHex(r.nodeSecondary, r.wallColor, 0.28);
+
+    const bgWall = `
+        <rect width="100%" height="100%" fill="${r.wallColor}" data-layer="wall" style="cursor:pointer"/>
+        ${r.wallTexture !== "none" ? `<rect width="100%" height="100%" fill="url(#${p}-wall-tex)" data-layer="wall" style="cursor:pointer"/>` : ""}`;
+
+    const altTabBorder = r.glassType === "none" ? `rgba(${inkRgb},0.22)` : `rgba(${hexToRgbStr(r.glassBorderColor)},0.42)`;
+    const altFrame = `
+        ${renderGlassPane(r, p, 72, 232, 560, 204)}
+        <rect x="72" y="232" width="40" height="16" rx="${rxSmall}" fill="${r.nodeSurface}" stroke="${altTabBorder}" stroke-width="1"/>
+        <text x="92" y="243" fill="${r.mutedColor}" font-size="8" font-family="${FONT_MONO}" text-anchor="middle" letter-spacing="0.12em">ALT</text>
+        <line x1="80" y1="372" x2="624" y2="372" stroke="rgba(${inkRgb},0.22)" stroke-width="1" stroke-dasharray="4,3"/>`;
+
+    const lifelines = [128, 368, 608, 840]
+      .map((x) => `<line x1="${x}" y1="92" x2="${x}" y2="528" stroke="rgba(${inkRgb},0.22)" stroke-width="1" stroke-dasharray="3,3"/>`)
+      .join("\n        ");
+
+    const activations = [
+      [364, 120, 8, 396],
+      [836, 152, 8, 32],
+      [124, 216, 8, 208],
+      [604, 324, 8, 32],
+      [836, 464, 8, 28],
+    ].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${actFill}" stroke="${r.mutedColor}" stroke-width="0.8"/>`).join("\n        ");
+
+    const guards = `
+        <text x="148" y="256" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">[使用者核准]</text>
+        <text x="148" y="392" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">[拒絕／逾時]</text>`;
+
+    const msg = (x1, x2, y, col, marker, dash, lx, lw, text, maskBg) => {
+      const wLine = marker.includes("accent") ? swAcc : sw;
+      const dAttr = dash ? ' stroke-dasharray="5,4"' : "";
+      return (
+        `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="${wLine}"${dAttr} marker-end="url(#${p}-${marker})"/>` +
+        `<rect x="${lx}" y="${y - 20}" width="${lw}" height="12" rx="${rxSmall}" fill="${maskBg}"/>` +
+        `<text x="${lx + lw / 2}" y="${y - 11}" fill="${col}" font-size="8" font-family="${FONT_MONO}" text-anchor="middle" letter-spacing="0.06em">${text}</text>`
+      );
+    };
+
+    const messages = `<g data-layer="connectors" style="cursor:pointer">
+          ${msg(128, 364, 120, r.linkColor, "arrow-link", false, 212, 68, "TURN.START", maskWall)}
+          ${msg(372, 836, 152, r.linkColor, "arrow-link", false, 684, 80, "LLM.COMPLETE", maskWall)}
+          ${msg(836, 372, 184, r.mutedColor, "arrow", true, 680, 88, "TOOL_USE: BASH", maskWall)}
+          ${msg(364, 132, 216, r.mutedColor, "arrow-open", true, 208, 80, "APPROVAL.REQ", maskWall)}
+          ${msg(132, 364, 292, r.linkColor, "arrow-link", false, 208, 80, "TOOL.APPROVE", maskGlass)}
+          ${msg(372, 604, 324, r.accentColor, "arrow-accent", false, 444, 88, "WS :7439 · RUN", maskGlass)}
+          ${msg(604, 372, 356, r.mutedColor, "arrow", true, 448, 80, "STDOUT / EXIT", maskGlass)}
+          ${msg(132, 364, 424, r.mutedColor, "arrow", false, 204, 88, "DENY / TIMEOUT", maskGlass)}
+          ${msg(372, 836, 464, r.linkColor, "arrow-link", false, 688, 72, "TOOL_RESULT", maskWall)}
+          ${msg(836, 372, 492, r.mutedColor, "arrow", true, 684, 80, "FINAL ANSWER", maskWall)}
+          ${msg(364, 128, 516, r.mutedColor, "arrow-open", true, 204, 84, "TURN.FINISHED", maskWall)}
+        </g>`;
+
+    const actors = [
+      renderNodeBox(r, p, { x: 52, y: 40, w: 152, h: 52, kind: "input", tag: "CLIENT", title: "hare CLI / TUI", sub: "cli/ · tui/ · rpc" }),
+      renderNodeBox(r, p, { x: 292, y: 40, w: 152, h: 52, kind: "hero", tag: "CORE", title: "hare-core", sub: "agent · policy" }),
+      renderNodeBox(r, p, { x: 532, y: 40, w: 152, h: 52, kind: "sandbox", tag: "POD", title: "沙箱 Pod", sub: "ws :7439 · no keys" }),
+      renderNodeBox(r, p, { x: 764, y: 40, w: 152, h: 52, kind: "ext", tag: "LLM", title: "LLM 模型 API", sub: "NVIDIA NIM" }),
+    ].join("");
+
+    const sandSwatch = blendHex(r.nodeSurface, r.accentColor, isDarkHex(r.nodeSurface) ? 0.12 : 0.06);
+    const legend = `
+        <line x1="40" y1="540" x2="920" y2="540" stroke="rgba(${inkRgb},0.14)" stroke-width="0.8"/>
+        <text x="40" y="556" fill="${r.mutedColor}" font-size="8" font-family="${FONT_MONO}" letter-spacing="0.18em">LEGEND</text>
+        <rect x="40" y="568" width="28" height="16" rx="${rxSmall}" fill="${maskGlass}" stroke="${altTabBorder}" stroke-width="1"/>
+        <text x="54" y="579" fill="${r.mutedColor}" font-size="7" font-family="${FONT_MONO}" text-anchor="middle">ALT</text>
+        <text x="76" y="580" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">條件分支</text>
+        <line x1="156" y1="576" x2="184" y2="576" stroke="${r.linkColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow-link)"/>
+        <text x="192" y="580" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">同步呼叫</text>
+        <line x1="272" y1="576" x2="300" y2="576" stroke="${r.accentColor}" stroke-width="${swAcc}" marker-end="url(#${p}-arrow-accent)"/>
+        <text x="308" y="580" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">沙箱隔離執行</text>
+        <line x1="412" y1="576" x2="440" y2="576" stroke="${r.mutedColor}" stroke-width="${sw}" stroke-dasharray="5,4" marker-end="url(#${p}-arrow)"/>
+        <text x="448" y="580" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">同步回傳</text>
+        <line x1="528" y1="576" x2="556" y2="576" stroke="${r.mutedColor}" stroke-width="${sw}" stroke-dasharray="5,4" marker-end="url(#${p}-arrow-open)"/>
+        <text x="564" y="580" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">非同步推送</text>
+        <rect x="656" y="570" width="8" height="12" fill="${actFill}" stroke="${r.mutedColor}" stroke-width="0.8"/>
+        <text x="672" y="580" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">控制區間</text>
+        <rect x="752" y="570" width="16" height="12" rx="${rxSmall}" fill="${sandSwatch}" stroke="rgba(${accRgb},0.6)" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="776" y="580" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">隔離沙箱</text>`;
+
+    return `<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${p}-title ${p}-desc">
+        <title id="${p}-title">工具核准與沙箱執行時序</title>
+        <desc id="${p}-desc">時序圖展示 hare CLI/TUI 發起對話後，hare-core 呼叫 LLM、請求使用者核准，於 ALT 區分核准後沙箱執行或拒絕回報，最終結束回合。</desc>
+        ${buildDefs(r, p)}
+        ${bgWall}
+        ${altFrame}
+        ${lifelines}
+        ${activations}
+        ${guards}
+        ${messages}
+        ${actors}
+        ${legend}
+        ${renderLightOverlay(r, p)}
+      </svg>`;
+  }
+
+  function renderDiagramSVG(diagramType, recipe, idPrefix) {
+    const p = idPrefix || `cmp-${diagramType}`;
+    if (diagramType === "flowchart") return renderFlowchart(recipe, p);
+    if (diagramType === "sequence") return renderSequence(recipe, p);
+    return renderArchitecture(recipe, p);
+  }
+
+  /* ---- Header Ornament CSS + Markup for Live Stage & Exported HTML ---- */
+  function getHeaderBarMarkup(r) {
+    const t = r.headerBar || "rule";
+    if (t === "none") return { css: "", html: "" };
+    if (t === "fluted") {
+      return {
+        css: `.hbar{height:7px;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.85) 0 2px,rgba(210,214,212,0.7) 2px 5px,rgba(40,44,48,0.22) 5px 6px);border-top:2px solid ${r.inkColor};border-bottom:1px solid ${r.inkColor};margin-bottom:1.05rem;}`,
+        html: `<div class="hbar" aria-hidden="true"></div>`,
+      };
+    }
+    if (t === "bronze") {
+      return {
+        css: `.hbar{display:grid;grid-template-columns:3fr 7fr;height:6px;gap:3px;margin-bottom:1.05rem;}.hbar .a{background:${r.accentColor};}.hbar .b{background:rgba(${hexToRgbStr(r.glassColor)},0.55);border:1px solid rgba(${hexToRgbStr(r.glassBorderColor)},0.45);}`,
+        html: `<div class="hbar" aria-hidden="true"><span class="a"></span><span class="b"></span></div>`,
+      };
+    }
+    if (t === "triad") {
+      return {
+        css: `.hbar{display:grid;grid-template-columns:2.2fr 2.2fr 5.6fr;height:6px;gap:3px;margin-bottom:1.05rem;}.hbar .a{background:${r.accentColor};}.hbar .b{background:rgba(${hexToRgbStr(r.glassColor)},0.7);border:1px solid rgba(${hexToRgbStr(r.glassBorderColor)},0.4);}.hbar .c{background:linear-gradient(90deg,${r.lightColor},${r.wallColor} 40%,${r.mutedColor});}`,
+        html: `<div class="hbar" aria-hidden="true"><span class="a"></span><span class="b"></span><span class="c"></span></div>`,
+      };
+    }
+    if (t === "light-slit") {
+      return {
+        css: `.hbar{display:grid;grid-template-columns:5fr 44px 3fr;height:3px;margin-bottom:1.05rem;}.hbar .a{background:${r.inkColor};}.hbar .b{background:${r.lightColor};}`,
+        html: `<div class="hbar" aria-hidden="true"><span class="a"></span><span class="b"></span><span class="a"></span></div>`,
+      };
+    }
+    if (t === "wood") {
+      return {
+        css: `.hbar{height:8px;background:repeating-linear-gradient(90deg,${r.accentColor} 0 5px,rgba(${hexToRgbStr(r.accentColor)},0.16) 5px 11px);border-bottom:1.5px solid ${r.accentColor};margin-bottom:1.05rem;}`,
+        html: `<div class="hbar" aria-hidden="true"></div>`,
+      };
+    }
+    if (t === "clear") {
+      return {
+        css: `.hbar{height:5px;background:linear-gradient(90deg,rgba(${hexToRgbStr(r.accentColor)},0.34),rgba(245,252,252,0.90) 40%,rgba(${hexToRgbStr(r.accentColor)},0.14));border-top:1px solid rgba(255,255,255,0.92);border-bottom:1.5px solid ${r.accentColor};margin-bottom:1.05rem;}`,
+        html: `<div class="hbar" aria-hidden="true"></div>`,
+      };
+    }
+    return {
+      css: `.hbar{height:2px;background:${r.inkColor};margin-bottom:1.05rem;}`,
+      html: `<div class="hbar" aria-hidden="true"></div>`,
+    };
+  }
+
+  /* ---- Build Full Standalone HTML5 Deliverable ---- */
+  const DIAGRAM_META = {
+    architecture: { eyebrow: "ARCHITECTURE", title: "hare_code 系統架構：決策與執行分離" },
+    flowchart: { eyebrow: "FLOWCHART", title: "Agent Turn 執行與工具權限判定流程" },
+    sequence: { eyebrow: "SEQUENCE", title: "工具核准與沙箱執行時序" },
+  };
+
+  function buildStandaloneHTML(diagramType, recipe, customTitle) {
+    const meta = DIAGRAM_META[diagramType] || DIAGRAM_META.architecture;
+    const hFont = recipe.titleFont === "serif" ? FONT_SERIF : recipe.titleFont === "mono" ? FONT_MONO : FONT_SANS;
+    const hWeight = recipe.titleFont === "serif" ? 400 : 500;
+    const hbar = getHeaderBarMarkup(recipe);
+    const svg = renderDiagramSVG(diagramType, recipe, `custom-${diagramType}`);
+    const tag = (recipe.eyebrowTag || "CUSTOM STUDIO RECIPE").toUpperCase();
+    const borderCol = isDarkHex(recipe.wallColor) ? "rgba(255,255,255,0.12)" : "rgba(24,26,28,0.16)";
+
+    return `<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${customTitle || meta.title}</title>
+  <link href="${GOOGLE_FONTS_LINK}" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: ${recipe.wallColor};
+      --color-ink: ${recipe.inkColor};
+      --color-muted: ${recipe.mutedColor};
+      --color-accent: ${recipe.accentColor};
+      --font-sans: ${FONT_SANS};
+      --font-mono: ${FONT_MONO};
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.45rem;
+    }
+    h1 {
+      font-family: ${hFont};
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: ${hWeight};
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--color-ink);
+      margin-bottom: 1.4rem;
+    }
+    ${hbar.css}
+    svg { width: 100%; min-width: 960px; display: block; border: 1px solid ${borderCol}; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    ${hbar.html}
+    <p class="eyebrow">${meta.eyebrow} · ${tag}</p>
+    <h1>${meta.title}</h1>
+    <div class="diagram-container">
+      ${svg}
+    </div>
+  </div>
+</body>
+</html>
+`;
+  }
+
+  /* ---- Build Dynamic Traditional Chinese Prompt from 5-layer Recipe ---- */
+  const LABELS = {
+    wallTexture: { none: "素面純紙", pcone: "P-cone 模板清水模（192×120 分割縫＋六孔拉桿孔）", cedar: "水平杉板紋板模清水模", grid: "40px 工程製圖格線", dots: "20px 點陣工作紙", washi: "纖維紋理和紙", crt: "CRT 示波器刻度格線與掃描線" },
+    lightMode: { none: "無額外光束", skylight: "單道斜射晨光柱（光之教堂風）", "dual-beam": "雙束 35° 斜射天光", "gallery-cone": "藝廊斜射頂光" },
+    shadowMode: { none: "扁平無陰影", soft: "柔和離牆微浮雕陰影（如掛畫懸浮）", hard: "4×5px 硬邊日照建築陰影", riso: "4px Risograph 錯版色塊位移" },
+    glassType: { none: "極簡細線隔間（無玻璃）", fluted: "垂直條紋長虹壓花玻璃", bronze: "暖煙燻茶色玻璃", frosted: "柔霧噴砂玉砂玻璃", clear: "高透低鐵超白清玻璃", smoked: "暗色煙燻玻璃" },
+    glassHardware: { none: "無五金", rail: "上下細鋁框軌道", pins: "四角點支式不鏽鋼五金角釘" },
+    nodeStyle: { flat: "簡約扁平細框", gallery: "美術館掛畫（主焦點附 4px 雙線畫框內襯與微浮雕）", shelf: "極簡家具（底部 2.4px 實木／石材層板收邊）", stripe: "包浩斯左側 4.5px 原色模組條", "wood-core": "淡檜木直紋核心塊＋左側實木條", "solid-hero": "實心飽和色塊主焦點反白字", sketchy: "手繪白板位移抖動筆觸" },
+    titleFont: { sans: "現代無襯線（Geist / Noto Sans TC）", serif: "編輯部襯線（Instrument Serif / Noto Serif TC）", mono: "工程等寬（Geist Mono）" },
+  };
+
+  function buildPromptFromRecipe(r, name) {
+    const title = name || "自訂建築材質風格";
+    return [
+      `請使用「${title}」風格繪製這張圖表（5 層材質配方）：`,
+      `1. 底牆材質：${LABELS.wallTexture[r.wallTexture] || r.wallTexture}，底色 ${r.wallColor}（紋理強度 ${Math.round((r.wallIntensity || 0.12) * 100)}%）。`,
+      `2. 空間光影：${LABELS.lightMode[r.lightMode] || r.lightMode}${r.lightMode !== "none" ? `（光色 ${r.lightColor}、透明度 ${Math.round((r.lightOpacity || 0.25) * 100)}%）` : ""}；陰影：${LABELS.shadowMode[r.shadowMode] || r.shadowMode}。`,
+      `3. 分區隔間：${LABELS.glassType[r.glassType] || r.glassType}${r.glassType !== "none" ? `（著色 ${r.glassColor}、霧度 ${Math.round((r.glassOpacity || 0.5) * 100)}%、五金：${LABELS.glassHardware[r.glassHardware]}、框色 ${r.glassBorderColor}）` : ""}。`,
+      `4. 節點物件（家具／掛飾）：${LABELS.nodeStyle[r.nodeStyle] || r.nodeStyle}，圓角 ${r.nodeRadius}px；主表面 ${r.nodeSurface}、次表面 ${r.nodeSecondary}、核心面 ${r.nodeHeroFill}、收邊色 ${r.trimColor}。`,
+      `5. 色彩、動線與字體：主字 ${r.inkColor}、副字 ${r.mutedColor}、核心主色 ${r.accentColor}、遠端連線 ${r.linkColor}、線寬 ${r.strokeWeight}px、標題字體 ${LABELS.titleFont[r.titleFont] || r.titleFont}。`,
+      `6. 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。`,
+    ].join("\n");
+  }
+
+  window.DiagramEngine = {
+    LABELS,
+    DIAGRAM_META,
+    FONT_SANS,
+    FONT_SERIF,
+    FONT_MONO,
+    hexToRgb,
+    blendHex,
+    contrastRatio,
+    isDarkHex,
+    evaluateRecipeContrast,
+    autoFixContrast,
+    renderDiagramSVG,
+    getHeaderBarMarkup,
+    buildStandaloneHTML,
+    buildPromptFromRecipe,
+  };
+})();
