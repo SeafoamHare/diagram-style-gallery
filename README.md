@@ -2,16 +2,28 @@
 
 [English](README.en.md) · **[開啟網站](https://seafoamhare.github.io/diagram-style-gallery/)**
 
-35 套技術圖表的視覺風格。貼上 Mermaid 就能換上，也能複製規格交給 AI 照著畫。免費、免登入、零依賴。
+打幾行步驟或貼上 Mermaid，挑一套風格，下載好看的流程圖。共 35 套風格，也能交給 AI 照著畫。免費、免登入、零依賴。
 
 [![同一段 Mermaid 換上四套風格](assets/restyle.webp)](https://seafoamhare.github.io/diagram-style-gallery/#composer/mine/mondrian)
+
+## 最快的用法
+
+打開[畫我的圖](https://seafoamhare.github.io/diagram-style-gallery/#composer)，貼上文字，按「下載 PNG」。不會 Mermaid 也可以，一行一個步驟：
+
+```text
+客戶下單 -> 有庫存？
+有庫存？ -> 出貨：有
+有庫存？ -> 通知客戶：沒有
+```
+
+結尾是「？」的步驟會變成判斷，「：」後面的字會寫在線上。整段 AI 回覆直接貼也行，網站會找出裡面的流程圖。
 
 ## 可以做什麼
 
 - **[挑風格](https://seafoamhare.github.io/diagram-style-gallery/)**：35 套風格各有架構圖、流程圖、時序圖，內容相同，方便比較。可搜尋、收藏、並排或疊圖對比。
-- **[畫你的圖](https://seafoamhare.github.io/diagram-style-gallery/#composer/mine)**：貼上 Mermaid flowchart，自動排版並套用風格，匯出 SVG、PNG 或 HTML。內容只留在你的瀏覽器，除非你主動分享連結。
-- **[調出自己的風格](https://seafoamhare.github.io/diagram-style-gallery/#composer)**：分五層更換底牆、光影、玻璃、方框與配色，隨時檢查文字對比度。
-- **分享**：每套風格有自己的網址，自訂配方與你的圖會編進連結，對方打開就是同一套。
+- **[畫你的圖](https://seafoamhare.github.io/diagram-style-gallery/#composer)**：自動排版並套用風格，下載 PNG、SVG 或 HTML，也能直接複製圖片貼到簡報。內容只留在你的瀏覽器，除非你主動分享連結。
+- **換成公司的顏色**：選一個主色就好。想改得更細，「進階設定」可以分五層更換底牆、光影、玻璃、方框與配色。
+- **分享**：每套風格有自己的網址，你改過的風格與你的圖會編進連結，對方打開就是同一套。
 - **交給 AI**：每套風格都有完整規格，含尺寸、字級、線寬與可貼用的 SVG 定義。
 
 ## 給 AI agent
@@ -24,13 +36,13 @@
 
 ## 投稿你的風格
 
-在材質工坊調好一套，按「投稿到圖鑑」，會開啟已填好的 GitHub 投稿單。不用 fork，也不用寫程式。收錄後卡片會標上你的帳號。細節見 [CONTRIBUTING.md](CONTRIBUTING.md)。
+在「畫我的圖」改出一套喜歡的，按「更多」裡的「投稿到圖鑑」，取個名字，就會開啟已填好的 GitHub 投稿單。不用 fork，也不用寫程式。收錄後卡片會標上你的帳號。細節見 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 限制
 
-- 自動排版支援 Mermaid 的 `flowchart`／`graph`，單張上限 80 個節點、160 條連線。其他圖種（sequence、class、ER 等）還不支援。
+- 自動排版支援純文字步驟與 Mermaid 的 `flowchart`／`graph`，單張上限 80 個節點、160 條連線。其他圖種（sequence、class、ER 等）還不支援。
 - Mermaid 的 `style`、`classDef` 會略過，外觀由風格決定；`class` 名稱若是 `external`、`db`、`cache`、`user` 等，會對應到圖鑑的節點角色。巢狀 subgraph 會併入最外層。
-- 內建風格帶進工坊時是用五層材質重組，頁首飾條與特殊邊框可能和原始標本略有不同。
+- 套到你的圖時，風格是用五層材質重組的，頁首飾條與特殊邊框可能和圖鑑裡的示範圖略有不同。
 - 匯出的 SVG 不內嵌字型，檢視端沒有安裝 Geist 時會改用系統字型。PNG 會內嵌。
 
 ## 在本機執行
@@ -45,8 +57,8 @@ python3 -m http.server 8080
 
 ```text
 index.html  styles.css  app.js     圖鑑、檢視窗、對比、網址路由
-composer.js                        材質工坊與「我的圖」
-flow-layout.js                     Mermaid flowchart 解析與自動排版
+composer.js                        「畫我的圖」頁：文字、風格、主色、進階設定
+flow-layout.js                     步驟文字與 Mermaid flowchart 的解析、自動排版
 templates.js                       由配方產生 SVG、HTML 與 Prompt
 share.js                           分享連結、投稿連結、SVG／PNG 匯出
 i18n.js  i18n/                     介面、風格與圖中文字的英文版

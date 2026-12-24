@@ -2,16 +2,28 @@
 
 [中文](README.md) · **[Open the site](https://seafoamhare.github.io/diagram-style-gallery/?lang=en)**
 
-35 visual styles for technical diagrams. Paste Mermaid to restyle it, or hand the spec to your AI agent. Free, no sign-up, no dependencies.
+Type a few steps or paste Mermaid, pick a style, download a good-looking flowchart. 35 styles, which your AI agent can follow too. Free, no sign-up, no dependencies.
 
 [![One Mermaid diagram in four styles](assets/restyle.webp)](https://seafoamhare.github.io/diagram-style-gallery/?lang=en#composer/mine/mondrian)
+
+## The quickest way
+
+Open [Make my diagram](https://seafoamhare.github.io/diagram-style-gallery/?lang=en#composer), paste your text, press "Download PNG". No Mermaid needed, one step per line will do:
+
+```text
+Customer orders -> In stock?
+In stock? -> Ship it: yes
+In stock? -> Tell the customer: no
+```
+
+A step ending in "?" becomes a decision, and words after ":" are written on the line. You can also paste a whole AI reply; the site finds the flowchart in it.
 
 ## What you can do
 
 - **[Pick a style](https://seafoamhare.github.io/diagram-style-gallery/?lang=en)**: every style shows the same architecture, flowchart and sequence diagrams, so you can compare them fairly. Search, save, or compare side by side.
-- **[Draw your diagram](https://seafoamhare.github.io/diagram-style-gallery/?lang=en#composer/mine)**: paste a Mermaid flowchart. It is laid out and styled for you, then exports as SVG, PNG or HTML. Your text stays in your browser unless you share a link.
-- **[Make your own style](https://seafoamhare.github.io/diagram-style-gallery/?lang=en#composer)**: change the wall, light, glass, boxes and colours, with a live contrast check.
-- **Share**: each style has its own URL. Custom recipes and your diagram travel inside the link.
+- **[Draw your diagram](https://seafoamhare.github.io/diagram-style-gallery/?lang=en#composer)**: it is laid out and styled for you. Download PNG, SVG or HTML, or copy the picture straight into your slides. Your text stays in your browser unless you share a link.
+- **Use your company colour**: pick one main colour. For more, "Advanced settings" changes the wall, light, glass, boxes and colours layer by layer.
+- **Share**: each style has its own URL. Your changes and your diagram travel inside the link.
 - **Hand it to AI**: each style has a full spec with sizes, type, line weights and paste-ready SVG definitions.
 
 ## For AI agents
@@ -24,13 +36,13 @@ Read https://seafoamhare.github.io/diagram-style-gallery/profiles/risograph.en.m
 
 ## Submit your style
 
-Make one in the Composer and press "Submit to gallery". It opens a GitHub issue with everything filled in. No fork, no code. Your handle appears on the card once it is accepted. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Change a style under "Make my diagram" until you like it, then choose "Submit to gallery" under "More" and give it a name. It opens a GitHub issue with everything filled in. No fork, no code. Your handle appears on the card once it is accepted. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Limits
 
-- Automatic layout covers Mermaid `flowchart` / `graph`, up to 80 nodes and 160 links. Other diagram types are not supported yet.
+- Automatic layout covers plain steps and Mermaid `flowchart` / `graph`, up to 80 nodes and 160 links. Other diagram types are not supported yet.
 - Mermaid `style` and `classDef` lines are ignored, because the style decides the look. A `class` named `external`, `db`, `cache`, `user` and so on maps to a node role. Nested subgraphs merge into the outermost one.
-- Built-in styles are rebuilt from five material layers in the Composer, so header ornaments and special frames can differ slightly from the originals.
+- On your own diagram a style is rebuilt from five material layers, so header ornaments and special frames can differ slightly from the samples in the gallery.
 - Exported SVGs do not embed fonts and fall back to system fonts where Geist is missing. PNGs embed them.
 
 ## Run it locally
