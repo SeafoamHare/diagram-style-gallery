@@ -489,7 +489,7 @@
       plan = Flow.layout(graph);
     }
     cState.mine.stats = graph;
-    cState.mine.plan = { ...plan, page: uprightPhone.matches ? 380 : 640 };
+    cState.mine.plan = { ...plan, page: uprightPhone.matches ? 380 : 640, alt: graph.alt };
   }
 
   // The visitor's own text is kept; shared diagrams and examples are not.
@@ -510,7 +510,11 @@
   // Used by the gallery page too: pasting anywhere starts a diagram.
   function useText(text) {
     setAside();
-    setMine({ source: text, own: true });
+    // An edited copy of the same diagram keeps its title and highlight, a new diagram starts without them.
+    const lines = (s) => new Set(s.split("\n").map((l) => l.trim()).filter(Boolean));
+    const [old, now] = [lines(cState.mine.source), lines(text)];
+    const kept = [...now].filter((l) => old.has(l)).length * 2 > Math.max(old.size, now.size) ? cState.mine : {};
+    setMine({ title: kept.title, focus: kept.focus, dir: kept.dir, source: text, own: true });
     cState.diagram = "mine";
     claim();
     renderComposer();
@@ -530,6 +534,7 @@
     dangling: "連線後面缺少節點：「{0}」",
     end: "多了一個 end",
     noend: "subgraph「{0}」缺少 end",
+    inside: "不能連到包住自己的 subgraph「{0}」",
     toobig: "圖太大（{0}），請拆成幾張",
   };
 
@@ -551,14 +556,23 @@
     status.classList.toggle("error", Boolean(m.error));
     if (m.error) {
       const why = t(PARSE_ERRORS[m.error.code], m.error.detail);
-      status.textContent = m.error.code === "empty" ? why : t("第 {0} 行：{1}", m.error.line, why);
+      if (m.error.code === "empty") { status.textContent = why; return; }
+      status.innerHTML = '<button type="button" class="as-text"></button>';
+      status.firstChild.textContent = t("第 {0} 行：{1}", m.error.line, why);
+      status.firstChild.onclick = () => {
+        const box = byId("mineSource");
+        const before = box.value.split("\n").slice(0, m.error.line - 1).join("\n").length;
+        const start = before + (m.error.line > 1 ? 1 : 0);
+        box.focus();
+        box.setSelectionRange(start, start + box.value.slice(start).split("\n")[0].length);
+        box.scrollTop = (m.error.line - 3) * parseFloat(getComputedStyle(box).lineHeight);
+      };
       return;
     }
     status.textContent = m.sample ? t("現在是範例，貼上或打字就會換成你的。") : [
       t("{0} 個方塊 · {1} 條線", m.stats.nodes.length, m.stats.edges.length),
       m.stats.skipped ? t("略過 {0} 行不像步驟的文字", m.stats.skipped) : "",
       m.stats.ignored ? t("略過 {0} 行樣式設定，外觀由風格決定", m.stats.ignored) : "",
-      m.stats.nested ? t("巢狀 subgraph 已併入最外層") : "",
     ].filter(Boolean).join(" · ");
   }
 
@@ -647,6 +661,8 @@
         }
       }
     }
+    // The visitor's own colour stays theirs on any wall.
+    if (cState.mainColor && !cState.locks.colors) cState.recipe = withMainColor(cState.recipe, cState.mainColor);
     syncEyebrow(before);
     renderComposer();
   }
@@ -904,7 +920,8 @@
   const slugify = (name) => name.trim().toLowerCase().replace(/[\s/\\:*?"<>|]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
 
   function exportBasename() {
-    if (cState.diagram === "mine") return slugify(mineTitle()) || "diagram";
+    const { stats } = cState.mine || {};
+    if (cState.diagram === "mine") return slugify(mineTitle() || (stats ? stats.nodes[0].lines[0] : "")) || "diagram";
     return `${slugify(cState.name) || "custom"}-${cState.diagram}`;
   }
 
@@ -913,6 +930,13 @@
     if (cState.diagram !== "mine" || !cState.mine.error) return false;
     toast(t("請先修正 Mermaid 語法，再匯出或分享"));
     return true;
+  }
+
+  // Several pictures can end up in one web page, so the ids inside each start with a mark of its own.
+  function exportPrefix() {
+    let h = 0;
+    for (const ch of exportBasename() + JSON.stringify(cState.recipe)) h = (Math.imul(h, 31) + ch.codePointAt(0)) >>> 0;
+    return `dsg-${h.toString(36)}`;
   }
 
   // What leaves the page: the visitor's title is drawn into the picture.
@@ -925,7 +949,7 @@
     if (blockedByError()) return;
     toast(t("正在產生圖片…"));
     try {
-      const blob = await Share.pngBlob(pictureOf("dsg"));
+      const blob = await Share.pngBlob(pictureOf(exportPrefix()));
       const filename = `${exportBasename()}.png`;
       const files = [new File([blob], filename, { type: "image/png" })];
       if (canSendPicture()) {
@@ -941,7 +965,7 @@
     toast(t("正在產生圖片…"));
     try {
       // The promise goes in directly: Safari only allows the copy while the click is being handled.
-      await navigator.clipboard.write([new ClipboardItem({ "image/png": Share.pngBlob(pictureOf("dsg")) })]);
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": Share.pngBlob(pictureOf(exportPrefix())) })]);
       toast(t("已複製圖片，可以直接貼到簡報"));
     } catch { toast(t("這個瀏覽器不能複製圖片，請改用下載 PNG")); }
   }
@@ -950,7 +974,7 @@
     if (blockedByError()) return;
     const content = kind === "html"
       ? E.buildStandaloneHTML(cState.diagram, cState.recipe, "", cState.mine)
-      : pictureOf("dsg");
+      : pictureOf(exportPrefix());
     try {
       toast(t("已下載 {0}", await Share.download(kind, exportBasename(), content)));
     } catch {
@@ -1426,7 +1450,11 @@
     const onType = () => {
       const source = byId("mineSource").value;
       typedHere = true;
-      if (!source.trim()) cState.mine.focus = cState.mine.dir = undefined; // an empty box starts afresh
+      if (!source.trim() && cState.mine.source.trim()) { // an emptied box starts afresh
+        if (readsAsDiagram(cState.mine.source)) setAside();
+        cState.mine.focus = cState.mine.dir = undefined;
+        byId("mineTitle").value = "";
+      }
       Object.assign(cState.mine, { source, title: byId("mineTitle").value.trim(), own: true });
       store(STORAGE_MINE, readKept(cState.mine)); // kept even if the page closes right now
       claim();
@@ -1441,8 +1469,8 @@
     byId("mineSource").addEventListener("paste", (e) => {
       const box = e.target;
       const text = e.clipboardData ? e.clipboardData.getData("text/plain") : "";
-      const selected = box.selectionEnd - box.selectionStart;
-      if (!box.value.trim() || selected >= box.value.trim().length || !(Flow.isWholeDiagram(text) || (!typedHere && readsAsDiagram(text)))) return;
+      const replacesAll = box.selectionEnd - box.selectionStart >= box.value.trim().length;
+      if (!box.value.trim() || !(Flow.isWholeDiagram(text) || ((!typedHere || replacesAll) && readsAsDiagram(text)))) return;
       e.preventDefault();
       useText(text);
       toast(t("已換成新貼的圖，舊的可以按「換回」"));

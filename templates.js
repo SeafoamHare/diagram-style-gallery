@@ -907,6 +907,7 @@
   // `heading` draws the title into the picture, for files that leave the page without its HTML heading.
   function renderUserDiagram(r, p, { plan, title, heading }) {
     const { FONT, wrapText } = window.FlowLayout;
+    const alt = plan.alt || {};
     const sw = Number(r.strokeWeight) || 1.1;
     const maskGlass = getGlassMaskColor(r);
     const rxSmall = Math.min(r.nodeRadius, 2);
@@ -958,8 +959,9 @@
       return renderNodeBox(r, p, { ...n, kind: kinds[n.role], rxOverride });
     }).join("");
 
-    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${p}-title">
-        <title id="${p}-title">${escapeHtml(title || "Diagram")}</title>
+    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${p}-title"${alt.desc ? ` aria-describedby="${p}-desc"` : ""}>
+        <title id="${p}-title">${escapeHtml(title || alt.title || "Diagram")}</title>${alt.desc ? `
+        <desc id="${p}-desc">${escapeHtml(alt.desc)}</desc>` : ""}
         ${buildDefs(r, p)}${endMarks.size ? `<defs>${[...endMarks.values()].join("")}</defs>` : ""}
         <rect width="100%" height="100%" fill="${r.wallColor}" data-layer="wall" style="cursor:pointer"/>
         ${r.wallTexture !== "none" ? `<rect width="100%" height="100%" fill="url(#${p}-wall-tex)" data-layer="wall" style="cursor:pointer"/>` : ""}

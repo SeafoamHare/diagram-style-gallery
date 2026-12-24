@@ -128,7 +128,6 @@
 
     /* My diagram */
     "換方向": "Flip direction",
-    "巢狀 subgraph 已併入最外層": "Nested subgraphs were merged into the outer one",
     "文字修好後，圖會出現在這裡。": "The picture appears here once the text is fixed.",
     "第 {0} 行：{1}": "Line {0}: {1}",
     "還沒有內容": "Nothing here yet",
@@ -136,6 +135,7 @@
     "括號或引號沒有收尾：「{0}」": "Unclosed bracket or quote: “{0}”",
     "連線後面缺少節點：「{0}」": "The link has no target node: “{0}”",
     "多了一個 end": "Unexpected end",
+    "不能連到包住自己的 subgraph「{0}」": "a box cannot link to the subgraph it is in: “{0}”",
     "subgraph「{0}」缺少 end": "subgraph “{0}” has no end",
     "圖太大（{0}），請拆成幾張": "The diagram is too large ({0}). Split it into several.",
 
@@ -284,7 +284,7 @@
     "⇄ 換方向": "⇄ Flip",
     "複製圖片": "Copy image",
     "更多": "More",
-    "點圖中的方塊，可以換成重點。": "Click a box to highlight it.",
+    "點圖中的方塊，可以標成重點。": "Click a box to highlight it.",
     "風格": "Style",
     "隨便換一套": "Surprise me",
     "主色": "Main color",

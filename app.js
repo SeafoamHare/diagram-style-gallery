@@ -521,7 +521,7 @@
   const zoom = { scale: 1, width: 0 };
   function setZoom(scale) {
     const body = byId("zoomBody");
-    const next = Math.min(4, Math.max(0.25, scale));
+    const next = Math.min(4, Math.max(0.1, scale));
     const midX = (body.scrollLeft + body.clientWidth / 2) / zoom.scale;
     const midY = (body.scrollTop + body.clientHeight / 2) / zoom.scale;
     zoom.scale = next;
@@ -542,9 +542,27 @@
     // A step of its own in the history, so Back closes the picture and not the page under it.
     try { history.pushState({ depth: ((history.state && history.state.depth) || 0) + 1, zoom: true }, ""); } catch { /* file:// in some browsers */ }
     const fit = body.clientWidth / zoom.width;
+    const height = svg ? svg.viewBox.baseVal.height : 0;
+    const whole = Math.min(fit, height ? body.clientHeight / height : fit);
     // Phones start with about half the picture across, large enough to read without losing the whole.
-    setZoom(isNarrow() ? Math.max(0.65, Math.min(1, fit * 2)) : Math.max(1, Math.min(2, fit)));
+    // A picture larger than the screen both ways starts as a whole: its corner may well be empty.
+    if (isNarrow()) setZoom(Math.max(0.65, Math.min(1, fit * 2)));
+    else setZoom(fit < 1 && height > body.clientHeight ? whole : Math.max(1, Math.min(2, fit)));
     body.scrollTo(0, 0);
+    const first = body.querySelector("[data-node]");
+    if (first && isNarrow()) first.scrollIntoView({ block: "nearest", inline: "center" });
+  }
+
+  // Click a spot to read it, click again to step back.
+  function zoomAt(e, scale) {
+    const body = byId("zoomBody");
+    const pic = body.querySelector("svg, img");
+    if (!pic) return;
+    const from = pic.getBoundingClientRect();
+    const [fx, fy] = [(e.clientX - from.left) / from.width, (e.clientY - from.top) / from.height];
+    setZoom(scale);
+    const to = pic.getBoundingClientRect();
+    body.scrollBy(to.left + fx * to.width - e.clientX, to.top + fy * to.height - e.clientY);
   }
 
   function closeZoom() {
@@ -861,6 +879,19 @@
     };
     byId("btnZoomIn").onclick = () => setZoom(zoom.scale * 1.25);
     byId("btnZoomOut").onclick = () => setZoom(zoom.scale / 1.25);
+    byId("zoomBody").onclick = (e) => {
+      const body = byId("zoomBody");
+      const pic = e.target.closest("svg, img");
+      if (!pic) return;
+      const box = pic.getBoundingClientRect();
+      const whole = zoom.scale * Math.min(body.clientWidth / box.width, body.clientHeight / box.height);
+      zoomAt(e, zoom.scale < 0.95 ? 1 : zoom.scale < 1.9 && whole >= 1 ? 2 : whole);
+    };
+    byId("zoomBody").addEventListener("wheel", (e) => {
+      if (!e.ctrlKey && !e.metaKey) return; // plain scrolling moves the picture
+      e.preventDefault();
+      zoomAt(e, zoom.scale * Math.exp(-e.deltaY / 300));
+    }, { passive: false });
     byId("btnZoomClose").onclick = closeZoom;
     byId("zoomDialog").addEventListener("cancel", (e) => { e.preventDefault(); closeZoom(); });
     byId("zoomDialog").addEventListener("close", () => { byId("zoomBody").innerHTML = ""; });

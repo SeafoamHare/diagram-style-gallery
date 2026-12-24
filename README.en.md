@@ -41,7 +41,7 @@ Change a style under "Make my diagram" until you like it, then choose "Submit to
 ## Limits
 
 - Automatic layout covers plain steps and Mermaid `flowchart` / `graph`, up to 80 nodes and 160 links. Other diagram types are not supported yet.
-- Mermaid `style` and `classDef` lines are ignored, because the style decides the look. A `class` named `external`, `db`, `cache`, `user` and so on maps to a node role. Nested subgraphs merge into the outermost one.
+- Mermaid `style` and `classDef` lines are ignored, because the style decides the look. A `class` named `external`, `db`, `cache`, `user` and so on maps to a node role. Subgraphs can be nested, and a link can point at a whole subgraph.
 - On your own diagram a style is rebuilt from five material layers, so header ornaments and special frames can differ slightly from the samples in the gallery.
 - Exported SVGs do not embed fonts and fall back to system fonts where Geist is missing. PNGs embed them.
 

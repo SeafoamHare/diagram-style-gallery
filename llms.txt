@@ -4,6 +4,8 @@
 
 To draw a diagram in one of these styles, pick a style below, read its spec, and follow it. Specs are self-contained. Chinese versions drop the ".en" from the file name.
 
+For a flowchart or architecture diagram with many boxes, the site can do the layout. In a browser, open https://seafoamhare.github.io/diagram-style-gallery/#composer/mine/<style id>, put Mermaid flowchart text in the text box, and download the SVG or PNG. Your user can open the same page to change it by hand.
+
 ## Styles
 
 - [Fluted Glass & Gallery Frames](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete-fluted.en.md): light. Form-tie concrete wall with 7px vertical fluted glass and matte-black rails. Every box hangs off the wall like a gallery piece; the core node gets a double-line mat. Best for: Architecture design docs, design-system showcases, polished technical decks.
@@ -44,5 +46,5 @@ To draw a diagram in one of these styles, pick a style below, read its spec, and
 
 ## Optional
 
-- [Gallery](https://seafoamhare.github.io/diagram-style-gallery/): browse the styles, or paste a Mermaid flowchart and export SVG or PNG
+- [Gallery](https://seafoamhare.github.io/diagram-style-gallery/): browse the styles
 - [Source](https://github.com/SeafoamHare/diagram-style-gallery): MIT licensed

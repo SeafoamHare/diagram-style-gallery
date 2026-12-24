@@ -1209,6 +1209,8 @@ a { color: inherit; text-decoration: none; }
 .mine-foot { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
 .mine-status { flex: 1 1 12rem; font-size: 0.82rem; color: var(--muted); }
 .mine-status.error { color: #b3261e; font-weight: 500; }
+.mine-status button { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.mine-status button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 [data-theme="dark"] .mine-status.error { color: #ff9d94; }
 .mine-help { font-size: 0.82rem; color: var(--muted); }
 .mine-help summary { cursor: pointer; }
@@ -1227,6 +1229,7 @@ a { color: inherit; text-decoration: none; }
 #btnZoomClose { margin-left: auto; }
 .zoom-body { flex: 1; min-height: 0; overflow: auto; display: flex; }
 .zoom-body svg { flex: none; margin: auto; height: auto; }
+.zoom-body svg, .zoom-body img { cursor: zoom-in; }
 
 /* ---- Submit dialog ---- */
 .form-dialog {

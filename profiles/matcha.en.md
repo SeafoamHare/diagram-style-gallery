@@ -56,6 +56,15 @@ svg { width: 100%; min-width: 960px; display: block; }
 - Connectors are orthogonal with 8px rounded corners; spread the ports when several share a side
 - Link labels sit on a 12px-high rectangle in the background colour
 
+## More than about 12 boxes
+
+- Enlarge the `viewBox` instead of shrinking the text. Redraw backdrop, frame and edge marks along the new canvas. In a single SVG file, draw the CSS furniture as shapes too.
+- Leave at least 30px between boxes, 34px between zones, 13px between parallel lines, and a straight 20px before each arrowhead.
+- Zones can be nested: inset each level by 18px, and by 34px on the side with the label. A link to a whole zone stops at its frame.
+- Draw asynchronous or optional links in the muted text colour with a `4,3` dash. Draw a critical path in the focal node's outline colour, 0.3px thicker; there is still one focal node.
+- Draw a queue or bus as an ordinary node with its topics in the subtitle. List every kind of line you used in the legend.
+- Check at the end: no line runs through a box, no text leaves its box, every label sits on its own line.
+
 ## Nodes
 
 | Role | Size | Fill | Outline | Radius | Dash | Filter | Tag | Title / subtitle y |

@@ -202,13 +202,15 @@ outputs.set("llms.txt", `# Diagram Style Gallery
 
 To draw a diagram in one of these styles, pick a style below, read its spec, and follow it. Specs are self-contained. Chinese versions drop the ".en" from the file name.
 
+For a flowchart or architecture diagram with many boxes, the site can do the layout. In a browser, open ${SITE}#composer/mine/<style id>, put Mermaid flowchart text in the text box, and download the SVG or PNG. Your user can open the same page to change it by hand.
+
 ## Styles
 
 ${styles.map((s) => `- [${s.enName}](${SITE}profiles/${s.id}.en.md): ${s.mode}. ${s.en?.summary} Best for: ${s.en?.bestFor}.`).join("\n")}
 
 ## Optional
 
-- [Gallery](${SITE}): browse the styles, or paste a Mermaid flowchart and export SVG or PNG
+- [Gallery](${SITE}): browse the styles
 - [Source](https://github.com/SeafoamHare/diagram-style-gallery): MIT licensed
 `);
 

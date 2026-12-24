@@ -90,10 +90,10 @@
   function cleanLabel(raw) {
     let s = raw.trim();
     if (s.length >= 2 && s.startsWith('"') && s.endsWith('"')) s = s.slice(1, -1);
-    s = s.replace(/^`|`$/g, "");
+    if (/^`[\s\S]*`$/.test(s)) s = s.slice(1, -1).replace(/(^|\s)_(\S.*?)_(?=\s|$)/gm, "$1$2");
     return s
       .split(/<br\s*\/?>|\\n|\n/i)
-      .map((line) => decodeEntities(line.replace(/<\/?[a-z][^>]*>/gi, "").replace(/\*\*(.+?)\*\*/g, "$1")).trim())
+      .map((line) => decodeEntities(line.replace(/<\/?[a-z][^>]*>/gi, "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/(^|\s)fa[bklrs]?:fa-[\w-]+\s?/g, "$1")).trim())
       .filter(Boolean);
   }
 
@@ -196,17 +196,24 @@
   const IF_AT = /(?:^|[，。；、,]\s*)(?=(?:如果|若是|若|假如|要是)\S|if\s)/i;
   const IF = /^(?:如果|若是|若|假如|要是|if\s)\s*(.+?)\s*(?:[，,]\s*(?:那?就|則|便|then\s)?|就|則|\sthen\s)\s*(.+)$/i;
   const CONNECTIVE = /^(?:首先|然後|接著|接下來|最後|(?:first|then|next|finally)\b)[，,:：]?\s*(?=\S{2})/i;
+  const LEAVES = /結束|終止|中止|停止|取消|放棄|作廢|退回|重新|重做|重試|重填|回到|返回|\b(?:end|stop|cancel|abort|exit|retry|re-?run|redo|repeat|return|go back|start over)\b/i;
   const CJK = /[\u3040-\u30ff\u3400-\u9fff]/;
 
   // Spreadsheet cells arrive separated by tabs, tables in chat answers as | a | b |.
-  const TABLE_HEAD = /^(?:步驟|流程|項目|工作|作業|負責.*|人員|部門|單位|時間|期限|日期|說明|備註|名稱|編號|序號|從|到|起點|終點|來源|目的地?|目標|下一步|條件|標籤|steps?|tasks?|names?|owner|who|from|to|source|target|next|label|condition|no\.?|#|id|time|dates?|notes?|description)$/i;
+  const TABLE_HEAD = /^(?:步驟|流程|項目|工作|作業|負責.*|人員|部門|單位|時間|期限|日期|說明|備註|名稱|編號|序號|從|到|起點|終點|來源|目的地?|目標|角色|系統|下一步驟?|後續|條件|判斷|結果|標籤|steps?|tasks?|names?|owner|who|role|team|department|from|to|source|target|next(?: steps?)?|label|condition|when|no\.?|#|id|time|dates?|notes?|description)$/i;
+  const COLUMN = {
+    name: /^(?:步驟|流程|項目|工作|作業|名稱|從|起點|來源|steps?|tasks?|names?|from|source)$/i,
+    next: /^(?:下一步驟?|後續|到|終點|目的地?|目標|next(?: steps?)?|to|target)$/i,
+    label: /^(?:條件|判斷|結果|標籤|condition|when|label)$/i,
+    number: /^(?:編號|序號|no\.?|#|id)$/i,
+  };
   function readTable(source) {
     const lines = source.replace(/\r\n?/g, "\n").split("\n");
     const piped = lines.filter((l) => /^\s*\|.*\|\s*$/.test(l)).length > 1;
     const rows = [];
     let others = 0;
     lines.forEach((text, i) => {
-      if (piped ? !/^\s*\|.*\|\s*$/.test(text) : !text.trim().includes("\t")) { if (text.trim()) others++; return; }
+      if (piped ? !/^\s*\|.*\|\s*$/.test(text) : !/\S.*\t/.test(text)) { if (text.trim()) others++; return; }
       if (piped && /^[\s|:-]+$/.test(text)) return;
       const cells = (piped ? text.trim().slice(1, -1).split("|") : text.split("\t")).map((c) => c.trim());
       rows.push({ line: i + 1, cells });
@@ -214,13 +221,35 @@
     if (rows.length < 2 || others > rows.length) return null;
     const known = rows[0].cells.filter((c) => TABLE_HEAD.test(c)).length;
     const head = piped || known * 2 >= rows[0].cells.length ? rows.shift().cells : [];
-    const links = /^(?:從|起點|來源|from|source)$/i.test(head[0]) && head.length > 1;
-    const numbered = rows.every((r) => /^\d*$/.test(r.cells[0])) && rows.some((r) => r.cells[1]);
-    const items = rows.map(({ line, cells }) => {
-      if (links) return { line, text: `${cells[0]} --> ${cells[1]}${cells[2] ? `: ${cells[2]}` : ""}` };
-      const [text, ...rest] = cells.slice(numbered ? 1 : 0).filter(Boolean);
-      return { line, text: text || "", sub: rest.join(" · "), whole: true };
-    }).filter((r) => r.text);
+    const column = (kind) => head.findIndex((c) => COLUMN[kind].test(c));
+    const next = column("next");
+    const name = column("name");
+    let items;
+    if (next >= 0 && name >= 0) {
+      // A "next step" column says where to go, by name or by number.
+      const label = column("label") >= 0 ? column("label") : /^(?:從|起點|來源|from|source)$/i.test(head[name]) ? 2 : -1;
+      const number = column("number");
+      const byNumber = new Map(rows.map(({ cells }) => [cells[number], cells[name]]));
+      const names = new Set(byNumber.values());
+      rows.forEach(({ cells }) => names.add(cells[name]));
+      const known = (c) => byNumber.has(c) || names.has(c);
+      items = rows.map(({ line, cells }) => {
+        const cell = /^(?:[-–—－/]|無|none|n\/a)?$/i.test(cells[next] || "") ? "" : cells[next];
+        const several = cell.split(/\s*[、，,;；/]\s*/);
+        return {
+          line, text: cells[name] || "", label: cells[label] || "",
+          sub: cells.filter((c, i) => c && ![name, next, label, number].includes(i)).join(" · "),
+          next: (several.every(known) ? several : [cell]).filter(Boolean).map((c) => byNumber.get(c) || c),
+        };
+      });
+    } else {
+      const numbered = rows.every((r) => /^\d*$/.test(r.cells[0])) && rows.some((r) => r.cells[1]);
+      items = rows.map(({ line, cells }) => {
+        const [text, ...rest] = cells.slice(numbered ? 1 : 0).filter(Boolean);
+        return { line, text: text || "", sub: rest.join(" · "), whole: true };
+      });
+    }
+    items = items.filter((r) => r.text);
     return items.length ? { title: "", items, skipped: others } : null;
   }
 
@@ -284,8 +313,10 @@
       if (!key) return null;
       if (!nodes.has(key)) {
         const asks = /[?？]$/.test(key);
-        nodes.set(key, { id: key, lines: sub ? [...lines, sub] : lines, shape: asks ? "diamond" : "box", role: "service", explicitRole: false, cluster: null });
+        nodes.set(key, { id: key, lines, shape: asks ? "diamond" : "box", role: "service", explicitRole: false, cluster: null });
       }
+      const node = nodes.get(key);
+      if (sub && node.lines.length === lines.length) node.lines = [...node.lines, sub];
       return key;
     };
     const link = (from, to, label, kind, line) => {
@@ -295,7 +326,7 @@
     const joined = [];
     for (const s of items) {
       const last = joined[joined.length - 1];
-      if (last && (OPEN_END.test(last.text) || OPEN_START.test(s.text)) && s.text.replace(OPEN_START, "").trim()) {
+      if (last && !s.next && (OPEN_END.test(last.text) || OPEN_START.test(s.text)) && s.text.replace(OPEN_START, "").trim()) {
         last.text = `${last.text.replace(OPEN_END, "")} -> ${s.text.replace(OPEN_START, "")}`;
       } else joined.push({ ...s });
     }
@@ -305,10 +336,14 @@
     let before = null; // the step ahead of `previous`
     let asked = null; // the decision an "otherwise" belongs to
     let answer = ""; // label for the next link, when it leaves that decision
+    let other = null; // the end of the "otherwise" side, which meets the main path at the next step
     const step = (text, line, sub) => {
       const to = touch(text, sub);
       if (!to) return;
-      link(previous, to, answer, "solid", line);
+      // A side that ends or goes back does not run on into the next step.
+      if (!other || !LEAVES.test(previous) || LEAVES.test(other)) link(previous, to, answer, "solid", line);
+      if (other && !LEAVES.test(other)) link(other, to, "", "solid", line);
+      other = null;
       answer = "";
       before = previous;
       previous = to;
@@ -319,17 +354,21 @@
       const to = touch(text.replace(OTHERWISE, "") || text);
       link(asked, to, say(false), "solid", line);
       const yes = edges.find((e) => e.from === asked && e.to !== to);
-      if (yes) yes.label = yes.label || say(true);
-      else answer = say(true);
-      asked = null; // the main path goes on from the "yes" side
+      if (yes) {
+        yes.label = yes.label || say(true);
+        other = to;
+      } else answer = say(true);
+      asked = null;
     };
     const plain = (text, line) => {
       for (const part of text.replace(/(否則|不然|若否|反之|otherwise|else)\s*[，,]/gi, "$1 ").split(/[，。；;、]|,(?!\d)/)) {
         const bare = part.trim().replace(CONNECTIVE, "");
         if (OTHERWISE.test(bare) && asked) otherwise(bare, line);
         else if (OTHERWISE.test(bare) && before) { // no question asked: both ways leave the step before
+          const main = previous;
           previous = before;
           step(bare, line);
+          other = main;
         }
         else step(bare, line);
       }
@@ -342,11 +381,20 @@
       plain(then, line);
     };
 
-    for (const { text, line, sub, whole } of joined) {
+    // In `Sales: take order -> Stock: pick` the colon belongs to the names. A second one still names the link.
+    const owned = joined.some(({ text }) => STEP_ARROW.test(text) && /(?:：|:\s)\s*\S/.test(text.split(STEP_ARROW)[0]));
+    const NAMED = owned ? /^(.+?(?:：|:\s).+?)\s*(?:：\s*|:\s+)(.+)$/ : /^(.+?)\s*(?:：\s*|:\s+)(.+)$/;
+    for (const { text, line, sub, whole, next, label } of joined) {
+      if (next) {
+        const from = touch(text, sub);
+        for (const to of next) link(from, touch(to), label, "solid", line);
+        longest = Math.max(longest, nodes.size);
+        continue;
+      }
       const parts = text.split(STEP_ARROW);
       if (parts.length > 1) {
         // `A -> B: yes` names the link, as in PlantUML and D2.
-        const named = parts[parts.length - 1].match(/^(.+?)\s*(?:：\s*|:\s+)(.+)$/);
+        const named = parts[parts.length - 1].match(NAMED);
         if (named) parts[parts.length - 1] = named[1];
         let from = touch(parts[0]);
         for (let i = 2; i < parts.length; i += 2) {
@@ -356,7 +404,7 @@
           link(from, to, named && i === parts.length - 1 ? named[2] : "", kind, line);
           if (to) from = to;
         }
-        previous = before = asked = null; // the next plain line starts a chain of its own
+        previous = before = asked = other = null; // the next plain line starts a chain of its own
         answer = "";
         longest = Math.max(longest, (parts.length + 1) / 2);
         continue;
@@ -373,11 +421,13 @@
       else plain(text, line);
       longest = Math.max(longest, nodes.size);
     }
+    // A table row that branches on a condition is a decision, question mark or not.
+    for (const n of nodes.values()) if (joined[0].next && edges.filter((e) => e.from === n.id && e.label).length > 1) n.shape = "diamond";
     // The step everything starts from gets the rounded start shape people expect.
     for (const n of nodes.values()) {
       if (n.shape === "box" && !edges.some((e) => e.to === n.id) && edges.some((e) => e.from === n.id)) Object.assign(n, { shape: "pill", role: "input" });
     }
-    return { title, auto: !direction, direction: direction || (longest > 6 ? "TD" : "LR"), nodes: [...nodes.values()], clusters: [], edges, ignored: 0, skipped, nested: false, steps: true };
+    return { title, auto: !direction, direction: direction || (longest > 6 ? "TD" : "LR"), nodes: [...nodes.values()], clusters: [], edges, ignored: 0, skipped, steps: true };
   }
 
   function parse(source) {
@@ -402,12 +452,29 @@
       source = source.slice(front[0].length);
     }
 
+    // Mermaid's own accessibility lines describe the picture; they are not part of it.
+    const alt = {};
+    if (isWholeDiagram(source)) {
+      const blank = (key) => (m, inline, block) => {
+        alt[key] = (inline || block || "").trim().replace(/\s*\n\s*/g, " ");
+        return "\n".repeat(m.split("\n").length - 1);
+      };
+      source = source
+        .replace(/^[ \t]*accTitle[ \t]*:(.*)()$/m, blank("title"))
+        .replace(/^[ \t]*accDescr[ \t]*(?::(.*)|\{([^}]*)\})$/m, blank("desc"));
+    }
+
     const table = readTable(source);
     if (table) return { ...parseSteps(table), title };
 
+    source = source.replace(/([[({]\s*"`)([^`"]*\n[^`"]*)(`"\s*[\])}].*)/g, (m, open, body, close) => {
+      const lines = body.trim().split(/\s*\n\s*/);
+      return `${open}${lines.join("<br>")}${close}${"\n".repeat(body.split("\n").length - 1)}`;
+    });
+
     const typed = splitStatements(source).map((s) => ({ ...s, line: s.line + lineOffset }));
     if (!typed.length) throw new ParseError(1, "empty");
-    const statements = typed.map((s) => ({ ...s, text: normalizeMarks(oneDash(s.text)) }));
+    const statements = typed.map((s) => ({ ...s, text: normalizeMarks(oneDash(s.text.replace(/(^|[\s\])}])[\w-]+@(?=[<ox]?(?:--|==|-\.))/g, "$1"))) }));
 
     const first = statements[0];
     const other = first.text.match(OTHER_DIAGRAM);
@@ -420,9 +487,12 @@
     }
     // Brackets, |labels| and keywords mean Mermaid. Anything else reads as plain steps.
     const linked = statements.some((s) => /--|==|-\.|~~~|^\w[\w-]*\s*[[({]/.test(s.text));
-    const mermaid = statements.some((s) => /^(?:subgraph|class|classDef|style|linkStyle)\s|:::/.test(s.text) || ((head || linked) && /[[{|]|\s&\s|--[^->\s]|--\s+\S.*--|~~~/.test(s.text)));
+    const mermaid = statements.some((s) => /^(?:subgraph|class|classDef|style|linkStyle)\s|:::/.test(s.text) || ((head || linked) && /[[{|]|\s&\s|--[^->\s]|--\s+\S.*--|~~~|^end$/.test(s.text)));
     if (!mermaid && (!head || statements.some((s) => !/[-=.]{2,}/.test(s.text) || /[-=.]>\s*[^\s>-]+\s+[^\s<=.-]/.test(s.text)))) {
       if (!typed.length) throw new ParseError(first.line, "empty");
+      // Between the arrows of a flowchart, a line of plain words is a mistake to point out, not a step.
+      const stray = head && statements.some((s) => STEP_ARROW.test(s.text)) && typed.find((s, i) => !STEP_ARROW.test(statements[i].text) && /\s/.test(s.text));
+      if (stray) throw new ParseError(stray.line, "syntax", stray.text.slice(0, 40));
       const steps = parseSteps(pickSteps(typed), direction);
       return { ...steps, title: title || steps.title };
     }
@@ -439,8 +509,8 @@
         nodes.set(id, { id, lines: [id], shape: "box", role: "service", explicitRole: false, cluster: null });
       }
       const node = nodes.get(id);
-      // Nested subgraphs are flattened into the outermost one.
-      if (stack.length && node.cluster === null) node.cluster = stack[0].index;
+      if (stack.length && node.cluster === null) node.cluster = stack[stack.length - 1].index;
+      for (const c of stack) c.names = c.names || id;
       return node;
     };
 
@@ -459,7 +529,7 @@
       if (!m) throw new ParseError(st.line, "syntax", text.slice(0, 40) || st.text.slice(0, 40));
       const id = m[0];
       let rest = text.slice(nameless ? 0 : id.length);
-      const asCluster = clusters.find((c) => c.id === id);
+      const asCluster = clusters.find((c) => c.id === id && !stack.includes(c));
       const node = asCluster ? null : touchNode(id);
 
       const modern = rest.match(/^@\{([^}]*)\}/);
@@ -467,9 +537,9 @@
         const label = modern[1].match(/label:\s*("[^"]*"|[^,]+)/);
         const shape = (modern[1].match(/shape:\s*([\w-]+)/) || [])[1] || "";
         if (node && label) node.lines = cleanLabel(label[1]);
-        if (node && /^(?:cyl|db|database|cylinder|das|lin-cyl)/.test(shape)) Object.assign(node, { shape: "store", role: "store" });
+        if (node && /^(?:cyl|db|database|cylinder|lin-cyl)/.test(shape)) Object.assign(node, { shape: "store", role: "store" });
         else if (node && /^(?:diam|diamond|decision|question)/.test(shape)) node.shape = "diamond";
-        else if (node && /^(?:hex|hexagon|prepare)/.test(shape)) node.shape = "hex";
+        else if (node && /^(?:hex|hexagon|prepare|das|h-cyl|horizontal-cylinder)/.test(shape)) node.shape = "hex";
         else if (node && /^(?:stadium|pill|terminal|circ|circle)/.test(shape)) Object.assign(node, { shape: "pill", role: "input" });
         rest = rest.slice(modern[0].length);
       } else {
@@ -552,7 +622,7 @@
         const index = clusters.length;
         const label = (m ? cleanLabel(m[2]) : cleanLabel(sub[1])).join(" ");
         const id = m ? m[1] : sub[1].trim().replace(/^"|"$/g, "") || `subgraph-${index + 1}`;
-        clusters.push({ index, id, title: label, parent: stack.length ? stack[0].index : null });
+        clusters.push({ index, id, title: label, parent: stack.length ? stack[stack.length - 1].index : null, line: st.line });
         stack.push(clusters[index]);
         continue;
       }
@@ -561,6 +631,7 @@
         stack.pop();
         continue;
       }
+      if (/^[\w-]+@\{[^}]*\b(?:animate|animation|curve)\s*:[^}]*\}$/.test(st.text)) { ignored++; continue; } // settings of a named link
       const cls = st.text.match(/^class\s+([\w,\s.-]+?)\s+([\w-]+)$/);
       if (cls) {
         const name = cls[2].toLowerCase();
@@ -584,27 +655,42 @@
 
     for (const [ids, name] of pendingRoles) for (const id of ids) if (nodes.has(id)) setRole(nodes.get(id), name);
 
-    // An edge that names a subgraph attaches to that subgraph's first node.
+    // A link may name a group before the group is written, and a group without boxes is drawn as a box.
+    const chain = (c) => (c === null ? [] : [c, ...chain(clusters[c].parent)]);
+    const holds = (c, n) => chain(n.cluster).includes(c.index);
+    for (const c of clusters) {
+      const early = nodes.get(c.id);
+      if (early && !holds(c, early)) nodes.delete(c.id);
+    }
+    const isFilled = (c) => [...nodes.values()].some((n) => holds(c, n));
+    for (const c of clusters.slice().reverse()) {
+      if (isFilled(c)) continue;
+      c.empty = true;
+      if (c.names) { c.id = c.names; continue; } // its boxes already belong to an earlier group
+      nodes.set(c.id, { id: c.id, lines: [c.title || c.id], shape: "box", role: "service", explicitRole: false, cluster: c.parent });
+    }
     const nodeList = [...nodes.values()];
-    const rootOf = (i) => (clusters[i].parent === null ? i : clusters[i].parent);
-    const resolve = (ref) => {
-      if (ref.node !== undefined) return ref.node;
-      const member = nodeList.find((n) => n.cluster === rootOf(ref.cluster));
-      return member ? member.id : null;
-    };
-    const flatEdges = edges
-      .map((e) => ({ ...e, from: resolve(e.from), to: resolve(e.to) }))
-      .filter((e) => e.from !== null && e.to !== null);
+
+    // `from` and `to` always name a box. A link to a whole group also says which group, so it can stop at the frame.
+    const groupOf = (ref) => clusters.find((c) => !c.empty && (ref.node !== undefined ? c.id === ref.node && !nodes.has(ref.node) : c.index === ref.cluster));
+    const flatEdges = edges.map((e) => {
+      const [from, to] = [groupOf(e.from), groupOf(e.to)];
+      const member = (group, ref) => (group ? nodeList.find((n) => holds(group, n)).id : ref.node === undefined ? clusters[ref.cluster].id : ref.node);
+      const around = (group, other, ref) => group && (other ? chain(other.index).includes(group.index) : holds(group, nodes.get(member(null, ref))));
+      const outer = around(from, to, e.to) ? from : around(to, from, e.from) ? to : null;
+      if (outer) throw new ParseError(e.line, "inside", outer.title);
+      return { ...e, from: member(from, e.from), to: member(to, e.to), ...(from && { fromGroup: from.index }), ...(to && { toGroup: to.index }) };
+    });
 
     return {
       title,
+      alt,
       auto: !direction,
       direction: direction || "LR",
       nodes: nodeList,
-      clusters: clusters.filter((c) => c.parent === null && nodeList.some((n) => n.cluster === c.index)),
+      clusters: clusters.filter((c) => !c.empty),
       edges: flatEdges,
       ignored,
-      nested: clusters.some((c) => c.parent !== null),
     };
   }
 
@@ -617,18 +703,12 @@
     if (nodes.length > MAX_NODES) throw new ParseError(1, "toobig", `${nodes.length} / ${MAX_NODES}`);
     if (edges.length > MAX_EDGES) throw new ParseError(1, "toobig", `${edges.length} / ${MAX_EDGES}`);
 
-    // Unless the author picked a focal node, the best-connected one without a role becomes it.
-    if (!nodes.some((n) => n.explicitRole && n.role === "core")) {
-      const degree = new Map(nodes.map((n) => [n.id, 0]));
-      for (const e of edges) {
-        degree.set(e.from, degree.get(e.from) + 1);
-        degree.set(e.to, degree.get(e.to) + 1);
-      }
-      const busiest = (shapes) => nodes
-        .filter((n) => !n.explicitRole && shapes.includes(n.shape) && degree.get(n.id) >= 3)
-        .reduce((best, n) => (!best || degree.get(n.id) > degree.get(best.id) ? n : best), null);
-      const top = busiest(["box", "round"]) || busiest(["diamond"]);
-      if (top) top.role = "core";
+    /* Unless the author picked a focal node, the one box that clearly holds an architecture together
+       becomes it. In a process with decisions, readers would take a highlight for a statement. */
+    if (!nodes.some((n) => n.explicitRole && n.role === "core") && !nodes.some((n) => n.shape === "diamond")) {
+      const degree = new Map(nodes.map((n) => [n, edges.filter((e) => (e.from === n.id && e.fromGroup === undefined) || (e.to === n.id && e.toGroup === undefined)).length]));
+      const [top, second] = nodes.filter((n) => !n.explicitRole && /^(?:box|round)$/.test(n.shape)).sort((p, q) => degree.get(q) - degree.get(p));
+      if (top && degree.get(top) >= 3 && (!second || degree.get(top) > degree.get(second))) top.role = "core";
     }
 
     return graph;
@@ -644,6 +724,7 @@
   const ARROW = 20;        // straight run kept free in front of a node
   const MARGIN = 36;
   const CYL_RY = 6;        // half height of a cylinder's lid
+  const HOME = [1, 5];     // how much more a link inside a frame pulls than one that leaves it; both are tried
   const HEX_INSET = 16;    // how far a hexagon's side points stick out
 
   function measure(node, horizontal, inLabels, outCount) {
@@ -760,14 +841,45 @@
     const mirrored = graph.direction === "RL" || graph.direction === "BT";
     const index = new Map(graph.nodes.map((n, i) => [n.id, i]));
     const n = graph.nodes.length;
+    const parentOf = new Map(graph.clusters.map((c) => [c.index, c.parent]));
+    const framesOf = (c) => (c === null || c === undefined ? [] : [c, ...framesOf(parentOf.get(c))]);
+    const inside = new Map(graph.clusters.map((c) => [c.index, []]));
+    graph.nodes.forEach((node, i) => framesOf(node.cluster).forEach((c) => inside.get(c).push(i)));
 
     const edges = graph.edges.map((e, i) => ({
       id: i, src: e, a: index.get(e.from), b: index.get(e.to), reversed: false,
       labelW: e.label && e.kind !== "hidden" ? textWidth(e.label, FONT.label, 0.6) + 12 : 0,
     }));
-    const loops = edges.filter((e) => e.a === e.b);
-    breakCycles(n, edges);
-    const layerOf = assignLayers(n, edges);
+    /* A link to a whole group puts everything in the group before or after the other end. It is then
+       routed to the nearest box inside and cut off at the frame. */
+    const grouped = edges.filter((e) => e.src.fromGroup !== undefined || e.src.toGroup !== undefined);
+    const ends = (e) => {
+      const from = e.src.fromGroup === undefined ? [e.a] : inside.get(e.src.fromGroup);
+      const to = e.src.toGroup === undefined ? [e.b] : inside.get(e.src.toGroup);
+      return [from.filter((i) => e.src.toGroup !== undefined || !to.includes(i)), to.filter((i) => e.src.fromGroup !== undefined || !from.includes(i))];
+    };
+    const plainEdges = edges.filter((e) => !grouped.includes(e));
+    const order = plainEdges.slice();
+    for (const e of grouped) {
+      const [from, to] = ends(e);
+      const last = from.filter((i) => !plainEdges.some((o) => o.a === i && o.b !== i && from.includes(o.b)));
+      const first = to.filter((i) => !plainEdges.some((o) => o.b === i && o.a !== i && to.includes(o.a)));
+      for (const a of last.length ? last : from) for (const b of first.length ? first : to) if (a !== b) order.push({ a, b, reversed: false });
+    }
+    const loops = plainEdges.filter((e) => e.a === e.b);
+    breakCycles(n, order);
+    const layerOf = assignLayers(n, order);
+    for (const e of grouped) {
+      const [from, to] = ends(e);
+      let best = null;
+      for (const a of from) for (const b of to) {
+        const span = layerOf[b] - layerOf[a];
+        if (span && (!best || (span > 0) > (best.span > 0) || ((span > 0) === (best.span > 0) && Math.abs(span) < Math.abs(best.span)))) best = { a, b, span };
+      }
+      if (!best) { e.a = e.b = -1; continue; } // both ends share one row: nothing sensible to draw
+      e.reversed = best.span < 0;
+      [e.a, e.b] = e.reversed ? [best.b, best.a] : [best.a, best.b];
+    }
     const flow = edges.filter((e) => e.a !== e.b);
     const layerCount = Math.max(...layerOf) + 1;
 
@@ -785,12 +897,13 @@
     });
     const segments = [];
     for (const e of flow) {
-      const same = items[e.a].cluster !== null && items[e.a].cluster === items[e.b].cluster;
+      // The smallest frame around both ends also holds the line between them.
+      const around = framesOf(items[e.a].cluster).find((c) => framesOf(items[e.b].cluster).includes(c) && c !== e.src.fromGroup && c !== e.src.toGroup);
       let prev = items[e.a];
       e.chain = [prev];
       for (let l = layerOf[e.a] + 1; l < layerOf[e.b]; l++) {
         const d = {
-          seq: items.length, dummy: true, cluster: same ? items[e.a].cluster : null, layer: l, lo: l, hi: l,
+          seq: items.length, dummy: true, cluster: around === undefined ? null : around, layer: l, lo: l, hi: l,
           before: 4, after: 4, half: 4, main: 0, links: [], pos: 0, want: 0,
         };
         items.push(d);
@@ -802,33 +915,38 @@
       e.chain.push(items[e.b]);
     }
     for (const s of segments) {
-      const weight = s.from.dummy && s.to.dummy ? 4 : s.from.dummy || s.to.dummy ? 2 : 1;
-      s.from.links.push({ to: s.to, weight, down: true });
-      s.to.links.push({ to: s.from, weight, down: false });
+      const base = s.from.dummy && s.to.dummy ? 4 : s.from.dummy || s.to.dummy ? 2 : 1;
+      const home = s.from.cluster !== null && s.from.cluster === s.to.cluster;
+      s.from.links.push({ to: s.to, base, home, weight: base, down: true });
+      s.to.links.push({ to: s.from, base, home, weight: base, down: false });
     }
 
-    /* ---- Blocks move as one: a cluster, a node outside any cluster, or the whole run of a long edge.
-       Keeping a run rigid makes long edges straight and stops them from cutting through clusters. ---- */
-    const blocks = [];
-    const addBlock = (members, cluster) => {
+    /* ---- Blocks move as one: a frame with everything in it, a single box, or the whole run of a long
+       link. Keeping a run rigid makes long links straight and stops them from cutting through frames. ---- */
+    const makeBlock = (cluster, children, members) => {
       const b = {
-        seq: members[0].seq, cluster, members, pos: 0, want: 0,
+        seq: members[0].seq, cluster, children, members, pos: 0, want: 0,
         lo: Math.min(...members.map((m) => m.layer)), hi: Math.max(...members.map((m) => m.layer)),
       };
-      const inside = new Set(members);
-      b.links = members.flatMap((m) => m.links.filter((l) => !inside.has(l.to)).map((l) => ({ m, ...l })));
-      blocks.push(b);
+      const own = new Set(members);
+      b.links = members.flatMap((m) => m.links.filter((l) => !own.has(l.to)).map((l) => ({ m, ...l })));
+      return b;
     };
-    for (const c of graph.clusters) addBlock(items.filter((it) => it.cluster === c.index), c);
-    for (const it of items) if (it.cluster === null && !it.dummy) addBlock([it], null);
-    for (const e of flow) {
-      const run = e.chain.filter((it) => it.dummy && it.cluster === null);
-      if (run.length) addBlock(run, null);
-    }
-    const itemGap = (p, q) => (p.dummy || q.dummy ? GAP.dummy : GAP.node);
-    const blockGap = (p, q) => (p.cluster || q.cluster ? GAP.cluster : itemGap(p.members[0], q.members[0]));
+    const buildLevel = (c) => [
+      ...graph.clusters.filter((k) => k.parent === c).map((k) => {
+        const children = buildLevel(k.index);
+        return makeBlock(k, children, children.flatMap((b) => b.members));
+      }),
+      ...items.filter((it) => it.cluster === c && !it.dummy).map((it) => makeBlock(null, null, [it])),
+      ...flow.map((e) => e.chain.filter((it) => it.dummy && it.cluster === c)).filter((run) => run.length).map((run) => makeBlock(null, null, run)),
+    ];
+    const blocks = buildLevel(null);
+    const everyBlock = (list) => list.flatMap((b) => (b.children ? [...everyBlock(b.children), b] : [b]));
+    const allBlocks = everyBlock(blocks);
+    const blockGap = (p, q) => (p.cluster || q.cluster ? GAP.cluster : p.members[0].dummy || q.members[0].dummy ? GAP.dummy : GAP.node);
     const crossPadStart = horizontal ? TITLE_PAD : PAD;
 
+    // Takes a block's place and size from what is in it, inner frames first.
     const refreshBlock = (b) => {
       if (!b.cluster) {
         const [first] = b.members;
@@ -836,13 +954,20 @@
         for (const m of b.members) m.pos = first.pos;
         return;
       }
-      const lo = Math.min(...b.members.map((m) => m.pos - m.before));
-      const hi = Math.max(...b.members.map((m) => m.pos + m.after));
+      b.children.forEach(refreshBlock);
+      const lo = Math.min(...b.children.map((m) => m.pos - m.before));
+      const hi = Math.max(...b.children.map((m) => m.pos + m.after));
       const titleW = horizontal ? 0 : textWidth(b.cluster.title, FONT.label, 0.68) + 24;
       const slack = Math.max(0, titleW - (hi - lo) - PAD * 2);
       b.pos = (lo + hi) / 2;
       b.before = (hi - lo) / 2 + crossPadStart + slack / 2;
       b.after = (hi - lo) / 2 + PAD + slack / 2;
+    };
+    const moveBlock = (b, by) => {
+      if (!by) return;
+      b.pos += by;
+      if (b.children) for (const c of b.children) moveBlock(c, by);
+      else for (const m of b.members) m.pos += by;
     };
 
     const average = (links, at, fallback) => {
@@ -851,22 +976,26 @@
     };
     const settle = (pickLinks) => {
       const picked = (links) => { const some = links.filter(pickLinks); return some.length ? some : links; };
-      for (const b of blocks) {
-        if (!b.cluster) { b.want = average(picked(b.links), (l) => l.to.pos, b.members[0].pos); continue; }
-        for (const m of b.members) m.want = average(picked(m.links), (l) => l.to.pos, m.pos);
-      }
-      for (const b of blocks) {
-        if (b.cluster) placeItems(b.members, itemGap);
-        refreshBlock(b);
-        if (b.cluster) b.want = b.pos;
-      }
-      const before = new Map(blocks.map((b) => [b, b.pos]));
-      placeItems(blocks, blockGap);
-      for (const b of blocks) for (const m of b.members) m.pos += b.pos - before.get(b);
+      for (const b of allBlocks) if (!b.cluster) b.want = average(picked(b.links), (l) => l.to.pos, b.members[0].pos);
+      const arrange = (list) => {
+        for (const b of list) {
+          if (b.children) arrange(b.children);
+          refreshBlock(b);
+          if (b.children) b.want = b.pos;
+        }
+        const before = list.map((b) => b.pos);
+        placeItems(list, blockGap);
+        list.forEach((b, i) => {
+          const { pos } = b;
+          b.pos = before[i];
+          moveBlock(b, pos - before[i]);
+        });
+      };
+      arrange(blocks);
     };
 
     const cost = () => {
-      let c = 0;
+      let c = Math.max(...blocks.map((b) => b.pos + b.after)) - Math.min(...blocks.map((b) => b.pos - b.before));
       for (let i = 0; i < segments.length; i++) {
         const s = segments[i];
         c += Math.abs(s.from.pos - s.to.pos) * (s.from.dummy || s.to.dummy ? 0.6 : 0.4);
@@ -896,50 +1025,65 @@
       }
       return lo > hi ? 0 : Math.max(lo, Math.min(hi, want)) - piece.pos;
     };
-    const straighten = () => {
-      for (let round = 0; round < 16; round++) {
-        const inOrder = (list) => list.slice().sort((p, q) => (round % 2 ? q.pos - p.pos : p.pos - q.pos) || p.seq - q.seq);
-        for (const b of inOrder(blocks)) {
-          const move = slide(b, b.links.map((l) => ({ at: b.pos + l.to.pos - l.m.pos, weight: l.weight })), blocks, blockGap, -Infinity, Infinity);
-          b.pos += move;
-          for (const m of b.members) m.pos += move;
-          if (!b.cluster) continue;
-          // Members may close up but never push the frame outward into its neighbours.
-          const start = Math.min(...b.members.map((m) => m.pos - m.before));
-          const stop = Math.max(...b.members.map((m) => m.pos + m.after));
-          for (const m of inOrder(b.members)) {
-            m.pos += slide(m, m.links.map((l) => ({ at: l.to.pos, weight: l.weight })), b.members, itemGap, start + m.before, stop - m.after);
-          }
-          const { pos, before, after } = b;
-          refreshBlock(b);
-          // A frame widened for its title is centred on its members, so it can drift past its old edges.
-          if (b.pos - b.before < pos - before - 0.01 || b.pos + b.after > pos + after + 0.01) {
-            const shift = Math.max(pos - before - (b.pos - b.before), Math.min(0, pos + after - (b.pos + b.after)));
-            b.pos += shift;
-            for (const m of b.members) m.pos += shift;
-          }
-        }
+    const straightenLevel = (list, reverse, lo, hi) => {
+      for (const b of list.slice().sort((p, q) => (reverse ? q.pos - p.pos : p.pos - q.pos) || p.seq - q.seq)) {
+        moveBlock(b, slide(b, b.links.map((l) => ({ at: b.pos + l.to.pos - l.m.pos, weight: l.weight })), list, blockGap, lo + b.before, hi - b.after));
+        if (!b.children) continue;
+        // Members may close up but never push the frame outward into its neighbours.
+        const start = Math.min(...b.children.map((m) => m.pos - m.before));
+        const stop = Math.max(...b.children.map((m) => m.pos + m.after));
+        const { pos, before, after } = b;
+        straightenLevel(b.children, reverse, start, stop);
+        refreshBlock(b);
+        // A frame widened for its title is centred on its members, so it can drift past its old edges.
+        moveBlock(b, Math.max(pos - before - (b.pos - b.before), Math.min(0, pos + after - (b.pos + b.after))));
       }
+    };
+    const straighten = () => {
+      for (let round = 0; round < 16; round++) straightenLevel(blocks, round % 2 === 1, -Infinity, Infinity);
     };
 
     // Start from input order, forward and backward, alternate sweeps and keep the best arrangement seen.
     let best = null;
     const sweeps = [(l) => !l.down, (l) => l.down, () => true, () => true];
-    for (const sign of [1, -1]) {
-      const perLayer = new Array(layerCount).fill(0);
-      for (const it of items) { it.pos = perLayer[it.layer] * sign; perLayer[it.layer] += 160; }
-      for (let round = 0; round < 28; round++) {
-        settle(sweeps[round % sweeps.length]);
-        const rough = items.map((it) => it.pos);
-        blocks.forEach(refreshBlock);
-        straighten();
-        const c = cost();
-        if (!best || c < best.c - 0.01) best = { c, pos: items.map((it) => it.pos) };
-        items.forEach((it, i) => { it.pos = rough[i]; });
+    for (const home of graph.clusters.length ? HOME : [1]) {
+      for (const b of [...items, ...allBlocks]) for (const l of b.links) l.weight = l.base * (l.home ? home : 1);
+      for (const sign of [1, -1]) {
+        const perLayer = new Array(layerCount).fill(0);
+        for (const it of items) { it.pos = perLayer[it.layer] * sign; perLayer[it.layer] += 160; }
+        for (let round = 0; round < 28; round++) {
+          settle(sweeps[round % sweeps.length]);
+          const rough = items.map((it) => it.pos);
+          blocks.forEach(refreshBlock);
+          straighten();
+          const c = cost();
+          if (!best || c < best.c - 0.01) best = { c, pos: items.map((it) => it.pos) };
+          items.forEach((it, i) => { it.pos = rough[i]; });
+        }
       }
     }
     items.forEach((it, i) => { it.pos = best.pos[i]; });
     blocks.forEach(refreshBlock);
+
+    // Parts that have nothing to do with each other are stacked in the order they were written.
+    const partOf = new Map();
+    for (const b of blocks) {
+      const mates = new Set([b, ...blocks.filter((o) => o.links.some((l) => b.members.includes(l.to)))]);
+      const joined = [...mates].flatMap((o) => (partOf.has(o) ? partOf.get(o) : [o]));
+      const part = [...new Set(joined)];
+      part.forEach((o) => partOf.set(o, part));
+    }
+    const parts = [...new Set(partOf.values())];
+    if (parts.length > 1) {
+      let at = 0;
+      const seq = (part) => Math.min(...part.map((b) => b.seq));
+      for (const part of parts.sort((p, q) => seq(p) - seq(q))) {
+        const lo = Math.min(...part.map((b) => b.pos - b.before));
+        const hi = Math.max(...part.map((b) => b.pos + b.after));
+        part.forEach((b) => moveBlock(b, at - lo));
+        at += hi - lo + GAP.cluster;
+      }
+    }
 
     /* ---- Ports: spread edges along each node side, ordered by where they go ---- */
     for (const it of items) {
@@ -1017,9 +1161,15 @@
     const titleAtStart = !horizontal && !mirrored;
     const titleAtEnd = !horizontal && mirrored;
     const thick = Array.from({ length: layerCount }, (_, l) => Math.max(0, ...items.filter((it) => it.layer === l).map((it) => it.main)));
-    const clusterBlocks = blocks.filter((b) => b.cluster);
-    const startPad = (l) => (clusterBlocks.some((b) => b.lo === l) ? (titleAtStart ? TITLE_PAD : PAD) : 0);
-    const endPad = (l) => (clusterBlocks.some((b) => b.hi === l) ? (titleAtEnd ? TITLE_PAD : PAD) : 0);
+    const clusterBlocks = allBlocks.filter((b) => b.cluster).sort((p, q) => framesOf(p.cluster.index).length - framesOf(q.cluster.index).length);
+    // Frames that begin or end on the same row need room for each border.
+    const nested = (b, side, own) => own + Math.max(0, ...b.children.filter((c) => c.cluster && c[side] === b[side]).map((c) => nested(c, side, own)));
+    for (const b of clusterBlocks) {
+      b.padLo = nested(b, "lo", titleAtStart ? TITLE_PAD : PAD);
+      b.padHi = nested(b, "hi", titleAtEnd ? TITLE_PAD : PAD);
+    }
+    const startPad = (l) => Math.max(0, ...clusterBlocks.filter((b) => b.lo === l).map((b) => b.padLo));
+    const endPad = (l) => Math.max(0, ...clusterBlocks.filter((b) => b.hi === l).map((b) => b.padHi));
     const layerStart = [];
     const trackBase = [];
     const labelZone = [];
@@ -1081,12 +1231,23 @@
     });
     const outClusters = clusterBlocks.map((b) => ({
       ...rect(
-        layerStart[b.lo] - (titleAtStart ? TITLE_PAD : PAD),
-        layerStart[b.hi] + thick[b.hi] + (titleAtEnd ? TITLE_PAD : PAD),
+        layerStart[b.lo] - b.padLo,
+        layerStart[b.hi] + thick[b.hi] + b.padHi,
         b.pos - b.before, b.pos + b.after,
       ),
       title: b.cluster.title,
     }));
+    const frameRect = new Map(clusterBlocks.map((b, i) => [b.cluster.index, outClusters[i]]));
+    // Drops the part of a line that lies inside a frame, reading from the end that is in it.
+    const cutAtFrame = (points, f) => {
+      const within = ([x, y]) => x > f.x - 0.5 && x < f.x + f.w + 0.5 && y > f.y - 0.5 && y < f.y + f.h + 0.5;
+      let i = points.length - 1;
+      while (i >= 0 && within(points[i])) i--;
+      if (i < 0 || i === points.length - 1) return points;
+      const [[x0, y0], [x1, y1]] = [points[i], points[i + 1]];
+      const edge = Math.abs(y0 - y1) < Math.abs(x0 - x1) ? [x0 < x1 ? f.x : f.x + f.w, y0] : [x0, y0 < y1 ? f.y : f.y + f.h];
+      return [...points.slice(0, i + 1), edge];
+    };
 
     const outEdges = [];
     for (const e of flow) {
@@ -1109,8 +1270,10 @@
         const [cx, cy] = point(zoneEnd - labelZone[l] / 2, lastSeg.toPort);
         label = { text: e.src.label, x: cx - e.labelW / 2, y: cy - 9, w: e.labelW, h: 18 };
       }
-      const points = pts.map(([m, c]) => point(m, c));
+      let points = pts.map(([m, c]) => point(m, c));
       if (e.reversed) points.reverse();
+      if (e.src.toGroup !== undefined) points = cutAtFrame(points, frameRect.get(e.src.toGroup));
+      if (e.src.fromGroup !== undefined) points = cutAtFrame(points.reverse(), frameRect.get(e.src.fromGroup)).reverse();
       outEdges.push({ points, kind: e.src.kind, head: e.src.head, tail: e.src.tail, label, from: e.src.from, to: e.src.to });
     }
     for (const e of loops) {

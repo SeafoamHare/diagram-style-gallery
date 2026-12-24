@@ -161,6 +161,17 @@ export function specMarkdown(s, lang, site) {
   out.push(`- ${T("連線一律正交，轉角用 8px 圓弧；同一側有多條線時錯開接點", "Connectors are orthogonal with 8px rounded corners; spread the ports when several share a side")}`);
   out.push(`- ${T("線上標籤墊一塊與背景同色、高 12px 的矩形", "Link labels sit on a 12px-high rectangle in the background colour")}`, "");
 
+  out.push(`## ${T("方塊超過 12 個時", "More than about 12 boxes")}`, "");
+  for (const [zh, english] of [
+    ["把 `viewBox` 放大，不要縮小文字。底牆、外框和邊緣裝飾沿著新的畫布邊緣重畫；只交付一個 SVG 時，用 CSS 做的裝飾也改畫成圖形。", "Enlarge the `viewBox` instead of shrinking the text. Redraw backdrop, frame and edge marks along the new canvas. In a single SVG file, draw the CSS furniture as shapes too."],
+    ["方塊相距至少 30px，分區相距至少 34px，平行的線相距 13px，箭頭前保留 20px 直線。", "Leave at least 30px between boxes, 34px between zones, 13px between parallel lines, and a straight 20px before each arrowhead."],
+    ["分區可以一層包一層：每層內縮 18px，標籤那一側 34px。連到整個分區的線停在分區框上。", "Zones can be nested: inset each level by 18px, and by 34px on the side with the label. A link to a whole zone stops at its frame."],
+    ["非同步或可有可無的線用副文字色加虛線 `4,3`。關鍵路徑用主焦點的外框色，線再粗 0.3px；主焦點仍然只有一個。", "Draw asynchronous or optional links in the muted text colour with a `4,3` dash. Draw a critical path in the focal node's outline colour, 0.3px thicker; there is still one focal node."],
+    ["佇列或匯流排畫成一般節點，主題列在副標。圖例列出這張圖用到的每一種線。", "Draw a queue or bus as an ordinary node with its topics in the subtitle. List every kind of line you used in the legend."],
+    ["完成後檢查：沒有線穿過方塊、文字沒有超出方塊、標籤都在自己的線上。", "Check at the end: no line runs through a box, no text leaves its box, every label sits on its own line."],
+  ]) out.push(`- ${T(zh, english)}`);
+  out.push("");
+
   if (sp.nodes.length) {
     out.push(`## ${T("節點", "Nodes")}`, "");
     out.push(row(T("角色", "Role"), T("尺寸", "Size"), T("填色", "Fill"), T("外框", "Outline"), T("圓角", "Radius"), T("虛線", "Dash"), T("濾鏡", "Filter"), T("角標", "Tag"), T("主字／副標的 y", "Title / subtitle y")), row(...Array(9).fill("---")));
