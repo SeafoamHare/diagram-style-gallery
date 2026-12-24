@@ -808,23 +808,23 @@
       "swatches": [
         {
           "name": "深藍圖",
-          "hex": "#0d1526"
+          "hex": "#1b2436"
         },
         {
           "name": "深藍卡",
-          "hex": "#132038"
+          "hex": "#243044"
         },
         {
           "name": "雪白字",
-          "hex": "#e8eef8"
+          "hex": "#f4f7fb"
         },
         {
           "name": "天藍光",
-          "hex": "#6ba4ff"
+          "hex": "#7eb3f0"
         },
         {
           "name": "柔藍灰",
-          "hex": "#94a9cc"
+          "hex": "#b7c3d4"
         }
       ],
       "cssVars": {
@@ -849,7 +849,7 @@
         "sequence": "thumbs/blueprint-dark-sequence.png"
       },
       "profilePath": "profiles/blueprint-dark.json",
-      "prompt": "請使用「工程藍圖（深）（Blueprint · Dark Preset）」風格繪製這張圖表：\n- 靈感與氣質：深海藍圖夜覽模式\n- 色票：深藍圖 #0d1526 / 深藍卡 #132038 / 雪白字 #e8eef8 / 天藍光 #6ba4ff / 柔藍灰 #94a9cc\n- 視覺工藝：深海軍藍底 #0d1526、雪白字 #e8eef8、天藍強調色 #6ba4ff，所有文字維持 WCAG AA 以上對比。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+      "prompt": "請使用「工程藍圖（深）（Blueprint · Dark Preset）」風格繪製這張圖表：\n- 靈感與氣質：深海藍圖夜覽模式\n- 色票：深藍圖 #1b2436 / 深藍卡 #243044 / 雪白字 #f4f7fb / 天藍光 #7eb3f0 / 柔藍灰 #b7c3d4\n- 視覺工藝：深海軍藍底 #1b2436、雪白字 #f4f7fb、天藍強調色 #7eb3f0，所有文字維持 WCAG AA 以上對比。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
     {
       "id": "default",
@@ -864,28 +864,28 @@
         "襯線"
       ],
       "inspiration": "經典學術論文與設計評論雜誌",
-      "summary": "暖象牙紙底搭配優雅襯線標題與紅棕點綴，呈現沉穩的人文出版質感。",
+      "summary": "淺灰紙底搭配優雅襯線標題與磚橘點綴，呈現沉穩的人文出版質感。",
       "bestFor": "技術長文、白皮書、架構復盤報告",
       "swatches": [
         {
-          "name": "象牙紙",
-          "hex": "#fbfaf7"
+          "name": "淺灰紙",
+          "hex": "#f5f5f5"
         },
         {
           "name": "純白",
           "hex": "#ffffff"
         },
         {
-          "name": "暖炭黑",
-          "hex": "#171614"
+          "name": "石板墨",
+          "hex": "#2d3142"
         },
         {
-          "name": "紅陶棕",
-          "hex": "#9e3b24"
+          "name": "磚橘",
+          "hex": "#bf4520"
         },
         {
-          "name": "暖灰",
-          "hex": "#5a5650"
+          "name": "鋼藍",
+          "hex": "#2e5aa8"
         }
       ],
       "cssVars": {
@@ -910,7 +910,7 @@
         "sequence": "thumbs/default-sequence.png"
       },
       "profilePath": "profiles/default.json",
-      "prompt": "請使用「編輯部象牙紙（淺）（Default Editorial · Light Preset）」風格繪製這張圖表：\n- 靈感與氣質：經典學術論文與設計評論雜誌\n- 色票：象牙紙 #fbfaf7 / 純白 #ffffff / 暖炭黑 #171614 / 紅陶棕 #9e3b24 / 暖灰 #5a5650\n- 視覺工藝：暖象牙紙 #fbfaf7、襯線大標、暖炭黑 #171614 與紅陶棕 #9e3b24 焦點色。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+      "prompt": "請使用「編輯部象牙紙（淺）（Default Editorial · Light Preset）」風格繪製這張圖表：\n- 靈感與氣質：經典學術論文與設計評論雜誌\n- 色票：淺灰紙 #f5f5f5 / 純白 #ffffff / 石板墨 #2d3142 / 磚橘 #bf4520 / 鋼藍 #2e5aa8\n- 視覺工藝：淺灰紙 #f5f5f5、襯線大標、石板墨 #2d3142 與磚橘 #bf4520 焦點色，遠端連線用鋼藍 #2e5aa8。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
     {
       "id": "default-dark",
@@ -926,28 +926,28 @@
         "襯線"
       ],
       "inspiration": "深夜書房精裝出版風",
-      "summary": "溫潤深炭紙色搭配柔白襯線標題與暖赤陶強調色，低刺眼且富有質感。",
+      "summary": "石板藍底搭配柔白襯線標題與暖亮橘強調色，低刺眼且富有質感。",
       "bestFor": "深色部落格、演講投影片",
       "swatches": [
         {
-          "name": "深炭紙",
-          "hex": "#141413"
+          "name": "石板藍",
+          "hex": "#2d3142"
         },
         {
-          "name": "暗炭卡",
-          "hex": "#1d1c1a"
+          "name": "石板卡",
+          "hex": "#393e53"
         },
         {
-          "name": "暖紙白",
-          "hex": "#efede8"
+          "name": "淺灰白",
+          "hex": "#f5f5f5"
         },
         {
-          "name": "赤陶亮",
-          "hex": "#e07a5f"
+          "name": "亮橘",
+          "hex": "#f08a59"
         },
         {
-          "name": "暖灰字",
-          "hex": "#a6a29a"
+          "name": "天藍",
+          "hex": "#739fdf"
         }
       ],
       "cssVars": {
@@ -972,7 +972,7 @@
         "sequence": "thumbs/default-dark-sequence.png"
       },
       "profilePath": "profiles/default-dark.json",
-      "prompt": "請使用「編輯部深炭紙（深）（Default Editorial · Dark Preset）」風格繪製這張圖表：\n- 靈感與氣質：深夜書房精裝出版風\n- 色票：深炭紙 #141413 / 暗炭卡 #1d1c1a / 暖紙白 #efede8 / 赤陶亮 #e07a5f / 暖灰字 #a6a29a\n- 視覺工藝：深炭底 #141413、暖紙白 #efede8、赤陶強調色 #e07a5f 與襯線標題。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+      "prompt": "請使用「編輯部深炭紙（深）（Default Editorial · Dark Preset）」風格繪製這張圖表：\n- 靈感與氣質：深夜書房精裝出版風\n- 色票：石板藍 #2d3142 / 石板卡 #393e53 / 淺灰白 #f5f5f5 / 亮橘 #f08a59 / 天藍 #739fdf\n- 視覺工藝：石板藍底 #2d3142、淺灰白 #f5f5f5、亮橘強調色 #f08a59 與襯線標題。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
     {
       "id": "graphite",
@@ -987,12 +987,12 @@
         "極簡"
       ],
       "inspiration": "精密製圖石墨筆芯與氧化紅銅",
-      "summary": "微冷石墨灰紙底搭配沉穩紅銅色與冷鋼藍，俐落克制的現代工程美學。",
+      "summary": "暖石墨灰紙底搭配沉穩紅銅色與深銅連線，俐落克制的現代工程美學。",
       "bestFor": "開發工具架構、API 規範、工程團隊簡報",
       "swatches": [
         {
-          "name": "石墨紙",
-          "hex": "#f3f4f6"
+          "name": "暖石墨紙",
+          "hex": "#f3f1ec"
         },
         {
           "name": "亮白",
@@ -1000,15 +1000,15 @@
         },
         {
           "name": "石墨墨",
-          "hex": "#1e2126"
+          "hex": "#1c1b19"
         },
         {
           "name": "紅銅",
-          "hex": "#a64c2e"
+          "hex": "#a2572c"
         },
         {
-          "name": "冷藍灰",
-          "hex": "#4b5563"
+          "name": "深銅",
+          "hex": "#8a4a24"
         }
       ],
       "cssVars": {
@@ -1033,7 +1033,7 @@
         "sequence": "thumbs/graphite-sequence.png"
       },
       "profilePath": "profiles/graphite.json",
-      "prompt": "請使用「石墨銅色（淺）（Graphite Copper · Light Preset）」風格繪製這張圖表：\n- 靈感與氣質：精密製圖石墨筆芯與氧化紅銅\n- 色票：石墨紙 #f3f4f6 / 亮白 #ffffff / 石墨墨 #1e2126 / 紅銅 #a64c2e / 冷藍灰 #4b5563\n- 視覺工藝：微冷石墨灰 #f3f4f6、石墨墨 #1e2126 與沉穩紅銅 #a64c2e 焦點強調。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+      "prompt": "請使用「石墨銅色（淺）（Graphite Copper · Light Preset）」風格繪製這張圖表：\n- 靈感與氣質：精密製圖石墨筆芯與氧化紅銅\n- 色票：暖石墨紙 #f3f1ec / 亮白 #ffffff / 石墨墨 #1c1b19 / 紅銅 #a2572c / 深銅 #8a4a24\n- 視覺工藝：暖石墨紙 #f3f1ec、石墨墨 #1c1b19 與沉穩紅銅 #a2572c 焦點強調。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
     {
       "id": "graphite-dark",
@@ -1053,23 +1053,23 @@
       "swatches": [
         {
           "name": "深石墨",
-          "hex": "#121417"
+          "hex": "#1c1b19"
         },
         {
-          "name": "鋁灰卡",
-          "hex": "#1b1e23"
+          "name": "石墨卡",
+          "hex": "#2a2824"
         },
         {
-          "name": "冷白字",
-          "hex": "#e9ecf1"
+          "name": "暖白字",
+          "hex": "#f3f1ec"
         },
         {
           "name": "亮銅",
-          "hex": "#e58963"
+          "hex": "#e89a5c"
         },
         {
-          "name": "霧銀字",
-          "hex": "#98a1b0"
+          "name": "淺銅",
+          "hex": "#e8a070"
         }
       ],
       "cssVars": {
@@ -1094,7 +1094,7 @@
         "sequence": "thumbs/graphite-dark-sequence.png"
       },
       "profilePath": "profiles/graphite-dark.json",
-      "prompt": "請使用「石墨銅色（深）（Graphite Copper · Dark Preset）」風格繪製這張圖表：\n- 靈感與氣質：陽極氧化深灰鋁與亮銅光澤\n- 色票：深石墨 #121417 / 鋁灰卡 #1b1e23 / 冷白字 #e9ecf1 / 亮銅 #e58963 / 霧銀字 #98a1b0\n- 視覺工藝：深石墨底 #121417、冷白字 #e9ecf1 與溫潤亮銅 #e58963 焦點線條。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+      "prompt": "請使用「石墨銅色（深）（Graphite Copper · Dark Preset）」風格繪製這張圖表：\n- 靈感與氣質：陽極氧化深灰鋁與亮銅光澤\n- 色票：深石墨 #1c1b19 / 石墨卡 #2a2824 / 暖白字 #f3f1ec / 亮銅 #e89a5c / 淺銅 #e8a070\n- 視覺工藝：深石墨底 #1c1b19、暖白字 #f3f1ec 與溫潤亮銅 #e89a5c 焦點線條。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
     {
       "id": "mono-print",
@@ -1113,12 +1113,16 @@
       "bestFor": "PDF 論文、可列印規格書、專利附圖",
       "swatches": [
         {
-          "name": "純白紙",
+          "name": "印刷紙",
+          "hex": "#f7f7f4"
+        },
+        {
+          "name": "純白",
           "hex": "#ffffff"
         },
         {
-          "name": "淡灰",
-          "hex": "#f2f2f2"
+          "name": "炭灰字",
+          "hex": "#2b2b2b"
         },
         {
           "name": "純黑墨",
@@ -1127,10 +1131,6 @@
         {
           "name": "中灰",
           "hex": "#4a4a4a"
-        },
-        {
-          "name": "淺灰",
-          "hex": "#707070"
         }
       ],
       "cssVars": {
@@ -1155,7 +1155,7 @@
         "sequence": "thumbs/mono-print-sequence.png"
       },
       "profilePath": "profiles/mono-print.json",
-      "prompt": "請使用「黑白印刷（淺）（Mono-Print · Light Preset）」風格繪製這張圖表：\n- 靈感與氣質：黑白雷射影印與經典教科書圖版\n- 色票：純白紙 #ffffff / 淡灰 #f2f2f2 / 純黑墨 #111111 / 中灰 #4a4a4a / 淺灰 #707070\n- 視覺工藝：100% 無彩色黑白灰階，純黑 #111111 與線寬、虛線樣式建立資訊層級，完全相容黑白列印。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+      "prompt": "請使用「黑白印刷（淺）（Mono-Print · Light Preset）」風格繪製這張圖表：\n- 靈感與氣質：黑白雷射影印與經典教科書圖版\n- 色票：印刷紙 #f7f7f4 / 純白 #ffffff / 炭灰字 #2b2b2b / 純黑墨 #111111 / 中灰 #4a4a4a\n- 視覺工藝：100% 無彩色黑白灰階，純黑 #111111 與線寬、虛線樣式建立資訊層級，完全相容黑白列印。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
     {
       "id": "mono-print-dark",
@@ -1175,24 +1175,24 @@
       "bestFor": "極簡暗色簡報、黑白視覺主題站",
       "swatches": [
         {
-          "name": "純黑底",
-          "hex": "#0e0e0e"
+          "name": "炭黑底",
+          "hex": "#1c1c1c"
         },
         {
-          "name": "炭灰卡",
-          "hex": "#1a1a1a"
+          "name": "深灰卡",
+          "hex": "#262626"
         },
         {
-          "name": "純白線",
-          "hex": "#f2f2f2"
+          "name": "柔白字",
+          "hex": "#f2f2f0"
+        },
+        {
+          "name": "亮白線",
+          "hex": "#f0f0f0"
         },
         {
           "name": "銀灰",
-          "hex": "#b0b0b0"
-        },
-        {
-          "name": "暗灰",
-          "hex": "#808080"
+          "hex": "#c8c8c8"
         }
       ],
       "cssVars": {
@@ -1217,7 +1217,7 @@
         "sequence": "thumbs/mono-print-dark-sequence.png"
       },
       "profilePath": "profiles/mono-print-dark.json",
-      "prompt": "請使用「黑白印刷（深）（Mono-Print · Dark Preset）」風格繪製這張圖表：\n- 靈感與氣質：反相底片與高對比黑白版畫\n- 色票：純黑底 #0e0e0e / 炭灰卡 #1a1a1a / 純白線 #f2f2f2 / 銀灰 #b0b0b0 / 暗灰 #808080\n- 視覺工藝：純無彩色深黑底 #0e0e0e 配純白 #f2f2f2 線條與灰階階層。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+      "prompt": "請使用「黑白印刷（深）（Mono-Print · Dark Preset）」風格繪製這張圖表：\n- 靈感與氣質：反相底片與高對比黑白版畫\n- 色票：炭黑底 #1c1c1c / 深灰卡 #262626 / 柔白字 #f2f2f0 / 亮白線 #f0f0f0 / 銀灰 #c8c8c8\n- 視覺工藝：無彩色炭黑底 #1c1c1c 配亮白 #f0f0f0 線條與灰階階層。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
     {
       "id": "mondrian",
@@ -1785,28 +1785,28 @@
         "極簡"
       ],
       "inspiration": "京都抹茶茶室 × 溫暖手工棉紙",
-      "summary": "柔和米白紙底配深抹茶綠與茶褐強調色，閱讀久了最不疲勞的溫潤自然風格。",
+      "summary": "柔和米白紙底配深抹茶綠與青松綠連線，閱讀久了最不疲勞的溫潤自然風格。",
       "bestFor": "知識庫、個人筆記、輕鬆閱讀型技術文章",
       "swatches": [
         {
           "name": "米白紙",
-          "hex": "#f7f5ee"
+          "hex": "#f6f4ec"
         },
         {
-          "name": "宣紙白",
-          "hex": "#fdfcf8"
+          "name": "純白",
+          "hex": "#ffffff"
         },
         {
           "name": "墨松綠",
-          "hex": "#1f2e24"
+          "hex": "#232d25"
         },
         {
           "name": "抹茶綠",
-          "hex": "#2f6b47"
+          "hex": "#2f6b3e"
         },
         {
-          "name": "焙茶棕",
-          "hex": "#7a5230"
+          "name": "青松綠",
+          "hex": "#2a614f"
         }
       ],
       "cssVars": {
@@ -1831,7 +1831,7 @@
         "sequence": "thumbs/matcha-sequence.png"
       },
       "profilePath": "profiles/matcha.json",
-      "prompt": "請使用「抹茶綠 × 米白紙（Matcha Green & Warm Cream Paper）」風格繪製這張圖表：\n- 靈感與氣質：京都抹茶茶室 × 溫暖手工棉紙\n- 色票：米白紙 #f7f5ee / 宣紙白 #fdfcf8 / 墨松綠 #1f2e24 / 抹茶綠 #2f6b47 / 焙茶棕 #7a5230\n- 視覺工藝：米白紙底 #f7f5ee、墨松綠主字 #1f2e24、抹茶綠 #2f6b47 焦點與焙茶棕 #7a5230 輔助點綴。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+      "prompt": "請使用「抹茶綠 × 米白紙（Matcha Green & Warm Cream Paper）」風格繪製這張圖表：\n- 靈感與氣質：京都抹茶茶室 × 溫暖手工棉紙\n- 色票：米白紙 #f6f4ec / 純白 #ffffff / 墨松綠 #232d25 / 抹茶綠 #2f6b3e / 青松綠 #2a614f\n- 視覺工藝：米白紙底 #f6f4ec、墨松綠主字 #232d25、抹茶綠 #2f6b3e 焦點與青松綠 #2a614f 連線。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
     {
       "id": "indigo-amber",
@@ -1846,28 +1846,28 @@
         "奢華"
       ],
       "inspiration": "深夜靛藍夜空 × 溫潤琥珀金微光",
-      "summary": "沉邃午夜靛藍畫布配琥珀金核心路徑與冰青遠端連線，高雅且科技感十足。",
+      "summary": "沉邃午夜靛藍畫布配琥珀金核心路徑與晴空藍遠端連線，高雅且科技感十足。",
       "bestFor": "AI 產品官網、主題演講簡報、深色技術文件",
       "swatches": [
         {
           "name": "深夜靛",
-          "hex": "#0f1629"
+          "hex": "#141b2d"
         },
         {
           "name": "靛藍卡",
-          "hex": "#17223d"
+          "hex": "#1c2640"
         },
         {
           "name": "月白字",
-          "hex": "#eef2fa"
+          "hex": "#eef1f8"
         },
         {
           "name": "琥珀金",
-          "hex": "#e8a838"
+          "hex": "#e5a93c"
         },
         {
-          "name": "冰青藍",
-          "hex": "#67c1d6"
+          "name": "晴空藍",
+          "hex": "#7aa2e3"
         }
       ],
       "cssVars": {
@@ -1892,7 +1892,7 @@
         "sequence": "thumbs/indigo-amber-sequence.png"
       },
       "profilePath": "profiles/indigo-amber.json",
-      "prompt": "請使用「深夜靛藍 × 琥珀金（Midnight Indigo & Warm Amber Gold）」風格繪製這張圖表：\n- 靈感與氣質：深夜靛藍夜空 × 溫潤琥珀金微光\n- 色票：深夜靛 #0f1629 / 靛藍卡 #17223d / 月白字 #eef2fa / 琥珀金 #e8a838 / 冰青藍 #67c1d6\n- 視覺工藝：深夜靛藍 #0f1629 底色搭配月白字 #eef2fa、琥珀金 #e8a838 核心路徑與冰青藍 #67c1d6 遠端連線。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+      "prompt": "請使用「深夜靛藍 × 琥珀金（Midnight Indigo & Warm Amber Gold）」風格繪製這張圖表：\n- 靈感與氣質：深夜靛藍夜空 × 溫潤琥珀金微光\n- 色票：深夜靛 #141b2d / 靛藍卡 #1c2640 / 月白字 #eef1f8 / 琥珀金 #e5a93c / 晴空藍 #7aa2e3\n- 視覺工藝：深夜靛藍 #141b2d 底色搭配月白字 #eef1f8、琥珀金 #e5a93c 核心路徑與晴空藍 #7aa2e3 遠端連線。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
     {
       "id": "explore",
@@ -1910,24 +1910,24 @@
       "bestFor": "團隊新人導覽、互動架構文件、線上 Demo",
       "swatches": [
         {
-          "name": "藍圖紙",
-          "hex": "#f4f7fb"
+          "name": "淺灰紙",
+          "hex": "#f5f5f5"
         },
         {
           "name": "純白",
           "hex": "#ffffff"
         },
         {
-          "name": "藏青墨",
-          "hex": "#1a2744"
+          "name": "石板墨",
+          "hex": "#2d3142"
         },
         {
-          "name": "互動藍",
-          "hex": "#1b4f9c"
+          "name": "磚橘",
+          "hex": "#bf4520"
         },
         {
-          "name": "柔灰藍",
-          "hex": "#3d4f72"
+          "name": "連線藍",
+          "hex": "#2e5aa8"
         }
       ],
       "cssVars": {
@@ -1950,7 +1950,7 @@
         "architecture": "thumbs/explore-architecture.png"
       },
       "profilePath": "profiles/explore.json",
-      "prompt": "請使用「互動點擊展開（Explore）（Interactive Click-to-Inspect Architecture）」風格繪製這張圖表：\n- 靈感與氣質：互動式技術導覽文件（內建零依賴點擊檢視面板）\n- 色票：藍圖紙 #f4f7fb / 純白 #ffffff / 藏青墨 #1a2744 / 互動藍 #1b4f9c / 柔灰藍 #3d4f72\n- 視覺工藝：在靜態 SVG 上內嵌輕量原生 JS 點擊檢視器，支援點選節點展開詳細說明與高亮相連路徑。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+      "prompt": "請使用「互動點擊展開（Explore）（Interactive Click-to-Inspect Architecture）」風格繪製這張圖表：\n- 靈感與氣質：互動式技術導覽文件（內建零依賴點擊檢視面板）\n- 色票：淺灰紙 #f5f5f5 / 純白 #ffffff / 石板墨 #2d3142 / 磚橘 #bf4520 / 連線藍 #2e5aa8\n- 視覺工藝：在靜態 SVG 上內嵌輕量原生 JS 點擊檢視器，支援點選節點展開詳細說明與高亮相連路徑。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
     {
       "id": "motion",
@@ -1968,24 +1968,24 @@
       "bestFor": "簡報現場演示、非同步時序教學、產品頁動態圖",
       "swatches": [
         {
-          "name": "藍圖紙",
-          "hex": "#f4f7fb"
+          "name": "淺灰紙",
+          "hex": "#f5f5f5"
         },
         {
           "name": "純白",
           "hex": "#ffffff"
         },
         {
-          "name": "藏青墨",
-          "hex": "#1a2744"
+          "name": "石板墨",
+          "hex": "#2d3142"
         },
         {
-          "name": "流光藍",
-          "hex": "#1b4f9c"
+          "name": "流動橘",
+          "hex": "#bf4520"
         },
         {
-          "name": "柔灰藍",
-          "hex": "#3d4f72"
+          "name": "連線藍",
+          "hex": "#2e5aa8"
         }
       ],
       "cssVars": {
@@ -2009,7 +2009,7 @@
         "sequence": "thumbs/motion-sequence.png"
       },
       "profilePath": "profiles/motion.json",
-      "prompt": "請使用「動態流動演示（Motion）（Animated Flow & Sequence Playback）」風格繪製這張圖表：\n- 靈感與氣質：逐步引導式動畫流程與時序圖\n- 色票：藍圖紙 #f4f7fb / 純白 #ffffff / 藏青墨 #1a2744 / 流光藍 #1b4f9c / 柔灰藍 #3d4f72\n- 視覺工藝：純 CSS 路徑流動與階段揭示動畫，支援播放/暫停與 prefers-reduced-motion 無障礙回退。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+      "prompt": "請使用「動態流動演示（Motion）（Animated Flow & Sequence Playback）」風格繪製這張圖表：\n- 靈感與氣質：逐步引導式動畫流程與時序圖\n- 色票：淺灰紙 #f5f5f5 / 純白 #ffffff / 石板墨 #2d3142 / 流動橘 #bf4520 / 連線藍 #2e5aa8\n- 視覺工藝：純 CSS 路徑流動與階段揭示動畫，支援播放/暫停與 prefers-reduced-motion 無障礙回退。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
     {
       "id": "sketchy",
@@ -2027,24 +2027,24 @@
       "bestFor": "腦力激盪提案、早期架構討論、輕鬆教學文章",
       "swatches": [
         {
-          "name": "白板紙",
-          "hex": "#faf9f5"
+          "name": "白板灰",
+          "hex": "#f5f5f5"
         },
         {
           "name": "純白",
           "hex": "#ffffff"
         },
         {
-          "name": "簽字黑",
-          "hex": "#232323"
+          "name": "石板墨",
+          "hex": "#2d3142"
         },
         {
-          "name": "紅筆",
-          "hex": "#c0392b"
+          "name": "橘紅筆",
+          "hex": "#bf4520"
         },
         {
           "name": "藍筆",
-          "hex": "#2563eb"
+          "hex": "#2e5aa8"
         }
       ],
       "cssVars": {
@@ -2069,7 +2069,7 @@
         "sequence": "thumbs/sketchy-sequence.png"
       },
       "profilePath": "profiles/sketchy.json",
-      "prompt": "請使用「手繪白板風（Sketchy）（Hand-Drawn Whiteboard Filter）」風格繪製這張圖表：\n- 靈感與氣質：Excalidraw / 團隊白板草圖手感\n- 色票：白板紙 #faf9f5 / 純白 #ffffff / 簽字黑 #232323 / 紅筆 #c0392b / 藍筆 #2563eb\n- 視覺工藝：透過 SVG feTurbulence + feDisplacementMap 產生手繪線條筆觸，保留清晰文字不被扭曲。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+      "prompt": "請使用「手繪白板風（Sketchy）（Hand-Drawn Whiteboard Filter）」風格繪製這張圖表：\n- 靈感與氣質：Excalidraw / 團隊白板草圖手感\n- 色票：白板灰 #f5f5f5 / 純白 #ffffff / 石板墨 #2d3142 / 橘紅筆 #bf4520 / 藍筆 #2e5aa8\n- 視覺工藝：透過 SVG feTurbulence + feDisplacementMap 產生手繪線條筆觸，保留清晰文字不被扭曲。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
     {
       "id": "terminal",
@@ -2084,28 +2084,28 @@
         "極簡"
       ],
       "inspiration": "現代 CLI / TUI 終端機視窗介面",
-      "summary": "深墨終端機視窗框架搭配等寬字體與霓虹青綠語法配色，與 CLI 開發工具氣質天然契合。",
+      "summary": "深墨終端機視窗框架搭配等寬字體與單一亮橘強調色，與 CLI 開發工具氣質天然契合。",
       "bestFor": "CLI 工具 README、終端機開發者社群分享",
       "swatches": [
         {
           "name": "終端黑",
-          "hex": "#0d1117"
+          "hex": "#141414"
         },
         {
-          "name": "視窗灰",
-          "hex": "#161b22"
+          "name": "標題列灰",
+          "hex": "#1b1b1b"
         },
         {
           "name": "亮白字",
-          "hex": "#e6edf3"
+          "hex": "#f5f5f5"
         },
         {
-          "name": "終端綠",
-          "hex": "#3fb950"
+          "name": "亮橘",
+          "hex": "#ff5a36"
         },
         {
-          "name": "指令青",
-          "hex": "#58a6ff"
+          "name": "訊號灰",
+          "hex": "#9a9a9a"
         }
       ],
       "cssVars": {
@@ -2135,7 +2135,7 @@
         "sequence": "thumbs/terminal-sequence.png"
       },
       "profilePath": "profiles/terminal.json",
-      "prompt": "請使用「終端機 ASCII 面板（CLI Terminal / TUI Box Drawing）」風格繪製這張圖表：\n- 靈感與氣質：現代 CLI / TUI 終端機視窗介面\n- 色票：終端黑 #0d1117 / 視窗灰 #161b22 / 亮白字 #e6edf3 / 終端綠 #3fb950 / 指令青 #58a6ff\n- 視覺工藝：macOS/Linux 終端機視窗外框、深墨底 #0d1117、全等寬字體與終端綠 #3fb950／指令青 #58a6ff 強調色。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+      "prompt": "請使用「終端機 ASCII 面板（CLI Terminal / TUI Box Drawing）」風格繪製這張圖表：\n- 靈感與氣質：現代 CLI / TUI 終端機視窗介面\n- 色票：終端黑 #141414 / 標題列灰 #1b1b1b / 亮白字 #f5f5f5 / 亮橘 #ff5a36 / 訊號灰 #9a9a9a\n- 視覺工藝：macOS/Linux 終端機視窗外框、深墨底 #141414、全等寬字體與單一亮橘 #ff5a36 強調色。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
     {
       "id": "full-dotted",
@@ -2154,23 +2154,23 @@
       "swatches": [
         {
           "name": "點陣底",
-          "hex": "#f4f6f9"
+          "hex": "#f5f5f5"
         },
         {
           "name": "卡片白",
           "hex": "#ffffff"
         },
         {
-          "name": "深藍墨",
-          "hex": "#1a2744"
+          "name": "石板墨",
+          "hex": "#2d3142"
         },
         {
-          "name": "藍圖藍",
-          "hex": "#1b4f9c"
+          "name": "磚橘",
+          "hex": "#bf4520"
         },
         {
-          "name": "點陣灰",
-          "hex": "#94a3b8"
+          "name": "連線藍",
+          "hex": "#2e5aa8"
         }
       ],
       "cssVars": {
@@ -2199,7 +2199,7 @@
         "sequence": "thumbs/full-dotted-sequence.png"
       },
       "profilePath": "profiles/full-dotted.json",
-      "prompt": "請使用「滿版點陣工作紙（Full-Bleed Dot-Grid Notebook）」風格繪製這張圖表：\n- 靈感與氣質：滿版點陣工程筆記本 × 懸浮卡片排版\n- 色票：點陣底 #f4f6f9 / 卡片白 #ffffff / 深藍墨 #1a2744 / 藍圖藍 #1b4f9c / 點陣灰 #94a3b8\n- 視覺工藝：滿版 CSS 點陣格線背景承載懸浮白框圖表卡片，保留清晰留白與列印相容性。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+      "prompt": "請使用「滿版點陣工作紙（Full-Bleed Dot-Grid Notebook）」風格繪製這張圖表：\n- 靈感與氣質：滿版點陣工程筆記本 × 懸浮卡片排版\n- 色票：點陣底 #f5f5f5 / 卡片白 #ffffff / 石板墨 #2d3142 / 磚橘 #bf4520 / 連線藍 #2e5aa8\n- 視覺工藝：滿版 CSS 點陣格線背景承載懸浮白框圖表卡片，保留清晰留白與列印相容性。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     }
   ]
 }
