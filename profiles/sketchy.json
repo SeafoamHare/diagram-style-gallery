@@ -12,24 +12,24 @@
   ],
   "swatches": [
     {
-      "name": "白板紙",
-      "hex": "#faf9f5"
+      "name": "白板灰",
+      "hex": "#f5f5f5"
     },
     {
       "name": "純白",
       "hex": "#ffffff"
     },
     {
-      "name": "簽字黑",
-      "hex": "#232323"
+      "name": "石板墨",
+      "hex": "#2d3142"
     },
     {
-      "name": "紅筆",
-      "hex": "#c0392b"
+      "name": "橘紅筆",
+      "hex": "#bf4520"
     },
     {
       "name": "藍筆",
-      "hex": "#2563eb"
+      "hex": "#2e5aa8"
     }
   ],
   "cssVars": {
@@ -39,5 +39,5 @@
     "--color-accent": "#bf4520"
   },
   "spec": "透過 SVG feTurbulence + feDisplacementMap 產生手繪線條筆觸，保留清晰文字不被扭曲。",
-  "prompt": "請使用「手繪白板風（Sketchy）（Hand-Drawn Whiteboard Filter）」風格繪製這張圖表：\n- 靈感與氣質：Excalidraw / 團隊白板草圖手感\n- 色票：白板紙 #faf9f5 / 純白 #ffffff / 簽字黑 #232323 / 紅筆 #c0392b / 藍筆 #2563eb\n- 視覺工藝：透過 SVG feTurbulence + feDisplacementMap 產生手繪線條筆觸，保留清晰文字不被扭曲。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+  "prompt": "請使用「手繪白板風（Sketchy）（Hand-Drawn Whiteboard Filter）」風格繪製這張圖表：\n- 靈感與氣質：Excalidraw / 團隊白板草圖手感\n- 色票：白板灰 #f5f5f5 / 純白 #ffffff / 石板墨 #2d3142 / 橘紅筆 #bf4520 / 藍筆 #2e5aa8\n- 視覺工藝：透過 SVG feTurbulence + feDisplacementMap 產生手繪線條筆觸，保留清晰文字不被扭曲。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
 }

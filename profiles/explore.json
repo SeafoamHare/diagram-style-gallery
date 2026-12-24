@@ -12,24 +12,24 @@
   ],
   "swatches": [
     {
-      "name": "藍圖紙",
-      "hex": "#f4f7fb"
+      "name": "淺灰紙",
+      "hex": "#f5f5f5"
     },
     {
       "name": "純白",
       "hex": "#ffffff"
     },
     {
-      "name": "藏青墨",
-      "hex": "#1a2744"
+      "name": "石板墨",
+      "hex": "#2d3142"
     },
     {
-      "name": "互動藍",
-      "hex": "#1b4f9c"
+      "name": "磚橘",
+      "hex": "#bf4520"
     },
     {
-      "name": "柔灰藍",
-      "hex": "#3d4f72"
+      "name": "連線藍",
+      "hex": "#2e5aa8"
     }
   ],
   "cssVars": {
@@ -43,5 +43,5 @@
     "--color-link": "#2e5aa8"
   },
   "spec": "在靜態 SVG 上內嵌輕量原生 JS 點擊檢視器，支援點選節點展開詳細說明與高亮相連路徑。",
-  "prompt": "請使用「互動點擊展開（Explore）（Interactive Click-to-Inspect Architecture）」風格繪製這張圖表：\n- 靈感與氣質：互動式技術導覽文件（內建零依賴點擊檢視面板）\n- 色票：藍圖紙 #f4f7fb / 純白 #ffffff / 藏青墨 #1a2744 / 互動藍 #1b4f9c / 柔灰藍 #3d4f72\n- 視覺工藝：在靜態 SVG 上內嵌輕量原生 JS 點擊檢視器，支援點選節點展開詳細說明與高亮相連路徑。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+  "prompt": "請使用「互動點擊展開（Explore）（Interactive Click-to-Inspect Architecture）」風格繪製這張圖表：\n- 靈感與氣質：互動式技術導覽文件（內建零依賴點擊檢視面板）\n- 色票：淺灰紙 #f5f5f5 / 純白 #ffffff / 石板墨 #2d3142 / 磚橘 #bf4520 / 連線藍 #2e5aa8\n- 視覺工藝：在靜態 SVG 上內嵌輕量原生 JS 點擊檢視器，支援點選節點展開詳細說明與高亮相連路徑。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
 }

@@ -303,8 +303,19 @@
 
   function cloneRecipe(r) { return JSON.parse(JSON.stringify(r)); }
 
+  // Undo/redo also restores which saved style is being edited, so saving never targets the wrong one.
+  function snapshot() {
+    return { recipe: cloneRecipe(cState.recipe), editingCustomId: cState.editingCustomId };
+  }
+
+  function restoreSnapshot(snap) {
+    cState.recipe = snap.recipe;
+    cState.editingCustomId = snap.editingCustomId;
+    renderComposer();
+  }
+
   function pushHistory() {
-    cState.history.push(cloneRecipe(cState.recipe));
+    cState.history.push(snapshot());
     if (cState.history.length > 40) cState.history.shift();
     cState.future = [];
   }
@@ -467,34 +478,14 @@
   }
 
   /* ---- Custom Styles Persistence ---- */
-  function loadCustomStyles() {
-    try {
-      const raw = localStorage.getItem(STORAGE_CUSTOM);
-      return raw ? JSON.parse(raw) : [];
-    } catch { return []; }
-  }
-
-  function saveCustomStyles(arr) {
-    try { localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(arr)); } catch {}
-  }
-
-  function saveCurrentAsCustom() {
-    const r = cState.recipe;
-    const list = loadCustomStyles();
-    const defaultName = cState.editingCustomId
-      ? (list.find((x) => x.id === cState.editingCustomId)?.name || `我的材質組合 #${list.length + 1}`)
-      : `我的材質組合 #${list.length + 1}`;
-    const name = window.prompt("為這套自訂材質風格命名：", defaultName);
-    if (!name || !name.trim()) return;
-    const cleanName = name.trim();
-    const id = cState.editingCustomId || `custom-${Date.now().toString(36)}`;
-    const dark = E.isDarkHex(r.wallColor);
-    const entry = {
+  function buildCustomEntry(id, name, recipe, savedAt) {
+    const r = cloneRecipe(recipe);
+    return {
       id,
-      name: cleanName,
+      name,
       enName: "Custom Studio Recipe",
       category: "custom-user",
-      mode: dark ? "dark" : "light",
+      mode: E.isDarkHex(r.wallColor) ? "dark" : "light",
       featured: false,
       isUserCustom: true,
       tags: [
@@ -516,24 +507,66 @@
         { name: "遠端", hex: r.linkColor },
       ],
       diagrams: ["architecture", "flowchart", "sequence"],
-      recipe: cloneRecipe(r),
-      prompt: E.buildPromptFromRecipe(r, cleanName),
-      savedAt: new Date().toISOString(),
+      recipe: r,
+      prompt: E.buildPromptFromRecipe(r, name),
+      savedAt,
     };
-    const idx = list.findIndex((x) => x.id === id);
-    if (idx >= 0) list[idx] = entry;
-    else list.unshift(entry);
-    saveCustomStyles(list);
+  }
+
+  // Rebuild every entry from its name and validated recipe, so nothing stored is trusted as markup.
+  function loadCustomStyles() {
+    let stored;
+    try { stored = JSON.parse(localStorage.getItem(STORAGE_CUSTOM)); } catch { return []; }
+    if (!Array.isArray(stored)) return [];
+    return stored
+      .filter((x) => x && /^custom-[\w-]+$/.test(x.id) && x.recipe && typeof x.recipe === "object")
+      .map((x) => buildCustomEntry(
+        x.id,
+        String(x.name),
+        E.sanitizeRecipe(x.recipe, PRESET_RECIPES["concrete-fluted"]).recipe,
+        x.savedAt,
+      ));
+  }
+
+  // Returns false when the browser refuses to store (quota exceeded, storage disabled).
+  function saveCustomStyles(arr) {
+    try {
+      localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(arr));
+      return true;
+    } catch { return false; }
+  }
+
+  function saveCurrentAsCustom() {
+    const list = loadCustomStyles();
+    const editing = list.find((x) => x.id === cState.editingCustomId);
+    const name = window.prompt(
+      editing
+        ? `為這套自訂材質風格命名（沿用「${editing.name}」會更新原本那套，改名則另存成新的一套）：`
+        : "為這套自訂材質風格命名：",
+      editing ? editing.name : `我的材質組合 #${list.length + 1}`,
+    );
+    if (!name || !name.trim()) return;
+    const cleanName = name.trim();
+    const isUpdate = Boolean(editing) && cleanName === editing.name;
+    const id = isUpdate ? editing.id : `custom-${Date.now().toString(36)}`;
+    const entry = buildCustomEntry(id, cleanName, cState.recipe, new Date().toISOString());
+    const next = isUpdate ? list.map((x) => (x.id === id ? entry : x)) : [entry, ...list];
+    if (!saveCustomStyles(next)) {
+      window.GalleryApp && window.GalleryApp.showToast("儲存失敗：瀏覽器空間不足或已停用儲存，請先用「複製 JSON」備份");
+      return;
+    }
     cState.editingCustomId = id;
     if (window.GalleryApp) {
       window.GalleryApp.refreshCustomStyles();
-      window.GalleryApp.showToast(`已儲存「${cleanName}」到展示站「我的自訂」✓`);
+      window.GalleryApp.showToast(isUpdate ? `已更新「${cleanName}」✓` : `已儲存「${cleanName}」到展示站「我的自訂」✓`);
     }
   }
 
   function deleteCustomStyle(id) {
-    const list = loadCustomStyles().filter((x) => x.id !== id);
-    saveCustomStyles(list);
+    if (!saveCustomStyles(loadCustomStyles().filter((x) => x.id !== id))) {
+      window.GalleryApp && window.GalleryApp.showToast("刪除失敗：瀏覽器已停用儲存");
+      return;
+    }
     if (cState.editingCustomId === id) cState.editingCustomId = null;
     if (window.GalleryApp) {
       window.GalleryApp.refreshCustomStyles();
@@ -602,7 +635,7 @@
       <style>.comp-preview-frame ${hbar.css}</style>
       <div class="comp-preview-frame">
         ${hbar.html}
-        <p class="comp-eyebrow" style="color:${r.mutedColor}">${meta.eyebrow} · ${(r.eyebrowTag || "CUSTOM STUDIO").toUpperCase()}</p>
+        <p class="comp-eyebrow" style="color:${r.mutedColor}">${meta.eyebrow} · ${E.escapeHtml((r.eyebrowTag || "CUSTOM STUDIO").toUpperCase())}</p>
         <h2 class="comp-h1" style="font-family:${hFont};font-weight:${hWeight};color:${r.inkColor}">${meta.title}</h2>
         <div class="comp-svg-box" style="border:1px solid ${borderCol}">
           ${E.renderDiagramSVG(cState.diagram, r, "live")}
@@ -662,7 +695,7 @@
   function swatchStrip(list, currentHex, attrName, customPickerId) {
     const chips = list.map((c) => {
       const sel = currentHex.toLowerCase() === c.hex.toLowerCase() ? "selected" : "";
-      return `<button class="c-swatch ${sel}" style="background:${c.hex}" title="${c.name} ${c.hex}" data-set-${attrName}="${c.hex}"></button>`;
+      return `<button class="c-swatch ${sel}" style="background:${c.hex}" title="${c.name} ${c.hex}" data-swatch-field="${attrName}" data-swatch-val="${c.hex}"></button>`;
     }).join("");
     return `
       <div class="c-swatch-row">
@@ -910,15 +943,13 @@
     document.getElementById("btnCompShuffle").onclick = shuffleUnlocked;
     document.getElementById("btnCompUndo").onclick = () => {
       if (!cState.history.length) return;
-      cState.future.push(cloneRecipe(cState.recipe));
-      cState.recipe = cState.history.pop();
-      renderComposer();
+      cState.future.push(snapshot());
+      restoreSnapshot(cState.history.pop());
     };
     document.getElementById("btnCompRedo").onclick = () => {
       if (!cState.future.length) return;
-      cState.history.push(cloneRecipe(cState.recipe));
-      cState.recipe = cState.future.pop();
-      renderComposer();
+      cState.history.push(snapshot());
+      restoreSnapshot(cState.future.pop());
     };
 
     // Export / Save Buttons
@@ -938,8 +969,14 @@
       try {
         const parsed = JSON.parse(raw);
         if (!parsed.wallColor || !parsed.inkColor) throw new Error("missing fields");
+        const { recipe, invalid } = E.sanitizeRecipe(parsed, cState.recipe);
+        if (invalid.length) {
+          window.GalleryApp && window.GalleryApp.showToast(`未匯入，JSON 欄位值無效：${invalid.join("、")}`);
+          return;
+        }
         pushHistory();
-        cState.recipe = { ...cState.recipe, ...parsed };
+        cState.recipe = recipe;
+        cState.editingCustomId = null;
         renderComposer();
         window.GalleryApp && window.GalleryApp.showToast("已成功匯入配方 JSON ✓");
       } catch {
@@ -1018,21 +1055,16 @@
         return;
       }
 
-      // Curated Swatches (data-set-<field>)
-      const sw = e.target.closest(".c-swatch");
+      // Curated Swatches. The field name lives in the attribute value because HTML lowercases attribute names.
+      const sw = e.target.closest("[data-swatch-field]");
       if (sw) {
-        for (const [k, v] of Object.entries(sw.dataset)) {
-          if (k.startsWith("set")) {
-            const prop = k.slice(3, 4).toLowerCase() + k.slice(4);
-            if (prop === "wallColor") smartSetWallColor(v);
-            else if (prop === "nodeSurface") {
-              const sec = E.isDarkHex(v) ? E.blendHex(v, "#000000", 0.16) : E.blendHex(v, cState.recipe.wallColor, 0.25);
-              mutateRecipe({ nodeSurface: v, nodeSecondary: sec });
-            } else {
-              mutateRecipe({ [prop]: v });
-            }
-            return;
-          }
+        const { swatchField: prop, swatchVal: v } = sw.dataset;
+        if (prop === "wallColor") smartSetWallColor(v);
+        else if (prop === "nodeSurface") {
+          const sec = E.isDarkHex(v) ? E.blendHex(v, "#000000", 0.16) : E.blendHex(v, cState.recipe.wallColor, 0.25);
+          mutateRecipe({ nodeSurface: v, nodeSecondary: sec });
+        } else {
+          mutateRecipe({ [prop]: v });
         }
       }
     });
@@ -1102,7 +1134,7 @@
       <style>.comp-preview-frame ${hbar.css}</style>
       <div class="comp-preview-frame">
         ${hbar.html}
-        <p class="comp-eyebrow" style="color:${r.mutedColor}">${meta.eyebrow} · ${(r.eyebrowTag || "CUSTOM STUDIO").toUpperCase()}</p>
+        <p class="comp-eyebrow" style="color:${r.mutedColor}">${meta.eyebrow} · ${E.escapeHtml((r.eyebrowTag || "CUSTOM STUDIO").toUpperCase())}</p>
         <h2 class="comp-h1" style="font-family:${hFont};font-weight:${hWeight};color:${r.inkColor}">${meta.title}</h2>
         <div class="comp-svg-box" style="border:1px solid ${borderCol}">
           ${E.renderDiagramSVG(cState.diagram, r, "live")}
