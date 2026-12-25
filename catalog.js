@@ -144,6 +144,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「長虹玻璃 × 藝廊掛畫（Fluted Glass & Gallery Frames）」風格繪製這張圖表：\n- 靈感與氣質：台日極簡清水模住宅 × 美術館無框掛畫\n- 色票：清水模 #dad9d4 / 藝廊白 #faf9f5 / 長虹玻 #e4e6e5 / 胡桃褐 #85421a / 板岩藍 #27475e\n- 視覺工藝：底牆為純清水模 #dad9d4 配 192×120 模板分割縫與六孔 P-cone；分區隔間使用垂直條紋長虹玻璃與上下黑鋁軌道；節點皆採不透明霧白／淺石灰實體面、底部 1.8px 厚度收邊與微浮雕離牆陰影；主焦點採胡桃褐 #85421a 框與 4px 雙線美術館內襯。\n- 節點：200×72px、圓角 0px（一般服務：#faf9f5, #1c1d1f 1px）。全圖只有一個主焦點 200×96px：#faf4ea, #85421a 1.2px。\n- 連線：#27475e 1.2px、#404347 1px 虛線 4,3、#85421a 1.4px、#404347 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 500；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/concrete-fluted.html",
    "en": {
+    "page": "en/styles/concrete-fluted.html",
     "inspiration": "Minimalist concrete homes × frameless museum hanging",
     "summary": "Form-tie concrete wall with 7px vertical fluted glass and matte-black rails. Every box hangs off the wall like a gallery piece; the core node gets a double-line mat.",
     "bestFor": "Architecture design docs, design-system showcases, polished technical decks",
@@ -220,6 +221,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「茶色玻璃 × 暖橡木家具（Bronze Tea Glass & Oak Furniture）」風格繪製這張圖表：\n- 靈感與氣質：京都建築旅宿 × 煙燻茶玻與實木層板\n- 色票：清水模 #dbd9d4 / 茶玻 #cdc5b9 / 暖灰泥 #f9f7f2 / 深橡木 #7b3d16 / 氧化青 #2c4c48\n- 視覺工藝：純清水模 #dbd9d4 底牆搭配暖煙燻茶色玻璃隔間與斜向暖光折射；節點採不透明暖灰泥 #f9f7f2 與淡橡木核心面 #f6ecdc，底部附 1.8px 實木收邊條 #9c6d42 與柔和離牆陰影。\n- 節點：200×72px、圓角 0px（一般服務：#f9f7f2, #1e1c1a 1px）。全圖只有一個主焦點 200×96px：#f6ecdc, #7b3d16 1.2px。\n- 連線：#2c4c48 1.2px、#423e39 1px 虛線 4,3、#7b3d16 1.4px、#423e39 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 500；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/concrete-bronze.html",
    "en": {
+    "page": "en/styles/concrete-bronze.html",
     "inspiration": "Kyoto design inns × smoked tea glass and oak shelving",
     "summary": "Plain concrete with warm smoked-tea glass partitions. Nodes are warm plaster on a 1.8px solid-oak edge: calm, warm and clearly layered.",
     "bestFor": "Product architecture proposals, comfortable long reads, portfolios",
@@ -297,6 +299,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「霧面玉砂玻璃 × 無印白灰（Acid-Etched Frosted Glass & Matte Objects）」風格繪製這張圖表：\n- 靈感與氣質：無印極簡建築 × 柔霧玉砂玻璃隔屏\n- 色票：清水模 #d9d8d4 / 玉砂霧 #ecebe8 / 純霧白 #ffffff / 磚陶紅 #8d3c1f / 北歐藍 #24495e\n- 視覺工藝：純清水模 #d9d8d4 底牆搭配柔霧乳白玉砂玻璃隔間與白光頂邊；節點皆為霧白 #ffffff／淺灰白不透明實體＋微浮雕陰影；核心焦點採低飽和磚陶紅 #8d3c1f 雙線畫框。\n- 節點：200×72px、圓角 0px（一般服務：#ffffff, #1b1c1e 1px）。全圖只有一個主焦點 200×96px：#f9f5f0, #8d3c1f 1.2px。\n- 連線：#24495e 1.2px、#424448 1px 虛線 4,3、#8d3c1f 1.4px、#424448 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 500；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/concrete-frosted.html",
    "en": {
+    "page": "en/styles/concrete-frosted.html",
     "inspiration": "Quiet Japanese minimalism × acid-etched screens",
     "summary": "Milky etched glass softens the concrete behind it, with matte white and pale grey objects and a low-saturation brick focal colour.",
     "bestFor": "Clean modern technical docs, minimal product explainers, white papers",
@@ -374,6 +377,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「超白清玻璃 × 黑鐵石材（Ultra-Clear Low-Iron Glass & Black Steel）」風格繪製這張圖表：\n- 靈感與氣質：極簡點支式玻璃幕牆 × 黑鐵礦物石材量體\n- 色票：冷灰模 #dadbd9 / 清玻青 #dce4e3 / 礦物白 #f9fafa / 氧化青 #185861 / 鋼鐵藍 #224668\n- 視覺工藝：冷灰清水模 #dadbd9 底牆搭配高透低鐵清玻與四角點支式不鏽鋼圓釘；節點採礦物冷白 #f9fafa 與霧黑鐵細框，核心焦點採氧化青鋼 #185861 雙線框。\n- 節點：200×72px、圓角 0px（一般服務：#f9fafa, #181b1d 1px）。全圖只有一個主焦點 200×96px：#f1f7f7, #185861 1.2px。\n- 連線：#224668 1.2px、#3d4448 1px 虛線 4,3、#185861 1.4px、#3d4448 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 500；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/concrete-clear.html",
    "en": {
+    "page": "en/styles/concrete-clear.html",
     "inspiration": "Point-fixed glass façades × blackened steel and stone",
     "summary": "Low-iron clear glass lets the tie-hole concrete show through, pinned at four corners with stainless fixings, plus cool stone and hairline black steel.",
     "bestFor": "Engineering blueprints, cloud security architecture, minimal tech showcases",
@@ -451,6 +455,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「清水模 × 光・玻・木極簡總合（Concrete Atelier · Light, Glass & Timber）」風格繪製這張圖表：\n- 靈感與氣質：極簡建築工作室（安藤光影 × 低鐵玻璃 × 檜木）\n- 色票：畫廊灰 #dad8d2 / 淡檜木 #f5ebd9 / 橡木褐 #804218 / 玻璃青 #1e545e / 炭黑 #1a1c1c\n- 視覺工藝：清水模 #dad8d2 基底疊加斜射晨光漸層；分區為低鐵微青磨砂玻璃；核心節點採淡檜木直紋與左側 4.5px 實木收邊 #8b4b1e；搭配 3×4px 建築日照陰影。\n- 節點：200×72px、圓角 1px（一般服務：#f3f2ee, #1a1c1c 1px）。全圖只有一個主焦點 200×96px：紋理填色, #804218 1.2px。\n- 連線：#1e545e 1.2px、#3e4143 1px 虛線 4,3、#804218 1.4px、#3e4143 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 500；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/concrete-atelier.html",
    "en": {
+    "page": "en/styles/concrete-atelier.html",
     "inspiration": "A minimalist studio: Ando light × low-iron glass × hinoki",
     "summary": "Tie-hole concrete, slanted morning light, frosted zones and a hinoki-grain core in one piece. The richest sense of space in the set.",
     "bestFor": "Flagship system overviews, keynote visuals, brand engineering stories",
@@ -528,6 +533,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「暗室天光清水模（Nocturnal Concrete · Gallery Skylight）」風格繪製這張圖表：\n- 靈感與氣質：Peter Zumthor 瓦爾斯溫泉 × 深夜混凝土藝廊\n- 色票：玄武黑 #1b1d1f / 暗石面 #24272a / 石灰白 #eeede9 / 暖木金 #e2a45c / 月光青 #7ac0cc\n- 視覺工藝：深玄武岩清水模 #1b1d1f 與凹陷暗孔 P-cone；一束斜向藝廊暖光掃過牆面；分區採煙燻玻璃與頂邊微光；核心採背光琥珀木 #e2a45c 與左側實木光條，遠端 API 為月光青 #7ac0cc。\n- 節點：200×72px、圓角 0px（一般服務：#24272a, #eeede9 1px）。全圖只有一個主焦點 200×96px：rgba(226,164,92,0.13), #e2a45c 1.2px。\n- 連線：#7ac0cc 1.2px、#b6b9be 1px 虛線 4,3、#e2a45c 1.4px、#b6b9be 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 500；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/concrete-shadow.html",
    "en": {
+    "page": "en/styles/concrete-shadow.html",
     "inspiration": "Zumthor's Therme Vals × a concrete gallery at night",
     "summary": "Dark basalt concrete lit by one slanted beam of warm gallery light, with smoked glass, a back-lit amber-wood core and moonlit teal for remote links.",
     "bestFor": "Dark-mode docs, dim-room presentations, developer dashboards",
@@ -603,6 +609,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「清水模 × 晨光切面（Concrete · Skylight & Hard Shadow）」風格繪製這張圖表：\n- 靈感與氣質：安藤忠雄《光之教堂》斜射天光與硬邊建築陰影\n- 色票：清水模 #d9d8d3 / 受光面 #f0efeb / 暖天光 #fff9e8 / 古銅褐 #7c3c0a / 影岩藍 #24435e\n- 視覺工藝：素面清水模 #d9d8d3 搭配兩道斜射暖天光柱與右下微陰影；節點投射 4×5px 硬邊日照陰影；古銅褐 #7c3c0a 與影岩藍 #24435e 強調核心與遠端路徑。\n- 節點：200×72px、圓角 0px（一般服務：#f0efeb, #18191b 1px）。全圖只有一個主焦點 200×96px：rgba(124,60,10,0.08), #7c3c0a 1.2px。\n- 連線：#24435e 1.2px、#3d4045 1px 虛線 4,3、#7c3c0a 1.4px、#3d4045 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 500；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/concrete-light.html",
    "en": {
+    "page": "en/styles/concrete-light.html",
     "inspiration": "Tadao Ando's Church of the Light: slanted sun, hard shadows",
     "summary": "Two 35° beams of warm morning light cut across plain concrete, boxes drop crisp 4×5px sun shadows, and the header carries a slit of light.",
     "bestFor": "System diagrams that need depth and structure",
@@ -676,6 +683,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「清水模 × 清玻璃幕牆（Concrete · Low-Iron Frosted Curtain）」風格繪製這張圖表：\n- 靈感與氣質：21_21 Design Sight 銀灰混凝土與低鐵玻璃幕牆\n- 色票：銀灰模 #d6dbdc / 冰玻璃 #f2f8f8 / 玻璃青 #175961 / 冷鋼藍 #21486b / 墨青 #172226\n- 視覺工藝：冷銀灰清水模 #d6dbdc 配低鐵微青磨砂玻璃分區、45° 反光條紋與 1px 白色高光頂邊；核心路徑採玻璃青 #175961。\n- 節點：200×72px、圓角 2px（一般服務：#f2f8f8, #172226 1px）。全圖只有一個主焦點 200×96px：rgba(23,89,97,0.08), #175961 1.2px。\n- 連線：#21486b 1.2px、#3a4b52 1px 虛線 4,3、#175961 1.4px、#3a4b52 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 500；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/concrete-glass.html",
    "en": {
+    "page": "en/styles/concrete-glass.html",
     "inspiration": "21_21 Design Sight: silver concrete and low-iron curtain wall",
     "summary": "Cool silver concrete with icy low-iron frosted partitions, 45° reflections and a soft glass relief shadow. Clear and calm.",
     "bestFor": "Cloud architecture, security boundaries, modern SaaS diagrams",
@@ -749,6 +757,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「清水模 × 檜木格柵（Concrete · Hinoki Timber & Louvers）」風格繪製這張圖表：\n- 靈感與氣質：隈研吾日式木格柵 × 住宅清水模\n- 色票：暖灰模 #ddd9d0 / 淡檜木 #f4e8d4 / 杉木褐 #7e4016 / 苔岩綠 #2b4b41 / 墨炭 #201d19\n- 視覺工藝：暖灰清水模 #ddd9d0 搭配左右邊緣垂直木格柵與頁首格柵條；核心節點使用淡檜木直紋 #f4e8d4 與左側 4.5px 杉木實木條 #8b4b1e。\n- 節點：200×72px、圓角 0px（一般服務：#f2efe8, #201d19 1px）。全圖只有一個主焦點 200×96px：紋理填色, #7e4016 1.2px。\n- 連線：#2b4b41 1.2px、#46413a 1px 虛線 4,3、#7e4016 1.4px、#46413a 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 500；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/concrete-wood.html",
    "en": {
+    "page": "en/styles/concrete-wood.html",
     "inspiration": "Kengo Kuma's timber louvres × concrete houses",
     "summary": "Fine hinoki louvres line both sides and the header; the core decision node warms things up with pale straight grain and a dark cedar edge.",
     "bestFor": "Human-centred projects, Japanese-style decks, friendly guided tours",
@@ -824,6 +833,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「杉板紋板模清水模（Board-Formed Cedar Concrete & Black Steel）」風格繪製這張圖表：\n- 靈感與氣質：傳統杉板紋板模清水混凝土 × 霧黑鐵件與胡桃木\n- 色票：杉板灰 #dbd8d1 / 灰泥白 #f2f0ea / 深胡桃 #6d3a1c / 黑鋼藍 #284b63 / 霧黑鐵 #1d1c1a\n- 視覺工藝：水平 36px 交替灰階杉板板模紋路底牆 #dbd8d1，配霧黑鐵件 1.2px 線框、深胡桃木 #6d3a1c 收邊與 2×3px 俐落陰影。\n- 節點：200×72px、圓角 0px（一般服務：#f2f0ea, #1d1c1a 1.2px）。全圖只有一個主焦點 200×96px：rgba(109,58,28,0.08), #6d3a1c 1.2px。\n- 連線：#284b63 1.2px、#43403b 1.2px 虛線 4,3、#6d3a1c 1.4px、#43403b 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 500；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/concrete-cedar.html",
    "en": {
+    "page": "en/styles/concrete-cedar.html",
     "inspiration": "Board-formed concrete × black steel and walnut",
     "summary": "The grain of rough-sawn cedar boards printed straight into the concrete, framed by matte-black steel with dark walnut trim.",
     "bestFor": "Low-level architecture and infrastructure where craft and weight matter",
@@ -896,6 +906,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「原版純清水模（Pure Exposed Concrete · Baseline）」風格繪製這張圖表：\n- 靈感與氣質：安藤忠雄純素面清水混凝土 × 耐候鋼鏽紅\n- 色票：清水模 #dfdeda / 灰白石 #eae9e5 / 耐候鏽 #9e3b20 / 冷鋼藍 #2a435c / 深炭 #1c1d1f\n- 視覺工藝：素面清水模 #dfdeda 搭配 192×120 模板分割縫與六孔 P-cone，純直角 rx=0，耐候鋼紅鏽 #9e3b20 與冷鋼藍 #2a435c 區分核心與遠端 API。\n- 節點：200×72px、圓角 0px（一般服務：#eae9e5, #1c1d1f 1px）。全圖只有一個主焦點 200×96px：rgba(158,59,32,0.08), #9e3b20 1.4px。\n- 連線：#2a435c 1.4px、#44464a 1px 虛線 4,3、#9e3b20 1.4px、#44464a 1.4px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 500；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/concrete.html",
    "en": {
+    "page": "en/styles/concrete.html",
     "inspiration": "Tadao Ando's bare concrete × weathering-steel red",
     "summary": "The plainest tie-hole concrete baseline: square corners, no ornament, and weathering-steel rust to pick out the core path.",
     "bestFor": "Very restrained technical docs; the reference for the concrete series",
@@ -973,6 +984,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「工程藍圖（淺）（Blueprint · Light Preset）」風格繪製這張圖表：\n- 靈感與氣質：傳統建築工程藍圖與系統白皮書\n- 色票：藍圖紙 #f4f7fb / 純白 #ffffff / 藏青墨 #1a2744 / 藍圖藍 #1b4f9c / 石青灰 #3d4f72\n- 視覺工藝：藍圖淡藍紙底 #f4f7fb、藏青主墨 #1a2744、工程藍強調色 #1b4f9c，簡潔圓角與正交連線。\n- 節點：200×72px、圓角 6px（一般服務：#ffffff, #1a2744 1px）。全圖只有一個主焦點 200×96px：rgba(27,79,156,0.08), #1b4f9c 1.2px。\n- 連線：#3d4f72 1px 虛線 4,3、#1b4f9c 1.2px、#1b4f9c 1.4px、#3d4f72 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 400；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/blueprint.html",
    "en": {
+    "page": "en/styles/blueprint.html",
     "inspiration": "Classic engineering blueprints and system white papers",
     "summary": "Pale blue paper and steady navy lines. Highly legible, zero distraction, and the best everyday choice for design docs and READMEs.",
     "bestFor": "System design docs, RFCs, engineering blogs, team collaboration",
@@ -1053,6 +1065,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「工程藍圖（深）（Blueprint · Dark Preset）」風格繪製這張圖表：\n- 靈感與氣質：深海藍圖夜覽模式\n- 色票：深藍圖 #1b2436 / 深藍卡 #243044 / 雪白字 #f4f7fb / 天藍光 #7eb3f0 / 柔藍灰 #b7c3d4\n- 視覺工藝：深海軍藍底 #1b2436、雪白字 #f4f7fb、天藍強調色 #7eb3f0，所有文字維持 WCAG AA 以上對比。\n- 節點：200×72px、圓角 6px（一般服務：#243044, #f4f7fb 1px）。全圖只有一個主焦點 200×96px：rgba(126,179,240,0.10), #7eb3f0 1.2px。\n- 連線：#b7c3d4 1px 虛線 4,3、#7eb3f0 1.2px、#7eb3f0 1.4px、#b7c3d4 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 400；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/blueprint-dark.html",
    "en": {
+    "page": "en/styles/blueprint-dark.html",
     "inspiration": "Reading a deep-sea blueprint at night",
     "summary": "Deep navy canvas with bright sky-blue core lines. Easy on the eyes for long sessions, dark-theme docs and slides.",
     "bestFor": "Dark-mode docs, evening presentations, monitoring runbooks",
@@ -1130,6 +1143,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「編輯部象牙紙（淺）（Default Editorial · Light Preset）」風格繪製這張圖表：\n- 靈感與氣質：經典學術論文與設計評論雜誌\n- 色票：淺灰紙 #f5f5f5 / 純白 #ffffff / 石板墨 #2d3142 / 磚橘 #bf4520 / 鋼藍 #2e5aa8\n- 視覺工藝：淺灰紙 #f5f5f5、襯線大標、石板墨 #2d3142 與磚橘 #bf4520 焦點色，遠端連線用鋼藍 #2e5aa8。\n- 節點：200×72px、圓角 6px（一般服務：#ffffff, #2d3142 1px）。全圖只有一個主焦點 200×96px：rgba(191,69,32,0.08), #bf4520 1.2px。\n- 連線：#2e5aa8 1.2px、#4f5d75 1px 虛線 4,3、#bf4520 1.4px、#4f5d75 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 400；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/default.html",
    "en": {
+    "page": "en/styles/default.html",
     "inspiration": "Academic papers and design criticism magazines",
     "summary": "Pale grey paper with an elegant serif title and a touch of brick orange: the calm of a well-made journal.",
     "bestFor": "Long technical articles, white papers, architecture retrospectives",
@@ -1210,6 +1224,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「編輯部深炭紙（深）（Default Editorial · Dark Preset）」風格繪製這張圖表：\n- 靈感與氣質：深夜書房精裝出版風\n- 色票：石板藍 #2d3142 / 石板卡 #393e53 / 淺灰白 #f5f5f5 / 亮橘 #f08a59 / 天藍 #739fdf\n- 視覺工藝：石板藍底 #2d3142、淺灰白 #f5f5f5、亮橘強調色 #f08a59 與襯線標題。\n- 節點：200×72px、圓角 6px（一般服務：#393e53, #f5f5f5 1px）。全圖只有一個主焦點 200×96px：rgba(240,138,89,0.10), #f08a59 1.2px。\n- 連線：#739fdf 1.2px、#bfc0c0 1px 虛線 4,3、#f08a59 1.4px、#bfc0c0 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 400；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/default-dark.html",
    "en": {
+    "page": "en/styles/default-dark.html",
     "inspiration": "A hardback edition in a late-night study",
     "summary": "Slate-blue ground with a soft white serif title and a warm bright orange accent. Low glare, high quality.",
     "bestFor": "Dark blogs, talk slides",
@@ -1286,6 +1301,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「石墨銅色（淺）（Graphite Copper · Light Preset）」風格繪製這張圖表：\n- 靈感與氣質：精密製圖石墨筆芯與氧化紅銅\n- 色票：暖石墨紙 #f3f1ec / 亮白 #ffffff / 石墨墨 #1c1b19 / 紅銅 #a2572c / 深銅 #8a4a24\n- 視覺工藝：暖石墨紙 #f3f1ec、石墨墨 #1c1b19 與沉穩紅銅 #a2572c 焦點強調。\n- 節點：200×72px、圓角 6px（一般服務：#ffffff, #1c1b19 1px）。全圖只有一個主焦點 200×96px：rgba(162,87,44,0.08), #a2572c 1.2px。\n- 連線：#8a4a24 1.2px、#4f4b44 1px 虛線 4,3、#a2572c 1.4px、#4f4b44 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 400；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/graphite.html",
    "en": {
+    "page": "en/styles/graphite.html",
     "inspiration": "Drafting graphite and oxidised copper",
     "summary": "Warm graphite paper with steady copper and deep-bronze connectors: a crisp, restrained modern engineering look.",
     "bestFor": "Developer-tool architecture, API specs, engineering decks",
@@ -1364,6 +1380,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「石墨銅色（深）（Graphite Copper · Dark Preset）」風格繪製這張圖表：\n- 靈感與氣質：陽極氧化深灰鋁與亮銅光澤\n- 色票：深石墨 #1c1b19 / 石墨卡 #2a2824 / 暖白字 #f3f1ec / 亮銅 #e89a5c / 淺銅 #e8a070\n- 視覺工藝：深石墨底 #1c1b19、暖白字 #f3f1ec 與溫潤亮銅 #e89a5c 焦點線條。\n- 節點：200×72px、圓角 6px（一般服務：#2a2824, #f3f1ec 1px）。全圖只有一個主焦點 200×96px：rgba(232,154,92,0.10), #e89a5c 1.2px。\n- 連線：#e8a070 1.2px、#c8c3b8 1px 虛線 4,3、#e89a5c 1.4px、#c8c3b8 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 400；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/graphite-dark.html",
    "en": {
+    "page": "en/styles/graphite-dark.html",
     "inspiration": "Anodised dark aluminium with bright copper",
     "summary": "Deep graphite ground with warm bright-copper accent lines. Technical and refined at once.",
     "bestFor": "Developer-tool sites, dark product pages",
@@ -1440,6 +1457,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「黑白印刷（淺）（Mono-Print · Light Preset）」風格繪製這張圖表：\n- 靈感與氣質：黑白雷射影印與經典教科書圖版\n- 色票：印刷紙 #f7f7f4 / 純白 #ffffff / 炭灰字 #2b2b2b / 純黑墨 #111111 / 中灰 #4a4a4a\n- 視覺工藝：100% 無彩色黑白灰階，純黑 #111111 與線寬、虛線樣式建立資訊層級，完全相容黑白列印。\n- 節點：200×72px、圓角 6px（一般服務：#ffffff, #2b2b2b 1px）。全圖只有一個主焦點 200×96px：rgba(17,17,17,0.08), #111111 1.2px。\n- 連線：#4a4a4a 1px 虛線 4,3、#111111 1.2px、#111111 1.4px、#4a4a4a 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 400；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/mono-print.html",
    "en": {
+    "page": "en/styles/mono-print.html",
     "inspiration": "Laser copies and textbook plates",
     "summary": "Pure greyscale. Line weight, dashes and fill density do all the layering, so a black-and-white printout loses nothing.",
     "bestFor": "PDF papers, printable specs, patent figures",
@@ -1519,6 +1537,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「黑白印刷（深）（Mono-Print · Dark Preset）」風格繪製這張圖表：\n- 靈感與氣質：反相底片與高對比黑白版畫\n- 色票：炭黑底 #1c1c1c / 深灰卡 #262626 / 柔白字 #f2f2f0 / 亮白線 #f0f0f0 / 銀灰 #c8c8c8\n- 視覺工藝：無彩色炭黑底 #1c1c1c 配亮白 #f0f0f0 線條與灰階階層。\n- 節點：200×72px、圓角 6px（一般服務：#262626, #f2f2f0 1px）。全圖只有一個主焦點 200×96px：rgba(240,240,240,0.10), #f0f0f0 1.2px。\n- 連線：#c8c8c8 1px 虛線 4,3、#f0f0f0 1.2px、#f0f0f0 1.4px、#c8c8c8 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 400；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/mono-print-dark.html",
    "en": {
+    "page": "en/styles/mono-print-dark.html",
     "inspiration": "Film negatives and high-contrast woodcuts",
     "summary": "Near-black ground with crisp white lines and grey blocks: an uncompromising achromatic dark version.",
     "bestFor": "Minimal dark decks, black-and-white sites",
@@ -1594,6 +1613,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「蒙德里安風格派（De Stijl · Neo-Plasticism）」風格繪製這張圖表：\n- 靈感與氣質：荷蘭風格派 De Stijl（蒙德里安三原色正交構成）\n- 色票：畫布白 #f6f4ec / 風格紅 #c21e26 / 原色黃 #f2c900 / 原色藍 #184799 / 純黑格 #111111\n- 視覺工藝：暖白畫布 #f6f4ec、純直角粗黑框線 #111111，以純實心紅 #c21e26、黃 #f2c900、藍 #184799 鎖定核心角色方塊。\n- 節點：200×72px、圓角 0px（一般服務：#ffffff, #111111 2px）。全圖只有一個主焦點 200×96px：#c21e26, #111111 2px。\n- 連線：#184799 2px、#111111 2px 虛線 4,3、#c21e26 2.4px、#111111 2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 700；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/mondrian.html",
    "en": {
+    "page": "en/styles/mondrian.html",
     "inspiration": "De Stijl: Mondrian's primary-colour grid",
     "summary": "A 2px heavy black orthogonal grid locks in solid red, yellow and blue blocks, with a three-primary bar in the header. Maximum impact.",
     "bestFor": "Creative talks, highly recognisable architecture posters",
@@ -1672,6 +1692,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「蘇式建構主義（Soviet Constructivism · 1925）」風格繪製這張圖表：\n- 靈感與氣質：1925 蘇聯構成主義宣傳海報（Rodchenko / El Lissitzky）\n- 色票：舊報米 #efe5cf / 構成紅 #b21b16 / 炭黑 #141414 / 奶白字 #f7f1e1 / 深褐灰 #3f3a32\n- 視覺工藝：泛黃海報紙 #efe5cf、黑底紅邊頂部橫幅、四角斜切幾何三角，核心與閘道採實心構成紅 #b21b16 與炭黑 #141414 反白呈現。\n- 節點：200×72px、圓角 0px（一般服務：#141414, #141414 1.8px）。全圖只有一個主焦點 200×96px：#b21b16, #141414 2px。\n- 連線：#3f3a32 1.8px 虛線 4,3、#141414 2px、#b21b16 2.4px、#3f3a32 2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 700；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/constructivism.html",
    "en": {
+    "page": "en/styles/constructivism.html",
     "inspiration": "1925 Soviet Constructivist posters (Rodchenko, El Lissitzky)",
     "summary": "A heavy black banner with a red edge, red and black triangles cutting the corners, and solid red and black blocks with reversed text.",
     "bestFor": "Technical manifestos, launch covers, diagrams people remember",
@@ -1747,6 +1768,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「包浩斯德紹（Bauhaus Dessau · 1923）」風格繪製這張圖表：\n- 靈感與氣質：德國包浩斯學院（紅圓・藍方・黃三角構成主義）\n- 色票：德紹紙 #f4efe2 / 純白 #ffffff / 包浩斯紅 #b82922 / 包浩斯藍 #1d4c8a / 包浩斯黃 #d9a404\n- 視覺工藝：暖紙底 #f4efe2、純直角白盒、節點左側嵌入 5px 紅／藍／黃模組實色條，頁首附經典三幾何徽標。\n- 節點：200×72px、圓角 0px（一般服務：#ffffff, #161616 1.4px）。全圖只有一個主焦點 200×96px：rgba(184,41,34,0.08), #b82922 1.6px。\n- 連線：#1d4c8a 1.6px、#42403b 1.4px 虛線 4,3、#b82922 1.4px、#42403b 1.6px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 700；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/bauhaus.html",
    "en": {
+    "page": "en/styles/bauhaus.html",
     "inspiration": "The Bauhaus school: red circle, blue square, yellow triangle",
     "summary": "Warm paper with the red-circle, blue-square, yellow-triangle mark, and a 5px red, blue or yellow module bar on each box. Calmer than Mondrian.",
     "bestFor": "Modern design systems, teaching diagrams, design-engineering teams",
@@ -1826,6 +1848,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「浮世繪和紙版畫（Ukiyo-e · Washi Woodblock Print）」風格繪製這張圖表：\n- 靈感與氣質：江戶木版浮世繪・藍染與朱紅落款印章\n- 色票：和紙底 #f4ebd9 / 淡和紙 #fbf5e8 / 江戶藍 #1b2a41 / 朱紅印 #ae3120 / 群青藍 #1f4875\n- 視覺工藝：纖維和紙底 #f4ebd9 配雙層江戶藍外框 #1b2a41、明朝襯線大標、朱紅 #ae3120 焦點與落款方印。\n- 節點：200×72px、圓角 2px（一般服務：#fbf5e8, #1b2a41 1px）。全圖只有一個主焦點 200×96px：rgba(174,49,32,0.08), #ae3120 1.2px。\n- 連線：#1f4875 1.2px、#3b4d63 1px 虛線 4,3、#ae3120 1.4px、#3b4d63 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Instrument Serif 400；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/ukiyoe.html",
    "en": {
+    "page": "en/styles/ukiyoe.html",
     "inspiration": "Edo woodblock prints: indigo dye and a vermilion seal",
     "summary": "Fine washi fibres, double indigo outlines and a Ming-style serif title, signed with a vermilion rabbit seal in the top-right corner.",
     "bestFor": "East-Asian aesthetics decks, article illustrations, brand storytelling",
@@ -1903,6 +1926,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「Risograph 雙色油印（Risograph · 2-Ink Cobalt & Coral）」風格繪製這張圖表：\n- 靈感與氣質：獨立出版孔版雙色油印（鈷藍＋珊瑚紅錯版套印）\n- 色票：再生紙 #f7f2e7 / 淡米白 #fcf9f2 / 鈷藍墨 #1d4499 / 珊瑚紅 #c43326 / 藍灰墨 #2b4f9e\n- 視覺工藝：再生米紙 #f7f2e7 疊加雙色細網點，全圖僅用鈷藍 #1d4499 與珊瑚紅 #c43326 雙墨，節點套用 4px 錯版紅墨偏移濾鏡。\n- 節點：200×72px、圓角 6px（一般服務：#fcf9f2, #1d4499 1px）。全圖只有一個主焦點 200×96px：rgba(196,51,38,0.08), #c43326 1.2px。\n- 連線：#2b4f9e 1px 虛線 4,3、#1d4499 1.2px、#c43326 1.4px、#2b4f9e 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Instrument Serif 400；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/risograph.html",
    "en": {
+    "page": "en/styles/risograph.html",
     "inspiration": "Indie two-ink risograph printing, slightly out of register",
     "summary": "Dotted recycled paper printed with only cobalt and coral. Every node carries a 4px misregistered red plate.",
     "bestFor": "Creative side projects, tech newsletters, lively architecture diagrams",
@@ -1980,6 +2004,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「NASA 阿波羅技術手冊（Apollo Flight Manual Schematic）」風格繪製這張圖表：\n- 靈感與氣質：1969 Apollo 太空飛行系統技術手冊圖紙\n- 色票：檔案紙 #f2efe4 / 圖紙白 #faf8f1 / 墨黑 #16191d / 航太橘 #b83f0b / 飛行藍 #1b4d78\n- 視覺工藝：舊檔案米紙 #f2efe4 搭配四周 A-D/1-3 座標工程外框、40px 製圖細格與底部工程標題欄，航太橘 #b83f0b 與飛行藍 #1b4d78 標記關鍵通道。\n- 節點：200×72px、圓角 2px（一般服務：#faf8f1, #16191d 1px）。全圖只有一個主焦點 200×96px：rgba(184,63,11,0.08), #b83f0b 1.2px。\n- 連線：#1b4d78 1.2px、#3f444c 1px 虛線 4,3、#b83f0b 1.4px、#3f444c 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 600；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/apollo.html",
    "en": {
+    "page": "en/styles/apollo.html",
     "inspiration": "1969 Apollo flight-system manuals",
     "summary": "A full A–D / 1–3 coordinate frame, a 40px drafting grid and a proper title block (TITLE / DWG NO / REV) along the bottom.",
     "bestFor": "Hardcore engineering, specifications, hardware, embedded and systems work",
@@ -2056,6 +2081,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「Braun 德國功能主義（Braun · Dieter Rams Functionalism）」風格繪製這張圖表：\n- 靈感與氣質：Dieter Rams 1960s 德國百靈經典工業設計\n- 色票：鋁殼灰 #e8e7e2 / 霧白面 #f6f6f3 / 百靈黑 #1f2022 / 按鈕橘 #b83614 / 儀表綠 #205c40\n- 視覺工藝：陽極鋁灰 #e8e7e2 底色搭配頂部精密刻度線與紅／綠／黑三圓鈕徽標；按鈕橘 #b83614 與儀表綠 #205c40 區分焦點與遠端連線。\n- 節點：200×72px、圓角 2px（一般服務：#f6f6f3, #1f2022 1px）。全圖只有一個主焦點 200×96px：rgba(184,54,20,0.08), #b83614 1.2px。\n- 連線：#205c40 1.2px、#45474a 1px 虛線 4,3、#b83614 1.4px、#45474a 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 500；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/braun.html",
    "en": {
+    "page": "en/styles/braun.html",
     "inspiration": "Dieter Rams' 1960s Braun products",
     "summary": "A matte aluminium body, precise dial ticks along the top, and the signature orange-red, green and black buttons in the corner.",
     "bestFor": "Software architecture where functional clarity and precision matter most",
@@ -2134,6 +2160,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「瑞士國際主義地鐵圖（Swiss International · Transit System）」風格繪製這張圖表：\n- 靈感與氣質：Massimo Vignelli 紐約地鐵圖與瑞士國際排印風格\n- 色票：亮灰白 #f5f5f3 / 純白 #ffffff / 軌道黑 #111111 / 訊號紅 #c22020 / 地鐵藍 #184f94\n- 視覺工藝：亮灰白 #f5f5f3 配頂部 5px 黑線、反白車站標籤膠囊與加粗 2.2px 訊號紅 #c22020／地鐵藍 #184f94 路線箭頭。\n- 節點：200×72px、圓角 6px（一般服務：#ffffff, #111111 1px）。全圖只有一個主焦點 200×96px：rgba(194,32,32,0.08), #c22020 1.2px。\n- 連線：#184f94 1.8px、#454545 1.4px 虛線 4,3、#c22020 2.2px、#454545 1.8px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 700；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/swiss.html",
    "en": {
+    "page": "en/styles/swiss.html",
     "inspiration": "Vignelli's New York subway map and Swiss typography",
     "summary": "A heavy 5px top bar, bold track lines, and reversed black and red station pills. Fast to scan and strictly ordered.",
     "bestFor": "Multi-node data flows, microservice topologies, operations overviews",
@@ -2213,6 +2240,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「CRT 螢光示波器（Oscilloscope · P31 Phosphor Glass）」風格繪製這張圖表：\n- 靈感與氣質：實驗室 P31 綠磷光體陰極射線示波器\n- 色票：磷光黑 #0a130e / 深綠屏 #102018 / P31綠 #86f5ac / 觸發琥珀 #f2b83e / 青綠線 #5ce0cf\n- 視覺工藝：深綠螢幕 #0a130e 疊加 48px 刻度格線與水平掃描線，全面等寬字體，P31 磷光綠 #86f5ac 配琥珀金 #f2b83e 焦點。\n- 節點：200×72px、圓角 6px（一般服務：#102018, #86f5ac 1px）。全圖只有一個主焦點 200×96px：rgba(242,184,62,0.12), #f2b83e 1.2px。\n- 連線：#5ce0cf 1.2px、#52cf82 1px 虛線 4,3、#f2b83e 1.4px、#52cf82 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist Mono 600；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/crt.html",
    "en": {
+    "page": "en/styles/crt.html",
     "inspiration": "A lab oscilloscope with a P31 green phosphor tube",
     "summary": "A rounded screen bezel, a 48px graticule and fine scan lines, all in monospace, with bright phosphor green and amber triggers.",
     "bestFor": "Security, monitoring, low-level systems, retro developer talks",
@@ -2289,6 +2317,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「抹茶綠 × 米白紙（Matcha Green & Warm Cream Paper）」風格繪製這張圖表：\n- 靈感與氣質：京都抹茶茶室 × 溫暖手工棉紙\n- 色票：米白紙 #f6f4ec / 純白 #ffffff / 墨松綠 #232d25 / 抹茶綠 #2f6b3e / 青松綠 #2a614f\n- 視覺工藝：米白紙底 #f6f4ec、墨松綠主字 #232d25、抹茶綠 #2f6b3e 焦點與青松綠 #2a614f 連線。\n- 節點：200×72px、圓角 6px（一般服務：#ffffff, #232d25 1px）。全圖只有一個主焦點 200×96px：rgba(47,107,62,0.08), #2f6b3e 1.2px。\n- 連線：#2a614f 1.2px、#445347 1px 虛線 4,3、#2f6b3e 1.4px、#445347 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 400；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/matcha.html",
    "en": {
+    "page": "en/styles/matcha.html",
     "inspiration": "Kyoto tea rooms × warm handmade paper",
     "summary": "Soft cream paper with deep matcha and pine-green connectors: a warm, natural style that stays easy to read.",
     "bestFor": "Knowledge bases, personal notes, relaxed technical reads",
@@ -2366,6 +2395,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「深夜靛藍 × 琥珀金（Midnight Indigo & Warm Amber Gold）」風格繪製這張圖表：\n- 靈感與氣質：深夜靛藍夜空 × 溫潤琥珀金微光\n- 色票：深夜靛 #141b2d / 靛藍卡 #1c2640 / 月白字 #eef1f8 / 琥珀金 #e5a93c / 晴空藍 #7aa2e3\n- 視覺工藝：深夜靛藍 #141b2d 底色搭配月白字 #eef1f8、琥珀金 #e5a93c 核心路徑與晴空藍 #7aa2e3 遠端連線。\n- 節點：200×72px、圓角 6px（一般服務：#1c2640, #eef1f8 1px）。全圖只有一個主焦點 200×96px：rgba(229,169,60,0.10), #e5a93c 1.2px。\n- 連線：#7aa2e3 1.2px、#b4bfd8 1px 虛線 4,3、#e5a93c 1.4px、#b4bfd8 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 400；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/indigo-amber.html",
    "en": {
+    "page": "en/styles/indigo-amber.html",
     "inspiration": "A midnight indigo sky with amber light",
     "summary": "Deep midnight indigo with an amber-gold core path and clear-sky blue remote links. Elegant and technical.",
     "bestFor": "AI product sites, keynotes, dark technical docs",
@@ -2441,6 +2471,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「互動點擊展開（Explore）（Interactive Click-to-Inspect Architecture）」風格繪製這張圖表：\n- 靈感與氣質：互動式技術導覽文件（內建零依賴點擊檢視面板）\n- 色票：淺灰紙 #f5f5f5 / 純白 #ffffff / 石板墨 #2d3142 / 磚橘 #bf4520 / 連線藍 #2e5aa8\n- 視覺工藝：在靜態 SVG 上內嵌輕量原生 JS 點擊檢視器，支援點選節點展開詳細說明與高亮相連路徑。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/explore.html",
    "en": {
+    "page": "en/styles/explore.html",
     "inspiration": "Interactive technical tours with a built-in inspector",
     "summary": "Click any component to open its notes, real source paths and security boundary. Good for onboarding.",
     "bestFor": "Onboarding, interactive architecture docs, live demos",
@@ -2513,6 +2544,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「動態流動演示（Motion）（Animated Flow & Sequence Playback）」風格繪製這張圖表：\n- 靈感與氣質：逐步引導式動畫流程與時序圖\n- 色票：淺灰紙 #f5f5f5 / 純白 #ffffff / 石板墨 #2d3142 / 流動橘 #bf4520 / 連線藍 #2e5aa8\n- 視覺工藝：純 CSS 路徑流動與階段揭示動畫，支援播放/暫停與 prefers-reduced-motion 無障礙回退。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/motion.html",
    "en": {
+    "page": "en/styles/motion.html",
     "inspiration": "Step-by-step animated flows and sequences",
     "summary": "Moving dashes and progressive highlights (with reduced-motion support) make data flow and ordering obvious at a glance.",
     "bestFor": "Live presentations, teaching async sequences, animated product pages",
@@ -2586,6 +2618,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「手繪白板風（Sketchy）（Hand-Drawn Whiteboard Filter）」風格繪製這張圖表：\n- 靈感與氣質：Excalidraw / 團隊白板草圖手感\n- 色票：白板灰 #f5f5f5 / 純白 #ffffff / 石板墨 #2d3142 / 橘紅筆 #bf4520 / 藍筆 #2e5aa8\n- 視覺工藝：透過 SVG feTurbulence + feDisplacementMap 產生手繪線條筆觸，保留清晰文字不被扭曲。\n- 節點：200×72px、圓角 6px（一般服務：#ffffff, #2d3142 1px）。全圖只有一個主焦點 200×96px：rgba(191,69,32,0.08), #bf4520 1.2px。\n- 連線：#2e5aa8 1.2px、#4f5d75 1px 虛線 4,3、#bf4520 1.4px、#4f5d75 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 400；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/sketchy.html",
    "en": {
+    "page": "en/styles/sketchy.html",
     "inspiration": "Excalidraw and team whiteboard sketches",
     "summary": "An SVG feTurbulence displacement filter gives tidy geometry a natural hand-drawn wobble. Friendly and informal.",
     "bestFor": "Brainstorms, early architecture discussions, relaxed tutorials",
@@ -2670,6 +2703,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「終端機 ASCII 面板（CLI Terminal / TUI Box Drawing）」風格繪製這張圖表：\n- 靈感與氣質：現代 CLI / TUI 終端機視窗介面\n- 色票：終端黑 #141414 / 標題列灰 #1b1b1b / 亮白字 #f5f5f5 / 亮橘 #ff5a36 / 訊號灰 #9a9a9a\n- 視覺工藝：macOS/Linux 終端機視窗外框、深墨底 #141414、全等寬字體與單一亮橘 #ff5a36 強調色。\n- 節點：200×72px、圓角 6px（一般服務：#1b1b1b, #f5f5f5 1px）。全圖只有一個主焦點 200×96px：rgba(255,90,54,0.12), #ff5a36 1.2px。\n- 連線：#f5f5f5 1.2px、#9a9a9a 1px 虛線 4,3、#ff5a36 1.4px、#9a9a9a 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist Mono 700；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/terminal.html",
    "en": {
+    "page": "en/styles/terminal.html",
     "inspiration": "Modern CLI and TUI windows",
     "summary": "A dark terminal window frame with monospace type and a single bright orange accent. A natural match for command-line tools.",
     "bestFor": "CLI tool READMEs, posts for terminal people",
@@ -2749,6 +2783,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "prompt": "請使用「滿版點陣工作紙（Full-Bleed Dot-Grid Notebook）」風格繪製這張圖表：\n- 靈感與氣質：滿版點陣工程筆記本 × 懸浮卡片排版\n- 色票：點陣底 #f5f5f5 / 卡片白 #ffffff / 石板墨 #2d3142 / 磚橘 #bf4520 / 連線藍 #2e5aa8\n- 視覺工藝：滿版 CSS 點陣格線背景承載懸浮白框圖表卡片，保留清晰留白與列印相容性。\n- 節點：200×72px、圓角 6px（一般服務：#ffffff, #2d3142 1px）。全圖只有一個主焦點 200×96px：rgba(191,69,32,0.08), #bf4520 1.2px。\n- 連線：#2e5aa8 1.2px、#4f5d75 1px 虛線 4,3、#bf4520 1.4px、#4f5d75 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。\n- 字體：頁面標題 Geist 400；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。\n- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。",
    "page": "styles/full-dotted.html",
    "en": {
+    "page": "en/styles/full-dotted.html",
     "inspiration": "A full-bleed dot-grid engineering notebook",
     "summary": "A dot grid fills the viewport behind a centred, thinly framed diagram card. Works well in full-width pages.",
     "bestFor": "Full-screen slides, standalone project pages, workshop notes",

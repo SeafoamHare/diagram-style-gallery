@@ -1,4 +1,4 @@
-import { expect, fromMenu, picture, test } from "./helpers.js";
+import { copiedBy, expect, fromMenu, picture, styleInUse, test } from "./helpers.js";
 
 test.use({ locale: "en-US" });
 
@@ -55,4 +55,22 @@ test("the sample speaks the language of the page", async ({ page }) => {
   await expect(picture(page)).toContainText("Customer orders");
   await page.click("#btnLang");
   await expect(picture(page)).toContainText("客戶下單");
+});
+
+test("a style has an English page of its own, which leads to the English site and to the Chinese page", async ({ page, request, baseURL }) => {
+  const html = await (await request.get("/en/styles/blueprint.html")).text();
+  expect(html).toContain('<html lang="en">');
+  expect(html).toContain('hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/blueprint.html"');
+  expect(html.replace(">中文</a>", "")).not.toMatch(/[\u4e00-\u9fff]/);
+  await page.goto("/en/#style/blueprint");
+  expect(await copiedBy(page, () => page.click("#btnInspShare"))).toBe(`${baseURL}en/styles/blueprint.html`);
+  await page.goto("/en/styles/blueprint.html");
+  await expect(page.locator("figure img").first()).toHaveJSProperty("naturalWidth", 960);
+  await page.click('nav a[lang="zh-Hant"]');
+  await expect(page.locator("h1")).toContainText("工程藍圖");
+  await page.click('nav a[lang="en"]');
+  await page.click(".cta");
+  await expect(page).toHaveURL(`${baseURL}en/#composer`);
+  await expect(styleInUse(page)).toHaveAttribute("data-pick", "blueprint");
+  await expect(page.locator("#btnCompPng")).toHaveText("Download PNG");
 });

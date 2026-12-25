@@ -2,6 +2,12 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { boxes, expect, open, picture, source, styleInUse, test } from "./helpers.js";
 
+// A few at a time: the test server drops connections when hundreds arrive at once.
+async function inTurn(items, visit) {
+  const queue = [...items];
+  await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await visit(queue.shift()); }));
+}
+
 test("the home page shows the text and the picture it becomes, in several styles", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/流程圖產生器/);
@@ -78,16 +84,18 @@ test("a template's own page leads to both of its pictures, in its style", async 
   await expect(picture(page)).toContainText("refund agreed");
 });
 
-test("every address in the sitemap exists, and so does every link on the template pages", async ({ request }) => {
+test("every address in the sitemap exists, and so does every link on the template and style pages", async ({ request }) => {
   const site = "https://seafoamhare.github.io/diagram-style-gallery/";
   const pages = [...readFileSync(join(__dirname, "../../sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)/g)].map(([, url]) => url.replace(site, "/"));
   expect(pages.filter((p) => p.includes("templates/"))).toHaveLength(26);
   const targets = new Set(pages);
-  for (const path of pages.filter((p) => p.includes("templates"))) {
+  expect(pages.filter((p) => p.startsWith("/en/styles/"))).toHaveLength(35);
+  await inTurn(pages.filter((p) => /templates|styles/.test(p)), async (path) => {
     const html = await (await request.get(path)).text();
     for (const [, link] of html.matchAll(/ (?:href|src)="(?!https?:|#)([^"#]+)/g)) targets.add(new URL(link, `http://x${path}`).pathname);
     for (const [, link] of html.matchAll(/(?:href|content)="https:\/\/seafoamhare\.github\.io\/diagram-style-gallery\/([^"#]*)/g)) targets.add(`/${link}`);
-  }
-  const answers = await Promise.all([...targets].map(async (path) => [path, (await request.get(path)).status()]));
-  expect(answers.filter(([, status]) => status !== 200)).toEqual([]);
+  });
+  const missing = [];
+  await inTurn([...targets], async (path) => { if ((await request.head(path)).status() !== 200) missing.push(path); });
+  expect(missing).toEqual([]);
 });

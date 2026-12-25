@@ -1398,6 +1398,10 @@ a { color: inherit; text-decoration: none; }
 
 /* On a phone the text sits above its picture, and rows of choices swipe sideways. */
 @media (max-width: 640px) {
+  .site-header { column-gap: 0.8rem; }
+  .brand-title { flex: 1 1 0; min-width: min-content; font-size: 1rem; } /* the name wraps before the buttons do */
+  .header-actions { gap: 0.4rem; }
+  #headerGithub span { display: none; }
   .filter-row { flex-wrap: wrap; }
   .filter-row .search-box { flex: 1 1 100%; }
   .filter-row .comp-select { flex: 1; }
