@@ -1,0 +1,44 @@
+{
+  "id": "deco-gold",
+  "name": "裝飾藝術・黑金",
+  "enName": "Art Deco Black & Gold",
+  "category": "color",
+  "mode": "dark",
+  "inspiration": "1925 巴黎博覽會與紐約克萊斯勒大樓",
+  "summary": "黑底金線加雙層外框，像老飯店的菜單和電影片頭。隆重但不花俏。",
+  "tags": [
+    "彩色",
+    "深色",
+    "奢華"
+  ],
+  "swatches": [
+    {
+      "name": "漆黑",
+      "hex": "#12110f"
+    },
+    {
+      "name": "暗面",
+      "hex": "#1d1b17"
+    },
+    {
+      "name": "金",
+      "hex": "#d8b24a"
+    },
+    {
+      "name": "香檳金",
+      "hex": "#f0dca6"
+    },
+    {
+      "name": "舊金",
+      "hex": "#c9b37c"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#12110f",
+    "--color-ink": "#f0dca6",
+    "--color-muted": "#c9b37c",
+    "--color-accent": "#d8b24a"
+  },
+  "spec": "漆黑底 #12110f、金色 #d8b24a 細線與雙層外框，主角方塊實心金，文字香檳金 #f0dca6，標題用襯線體，直角。",
+  "prompt": "請使用「裝飾藝術・黑金（Art Deco Black & Gold）」風格繪製這張圖表：\n- 靈感與氣質：1925 巴黎博覽會與紐約克萊斯勒大樓\n- 色票：漆黑 #12110f / 暗面 #1d1b17 / 金 #d8b24a / 香檳金 #f0dca6 / 舊金 #c9b37c\n- 視覺工藝：漆黑底 #12110f、金色 #d8b24a 細線與雙層外框，主角方塊實心金，文字香檳金 #f0dca6，標題用襯線體，直角。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

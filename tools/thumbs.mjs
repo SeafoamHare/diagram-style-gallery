@@ -70,14 +70,14 @@ const sheet = (css, body) => `<!DOCTYPE html><link rel="stylesheet" href="${FONT
 
 /* The home page's link preview: the promise, and the same flow in four styles. */
 const PROMISE = {
-  zh: ["幾行字，<br>變成好看的流程圖", "打字或貼上 Mermaid，33 套風格<br>免費、免登入、無浮水印"],
-  en: ["A few lines of text,<br>a polished flowchart", "Type steps or paste Mermaid. 33 styles.<br>Free, no sign-up, no watermark."],
+  zh: ["幾行字，<br>變成好看的流程圖", "打字或貼上 Mermaid，43 套風格<br>免費、免登入、無浮水印"],
+  en: ["A few lines of text,<br>a polished flowchart", "Type steps or paste Mermaid. 43 styles.<br>Free, no sign-up, no watermark."],
 };
 const preview = (lang) => sheet(`
   body{width:1200px;height:630px;overflow:hidden;background:#f4f3ef;color:#17181a;font-family:Geist,'Noto Sans TC',sans-serif;padding:0 0 0 56px;display:grid;grid-template-columns:430px 1fr;gap:44px;align-items:center}
   h1{font-size:${lang === "zh" ? 50 : 45}px;line-height:1.25;letter-spacing:-.02em;font-weight:700}p{margin-top:24px;font-size:23px;line-height:1.6;color:#4b4e54}small{display:block;margin-top:34px;font-size:20px;color:#1d4d57;font-weight:600}
   div{display:grid;grid-template-columns:392px 392px;gap:18px}b{display:block;font-weight:400;height:301px;border-radius:10px;overflow:hidden;box-shadow:0 6px 22px rgba(20,22,26,.16)}`,
-  `<section><h1>${PROMISE[lang][0]}</h1><p>${PROMISE[lang][1]}</p><small>Diagram Style Gallery</small></section><div>${["ukiyoe", "mondrian", "terminal", "blueprint"].map((id) => `<b>${everyday(id, lang)}</b>`).join("")}</div>`);
+  `<section><h1>${PROMISE[lang][0]}</h1><p>${PROMISE[lang][1]}</p><small>Diagram Style Gallery</small></section><div>${["memphis", "porcelain", "synthwave", "seventies"].map((id) => `<b>${everyday(id, lang)}</b>`).join("")}</div>`);
 
 /* A template's link preview: its name and its picture. Wide pictures go below the name, others beside it. */
 function templatePreview(x, lang) {

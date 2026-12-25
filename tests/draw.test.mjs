@@ -90,7 +90,7 @@ test("styles come from an id, a recipe file or a share link, with an own main co
   assert.match(svg, /#00857c/);
   assert.equal(draw("--style", edit).out, svg);
   const styles = p.run(["--list", "--json"]).json();
-  assert.equal(styles.length, 33);
+  assert.equal(styles.length, 43);
   for (const { id } of styles) assert.doesNotMatch(draw("--style", id).out, /undefined|NaN/, id);
   assert.match(draw("--style", "swiss", "--color", "fff8e0").err, /hard to see/);
   const recipe = { wallColor: "#101820", inkColor: "#ffffff" };

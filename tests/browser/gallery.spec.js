@@ -29,12 +29,12 @@ test("search, filters and the sample diagram", async ({ page }) => {
   await page.fill("#searchInput", "no such style");
   await expect(page.locator(".empty-state")).toBeVisible();
   await page.click("#btnResetFilters");
-  await expect(cards(page)).toHaveCount(35);
+  await expect(cards(page)).toHaveCount(45);
   await page.fill("#searchInput", "oscilloscope"); // English words also find styles on the Chinese page
   await expect(cards(page)).toHaveCount(1);
   await page.fill("#searchInput", "");
 
-  for (const [word, id] of [["可愛", "sketchy"], ["商務", "blueprint"], ["japanese", "ukiyoe"], ["neon", "crt"], ["報告", "default"]]) {
+  for (const [word, id] of [["可愛", "sketchy"], ["商務", "blueprint"], ["japanese", "ukiyoe"], ["neon", "synthwave"], ["粉紅", "memphis"], ["台灣", "homework-grid"], ["70s", "seventies"], ["報告", "default"]]) {
     await page.fill("#searchInput", word); // the words people come with, not the names of the styles
     await expect(page.locator(`[data-use="${id}"]`)).toBeVisible();
   }
@@ -45,7 +45,7 @@ test("search, filters and the sample diagram", async ({ page }) => {
   await page.selectOption("#useSelect", "all");
 
   await page.selectOption("#modeSelect", "dark");
-  await expect(cards(page)).not.toHaveCount(35);
+  await expect(cards(page)).not.toHaveCount(45);
   expect(await cards(page).count()).toBeGreaterThan(3);
   await page.selectOption("#modeSelect", "all");
   await page.selectOption("#diagramSelect", "sequence");
@@ -54,7 +54,7 @@ test("search, filters and the sample diagram", async ({ page }) => {
 
 test("the favourites button appears with the first favourite", async ({ page }) => {
   await page.goto("/");
-  await expect(cards(page)).toHaveCount(35);
+  await expect(cards(page)).toHaveCount(45);
   await expect(page.locator("#btnFavOnly")).toBeHidden();
   await page.hover(".card");
   await page.click(".card [data-fav]");
@@ -65,7 +65,7 @@ for (const value of ["5", "{}", "null", "not json"]) {
   test(`damaged stored favourites do no harm: ${value}`, async ({ page }) => {
     await page.addInitScript((v) => localStorage.setItem("dsg_favorites_v1", v), value);
     await page.goto("/");
-    await expect(cards(page)).toHaveCount(35);
+    await expect(cards(page)).toHaveCount(45);
   });
 }
 
@@ -105,7 +105,7 @@ test("the two halves of the site lead back to each other", async ({ page }) => {
   await page.goto("/#composer");
   await page.click("#btnModeGallery");
   await expect(page.locator("#btnModeComposer")).toBeFocused();
-  await expect(cards(page)).toHaveCount(35);
+  await expect(cards(page)).toHaveCount(45);
   await page.goBack();
   await expect(page.locator("#composerView")).toHaveClass(/active/);
 });

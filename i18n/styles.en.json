@@ -453,5 +453,133 @@
       "Brick orange",
       "Link blue"
     ]
+  },
+  "memphis": {
+    "inspiration": "The Memphis Group, Milan 1981",
+    "summary": "Dotted pink wall, yellow diamonds, red blocks and teal lines, with three little shapes in the corner. Loud, funny and hard to forget.",
+    "bestFor": "Event posters, social posts, creative classes",
+    "spec": "Pink canvas #ffd9e8 with a dot pattern, heavy 2.1px black outlines and hard shadows; tomato red #d3203f for the key box, lemon yellow #ffd400 for decisions, teal #0b7f80 connectors.",
+    "swatches": [
+      "Pink wall",
+      "Tomato red",
+      "Lemon yellow",
+      "Teal",
+      "Ink black"
+    ]
+  },
+  "porcelain": {
+    "inspiration": "Ming porcelain: cobalt painted on white glaze",
+    "summary": "White glaze, cobalt lines, a double border and a small seal. A single blue, calm but with presence.",
+    "bestFor": "Cultural events, tea houses and restaurants, formal slides",
+    "spec": "White glaze #f6f9fb; cobalt #1746a2 for the double border, connectors and key box; deep blue text #0f2f78, serif title and a seal at the top right.",
+    "swatches": [
+      "White glaze",
+      "White",
+      "Pale blue",
+      "Cobalt",
+      "Deep blue"
+    ]
+  },
+  "synthwave": {
+    "inspiration": "1980s synthesiser album covers and neon signs",
+    "summary": "A deep violet night with a slant of pink light, electric-blue connectors and hot-pink highlights. Made for dark rooms.",
+    "bestFor": "Game and music projects, streams, dark slides",
+    "spec": "Night violet #1a0b2e with a fine grid and a pink beam; violet panels #2a1450, electric-blue connectors #3fe0ff, hot-pink #ff5fae highlights, monospaced title.",
+    "swatches": [
+      "Night violet",
+      "Violet panel",
+      "Hot pink",
+      "Electric blue",
+      "Moon white"
+    ]
+  },
+  "riso-pink-green": {
+    "inspiration": "Two-colour risograph printing, as in independent zines",
+    "summary": "Only two inks, fluorescent pink and forest green, slightly out of register, like a zine fresh off the press.",
+    "bestFor": "Zines, market flyers, course handouts",
+    "spec": "Cream paper #f6f1e4; forest green #00594c for text and lines, fluorescent pink #ff62b0 for highlights, the two plates slightly misregistered, 2.1px strokes.",
+    "swatches": [
+      "Cream paper",
+      "Milk white",
+      "Fluorescent pink",
+      "Forest green",
+      "Pale green"
+    ]
+  },
+  "macaron": {
+    "inspiration": "Pastry windows and planner stickers",
+    "summary": "Cream background and round boxes in strawberry pink, lemon and mint. Soft and cute, and still easy to read.",
+    "bestFor": "Class notices, planners and clubs, family events",
+    "spec": "Cream #fff7ef with faint dots and 22px corners; strawberry pink #ffc2d4 for the key box, lemon #ffe08a for decisions, mint #3c9c80 for the start and connectors, grape text #53365c.",
+    "swatches": [
+      "Cream",
+      "Strawberry pink",
+      "Lemon",
+      "Mint green",
+      "Grape purple"
+    ]
+  },
+  "klein-blue": {
+    "inspiration": "Yves Klein's blue monochromes",
+    "summary": "One sheet of pure ultramarine with white lines and words, and gold only where it matters. Very striking on a projector.",
+    "bestFor": "Opening slides, exhibition notices, brand pitches",
+    "spec": "Full ultramarine #0a2fa8; boxes in the same blue with 1.6px white outlines, the key box in gold #f2c230, white text #ffffff and a serif title.",
+    "swatches": [
+      "Ultramarine",
+      "Gold",
+      "White",
+      "Mist white"
+    ]
+  },
+  "seventies": {
+    "inspiration": "1970s wallpaper, enamel pots and record sleeves",
+    "summary": "Caramel cream with avocado green, burnt orange and honey yellow under a striped band. Warm and retro.",
+    "bestFor": "Restaurants and shops, brand stories, retro events",
+    "spec": "Caramel cream #f6e2bd with 14px corners; burnt orange #b8431a for the key box, honey yellow #f0a51f for decisions, avocado green #6b7a1e for the start and connectors, cocoa text #3b1d0e, colour band on top.",
+    "swatches": [
+      "Caramel cream",
+      "Burnt orange",
+      "Honey yellow",
+      "Avocado green",
+      "Cocoa brown"
+    ]
+  },
+  "homework-grid": {
+    "inspiration": "The green-grid notebooks of Taiwanese schools, and the teacher's red pen",
+    "summary": "Pale green grid paper with pencil-like lines, and the teacher's red pen around what matters. Every child in Taiwan knows it.",
+    "bestFor": "Lesson handouts, class notices, nostalgic themes",
+    "spec": "Pale green grid paper #eef6e6; hand-drawn lines in notebook green #2c7a4b, the key box hatched in red pen #d02a1e, dark green text #1d4a30.",
+    "swatches": [
+      "Grid paper",
+      "Paper white",
+      "Notebook green",
+      "Red pen",
+      "Dark green"
+    ]
+  },
+  "swiss-red-poster": {
+    "inspiration": "Zurich grid posters of the 1950s and 60s",
+    "summary": "Solid red, white lines and a white key box, no ornament at all. Readable from across the corridor.",
+    "bestFor": "Posters, emergency procedures, bold announcements",
+    "spec": "Full signal red #c8102e; plain boxes in deep red #b00d27 with 2.1px white outlines, a solid white key box, white text #ffffff, square corners and no shadow.",
+    "swatches": [
+      "Signal red",
+      "Deep red",
+      "White",
+      "Pale pink"
+    ]
+  },
+  "deco-gold": {
+    "inspiration": "The 1925 Paris exposition and New York's Chrysler Building",
+    "summary": "Gold lines on black inside a double frame, like a grand hotel menu or a film title. Formal without fuss.",
+    "bestFor": "Ceremony run-downs, bars and hotels, year-end galas",
+    "spec": "Lacquer black #12110f with thin gold #d8b24a lines and a double frame; the key box in solid gold, champagne text #f0dca6, serif title, square corners.",
+    "swatches": [
+      "Lacquer black",
+      "Dark panel",
+      "Gold",
+      "Champagne",
+      "Old gold"
+    ]
   }
 }

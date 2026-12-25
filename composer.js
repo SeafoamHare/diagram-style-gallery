@@ -39,6 +39,12 @@
     { name: "泛黃海報", hex: "#efe5cf" },
     { name: "玄武黑模", hex: "#1b1d1f" },
     { name: "深夜靛藍", hex: "#0f1629" },
+    { name: "櫻花粉", hex: "#ffd9e8" },
+    { name: "檸檬奶", hex: "#fdf0b5" },
+    { name: "薄荷", hex: "#d5f0e2" },
+    { name: "晴空藍", hex: "#cfe4fb" },
+    { name: "群青藍", hex: "#0a2fa8" },
+    { name: "夜紫", hex: "#1a0b2e" },
   ];
 
   const LIGHT_MODES = [
@@ -604,7 +610,7 @@
         if (!cState.locks.nodes) r.nodeHeroFill = pair.hero;
       }
       r.titleFont = pick(["sans", "sans", "serif", "mono"]);
-      r.headerBar = { fluted: "fluted", bronze: "bronze", clear: "clear" }[r.glassType] || (r.nodeStyle === "wood-core" ? "wood" : "rule");
+      r.headerBar = { fluted: "fluted", bronze: "bronze", clear: "clear" }[r.glassType] || (r.nodeStyle === "wood-core" ? "wood" : pick(["rule", "rule", "none", "shapes", "primaries", "seal"]));
     }
     cState.recipe = E.autoFixContrast(cState.recipe);
     syncEyebrow(before);

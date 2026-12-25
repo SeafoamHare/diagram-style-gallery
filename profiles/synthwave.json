@@ -1,0 +1,44 @@
+{
+  "id": "synthwave",
+  "name": "合成波夜色",
+  "enName": "Synthwave Night",
+  "category": "color",
+  "mode": "dark",
+  "inspiration": "80 年代合成器唱片封面與霓虹招牌",
+  "summary": "深紫夜空打上粉紅斜光，配電光藍連線和螢光粉重點。適合晚上看的圖。",
+  "tags": [
+    "彩色",
+    "深色",
+    "霓虹"
+  ],
+  "swatches": [
+    {
+      "name": "夜紫",
+      "hex": "#1a0b2e"
+    },
+    {
+      "name": "暗紫面",
+      "hex": "#2a1450"
+    },
+    {
+      "name": "螢光粉",
+      "hex": "#ff5fae"
+    },
+    {
+      "name": "電光藍",
+      "hex": "#3fe0ff"
+    },
+    {
+      "name": "月白",
+      "hex": "#f7ecff"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#1a0b2e",
+    "--color-ink": "#f7ecff",
+    "--color-muted": "#c9b0ee",
+    "--color-accent": "#ff5fae"
+  },
+  "spec": "夜紫底 #1a0b2e 加細網格與粉紅斜光，方塊暗紫 #2a1450，連線電光藍 #3fe0ff，重點螢光粉 #ff5fae，標題用等寬字。",
+  "prompt": "請使用「合成波夜色（Synthwave Night）」風格繪製這張圖表：\n- 靈感與氣質：80 年代合成器唱片封面與霓虹招牌\n- 色票：夜紫 #1a0b2e / 暗紫面 #2a1450 / 螢光粉 #ff5fae / 電光藍 #3fe0ff / 月白 #f7ecff\n- 視覺工藝：夜紫底 #1a0b2e 加細網格與粉紅斜光，方塊暗紫 #2a1450，連線電光藍 #3fe0ff，重點螢光粉 #ff5fae，標題用等寬字。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

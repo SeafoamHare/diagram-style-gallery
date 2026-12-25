@@ -29,6 +29,7 @@
     "深色": "Dark",
     "顯示 {0} / {1} 套風格": "{0} of {1} styles",
     "全部風格": "All styles",
+    "彩色與生活": "Colourful",
     "清水模建築專題": "Concrete",
     "經典技術預設": "Core presets",
     "藝術與平面史": "Art & print",
@@ -55,6 +56,8 @@
     "極簡": "Minimal", "海報": "Poster", "清玻": "Clear glass", "紋理": "Texture", "終端": "Terminal",
     "編輯部": "Editorial", "自然": "Natural", "茶玻": "Tea glass", "襯線": "Serif", "長虹玻璃": "Fluted glass",
     "霧玻": "Frosted glass",
+    "典雅": "Elegant", "可愛": "Cute", "台灣": "Taiwan", "彩色": "Colourful", "復古": "Retro", "東方": "East Asian", "活潑": "Playful",
+    "溫暖": "Warm", "獨立刊物": "Zine", "粉彩": "Pastel", "霓虹": "Neon",
 
     /* Cards */
     "自訂": "Custom",
@@ -183,7 +186,7 @@
     /* Submit dialog */
     "投稿到圖鑑": "Submit to the gallery",
     "風格名稱": "Style name",
-    "例如：孟菲斯設計團體 1981": "e.g. Memphis Group, 1981",
+    "例如：夜市招牌的黃底紅字": "e.g. Night-market signs, red on yellow",
     "前往 GitHub 送出": "Continue on GitHub",
     "取消": "Cancel",
 
@@ -213,6 +216,7 @@
     "胡桃 × 板岩藍": "Walnut × slate blue", "玻璃青 × 鋼鐵藍": "Glass teal × steel blue", "耐候鏽 × 冷鋼藍": "Rust × cold steel",
     "抹茶綠 × 焙茶棕": "Matcha × hojicha", "琥珀金 × 月光青": "Amber × moonlight", "風格紅 × 鈷藍": "De Stijl red × cobalt",
     "純清水模": "Plain concrete", "暖灰泥": "Warm plaster", "冷銀灰": "Cool silver", "象牙紙": "Ivory paper", "藍圖淡藍": "Blueprint pale", "泛黃海報": "Aged poster", "玄武黑模": "Basalt", "深夜靛藍": "Midnight indigo",
+    "櫻花粉": "Cherry pink", "檸檬奶": "Lemon cream", "薄荷": "Mint", "晴空藍": "Sky blue", "群青藍": "Ultramarine", "夜紫": "Night violet",
     "暖晨光": "Warm morning", "純白光": "Pure white", "藝廊琥珀": "Gallery amber", "冷月光": "Cool moonlight",
     "低鐵冰青": "Low-iron ice", "暖煙茶玻": "Smoked tea", "乳白玉砂": "Milky frost", "冷霧灰玻": "Cool fog", "琥珀暖玻": "Amber glass", "煙燻青黑": "Smoked teal",
     "藝廊純白": "Gallery white", "暖灰泥白": "Plaster white", "淺石灰": "Pale limestone", "礦物冷白": "Mineral white", "暗石面": "Dark stone", "深夜靛面": "Indigo face",
@@ -301,10 +305,10 @@
     "更新這套風格": "Update this style",
     "存成我的風格": "Save as my style",
     "另存成新的風格": "Save as a new style",
-    "免費流程圖產生器｜打字就能畫，33 套風格，免登入": "Free flowchart maker with 33 Mermaid styles, no sign-up",
-    "打幾行步驟或貼上 Mermaid，自動排成流程圖，套用藍圖、蒙德里安、清水模等 33 套風格，下載 PNG 或 SVG。免費、免登入。": "Turn plain steps or Mermaid flowcharts into styled diagrams: blueprint, Bauhaus, risograph and 30 more. Download PNG or SVG. Free, no account.",
+    "免費流程圖產生器｜打字就能畫，43 套風格，免登入": "Free flowchart maker with 43 Mermaid styles, no sign-up",
+    "打幾行步驟或貼上 Mermaid，自動排成流程圖，套用藍圖、蒙德里安、清水模等 43 套風格，下載 PNG 或 SVG。免費、免登入。": "Turn plain steps or Mermaid flowcharts into styled diagrams: blueprint, Bauhaus, risograph and 30 more. Download PNG or SVG. Free, no account.",
     "幾行字，變成好看的流程圖": "Turn a few lines of text into a polished flowchart",
-    "打幾行步驟或貼上 Mermaid，從 33 套風格挑一套，下載 PNG 或 SVG。免費、免登入、無浮水印。": "Type steps or paste Mermaid, pick one of 33 styles, download PNG or SVG. Free, no sign-up, no watermark.",
+    "打幾行步驟或貼上 Mermaid，從 43 套風格挑一套，下載 PNG 或 SVG。免費、免登入、無浮水印。": "Type steps or paste Mermaid, pick one of 43 styles, download PNG or SVG. Free, no sign-up, no watermark.",
     "或從範本開始改": "Or start from a template",
     "全部範本": "All templates",
     "流程圖範本": "Flowchart templates",

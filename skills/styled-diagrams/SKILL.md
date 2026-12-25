@@ -1,6 +1,6 @@
 ---
 name: styled-diagrams
-description: Draws flowcharts, architecture, sequence and state diagrams as good-looking SVG in one of 33 visual styles, from Mermaid or plain steps. Use when the user wants a diagram or flowchart, wants a Mermaid diagram to look better, or wants diagrams that match a brand colour, a README or a slide deck.
+description: Draws flowcharts, architecture, sequence and state diagrams as good-looking SVG in one of 43 visual styles, from Mermaid or plain steps. Use when the user wants a diagram or flowchart, wants a Mermaid diagram to look better, or wants diagrams that match a brand colour, a README or a slide deck.
 ---
 
 # Styled diagrams
@@ -86,3 +86,13 @@ Read the report: no errors, and no lines left out that belong to the diagram. If
 | `sketchy` | light | Brainstorms, early architecture discussions, relaxed tutorials |
 | `terminal` | dark | CLI tool READMEs, posts for terminal people |
 | `full-dotted` | light | Full-screen slides, standalone project pages, workshop notes |
+| `memphis` | light | Event posters, social posts, creative classes |
+| `porcelain` | light | Cultural events, tea houses and restaurants, formal slides |
+| `synthwave` | dark | Game and music projects, streams, dark slides |
+| `riso-pink-green` | light | Zines, market flyers, course handouts |
+| `macaron` | light | Class notices, planners and clubs, family events |
+| `klein-blue` | dark | Opening slides, exhibition notices, brand pitches |
+| `seventies` | light | Restaurants and shops, brand stories, retro events |
+| `homework-grid` | light | Lesson handouts, class notices, nostalgic themes |
+| `swiss-red-poster` | dark | Posters, emergency procedures, bold announcements |
+| `deco-gold` | dark | Ceremony run-downs, bars and hotels, year-end galas |

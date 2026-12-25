@@ -2,7 +2,7 @@
 
 [English](README.md) · **[開啟網站](https://seafoamhare.github.io/diagram-style-gallery/)**
 
-打幾行步驟或貼上 Mermaid，從 33 套風格挑一套，下載好看的流程圖。也能交給 AI 或用指令出圖。免費、免登入、無浮水印。
+打幾行步驟或貼上 Mermaid，從 43 套風格挑一套，下載好看的流程圖。也能交給 AI 或用指令出圖。免費、免登入、無浮水印。
 
 [![同一段 Mermaid 換上四套風格](assets/restyle.webp)](https://seafoamhare.github.io/diagram-style-gallery/#composer/mine/mondrian)
 
@@ -106,7 +106,7 @@ jobs:
 
 - 自動排版支援純文字步驟與 Mermaid 的 `flowchart`、`sequenceDiagram`、`stateDiagram`，單張上限 80 個節點、160 條連線。其他圖種（class、ER、gantt 等）還不支援。
 - Mermaid 的 `style`、`classDef` 會略過，外觀由風格決定；`class` 名稱若是 `external`、`db`、`cache`、`user` 等，會對應到圖鑑的節點角色。subgraph 可以一層包一層，線也可以直接連到整個 subgraph。
-- 「互動點擊展開」與「動態流動演示」是示範頁，不能套到你的圖上，所以可用的風格是 33 套。
+- 「互動點擊展開」與「動態流動演示」是示範頁，不能套到你的圖上，所以可用的風格是 43 套。
 - 匯出的 SVG 不內嵌字型，檢視端沒有安裝 Geist 時會改用系統字型。PNG 會內嵌。
 - 匯出的 SVG 原始碼裡有一行註解寫著本站網址，圖上看不到，可以刪掉。
 

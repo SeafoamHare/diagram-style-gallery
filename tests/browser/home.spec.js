@@ -13,12 +13,12 @@ test("the home page shows the text and the picture it becomes, in several styles
   await expect(page).toHaveTitle(/流程圖產生器/);
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator("#heroText")).toContainText("客戶下單 -> 哪裡有貨？");
-  await expect(page.locator("#heroPic img")).toHaveAttribute("src", /ukiyoe-everyday/);
-  await page.click('[data-hero="terminal"]');
-  await expect(page.locator("#heroPic img")).toHaveAttribute("src", /terminal-everyday/);
-  await expect(page.locator('[data-hero="terminal"]')).toBeFocused();
+  await expect(page.locator("#heroPic img")).toHaveAttribute("src", /porcelain-everyday/);
+  await page.click('[data-hero="synthwave"]');
+  await expect(page.locator("#heroPic img")).toHaveAttribute("src", /synthwave-everyday/);
+  await expect(page.locator('[data-hero="synthwave"]')).toBeFocused();
   await page.click("#heroPic");
-  await expect(page).toHaveURL(/#style\/terminal\/everyday$/);
+  await expect(page).toHaveURL(/#style\/synthwave\/everyday$/);
   await expect(page.locator("#inspectorStageWrap svg")).toContainText("包裝出貨");
 });
 
@@ -89,7 +89,7 @@ test("every address in the sitemap exists, and so does every link on the templat
   const pages = [...readFileSync(join(__dirname, "../../sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)/g)].map(([, url]) => url.replace(site, "/"));
   expect(pages.filter((p) => p.includes("templates/"))).toHaveLength(26);
   const targets = new Set(pages);
-  expect(pages.filter((p) => p.startsWith("/en/styles/"))).toHaveLength(35);
+  expect(pages.filter((p) => p.startsWith("/en/styles/"))).toHaveLength(45);
   await inTurn(pages.filter((p) => /templates|styles/.test(p)), async (path) => {
     const html = await (await request.get(path)).text();
     for (const [, link] of html.matchAll(/ (?:href|src)="(?!https?:|#)([^"#]+)/g)) targets.add(new URL(link, `http://x${path}`).pathname);

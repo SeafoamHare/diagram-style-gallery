@@ -14,9 +14,9 @@
   const STUDIES = ["architecture", "flowchart", "sequence"]; // drawn by hand for each style
   const DIAGRAMS = ["everyday", ...STUDIES];
   const SHORT_DIAGRAM = { everyday: "日常", architecture: "架構", flowchart: "流程", sequence: "時序" };
-  const HERO_STYLES = ["ukiyoe", "blueprint", "mondrian", "sketchy", "terminal"];
+  const HERO_STYLES = ["porcelain", "blueprint", "memphis", "sketchy", "synthwave"];
   // One style per family in turn, so the first screen shows how different they are.
-  const FAMILY_ORDER = ["art", "concrete", "industrial", "custom", "presets", "interactive"];
+  const FAMILY_ORDER = ["color", "art", "color", "concrete", "color", "industrial", "custom", "color", "presets", "interactive"]; // whose turn it is; the colourful ones come round more often
   const isEn = () => window.I18N.lang === "en";
   const isNarrow = () => window.matchMedia("(max-width: 960px)").matches;
 
@@ -341,9 +341,9 @@
     const demos = all.filter((s) => window.DrawKit.NOT_FOR_PICTURES.includes(s.id)); // pages to look at, not styles to draw in
     const list = all.filter((s) => !demos.includes(s));
     const lead = list.filter((s) => !FAMILY_ORDER.includes(s.category));
-    const queues = FAMILY_ORDER.map((c) => list.filter((s) => s.category === c));
+    const queues = new Map(FAMILY_ORDER.map((c) => [c, list.filter((s) => s.category === c)]));
     const mixed = [];
-    while (queues.some((q) => q.length)) for (const q of queues) if (q.length) mixed.push(q.shift());
+    while ([...queues.values()].some((q) => q.length)) for (const c of FAMILY_ORDER) mixed.push(...queues.get(c).splice(0, 1));
     return [...lead, ...mixed, ...demos];
   }
 

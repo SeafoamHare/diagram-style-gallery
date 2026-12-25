@@ -1,0 +1,44 @@
+{
+  "id": "porcelain",
+  "name": "青花瓷",
+  "enName": "Blue-and-White Porcelain",
+  "category": "color",
+  "mode": "light",
+  "inspiration": "明代青花瓷，鈷藍畫在白釉上",
+  "summary": "白釉底、鈷藍線條和雙線外框，右上角一方小印。只用一種藍，安靜又有份量。",
+  "tags": [
+    "彩色",
+    "東方",
+    "典雅"
+  ],
+  "swatches": [
+    {
+      "name": "白釉",
+      "hex": "#f6f9fb"
+    },
+    {
+      "name": "純白",
+      "hex": "#ffffff"
+    },
+    {
+      "name": "淡青",
+      "hex": "#e6eef8"
+    },
+    {
+      "name": "鈷藍",
+      "hex": "#1746a2"
+    },
+    {
+      "name": "深青",
+      "hex": "#0f2f78"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#f6f9fb",
+    "--color-ink": "#0f2f78",
+    "--color-muted": "#2f4f8f",
+    "--color-accent": "#1746a2"
+  },
+  "spec": "白釉底 #f6f9fb、鈷藍 #1746a2 的雙線外框、連線與主角方塊，深青文字 #0f2f78，標題用襯線體，右上角印章。",
+  "prompt": "請使用「青花瓷（Blue-and-White Porcelain）」風格繪製這張圖表：\n- 靈感與氣質：明代青花瓷，鈷藍畫在白釉上\n- 色票：白釉 #f6f9fb / 純白 #ffffff / 淡青 #e6eef8 / 鈷藍 #1746a2 / 深青 #0f2f78\n- 視覺工藝：白釉底 #f6f9fb、鈷藍 #1746a2 的雙線外框、連線與主角方塊，深青文字 #0f2f78，標題用襯線體，右上角印章。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

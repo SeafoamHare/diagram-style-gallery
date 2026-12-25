@@ -90,17 +90,17 @@ test("a template does not cover up the visitor's own diagram", async ({ page }) 
 test("an accepted style is shown with its maker, its own words and its own page", async ({ page, baseURL }) => {
   await page.route("**/catalog.js", async (route) => {
     const response = await route.fetch();
-    const entry = { id: "memphis", name: "孟菲斯", inspiration: "孟菲斯設計團體 1981", author: "octocat", page: "styles/memphis.html", recipe: { wallColor: "#fff7f0", accentColor: "#c2185b" } };
+    const entry = { id: "night-market", name: "夜市招牌", inspiration: "夜市招牌的黃底紅字", author: "octocat", page: "styles/night-market.html", recipe: { wallColor: "#fff7f0", accentColor: "#c2185b" } };
     await route.fulfill({ response, body: `${await response.text()}\nwindow.DIAGRAM_GALLERY_CATALOG.community.push(${JSON.stringify(entry)});` });
   });
   await page.goto("/");
   await page.click('[data-cat="community"]');
-  const card = page.locator(".card", { hasText: "孟菲斯" });
+  const card = page.locator(".card", { hasText: "夜市招牌" });
   await expect(card).toContainText("@octocat");
-  await expect(card.locator(".card-summary")).toHaveText("孟菲斯設計團體 1981");
+  await expect(card.locator(".card-summary")).toHaveText("夜市招牌的黃底紅字");
   await expect(card.locator("svg")).toContainText("包裝出貨");
   await card.locator(".stage-link").click();
-  expect(await copiedBy(page, () => page.click("#btnInspShare"))).toBe(`${baseURL}styles/memphis.html`);
-  await page.goto("/#composer/mine/memphis"); // the button on that page
-  await expect(styleInUse(page)).toHaveAttribute("data-pick", "memphis");
+  expect(await copiedBy(page, () => page.click("#btnInspShare"))).toBe(`${baseURL}styles/night-market.html`);
+  await page.goto("/#composer/mine/night-market"); // the button on that page
+  await expect(styleInUse(page)).toHaveAttribute("data-pick", "night-market");
 });

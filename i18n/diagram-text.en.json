@@ -154,5 +154,8 @@
   "步驟 6：送回工具結果給 LLM 並推送 turn.finished": "Step 6: return the result to the LLM and push turn.finished",
   "hare_code 系統架構：決策與執行分離 · Terminal": "hare_code architecture: decisions kept apart from execution · Terminal",
   "Agent Turn 執行與工具權限判定流程 · Terminal": "How an agent turn runs and tools get permission · Terminal",
-  "工具核准與沙箱執行時序 · Terminal": "Tool approval and sandboxed execution · Terminal"
+  "工具核准與沙箱執行時序 · Terminal": "Tool approval and sandboxed execution · Terminal",
+  "流程圖展示單一 Agent Turn 如何壓縮、呼叫 LLM、依 Policy 規則放行或詢問使用者核准，並循環回寫直到輸出最終回覆。": "Flowchart: how one agent turn compacts the conversation, calls the LLM, allows a tool call by policy or asks the user first, and writes the result back until it sends the final reply.",
+  "時序圖展示 hare CLI/TUI 發起對話後，hare-core 呼叫 LLM、請求使用者核准，於 ALT 區分核准後沙箱執行或拒絕回報，最終結束回合。": "Sequence diagram: hare CLI/TUI starts a turn, hare-core calls the LLM and asks the user for approval, and an ALT block separates approval (the sandbox pod runs it) from denial.",
+  "工": "T"
 }

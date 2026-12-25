@@ -1,6 +1,6 @@
 # Diagram Style Gallery
 
-> Turns Mermaid (flowchart, sequence and state diagrams) or plain steps into good-looking SVG and PNG in 33 visual styles. In the browser or from the command line. Free, no sign-up. Each style also has a full spec in Markdown.
+> Turns Mermaid (flowchart, sequence and state diagrams) or plain steps into good-looking SVG and PNG in 43 visual styles. In the browser or from the command line. Free, no sign-up. Each style also has a full spec in Markdown.
 
 ## Write the diagram
 
@@ -75,6 +75,16 @@ Only when the diagram needs a layout of its own, read the style's spec at https:
 - [Hand-Drawn Whiteboard Filter](https://seafoamhare.github.io/diagram-style-gallery/profiles/sketchy.en.md): id `sketchy`, light. An SVG feTurbulence displacement filter gives tidy geometry a natural hand-drawn wobble. Friendly and informal. Best for: Brainstorms, early architecture discussions, relaxed tutorials.
 - [CLI Terminal / TUI Box Drawing](https://seafoamhare.github.io/diagram-style-gallery/profiles/terminal.en.md): id `terminal`, dark. A dark terminal window frame with monospace type and a single bright orange accent. A natural match for command-line tools. Best for: CLI tool READMEs, posts for terminal people.
 - [Full-Bleed Dot-Grid Notebook](https://seafoamhare.github.io/diagram-style-gallery/profiles/full-dotted.en.md): id `full-dotted`, light. A dot grid fills the viewport behind a centred, thinly framed diagram card. Works well in full-width pages. Best for: Full-screen slides, standalone project pages, workshop notes.
+- [Memphis 1981](https://seafoamhare.github.io/diagram-style-gallery/profiles/memphis.en.md): id `memphis`, light. Dotted pink wall, yellow diamonds, red blocks and teal lines, with three little shapes in the corner. Loud, funny and hard to forget. Best for: Event posters, social posts, creative classes.
+- [Blue-and-White Porcelain](https://seafoamhare.github.io/diagram-style-gallery/profiles/porcelain.en.md): id `porcelain`, light. White glaze, cobalt lines, a double border and a small seal. A single blue, calm but with presence. Best for: Cultural events, tea houses and restaurants, formal slides.
+- [Synthwave Night](https://seafoamhare.github.io/diagram-style-gallery/profiles/synthwave.en.md): id `synthwave`, dark. A deep violet night with a slant of pink light, electric-blue connectors and hot-pink highlights. Made for dark rooms. Best for: Game and music projects, streams, dark slides.
+- [Riso Pink & Forest Green](https://seafoamhare.github.io/diagram-style-gallery/profiles/riso-pink-green.en.md): id `riso-pink-green`, light. Only two inks, fluorescent pink and forest green, slightly out of register, like a zine fresh off the press. Best for: Zines, market flyers, course handouts.
+- [Macaron Planner](https://seafoamhare.github.io/diagram-style-gallery/profiles/macaron.en.md): id `macaron`, light. Cream background and round boxes in strawberry pink, lemon and mint. Soft and cute, and still easy to read. Best for: Class notices, planners and clubs, family events.
+- [Klein Blue](https://seafoamhare.github.io/diagram-style-gallery/profiles/klein-blue.en.md): id `klein-blue`, dark. One sheet of pure ultramarine with white lines and words, and gold only where it matters. Very striking on a projector. Best for: Opening slides, exhibition notices, brand pitches.
+- [Seventies Living Room](https://seafoamhare.github.io/diagram-style-gallery/profiles/seventies.en.md): id `seventies`, light. Caramel cream with avocado green, burnt orange and honey yellow under a striped band. Warm and retro. Best for: Restaurants and shops, brand stories, retro events.
+- [Homework Notebook](https://seafoamhare.github.io/diagram-style-gallery/profiles/homework-grid.en.md): id `homework-grid`, light. Pale green grid paper with pencil-like lines, and the teacher's red pen around what matters. Every child in Taiwan knows it. Best for: Lesson handouts, class notices, nostalgic themes.
+- [Swiss Poster Red](https://seafoamhare.github.io/diagram-style-gallery/profiles/swiss-red-poster.en.md): id `swiss-red-poster`, dark. Solid red, white lines and a white key box, no ornament at all. Readable from across the corridor. Best for: Posters, emergency procedures, bold announcements.
+- [Art Deco Black & Gold](https://seafoamhare.github.io/diagram-style-gallery/profiles/deco-gold.en.md): id `deco-gold`, dark. Gold lines on black inside a double frame, like a grand hotel menu or a film title. Formal without fuss. Best for: Ceremony run-downs, bars and hotels, year-end galas.
 
 ## Optional
 
