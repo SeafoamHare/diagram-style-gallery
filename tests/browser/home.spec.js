@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { boxes, expect, open, picture, source, styleInUse, test } from "./helpers.js";
 
 test("the home page shows the text and the picture it becomes, in several styles", async ({ page }) => {
@@ -54,4 +56,38 @@ test("every template on the templates page opens as the picture shown there", as
   await page.locator("#complaints .cta").click();
   await expect(picture(page)).toContainText("品保部");
   await expect(styleInUse(page)).toHaveAttribute("data-pick", "mondrian");
+});
+
+test("a template's own page leads to both of its pictures, in its style", async ({ page }) => {
+  await page.goto("/templates.html");
+  await page.locator("#leave-request h2 a").click();
+  await expect(page).toHaveURL(/templates\/leave-request\.html$/);
+  await expect(page.locator("h1")).toHaveText("請假流程圖");
+  const ctas = page.locator(".cta");
+  await ctas.nth(0).click();
+  await expect(picture(page)).toContainText("經理簽核");
+  await expect(styleInUse(page)).toHaveAttribute("data-pick", "matcha");
+  await page.goBack();
+  await ctas.nth(1).click();
+  await expect(picture(page)).toContainText("附上看診收據");
+  await expect(styleInUse(page)).toHaveAttribute("data-pick", "matcha");
+
+  await page.goto("/en/templates/order-status.html");
+  await page.locator(".cta").nth(1).click();
+  await expect(page).toHaveURL(/\/en\/#draw\/concrete-fluted\//);
+  await expect(picture(page)).toContainText("refund agreed");
+});
+
+test("every address in the sitemap exists, and so does every link on the template pages", async ({ request }) => {
+  const site = "https://seafoamhare.github.io/diagram-style-gallery/";
+  const pages = [...readFileSync(join(__dirname, "../../sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)/g)].map(([, url]) => url.replace(site, "/"));
+  expect(pages.filter((p) => p.includes("templates/"))).toHaveLength(26);
+  const targets = new Set(pages);
+  for (const path of pages.filter((p) => p.includes("templates"))) {
+    const html = await (await request.get(path)).text();
+    for (const [, link] of html.matchAll(/ (?:href|src)="(?!https?:|#)([^"#]+)/g)) targets.add(new URL(link, `http://x${path}`).pathname);
+    for (const [, link] of html.matchAll(/(?:href|content)="https:\/\/seafoamhare\.github\.io\/diagram-style-gallery\/([^"#]*)/g)) targets.add(`/${link}`);
+  }
+  const answers = await Promise.all([...targets].map(async (path) => [path, (await request.get(path)).status()]));
+  expect(answers.filter(([, status]) => status !== 200)).toEqual([]);
 });

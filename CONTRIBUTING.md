@@ -36,7 +36,8 @@ https://seafoamhare.github.io/diagram-style-gallery/styles/<代號>.html
 - 網站不用打包，也沒有執行期依賴，直接開啟 `index.html` 必須能用。
 - 介面文字以中文寫在程式裡，英文加在 `i18n.js`。
 - `draw.js`、`flow-layout.js`、`other-diagrams.js`、`templates.js` 由網頁和 `tools/draw.mjs` 共用，不能用到 DOM。
-- 範本寫在 `samples.js`，中英文都要有。搜尋用詞和用途寫在 `i18n/search.json`。改完執行 `node tools/build.mjs`。
+- 範本寫在 `samples.js`，它的獨立頁寫在 `tools/template-pages.mjs`，中英文都要有。新增範本，或改了範本的文字或頁面標題，先執行 `node tools/thumbs.mjs --templates` 重拍預覽圖（需要 Playwright）。
+- 搜尋用詞和用途寫在 `i18n/search.json`。以上改完都要執行 `node tools/build.mjs`。
 - `share.js` 的 `LINK_KEYS` 只能在最後面加新欄位，改順序會讓舊的分享連結失效。
 - 送出前執行：
 
@@ -83,7 +84,8 @@ Maintainers: save the JSON from the issue as `community/<id>.json`, add `"author
 - The site has no build step at runtime and no dependencies. Opening `index.html` directly must keep working.
 - Interface text is written in Chinese in the code. Add the English to `i18n.js`.
 - The page and `tools/draw.mjs` share `draw.js`, `flow-layout.js`, `other-diagrams.js` and `templates.js`, so these must not touch the DOM.
-- Templates live in `samples.js`, in both languages. Search words and uses live in `i18n/search.json`. Run `node tools/build.mjs` afterwards.
+- Templates live in `samples.js` and their own pages in `tools/template-pages.mjs`, both in two languages. After adding one, or changing its text or heading, run `node tools/thumbs.mjs --templates` to redraw the link previews (needs Playwright).
+- Search words and uses live in `i18n/search.json`. Run `node tools/build.mjs` after any of these.
 - `LINK_KEYS` in `share.js` is append-only. Reordering it breaks links people have already shared.
 - Before you send a PR, run `node --test "tests/*.test.mjs"` and `node tools/build.mjs --check`.
 - If you changed the page, also run the browser tests (half a minute, needs Python 3): `npm install --no-save playwright@1.63.0 && npx playwright install chromium` once, then `npx playwright test -c tests/browser`. GitHub runs everything on each PR.

@@ -129,11 +129,12 @@ i18n.js  i18n/                     介面、風格與圖中文字的英文版，
 catalog.json  profiles/*.json      風格資料（來源）
 community/*.json                   社群投稿的風格（來源）
 specimens/  thumbs/                標本與縮圖
-styles/  templates.html  en/       每套風格的頁面、範本頁、英文首頁（產生的檔案）
+styles/  templates.html  templates/  en/   每套風格與每份範本的頁面、英文首頁（產生的檔案）
 skills/                            給 AI agent 的 skill（產生的檔案）
 LICENSES/                          改作來源的授權條款
 tools/draw.mjs                     出圖指令
 tools/build.mjs  tools/spec.mjs    產生 catalog.js、styles/、en/、profiles/*.md、llms.txt 等
+tools/template-pages.mjs           每份範本獨立頁的說明與變化版（來源）
 tools/thumbs.mjs                   重拍縮圖
 tests/  tests/browser/             單元測試與瀏覽器測試
 ```

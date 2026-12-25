@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order status state diagram template in Mermaid</title>
+  <meta name="description" content="Do engineering, support and operations mean the same thing by “paid”? Draw the states and what moves an order between them, and settle it before anyone writes code." />
+  <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/en/templates/order-status.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/templates/order-status.html" />
+  <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/templates/order-status.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Diagram Style Gallery" />
+  <meta property="og:title" content="Order status state diagram template in Mermaid" />
+  <meta property="og:description" content="Do engineering, support and operations mean the same thing by “paid”? Draw the states and what moves an order between them, and settle it before anyone writes code." />
+  <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/en/templates/order-status.html" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/templates/order-status.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="../../assets/style-page.css" />
+  <script src="../../visits.js" defer></script>
+</head>
+<body class="templates template">
+  <header>
+    <a href="../templates.html">← Flowchart templates</a>
+    <h1>Order status state diagram (Mermaid)</h1>
+    <p>Do engineering, support and operations mean the same thing by “paid”? Draw the states and what moves an order between them, and settle it before anyone writes code.</p>
+  </header>
+  <main>
+    <div>
+      <div class="picture" style="background:#dad9d4"><svg width="1439" height="320" viewBox="0 0 1439 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dsg-1j2zxdj-title">
+<title id="dsg-1j2zxdj-title">Order status</title>
+<defs>
+<marker id="dsg-1j2zxdj-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#404347"/>
+</marker>
+<marker id="dsg-1j2zxdj-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#85421a"/>
+</marker>
+<marker id="dsg-1j2zxdj-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#27475e"/>
+</marker>
+<marker id="dsg-1j2zxdj-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polyline points="0 0, 8 3, 0 6" fill="none" stroke="#404347" stroke-width="1.2"/>
+</marker>
+<pattern id="dsg-1j2zxdj-wall-tex" width="192" height="120" patternUnits="userSpaceOnUse">
+<rect width="192" height="120" fill="none" stroke="rgba(24,26,28,0.094)" stroke-width="0.8"/>
+<circle cx="24" cy="28" r="2.1" fill="rgba(24,26,28,0.137)"/><circle cx="23.7" cy="27.7" r="0.9" fill="rgba(255,255,255,0.364)"/><circle cx="96" cy="28" r="2.1" fill="rgba(24,26,28,0.137)"/><circle cx="95.7" cy="27.7" r="0.9" fill="rgba(255,255,255,0.364)"/><circle cx="168" cy="28" r="2.1" fill="rgba(24,26,28,0.137)"/><circle cx="167.7" cy="27.7" r="0.9" fill="rgba(255,255,255,0.364)"/><circle cx="24" cy="92" r="2.1" fill="rgba(24,26,28,0.137)"/><circle cx="23.7" cy="91.7" r="0.9" fill="rgba(255,255,255,0.364)"/><circle cx="96" cy="92" r="2.1" fill="rgba(24,26,28,0.137)"/><circle cx="95.7" cy="91.7" r="0.9" fill="rgba(255,255,255,0.364)"/><circle cx="168" cy="92" r="2.1" fill="rgba(24,26,28,0.137)"/><circle cx="167.7" cy="91.7" r="0.9" fill="rgba(255,255,255,0.364)"/>
+</pattern>
+<filter id="dsg-1j2zxdj-node-fx" x="-8%" y="-8%" width="120%" height="130%">
+<feDropShadow dx="0" dy="3.5" stdDeviation="2.8" flood-color="#14161a" flood-opacity="0.130"/>
+<feDropShadow dx="0" dy="1" stdDeviation="0.5" flood-color="#14161a" flood-opacity="0.078"/>
+</filter>
+<pattern id="dsg-1j2zxdj-glass-fill" width="7" height="40" patternUnits="userSpaceOnUse">
+<rect x="0" y="0" width="7" height="40" fill="rgba(228,236,235,0.540)"/>
+<rect x="0" y="0" width="2.2" height="40" fill="rgba(255,255,255,0.459)"/>
+<line x1="6.5" y1="0" x2="6.5" y2="40" stroke="rgba(34,42,46,0.14)" stroke-width="0.7"/>
+</pattern>
+</defs>
+<rect width="100%" height="100%" fill="#dad9d4"/>
+<rect width="100%" height="100%" fill="url(#dsg-1j2zxdj-wall-tex)"/>
+<g><rect x="36" y="24" width="1367" height="8" fill="#f0f0ee"/><path d="M41 24v8M47 24v8M53 24v8M59 24v8M65 24v8M71 24v8M77 24v8M83 24v8M89 24v8M95 24v8M101 24v8M107 24v8M113 24v8M119 24v8M125 24v8M131 24v8M137 24v8M143 24v8M149 24v8M155 24v8M161 24v8M167 24v8M173 24v8M179 24v8M185 24v8M191 24v8M197 24v8M203 24v8M209 24v8M215 24v8M221 24v8M227 24v8M233 24v8M239 24v8M245 24v8M251 24v8M257 24v8M263 24v8M269 24v8M275 24v8M281 24v8M287 24v8M293 24v8M299 24v8M305 24v8M311 24v8M317 24v8M323 24v8M329 24v8M335 24v8M341 24v8M347 24v8M353 24v8M359 24v8M365 24v8M371 24v8M377 24v8M383 24v8M389 24v8M395 24v8M401 24v8M407 24v8M413 24v8M419 24v8M425 24v8M431 24v8M437 24v8M443 24v8M449 24v8M455 24v8M461 24v8M467 24v8M473 24v8M479 24v8M485 24v8M491 24v8M497 24v8M503 24v8M509 24v8M515 24v8M521 24v8M527 24v8M533 24v8M539 24v8M545 24v8M551 24v8M557 24v8M563 24v8M569 24v8M575 24v8M581 24v8M587 24v8M593 24v8M599 24v8M605 24v8M611 24v8M617 24v8M623 24v8M629 24v8M635 24v8M641 24v8M647 24v8M653 24v8M659 24v8M665 24v8M671 24v8M677 24v8M683 24v8M689 24v8M695 24v8M701 24v8M707 24v8M713 24v8M719 24v8M725 24v8M731 24v8M737 24v8M743 24v8M749 24v8M755 24v8M761 24v8M767 24v8M773 24v8M779 24v8M785 24v8M791 24v8M797 24v8M803 24v8M809 24v8M815 24v8M821 24v8M827 24v8M833 24v8M839 24v8M845 24v8M851 24v8M857 24v8M863 24v8M869 24v8M875 24v8M881 24v8M887 24v8M893 24v8M899 24v8M905 24v8M911 24v8M917 24v8M923 24v8M929 24v8M935 24v8M941 24v8M947 24v8M953 24v8M959 24v8M965 24v8M971 24v8M977 24v8M983 24v8M989 24v8M995 24v8M1001 24v8M1007 24v8M1013 24v8M1019 24v8M1025 24v8M1031 24v8M1037 24v8M1043 24v8M1049 24v8M1055 24v8M1061 24v8M1067 24v8M1073 24v8M1079 24v8M1085 24v8M1091 24v8M1097 24v8M1103 24v8M1109 24v8M1115 24v8M1121 24v8M1127 24v8M1133 24v8M1139 24v8M1145 24v8M1151 24v8M1157 24v8M1163 24v8M1169 24v8M1175 24v8M1181 24v8M1187 24v8M1193 24v8M1199 24v8M1205 24v8M1211 24v8M1217 24v8M1223 24v8M1229 24v8M1235 24v8M1241 24v8M1247 24v8M1253 24v8M1259 24v8M1265 24v8M1271 24v8M1277 24v8M1283 24v8M1289 24v8M1295 24v8M1301 24v8M1307 24v8M1313 24v8M1319 24v8M1325 24v8M1331 24v8M1337 24v8M1343 24v8M1349 24v8M1355 24v8M1361 24v8M1367 24v8M1373 24v8M1379 24v8M1385 24v8M1391 24v8M1397 24v8" stroke="#1c1d1f" stroke-opacity="0.28" stroke-width="1"/><rect x="36" y="23" width="1367" height="2" fill="#1c1d1f"/><rect x="36" y="32" width="1367" height="1" fill="#1c1d1f"/><text x="36" y="64" fill="#1c1d1f" font-size="24" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">Order status</text></g>
+<g transform="translate(0 97)">
+<g>
+<path d="M 168,103 L 214,103" fill="none" stroke="#27475e" stroke-width="1.1" marker-end="url(#dsg-1j2zxdj-arrow-link)"/>
+<path d="M 346,93 L 353,93 Q 360,93 360,86 L 360,70 Q 360,62 368,62 L 528.8,62" fill="none" stroke="#27475e" stroke-width="1.1" marker-end="url(#dsg-1j2zxdj-arrow-link)"/>
+<path d="M 346,113 L 353,113 Q 360,113 360,120 L 360,136 Q 360,144 368,144 L 528.8,144" fill="none" stroke="#27475e" stroke-width="1.1" marker-end="url(#dsg-1j2zxdj-arrow-link)"/>
+<path d="M 660.8,62 L 830.4,62" fill="none" stroke="#27475e" stroke-width="1.1" marker-end="url(#dsg-1j2zxdj-arrow-link)"/>
+<path d="M 962.4,62.1 L 1092.4,62.1" fill="none" stroke="#27475e" stroke-width="1.1" marker-end="url(#dsg-1j2zxdj-arrow-link)"/>
+<path d="M 1224.4,62.1 L 1270.4,62.1" fill="none" stroke="#27475e" stroke-width="1.1" marker-end="url(#dsg-1j2zxdj-arrow-link)"/>
+</g>
+<rect x="381.59999999999997" y="53" width="117.59999999999998" height="18" rx="0" fill="#dad9d4"/><text x="440.4" y="66" fill="#27475e" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">payment received</text>
+<rect x="375" y="135" width="130.79999999999995" height="18" rx="0" fill="#dad9d4"/><text x="440.4" y="148" fill="#27475e" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">no payment in 24 h</text>
+<rect x="689.8" y="53" width="117.59999999999998" height="18" rx="0" fill="#dad9d4"/><text x="748.5999999999999" y="66" fill="#27475e" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">courier takes it</text>
+<rect x="991.3999999999999" y="53.053219171149976" width="77.99999999999999" height="18" rx="0" fill="#dad9d4"/><text x="1030.3999999999999" y="66.05321917114998" fill="#27475e" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">signed for</text>
+<g>
+<rect x="36" y="77" width="132" height="52" rx="26" fill="#dad9d4" filter="url(#dsg-1j2zxdj-node-fx)"/>
+<rect x="36" y="77" width="132" height="52" rx="26" fill="#f1f0eb" stroke="#404347" stroke-width="1.05"/>
+<text x="102" y="107" fill="#1c1d1f" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Start</text>
+</g>
+<g>
+<rect x="214" y="75" width="132" height="56" rx="8" fill="#dad9d4" filter="url(#dsg-1j2zxdj-node-fx)"/>
+<rect x="214" y="75" width="132" height="56" rx="8" fill="#faf9f5" stroke="#1c1d1f" stroke-width="1.05"/>
+<line x1="215" y1="76" x2="345" y2="76" stroke="rgba(255,255,255,0.82)" stroke-width="0.8"/><line x1="215" y1="129.8" x2="345" y2="129.8" stroke="#cfc9be" stroke-width="1.8"/>
+<text x="280" y="107" fill="#1c1d1f" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Unpaid</text>
+</g>
+<g>
+<rect x="528.8" y="36" width="132" height="52" rx="8" fill="#dad9d4" filter="url(#dsg-1j2zxdj-node-fx)"/>
+<rect x="528.8" y="36" width="132" height="52" rx="8" fill="#faf9f5" stroke="#1c1d1f" stroke-width="1.05"/>
+<line x1="529.8" y1="37" x2="659.8" y2="37" stroke="rgba(255,255,255,0.82)" stroke-width="0.8"/><line x1="529.8" y1="86.8" x2="659.8" y2="86.8" stroke="#cfc9be" stroke-width="1.8"/>
+<text x="594.8" y="66" fill="#1c1d1f" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Paid</text>
+</g>
+<g>
+<rect x="528.8" y="118" width="132" height="52" rx="8" fill="#dad9d4" filter="url(#dsg-1j2zxdj-node-fx)"/>
+<rect x="528.8" y="118" width="132" height="52" rx="8" fill="#faf9f5" stroke="#1c1d1f" stroke-width="1.05"/>
+<line x1="529.8" y1="119" x2="659.8" y2="119" stroke="rgba(255,255,255,0.82)" stroke-width="0.8"/><line x1="529.8" y1="168.8" x2="659.8" y2="168.8" stroke="#cfc9be" stroke-width="1.8"/>
+<text x="594.8" y="148" fill="#1c1d1f" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Cancelled</text>
+</g>
+<g>
+<rect x="830.3999999999999" y="36.053219171149976" width="132" height="52" rx="8" fill="#dad9d4" filter="url(#dsg-1j2zxdj-node-fx)"/>
+<rect x="830.3999999999999" y="36.053219171149976" width="132" height="52" rx="8" fill="#faf9f5" stroke="#1c1d1f" stroke-width="1.05"/>
+<line x1="831.3999999999999" y1="37.053219171149976" x2="961.3999999999999" y2="37.053219171149976" stroke="rgba(255,255,255,0.82)" stroke-width="0.8"/><line x1="831.3999999999999" y1="86.85321917114997" x2="961.3999999999999" y2="86.85321917114997" stroke="#cfc9be" stroke-width="1.8"/>
+<text x="896.3999999999999" y="66" fill="#1c1d1f" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Shipped</text>
+</g>
+<g>
+<rect x="1092.3999999999999" y="36.10643834229994" width="132" height="52" rx="8" fill="#dad9d4" filter="url(#dsg-1j2zxdj-node-fx)"/>
+<rect x="1092.3999999999999" y="36.10643834229994" width="132" height="52" rx="8" fill="#faf9f5" stroke="#1c1d1f" stroke-width="1.05"/>
+<line x1="1093.3999999999999" y1="37.10643834229994" x2="1223.3999999999999" y2="37.10643834229994" stroke="rgba(255,255,255,0.82)" stroke-width="0.8"/><line x1="1093.3999999999999" y1="86.90643834229994" x2="1223.3999999999999" y2="86.90643834229994" stroke="#cfc9be" stroke-width="1.8"/>
+<text x="1158.3999999999999" y="66.1" fill="#1c1d1f" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Done</text>
+</g>
+<g>
+<rect x="1270.3999999999999" y="36.10643834229994" width="132" height="52" rx="26" fill="#dad9d4" filter="url(#dsg-1j2zxdj-node-fx)"/>
+<rect x="1270.3999999999999" y="36.10643834229994" width="132" height="52" rx="26" fill="#f1f0eb" stroke="#404347" stroke-width="1.05"/>
+<text x="1336.3999999999999" y="66.1" fill="#1c1d1f" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">End</text>
+</g>
+</g>
+</svg></div>
+      <p class="after"><a class="cta" href="../#template/order-status/concrete-fluted">Make it mine</a> <span>Style: <a href="../../styles/concrete-fluted.html">Fluted Glass &amp; Gallery Frames</a></span></p>
+      <pre>---
+title: Order status
+---
+stateDiagram-v2
+  direction LR
+  [*] --&gt; Unpaid
+  Unpaid --&gt; Paid : payment received
+  Unpaid --&gt; Cancelled : no payment in 24 h
+  Paid --&gt; Shipped : courier takes it
+  Shipped --&gt; Done : signed for
+  Done --&gt; [*]</pre>
+    </div>
+    <section>
+      <h2>Settle these before you use it</h2>
+      <ul><li>A box says what the order is now. The words on a line say what happened.</li><li>Every state except the last needs a way out, or orders get stuck there.</li><li>Running out of time is an event too. Here an order is cancelled after 24 hours without payment.</li><li>Draw returns and refunds separately. The version below is ready to use.</li></ul>
+    </section>
+    <section id="variant">
+      <h2>Refund status: from request to payment</h2>
+      <p>Kept apart from the order, so both stay easy to read.</p>
+      <div class="picture" style="background:#dad9d4"><svg width="1104" height="320" viewBox="0 0 1104 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dsg-18xz5ek-title">
+<title id="dsg-18xz5ek-title">Refund status</title>
+<defs>
+<marker id="dsg-18xz5ek-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#404347"/>
+</marker>
+<marker id="dsg-18xz5ek-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#85421a"/>
+</marker>
+<marker id="dsg-18xz5ek-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#27475e"/>
+</marker>
+<marker id="dsg-18xz5ek-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polyline points="0 0, 8 3, 0 6" fill="none" stroke="#404347" stroke-width="1.2"/>
+</marker>
+<pattern id="dsg-18xz5ek-wall-tex" width="192" height="120" patternUnits="userSpaceOnUse">
+<rect width="192" height="120" fill="none" stroke="rgba(24,26,28,0.094)" stroke-width="0.8"/>
+<circle cx="24" cy="28" r="2.1" fill="rgba(24,26,28,0.137)"/><circle cx="23.7" cy="27.7" r="0.9" fill="rgba(255,255,255,0.364)"/><circle cx="96" cy="28" r="2.1" fill="rgba(24,26,28,0.137)"/><circle cx="95.7" cy="27.7" r="0.9" fill="rgba(255,255,255,0.364)"/><circle cx="168" cy="28" r="2.1" fill="rgba(24,26,28,0.137)"/><circle cx="167.7" cy="27.7" r="0.9" fill="rgba(255,255,255,0.364)"/><circle cx="24" cy="92" r="2.1" fill="rgba(24,26,28,0.137)"/><circle cx="23.7" cy="91.7" r="0.9" fill="rgba(255,255,255,0.364)"/><circle cx="96" cy="92" r="2.1" fill="rgba(24,26,28,0.137)"/><circle cx="95.7" cy="91.7" r="0.9" fill="rgba(255,255,255,0.364)"/><circle cx="168" cy="92" r="2.1" fill="rgba(24,26,28,0.137)"/><circle cx="167.7" cy="91.7" r="0.9" fill="rgba(255,255,255,0.364)"/>
+</pattern>
+<filter id="dsg-18xz5ek-node-fx" x="-8%" y="-8%" width="120%" height="130%">
+<feDropShadow dx="0" dy="3.5" stdDeviation="2.8" flood-color="#14161a" flood-opacity="0.130"/>
+<feDropShadow dx="0" dy="1" stdDeviation="0.5" flood-color="#14161a" flood-opacity="0.078"/>
+</filter>
+<pattern id="dsg-18xz5ek-glass-fill" width="7" height="40" patternUnits="userSpaceOnUse">
+<rect x="0" y="0" width="7" height="40" fill="rgba(228,236,235,0.540)"/>
+<rect x="0" y="0" width="2.2" height="40" fill="rgba(255,255,255,0.459)"/>
+<line x1="6.5" y1="0" x2="6.5" y2="40" stroke="rgba(34,42,46,0.14)" stroke-width="0.7"/>
+</pattern>
+</defs>
+<rect width="100%" height="100%" fill="#dad9d4"/>
+<rect width="100%" height="100%" fill="url(#dsg-18xz5ek-wall-tex)"/>
+<g><rect x="36" y="24" width="1032" height="8" fill="#f0f0ee"/><path d="M41 24v8M47 24v8M53 24v8M59 24v8M65 24v8M71 24v8M77 24v8M83 24v8M89 24v8M95 24v8M101 24v8M107 24v8M113 24v8M119 24v8M125 24v8M131 24v8M137 24v8M143 24v8M149 24v8M155 24v8M161 24v8M167 24v8M173 24v8M179 24v8M185 24v8M191 24v8M197 24v8M203 24v8M209 24v8M215 24v8M221 24v8M227 24v8M233 24v8M239 24v8M245 24v8M251 24v8M257 24v8M263 24v8M269 24v8M275 24v8M281 24v8M287 24v8M293 24v8M299 24v8M305 24v8M311 24v8M317 24v8M323 24v8M329 24v8M335 24v8M341 24v8M347 24v8M353 24v8M359 24v8M365 24v8M371 24v8M377 24v8M383 24v8M389 24v8M395 24v8M401 24v8M407 24v8M413 24v8M419 24v8M425 24v8M431 24v8M437 24v8M443 24v8M449 24v8M455 24v8M461 24v8M467 24v8M473 24v8M479 24v8M485 24v8M491 24v8M497 24v8M503 24v8M509 24v8M515 24v8M521 24v8M527 24v8M533 24v8M539 24v8M545 24v8M551 24v8M557 24v8M563 24v8M569 24v8M575 24v8M581 24v8M587 24v8M593 24v8M599 24v8M605 24v8M611 24v8M617 24v8M623 24v8M629 24v8M635 24v8M641 24v8M647 24v8M653 24v8M659 24v8M665 24v8M671 24v8M677 24v8M683 24v8M689 24v8M695 24v8M701 24v8M707 24v8M713 24v8M719 24v8M725 24v8M731 24v8M737 24v8M743 24v8M749 24v8M755 24v8M761 24v8M767 24v8M773 24v8M779 24v8M785 24v8M791 24v8M797 24v8M803 24v8M809 24v8M815 24v8M821 24v8M827 24v8M833 24v8M839 24v8M845 24v8M851 24v8M857 24v8M863 24v8M869 24v8M875 24v8M881 24v8M887 24v8M893 24v8M899 24v8M905 24v8M911 24v8M917 24v8M923 24v8M929 24v8M935 24v8M941 24v8M947 24v8M953 24v8M959 24v8M965 24v8M971 24v8M977 24v8M983 24v8M989 24v8M995 24v8M1001 24v8M1007 24v8M1013 24v8M1019 24v8M1025 24v8M1031 24v8M1037 24v8M1043 24v8M1049 24v8M1055 24v8M1061 24v8M1067 24v8" stroke="#1c1d1f" stroke-opacity="0.28" stroke-width="1"/><rect x="36" y="23" width="1032" height="2" fill="#1c1d1f"/><rect x="36" y="32" width="1032" height="1" fill="#1c1d1f"/><text x="36" y="64" fill="#1c1d1f" font-size="24" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">Refund status</text></g>
+<g transform="translate(0 96.5)">
+<g>
+<path d="M 168,94 L 214,94" fill="none" stroke="#27475e" stroke-width="1.1" marker-end="url(#dsg-18xz5ek-arrow-link)"/>
+<path d="M 346,84 L 353,84 Q 360,84 360,77 L 360,70 Q 360,62 368,62 L 495.8,62" fill="none" stroke="#27475e" stroke-width="1.1" marker-end="url(#dsg-18xz5ek-arrow-link)"/>
+<path d="M 346,104 L 353,104 Q 360,104 360,111 L 360,136 Q 360,144 368,144 L 495.8,144" fill="none" stroke="#27475e" stroke-width="1.1" marker-end="url(#dsg-18xz5ek-arrow-link)"/>
+<path d="M 627.8,144 L 757.8,144" fill="none" stroke="#27475e" stroke-width="1.1" marker-end="url(#dsg-18xz5ek-arrow-link)"/>
+<path d="M 889.8,144 L 935.8,144" fill="none" stroke="#27475e" stroke-width="1.1" marker-end="url(#dsg-18xz5ek-arrow-link)"/>
+</g>
+<rect x="375" y="53" width="97.79999999999998" height="18" rx="0" fill="#dad9d4"/><text x="423.9" y="66" fill="#27475e" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">rules not met</text>
+<rect x="375" y="135" width="97.79999999999998" height="18" rx="0" fill="#dad9d4"/><text x="423.9" y="148" fill="#27475e" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">refund agreed</text>
+<rect x="656.8" y="135" width="77.99999999999999" height="18" rx="0" fill="#dad9d4"/><text x="695.8" y="148" fill="#27475e" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">money sent</text>
+<g>
+<rect x="36" y="68" width="132" height="52" rx="26" fill="#dad9d4" filter="url(#dsg-18xz5ek-node-fx)"/>
+<rect x="36" y="68" width="132" height="52" rx="26" fill="#f1f0eb" stroke="#404347" stroke-width="1.05"/>
+<text x="102" y="98" fill="#1c1d1f" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Start</text>
+</g>
+<g>
+<rect x="214" y="66" width="132" height="56" rx="8" fill="#dad9d4" filter="url(#dsg-18xz5ek-node-fx)"/>
+<rect x="214" y="66" width="132" height="56" rx="8" fill="#faf9f5" stroke="#1c1d1f" stroke-width="1.05"/>
+<line x1="215" y1="67" x2="345" y2="67" stroke="rgba(255,255,255,0.82)" stroke-width="0.8"/><line x1="215" y1="120.8" x2="345" y2="120.8" stroke="#cfc9be" stroke-width="1.8"/>
+<text x="280" y="98" fill="#1c1d1f" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Reviewing</text>
+</g>
+<g>
+<rect x="495.79999999999995" y="36" width="132" height="52" rx="8" fill="#dad9d4" filter="url(#dsg-18xz5ek-node-fx)"/>
+<rect x="495.79999999999995" y="36" width="132" height="52" rx="8" fill="#faf9f5" stroke="#1c1d1f" stroke-width="1.05"/>
+<line x1="496.79999999999995" y1="37" x2="626.8" y2="37" stroke="rgba(255,255,255,0.82)" stroke-width="0.8"/><line x1="496.79999999999995" y1="86.8" x2="626.8" y2="86.8" stroke="#cfc9be" stroke-width="1.8"/>
+<text x="561.8" y="66" fill="#1c1d1f" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Refused</text>
+</g>
+<g>
+<rect x="495.79999999999995" y="118" width="132" height="52" rx="8" fill="#dad9d4" filter="url(#dsg-18xz5ek-node-fx)"/>
+<rect x="495.79999999999995" y="118" width="132" height="52" rx="8" fill="#faf9f5" stroke="#1c1d1f" stroke-width="1.05"/>
+<line x1="496.79999999999995" y1="119" x2="626.8" y2="119" stroke="rgba(255,255,255,0.82)" stroke-width="0.8"/><line x1="496.79999999999995" y1="168.8" x2="626.8" y2="168.8" stroke="#cfc9be" stroke-width="1.8"/>
+<text x="561.8" y="148" fill="#1c1d1f" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Approved</text>
+</g>
+<g>
+<rect x="757.8" y="118.0042724609375" width="132" height="52" rx="8" fill="#dad9d4" filter="url(#dsg-18xz5ek-node-fx)"/>
+<rect x="757.8" y="118.0042724609375" width="132" height="52" rx="8" fill="#faf9f5" stroke="#1c1d1f" stroke-width="1.05"/>
+<line x1="758.8" y1="119.0042724609375" x2="888.8" y2="119.0042724609375" stroke="rgba(255,255,255,0.82)" stroke-width="0.8"/><line x1="758.8" y1="168.8042724609375" x2="888.8" y2="168.8042724609375" stroke="#cfc9be" stroke-width="1.8"/>
+<text x="823.8" y="148" fill="#1c1d1f" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Refunded</text>
+</g>
+<g>
+<rect x="935.8" y="118.0042724609375" width="132" height="52" rx="26" fill="#dad9d4" filter="url(#dsg-18xz5ek-node-fx)"/>
+<rect x="935.8" y="118.0042724609375" width="132" height="52" rx="26" fill="#f1f0eb" stroke="#404347" stroke-width="1.05"/>
+<text x="1001.8" y="148" fill="#1c1d1f" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">End</text>
+</g>
+</g>
+</svg></div>
+      <p class="after"><a class="cta" href="../#draw/concrete-fluted/---%0Atitle%3A%20Refund%20status%0A---%0AstateDiagram-v2%0A%20%20direction%20LR%0A%20%20%5B*%5D%20--%3E%20Reviewing%0A%20%20Reviewing%20--%3E%20Refused%20%3A%20rules%20not%20met%0A%20%20Reviewing%20--%3E%20Approved%20%3A%20refund%20agreed%0A%20%20Approved%20--%3E%20Refunded%20%3A%20money%20sent%0A%20%20Refunded%20--%3E%20%5B*%5D">Make it mine</a></p>
+      <pre>---
+title: Refund status
+---
+stateDiagram-v2
+  direction LR
+  [*] --&gt; Reviewing
+  Reviewing --&gt; Refused : rules not met
+  Reviewing --&gt; Approved : refund agreed
+  Approved --&gt; Refunded : money sent
+  Refunded --&gt; [*]</pre>
+    </section>
+    <section>
+      <h2>Other templates</h2>
+      <ul class="cards"><li><a href="leave-request.html"><img src="../../thumbs/en/templates/leave-request.png" width="1200" height="630" alt="" loading="lazy" />Leave request flowchart</a></li><li><a href="returns.html"><img src="../../thumbs/en/templates/returns.png" width="1200" height="630" alt="" loading="lazy" />Returns and refunds flowchart</a></li><li><a href="complaints.html"><img src="../../thumbs/en/templates/complaints.png" width="1200" height="630" alt="" loading="lazy" />Complaint handling flowchart</a></li><li><a href="onboarding.html"><img src="../../thumbs/en/templates/onboarding.png" width="1200" height="630" alt="" loading="lazy" />New hire onboarding flowchart</a></li></ul>
+      <p><a href="../templates.html">See all 13 templates</a></p>
+    </section>
+  </main>
+  <footer>
+    <a href="../">Diagram Style Gallery</a>
+    <a href="../../templates/order-status.html">中文</a>
+    <a href="https://github.com/SeafoamHare/diagram-style-gallery">GitHub</a>
+  </footer>
+</body>
+</html>
