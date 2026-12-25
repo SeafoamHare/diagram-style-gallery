@@ -4,7 +4,8 @@
      npm install --no-save playwright && npx playwright install chromium
      node tools/thumbs.mjs [style-id ...]        all styles when no id is given
 
-   Writes thumbs/<id>-<diagram>.png (link previews), .webp (gallery) and thumbs/en/*.webp (English gallery). */
+   Writes thumbs/<id>-<diagram>.webp (gallery), thumbs/en/*.webp (English gallery) and, for the first
+   diagram of each style, a .png (link previews, which not every site can show as WebP). */
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -44,7 +45,7 @@ async function shrink(canvas, png, type, quality) {
 mkdirSync(join(ROOT, "thumbs/en"), { recursive: true });
 const jobs = catalog.styles
   .filter((s) => !only.length || only.includes(s.id))
-  .flatMap((s) => s.diagrams.map((d) => ({ file: join(ROOT, s.files[d]), name: `${s.id}-${d}` })));
+  .flatMap((s) => s.diagrams.map((d, i) => ({ file: join(ROOT, s.files[d]), name: `${s.id}-${d}`, preview: i === 0 })));
 const count = jobs.length;
 
 async function worker() {
@@ -56,11 +57,11 @@ async function worker() {
     return page.screenshot();
   };
   for (let job = jobs.shift(); job; job = jobs.shift()) {
-    const { file, name } = job;
+    const { file, name, preview } = job;
     if (!englishOnly) {
       await page.goto(pathToFileURL(file).href, { waitUntil: "load" });
       const png = await capture();
-      writeFileSync(join(ROOT, `thumbs/${name}.png`), await shrink(canvas, png, "image/png"));
+      if (preview) writeFileSync(join(ROOT, `thumbs/${name}.png`), await shrink(canvas, png, "image/png"));
       writeFileSync(join(ROOT, `thumbs/${name}.webp`), await shrink(canvas, png, "image/webp", 0.86));
     }
     await page.setContent(translateDiagram(readFileSync(file, "utf8")), { waitUntil: "load" });

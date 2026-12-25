@@ -44,7 +44,7 @@ const styles = catalog.styles.map((s) => {
     problems.push(`i18n/styles.en.json: "${s.id}" is missing or has the wrong number of swatches`);
     return s;
   }
-  for (const f of [s.profilePath, ...Object.values(s.files), ...s.diagrams.flatMap((d) => [`thumbs/${s.id}-${d}.png`, `thumbs/${s.id}-${d}.webp`, `thumbs/en/${s.id}-${d}.webp`])]) {
+  for (const f of [s.profilePath, ...Object.values(s.files), `thumbs/${s.id}-${s.diagrams[0]}.png`, ...s.diagrams.flatMap((d) => [`thumbs/${s.id}-${d}.webp`, `thumbs/en/${s.id}-${d}.webp`])]) {
     if (!existsSync(join(ROOT, f))) problems.push(`${s.id}: ${f} does not exist`);
   }
   const profile = json(s.profilePath);
@@ -63,9 +63,8 @@ const styles = catalog.styles.map((s) => {
   ].join("\n");
   const [first, ...rest] = s.prompt.split("\n");
   const zhPrompt = [first, ...rest.slice(0, -1), ...promptDetails(specimen.zh, "zh"), rest.at(-1)].join("\n");
-  const { thumbs, ...kept } = s;
   return {
-    ...kept,
+    ...s,
     prompt: zhPrompt,
     page: `styles/${s.id}.html`,
     en: { inspiration: en.inspiration, summary: en.summary, bestFor: en.bestFor, swatches: en.swatches, prompt: enPrompt },
