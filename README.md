@@ -117,8 +117,11 @@ i18n.js  i18n/                     介面、風格與圖中文字的英文版
 catalog.json  profiles/*.json      風格資料（來源）
 community/*.json                   社群投稿的風格（來源）
 specimens/  thumbs/                標本與縮圖
+styles/                            每套風格的靜態頁（產生的檔案）
 tools/draw.mjs                     出圖指令
-tools/build.mjs                    產生 catalog.js、styles/、profiles/*.md、llms.txt、sitemap.xml
+tools/build.mjs  tools/spec.mjs    產生 catalog.js、styles/、profiles/*.md、llms.txt、sitemap.xml
+tools/thumbs.mjs                   重拍縮圖
+tests/                             單元測試
 ```
 
 改過來源檔後執行 `node tools/build.mjs`，並把產生的檔案一起提交。

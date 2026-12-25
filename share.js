@@ -32,7 +32,7 @@
     return new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
   }
 
-  // `mine` ({ source, title, focus }) travels along only when that diagram is on screen and is not the sample.
+  // `mine` ({ source, title, focus, dir }) travels along only when that diagram is on screen and is not the sample.
   function encodeRecipe({ name, diagram, recipe, mine }) {
     const data = [1, name || "", DIAGRAMS.indexOf(diagram), LINK_KEYS.map((k) => recipe[k])];
     if (diagram === "mine" && mine && mine.source.trim()) {

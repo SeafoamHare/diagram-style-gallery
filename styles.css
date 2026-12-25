@@ -1118,7 +1118,6 @@ a { color: inherit; text-decoration: none; }
   gap: 0.4rem;
 }
 
-/* ---- "My diagram" input ---- */
 /* ---- "My diagram": write, look, download ---- */
 .maker {
   max-width: 1440px;
@@ -1129,8 +1128,6 @@ a { color: inherit; text-decoration: none; }
   gap: 1rem 1.35rem;
   align-items: start;
 }
-.mine-panel { grid-area: text; }
-.maker-look { grid-area: look; }
 .maker-preview { grid-area: preview; position: sticky; top: 1rem; display: grid; gap: 0.7rem; }
 .maker.no-text { grid-template-areas: "look preview" "look preview"; }
 .preview-bar { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
@@ -1159,7 +1156,7 @@ a { color: inherit; text-decoration: none; }
 .menu-list button:hover { background: var(--bg-subtle); }
 .menu-list button[hidden] { display: none; }
 
-.maker-look { display: grid; gap: 0.6rem; }
+.maker-look { grid-area: look; display: grid; gap: 0.6rem; }
 .look-head { display: flex; align-items: center; gap: 0.4rem; }
 .look-head h2 { font-size: 0.92rem; font-weight: 600; margin-right: auto; }
 .style-picker {
@@ -1192,10 +1189,7 @@ a { color: inherit; text-decoration: none; }
 .advanced > * + * { margin-top: 0.7rem; }
 .adv-row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
 
-.mine-panel {
-  display: grid;
-  gap: 0.55rem;
-}
+.mine-panel { grid-area: text; display: grid; gap: 0.55rem; }
 .mine-panel[hidden] { display: none; }
 .mine-panel input, .mine-panel textarea, .form-dialog input {
   width: 100%;
@@ -1285,8 +1279,7 @@ a { color: inherit; text-decoration: none; }
 
   /* Filters scroll away with the page; one swipeable line per group. */
   .controls-wrap { position: static; }
-  .controls-row { flex-wrap: nowrap; }
-  .controls-row { flex-direction: column; align-items: stretch; }
+  .controls-row { flex-flow: column nowrap; align-items: stretch; }
   .filter-row { flex: none; }
   .filter-row .search-box { flex: 1 1 6rem; min-width: 0; }
   .dock-chip button, .dock-clear { min-width: 44px; min-height: 44px; }
@@ -1295,7 +1288,8 @@ a { color: inherit; text-decoration: none; }
   .split-pick select { min-width: 0; max-width: 45vw; }
   .search-box { flex: none; max-width: none; }
   .diagram-switch button { flex: 1; }
-  .controls-inner .diagram-switch { display: flex; }.category-tabs { overflow-x: auto; scrollbar-width: none; margin: 0 -1.1rem; padding: 0 1.1rem; }
+  .controls-inner .diagram-switch { display: flex; }
+  .category-tabs { overflow-x: auto; scrollbar-width: none; margin: 0 -1.1rem; padding: 0 1.1rem; }
 
   /* Finger-sized targets. */
   .btn { min-width: 44px; }
@@ -1336,12 +1330,11 @@ a { color: inherit; text-decoration: none; }
   [data-view="composer"] .header-actions { width: 100%; }
   [data-view="composer"] #btnModeGallery { margin-right: auto; }
   .maker { padding-top: 0.8rem; gap: 0.9rem; }
-  .composer-stage { padding: 0.8rem 0.9rem; }
+  .composer-stage { padding: 0.8rem 0.9rem; flex: 1 1 100%; }
   .composer-stage .comp-h1 { font-size: 0.95rem; margin-bottom: 0.5rem; }
   .composer-stage .comp-eyebrow { font-size: 0.55rem; }
   .maker-preview { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .preview-bar { display: contents; }
-  .composer-stage { flex: 1 1 100%; }
   /* The buttons ride along the bottom edge while a long diagram scrolls by. */
   .preview-actions { order: 1; margin: 0; flex: 1 1 100%; position: sticky; bottom: 0; z-index: 20; padding: 0.5rem 0; background: var(--bg); }
   .menu-list { top: auto; bottom: calc(100% + 0.35rem); }
@@ -1355,8 +1348,7 @@ a { color: inherit; text-decoration: none; }
   .maker:has(#advanced[open]) .maker-preview { display: contents; }
   .maker:has(#advanced[open]) :is(.mine-panel, .composer-stage, .preview-actions) { order: -1; }
   .maker:has(#advanced[open]) .composer-stage { flex: none; }
-  .maker:has(#advanced[open]) .preview-actions { position: static; }
-  .maker:has(#advanced[open]) .preview-actions { flex: none; }
+  .maker:has(#advanced[open]) .preview-actions { position: static; flex: none; }
   .maker:has(#advanced[open]) :is(#btnZoom, #btnMineFlip, .preview-foot) { display: none; }
   .menu-list button { min-height: 44px; }
 }

@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Diagram Style Gallery — Semantic Live 3-Diagram SVG Engine & HTML Exporter
-   Renders Architecture, Flowchart, and Sequence diagrams in 0ms from any
-   5-layer architectural material recipe (Wall / Light / Glass / Nodes / Type).
+   Diagram Style Gallery — from a recipe to SVG, HTML and prompts
+   Draws the three sample diagrams and the visitor's own from the five layers of a
+   recipe (wall, light, glass, nodes, colours). No DOM in here.
    ========================================================================== */
 (function () {
   "use strict";
@@ -342,6 +342,11 @@
     return `<defs>${defs.join("")}\n        </defs>`;
   }
 
+  function renderWall(r, p) {
+    return `<rect width="100%" height="100%" fill="${r.wallColor}" data-layer="wall" style="cursor:pointer"/>
+        ${r.wallTexture !== "none" ? `<rect width="100%" height="100%" fill="url(#${p}-wall-tex)" data-layer="wall" style="cursor:pointer"/>` : ""}`;
+  }
+
   /* ---- Helper: Render Glass Partition Pane ---- */
   function renderGlassPane(r, p, x, y, w, h) {
     const rx = r.nodeRadius > 0 ? Math.min(r.nodeRadius, 4) : 0;
@@ -591,8 +596,7 @@
     const bodyFont = r.titleFont === "mono" ? FONT_MONO : FONT_SANS;
 
     const bgWall = `
-        <rect width="100%" height="100%" fill="${r.wallColor}" data-layer="wall" style="cursor:pointer"/>
-        ${r.wallTexture !== "none" ? `<rect width="100%" height="100%" fill="url(#${p}-wall-tex)" data-layer="wall" style="cursor:pointer"/>` : ""}`;
+        ${renderWall(r, p)}`;
 
     const zones = `
         ${renderGlassPane(r, p, 40, 92, 176, 332)}
@@ -695,8 +699,7 @@
     const bodyFont = r.titleFont === "mono" ? FONT_MONO : FONT_SANS;
 
     const bgWall = `
-        <rect width="100%" height="100%" fill="${r.wallColor}" data-layer="wall" style="cursor:pointer"/>
-        ${r.wallTexture !== "none" ? `<rect width="100%" height="100%" fill="url(#${p}-wall-tex)" data-layer="wall" style="cursor:pointer"/>` : ""}
+        ${renderWall(r, p)}
         ${r.glassType !== "none" ? renderGlassPane(r, p, 40, 10, 880, 14) : ""}`;
 
     const connectors = `
@@ -791,8 +794,7 @@
     const actFill = blendHex(r.nodeSecondary, r.wallColor, 0.28);
 
     const bgWall = `
-        <rect width="100%" height="100%" fill="${r.wallColor}" data-layer="wall" style="cursor:pointer"/>
-        ${r.wallTexture !== "none" ? `<rect width="100%" height="100%" fill="url(#${p}-wall-tex)" data-layer="wall" style="cursor:pointer"/>` : ""}`;
+        ${renderWall(r, p)}`;
 
     const altTabBorder = r.glassType === "none" ? `rgba(${inkRgb},0.22)` : `rgba(${hexToRgbStr(r.glassBorderColor)},0.42)`;
     const altFrame = `
@@ -963,8 +965,7 @@
         <title id="${p}-title">${escapeHtml(title || alt.title || "Diagram")}</title>${alt.desc ? `
         <desc id="${p}-desc">${escapeHtml(alt.desc)}</desc>` : ""}
         ${buildDefs(r, p)}${endMarks.size ? `<defs>${[...endMarks.values()].join("")}</defs>` : ""}
-        <rect width="100%" height="100%" fill="${r.wallColor}" data-layer="wall" style="cursor:pointer"/>
-        ${r.wallTexture !== "none" ? `<rect width="100%" height="100%" fill="url(#${p}-wall-tex)" data-layer="wall" style="cursor:pointer"/>` : ""}
+        ${renderWall(r, p)}
         ${headText}
         <g transform="translate(${dx} ${dy})">
         ${zones}

@@ -5,7 +5,7 @@
   const E = window.DiagramEngine;
   const Share = window.ShareKit;
   const Composer = window.StyleComposer;
-  const { t, localize } = window.I18N;
+  const { t } = window.I18N;
   const byId = (id) => document.getElementById(id);
   const esc = E.escapeHtml;
 

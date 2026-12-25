@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Diagram Style Gallery — 5-Layer Architectural Material Composer Studio
+   Diagram Style Gallery — the drawing page: text, style, main colour, advanced settings, download
    ========================================================================== */
 (function () {
   "use strict";
@@ -16,7 +16,7 @@
   const byId = (id) => document.getElementById(id);
   const toast = (msg) => window.GalleryApp && window.GalleryApp.showToast(msg);
 
-  /* ---- Curated Architectural Material Options ---- */
+  /* ---- Choices in the advanced settings ---- */
   const WALL_TEXTURES = [
     { id: "none", label: "素面紙", preview: "background:var(--sw-bg)" },
     { id: "pcone", label: "P-cone 清水模", preview: "background:radial-gradient(circle,rgba(25,27,30,0.34) 1.4px,transparent 1.5px) 0 0/14px 14px,linear-gradient(90deg,rgba(25,27,30,0.12) 1px,transparent 1px) 0 0/28px 28px,var(--sw-bg)" },
@@ -67,6 +67,15 @@
     { id: "clear", label: "超白清玻", preview: "background:linear-gradient(135deg,rgba(210,238,238,0.55) 0 38%,rgba(255,255,255,0.85) 42% 50%,rgba(210,238,238,0.35) 54% 100%);border:1px solid rgba(24,88,97,0.55)" },
     { id: "smoked", label: "煙燻黑玻", preview: "background:linear-gradient(135deg,rgba(34,42,46,0.62),rgba(18,22,26,0.42));border:1px solid rgba(180,205,212,0.45)" },
   ];
+
+  // What comes with each kind of glass when it is picked.
+  const GLASS_LOOKS = {
+    fluted: { glassColor: "#e4eceb", glassOpacity: 0.54, glassBorderColor: "#2d3033", glassHardware: "rail" },
+    bronze: { glassColor: "#7a5b3e", glassOpacity: 0.34, glassBorderColor: "#684a2e", glassHardware: "none" },
+    frosted: { glassColor: "#f8f8f5", glassOpacity: 0.62, glassBorderColor: "#606468", glassHardware: "none" },
+    clear: { glassColor: "#d6ecec", glassOpacity: 0.50, glassBorderColor: "#185861", glassHardware: "pins" },
+    smoked: { glassColor: "#2a3940", glassOpacity: 0.28, glassBorderColor: "#b8d4da", glassHardware: "none" },
+  };
 
   const GLASS_COLORS = [
     { name: "低鐵冰青", hex: "#dff0ef" },
@@ -312,7 +321,7 @@
   }
 
   function readsAsDiagram(text) {
-    if (!/\n|->|→|=>|```/.test(text.trim()) || text.length > 20000) return false;
+    if (!/\n|->|→|=>|```/.test(text.trim()) || text.length > Share.MAX_SOURCE) return false;
     const res = Flow.parse(text);
     return res.ok ? res.graph.nodes.length > 1 : Flow.isWholeDiagram(text);
   }
@@ -380,6 +389,8 @@
   function syncEyebrow(before) {
     if (EYEBROW_FIELDS.some((k) => before[k] !== cState.recipe[k])) cState.recipe.eyebrowTag = E.materialEyebrow(cState.recipe);
   }
+
+  const secondaryFor = (surface) => (E.isDarkHex(surface) ? E.blendHex(surface, "#000000", 0.16) : E.blendHex(surface, cState.recipe.wallColor, 0.25));
 
   function mutateRecipe(patch) {
     pushHistory();
@@ -467,11 +478,7 @@
     }
     if (!cState.locks.glass) {
       r.glassType = dark ? pick(["smoked", "none"]) : pick(["fluted", "bronze", "frosted", "clear", "none"]);
-      if (r.glassType === "fluted") { r.glassColor = "#e4eceb"; r.glassOpacity = 0.54; r.glassHardware = "rail"; r.glassBorderColor = "#2d3033"; }
-      else if (r.glassType === "bronze") { r.glassColor = "#7a5b3e"; r.glassOpacity = 0.34; r.glassHardware = "none"; r.glassBorderColor = "#684a2e"; }
-      else if (r.glassType === "frosted") { r.glassColor = "#f8f8f5"; r.glassOpacity = 0.62; r.glassHardware = "none"; r.glassBorderColor = "#606468"; }
-      else if (r.glassType === "clear") { r.glassColor = "#d6ecec"; r.glassOpacity = 0.50; r.glassHardware = "pins"; r.glassBorderColor = "#185861"; }
-      else if (r.glassType === "smoked") { r.glassColor = "#cde6eb"; r.glassOpacity = 0.12; r.glassHardware = "none"; r.glassBorderColor = "#b8d4da"; }
+      Object.assign(r, GLASS_LOOKS[r.glassType], dark && r.glassType === "smoked" && { glassColor: "#cde6eb", glassOpacity: 0.12 });
     }
     if (!cState.locks.nodes) {
       r.nodeStyle = pick(["gallery", "shelf", "wood-core", "stripe", "flat", "solid-hero", "color-block"]);
@@ -1357,14 +1364,8 @@
 
       const glassPreset = e.target.closest("[data-glass-preset]");
       if (glassPreset) {
-        const g = glassPreset.dataset.glassPreset;
-        const patch = { glassType: g };
-        if (g === "fluted") Object.assign(patch, { glassColor: "#e4eceb", glassOpacity: 0.54, glassBorderColor: "#2d3033", glassHardware: "rail" });
-        else if (g === "bronze") Object.assign(patch, { glassColor: "#7a5b3e", glassOpacity: 0.34, glassBorderColor: "#684a2e", glassHardware: "none" });
-        else if (g === "frosted") Object.assign(patch, { glassColor: "#f8f8f5", glassOpacity: 0.62, glassBorderColor: "#606468", glassHardware: "none" });
-        else if (g === "clear") Object.assign(patch, { glassColor: "#d6ecec", glassOpacity: 0.50, glassBorderColor: "#185861", glassHardware: "pins" });
-        else if (g === "smoked") Object.assign(patch, { glassColor: "#2a3940", glassOpacity: 0.28, glassBorderColor: "#b8d4da", glassHardware: "none" });
-        mutateRecipe(patch);
+        const glassType = glassPreset.dataset.glassPreset;
+        mutateRecipe({ glassType, ...GLASS_LOOKS[glassType] });
         return;
       }
 
@@ -1397,8 +1398,7 @@
         const { swatchField: prop, swatchVal: v } = sw.dataset;
         if (prop === "wallColor") smartSetWallColor(v);
         else if (prop === "nodeSurface") {
-          const sec = E.isDarkHex(v) ? E.blendHex(v, "#000000", 0.16) : E.blendHex(v, cState.recipe.wallColor, 0.25);
-          mutateRecipe({ nodeSurface: v, nodeSecondary: sec });
+          mutateRecipe({ nodeSurface: v, nodeSecondary: secondaryFor(v) });
         } else {
           mutateRecipe({ [prop]: v });
         }
@@ -1426,7 +1426,7 @@
           cState.recipe.wallColor = val;
         } else if (prop === "nodeSurface") {
           cState.recipe.nodeSurface = val;
-          cState.recipe.nodeSecondary = E.isDarkHex(val) ? E.blendHex(val, "#000000", 0.16) : E.blendHex(val, cState.recipe.wallColor, 0.25);
+          cState.recipe.nodeSecondary = secondaryFor(val);
         } else {
           cState.recipe[prop] = val;
         }
