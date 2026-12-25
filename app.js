@@ -3,32 +3,36 @@
 
   const DATA = window.DIAGRAM_GALLERY_CATALOG;
   const E = window.DiagramEngine;
-  if (!DATA) {
-    document.body.innerHTML = "<p style='padding:2rem'>catalog.js 未載入。</p>";
-    return;
-  }
+  const Share = window.ShareKit;
+  const Composer = window.StyleComposer;
+  const { t } = window.I18N;
+  const byId = (id) => document.getElementById(id);
+  const esc = E.escapeHtml;
 
-  const { escapeHtml } = E;
   const STORAGE_FAV = "dsg_favorites_v1";
   const STORAGE_THEME = "dsg_theme_v1";
-  const MATERIAL_CHIPS = ["清水模", "玻璃", "木作", "光影", "家具掛飾", "印刷", "互動"];
+  const DIAGRAMS = ["architecture", "flowchart", "sequence"];
+  const SHORT_DIAGRAM = { architecture: "架構", flowchart: "流程", sequence: "時序" };
+  // One style per family in turn, so the first screen shows how different they are.
+  const FAMILY_ORDER = ["art", "concrete", "industrial", "custom", "presets", "interactive"];
+  const isEn = () => window.I18N.lang === "en";
+  const isNarrow = () => window.matchMedia("(max-width: 960px)").matches;
 
   const state = {
     viewMode: "gallery", // gallery | composer
     category: "all",
     diagram: "architecture",
     mode: "all",
-    tag: "",
     query: "",
     onlyFavs: false,
-    favorites: new Set(loadJson(STORAGE_FAV, [])),
+    favorites: new Set([loadJson(STORAGE_FAV, [])].flat()),
     customStyles: [],
+    communityStyles: [],
     compareIds: [],
+    compareOpen: false,
     inspectorId: null,
     inspectorDiagram: "architecture",
-    inspectorView: "iframe",
     compareView: "grid",
-    compareRender: "image",
     compareDiagram: "architecture",
     splitLeft: null,
     splitRight: null,
@@ -46,38 +50,42 @@
     try { localStorage.setItem(STORAGE_FAV, JSON.stringify([...state.favorites])); } catch {}
   }
 
+  /* ---- Theme & Language ---- */
   function initTheme() {
-    let saved = "light";
-    try { saved = localStorage.getItem(STORAGE_THEME) || "light"; } catch {}
-    document.documentElement.setAttribute("data-theme", saved);
-    updateThemeBtn();
+    let saved = null;
+    try { saved = localStorage.getItem(STORAGE_THEME); } catch {}
+    if (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches) saved = "dark";
+    document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
   }
 
   function toggleTheme() {
-    const cur = document.documentElement.getAttribute("data-theme") || "light";
-    const next = cur === "dark" ? "light" : "dark";
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     try { localStorage.setItem(STORAGE_THEME, next); } catch {}
-    updateThemeBtn();
+    renderHeader();
   }
 
-  function updateThemeBtn() {
-    const btn = document.getElementById("btnTheme");
+  function renderHeader() {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    btn.textContent = isDark ? "☀ 淺色工作室" : "☾ 深色暗房";
+    const themeName = t(isDark ? "切換成淺色" : "切換成深色");
+    byId("btnTheme").textContent = isDark ? "☀" : "☾";
+    byId("btnTheme").title = themeName;
+    byId("btnTheme").setAttribute("aria-label", themeName);
+    byId("btnLang").textContent = isEn() ? "中文" : "English";
   }
 
+  /* ---- Toast, Clipboard, Sharing ---- */
   let toastTimer = null;
   function showToast(msg) {
-    const el = document.getElementById("toast");
+    const el = byId("toast");
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
   }
 
   function copyText(text, label) {
-    const ok = () => showToast(`已複製 ${label}`);
+    const ok = () => showToast(t("已複製 {0}", label));
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(ok).catch(() => fallbackCopy(text, ok));
     } else {
@@ -92,12 +100,22 @@
     ta.style.opacity = "0";
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand("copy"); cb(); } catch { showToast("複製失敗，請手動選取"); }
+    try { document.execCommand("copy"); cb(); } catch { showToast(t("複製失敗，請手動選取")); }
     document.body.removeChild(ta);
   }
 
+  // Phones get the system share sheet; everywhere else the link goes to the clipboard.
+  function shareLink(url, title) {
+    if (navigator.share && isNarrow()) {
+      navigator.share({ title, url }).catch((err) => { if (err.name !== "AbortError") copyText(url, t("連結")); });
+    } else {
+      copyText(url, t("連結"));
+    }
+  }
+
+  /* ---- Style Lookups ---- */
   function allStyles() {
-    return [...state.customStyles, ...DATA.styles];
+    return [...state.customStyles, ...DATA.styles, ...state.communityStyles];
   }
 
   function getStyle(id) {
@@ -105,204 +123,291 @@
   }
 
   function resolveDiagram(style, preferred) {
-    if (style.diagrams.includes(preferred)) return preferred;
-    return style.diagrams[0];
+    return style.diagrams.includes(preferred) ? preferred : style.diagrams[0];
+  }
+
+  // Built-in styles carry an `en` block; user and community styles have one language only.
+  function field(s, key) {
+    return isEn() && s.en && s.en[key] ? s.en[key] : s[key];
+  }
+  const styleName = (s) => (isEn() && s.enName && !s.recipe ? s.enName : s.name);
+  const altName = (s) => (s.recipe ? s.enName : isEn() ? s.name : s.enName);
+  const swatchName = (s, i) => (isEn() && s.en ? s.en.swatches[i] : s.swatches[i].name);
+  const promptOf = (s) => (s.recipe ? E.buildPromptFromRecipe(s.recipe, s.name) : field(s, "prompt"));
+  const diagramLabel = (d) => t(DATA.diagramLabels[d]);
+
+  // Small picture for the style picker; the name is written next to it.
+  function thumbnail(s) {
+    if (s.recipe) return `<span class="custom-svg-thumb" style="background:${s.recipe.wallColor}">${E.renderDiagramSVG("architecture", s.recipe, `pick-${s.id}`)}</span>`;
+    return `<img src="thumbs/${isEn() ? "en/" : ""}${s.id}-${resolveDiagram(s, "architecture")}.webp" width="960" height="737" alt="" loading="lazy" decoding="async" />`;
+  }
+
+  // `size` is "card" for grid tiles and "full" for large previews.
+  function mediaFor(s, diag, size, eager) {
+    if (s.recipe) {
+      return `<div class="custom-svg-thumb" style="background:${s.recipe.wallColor}">${E.renderDiagramSVG(diag, s.recipe, `${size}-${s.id}-${diag}`)}</div>`;
+    }
+    const src = `thumbs/${isEn() ? "en/" : ""}${s.id}-${diag}.webp`;
+    return `<img src="${src}" width="960" height="737" alt="${esc(styleName(s))}, ${diagramLabel(diag)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />`;
+  }
+
+  /* ---- Views & Routes ----
+     #style/<id>[/<diagram>]  #compare/<id>,<id>[/<diagram>]  #composer[/<diagram>[/<preset>]]  #r/<recipe>
+     #composer alone is the visitor's own diagram. */
+  function routeHash() {
+    if (state.inspectorId) return `#style/${state.inspectorId}/${state.inspectorDiagram}`;
+    if (state.compareOpen) return `#compare/${state.compareIds.join(",")}/${state.compareDiagram}`;
+    if (state.viewMode !== "composer") return "";
+    if (Composer.isBorrowed() && location.hash.startsWith("#r/")) return location.hash; // until the visitor changes something
+    const diagram = Composer.diagram(); // kept in the address so a reload shows the same diagram
+    return diagram === "mine" ? "#composer" : `#composer/${diagram}`;
+  }
+
+  // push: a new step the Back button can undo. replace: the same step with other details.
+  function syncUrl(how) {
+    const hash = routeHash();
+    if (hash === location.hash) return;
+    const url = hash || location.pathname + location.search;
+    try {
+      history[how === "push" ? "pushState" : "replaceState"]({ depth: ((history.state && history.state.depth) || 0) + (how === "push" ? 1 : 0) }, "", url);
+    } catch { /* some browsers refuse history changes on file:// pages */ }
+  }
+
+  // Close a dialog by going back when we opened it, so Back never reopens it.
+  function leaveDialog(close) {
+    if (history.state && history.state.depth > 0) history.back();
+    else { close(); syncUrl("replace"); }
+  }
+
+  function applyRoute() {
+    const [head, ...rest] = location.hash.slice(1).split("/");
+    if (head === "style" && getStyle(rest[0])) {
+      if (state.compareOpen) hideCompare();
+      showInspector(rest[0], rest[1]);
+      return;
+    }
+    if (head === "compare") {
+      const ids = (rest[0] || "").split(",").filter((id, i, all) => getStyle(id) && all.indexOf(id) === i).slice(0, 4);
+      if (ids.length >= 2) {
+        if (state.inspectorId) hideInspector();
+        state.compareIds = ids;
+        renderCompareDock();
+        showCompare(DIAGRAMS.includes(rest[1]) ? rest[1] : state.diagram);
+        return;
+      }
+    }
+    if (state.inspectorId) hideInspector();
+    if (state.compareOpen) hideCompare();
+
+    if (head === "r") {
+      setViewMode("composer");
+      const shared = Share.decodeRecipe(rest[0] || "", Composer.BASE_RECIPE);
+      if (shared) Composer.openShared(shared);
+      else syncUrl("replace");
+      showToast(t(shared ? "已開啟分享的配方" : "連結中的配方無法讀取"));
+      return;
+    }
+    if (head === "composer") {
+      if (rest[1]) Composer.loadPreset(rest[1]);
+      if ([...DIAGRAMS, "mine"].includes(rest[0])) Composer.setDiagram(rest[0]);
+      else if (!rest[0]) Composer.setDiagram("mine");
+      setViewMode("composer");
+      syncUrl("replace"); // Coming Back here must not reload the preset over later edits.
+      return;
+    }
+    if (head === "style" || head === "compare") {
+      showToast(t("找不到連結中的風格"));
+      syncUrl("replace");
+    }
+    if (head !== "galleryGrid") setViewMode("gallery");
   }
 
   function setViewMode(mode) {
+    const changed = state.viewMode !== mode;
     state.viewMode = mode;
-    document.getElementById("galleryView").classList.toggle("active", mode === "gallery");
-    document.getElementById("composerView").classList.toggle("active", mode === "composer");
-    document.getElementById("btnModeGallery").classList.toggle("active", mode === "gallery");
-    document.getElementById("btnModeComposer").classList.toggle("active", mode === "composer");
-    document.getElementById("btnFavOnly").style.display = mode === "gallery" ? "inline-flex" : "none";
-    if (mode === "composer" && window.StyleComposer) {
-      window.StyleComposer.render();
-    }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    document.body.dataset.view = mode;
+    byId("galleryView").classList.toggle("active", mode === "gallery");
+    byId("composerView").classList.toggle("active", mode === "composer");
+    if (mode === "composer") Composer.render();
+    // The button that switched views is gone now; its counterpart sits in the same place.
+    if (changed && !document.activeElement.getClientRects().length) byId(mode === "composer" ? "btnModeGallery" : "btnModeComposer").focus({ preventScroll: true });
+    renderCompareDock();
+    if (changed) window.scrollTo({ top: 0 });
+  }
+
+  function goTo(mode) {
+    if (state.viewMode === mode) return;
+    setViewMode(mode);
+    syncUrl("push");
   }
 
   function openInComposer(id) {
-    const s = getStyle(id);
-    if (!s || !window.StyleComposer) return;
-    if (state.inspectorId) closeInspector();
-    if (s.isUserCustom) {
-      window.StyleComposer.loadCustomRecipe(s);
-    } else {
-      window.StyleComposer.loadPreset(s.id);
-    }
-    window.StyleComposer.setDiagram(resolveDiagram(s, state.diagram));
+    if (!getStyle(id)) return;
+    if (state.inspectorId) hideInspector();
+    if (state.compareOpen) hideCompare();
+    Composer.pickStyle(id);
+    Composer.setDiagram("mine");
     setViewMode("composer");
-    showToast(`已在工坊載入「${s.name}」的材質層`);
+    syncUrl("push");
+  }
+
+  function startMine() {
+    Composer.setDiagram("mine");
+    goTo("composer");
+    if (!isNarrow()) byId("mineSource").focus({ preventScroll: true }); // on a phone the keyboard would hide the page
   }
 
   function refreshCustomStyles() {
-    state.customStyles = window.StyleComposer ? window.StyleComposer.loadCustomStyles() : [];
-    const totalStyles = DATA.totalStyles + state.customStyles.length;
-    const totalDiags = DATA.totalDiagrams + state.customStyles.length * 3;
-    document.getElementById("headerCount").textContent = `${totalStyles} 套風格 · ${totalDiags} 份圖表`;
+    state.customStyles = Composer.loadCustomStyles();
+    renderHeader();
     renderCategoryTabs();
     renderGallery();
   }
 
+  /* ---- Filters ---- */
   function getFilteredStyles() {
     const q = state.query.trim().toLowerCase();
-    return allStyles().filter((s) => {
+    const list = allStyles().filter((s) => {
       if (state.onlyFavs && !state.favorites.has(s.id)) return false;
       if (state.category !== "all" && s.category !== state.category) return false;
       if (state.mode !== "all" && s.mode !== state.mode) return false;
-      if (state.tag && !s.tags.includes(state.tag)) return false;
-      if (q) {
-        const hay = [
-          s.id, s.name, s.enName, s.inspiration, s.summary, s.bestFor,
-          ...s.tags, ...s.swatches.map((w) => `${w.name} ${w.hex}`),
-        ].join(" ").toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
+      if (!q) return true;
+      const hay = [
+        s.id, s.name, s.enName, s.inspiration, s.summary, s.bestFor, s.author || "",
+        ...s.tags, ...s.tags.map((x) => window.I18N.EN[x] || ""), ...s.swatches.map((w) => `${w.name} ${w.hex}`),
+        ...(s.en ? [s.en.inspiration, s.en.summary, s.en.bestFor, ...s.en.swatches] : []),
+      ].join(" ").toLowerCase();
+      return q.split(/\s+/).every((word) => hay.includes(word));
     });
+    return state.category === "all" ? interleaveFamilies(list) : list;
+  }
+
+  function interleaveFamilies(list) {
+    const lead = list.filter((s) => !FAMILY_ORDER.includes(s.category));
+    const queues = FAMILY_ORDER.map((c) => list.filter((s) => s.category === c));
+    const mixed = [];
+    while (queues.some((q) => q.length)) for (const q of queues) if (q.length) mixed.push(q.shift());
+    return [...lead, ...mixed];
   }
 
   function renderCategoryTabs() {
-    const el = document.getElementById("categoryTabs");
     const cats = [...DATA.categories];
-    if (state.customStyles.length > 0) {
-      cats.splice(1, 0, { id: "custom-user", label: "✦ 我的自訂", en: "Saved" });
-    } else if (state.category === "custom-user") {
-      state.category = "all";
-    }
+    if (state.communityStyles.length) cats.push({ id: "community", label: "社群投稿" });
+    if (state.customStyles.length) cats.splice(1, 0, { id: "custom-user", label: "✦ 我的自訂" });
+    if (!cats.some((c) => c.id === state.category)) state.category = "all";
     const listAll = allStyles();
-    el.innerHTML = cats.map((cat) => {
-      const count = cat.id === "all"
-        ? listAll.length
-        : listAll.filter((s) => s.category === cat.id).length;
-      const active = state.category === cat.id ? "active" : "";
-      return `<button class="cat-tab ${active}" data-cat="${cat.id}">${cat.label}<span class="n">${count}</span></button>`;
+    byId("categoryTabs").innerHTML = cats.map((cat) => {
+      const count = cat.id === "all" ? listAll.length : listAll.filter((s) => s.category === cat.id).length;
+      const active = state.category === cat.id;
+      return `<button class="cat-tab ${active ? "active" : ""}" aria-pressed="${active}" data-cat="${cat.id}">${t(cat.label)}<span class="n">${count}</span></button>`;
     }).join("");
   }
 
-  function renderMaterialChips() {
-    const el = document.getElementById("materialChips");
-    el.innerHTML = MATERIAL_CHIPS.map((t) => {
-      const active = state.tag === t ? "active" : "";
-      return `<button class="chip ${active}" data-tag="${t}">${t}</button>`;
-    }).join("");
+  /* ---- Gallery ---- */
+  function renderCard(s, index) {
+    const diag = resolveDiagram(s, state.diagram);
+    const isFav = state.favorites.has(s.id);
+    const isCmp = state.compareIds.includes(s.id);
+    const name = esc(styleName(s));
+    const badge = s.isUserCustom ? `<span class="pill pill-custom">${t("自訂")}</span>`
+      : s.isCommunity ? `<span class="pill pill-custom">${t("社群")}</span>` : "";
+    const only = diag !== state.diagram
+      ? `<span class="pill pill-note">${t("僅 {0}", s.diagrams.map((d) => t(SHORT_DIAGRAM[d])).join("/"))}</span>` : "";
+    const byline = s.author
+      ? `<a class="card-author" href="https://github.com/${s.author}" target="_blank" rel="noopener">${t("由 {0} 投稿", `@${s.author}`)}</a>`
+      : `<div class="card-en">${esc(altName(s))}</div>`;
+
+    return `
+      <article class="card ${isCmp ? "in-compare" : ""}">
+        <div class="card-stage">
+          <a class="stage-link" href="#style/${s.id}/${diag}" data-open-id="${s.id}" data-open-diag="${diag}">${mediaFor(s, diag, "card", index < 3)}</a>
+          <div class="stage-badges">${badge}${only}</div>
+          <div class="stage-quick">
+            <button class="icon-btn ${isFav ? "fav-on" : ""}" data-fav="${s.id}" aria-pressed="${isFav}" title="${t(isFav ? "取消收藏" : "加入收藏")}" aria-label="${t(isFav ? "取消收藏" : "加入收藏")}">${isFav ? "★" : "☆"}</button>
+            <button class="icon-btn ${isCmp ? "cmp-on" : ""}" data-cmp="${s.id}" aria-pressed="${isCmp}" title="${t("加入並排對比（最多 4 套）")}">${t(isCmp ? "✓ 對比中" : "＋ 對比")}</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <div>
+              <h2 class="card-title" data-open-id="${s.id}" data-open-diag="${diag}">${name}</h2>
+              ${byline}
+            </div>
+            ${s.isUserCustom ? `<div class="card-own">
+              <button class="btn btn-sm btn-ghost" data-rename-custom="${s.id}">${t("改名")}</button>
+              <button class="btn btn-sm btn-ghost" data-del-custom="${s.id}">${t("刪除")}</button>
+            </div>` : ""}
+          </div>
+          <p class="card-summary">${esc(field(s, "summary"))}</p>
+          <button class="btn card-use" data-use="${s.id}">${t("用這套畫我的圖")}</button>
+        </div>
+      </article>`;
   }
+
+  const INVITE_CARD = () => `
+    <article class="card card-invite">
+      <div class="invite-mark" aria-hidden="true">＋</div>
+      <h2 class="card-title">${t("這裡留給你的風格")}</h2>
+      <p>${t("改一套成你喜歡的樣子，在「更多」裡按投稿。收錄後卡片會標上你的 GitHub 帳號。")}</p>
+      <div class="card-actions">
+        <button class="btn btn-sm" data-start-composer>${t("開始做一套")}</button>
+        <a class="btn btn-sm" href="${Share.REPO}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">${t("怎麼投稿")}</a>
+      </div>
+    </article>`;
 
   function renderGallery() {
-    const list = getFilteredStyles();
-    const grid = document.getElementById("galleryGrid");
-    const meta = document.getElementById("resultMeta");
-    const favBtn = document.getElementById("btnFavOnly");
-    favBtn.textContent = `★ 收藏 (${state.favorites.size})`;
+    const favBtn = byId("btnFavOnly");
+    if (!state.favorites.size) state.onlyFavs = false;
+    favBtn.hidden = !state.favorites.size;
+    favBtn.textContent = t("★ 收藏 ({0})", state.favorites.size);
     favBtn.classList.toggle("active", state.onlyFavs);
+    favBtn.setAttribute("aria-pressed", state.onlyFavs);
+    const list = getFilteredStyles();
+    const total = allStyles().length;
+    byId("resultMeta").textContent = list.length === total ? "" : t("顯示 {0} / {1} 套風格", list.length, total);
 
-    meta.textContent = `顯示 ${list.length} / ${allStyles().length} 套風格`;
-
-    if (list.length === 0) {
-      grid.innerHTML = `
+    if (!list.length) {
+      byId("galleryGrid").innerHTML = `
         <div class="empty-state" style="grid-column:1/-1">
-          <h3>沒有符合條件的風格</h3>
-          <p>試試清除關鍵字、切換分類，或切到「✦ 材質工坊」自己組裝一套全新風格。</p>
-          <button class="btn" id="btnResetFilters" style="margin-top:0.85rem">重設全部篩選</button>
+          <h3>${t("沒有符合條件的風格")}</h3>
+          <p>${t("試試別的關鍵字，或清除篩選。")}</p>
+          <button class="btn" id="btnResetFilters" style="margin-top:0.85rem">${t("重設全部篩選")}</button>
         </div>`;
-      const reset = document.getElementById("btnResetFilters");
-      if (reset) reset.onclick = resetAllFilters;
+      byId("btnResetFilters").onclick = resetAllFilters;
       return;
     }
-
-    grid.innerHTML = list.map((s) => {
-      const diag = resolveDiagram(s, state.diagram);
-      const isFav = state.favorites.has(s.id);
-      const isCmp = state.compareIds.includes(s.id);
-      const fallbackNote = diag !== state.diagram
-        ? `<span class="pill pill-note">僅 ${s.diagrams.map((d) => DATA.diagramLabels[d].replace("Agent ", "").replace("系統", "").replace("工具", "")).join("/")}</span>`
-        : "";
-
-      const stageMedia = s.isUserCustom
-        ? `<div class="custom-svg-thumb" style="background:${s.recipe.wallColor}">${E.renderDiagramSVG(diag, s.recipe, `card-${s.id}`)}</div>`
-        : `<img src="${s.thumbs[diag]}" alt="${escapeHtml(s.name)} - ${DATA.diagramLabels[diag]}" loading="lazy" />`;
-
-      const swatches = s.swatches.map((w) =>
-        `<button class="swatch" style="background:${w.hex}" title="${w.name} ${w.hex}（點擊複製）" data-copy-hex="${w.hex}" data-copy-name="${w.name}"></button>`
-      ).join("");
-
-      const tags = s.tags.slice(0, 4).map((t) => `<span class="tag-mini">${t}</span>`).join("");
-
-      const diagDots = s.diagrams.map((d) => {
-        const short = d === "architecture" ? "架構" : d === "flowchart" ? "流程" : "時序";
-        return `<button class="diag-dot ${d === diag ? "active" : ""}" data-open-id="${s.id}" data-open-diag="${d}" title="直接開啟 ${DATA.diagramLabels[d]}">${short}</button>`;
-      }).join("");
-
-      return `
-        <article class="card ${isCmp ? "in-compare" : ""}">
-          <div class="card-stage" data-open-id="${s.id}" data-open-diag="${diag}">
-            ${stageMedia}
-            <div class="stage-badges">
-              <span class="pill">${s.mode === "dark" ? "DARK" : "LIGHT"}</span>
-              ${s.isUserCustom ? `<span class="pill pill-custom">自訂</span>` : s.featured ? `<span class="pill pill-featured">精選</span>` : ""}
-              ${fallbackNote}
-            </div>
-            <div class="stage-quick">
-              <button class="icon-btn ${isFav ? "fav-on" : ""}" data-fav="${s.id}" title="${isFav ? "取消收藏" : "加入收藏"}">${isFav ? "★" : "☆"}</button>
-              <button class="icon-btn ${isCmp ? "cmp-on" : ""}" data-cmp="${s.id}" title="加入並排對比（最多 4 套）">${isCmp ? "✓ 對比中" : "＋ 對比"}</button>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="card-title-row">
-              <div>
-                <h2 class="card-title" data-open-id="${s.id}" data-open-diag="${diag}">${escapeHtml(s.name)}</h2>
-                <div class="card-en">${s.enName}</div>
-              </div>
-              ${s.isUserCustom ? `<button class="btn btn-sm btn-ghost" data-del-custom="${s.id}" title="刪除此自訂風格">刪除</button>` : ""}
-            </div>
-            <p class="card-summary">${s.summary}</p>
-            <div class="swatch-row">${swatches}</div>
-            <div class="card-tags">${tags}</div>
-            <div class="card-footer">
-              <div class="diag-dots">${diagDots}</div>
-              <div class="card-actions">
-                <button class="btn btn-sm" data-remix="${s.id}" title="帶入材質工坊自由改色與換材質">✦ 微調</button>
-                <button class="btn btn-sm btn-primary" data-open-id="${s.id}" data-open-diag="${diag}">檢視</button>
-              </div>
-            </div>
-          </div>
-        </article>`;
-    }).join("");
+    const unfiltered = !state.query && !state.onlyFavs && state.mode === "all" && ["all", "community"].includes(state.category);
+    byId("galleryGrid").innerHTML = list.map(renderCard).join("") + (unfiltered ? INVITE_CARD() : "");
   }
 
   function resetAllFilters() {
-    state.category = "all";
-    state.mode = "all";
-    state.tag = "";
-    state.query = "";
-    state.onlyFavs = false;
-    document.getElementById("searchInput").value = "";
+    Object.assign(state, { category: "all", mode: "all", query: "", onlyFavs: false });
+    byId("searchInput").value = "";
     syncFilterUI();
     renderGallery();
   }
 
   function syncFilterUI() {
     renderCategoryTabs();
-    renderMaterialChips();
-    document.querySelectorAll("[data-mode]").forEach((b) => {
-      b.classList.toggle("active", b.dataset.mode === state.mode);
-    });
-    document.querySelectorAll("#globalDiagramSwitch button").forEach((b) => {
-      b.classList.toggle("active", b.dataset.diagram === state.diagram);
-    });
+    byId("modeSelect").value = state.mode;
+    byId("diagramSelect").value = state.diagram;
+  }
+
+  // Re-rendering replaces the pressed button, so hand focus to its successor.
+  function keepFocus(selector, update) {
+    const had = document.activeElement && document.activeElement.matches(selector);
+    update();
+    if (had) { const next = document.querySelector(selector); if (next) next.focus({ preventScroll: true }); }
   }
 
   function toggleFavorite(id) {
     if (state.favorites.has(id)) {
       state.favorites.delete(id);
-      showToast("已從收藏移除");
     } else {
       state.favorites.add(id);
-      showToast("已加入收藏 ★");
     }
     saveFavorites();
-    renderGallery();
+    keepFocus(`[data-fav="${id}"]`, renderGallery);
   }
 
   function toggleCompare(id) {
@@ -311,472 +416,572 @@
       state.compareIds.splice(idx, 1);
     } else {
       if (state.compareIds.length >= 4) {
-        showToast("並排對比最多可選 4 套風格");
+        showToast(t("並排對比最多可選 4 套風格"));
         return;
       }
       state.compareIds.push(id);
     }
     renderCompareDock();
-    renderGallery();
+    keepFocus(`[data-cmp="${id}"]`, renderGallery);
     if (state.inspectorId === id) renderInspector();
   }
 
   function renderCompareDock() {
-    const dock = document.getElementById("compareDock");
-    const chips = document.getElementById("dockChips");
-    const goBtn = document.getElementById("btnOpenCompare");
-
-    dock.classList.toggle("visible", state.compareIds.length > 0 && state.viewMode === "gallery");
-    chips.innerHTML = state.compareIds.map((id) => {
-      const s = getStyle(id);
-      if (!s) return "";
-      return `<span class="dock-chip">${escapeHtml(s.name)} <button data-remove-cmp="${id}" aria-label="移除">×</button></span>`;
-    }).join("");
-
+    byId("compareDock").classList.toggle("visible", state.compareIds.length > 0 && state.viewMode === "gallery");
+    byId("dockChips").innerHTML = state.compareIds.map(getStyle).filter(Boolean).map((s) =>
+      `<span class="dock-chip">${esc(styleName(s))} <button data-remove-cmp="${s.id}" aria-label="${t("移除 {0}", esc(styleName(s)))}">×</button></span>`
+    ).join("");
+    const goBtn = byId("btnOpenCompare");
     goBtn.disabled = state.compareIds.length < 2;
-    goBtn.textContent = state.compareIds.length < 2
-      ? "再選 1 套即可對比"
-      : `開始並排對比 (${state.compareIds.length})`;
+    goBtn.textContent = state.compareIds.length < 2 ? t("再選 1 套即可對比") : t("開始並排對比 ({0})", state.compareIds.length);
   }
 
-  /* ---- Inspector Modal ---- */
-  function openInspector(id, diag) {
-    const s = getStyle(id);
-    if (!s) return;
-    state.inspectorId = id;
-    state.inspectorDiagram = resolveDiagram(s, diag || state.diagram);
-    document.getElementById("inspectorModal").classList.add("open");
+  /* ---- Dialog plumbing: background goes inert, focus moves in and returns ---- */
+  let returnFocus = null;
+  function openDialog(modal) {
+    if (!modal.classList.contains("open")) {
+      const el = document.activeElement;
+      returnFocus = el && el !== document.body ? el.dataset.openId ? `[data-open-id="${el.dataset.openId}"]` : el.id ? `#${el.id}` : null : null;
+    }
+    modal.classList.add("open");
     document.body.style.overflow = "hidden";
+    document.querySelectorAll("[data-bg]").forEach((el) => { el.inert = true; });
+    modal.querySelector(".modal-panel").focus({ preventScroll: true });
+  }
+
+  function closeDialog(modal) {
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    document.querySelectorAll("[data-bg]").forEach((el) => { el.inert = false; });
+    const target = returnFocus && document.querySelector(returnFocus);
+    if (target) target.focus({ preventScroll: true });
+    returnFocus = null;
+  }
+
+  /* ---- Inspector ---- */
+  function openInspector(id, diag) {
+    if (!getStyle(id)) return;
+    showInspector(id, diag || state.diagram);
+    syncUrl("push");
+  }
+
+  function showInspector(id, diag) {
+    const wasOpen = Boolean(state.inspectorId);
+    state.inspectorId = id;
+    state.inspectorDiagram = resolveDiagram(getStyle(id), diag || state.diagram);
+    if (!wasOpen) openDialog(byId("inspectorModal"));
     renderInspector();
   }
 
-  function closeInspector() {
+  function hideInspector() {
     state.inspectorId = null;
-    document.getElementById("inspectorModal").classList.remove("open");
-    document.getElementById("inspectorStageWrap").innerHTML = "";
-    document.body.style.overflow = "";
+    byId("inspectorStageWrap").innerHTML = "";
+    closeDialog(byId("inspectorModal"));
+  }
+
+  const closeInspector = () => leaveDialog(hideInspector);
+
+  function setInspectorDiagram(d) {
+    if (!getStyle(state.inspectorId).diagrams.includes(d)) return;
+    state.inspectorDiagram = d;
+    renderInspector();
+    syncUrl("replace");
   }
 
   function stepInspector(delta) {
-    if (!state.inspectorId) return;
     const list = getFilteredStyles();
     if (!list.length) return;
     const idx = list.findIndex((s) => s.id === state.inspectorId);
-    const nextIdx = (idx + delta + list.length) % list.length;
-    const next = list[nextIdx];
+    const next = list[(idx + delta + list.length) % list.length];
     state.inspectorId = next.id;
     state.inspectorDiagram = resolveDiagram(next, state.inspectorDiagram);
     renderInspector();
+    syncUrl("replace");
+  }
+
+  // Specimens are authored in Chinese. The English UI loads a translated copy instead.
+  async function showSpecimen(wrap, s, diag) {
+    const title = `${esc(styleName(s))}, ${diagramLabel(diag)}`;
+    if (!isEn()) {
+      wrap.innerHTML = `<iframe src="${s.files[diag]}" title="${title}"></iframe>`;
+      return;
+    }
+    wrap.innerHTML = mediaFor(s, diag, "full", true);
+    try {
+      const html = await Share.fetchSpecimen(s.files[diag]);
+      if (state.inspectorId !== s.id || state.inspectorDiagram !== diag) return;
+      wrap.innerHTML = `<iframe srcdoc="${esc(html)}" title="${title}"></iframe>`;
+    } catch { /* offline or file://: the preview stays */ }
+  }
+
+  const inspectedSVG = async (s, diag, prefix) =>
+    (s.recipe ? E.renderDiagramSVG(diag, s.recipe, prefix) : Share.specimenSVG(await Share.fetchSpecimen(s.files[diag])));
+
+  /* ---- Enlarged view, shared by the inspector (phones) and "my diagram" ---- */
+  const zoom = { scale: 1, width: 0 };
+  function setZoom(scale) {
+    const body = byId("zoomBody");
+    const next = Math.min(4, Math.max(0.1, scale));
+    const midX = (body.scrollLeft + body.clientWidth / 2) / zoom.scale;
+    const midY = (body.scrollTop + body.clientHeight / 2) / zoom.scale;
+    zoom.scale = next;
+    body.querySelector("svg, img").style.width = `${Math.round(zoom.width * next)}px`;
+    body.scrollTo(midX * next - body.clientWidth / 2, midY * next - body.clientHeight / 2);
+    byId("zoomLevel").textContent = `${Math.round(next * 100)}%`;
+  }
+
+  function openZoom(markup, background) {
+    const body = byId("zoomBody");
+    body.style.background = background;
+    body.innerHTML = markup;
+    const svg = body.querySelector("svg");
+    if (svg) { svg.removeAttribute("width"); svg.removeAttribute("height"); svg.removeAttribute("style"); }
+    zoom.width = svg ? svg.viewBox.baseVal.width : 960;
+    zoom.scale = 1;
+    byId("zoomDialog").showModal();
+    // A step of its own in the history, so Back closes the picture and not the page under it.
+    try { history.pushState({ depth: ((history.state && history.state.depth) || 0) + 1, zoom: true }, ""); } catch { /* file:// in some browsers */ }
+    const fit = body.clientWidth / zoom.width;
+    const height = svg ? svg.viewBox.baseVal.height : 0;
+    const whole = Math.min(fit, height ? body.clientHeight / height : fit);
+    // Phones start with about half the picture across, large enough to read without losing the whole.
+    // A picture larger than the screen both ways starts as a whole: its corner may well be empty.
+    if (isNarrow()) setZoom(Math.max(0.65, Math.min(1, fit * 2)));
+    else setZoom(fit < 1 && height > body.clientHeight ? whole : Math.max(1, Math.min(2, fit)));
+    body.scrollTo(0, 0);
+    const first = body.querySelector("[data-node]");
+    if (first && isNarrow()) first.scrollIntoView({ block: "nearest", inline: "center" });
+  }
+
+  // Click a spot to read it, click again to step back.
+  function zoomAt(e, scale) {
+    const body = byId("zoomBody");
+    const pic = body.querySelector("svg, img");
+    if (!pic) return;
+    const from = pic.getBoundingClientRect();
+    const [fx, fy] = [(e.clientX - from.left) / from.width, (e.clientY - from.top) / from.height];
+    setZoom(scale);
+    const to = pic.getBoundingClientRect();
+    body.scrollBy(to.left + fx * to.width - e.clientX, to.top + fy * to.height - e.clientY);
+  }
+
+  function closeZoom() {
+    if (history.state && history.state.zoom) history.back();
+    else byId("zoomDialog").close();
+  }
+
+  async function zoomInspected() {
+    const s = getStyle(state.inspectorId);
+    const diag = state.inspectorDiagram;
+    const wall = s.recipe ? s.recipe.wallColor : (s.cssVars && s.cssVars["--color-paper"]) || s.swatches[0].hex;
+    let markup;
+    try { markup = await inspectedSVG(s, diag, "zoom"); } catch { markup = mediaFor(s, diag, "zoom", true); }
+    if (state.inspectorId === s.id) openZoom(markup, wall);
+  }
+
+  async function downloadInspected(kind) {
+    const s = getStyle(state.inspectorId);
+    const diag = state.inspectorDiagram;
+    try {
+      const svg = await inspectedSVG(s, diag, "dsg");
+      showToast(t("已下載 {0}", await Share.download(kind, `${s.id}-${diag}`, svg)));
+    } catch {
+      showToast(t("匯出失敗，請改用線上版網站再試"));
+    }
+  }
+
+  // One text that works in any chat: the style, where the full spec is, and a place for the content.
+  function promptForAI(prompt, spec, content) {
+    return [
+      prompt,
+      spec ? t("完整規格在 {0} ，能開網頁的話請先讀完再畫。", spec) : "",
+      content ? `${t("我的圖：")}\n\n\`\`\`\n${content.trim()}\n\`\`\`` : t("我的圖：（把你的步驟、系統說明或 Mermaid 貼在這裡）"),
+    ].filter(Boolean).join("\n\n");
+  }
+
+  function specUrl(s) {
+    return `${Share.siteBase()}profiles/${s.id}${isEn() ? ".en" : ""}.md`;
+  }
+
+  function cssVariables(s) {
+    const vars = s.cssVars ? Object.entries(s.cssVars).map(([k, v]) => `  ${k}: ${v};`) : [];
+    return `:root {\n${[...vars, ...s.swatches.map((w, i) => `  --swatch-${i + 1}: ${w.hex}; /* ${swatchName(s, i)} */`)].join("\n")}\n}`;
   }
 
   function renderInspector() {
     const s = getStyle(state.inspectorId);
-    if (!s) return;
-    const diag = resolveDiagram(s, state.inspectorDiagram);
-    state.inspectorDiagram = diag;
+    const diag = state.inspectorDiagram;
+    // On phones the full page would shrink to a sliver, so show the picture edge to edge.
+    const live = !isNarrow();
 
-    document.getElementById("inspectorTitle").textContent = `${s.name} · ${s.enName}`;
-    const rawLink = document.getElementById("inspectorOpenRaw");
-    const viewBtn = document.getElementById("btnInspViewToggle");
+    byId("inspectorTitle").textContent = styleName(s);
+    byId("inspectorDiagramSwitch").innerHTML = DIAGRAMS.map((d) =>
+      `<button class="${d === diag ? "active" : ""}" aria-pressed="${d === diag}" data-insp-diag="${d}" ${s.diagrams.includes(d) ? "" : "disabled"}>${diagramLabel(d)}</button>`
+    ).join("");
 
-    if (s.isUserCustom) {
-      rawLink.style.display = "none";
-      viewBtn.style.display = "none";
-    } else {
-      rawLink.style.display = "inline-flex";
-      rawLink.href = s.files[diag];
-      viewBtn.style.display = "inline-flex";
-      viewBtn.textContent = state.inspectorView === "iframe" ? "切換靜態預覽" : "切換即時向量";
-    }
+    const wrap = byId("inspectorStageWrap");
+    if (s.recipe && live) wrap.innerHTML = `<iframe srcdoc="${esc(E.buildStandaloneHTML(diag, s.recipe, s.name))}" title="${esc(s.name)}"></iframe>`;
+    else if (live) showSpecimen(wrap, s, diag);
+    else wrap.innerHTML = `<button class="stage-tap" data-zoom-inspected aria-label="${t("放大")}">${mediaFor(s, diag, "full", true)}<span class="btn btn-sm">⤢ ${t("放大")}</span></button>`;
 
-    const sw = document.getElementById("inspectorDiagramSwitch");
-    sw.innerHTML = ["architecture", "flowchart", "sequence"].map((d) => {
-      const avail = s.diagrams.includes(d);
-      const active = d === diag ? "active" : "";
-      return `<button class="${active}" data-insp-diag="${d}" ${avail ? "" : "disabled style='opacity:0.35;cursor:not-allowed'"}>${DATA.diagramLabels[d]}</button>`;
-    }).join("");
+    renderSidebar(s);
+  }
 
-    const wrap = document.getElementById("inspectorStageWrap");
-    if (s.isUserCustom) {
-      const blobHtml = E.buildStandaloneHTML(diag, s.recipe, s.name);
-      wrap.innerHTML = `<iframe srcdoc="${escapeHtml(blobHtml)}" title="${escapeHtml(s.name)}"></iframe>`;
-    } else if (state.inspectorView === "iframe") {
-      wrap.innerHTML = `<iframe src="${s.files[diag]}" title="${escapeHtml(s.name)} ${DATA.diagramLabels[diag]}"></iframe>`;
-    } else {
-      wrap.innerHTML = `<img class="preview-hi" src="${s.thumbs[diag]}" alt="${escapeHtml(s.name)}" />`;
-    }
+  async function openRaw(path) {
+    const tab = window.open("", "_blank");
+    try {
+      tab.location = isEn() ? URL.createObjectURL(new Blob([await Share.fetchSpecimen(path)], { type: "text/html" })) : new URL(path, location.href).href;
+    } catch { tab.location = new URL(path, location.href).href; }
+  }
 
+  function renderSidebar(s) {
     const isCmp = state.compareIds.includes(s.id);
     const isFav = state.favorites.has(s.id);
-    const palettes = s.swatches.map((w) => `
-      <button class="palette-item" data-copy-hex="${w.hex}" data-copy-name="${w.name}">
+    const palettes = s.swatches.map((w, i) => `
+      <button class="palette-item" data-copy-hex="${w.hex}" data-copy-name="${esc(swatchName(s, i))}">
         <span class="palette-dot" style="background:${w.hex}"></span>
         <span class="palette-info">
-          <div class="palette-name">${w.name}</div>
-          <div class="palette-hex">${w.hex}</div>
+          <span class="palette-name">${esc(swatchName(s, i))}</span>
+          <span class="palette-hex">${w.hex}</span>
         </span>
       </button>`).join("");
 
-    const profileJsonText = JSON.stringify(s.isUserCustom ? s.recipe : {
-      id: s.id, name: s.name, enName: s.enName, mode: s.mode,
-      swatches: s.swatches, cssVars: s.cssVars, tags: s.tags, prompt: s.prompt,
-    }, null, 2);
-
-    document.getElementById("inspectorSidebar").innerHTML = `
-      <div class="side-section">
-        <h4>風格定位與靈感</h4>
-        <p class="side-text"><strong style="color:var(--ink)">${s.inspiration}</strong></p>
-        <p class="side-text" style="margin-top:0.35rem">${s.summary}</p>
-        <p class="side-text" style="margin-top:0.4rem"><strong>適用情境：</strong>${s.bestFor}</p>
+    const moreOpen = byId("sideMore") && byId("sideMore").open;
+    byId("inspectorSidebar").innerHTML = `
+      <div class="side-btns side-primary">
+        <button class="btn btn-accent" id="btnSideMine">${t("用這套畫我的圖")}</button>
+        <button class="btn" id="btnSideCopyPrompt">${t("複製給 AI")}</button>
       </div>
       <div class="side-section">
-        <h4>色票系統（點擊複製 Hex）</h4>
+        <p class="side-text"><strong style="color:var(--ink)">${esc(field(s, "inspiration"))}</strong></p>
+        <p class="side-text">${esc(field(s, "summary"))}</p>
+        <p class="side-text"><strong>${t("適用情境：")}</strong>${esc(field(s, "bestFor"))}</p>
+        ${s.author ? `<p class="side-text"><a class="card-author" href="https://github.com/${s.author}" target="_blank" rel="noopener">${t("由 {0} 投稿", `@${s.author}`)}</a></p>` : ""}
+      </div>
+      <div class="side-section">
+        <h4>${t("色票（點一下複製）")}</h4>
         <div class="palette-list">${palettes}</div>
       </div>
-      <div class="side-section">
-        <h4>可複用風格 Prompt（畫新圖直接貼上）</h4>
-        <div class="prompt-box">${escapeHtml(s.prompt)}</div>
+      <div class="side-pair">
+        <button class="btn btn-sm" id="btnSideFav" aria-pressed="${isFav}">${t(isFav ? "★ 已收藏" : "☆ 收藏")}</button>
+        <button class="btn btn-sm ${isCmp ? "active" : ""}" id="btnSideCmp" aria-pressed="${isCmp}">${t(isCmp ? "✓ 已在對比" : "＋ 加入對比")}</button>
       </div>
-      <div class="side-btns">
-        <button class="btn btn-accent" id="btnSideRemix">✦ 在材質工坊微調此風格</button>
-        <button class="btn btn-primary" id="btnSideCopyPrompt">複製風格 Prompt</button>
-        <button class="btn" id="btnSideCopyJson">複製 Profile JSON</button>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem">
-          <button class="btn ${isCmp ? "btn-accent" : ""}" id="btnSideCmp">${isCmp ? "✓ 已在對比" : "＋ 加入對比"}</button>
-          <button class="btn" id="btnSideFav">${isFav ? "★ 已收藏" : "☆ 收藏"}</button>
+      <details class="side-more" id="sideMore" ${moreOpen ? "open" : ""}>
+        <summary>${t("下載與開發者選項")}</summary>
+        <div class="side-pair">
+          <button class="btn btn-sm" id="btnSideSvg">${t("下載 SVG")}</button>
+          <button class="btn btn-sm" id="btnSidePng">${t("下載 PNG")}</button>
+          ${s.recipe ? "" : `
+          <button class="btn btn-sm" id="btnSideSpec" title="${t("含尺寸、字級、線寬與可直接貼用的 SVG 定義")}">${t("複製完整規格")}</button>
+          <button class="btn btn-sm" id="btnSideRaw">${t("開原始 HTML")}</button>`}
+          <button class="btn btn-sm" id="btnSideCss">${t("複製 CSS 變數")}</button>
+          <button class="btn btn-sm" id="btnSideCopyJson">${t("複製 JSON")}</button>
         </div>
-        ${s.isUserCustom
-          ? `<button class="btn btn-ghost" id="btnSideDlCustom" style="font-size:0.78rem">⬇ 下載此張獨立 HTML</button>`
-          : `<a class="btn btn-ghost" href="${s.profilePath}" download="${s.id}.json" style="font-size:0.78rem">下載獨立配方檔 ${s.id}.json</a>`}
-      </div>`;
+      </details>`;
 
-    document.getElementById("btnSideRemix").onclick = () => openInComposer(s.id);
-    document.getElementById("btnSideCopyPrompt").onclick = () => copyText(s.prompt, `「${s.name}」風格 Prompt`);
-    document.getElementById("btnSideCopyJson").onclick = () => copyText(profileJsonText, `${s.id} Profile JSON`);
-    document.getElementById("btnSideCmp").onclick = () => toggleCompare(s.id);
-    document.getElementById("btnSideFav").onclick = () => { toggleFavorite(s.id); renderInspector(); };
-    if (s.isUserCustom) {
-      document.getElementById("btnSideDlCustom").onclick = () => {
-        const html = E.buildStandaloneHTML(diag, s.recipe, s.name);
-        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url; a.download = `${s.id}-${diag}.html`; a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      };
-    }
+    const name = styleName(s);
+    const on = (id, fn) => { if (byId(id)) byId(id).onclick = fn; };
+    on("btnSideMine", () => openInComposer(s.id));
+    on("btnSideCopyPrompt", () => copyText(promptForAI(promptOf(s), s.recipe ? "" : specUrl(s)), t("「{0}」的說明，貼給 AI 就能照著畫", name)));
+    on("btnSideCss", () => copyText(cssVariables(s), t("CSS 變數")));
+    on("btnSideSpec", async () => {
+      try {
+        const res = await fetch(specUrl(s));
+        if (!res.ok) throw new Error(res.status);
+        copyText(await res.text(), t("完整規格"));
+      } catch { copyText(specUrl(s), t("完整規格")); }
+    });
+    on("btnSideRaw", () => openRaw(s.files[state.inspectorDiagram]));
+    on("btnSideSvg", () => downloadInspected("svg"));
+    on("btnSidePng", () => downloadInspected("png"));
+    on("btnSideCopyJson", () => copyText(JSON.stringify(s.recipe || {
+      id: s.id, name: s.name, enName: s.enName, mode: s.mode,
+      swatches: s.swatches, cssVars: s.cssVars, tags: s.tags, prompt: field(s, "prompt"),
+    }, null, 2), `${s.id} JSON`));
+    on("btnSideCmp", () => { toggleCompare(s.id); byId("btnSideCmp").focus(); });
+    on("btnSideFav", () => { toggleFavorite(s.id); renderSidebar(s); byId("btnSideFav").focus(); });
   }
 
-  /* ---- Compare Modal (Grid + Split Curtain) ---- */
+  /* ---- Compare (Grid + Split Curtain) ---- */
   function openCompare() {
     if (state.compareIds.length < 2) return;
-    state.compareDiagram = state.diagram;
-    state.splitLeft = state.compareIds[0];
-    state.splitRight = state.compareIds[1];
+    showCompare(state.diagram);
+    syncUrl("push");
+  }
+
+  function showCompare(diagram) {
+    state.compareDiagram = diagram;
+    [state.splitLeft, state.splitRight] = state.compareIds;
     state.splitPct = 50;
-    document.getElementById("compareModal").classList.add("open");
-    document.body.style.overflow = "hidden";
+    if (!state.compareOpen) openDialog(byId("compareModal"));
+    state.compareOpen = true;
     renderCompareModal();
   }
 
-  function closeCompare() {
-    document.getElementById("compareModal").classList.remove("open");
-    document.getElementById("compareBody").innerHTML = "";
-    document.body.style.overflow = "";
+  function hideCompare() {
+    state.compareOpen = false;
+    byId("compareBody").innerHTML = "";
+    closeDialog(byId("compareModal"));
   }
+
+  const closeCompare = () => leaveDialog(hideCompare);
 
   function renderCompareModal() {
     document.querySelectorAll("#compareDiagramSwitch button").forEach((b) => {
       b.classList.toggle("active", b.dataset.cmpDiag === state.compareDiagram);
     });
-    const hasCustom = state.compareIds.some((id) => getStyle(id)?.isUserCustom);
-    if (hasCustom && state.compareView === "split") state.compareView = "grid";
+    byId("btnCmpGrid").classList.toggle("active", state.compareView === "grid");
+    byId("btnCmpSplit").classList.toggle("active", state.compareView === "split");
+    // Sharing only makes sense when everyone can see every style in the list.
+    byId("btnCmpShare").style.display = state.compareIds.some((id) => getStyle(id).isUserCustom) ? "none" : "";
 
-    document.getElementById("btnCmpGrid").classList.toggle("active", state.compareView === "grid");
-    const splitBtn = document.getElementById("btnCmpSplit");
-    splitBtn.classList.toggle("active", state.compareView === "split");
-    splitBtn.disabled = hasCustom;
-    splitBtn.title = hasCustom ? "滑桿疊圖僅支援內建靜態預覽，自訂風格請用並排格線" : "";
+    if (state.compareView === "split") { renderSplit(); return; }
 
-    const renderBtn = document.getElementById("btnCmpRenderMode");
-    renderBtn.style.display = state.compareView === "grid" ? "inline-flex" : "none";
-    renderBtn.textContent = state.compareRender === "iframe" ? "切換靜態快覽" : "切換即時向量";
+    byId("compareBody").innerHTML = `<div class="compare-grid">${state.compareIds.map((id) => {
+      const s = getStyle(id);
+      const diag = resolveDiagram(s, state.compareDiagram);
+      const content = mediaFor(s, diag, "full", true);
+      const note = diag !== state.compareDiagram ? t("（無此圖，顯示{0}）", diagramLabel(diag)) : "";
+      return `
+        <div class="compare-cell">
+          <div class="compare-cell-head">
+            <span>${esc(styleName(s))} <span class="compare-note">${note}</span></span>
+            <button class="btn btn-sm btn-accent" data-use="${s.id}">${t("用這套")}</button>
+          </div>
+          <div class="compare-cell-stage">${content}</div>
+        </div>`;
+    }).join("")}</div>`;
+  }
 
-    const body = document.getElementById("compareBody");
-
-    if (state.compareView === "grid") {
-      const cells = state.compareIds.map((id) => {
-        const s = getStyle(id);
-        const diag = resolveDiagram(s, state.compareDiagram);
-        let content;
-        if (s.isUserCustom) {
-          content = `<iframe srcdoc="${escapeHtml(E.buildStandaloneHTML(diag, s.recipe, s.name))}" title="${escapeHtml(s.name)}"></iframe>`;
-        } else {
-          content = state.compareRender === "iframe"
-            ? `<iframe src="${s.files[diag]}" title="${escapeHtml(s.name)}"></iframe>`
-            : `<img src="${s.thumbs[diag]}" alt="${escapeHtml(s.name)}" />`;
-        }
-        const note = diag !== state.compareDiagram ? `（無此圖，顯示${DATA.diagramLabels[diag]}）` : "";
-        return `
-          <div class="compare-cell">
-            <div class="compare-cell-head">
-              <span>${escapeHtml(s.name)} <span style="font-weight:400;color:var(--soft);font-size:0.76rem">${note}</span></span>
-              <div style="display:flex;gap:0.35rem">
-                <button class="btn btn-sm" data-remix="${s.id}">✦ 微調</button>
-                <button class="btn btn-sm" data-copy-prompt="${s.id}">Prompt</button>
-              </div>
-            </div>
-            <div class="compare-cell-stage">${content}</div>
-          </div>`;
-      }).join("");
-      body.innerHTML = `<div class="compare-grid">${cells}</div>`;
-      return;
-    }
-
+  function renderSplit() {
     const leftS = getStyle(state.splitLeft) || getStyle(state.compareIds[0]);
     const rightS = getStyle(state.splitRight) || getStyle(state.compareIds[1]);
-    const leftDiag = resolveDiagram(leftS, state.compareDiagram);
-    const rightDiag = resolveDiagram(rightS, state.compareDiagram);
+    const opts = (selId) => state.compareIds.map((id) =>
+      `<option value="${id}" ${id === selId ? "selected" : ""}>${esc(styleName(getStyle(id)))}</option>`).join("");
+    const layer = (s) => mediaFor(s, resolveDiagram(s, state.compareDiagram), "split", true);
 
-    const opts = (selId) => state.compareIds.map((id) => {
-      const s = getStyle(id);
-      return `<option value="${id}" ${id === selId ? "selected" : ""}>${escapeHtml(s.name)}</option>`;
-    }).join("");
-
-    body.innerHTML = `
+    byId("compareBody").innerHTML = `
       <div class="split-wrap">
         <div class="split-bar">
-          <span>左側：</span><select id="selSplitLeft">${opts(leftS.id)}</select>
-          <span style="color:var(--soft)">⇄ 拖曳中間滑桿左右比較細節</span>
-          <span>右側：</span><select id="selSplitRight">${opts(rightS.id)}</select>
+          <div class="split-pick"><label>${t("左側：")} <select id="selSplitLeft">${opts(leftS.id)}</select></label> <button class="btn btn-sm btn-accent" data-use="${leftS.id}">${t("用這套")}</button></div>
+          <span style="color:var(--soft)">${t("⇄ 拖曳滑桿或按 ←／→ 比較細節")}</span>
+          <div class="split-pick"><label>${t("右側：")} <select id="selSplitRight">${opts(rightS.id)}</select></label> <button class="btn btn-sm btn-accent" data-use="${rightS.id}">${t("用這套")}</button></div>
         </div>
         <div class="split-stage" id="splitStage">
-          <img src="${rightS.thumbs[rightDiag]}" alt="${escapeHtml(rightS.name)}" />
-          <div class="split-top" id="splitTop" style="clip-path:inset(0 ${100 - state.splitPct}% 0 0)">
-            <img src="${leftS.thumbs[leftDiag]}" alt="${escapeHtml(leftS.name)}" />
-          </div>
-          <div class="split-handle" id="splitHandle" style="left:${state.splitPct}%">
-            <div class="split-knob">⇄</div>
-          </div>
-          <span class="split-label left">${escapeHtml(leftS.name)}</span>
-          <span class="split-label right">${escapeHtml(rightS.name)}</span>
+          <div class="split-layer">${layer(rightS)}</div>
+          <div class="split-layer" id="splitTop">${layer(leftS)}</div>
+          <div class="split-handle" id="splitHandle" role="slider" tabindex="0" aria-label="${t("疊圖位置")}" aria-valuemin="2" aria-valuemax="98"><div class="split-knob" aria-hidden="true">⇄</div></div>
+          <span class="split-label left">${esc(styleName(leftS))}</span>
+          <span class="split-label right">${esc(styleName(rightS))}</span>
         </div>
       </div>`;
 
-    document.getElementById("selSplitLeft").onchange = (e) => { state.splitLeft = e.target.value; renderCompareModal(); };
-    document.getElementById("selSplitRight").onchange = (e) => { state.splitRight = e.target.value; renderCompareModal(); };
+    byId("selSplitLeft").onchange = (e) => { state.splitLeft = e.target.value; renderSplit(); };
+    byId("selSplitRight").onchange = (e) => { state.splitRight = e.target.value; renderSplit(); };
 
-    const stage = document.getElementById("splitStage");
-    const topEl = document.getElementById("splitTop");
-    const handle = document.getElementById("splitHandle");
-    let dragging = false;
-
-    const moveAt = (clientX) => {
-      const rect = stage.getBoundingClientRect();
-      const pct = Math.max(2, Math.min(98, ((clientX - rect.left) / rect.width) * 100));
-      state.splitPct = pct;
-      topEl.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
-      handle.style.left = `${pct}%`;
+    const stage = byId("splitStage");
+    const handle = byId("splitHandle");
+    const moveTo = (pct) => {
+      state.splitPct = Math.max(2, Math.min(98, pct));
+      byId("splitTop").style.clipPath = `inset(0 ${100 - state.splitPct}% 0 0)`;
+      handle.style.left = `${state.splitPct}%`;
+      handle.setAttribute("aria-valuenow", Math.round(state.splitPct));
     };
-
+    const moveAt = (x) => { const r = stage.getBoundingClientRect(); moveTo(((x - r.left) / r.width) * 100); };
+    let dragging = false;
     stage.onpointerdown = (e) => { dragging = true; stage.setPointerCapture(e.pointerId); moveAt(e.clientX); };
     stage.onpointermove = (e) => { if (dragging) moveAt(e.clientX); };
-    stage.onpointerup = () => { dragging = false; };
+    stage.onpointerup = stage.onpointercancel = () => { dragging = false; };
+    handle.onkeydown = (e) => {
+      const step = { ArrowLeft: -4, ArrowRight: 4 }[e.key];
+      if (step) { e.preventDefault(); moveTo(state.splitPct + step); }
+    };
+    moveTo(state.splitPct);
   }
 
   /* ---- Global Events ---- */
-  function bindEvents() {
-    document.getElementById("btnModeGallery").onclick = () => { setViewMode("gallery"); renderCompareDock(); };
-    document.getElementById("btnModeComposer").onclick = () => { setViewMode("composer"); renderCompareDock(); };
-    document.getElementById("btnTheme").onclick = toggleTheme;
-    document.getElementById("btnFavOnly").onclick = () => {
-      state.onlyFavs = !state.onlyFavs;
-      renderGallery();
-    };
+  const CLICK_ACTIONS = [
+    ["[data-copy-hex]", (el) => copyText(el.dataset.copyHex, `${el.dataset.copyName} ${el.dataset.copyHex}`)],
+    ["[data-use]", (el) => openInComposer(el.dataset.use)],
+    ["[data-zoom-inspected]", zoomInspected],
+    ["[data-rename-custom]", (el) => {
+      const s = getStyle(el.dataset.renameCustom);
+      const name = window.prompt(t("新的名稱："), s.name);
+      if (name && name.trim()) Composer.renameCustomStyle(s.id, name.trim().slice(0, 60));
+    }],
+    ["[data-del-custom]", (el) => {
+      if (!window.confirm(t("確定要刪除這套自訂風格嗎？"))) return;
+      state.compareIds = state.compareIds.filter((x) => x !== el.dataset.delCustom);
+      state.favorites.delete(el.dataset.delCustom);
+      saveFavorites();
+      Composer.deleteCustomStyle(el.dataset.delCustom);
+      renderCompareDock();
+    }],
+    ["[data-fav]", (el) => toggleFavorite(el.dataset.fav)],
+    ["[data-cmp]", (el) => toggleCompare(el.dataset.cmp)],
+    ["[data-remove-cmp]", (el) => toggleCompare(el.dataset.removeCmp)],
+    ["[data-open-id]", (el) => openInspector(el.dataset.openId, el.dataset.openDiag)],
+    ["[data-insp-diag]", (el) => setInspectorDiagram(el.dataset.inspDiag)],
+    ["[data-start-composer]", startMine],
+  ];
 
-    document.getElementById("categoryTabs").onclick = (e) => {
+  function bindEvents() {
+    byId("btnModeGallery").onclick = () => goTo("gallery");
+    byId("btnModeComposer").onclick = startMine;
+    byId("brandHome").onclick = (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      goTo("gallery");
+      window.scrollTo({ top: 0 });
+    };
+    byId("btnTheme").onclick = toggleTheme;
+    byId("btnLang").onclick = () => window.I18N.setLang(isEn() ? "zh" : "en");
+    byId("btnFavOnly").onclick = () => { state.onlyFavs = !state.onlyFavs; renderGallery(); };
+
+    byId("categoryTabs").onclick = (e) => {
       const btn = e.target.closest("[data-cat]");
       if (!btn) return;
       state.category = btn.dataset.cat;
-      syncFilterUI();
+      keepFocus(`#categoryTabs [data-cat="${state.category}"]`, syncFilterUI);
       renderGallery();
     };
+    byId("modeSelect").onchange = (e) => { state.mode = e.target.value; renderGallery(); };
+    byId("diagramSelect").onchange = (e) => { state.diagram = e.target.value; renderGallery(); };
 
-    document.getElementById("globalDiagramSwitch").onclick = (e) => {
-      const btn = e.target.closest("[data-diagram]");
-      if (!btn) return;
-      state.diagram = btn.dataset.diagram;
-      syncFilterUI();
-      renderGallery();
-    };
-
-    document.getElementById("modeChips").onclick = (e) => {
-      const btn = e.target.closest("[data-mode]");
-      if (!btn) return;
-      state.mode = btn.dataset.mode;
-      syncFilterUI();
-      renderGallery();
-    };
-
-    document.getElementById("materialChips").onclick = (e) => {
-      const btn = e.target.closest("[data-tag]");
-      if (!btn) return;
-      state.tag = state.tag === btn.dataset.tag ? "" : btn.dataset.tag;
-      syncFilterUI();
-      renderGallery();
-    };
-
-    const searchInput = document.getElementById("searchInput");
-    searchInput.oninput = (e) => {
-      state.query = e.target.value;
-      renderGallery();
-    };
+    const searchInput = byId("searchInput");
+    searchInput.oninput = (e) => { state.query = e.target.value; renderGallery(); };
 
     document.body.addEventListener("click", (e) => {
-      const hexBtn = e.target.closest("[data-copy-hex]");
-      if (hexBtn) {
-        e.stopPropagation();
-        copyText(hexBtn.dataset.copyHex, `${hexBtn.dataset.copyName} ${hexBtn.dataset.copyHex}`);
-        return;
-      }
-
-      const remixBtn = e.target.closest("[data-remix]");
-      if (remixBtn) {
-        e.stopPropagation();
-        if (document.getElementById("compareModal").classList.contains("open")) closeCompare();
-        openInComposer(remixBtn.dataset.remix);
-        return;
-      }
-
-      const delBtn = e.target.closest("[data-del-custom]");
-      if (delBtn) {
-        e.stopPropagation();
-        if (window.confirm("確定要刪除這套自訂風格嗎？")) {
-          state.compareIds = state.compareIds.filter((x) => x !== delBtn.dataset.delCustom);
-          window.StyleComposer && window.StyleComposer.deleteCustomStyle(delBtn.dataset.delCustom);
-          renderCompareDock();
-        }
-        return;
-      }
-
-      const promptBtn = e.target.closest("[data-copy-prompt]");
-      if (promptBtn) {
-        e.stopPropagation();
-        const s = getStyle(promptBtn.dataset.copyPrompt);
-        if (s) copyText(s.prompt, `「${s.name}」風格 Prompt`);
-        return;
-      }
-
-      const favBtn = e.target.closest("[data-fav]");
-      if (favBtn) {
-        e.stopPropagation();
-        toggleFavorite(favBtn.dataset.fav);
-        return;
-      }
-
-      const cmpBtn = e.target.closest("[data-cmp]");
-      if (cmpBtn) {
-        e.stopPropagation();
-        toggleCompare(cmpBtn.dataset.cmp);
-        return;
-      }
-
-      const rmCmp = e.target.closest("[data-remove-cmp]");
-      if (rmCmp) {
-        toggleCompare(rmCmp.dataset.removeCmp);
-        return;
-      }
-
-      const openEl = e.target.closest("[data-open-id]");
-      if (openEl) {
-        openInspector(openEl.dataset.openId, openEl.dataset.openDiag);
-        return;
-      }
-
-      const inspDiag = e.target.closest("[data-insp-diag]");
-      if (inspDiag && !inspDiag.disabled) {
-        state.inspectorDiagram = inspDiag.dataset.inspDiag;
-        renderInspector();
+      for (const [selector, run] of CLICK_ACTIONS) {
+        const el = e.target.closest(selector);
+        if (!el) continue;
+        // Let modified clicks on style links open a new tab as usual.
+        if (el.tagName === "A" && (e.metaKey || e.ctrlKey || e.shiftKey)) return;
+        e.preventDefault();
+        run(el);
         return;
       }
     });
 
-    document.getElementById("btnOpenCompare").onclick = openCompare;
-    document.getElementById("btnClearCompare").onclick = () => {
-      state.compareIds = [];
-      renderCompareDock();
-      renderGallery();
-    };
+    byId("btnOpenCompare").onclick = openCompare;
+    byId("btnClearCompare").onclick = () => { state.compareIds = []; renderCompareDock(); renderGallery(); };
 
-    document.getElementById("btnCloseInspector").onclick = closeInspector;
-    document.getElementById("inspectorModal").onclick = (e) => {
-      if (e.target.id === "inspectorModal") closeInspector();
+    byId("btnCloseInspector").onclick = closeInspector;
+    byId("btnInspPrev").onclick = () => stepInspector(-1);
+    byId("btnInspNext").onclick = () => stepInspector(1);
+    byId("btnInspShare").onclick = () => {
+      const s = getStyle(state.inspectorId);
+      // A style saved in this browser means nothing to others, so send its recipe instead.
+      const url = s.isUserCustom
+        ? `${Share.siteBase()}#r/${Share.encodeRecipe({ name: s.name, diagram: state.inspectorDiagram, recipe: s.recipe })}`
+        : Share.styleUrl(s);
+      shareLink(url, styleName(s));
     };
-    document.getElementById("btnInspPrev").onclick = () => stepInspector(-1);
-    document.getElementById("btnInspNext").onclick = () => stepInspector(1);
-    document.getElementById("btnInspViewToggle").onclick = () => {
-      state.inspectorView = state.inspectorView === "iframe" ? "image" : "iframe";
-      renderInspector();
+    byId("btnZoomIn").onclick = () => setZoom(zoom.scale * 1.25);
+    byId("btnZoomOut").onclick = () => setZoom(zoom.scale / 1.25);
+    byId("zoomBody").onclick = (e) => {
+      const body = byId("zoomBody");
+      const pic = e.target.closest("svg, img");
+      if (!pic) return;
+      const box = pic.getBoundingClientRect();
+      const whole = zoom.scale * Math.min(body.clientWidth / box.width, body.clientHeight / box.height);
+      zoomAt(e, zoom.scale < 0.95 ? 1 : zoom.scale < 1.9 && whole >= 1 ? 2 : whole);
     };
+    byId("zoomBody").addEventListener("wheel", (e) => {
+      if (!e.ctrlKey && !e.metaKey) return; // plain scrolling moves the picture
+      e.preventDefault();
+      zoomAt(e, zoom.scale * Math.exp(-e.deltaY / 300));
+    }, { passive: false });
+    byId("btnZoomClose").onclick = closeZoom;
+    byId("zoomDialog").addEventListener("cancel", (e) => { e.preventDefault(); closeZoom(); });
+    byId("zoomDialog").addEventListener("close", () => { byId("zoomBody").innerHTML = ""; });
 
-    document.getElementById("btnCloseCompare").onclick = closeCompare;
-    document.getElementById("compareModal").onclick = (e) => {
-      if (e.target.id === "compareModal") closeCompare();
-    };
-    document.getElementById("compareDiagramSwitch").onclick = (e) => {
+    byId("btnCloseCompare").onclick = closeCompare;
+    byId("btnCmpShare").onclick = () => shareLink(`${Share.siteBase()}${routeHash()}`, t("風格對比"));
+    for (const [id, close] of [["inspectorModal", closeInspector], ["compareModal", closeCompare]]) {
+      byId(id).addEventListener("click", (e) => { if (e.target.id === id) close(); });
+    }
+    byId("compareDiagramSwitch").onclick = (e) => {
       const btn = e.target.closest("[data-cmp-diag]");
       if (!btn) return;
       state.compareDiagram = btn.dataset.cmpDiag;
       renderCompareModal();
+      syncUrl("replace");
     };
-    document.getElementById("btnCmpGrid").onclick = () => { state.compareView = "grid"; renderCompareModal(); };
-    document.getElementById("btnCmpSplit").onclick = () => { state.compareView = "split"; renderCompareModal(); };
-    document.getElementById("btnCmpRenderMode").onclick = () => {
-      state.compareRender = state.compareRender === "image" ? "iframe" : "image";
-      renderCompareModal();
-    };
+    byId("btnCmpGrid").onclick = () => { state.compareView = "grid"; renderCompareModal(); };
+    byId("btnCmpSplit").onclick = () => { state.compareView = "split"; renderCompareModal(); };
+    // Menus close like menus: on a choice, a click elsewhere, or Escape.
+    const menu = byId("moreMenu");
+    document.addEventListener("click", (e) => {
+      if (!menu.open || e.target.closest("#moreMenu > summary")) return;
+      if (menu.contains(document.activeElement)) menu.querySelector("summary").focus({ preventScroll: true });
+      menu.open = false;
+    });
+    menu.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { menu.open = false; menu.querySelector("summary").focus(); }
+    });
+
+    // Paste a diagram anywhere and it is drawn: no button or box to find first.
+    document.addEventListener("paste", (e) => {
+      if (e.target.closest("input, textarea") || state.inspectorId || state.compareOpen || document.querySelector("dialog[open]")) return;
+      const text = e.clipboardData ? e.clipboardData.getData("text/plain") : "";
+      if (!Composer.readsAsDiagram(text)) return;
+      e.preventDefault();
+      Composer.useText(text);
+      if (state.viewMode === "composer") syncUrl("replace");
+      else goTo("composer");
+    });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "/" && state.viewMode === "gallery" && document.activeElement !== searchInput && !state.inspectorId) {
-        e.preventDefault();
-        searchInput.focus();
-        return;
-      }
+      if (e.metaKey || e.ctrlKey || e.altKey || document.querySelector("dialog[open]")) return;
+      const typing = e.target.matches("input, textarea, select");
       if (e.key === "Escape") {
         if (state.inspectorId) closeInspector();
-        else if (document.getElementById("compareModal").classList.contains("open")) closeCompare();
+        else if (state.compareOpen) closeCompare();
         return;
       }
+      if (typing) return;
       if (state.inspectorId) {
         if (e.key === "ArrowLeft") stepInspector(-1);
         else if (e.key === "ArrowRight") stepInspector(1);
-        else if (e.key === "1") { state.inspectorDiagram = "architecture"; renderInspector(); }
-        else if (e.key === "2") { state.inspectorDiagram = "flowchart"; renderInspector(); }
-        else if (e.key === "3") { state.inspectorDiagram = "sequence"; renderInspector(); }
+        else if ("123".includes(e.key)) setInspectorDiagram(DIAGRAMS[Number(e.key) - 1]);
+        return;
+      }
+      if (e.key === "/" && state.viewMode === "gallery" && !state.compareOpen) {
+        e.preventDefault();
+        searchInput.focus();
       }
     });
+
+    window.addEventListener("popstate", () => {
+      if (byId("zoomDialog").open) byId("zoomDialog").close();
+      else applyRoute();
+    });
+    window.addEventListener("hashchange", () => { if (location.hash !== routeHash()) applyRoute(); });
+    window.matchMedia("(max-width: 960px)").addEventListener("change", () => { if (state.inspectorId) renderInspector(); });
+    window.I18N.onChange(renderAll);
+  }
+
+  function renderAll() {
+    state.communityStyles = Composer.loadCommunityStyles();
+    refreshCustomStyles();
+    syncFilterUI();
+    renderCompareDock();
+    if (state.inspectorId) renderInspector();
+    if (state.compareOpen) renderCompareModal();
   }
 
   window.GalleryApp = {
-    showToast,
-    copyText,
-    refreshCustomStyles,
-    openInComposer,
+    showToast, copyText, shareLink, refreshCustomStyles, styleName, syncUrl, isNarrow, getStyle, thumbnail, promptForAI, openZoom,
+    // The interactive and the animated sample differ from "default" only in ways a picture cannot show.
+    pickerStyles: () => interleaveFamilies(allStyles()).filter((s) => !window.DrawKit.NOT_FOR_PICTURES.includes(s.id)),
   };
 
   /* ---- Boot ---- */
   initTheme();
-  if (window.StyleComposer) window.StyleComposer.init();
-  refreshCustomStyles();
-  syncFilterUI();
-  renderCompareDock();
+  window.I18N.apply();
+  Composer.init();
+  renderAll();
   bindEvents();
-
-  // Support deep link #composer[/diagram[/preset]] for sharing & testing
-  if (window.location.hash.startsWith("#composer")) {
-    const parts = window.location.hash.slice(1).split("/");
-    if (parts[2] && window.StyleComposer) window.StyleComposer.loadPreset(parts[2]);
-    if (parts[1] && window.StyleComposer) window.StyleComposer.setDiagram(parts[1]);
-    setViewMode("composer");
-  }
+  applyRoute();
 })();

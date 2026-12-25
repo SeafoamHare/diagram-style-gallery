@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full-Bleed Dot-Grid Notebook｜滿版點陣工作紙 · Diagram Style Gallery</title>
+  <meta name="description" content="全視窗點陣方格背景搭配居中的細框圖表卡片，適合嵌入全寬網頁展示頁。 A dot grid fills the viewport behind a centred, thinly framed diagram card. Works well in full-width pages." />
+  <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/styles/full-dotted.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Diagram Style Gallery" />
+  <meta property="og:title" content="Full-Bleed Dot-Grid Notebook｜滿版點陣工作紙" />
+  <meta property="og:description" content="A dot grid fills the viewport behind a centred, thinly framed diagram card. Works well in full-width pages." />
+  <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/styles/full-dotted.html" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/full-dotted-architecture.png" />
+  <meta property="og:image:width" content="960" />
+  <meta property="og:image:height" content="737" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="text/markdown" href="../profiles/full-dotted.md" title="完整規格 Full spec" />
+  <link rel="stylesheet" href="../assets/style-page.css" />
+</head>
+<body style="--paper:#f5f5f5;--ink:#2d3142;--muted:#4f5d75;--accent:#bf4520">
+  <header>
+    <a href="../">← Diagram Style Gallery</a>
+    <h1>滿版點陣工作紙<span lang="en">Full-Bleed Dot-Grid Notebook</span></h1>
+    <p>全視窗點陣方格背景搭配居中的細框圖表卡片，適合嵌入全寬網頁展示頁。</p>
+    <p lang="en">A dot grid fills the viewport behind a centred, thinly framed diagram card. Works well in full-width pages.</p>
+    <nav>
+      <a class="cta" href="../#composer/mine/full-dotted">用這套畫我的圖 <span lang="en">Use this for my diagram</span></a>
+      <a href="../#style/full-dotted">在圖鑑開啟 <span lang="en">Open in gallery</span></a>
+      <a href="../profiles/full-dotted.md">完整規格</a>
+      <a href="../profiles/full-dotted.en.md" lang="en">Full spec</a>
+    </nav>
+  </header>
+  <main>
+      <figure>
+        <a href="../specimens/full-dotted/architecture.html"><img src="../thumbs/full-dotted-architecture.webp" width="960" height="737" alt="Full-Bleed Dot-Grid Notebook: Architecture diagram" fetchpriority="high" /></a>
+        <figcaption>系統架構圖 · Architecture</figcaption>
+      </figure>
+      <figure>
+        <a href="../specimens/full-dotted/flowchart.html"><img src="../thumbs/full-dotted-flowchart.webp" width="960" height="737" alt="Full-Bleed Dot-Grid Notebook: Flowchart diagram" loading="lazy" /></a>
+        <figcaption>流程圖 · Flowchart</figcaption>
+      </figure>
+      <figure>
+        <a href="../specimens/full-dotted/sequence.html"><img src="../thumbs/full-dotted-sequence.webp" width="960" height="737" alt="Full-Bleed Dot-Grid Notebook: Sequence diagram" loading="lazy" /></a>
+        <figcaption>時序圖 · Sequence</figcaption>
+      </figure>
+    <section>
+      <h2>色票 Palette</h2>
+      <ul class="palette"><li><i style="background:#f5f5f5"></i>點陣底 <span lang="en">Dot-grid ground</span> <code>#f5f5f5</code></li><li><i style="background:#ffffff"></i>卡片白 <span lang="en">Card white</span> <code>#ffffff</code></li><li><i style="background:#2d3142"></i>石板墨 <span lang="en">Slate ink</span> <code>#2d3142</code></li><li><i style="background:#bf4520"></i>磚橘 <span lang="en">Brick orange</span> <code>#bf4520</code></li><li><i style="background:#2e5aa8"></i>連線藍 <span lang="en">Link blue</span> <code>#2e5aa8</code></li></ul>
+    </section>
+    <section>
+      <h2>Prompt（中文）</h2>
+      <pre>請使用「滿版點陣工作紙（Full-Bleed Dot-Grid Notebook）」風格繪製這張圖表：
+- 靈感與氣質：滿版點陣工程筆記本 × 懸浮卡片排版
+- 色票：點陣底 #f5f5f5 / 卡片白 #ffffff / 石板墨 #2d3142 / 磚橘 #bf4520 / 連線藍 #2e5aa8
+- 視覺工藝：滿版 CSS 點陣格線背景承載懸浮白框圖表卡片，保留清晰留白與列印相容性。
+- 節點：200×72px、圓角 6px（一般服務：#ffffff, #2d3142 1px）。全圖只有一個主焦點 200×96px：rgba(191,69,32,0.08), #bf4520 1.2px。
+- 連線：#2e5aa8 1.2px、#4f5d75 1px 虛線 4,3、#bf4520 1.4px、#4f5d75 1.2px；轉角圓弧 8px，箭頭為 8×6px 實心三角。
+- 字體：頁面標題 Geist 400；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。
+- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。
+- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。</pre>
+      <h2 lang="en">Prompt (English)</h2>
+      <pre lang="en">Draw this diagram in the “Full-Bleed Dot-Grid Notebook” style. Output one self-contained SVG (or HTML with inline SVG).
+- Character: A full-bleed dot-grid engineering notebook
+- Palette: Dot-grid ground #f5f5f5 / Card white #ffffff / Slate ink #2d3142 / Brick orange #bf4520 / Link blue #2e5aa8
+- Craft: A full-bleed CSS dot grid carries a floating white-framed diagram card, keeping generous margins and print compatibility.
+- Nodes: 200×72px, corner radius 6px (service: #ffffff, #2d3142 1px). One focal node, 200×96px: rgba(191,69,32,0.08), #bf4520 1.2px.
+- Connectors: #2e5aa8 1.2px, #4f5d75 1px dashed 4,3, #bf4520 1.4px, #4f5d75 1.2px; 8px rounded corners, 8×6px solid arrowheads.
+- Type: page title in Geist 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.
+- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.
+- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1.</pre>
+    </section>
+  </main>
+  <footer>
+    <a href="terminal.html">← 終端機 ASCII 面板</a>
+    <a href="https://github.com/SeafoamHare/diagram-style-gallery">GitHub</a>
+    <a href="concrete-fluted.html">長虹玻璃 × 藝廊掛畫 →</a>
+  </footer>
+</body>
+</html>

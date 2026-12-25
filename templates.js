@@ -1,11 +1,12 @@
 /* ==========================================================================
-   Diagram Style Gallery — Semantic Live 3-Diagram SVG Engine & HTML Exporter
-   Renders Architecture, Flowchart, and Sequence diagrams in 0ms from any
-   5-layer architectural material recipe (Wall / Light / Glass / Nodes / Type).
+   Diagram Style Gallery — from a recipe to SVG, HTML and prompts
+   Draws the three sample diagrams and the visitor's own from the five layers of a
+   recipe (wall, light, glass, nodes, colours). No DOM in here.
    ========================================================================== */
 (function () {
   "use strict";
 
+  const lang = () => (window.I18N ? window.I18N.lang : "zh");
   const FONT_SANS = "'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif";
   const FONT_SERIF = "'Instrument Serif', 'Noto Serif', 'Noto Serif TC', serif";
   const FONT_MONO = "'Geist Mono', ui-monospace, monospace";
@@ -17,6 +18,7 @@
   /* ---- HTML Escaping (text nodes and quoted attributes) ---- */
   function escapeHtml(value) {
     return String(value)
+      .replace(/[\0-\x08\x0b\x0c\x0e-\x1f]/g, "") // not allowed in SVG files
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
@@ -77,19 +79,32 @@
     return target;
   }
 
+  // Text drawn in a line colour. Lines and boxes keep the exact colour; only the letters darken when needed.
+  // The margin above 4.5 covers light beams and wood grain, which the flat `bg` does not show.
+  const legible = (color, bg) => adjustForContrast(color, bg, 5.6);
+
+  // Fully saturated faces: the role's own colour with reversed text. Null means a normal material face.
+  function solidFace(r, kind) {
+    if (r.nodeStyle === "solid-hero") return kind === "hero" ? r.accentColor : null;
+    if (r.nodeStyle === "color-block") return { hero: r.accentColor, input: r.linkColor, sandbox: r.trimColor }[kind] || null;
+    return null;
+  }
+  function onSolid(fill) {
+    return contrastRatio("#f9f8f4", fill) >= contrastRatio("#141517", fill)
+      ? { title: "#f9f8f4", sub: contrastRatio("#f1eee6", fill) >= 4.5 ? "#f1eee6" : "#ffffff", tag: "#ffffff", line: "rgba(255,255,255,0.75)" }
+      : { title: "#141517", sub: "#1f2124", tag: "#141517", line: "rgba(20,21,23,0.6)" };
+  }
+
   function evaluateRecipeContrast(r) {
     const glassBlend = r.glassType === "none" ? r.wallColor : blendHex(r.wallColor, r.glassColor, r.glassOpacity * 0.85);
-    const heroIsSolid = r.nodeStyle === "solid-hero";
-    const heroBg = heroIsSolid ? r.accentColor : r.nodeHeroFill;
-    const heroText = heroIsSolid ? (isDarkHex(r.accentColor) ? "#f9f8f4" : "#141517") : r.inkColor;
+    const heroSolid = solidFace(r, "hero");
 
     const checks = [
       { label: "節點主字", fg: r.inkColor, bg: r.nodeSurface },
       { label: "副標文字", fg: r.mutedColor, bg: r.nodeSurface },
-      { label: "焦點節點", fg: heroText, bg: heroBg },
+      { label: "焦點節點", fg: heroSolid ? onSolid(heroSolid).sub : r.inkColor, bg: heroSolid || r.nodeHeroFill },
+      ...["input", "sandbox"].map((kind) => solidFace(r, kind)).filter(Boolean).map((bg) => ({ label: "色塊節點", fg: onSolid(bg).sub, bg })),
       { label: "牆面標籤", fg: r.mutedColor, bg: r.wallColor },
-      { label: "核心路徑標籤", fg: r.accentColor, bg: r.wallColor },
-      { label: "遠端路徑標籤", fg: r.linkColor, bg: r.wallColor },
       { label: "玻璃內標籤", fg: r.mutedColor, bg: glassBlend },
     ];
     let worst = checks[0];
@@ -121,9 +136,10 @@
     const glassBlend = r.glassType === "none" ? r.wallColor : blendHex(r.wallColor, r.glassColor, r.glassOpacity * 0.85);
     r.mutedColor = adjustForContrast(r.mutedColor, r.wallColor, 4.7);
     r.mutedColor = adjustForContrast(r.mutedColor, glassBlend, 4.7);
-    r.accentColor = adjustForContrast(r.accentColor, r.wallColor, 4.7);
-    r.linkColor = adjustForContrast(r.linkColor, r.wallColor, 4.7);
-    if (r.nodeStyle !== "solid-hero") {
+    if (r.nodeStyle === "color-block" && contrastRatio(onSolid(r.trimColor).sub, r.trimColor) < 4.5) {
+      r.trimColor = adjustForContrast(r.trimColor, onSolid(r.trimColor).sub, 4.7);
+    }
+    if (!solidFace(r, "hero")) {
       if (contrastRatio(r.inkColor, r.nodeHeroFill) < 6.0) {
         r.nodeHeroFill = darkWall ? blendHex(r.wallColor, r.accentColor, 0.14) : blendHex(r.nodeSurface, r.accentColor, 0.08);
       }
@@ -150,16 +166,16 @@
 
     // Arrow markers
     defs.push(`
-          <marker id="${p}-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <marker id="${p}-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
             <polygon points="0 0, 8 3, 0 6" fill="${r.mutedColor}"/>
           </marker>
-          <marker id="${p}-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <marker id="${p}-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
             <polygon points="0 0, 8 3, 0 6" fill="${r.accentColor}"/>
           </marker>
-          <marker id="${p}-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <marker id="${p}-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
             <polygon points="0 0, 8 3, 0 6" fill="${r.linkColor}"/>
           </marker>
-          <marker id="${p}-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <marker id="${p}-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
             <polyline points="0 0, 8 3, 0 6" fill="none" stroke="${r.mutedColor}" stroke-width="1.2"/>
           </marker>`);
 
@@ -326,6 +342,11 @@
     return `<defs>${defs.join("")}\n        </defs>`;
   }
 
+  function renderWall(r, p) {
+    return `<rect width="100%" height="100%" fill="${r.wallColor}" data-layer="wall" style="cursor:pointer"/>
+        ${r.wallTexture !== "none" ? `<rect width="100%" height="100%" fill="url(#${p}-wall-tex)" data-layer="wall" style="cursor:pointer"/>` : ""}`;
+  }
+
   /* ---- Helper: Render Glass Partition Pane ---- */
   function renderGlassPane(r, p, x, y, w, h) {
     const rx = r.nodeRadius > 0 ? Math.min(r.nodeRadius, 4) : 0;
@@ -333,8 +354,9 @@
     const hit = `data-layer="glass" style="cursor:pointer"`;
     if (r.glassType === "none") {
       const fill = darkWall ? "rgba(255,255,255,0.03)" : "rgba(26,28,32,0.025)";
-      const stroke = darkWall ? "rgba(255,255,255,0.14)" : "rgba(26,28,32,0.14)";
-      return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="0.9" ${hit}/>`;
+      const heavy = r.nodeStyle === "color-block";
+      const stroke = heavy ? r.inkColor : darkWall ? "rgba(255,255,255,0.14)" : "rgba(26,28,32,0.14)";
+      return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${heavy ? r.strokeWeight : 0.9}" ${hit}/>`;
     }
     const borderRgb = hexToRgbStr(r.glassBorderColor);
     const stroke = `rgba(${borderRgb},0.42)`;
@@ -364,9 +386,29 @@
     return parts.join("\n        ");
   }
 
+  /* ---- Helper: Centered multi-line title + subtitle (user text, so always escaped) ---- */
+  function renderTextBlock({ x, y, w, h, titleLines, subLines }, titleFill, subFill, bodyFont) {
+    const { FONT, LINE } = window.FlowLayout;
+    const cx = x + w / 2;
+    let top = y + (h - titleLines.length * LINE.title - subLines.length * LINE.sub) / 2;
+    const out = [];
+    for (const line of titleLines) {
+      out.push(`<text x="${cx}" y="${+(top + LINE.title * 0.72).toFixed(1)}" fill="${titleFill}" font-size="${FONT.title}" font-weight="600" font-family="${bodyFont}" text-anchor="middle">${escapeHtml(line)}</text>`);
+      top += LINE.title;
+    }
+    for (const line of subLines) {
+      out.push(`<text x="${cx}" y="${+(top + LINE.sub * 0.76).toFixed(1)}" fill="${subFill}" font-size="${FONT.sub}" font-family="${FONT_MONO}" text-anchor="middle">${escapeHtml(line)}</text>`);
+      top += LINE.sub;
+    }
+    return out.join("");
+  }
+
+  // Lets the page tell which of the visitor's own boxes was clicked. Exports drop it.
+  const nodeRef = (n) => (n && n.id !== undefined ? ` data-node="${escapeHtml(n.id)}"` : "");
+
   /* ---- Helper: Render Furniture / Gallery Node Box ---- */
   function renderNodeBox(r, p, opts) {
-    // opts: { x, y, w, h, kind: 'primary'|'hero'|'input'|'ext'|'opt'|'sandbox'|'store', rxOverride?, tag?, title, sub? }
+    // opts: { x, y, w, h, kind: 'primary'|'hero'|'input'|'ext'|'opt'|'sandbox'|'store', shape?, rxOverride?, tag?, title, sub? }
     const { x, y, w, h, kind, tag, title, sub } = opts;
     const rx = opts.rxOverride !== undefined ? opts.rxOverride : r.nodeRadius;
     const inkRgb = hexToRgbStr(r.inkColor);
@@ -377,7 +419,7 @@
     const heroSw = Math.max(1.2, sw + 0.25);
 
     const isHero = kind === "hero";
-    const isSolidHero = isHero && r.nodeStyle === "solid-hero";
+    const solid = solidFace(r, kind);
     const isDashed = kind === "opt" || kind === "sandbox";
 
     // Compute material face fill
@@ -387,8 +429,8 @@
     let strokeW = sw;
 
     if (kind === "hero") {
-      fill = isSolidHero ? r.accentColor : (r.nodeStyle === "wood-core" ? `url(#${p}-wood-grain)` : r.nodeHeroFill);
-      stroke = isSolidHero ? r.inkColor : r.accentColor;
+      fill = r.nodeStyle === "wood-core" ? `url(#${p}-wood-grain)` : r.nodeHeroFill;
+      stroke = r.accentColor;
       strokeW = heroSw;
     } else if (kind === "sandbox") {
       fill = blendHex(r.nodeSurface, r.accentColor, isDarkHex(r.nodeSurface) ? 0.12 : 0.06);
@@ -409,23 +451,32 @@
       fill = blendHex(r.nodeSecondary, r.wallColor, 0.28);
       stroke = r.mutedColor;
     }
+    if (solid) fill = solid;
+    if (solid || r.nodeStyle === "color-block") stroke = r.inkColor;
+    if (r.nodeStyle === "color-block") strokeW = Math.max(sw, r.strokeWeight);
 
     // Text colors
-    const titleFill = isSolidHero ? (isDarkHex(r.accentColor) ? "#f9f8f4" : "#141517") : r.inkColor;
-    const subFill = isSolidHero ? (isDarkHex(r.accentColor) ? "#ece8df" : "#2d2f33") : r.mutedColor;
-    const tagFill = isSolidHero
-      ? (isDarkHex(r.accentColor) ? "#ffffff" : "#141517")
-      : (kind === "hero" || kind === "sandbox" ? r.accentColor : r.mutedColor);
-    const tagStroke = isSolidHero
-      ? (isDarkHex(r.accentColor) ? "rgba(255,255,255,0.75)" : "rgba(20,21,23,0.6)")
-      : (kind === "hero" || kind === "sandbox" ? `rgba(${accRgb},0.50)` : `rgba(${inkRgb},0.28)`);
+    const rev = solid && onSolid(solid);
+    const accented = kind === "hero" || kind === "sandbox";
+    const titleFill = rev ? rev.title : r.inkColor;
+    const subFill = rev ? rev.sub : r.mutedColor;
+    const tagFill = rev ? rev.tag : accented ? legible(r.accentColor, /^#/.test(fill) ? fill : r.nodeHeroFill) : r.mutedColor;
+    const tagStroke = rev ? rev.line : accented ? `rgba(${accRgb},0.50)` : `rgba(${inkRgb},0.28)`;
 
     // Decorative trim depending on nodeStyle
     let trim = "";
     const isPill = rx >= 16;
-    if (!isPill && !isDashed) {
+    const { CYL_RY: ry, HEX_INSET: hx } = window.FlowLayout || {};
+    let outline = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"`;
+    let lid = "";
+    if (opts.shape === "store") {
+      outline = `<path d="M${x} ${y + ry}A${w / 2} ${ry} 0 0 1 ${x + w} ${y + ry}V${y + h - ry}A${w / 2} ${ry} 0 0 1 ${x} ${y + h - ry}Z"`;
+      lid = `<path d="M${x} ${y + ry}A${w / 2} ${ry} 0 0 0 ${x + w} ${y + ry}" fill="none" stroke="${stroke}" stroke-width="${strokeW}"${dash}${sketchAttr}/>`;
+    } else if (opts.shape === "hex") {
+      outline = `<polygon points="${x + hx},${y} ${x + w - hx},${y} ${x + w},${y + h / 2} ${x + w - hx},${y + h} ${x + hx},${y + h} ${x},${y + h / 2}"`;
+    } else if (!isPill && !isDashed) {
       if (r.nodeStyle === "gallery") {
-        if (isHero && !isSolidHero) {
+        if (isHero) {
           const matCol = `rgba(${accRgb},0.28)`;
           trim =
             `<line x1="${x + 4}" y1="${y + 4}" x2="${x + w - 4}" y2="${y + 4}" stroke="${matCol}" stroke-width="0.7"/>` +
@@ -452,14 +503,18 @@
     const bodyFont = r.titleFont === "mono" ? FONT_MONO : FONT_SANS;
     const cx = x + w / 2;
     let textMarkup = "";
-    if (tag) {
+    if (opts.titleLines) {
+      textMarkup = renderTextBlock(lid ? { ...opts, y: y + ry } : opts, titleFill, subFill, bodyFont);
+    } else if (tag) {
       const tagW = Math.max(28, tag.length * 5.6 + 10);
       const tagY = h <= 56 ? y + 4 : y + 8;
       textMarkup += `<rect x="${x + 8}" y="${tagY}" width="${tagW}" height="12" rx="${Math.min(rx, 2)}" fill="transparent" stroke="${tagStroke}" stroke-width="0.8"/>`;
       textMarkup += `<text x="${x + 8 + tagW / 2}" y="${tagY + 9}" fill="${tagFill}" font-size="7" font-family="${FONT_MONO}" text-anchor="middle" letter-spacing="0.08em">${tag}</text>`;
     }
 
-    if (sub) {
+    if (opts.titleLines) {
+      // Already drawn above.
+    } else if (sub) {
       const titleY = tag ? (h >= 90 ? y + 48 : h <= 56 ? y + 32 : y + 40) : (y + h / 2 - 2);
       const subY = titleY + (h >= 90 ? 20 : h <= 56 ? 14 : 16);
       textMarkup += `<text x="${cx}" y="${titleY}" fill="${titleFill}" font-size="12" font-weight="600" font-family="${bodyFont}" text-anchor="middle">${title}</text>`;
@@ -469,33 +524,35 @@
     }
 
     return `
-        <g data-layer="nodes" style="cursor:pointer">
-          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${r.wallColor}"${fxAttr}/>
-          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}"${dash}${sketchAttr}/>
-          ${trim}
+        <g data-layer="nodes"${nodeRef(opts)} style="cursor:pointer">
+          ${outline} fill="${r.wallColor}"${fxAttr}/>
+          ${outline} fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}"${dash}${sketchAttr}/>
+          ${lid}${trim}
           ${textMarkup}
         </g>`;
   }
 
   /* ---- Helper: Render Diamond Decision Node ---- */
-  function renderDiamond(r, p, cx, cy, rxHalf, ryHalf, label, isHero) {
+  function renderDiamond(r, p, cx, cy, rxHalf, ryHalf, label, isHero, block) {
     const pts = `${cx},${cy - ryHalf} ${cx + rxHalf},${cy} ${cx},${cy + ryHalf} ${cx - rxHalf},${cy}`;
     const fxAttr = r.shadowMode !== "none" ? ` filter="url(#${p}-node-fx)"` : "";
     const sketchAttr = r.nodeStyle === "sketchy" ? ` filter="url(#${p}-sketch)"` : "";
-    const isSolidHero = isHero && r.nodeStyle === "solid-hero";
-    const fill = isHero
-      ? (isSolidHero ? r.accentColor : (r.nodeStyle === "wood-core" ? `url(#${p}-wood-grain)` : r.nodeHeroFill))
+    const solid = solidFace(r, isHero ? "hero" : "sandbox"); // decisions take the third block colour
+    const fill = solid || isHero
+      ? solid || (r.nodeStyle === "wood-core" ? `url(#${p}-wood-grain)` : r.nodeHeroFill)
       : r.nodeSurface;
-    const stroke = isHero ? (isSolidHero ? r.inkColor : r.accentColor) : r.inkColor;
-    const txtFill = isSolidHero ? (isDarkHex(r.accentColor) ? "#f9f8f4" : "#141517") : r.inkColor;
+    const stroke = isHero && !solid ? r.accentColor : r.inkColor;
+    const txtFill = solid ? onSolid(solid).title : r.inkColor;
     const sw = isHero ? Math.max(1.2, r.strokeWeight + 0.15) : Math.max(1, r.strokeWeight);
     const bodyFont = r.titleFont === "mono" ? FONT_MONO : FONT_SANS;
 
     return `
-        <g data-layer="nodes" style="cursor:pointer">
+        <g data-layer="nodes"${nodeRef(block)} style="cursor:pointer">
           <polygon points="${pts}" fill="${r.wallColor}"${fxAttr}/>
           <polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${sketchAttr}/>
-          <text x="${cx}" y="${cy + 4}" fill="${txtFill}" font-size="12" font-weight="600" font-family="${bodyFont}" text-anchor="middle">${label}</text>
+          ${block
+            ? renderTextBlock(block, txtFill, solid ? txtFill : r.mutedColor, bodyFont)
+            : `<text x="${cx}" y="${cy + 4}" fill="${txtFill}" font-size="12" font-weight="600" font-family="${bodyFont}" text-anchor="middle">${label}</text>`}
         </g>`;
   }
 
@@ -539,8 +596,7 @@
     const bodyFont = r.titleFont === "mono" ? FONT_MONO : FONT_SANS;
 
     const bgWall = `
-        <rect width="100%" height="100%" fill="${r.wallColor}" data-layer="wall" style="cursor:pointer"/>
-        ${r.wallTexture !== "none" ? `<rect width="100%" height="100%" fill="url(#${p}-wall-tex)" data-layer="wall" style="cursor:pointer"/>` : ""}`;
+        ${renderWall(r, p)}`;
 
     const zones = `
         ${renderGlassPane(r, p, 40, 92, 176, 332)}
@@ -565,7 +621,7 @@
         </g>`;
 
     const lbl = (x, y, w, text, col, bg) =>
-      `<rect x="${x}" y="${y}" width="${w}" height="12" rx="${rxSmall}" fill="${bg}"/><text x="${x + w / 2}" y="${y + 9}" fill="${col}" font-size="8" font-family="${FONT_MONO}" text-anchor="middle" letter-spacing="0.06em">${text}</text>`;
+      `<rect x="${x}" y="${y}" width="${w}" height="12" rx="${rxSmall}" fill="${bg}"/><text x="${x + w / 2}" y="${y + 9}" fill="${legible(col, bg)}" font-size="8" font-family="${FONT_MONO}" text-anchor="middle" letter-spacing="0.06em">${text}</text>`;
 
     const labels = [
       lbl(136, 256, 56, "WSS :443", r.linkColor, maskGlass),
@@ -590,8 +646,8 @@
       renderNodeBox(r, p, { x: 704, y: 412, w: 216, h: 64, kind: "store", tag: "STORE", title: "Session 與工作區儲存", sub: "JSONL · tasks · git PVC" }),
     ].join("");
 
-    const heroSwatch = r.nodeStyle === "solid-hero" ? r.accentColor : r.nodeHeroFill;
-    const sandSwatch = blendHex(r.nodeSurface, r.accentColor, isDarkHex(r.nodeSurface) ? 0.12 : 0.06);
+    const heroSwatch = solidFace(r, "hero") || r.nodeHeroFill;
+    const sandSwatch = solidFace(r, "sandbox") || blendHex(r.nodeSurface, r.accentColor, isDarkHex(r.nodeSurface) ? 0.12 : 0.06);
     const storeSwatch = blendHex(r.nodeSecondary, r.wallColor, 0.28);
     const extSwatch = blendHex(r.nodeSurface, r.nodeSecondary, 0.55);
 
@@ -643,8 +699,7 @@
     const bodyFont = r.titleFont === "mono" ? FONT_MONO : FONT_SANS;
 
     const bgWall = `
-        <rect width="100%" height="100%" fill="${r.wallColor}" data-layer="wall" style="cursor:pointer"/>
-        ${r.wallTexture !== "none" ? `<rect width="100%" height="100%" fill="url(#${p}-wall-tex)" data-layer="wall" style="cursor:pointer"/>` : ""}
+        ${renderWall(r, p)}
         ${r.glassType !== "none" ? renderGlassPane(r, p, 40, 10, 880, 14) : ""}`;
 
     const connectors = `
@@ -664,7 +719,7 @@
         </g>`;
 
     const flbl = (x, y, w, text, col) =>
-      `<rect x="${x}" y="${y}" width="${w}" height="16" rx="${rxSmall}" fill="${r.wallColor}"/><text x="${x + w / 2}" y="${y + 12}" fill="${col}" font-size="12" font-weight="500" font-family="${bodyFont}" text-anchor="middle">${text}</text>`;
+      `<rect x="${x}" y="${y}" width="${w}" height="16" rx="${rxSmall}" fill="${r.wallColor}"/><text x="${x + w / 2}" y="${y + 12}" fill="${legible(col, r.wallColor)}" font-size="12" font-weight="500" font-family="${bodyFont}" text-anchor="middle">${text}</text>`;
 
     const labels = [
       flbl(324, 216, 28, "否", r.accentColor),
@@ -690,7 +745,7 @@
       renderNodeBox(r, p, { x: 380, y: 432, w: 200, h: 56, kind: "primary", title: "執行工具並寫回結果", sub: "Local / Sandbox Pod" }),
     ].join("");
 
-    const heroSwatch = r.nodeStyle === "solid-hero" ? r.accentColor : r.nodeHeroFill;
+    const heroSwatch = solidFace(r, "hero") || r.nodeHeroFill;
     const extSwatch = blendHex(r.nodeSurface, r.nodeSecondary, 0.55);
 
     const legend = `
@@ -739,8 +794,7 @@
     const actFill = blendHex(r.nodeSecondary, r.wallColor, 0.28);
 
     const bgWall = `
-        <rect width="100%" height="100%" fill="${r.wallColor}" data-layer="wall" style="cursor:pointer"/>
-        ${r.wallTexture !== "none" ? `<rect width="100%" height="100%" fill="url(#${p}-wall-tex)" data-layer="wall" style="cursor:pointer"/>` : ""}`;
+        ${renderWall(r, p)}`;
 
     const altTabBorder = r.glassType === "none" ? `rgba(${inkRgb},0.22)` : `rgba(${hexToRgbStr(r.glassBorderColor)},0.42)`;
     const altFrame = `
@@ -771,7 +825,7 @@
       return (
         `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="${wLine}"${dAttr} marker-end="url(#${p}-${marker})"/>` +
         `<rect x="${lx}" y="${y - 20}" width="${lw}" height="12" rx="${rxSmall}" fill="${maskBg}"/>` +
-        `<text x="${lx + lw / 2}" y="${y - 11}" fill="${col}" font-size="8" font-family="${FONT_MONO}" text-anchor="middle" letter-spacing="0.06em">${text}</text>`
+        `<text x="${lx + lw / 2}" y="${y - 11}" fill="${legible(col, maskBg)}" font-size="8" font-family="${FONT_MONO}" text-anchor="middle" letter-spacing="0.06em">${text}</text>`
       );
     };
 
@@ -796,7 +850,7 @@
       renderNodeBox(r, p, { x: 764, y: 40, w: 152, h: 52, kind: "ext", tag: "LLM", title: "LLM 模型 API", sub: "NVIDIA NIM" }),
     ].join("");
 
-    const sandSwatch = blendHex(r.nodeSurface, r.accentColor, isDarkHex(r.nodeSurface) ? 0.12 : 0.06);
+    const sandSwatch = solidFace(r, "sandbox") || blendHex(r.nodeSurface, r.accentColor, isDarkHex(r.nodeSurface) ? 0.12 : 0.06);
     const legend = `
         <line x1="40" y1="540" x2="920" y2="540" stroke="rgba(${inkRgb},0.14)" stroke-width="0.8"/>
         <text x="40" y="556" fill="${r.mutedColor}" font-size="8" font-family="${FONT_MONO}" letter-spacing="0.18em">LEGEND</text>
@@ -832,11 +886,125 @@
       </svg>`;
   }
 
-  function renderDiagramSVG(diagramType, recipe, idPrefix) {
+  /* ========================================================================
+     4) USER DIAGRAM (laid out by flow-layout.js)
+     ======================================================================== */
+  function roundedPath(points, radius) {
+    const pts = points.filter((q, i) => i === 0 || Math.hypot(q[0] - points[i - 1][0], q[1] - points[i - 1][1]) > 0.5);
+    const f = (n) => +n.toFixed(1);
+    let d = `M ${f(pts[0][0])},${f(pts[0][1])}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [x, y] = pts[i];
+      if (i === pts.length - 1) { d += ` L ${f(x)},${f(y)}`; break; }
+      const [px, py] = pts[i - 1];
+      const [nx, ny] = pts[i + 1];
+      const a = Math.hypot(x - px, y - py);
+      const b = Math.hypot(nx - x, ny - y);
+      const k = Math.min(radius, a / 2, b / 2);
+      d += ` L ${f(x - ((x - px) / a) * k)},${f(y - ((y - py) / a) * k)} Q ${f(x)},${f(y)} ${f(x + ((nx - x) / b) * k)},${f(y + ((ny - y) / b) * k)}`;
+    }
+    return d;
+  }
+
+  // `heading` draws the title into the picture, for files that leave the page without its HTML heading.
+  function renderUserDiagram(r, p, { plan, title, heading }) {
+    const { FONT, wrapText } = window.FlowLayout;
+    const alt = plan.alt || {};
+    const sw = Number(r.strokeWeight) || 1.1;
+    const maskGlass = getGlassMaskColor(r);
+    const rxSmall = Math.min(r.nodeRadius, 2);
+    // Small graphs keep a sensible page around them instead of being blown up.
+    const W = Math.max(plan.width, plan.page || 640);
+    const headLines = heading && title ? wrapText(title, 24, 0.6, W - 72) : [];
+    const headH = headLines.length ? headLines.length * 30 + 22 : 0;
+    const H = Math.max(plan.height, 240) + headH;
+    const dx = (W - plan.width) / 2;
+    const dy = headH + (H - headH - plan.height) / 2;
+    const headFont = r.titleFont === "serif" ? FONT_SERIF : r.titleFont === "mono" ? FONT_MONO : FONT_SANS;
+    const headText = headLines.map((line, i) =>
+      `<text x="36" y="${52 + i * 30}" fill="${r.inkColor}" font-size="24" font-weight="${r.titleFont === "serif" ? 400 : 500}" font-family="${headFont}">${escapeHtml(line)}</text>`).join("");
+    const inGlass = (l) => plan.clusters.some((c) => l.x + l.w / 2 > c.x && l.x + l.w / 2 < c.x + c.w && l.y + l.h / 2 > c.y && l.y + l.h / 2 < c.y + c.h);
+
+    const zones = plan.clusters.map((c) => {
+      const tw = Math.min(c.w - 16, [...c.title].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e7f ? 11.6 : 7.4), 0) + 14);
+      return `${renderGlassPane(r, p, c.x, c.y, c.w, c.h)}
+        ${c.title ? `<rect x="${c.x + 8}" y="${c.y + 8}" width="${tw}" height="18" rx="${rxSmall}" fill="${maskGlass}"/>
+        <text x="${c.x + 15}" y="${c.y + 21}" fill="${r.mutedColor}" font-size="${FONT.label}" font-weight="600" font-family="${FONT_MONO}" letter-spacing="0.06em">${escapeHtml(c.title)}</text>` : ""}`;
+    }).join("");
+
+    const tone = { thick: ["accent", r.accentColor, sw + 0.3], dashed: ["", r.mutedColor, Math.max(0.95, sw - 0.1)], solid: ["link", r.linkColor, sw] };
+    const endMarks = new Map(); // cross and circle ends, defined only when used
+    const connectors = plan.edges.map((e) => {
+      const [name, color, width] = tone[e.kind];
+      const mark = (end) => {
+        const id = `${p}-${end === "arrow" ? "arrow" : `end-${end}`}${name ? `-${name}` : ""}`;
+        if (end !== "arrow") {
+          endMarks.set(id, `<marker id="${id}" markerWidth="10" markerHeight="10" refX="${end === "x" ? 6 : 8}" refY="5" orient="auto-start-reverse">${end === "x"
+            ? `<path d="M2 2 8 8M8 2 2 8" fill="none" stroke="${color}" stroke-width="1.4"/>`
+            : `<circle cx="5" cy="5" r="3" fill="${r.wallColor}" stroke="${color}" stroke-width="1.2"/>`}</marker>`);
+        }
+        return `url(#${id})`;
+      };
+      return `<path d="${roundedPath(e.points, 8)}" fill="none" stroke="${color}" stroke-width="${+width.toFixed(2)}"` +
+        `${e.kind === "dashed" ? ' stroke-dasharray="4,3"' : ""}${e.head ? ` marker-end="${mark(e.head)}"` : ""}${e.tail ? ` marker-start="${mark(e.tail)}"` : ""}/>`;
+    }).join("\n          ");
+
+    const labels = plan.edges.filter((e) => e.label).map(({ kind, label: l }) =>
+      `<rect x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="${rxSmall}" fill="${inGlass(l) ? maskGlass : r.wallColor}"/>` +
+      `<text x="${l.x + l.w / 2}" y="${l.y + 13}" fill="${legible(tone[kind][1], inGlass(l) ? maskGlass : r.wallColor)}" font-size="${FONT.label}" font-family="${FONT_MONO}" text-anchor="middle">${escapeHtml(l.text)}</text>`
+    ).join("\n        ");
+
+    const kinds = { core: "hero", service: "primary", input: "input", ext: "ext", opt: "opt", sandbox: "sandbox", store: "store" };
+    const nodes = plan.nodes.map((n) => {
+      if (n.shape === "diamond") return renderDiamond(r, p, n.x + n.w / 2, n.y + n.h / 2, n.w / 2, n.h / 2, "", n.role === "core", n);
+      const rxOverride = n.shape === "pill" ? n.h / 2 : n.shape === "round" ? Math.max(r.nodeRadius, 8) : undefined;
+      return renderNodeBox(r, p, { ...n, kind: kinds[n.role], rxOverride });
+    }).join("");
+
+    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${p}-title"${alt.desc ? ` aria-describedby="${p}-desc"` : ""}>
+        <title id="${p}-title">${escapeHtml(title || alt.title || "Diagram")}</title>${alt.desc ? `
+        <desc id="${p}-desc">${escapeHtml(alt.desc)}</desc>` : ""}
+        ${buildDefs(r, p)}${endMarks.size ? `<defs>${[...endMarks.values()].join("")}</defs>` : ""}
+        ${renderWall(r, p)}
+        ${headText}
+        <g transform="translate(${dx} ${dy})">
+        ${zones}
+        <g data-layer="connectors" style="cursor:pointer">
+          ${connectors}
+        </g>
+        ${labels}
+        ${nodes}
+        </g>
+        ${r.lightMode !== "none" ? `<g transform="scale(${+(W / 960).toFixed(4)} ${+(H / 600).toFixed(4)})">${renderLightOverlay(r, p)}</g>` : ""}
+      </svg>`;
+  }
+
+  /* ---- Sample diagrams are authored in Chinese; swap whole text nodes for English ---- */
+  function translateDiagram(markup) {
+    const map = window.DIAGRAM_TEXT_EN;
+    if (lang() !== "en" || !map) return markup;
+    const swap = (text) => {
+      const key = text.trim();
+      return Object.hasOwn(map, key) ? text.replace(key, () => escapeHtml(map[key])) : text;
+    };
+    return markup
+      .replace(/>([^<>]*[\u4e00-\u9fff][^<>]*)</g, (m, text) => `>${swap(text)}<`)
+      .replace(/(\s[\w-]+=")([^"]*[\u4e00-\u9fff][^"]*)"/g, (m, head, text) => `${head}${swap(text)}"`);
+  }
+
+  // `mine` is { plan, title, heading? } and is only needed for the "mine" diagram type.
+  function renderDiagramSVG(diagramType, recipe, idPrefix, mine) {
     const p = idPrefix || `cmp-${diagramType}`;
-    if (diagramType === "flowchart") return renderFlowchart(recipe, p);
-    if (diagramType === "sequence") return renderSequence(recipe, p);
-    return renderArchitecture(recipe, p);
+    if (diagramType === "mine") return renderUserDiagram(recipe, p, mine);
+    if (diagramType === "flowchart") return translateDiagram(renderFlowchart(recipe, p));
+    if (diagramType === "sequence") return translateDiagram(renderSequence(recipe, p));
+    return translateDiagram(renderArchitecture(recipe, p));
+  }
+
+  function diagramMeta(diagramType) {
+    const meta = DIAGRAM_META[diagramType] || DIAGRAM_META.architecture;
+    const map = window.DIAGRAM_TEXT_EN;
+    return lang() === "en" && map ? { ...meta, title: map[meta.title] || meta.title } : meta;
   }
 
   /* ---- Header Ornament CSS + Markup for Live Stage & Exported HTML ---- */
@@ -859,6 +1027,18 @@
       return {
         css: `.hbar{display:grid;grid-template-columns:2.2fr 2.2fr 5.6fr;height:6px;gap:3px;margin-bottom:1.05rem;}.hbar .a{background:${r.accentColor};}.hbar .b{background:rgba(${hexToRgbStr(r.glassColor)},0.7);border:1px solid rgba(${hexToRgbStr(r.glassBorderColor)},0.4);}.hbar .c{background:linear-gradient(90deg,${r.lightColor},${r.wallColor} 40%,${r.mutedColor});}`,
         html: `<div class="hbar" aria-hidden="true"><span class="a"></span><span class="b"></span><span class="c"></span></div>`,
+      };
+    }
+    if (t === "primaries") {
+      return {
+        css: `.hbar{display:grid;grid-template-columns:3fr 1.6fr 2.2fr 5fr;height:10px;border:2px solid ${r.inkColor};margin-bottom:1.05rem;}.hbar span:not(:last-child){border-right:2px solid ${r.inkColor};}.hbar .a{background:${r.accentColor};}.hbar .b{background:${r.trimColor};}.hbar .c{background:${r.linkColor};}.hbar .d{background:${r.nodeSurface};}`,
+        html: `<div class="hbar" aria-hidden="true"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span></div>`,
+      };
+    }
+    if (t === "poster") {
+      return {
+        css: `.hbar{height:26px;background:linear-gradient(90deg,transparent 14px,${r.accentColor} 14px 28px,transparent 28px) 0 50%/100% 10px no-repeat ${r.inkColor};border-bottom:5px solid ${r.accentColor};margin-bottom:1.05rem;}`,
+        html: `<div class="hbar" aria-hidden="true"></div>`,
       };
     }
     if (t === "light-slit") {
@@ -892,21 +1072,23 @@
     sequence: { eyebrow: "SEQUENCE", title: "工具核准與沙箱執行時序" },
   };
 
-  function buildStandaloneHTML(diagramType, recipe, customTitle) {
-    const meta = DIAGRAM_META[diagramType] || DIAGRAM_META.architecture;
+  function buildStandaloneHTML(diagramType, recipe, customTitle, mine) {
+    const isMine = diagramType === "mine";
+    const meta = isMine ? { eyebrow: "", title: mine.title } : diagramMeta(diagramType);
     const hFont = recipe.titleFont === "serif" ? FONT_SERIF : recipe.titleFont === "mono" ? FONT_MONO : FONT_SANS;
     const hWeight = recipe.titleFont === "serif" ? 400 : 500;
     const hbar = getHeaderBarMarkup(recipe);
-    const svg = renderDiagramSVG(diagramType, recipe, `custom-${diagramType}`);
+    const svg = renderDiagramSVG(diagramType, recipe, `custom-${diagramType}`, mine)
+      .replace(/ data-(?:node|layer)="[^"]*"| style="cursor:pointer"/g, "");
     const tag = (recipe.eyebrowTag || "CUSTOM STUDIO RECIPE").toUpperCase();
     const borderCol = isDarkHex(recipe.wallColor) ? "rgba(255,255,255,0.12)" : "rgba(24,26,28,0.16)";
 
     return `<!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="${lang() === "en" ? "en" : "zh-Hant"}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${escapeHtml(customTitle || meta.title)}</title>
+  <title>${escapeHtml(customTitle || meta.title || "Diagram")}</title>
   <link href="${GOOGLE_FONTS_LINK}" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -949,7 +1131,7 @@
       margin-bottom: 1.4rem;
     }
     ${hbar.css}
-    svg { width: 100%; min-width: 960px; display: block; border: 1px solid ${borderCol}; }
+    svg { width: 100%; min-width: ${isMine ? Math.min(960, mine.plan.width) : 960}px; display: block; border: 1px solid ${borderCol}; }
     @media print {
       .diagram-container { overflow-x: visible; }
       svg { min-width: 0; }
@@ -959,8 +1141,8 @@
 <body>
   <div class="frame">
     ${hbar.html}
-    <p class="eyebrow">${meta.eyebrow} · ${escapeHtml(tag)}</p>
-    <h1>${meta.title}</h1>
+    ${isMine ? "" : `<p class="eyebrow">${meta.eyebrow} · ${escapeHtml(tag)}</p>`}
+    ${meta.title ? `<h1>${escapeHtml(meta.title)}</h1>` : ""}
     <div class="diagram-container">
       ${svg}
     </div>
@@ -977,9 +1159,37 @@
     shadowMode: { none: "扁平無陰影", soft: "柔和離牆微浮雕陰影（如掛畫懸浮）", hard: "4×5px 硬邊日照建築陰影", riso: "4px Risograph 錯版色塊位移" },
     glassType: { none: "極簡細線隔間（無玻璃）", fluted: "垂直條紋長虹壓花玻璃", bronze: "暖煙燻茶色玻璃", frosted: "柔霧噴砂玉砂玻璃", clear: "高透低鐵超白清玻璃", smoked: "暗色煙燻玻璃" },
     glassHardware: { none: "無五金", rail: "上下細鋁框軌道", pins: "四角點支式不鏽鋼五金角釘" },
-    nodeStyle: { flat: "簡約扁平細框", gallery: "美術館掛畫（主焦點附 4px 雙線畫框內襯與微浮雕）", shelf: "極簡家具（底部 2.4px 實木／石材層板收邊）", stripe: "包浩斯左側 4.5px 原色模組條", "wood-core": "淡檜木直紋核心塊＋左側實木條", "solid-hero": "實心飽和色塊主焦點反白字", sketchy: "手繪白板位移抖動筆觸" },
+    nodeStyle: { flat: "簡約扁平細框", gallery: "美術館掛畫（主焦點附 4px 雙線畫框內襯與微浮雕）", shelf: "極簡家具（底部 2.4px 實木／石材層板收邊）", stripe: "包浩斯左側 4.5px 原色模組條", "wood-core": "淡檜木直紋核心塊＋左側實木條", "solid-hero": "實心飽和色塊主焦點反白字", "color-block": "依角色上色的實心色塊與粗外框", sketchy: "手繪白板位移抖動筆觸" },
     titleFont: { sans: "現代無襯線（Geist / Noto Sans TC）", serif: "編輯部襯線（Instrument Serif / Noto Serif TC）", mono: "工程等寬（Geist Mono）" },
   };
+
+  const LABELS_EN = {
+    wallTexture: { none: "Plain paper", pcone: "Tie-hole concrete (192×120 formwork joints, six tie holes per panel)", cedar: "Horizontal board-formed concrete", grid: "40px engineering grid", dots: "20px dot grid", washi: "Washi paper with fibre texture", crt: "CRT graticule with scan lines" },
+    lightMode: { none: "No light beam", skylight: "One slanted shaft of morning light", "dual-beam": "Two 35° beams of daylight", "gallery-cone": "Slanted gallery top light" },
+    shadowMode: { none: "Flat, no shadow", soft: "Soft wall-lift shadow, like a hung picture", hard: "Hard 4×5px sunlight shadow", riso: "4px risograph misregistration" },
+    glassType: { none: "Hairline zones, no glass", fluted: "Vertically fluted glass", bronze: "Warm smoked tea glass", frosted: "Soft acid-etched glass", clear: "Low-iron clear glass", smoked: "Dark smoked glass" },
+    glassHardware: { none: "none", rail: "thin aluminium rails top and bottom", pins: "round stainless fixings at the four corners" },
+    nodeStyle: { flat: "Flat with a thin outline", gallery: "Gallery frame (4px inset double-line mat on the focal node, soft relief shadow)", shelf: "Minimal furniture (2.4px solid wood or stone bottom edge)", stripe: "Bauhaus module bar, 4.5px on the left edge", "wood-core": "Straight-grain hinoki core with a solid-wood left bar", "solid-hero": "Solid saturated focal block with reversed text", "color-block": "Solid colour blocks by role with heavy outlines", sketchy: "Hand-drawn whiteboard wobble" },
+    titleFont: { sans: "Modern sans (Geist / Noto Sans TC)", serif: "Editorial serif (Instrument Serif / Noto Serif TC)", mono: "Engineering mono (Geist Mono)" },
+  };
+
+  function label(group, id, inLang) {
+    return ((inLang || lang()) === "en" ? LABELS_EN : LABELS)[group][id];
+  }
+  // The part before the parenthesis, for tight UI spots.
+  function shortLabel(group, id) {
+    return label(group, id).split(/（| \(/)[0];
+  }
+
+  /* ---- The small caption above a title always names the materials actually in use ---- */
+  const EYEBROW = {
+    wallTexture: { none: "PLAIN PAPER", pcone: "CONCRETE", cedar: "CEDAR CONCRETE", grid: "ENGINEERING GRID", dots: "DOT GRID", washi: "WASHI", crt: "CRT" },
+    glassType: { none: "", fluted: "FLUTED GLASS", bronze: "TEA GLASS", frosted: "FROSTED GLASS", clear: "CLEAR GLASS", smoked: "SMOKED GLASS" },
+    nodeStyle: { flat: "HAIRLINE FRAME", gallery: "GALLERY FRAME", shelf: "WOOD SHELF", stripe: "MODULE BAR", "wood-core": "HINOKI CORE", "solid-hero": "SOLID FOCUS", "color-block": "COLOUR BLOCKS", sketchy: "SKETCH" },
+  };
+  function materialEyebrow(r) {
+    return ["wallTexture", "glassType", "nodeStyle"].map((k) => EYEBROW[k][r[k]]).filter(Boolean).join(" · ");
+  }
 
   const oneOf = (options) => (v) => (typeof v === "string" && options.includes(v) ? v : undefined);
   const inRange = (lo, hi) => (v) => (typeof v === "number" && Number.isFinite(v) ? clamp(v, lo, hi) : undefined);
@@ -997,7 +1207,7 @@
     glassHardware: oneOf(Object.keys(LABELS.glassHardware)),
     nodeStyle: oneOf(Object.keys(LABELS.nodeStyle)),
     titleFont: oneOf(Object.keys(LABELS.titleFont)),
-    headerBar: oneOf(["none", "rule", "fluted", "bronze", "triad", "light-slit", "wood", "clear"]),
+    headerBar: oneOf(["none", "rule", "fluted", "bronze", "triad", "light-slit", "wood", "clear", "primaries", "poster"]),
     wallIntensity: inRange(0.02, 0.35),
     lightOpacity: inRange(0.04, 0.55),
     shadowStrength: inRange(0.04, 0.45),
@@ -1025,23 +1235,60 @@
     return { recipe, invalid };
   }
 
-  /* ---- Build Dynamic Traditional Chinese Prompt from 5-layer Recipe ---- */
-  function buildPromptFromRecipe(r, name) {
-    const title = name || "自訂建築材質風格";
+  /* ---- Build a Prompt from the 5-layer Recipe ----
+     Numbers mirror what renderNodeBox / buildDefs draw, so another tool can reproduce the look. */
+  function buildPromptFromRecipe(r, name, inLang) {
+    const en = (inLang || lang()) === "en";
+    const L = (group, id) => label(group, id, en ? "en" : "zh");
+    const pct = (v) => `${Math.round(v * 100)}%`;
+    const line = r.strokeWeight >= 1.6 ? 1.5 : 1.05;
+    const sh = r.shadowStrength;
+    const shadow = {
+      none: "",
+      soft: `drop-shadow(0 3.5px 2.8px rgba(20,22,26,${sh.toFixed(2)})) drop-shadow(0 1px 0.5px rgba(20,22,26,${(sh * 0.6).toFixed(2)}))`,
+      hard: `drop-shadow(4px 5px 0 rgba(20,22,26,${Math.min(0.45, sh * 1.15).toFixed(2)}))`,
+      riso: en ? `offset copy 4px right and 4px down, filled ${r.accentColor} at ${pct(Math.min(0.42, sh * 1.9))}, behind each node` : `節點後方疊一份向右下各偏移 4px 的色版，填色 ${r.accentColor}、不透明度 ${pct(Math.min(0.42, sh * 1.9))}`,
+    }[r.shadowMode];
+    const heroFill = solidFace(r, "hero") || r.nodeHeroFill;
+    const heroLine = solidFace(r, "hero") ? r.inkColor : r.accentColor;
+    const blocks = r.nodeStyle !== "color-block" ? ""
+      : en ? ` Input nodes are solid ${r.linkColor}, sandboxed nodes solid ${r.trimColor}; every outline is ${r.inkColor}.`
+      : `輸入端節點為 ${r.linkColor} 實心、沙箱節點為 ${r.trimColor} 實心，所有外框都用 ${r.inkColor}。`;
+
+    if (en) {
+      return [
+        `Draw this diagram in the “${name || "Custom material"}” style. Output one self-contained SVG (or HTML with inline SVG).`,
+        `1. Wall: ${L("wallTexture", r.wallTexture)}, base colour ${r.wallColor}${r.wallTexture === "none" ? "" : `, texture strength ${pct(r.wallIntensity)}`}.`,
+        `2. Light: ${L("lightMode", r.lightMode)}${r.lightMode === "none" ? "" : ` (${r.lightColor} at ${pct(r.lightOpacity)}, fading out, drawn last)`}. Shadow: ${L("shadowMode", r.shadowMode)}${shadow ? ` (${shadow})` : ""}.`,
+        `3. Zones: ${L("glassType", r.glassType)}${r.glassType === "none" ? "" : ` (tint ${r.glassColor}, ${pct(r.glassOpacity)}; hardware: ${L("glassHardware", r.glassHardware)}; frame ${r.glassBorderColor}, 1px)`}.`,
+        `4. Nodes: ${L("nodeStyle", r.nodeStyle)}. Corner radius ${r.nodeRadius}px, outline ${line}px. Service fill ${r.nodeSurface} with outline ${r.inkColor}; secondary fill ${r.nodeSecondary}; trim ${r.trimColor}. Exactly one focal node: fill ${heroFill}, outline ${heroLine} ${(line + 0.25).toFixed(2)}px.${blocks} Optional or sandboxed nodes use a 4,4 dash.`,
+        `5. Connectors: orthogonal with 8px rounded corners. Core path ${r.accentColor} at ${(r.strokeWeight + 0.3).toFixed(1)}px, remote ${r.linkColor} at ${r.strokeWeight}px, internal ${r.mutedColor}; optional links dashed 4,3. Arrowheads are 8×6px solid triangles. Labels sit on a small rectangle in the wall colour.`,
+        `6. Type: title in ${L("titleFont", r.titleFont)}, 24–32px, ${r.inkColor}. Node title 12–13px, weight 600. Subtitles and labels in Geist Mono 9–11px, ${r.mutedColor}.`,
+        `7. Layout: canvas about 960×600, nodes 150–216px wide and 64–96px tall, 4px grid, 40px outer margin, a one-line legend at the bottom.`,
+        `8. Rules: no gradients or effects beyond the above; all text at WCAG contrast ≥ 4.5:1.`,
+      ].join("\n");
+    }
     return [
-      `請使用「${title}」風格繪製這張圖表（5 層材質配方）：`,
-      `1. 底牆材質：${LABELS.wallTexture[r.wallTexture] || r.wallTexture}，底色 ${r.wallColor}（紋理強度 ${Math.round((r.wallIntensity || 0.12) * 100)}%）。`,
-      `2. 空間光影：${LABELS.lightMode[r.lightMode] || r.lightMode}${r.lightMode !== "none" ? `（光色 ${r.lightColor}、透明度 ${Math.round((r.lightOpacity || 0.25) * 100)}%）` : ""}；陰影：${LABELS.shadowMode[r.shadowMode] || r.shadowMode}。`,
-      `3. 分區隔間：${LABELS.glassType[r.glassType] || r.glassType}${r.glassType !== "none" ? `（著色 ${r.glassColor}、霧度 ${Math.round((r.glassOpacity || 0.5) * 100)}%、五金：${LABELS.glassHardware[r.glassHardware]}、框色 ${r.glassBorderColor}）` : ""}。`,
-      `4. 節點物件（家具／掛飾）：${LABELS.nodeStyle[r.nodeStyle] || r.nodeStyle}，圓角 ${r.nodeRadius}px；主表面 ${r.nodeSurface}、次表面 ${r.nodeSecondary}、核心面 ${r.nodeHeroFill}、收邊色 ${r.trimColor}。`,
-      `5. 色彩、動線與字體：主字 ${r.inkColor}、副字 ${r.mutedColor}、核心主色 ${r.accentColor}、遠端連線 ${r.linkColor}、線寬 ${r.strokeWeight}px、標題字體 ${LABELS.titleFont[r.titleFont] || r.titleFont}。`,
-      `6. 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。`,
+      `請使用「${name || "自訂材質風格"}」風格繪製這張圖表，輸出一份獨立的 SVG（或內嵌 SVG 的 HTML）。`,
+      `1. 底牆材質：${L("wallTexture", r.wallTexture)}，底色 ${r.wallColor}${r.wallTexture === "none" ? "" : `，紋理強度 ${pct(r.wallIntensity)}`}。`,
+      `2. 空間光影：${L("lightMode", r.lightMode)}${r.lightMode === "none" ? "" : `（光色 ${r.lightColor}、不透明度 ${pct(r.lightOpacity)}，漸淡，畫在最上層）`}；陰影：${L("shadowMode", r.shadowMode)}${shadow ? `（${shadow}）` : ""}。`,
+      `3. 分區隔間：${L("glassType", r.glassType)}${r.glassType === "none" ? "" : `（著色 ${r.glassColor}、霧度 ${pct(r.glassOpacity)}、五金：${L("glassHardware", r.glassHardware)}、框色 ${r.glassBorderColor} 1px）`}。`,
+      `4. 節點：${L("nodeStyle", r.nodeStyle)}，圓角 ${r.nodeRadius}px、外框 ${line}px。一般節點填色 ${r.nodeSurface}、外框 ${r.inkColor}；次要節點填色 ${r.nodeSecondary}；收邊色 ${r.trimColor}。全圖只有一個主焦點：填色 ${heroFill}、外框 ${heroLine} ${(line + 0.25).toFixed(2)}px。${blocks}選用或沙箱節點用 4,4 虛線框。`,
+      `5. 連線：正交折線、轉角圓弧 8px。核心路徑 ${r.accentColor} ${(r.strokeWeight + 0.3).toFixed(1)}px，遠端連線 ${r.linkColor} ${r.strokeWeight}px，內部連線 ${r.mutedColor}；選用連線用 4,3 虛線。箭頭為 8×6px 實心三角。線上標籤墊一塊與底牆同色的小底。`,
+      `6. 字體：標題 ${L("titleFont", r.titleFont)} 24–32px、${r.inkColor}；節點主字 12–13px 字重 600；副標與標籤用 Geist Mono 9–11px、${r.mutedColor}；繁體中文最低 12px。`,
+      `7. 版面：畫布約 960×600，節點寬 150–216px、高 64–96px，4px 網格對齊，外圍留白 40px，底部一行圖例。`,
+      `8. 規範：不加上述以外的漸層或特效；全文字通過 WCAG ≥ 4.5:1 對比。`,
     ].join("\n");
   }
 
   window.DiagramEngine = {
-    LABELS,
-    DIAGRAM_META,
+    adjustForContrast,
+    label,
+    shortLabel,
+    materialEyebrow,
+    translateDiagram,
+    diagramMeta,
+    RECIPE_KEYS: Object.keys(RECIPE_FIELDS),
     FONT_SANS,
     FONT_SERIF,
     FONT_MONO,

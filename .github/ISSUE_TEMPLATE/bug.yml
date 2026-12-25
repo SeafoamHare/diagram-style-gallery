@@ -1,0 +1,20 @@
+name: 回報問題 Report a problem
+description: 畫面、匯出或 Mermaid 解析有誤。Something looks wrong, fails to export, or will not parse.
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 發生什麼事 What happened
+      description: 附上分享連結或截圖最快。A share link or screenshot helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: mermaid
+    attributes:
+      label: Mermaid 原始碼（如果有）Mermaid source, if any
+      description: 請先移除機密內容。Remove anything confidential first.
+      render: text
+  - type: input
+    id: browser
+    attributes:
+      label: 瀏覽器與裝置 Browser and device

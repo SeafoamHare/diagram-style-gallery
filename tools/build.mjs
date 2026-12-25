@@ -1,0 +1,248 @@
+#!/usr/bin/env node
+/* Builds every generated file from its sources. No dependencies; needs Node 20+.
+
+     node tools/build.mjs            write generated files
+     node tools/build.mjs --check    exit 1 if a generated file is stale or a source is invalid (used in CI)
+
+   Sources:   catalog.json, profiles/<id>.json, specimens/, i18n/*.json, community/<id>.json
+   Generated: catalog.js, profiles/<id>.md, profiles/<id>.en.md, styles/<id>.html, llms.txt, sitemap.xml,
+              and the style links inside index.html */
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { readSpecimen, specMarkdown, promptDetails } from "./spec.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const SITE = "https://seafoamhare.github.io/diagram-style-gallery/";
+const CHECK = process.argv.includes("--check");
+const read = (p) => readFileSync(join(ROOT, p), "utf8");
+const json = (p) => JSON.parse(read(p));
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+const problems = [];
+const outputs = new Map();
+
+/* ---- The browser engine doubles as the recipe validator ---- */
+globalThis.window = globalThis;
+globalThis.I18N = { lang: "en" }; // translateDiagram() turns specimens into English
+globalThis.DIAGRAM_TEXT_EN = json("i18n/diagram-text.en.json");
+await import("../flow-layout.js");
+await import("../templates.js");
+const Engine = globalThis.DiagramEngine;
+
+/* ---- Built-in styles ---- */
+const catalog = json("catalog.json");
+const english = json("i18n/styles.en.json");
+const LABEL = {
+  zh: { architecture: "系統架構圖", flowchart: "流程圖", sequence: "時序圖" },
+  en: { architecture: "Architecture", flowchart: "Flowchart", sequence: "Sequence" },
+};
+
+const styles = catalog.styles.map((s) => {
+  const en = english[s.id];
+  if (!en || en.swatches.length !== s.swatches.length) {
+    problems.push(`i18n/styles.en.json: "${s.id}" is missing or has the wrong number of swatches`);
+    return s;
+  }
+  for (const f of [s.profilePath, ...Object.values(s.files), `thumbs/${s.id}-${s.diagrams[0]}.png`, ...s.diagrams.flatMap((d) => [`thumbs/${s.id}-${d}.webp`, `thumbs/en/${s.id}-${d}.webp`])]) {
+    if (!existsSync(join(ROOT, f))) problems.push(`${s.id}: ${f} does not exist`);
+  }
+  const profile = json(s.profilePath);
+  for (const key of ["name", "enName", "mode", "inspiration", "summary", "tags", "swatches", "cssVars", "prompt"]) {
+    if (JSON.stringify(profile[key]) !== JSON.stringify(s[key])) problems.push(`${s.profilePath}: "${key}" differs from catalog.json`);
+  }
+  const html = read(s.files[s.diagrams[0]]);
+  const specimen = { zh: readSpecimen(html), en: readSpecimen(Engine.translateDiagram(html)) };
+  const enPrompt = [
+    `Draw this diagram in the “${s.enName}” style. Output one self-contained SVG (or HTML with inline SVG).`,
+    `- Character: ${en.inspiration}`,
+    `- Palette: ${s.swatches.map((w, i) => `${en.swatches[i]} ${w.hex}`).join(" / ")}`,
+    `- Craft: ${en.spec}`,
+    ...promptDetails(specimen.en, "en"),
+    `- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1.`,
+  ].join("\n");
+  const [first, ...rest] = s.prompt.split("\n");
+  const zhPrompt = [first, ...rest.slice(0, -1), ...promptDetails(specimen.zh, "zh"), rest.at(-1)].join("\n");
+  return {
+    ...s,
+    prompt: zhPrompt,
+    page: `styles/${s.id}.html`,
+    en: { inspiration: en.inspiration, summary: en.summary, bestFor: en.bestFor, swatches: en.swatches, prompt: enPrompt },
+    specimen,
+    spec: { zh: profile.spec, en: en.spec },
+  };
+});
+
+/* ---- Community styles: one JSON file each, rendered live from the recipe ---- */
+const HANDLE = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
+const community = readdirSync(join(ROOT, "community")).filter((f) => f.endsWith(".json") && !f.startsWith("_")).sort().map((file) => {
+  const where = `community/${file}`;
+  const id = file.slice(0, -5);
+  let entry;
+  try { entry = json(where); } catch (err) { problems.push(`${where}: not valid JSON (${err.message})`); return null; }
+  const { name, inspiration, author, recipe } = entry;
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) problems.push(`${where}: use lowercase letters, digits and hyphens in the file name`);
+  if (catalog.styles.some((s) => s.id === id)) problems.push(`${where}: the id "${id}" is already a built-in style`);
+  if (typeof name !== "string" || !name.trim() || name.length > 40) problems.push(`${where}: "name" must be 1–40 characters`);
+  if (typeof inspiration !== "string" || !inspiration.trim() || inspiration.length > 120) problems.push(`${where}: "inspiration" must be 1–120 characters`);
+  if (author && !HANDLE.test(author)) problems.push(`${where}: "author" is not a GitHub handle`);
+  if (!recipe || typeof recipe !== "object") { problems.push(`${where}: "recipe" is missing`); return null; }
+  const missing = Engine.RECIPE_KEYS.filter((k) => !Object.hasOwn(recipe, k));
+  const unknown = Object.keys(recipe).filter((k) => !Engine.RECIPE_KEYS.includes(k));
+  const { recipe: clean, invalid } = Engine.sanitizeRecipe(recipe, {});
+  if (missing.length) problems.push(`${where}: recipe is missing ${missing.join(", ")}`);
+  if (unknown.length) problems.push(`${where}: recipe has unknown fields ${unknown.join(", ")}`);
+  if (invalid.length) problems.push(`${where}: recipe has invalid values in ${invalid.join(", ")}`);
+  if (!missing.length && !invalid.length) {
+    const { ok, minRatio, worst } = Engine.evaluateRecipeContrast(clean);
+    if (!ok) problems.push(`${where}: contrast ${minRatio.toFixed(1)}:1 is below 4.5:1 (${worst.fg} on ${worst.bg}); press "Some text is hard to read" on the site to fix it`);
+  }
+  return { id, name, inspiration, author: author || "", recipe: clean };
+}).filter(Boolean);
+
+/* ---- catalog.js ---- */
+const totalDiagrams = styles.reduce((n, s) => n + s.diagrams.length, 0);
+if (catalog.totalStyles !== styles.length || catalog.totalDiagrams !== totalDiagrams) {
+  problems.push(`catalog.json: totals should be ${styles.length} styles and ${totalDiagrams} diagrams`);
+}
+const forBrowser = {
+  totalStyles: styles.length,
+  totalDiagrams,
+  categories: catalog.categories,
+  diagramLabels: catalog.diagramLabels,
+  styles: styles.map(({ specimen, spec, ...s }) => s),
+  community,
+};
+outputs.set("catalog.js", `// Generated by tools/build.mjs. Edit catalog.json, i18n/ or community/ instead.
+window.DIAGRAM_GALLERY_CATALOG = ${JSON.stringify(forBrowser, null, 1)};
+window.DIAGRAM_TEXT_EN = ${JSON.stringify(json("i18n/diagram-text.en.json"), null, 1)};
+`);
+
+/* ---- Full specs for people and agents ---- */
+for (const s of styles) {
+  if (!s.specimen) continue;
+  outputs.set(`profiles/${s.id}.md`, specMarkdown({ ...s, specimen: s.specimen.zh }, "zh", SITE));
+  outputs.set(`profiles/${s.id}.en.md`, specMarkdown({ ...s, specimen: s.specimen.en }, "en", SITE));
+}
+
+/* ---- One static page per style, so links get their own preview image and search result ---- */
+function stylePage(s, i) {
+  const prev = styles[(i - 1 + styles.length) % styles.length];
+  const next = styles[(i + 1) % styles.length];
+  const title = `${s.enName}｜${s.name} · Diagram Style Gallery`;
+  const lead = s.diagrams[0];
+  const url = `${SITE}${s.page}`;
+  const figure = (d) => `
+      <figure>
+        <a href="../${s.files[d]}"><img src="../thumbs/${s.id}-${d}.webp" width="960" height="737" alt="${esc(`${s.enName}: ${LABEL.en[d]} diagram`)}" ${d === lead ? 'fetchpriority="high"' : 'loading="lazy"'} /></a>
+        <figcaption>${LABEL.zh[d]} · ${LABEL.en[d]}</figcaption>
+      </figure>`;
+  return `<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(`${s.summary} ${s.en.summary}`)}" />
+  <link rel="canonical" href="${url}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Diagram Style Gallery" />
+  <meta property="og:title" content="${esc(`${s.enName}｜${s.name}`)}" />
+  <meta property="og:description" content="${esc(s.en.summary)}" />
+  <meta property="og:url" content="${url}" />
+  <meta property="og:image" content="${SITE}thumbs/${s.id}-${lead}.png" />
+  <meta property="og:image:width" content="960" />
+  <meta property="og:image:height" content="737" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="text/markdown" href="../profiles/${s.id}.md" title="完整規格 Full spec" />
+  <link rel="stylesheet" href="../assets/style-page.css" />
+</head>
+<body style="--paper:${s.cssVars["--color-paper"]};--ink:${s.cssVars["--color-ink"]};--muted:${s.cssVars["--color-muted"]};--accent:${s.cssVars["--color-accent"]}">
+  <header>
+    <a href="../">← Diagram Style Gallery</a>
+    <h1>${esc(s.name)}<span lang="en">${esc(s.enName)}</span></h1>
+    <p>${esc(s.summary)}</p>
+    <p lang="en">${esc(s.en.summary)}</p>
+    <nav>
+      <a class="cta" href="../#composer/mine/${s.id}">用這套畫我的圖 <span lang="en">Use this for my diagram</span></a>
+      <a href="../#style/${s.id}">在圖鑑開啟 <span lang="en">Open in gallery</span></a>
+      <a href="../profiles/${s.id}.md">完整規格</a>
+      <a href="../profiles/${s.id}.en.md" lang="en">Full spec</a>
+    </nav>
+  </header>
+  <main>${s.diagrams.map(figure).join("")}
+    <section>
+      <h2>色票 Palette</h2>
+      <ul class="palette">${s.swatches.map((w, k) => `<li><i style="background:${w.hex}"></i>${esc(w.name)} <span lang="en">${esc(s.en.swatches[k])}</span> <code>${w.hex}</code></li>`).join("")}</ul>
+    </section>
+    <section>
+      <h2>Prompt（中文）</h2>
+      <pre>${esc(s.prompt)}</pre>
+      <h2 lang="en">Prompt (English)</h2>
+      <pre lang="en">${esc(s.en.prompt)}</pre>
+    </section>
+  </main>
+  <footer>
+    <a href="${prev.id}.html">← ${esc(prev.name)}</a>
+    <a href="https://github.com/SeafoamHare/diagram-style-gallery">GitHub</a>
+    <a href="${next.id}.html">${esc(next.name)} →</a>
+  </footer>
+</body>
+</html>
+`;
+}
+styles.forEach((s, i) => { if (s.en) outputs.set(s.page, stylePage(s, i)); });
+
+/* ---- Indexes ---- */
+outputs.set("llms.txt", `# Diagram Style Gallery
+
+> ${styles.length} visual styles for technical diagrams (architecture, flowchart, sequence). Each style has a full spec in Markdown with colours, sizes, type, line weights, paste-ready SVG <defs> and a reference excerpt.
+
+To draw a diagram in one of these styles, pick a style below, read its spec, and follow it. Specs are self-contained. Chinese versions drop the ".en" from the file name.
+
+## Let the gallery do the layout
+
+For flowcharts and architecture diagrams, do not place boxes by hand if you can run Node 20 or later. Write a Mermaid flowchart to a .mmd file and run:
+
+    npx --yes github:SeafoamHare/diagram-style-gallery diagram.mmd --style <style id> --json --link
+
+It writes diagram.svg next to the source. The report says how many lines were ignored, or which line is wrong. "edit" is a link where your user can change the diagram and download a PNG; it contains the diagram's text. Use - instead of a file name to read from standard input, a folder to draw every .mmd in it, and --help for the rest.
+
+Without Node, open ${SITE}#composer/mine/<style id> in a browser, put the Mermaid text in the text box and download the picture. For sequence diagrams, or for a drawing that needs its own layout, follow the style's spec.
+
+## Styles
+
+${styles.map((s) => `- [${s.enName}](${SITE}profiles/${s.id}.en.md): ${s.mode}. ${s.en?.summary} Best for: ${s.en?.bestFor}.`).join("\n")}
+
+## Optional
+
+- [Gallery](${SITE}): browse the styles
+- [Source](https://github.com/SeafoamHare/diagram-style-gallery): MIT licensed
+`);
+
+outputs.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${["", ...styles.map((s) => s.page)].map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join("\n")}
+</urlset>
+`);
+
+const links = `<ul>${styles.map((s) => `<li><a href="${s.page}">${esc(s.name)} · ${esc(s.enName)}</a></li>`).join("")}</ul>`;
+outputs.set("index.html", read("index.html").replace(/(<!-- build:style-links -->)[\s\S]*?(<!-- \/build:style-links -->)/, `$1${links}$2`));
+
+/* ---- Write or compare ---- */
+const stale = [];
+for (const [path, content] of outputs) {
+  const full = join(ROOT, path);
+  if (existsSync(full) && readFileSync(full, "utf8") === content) continue;
+  stale.push(path);
+  if (!CHECK) {
+    mkdirSync(dirname(full), { recursive: true });
+    writeFileSync(full, content);
+  }
+}
+
+for (const p of problems) console.error(`✗ ${p}`);
+if (CHECK && stale.length) console.error(`✗ out of date, run "node tools/build.mjs": ${stale.join(", ")}`);
+if (problems.length || (CHECK && stale.length)) process.exit(1);
+console.log(CHECK ? `✓ ${outputs.size} generated files are up to date` : `✓ wrote ${stale.length} of ${outputs.size} files`);

@@ -3,146 +3,191 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Diagram Style Gallery &amp; Material Composer</title>
+  <title>Diagram Style Gallery｜打幾行步驟，下載好看的流程圖</title>
+  <meta name="description" content="打幾行步驟或貼上 Mermaid，挑一套風格，下載 PNG 或 SVG。35 套風格：清水模、蒙德里安、工程藍圖、CRT、NASA 手冊等，也能交給 AI 照著畫。Turn plain steps or Mermaid into good-looking flowcharts in 35 styles, free and without sign-up." />
+  <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Diagram Style Gallery" />
+  <meta property="og:title" content="Diagram Style Gallery: 35 visual styles for technical diagrams" />
+  <meta property="og:description" content="貼上 Mermaid，立即換上 35 套風格。Paste Mermaid, pick a style, export SVG or PNG. Free, no sign-up." />
+  <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <header class="site-header">
+<body data-view="gallery">
+  <a class="skip-link" href="#galleryGrid">跳到圖鑑</a>
+
+  <header class="site-header" data-bg>
     <div>
-      <p class="brand-eyebrow">VISUAL STYLE SPECIMEN ARCHIVE &amp; MATERIAL COMPOSER</p>
-      <h1 class="brand-title">
-        Diagram Style Gallery
-        <span class="brand-count" id="headerCount">35 套風格 · 102 份圖表</span>
-      </h1>
-      <p class="brand-sub">
-        瀏覽 35 套跨領域圖表標本、並排與滑桿疊圖比較，或切至「材質工坊」自由拆解底牆、光影、玻璃隔間、家具方框與色票，即時套用至架構／流程／時序三圖並匯出獨立 HTML。
-      </p>
+      <h1 class="brand-title"><a href="./" id="brandHome">Diagram Style Gallery</a></h1>
+      <p class="brand-sub">打幾行步驟或貼上 Mermaid，挑一套風格，下載好看的流程圖。也能把風格交給 AI 照著畫。免費、免登入。</p>
     </div>
     <div class="header-actions">
-      <div class="mode-switch" role="tablist" aria-label="主要模式切換">
-        <button class="active" id="btnModeGallery" role="tab">圖鑑瀏覽 Gallery</button>
-        <button id="btnModeComposer" role="tab">✦ 材質工坊 Composer</button>
-      </div>
-      <button class="btn" id="btnFavOnly">★ 收藏 (0)</button>
-      <button class="btn" id="btnTheme">☾ 深色暗房</button>
+      <button class="btn" id="btnModeGallery">← 所有風格</button>
+      <button class="btn btn-accent btn-lg" id="btnModeComposer">✎ 畫我的圖</button>
+      <button class="btn" id="btnFavOnly" hidden></button>
+      <button class="btn" id="btnTheme"></button>
+      <button class="btn" id="btnLang" aria-label="切換語言"></button>
     </div>
   </header>
 
   <!-- ==================== GALLERY MODE ==================== -->
-  <div id="galleryView" class="view-section active">
+  <div id="galleryView" class="view-section active" data-bg>
     <section class="controls-wrap" aria-label="篩選與切換控制列">
       <div class="controls-inner">
         <div class="controls-row">
-          <div class="category-tabs" id="categoryTabs" role="tablist"></div>
-          <div class="diagram-switch" id="globalDiagramSwitch" role="group" aria-label="全站示意圖類型">
-            <button class="active" data-diagram="architecture">系統架構圖</button>
-            <button data-diagram="flowchart">Agent 流程圖</button>
-            <button data-diagram="sequence">工具時序圖</button>
+          <div class="category-tabs" id="categoryTabs"></div>
+          <div class="filter-row">
+            <div class="search-box">
+              <span class="icon" aria-hidden="true">⌕</span>
+              <input type="search" id="searchInput" aria-label="搜尋風格" placeholder="搜尋風格" autocomplete="off" />
+            </div>
+            <select class="comp-select" id="modeSelect" aria-label="明暗">
+              <option value="all">深淺不限</option>
+              <option value="light">淺色</option>
+              <option value="dark">深色</option>
+            </select>
+            <select class="comp-select" id="diagramSelect" aria-label="示範圖">
+              <option value="architecture">看架構圖</option>
+              <option value="flowchart">看流程圖</option>
+              <option value="sequence">看時序圖</option>
+            </select>
           </div>
         </div>
-
-        <div class="controls-row">
-          <div class="search-box">
-            <span class="icon">⌕</span>
-            <input type="search" id="searchInput" placeholder="搜尋風格、玻璃、木作、安藤、色票..." autocomplete="off" />
-            <span class="kbd">/</span>
-          </div>
-
-          <div class="chip-group" id="modeChips">
-            <button class="chip active" data-mode="all">全部明暗</button>
-            <button class="chip" data-mode="light">淺色 Light</button>
-            <button class="chip" data-mode="dark">深色 Dark</button>
-          </div>
-
-          <span class="divider-v" aria-hidden="true"></span>
-
-          <div class="chip-group" id="materialChips"></div>
-
-          <span class="result-meta" id="resultMeta"></span>
-        </div>
+        <p class="result-meta" id="resultMeta" role="status"></p>
       </div>
     </section>
 
     <main class="gallery-main">
-      <div class="gallery-grid" id="galleryGrid"></div>
+      <div class="gallery-grid" id="galleryGrid" tabindex="-1"></div>
     </main>
   </div>
 
   <!-- ==================== COMPOSER STUDIO MODE ==================== -->
-  <div id="composerView" class="view-section">
-    <div class="composer-toolbar">
-      <div class="composer-toolbar-inner">
-        <div class="comp-tb-left">
-          <select id="composerPresetSelect" class="comp-select" aria-label="載入基底風格"></select>
-          <div class="diagram-switch" id="composerDiagSwitch" role="group" aria-label="工坊即時圖表切換">
-            <button class="active" data-cdiag="architecture">系統架構圖</button>
-            <button data-cdiag="flowchart">Agent 流程圖</button>
-            <button data-cdiag="sequence">工具時序圖</button>
-          </div>
+  <div id="composerView" class="view-section" data-bg>
+    <div class="maker" id="maker">
+      <section class="mine-panel" id="minePanel" aria-label="你的內容">
+        <textarea id="mineSource" rows="7" spellcheck="false" autocapitalize="off" aria-label="步驟或 Mermaid" aria-describedby="mineStatus"></textarea>
+        <div class="mine-foot">
+          <span class="mine-status" id="mineStatus" role="status"></span>
+          <button class="btn btn-sm" id="btnMineAsk" hidden>複製給 AI 畫</button>
+          <button class="btn btn-sm" id="btnMineClear" hidden>清空</button>
+          <button class="btn btn-sm" id="btnMineRestore" hidden>↩ 換回我原本的圖</button>
         </div>
-        <div class="comp-tb-right">
-          <button class="wcag-pill ok" id="wcagBadge">WCAG AA ✓</button>
-          <button class="btn btn-sm" id="btnCompShuffle" title="僅隨機混搭未鎖定的圖層">🎲 混搭</button>
-          <button class="btn btn-sm" id="btnCompUndo" title="復原 (⌘Z)" disabled>↩</button>
-          <button class="btn btn-sm" id="btnCompRedo" title="重做 (⇧⌘Z)" disabled>↪</button>
-        </div>
-      </div>
-    </div>
+        <input type="text" id="mineTitle" maxlength="120" aria-label="標題（可不填）" placeholder="標題（可不填）" />
+        <details class="mine-help">
+          <summary>寫法說明</summary>
+          <p>一行一個步驟，或用 -&gt; 連起來。結尾加「？」會變成判斷。「有貨？ -&gt; 出貨：有」會在線上寫「有」。</p>
+          <p>編號清單、Excel 表格、Mermaid 的 flowchart、整段 AI 回覆都可以直接貼。「如果有貨就出貨，否則通知客戶」會畫成兩條路。內容只存在你的瀏覽器。</p>
+          <button class="btn btn-sm" id="btnMineExample">放入 Mermaid 範例</button>
+        </details>
+      </section>
 
-    <div class="composer-shell">
-      <div class="composer-canvas-col">
-        <div class="composer-hint">
-          💡 提示：直接點擊下方圖表中的 <strong>底牆</strong>、<strong>玻璃隔間</strong>、<strong>方框物件</strong> 或 <strong>連線</strong>，右側面板會自動跳到對應材質層。
+      <section class="maker-preview" aria-label="預覽與下載">
+        <div class="preview-bar">
+          <button class="btn btn-sm" id="btnZoom">⤢ 放大</button>
+          <button class="btn btn-sm" id="btnMineFlip">⇄ 換方向</button>
+          <div class="preview-actions">
+            <button class="btn" id="btnCompShare">分享連結</button>
+            <button class="btn" id="btnCompCopyImage">複製圖片</button>
+            <button class="btn btn-accent" id="btnCompPng">下載 PNG</button>
+            <details class="menu" id="moreMenu">
+              <summary class="btn">更多</summary>
+              <div class="menu-list">
+                <button id="btnCompSvg">下載 SVG</button>
+                <button id="btnCompHtml">下載 HTML</button>
+                <button id="btnCompCopyPrompt">複製給 AI</button>
+                <button id="btnCompSave">存成我的風格</button>
+                <button id="btnCompSaveNew" hidden>另存成新的風格</button>
+                <button id="btnCompSubmit">投稿到圖鑑</button>
+              </div>
+            </details>
+          </div>
         </div>
         <div class="composer-stage" id="composerStage"></div>
-        <div class="composer-bom-bar">
-          <span class="bom-label">MATERIAL SPEC</span>
-          <span class="bom-text" id="composerBom"></span>
+        <div class="preview-foot">
+          <span id="previewHint">點圖中的方塊，可以標成重點。</span>
+          <button class="wcag-pill warn" id="wcagBadge" hidden></button>
         </div>
-      </div>
+      </section>
 
-      <aside class="composer-drawer-col">
-        <div class="composer-drawer" id="composerDrawer"></div>
-        <div class="composer-export-bar">
-          <div class="export-row-main">
-            <button class="btn btn-primary" id="btnCompSave">💾 存成自訂風格</button>
-            <button class="btn btn-accent" id="btnCompCopyPrompt">📋 複製 Prompt</button>
-          </div>
-          <div class="export-row-sub">
-            <button class="btn btn-sm" id="btnCompDownloadOne">⬇ 下載此圖 HTML</button>
-            <button class="btn btn-sm" id="btnCompDownloadAll">⬇ 全套 3 張 HTML</button>
-            <button class="btn btn-sm" id="btnCompCopyJson">{ } 複製 JSON</button>
-            <button class="btn btn-sm" id="btnCompImportJson">📥 匯入</button>
-          </div>
+      <section class="maker-look" aria-label="外觀">
+        <div class="look-head">
+          <h2>風格</h2>
+          <button class="btn btn-sm" id="btnCompUndo" title="復原 (⌘Z)" aria-label="復原 (⌘Z)" hidden>↩</button>
+          <button class="btn btn-sm" id="btnCompRedo" title="重做 (⇧⌘Z)" aria-label="重做 (⇧⌘Z)" hidden>↪</button>
+          <button class="btn btn-sm" id="btnLucky">隨便換一套</button>
         </div>
-      </aside>
+        <div class="style-picker" id="stylePicker"></div>
+        <div class="look-head"><h2>主色</h2></div>
+        <div class="c-swatch-row" id="mainColor"></div>
+        <details class="advanced" id="advanced">
+          <summary>進階設定</summary>
+          <div class="adv-row">
+            <span class="ctrl-label">預覽用的圖</span>
+            <div class="diagram-switch" id="composerDiagSwitch" role="group" aria-label="預覽用的圖">
+              <button data-cdiag="mine">我的圖</button>
+              <button data-cdiag="architecture">架構</button>
+              <button data-cdiag="flowchart">流程</button>
+              <button data-cdiag="sequence">時序</button>
+            </div>
+          </div>
+          <div class="adv-row">
+            <span class="ctrl-label">五層材質</span>
+            <button class="btn btn-sm" id="btnCompShuffle" title="只換沒有鎖定的層">隨機混搭</button>
+          </div>
+          <div class="composer-drawer" id="composerDrawer"></div>
+          <div class="export-row-sub">
+            <button class="btn btn-sm" id="btnCompCopyJson">複製 JSON</button>
+            <button class="btn btn-sm" id="btnCompImportJson">匯入 JSON</button>
+            <button class="btn btn-sm" id="btnCompDownloadAll">全套 3 張 HTML</button>
+          </div>
+        </details>
+      </section>
     </div>
   </div>
 
+  <footer class="site-footer" data-bg>
+    <nav class="footer-links">
+      <a href="https://github.com/SeafoamHare/diagram-style-gallery" target="_blank" rel="noopener">在 GitHub 給星</a>
+      <a href="https://github.com/SeafoamHare/diagram-style-gallery/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">投稿風格</a>
+      <a href="https://github.com/SeafoamHare/diagram-style-gallery/issues/new/choose" target="_blank" rel="noopener">回報問題</a>
+      <a href="llms.txt">給 AI agent 的索引</a>
+    </nav>
+    <details class="footer-styles">
+      <summary>所有風格頁面</summary>
+      <!-- build:style-links --><ul><li><a href="styles/concrete-fluted.html">長虹玻璃 × 藝廊掛畫 · Fluted Glass &amp; Gallery Frames</a></li><li><a href="styles/concrete-bronze.html">茶色玻璃 × 暖橡木家具 · Bronze Tea Glass &amp; Oak Furniture</a></li><li><a href="styles/concrete-frosted.html">霧面玉砂玻璃 × 無印白灰 · Acid-Etched Frosted Glass &amp; Matte Objects</a></li><li><a href="styles/concrete-clear.html">超白清玻璃 × 黑鐵石材 · Ultra-Clear Low-Iron Glass &amp; Black Steel</a></li><li><a href="styles/concrete-atelier.html">清水模 × 光・玻・木極簡總合 · Concrete Atelier · Light, Glass &amp; Timber</a></li><li><a href="styles/concrete-shadow.html">暗室天光清水模 · Nocturnal Concrete · Gallery Skylight</a></li><li><a href="styles/concrete-light.html">清水模 × 晨光切面 · Concrete · Skylight &amp; Hard Shadow</a></li><li><a href="styles/concrete-glass.html">清水模 × 清玻璃幕牆 · Concrete · Low-Iron Frosted Curtain</a></li><li><a href="styles/concrete-wood.html">清水模 × 檜木格柵 · Concrete · Hinoki Timber &amp; Louvers</a></li><li><a href="styles/concrete-cedar.html">杉板紋板模清水模 · Board-Formed Cedar Concrete &amp; Black Steel</a></li><li><a href="styles/concrete.html">原版純清水模 · Pure Exposed Concrete · Baseline</a></li><li><a href="styles/blueprint.html">工程藍圖（淺） · Blueprint · Light Preset</a></li><li><a href="styles/blueprint-dark.html">工程藍圖（深） · Blueprint · Dark Preset</a></li><li><a href="styles/default.html">編輯部象牙紙（淺） · Default Editorial · Light Preset</a></li><li><a href="styles/default-dark.html">編輯部深炭紙（深） · Default Editorial · Dark Preset</a></li><li><a href="styles/graphite.html">石墨銅色（淺） · Graphite Copper · Light Preset</a></li><li><a href="styles/graphite-dark.html">石墨銅色（深） · Graphite Copper · Dark Preset</a></li><li><a href="styles/mono-print.html">黑白印刷（淺） · Mono-Print · Light Preset</a></li><li><a href="styles/mono-print-dark.html">黑白印刷（深） · Mono-Print · Dark Preset</a></li><li><a href="styles/mondrian.html">蒙德里安風格派 · De Stijl · Neo-Plasticism</a></li><li><a href="styles/constructivism.html">蘇式建構主義 · Soviet Constructivism · 1925</a></li><li><a href="styles/bauhaus.html">包浩斯德紹 · Bauhaus Dessau · 1923</a></li><li><a href="styles/ukiyoe.html">浮世繪和紙版畫 · Ukiyo-e · Washi Woodblock Print</a></li><li><a href="styles/risograph.html">Risograph 雙色油印 · Risograph · 2-Ink Cobalt &amp; Coral</a></li><li><a href="styles/apollo.html">NASA 阿波羅技術手冊 · Apollo Flight Manual Schematic</a></li><li><a href="styles/braun.html">Braun 德國功能主義 · Braun · Dieter Rams Functionalism</a></li><li><a href="styles/swiss.html">瑞士國際主義地鐵圖 · Swiss International · Transit System</a></li><li><a href="styles/crt.html">CRT 螢光示波器 · Oscilloscope · P31 Phosphor Glass</a></li><li><a href="styles/matcha.html">抹茶綠 × 米白紙 · Matcha Green &amp; Warm Cream Paper</a></li><li><a href="styles/indigo-amber.html">深夜靛藍 × 琥珀金 · Midnight Indigo &amp; Warm Amber Gold</a></li><li><a href="styles/explore.html">互動點擊展開（Explore） · Interactive Click-to-Inspect Architecture</a></li><li><a href="styles/motion.html">動態流動演示（Motion） · Animated Flow &amp; Sequence Playback</a></li><li><a href="styles/sketchy.html">手繪白板風（Sketchy） · Hand-Drawn Whiteboard Filter</a></li><li><a href="styles/terminal.html">終端機 ASCII 面板 · CLI Terminal / TUI Box Drawing</a></li><li><a href="styles/full-dotted.html">滿版點陣工作紙 · Full-Bleed Dot-Grid Notebook</a></li></ul><!-- /build:style-links -->
+    </details>
+    <p>MIT 授權。所有風格與程式碼都可自由使用。</p>
+  </footer>
+
   <!-- Floating Compare Dock -->
-  <div class="compare-dock" id="compareDock" role="region" aria-label="對比清單">
+  <div class="compare-dock" id="compareDock" role="region" aria-label="對比清單" data-bg>
     <div class="dock-chips" id="dockChips"></div>
-    <button class="dock-btn" id="btnOpenCompare" disabled>開始並排對比</button>
+    <button class="dock-btn" id="btnOpenCompare" disabled></button>
     <button class="dock-clear" id="btnClearCompare">清空</button>
   </div>
 
   <!-- Full-Screen Specimen Inspector Modal -->
   <div class="modal-backdrop" id="inspectorModal" role="dialog" aria-modal="true" aria-labelledby="inspectorTitle">
-    <div class="modal-panel">
+    <div class="modal-panel" tabindex="-1">
       <div class="modal-head">
         <div class="modal-title-group">
-          <button class="btn btn-sm" id="btnInspPrev" title="上一套 (←)">←</button>
-          <button class="btn btn-sm" id="btnInspNext" title="下一套 (→)">→</button>
-          <h2 class="modal-title" id="inspectorTitle"></h2>
+          <button class="btn btn-sm" id="btnInspPrev" title="上一套 (←)" aria-label="上一套 (←)">←</button>
+          <button class="btn btn-sm" id="btnInspNext" title="下一套 (→)" aria-label="下一套 (→)">→</button>
+          <h2 class="modal-title" id="inspectorTitle" data-raw></h2>
         </div>
         <div class="modal-controls">
           <div class="diagram-switch" id="inspectorDiagramSwitch"></div>
-          <button class="btn btn-sm" id="btnInspViewToggle">切換靜態預覽</button>
-          <a class="btn btn-sm" id="inspectorOpenRaw" href="#" target="_blank" rel="noopener">新分頁開原檔 ↗</a>
-          <button class="btn btn-sm" id="btnCloseInspector" title="關閉 (Esc)">✕ 關閉</button>
+          <button class="btn btn-sm" id="btnInspShare">分享</button>
+          <button class="btn btn-sm btn-close" id="btnCloseInspector" title="關閉 (Esc)">✕ 關閉</button>
         </div>
       </div>
 
@@ -157,10 +202,10 @@
 
   <!-- Side-by-Side & Split Curtain Compare Modal -->
   <div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-label="風格對比">
-    <div class="modal-panel">
+    <div class="modal-panel" tabindex="-1">
       <div class="modal-head">
         <div class="modal-title-group">
-          <h2 class="modal-title">風格視覺對比</h2>
+          <h2 class="modal-title">風格對比</h2>
           <div class="diagram-switch" id="compareDiagramSwitch">
             <button class="active" data-cmp-diag="architecture">系統架構圖</button>
             <button data-cmp-diag="flowchart">Agent 流程圖</button>
@@ -168,20 +213,50 @@
           </div>
         </div>
         <div class="modal-controls">
-          <button class="btn btn-sm active" id="btnCmpGrid">並排格線</button>
-          <button class="btn btn-sm" id="btnCmpSplit">⇄ 滑桿疊圖比對</button>
-          <button class="btn btn-sm" id="btnCmpRenderMode">切換即時向量</button>
-          <button class="btn btn-sm" id="btnCloseCompare">✕ 關閉</button>
+          <button class="btn btn-sm active" id="btnCmpGrid">並排</button>
+          <button class="btn btn-sm" id="btnCmpSplit">疊圖</button>
+          <button class="btn btn-sm" id="btnCmpShare">分享</button>
+          <button class="btn btn-sm btn-close" id="btnCloseCompare">✕ 關閉</button>
         </div>
       </div>
       <div class="compare-body" id="compareBody"></div>
     </div>
   </div>
 
+  <!-- Submit a style -->
+  <dialog class="form-dialog" id="submitDialog" aria-labelledby="submitHeading">
+    <form method="dialog" id="submitForm">
+      <h2 id="submitHeading">投稿到圖鑑</h2>
+      <p>取個名字就好，其他會自動填進 GitHub 投稿單，到那邊按送出。需要 GitHub 帳號。</p>
+      <label><span>風格名稱</span><input type="text" id="submitName" maxlength="40" /></label>
+      <label><span>靈感來源（可不填）</span><input type="text" id="submitInspiration" maxlength="120" placeholder="例如：孟菲斯設計團體 1981" /></label>
+      <p class="form-error" id="submitError" role="alert"></p>
+      <div class="form-actions">
+        <button type="button" class="btn" id="btnSubmitCancel">取消</button>
+        <button class="btn btn-primary" value="send">前往 GitHub 送出</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Enlarged diagram -->
+  <dialog class="zoom-dialog" id="zoomDialog" aria-label="放大檢視">
+    <div class="zoom-bar">
+      <button class="btn" id="btnZoomOut" aria-label="縮小">−</button>
+      <span id="zoomLevel" role="status">100%</span>
+      <button class="btn" id="btnZoomIn" aria-label="放大">+</button>
+      <button class="btn" id="btnZoomClose" aria-label="關閉">✕</button>
+    </div>
+    <div class="zoom-body" id="zoomBody" tabindex="0" role="region" aria-label="放大檢視"></div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="i18n.js"></script>
   <script src="catalog.js"></script>
+  <script src="flow-layout.js"></script>
   <script src="templates.js"></script>
+  <script src="draw.js"></script>
+  <script src="share.js"></script>
   <script src="composer.js"></script>
   <script src="app.js"></script>
 </body>

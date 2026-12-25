@@ -1,0 +1,27 @@
+/* One static page per style. Colours come from the style itself. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font: 16px/1.65 system-ui, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+header, main, footer { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1.25rem; }
+a { color: inherit; text-underline-offset: 3px; }
+h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.2; margin: 1.5rem 0 0.8rem; }
+h1 span { display: block; font-size: 0.55em; font-weight: 500; color: var(--muted); margin-top: 0.3rem; }
+h2 { font-size: 1.1rem; margin: 2rem 0 0.6rem; }
+header p { max-width: 68ch; }
+header p[lang] { color: var(--muted); }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; margin-top: 1.2rem; }
+.cta { padding: 0.65rem 1.2rem; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; }
+.cta:hover { background: transparent; color: var(--ink); }
+figure { margin-bottom: 2rem; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.4rem; }
+.palette { list-style: none; columns: 280px; }
+.palette li { padding: 0.25rem 0; break-inside: avoid; }
+.palette i { display: inline-block; width: 1.1em; height: 1.1em; margin-right: 0.5em; vertical-align: -0.2em; border-radius: 3px; border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+.palette span { color: var(--muted); }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 0.85rem/1.7 ui-monospace, monospace; padding: 1rem; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); border-radius: 6px; }
+footer { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9rem; padding-bottom: 3rem; }
+@media (max-width: 640px) { nav a, header > a, footer a { display: inline-block; padding-block: 0.65rem; } }

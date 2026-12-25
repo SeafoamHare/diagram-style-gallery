@@ -1,0 +1,406 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import "../flow-layout.js";
+
+const { parse, layout } = globalThis.FlowLayout;
+
+const ok = (src) => {
+  const res = parse(src);
+  assert.ok(res.ok, `expected to parse: ${JSON.stringify(res.error)}\n${src}`);
+  return res.graph;
+};
+const edgeList = (g) => g.edges.map((e) => `${e.from}>${e.to}`);
+const node = (g, id) => g.nodes.find((n) => n.id === id);
+
+/* ---- Parser ---- */
+test("shapes, labels and roles", () => {
+  const g = ok(`flowchart LR
+    U([使用者]) --> A[API Gateway<br/>TLS :443]
+    A --> D[(PostgreSQL)]
+    A --> Q{已登入?}
+    A --> S("round")
+    A --> X["quoted (with) [brackets]"]:::ext`);
+  assert.equal(g.direction, "LR");
+  assert.deepEqual(node(g, "A").lines, ["API Gateway", "TLS :443"]);
+  assert.equal(node(g, "D").role, "store");
+  assert.equal(node(g, "Q").shape, "diamond");
+  assert.equal(node(g, "U").shape, "pill");
+  assert.deepEqual(node(g, "X").lines, ["quoted (with) [brackets]"]);
+  assert.equal(node(g, "X").role, "ext");
+});
+
+test("every link syntax", () => {
+  const cases = {
+    "A-->B": ["solid", "", "arrow", ""],
+    "A --- B": ["solid", "", "", ""],
+    "A ----> B": ["solid", "", "arrow", ""],
+    "A -.-> B": ["dashed", "", "arrow", ""],
+    "A -.- B": ["dashed", "", "", ""],
+    "A ==> B": ["thick", "", "arrow", ""],
+    "A <--> B": ["solid", "", "arrow", "arrow"],
+    "A -->|yes| B": ["solid", "yes", "arrow", ""],
+    'A -->|"a | b"| B': ["solid", "a | b", "arrow", ""],
+    "A -- text here --> B": ["solid", "text here", "arrow", ""],
+    "A--text-->B": ["solid", "text", "arrow", ""],
+    "A -- text --- B": ["solid", "text", "", ""],
+    "A -. async .-> B": ["dashed", "async", "arrow", ""],
+    "A == big ==> B": ["thick", "big", "arrow", ""],
+    "A ~~~ B": ["hidden", "", "", ""],
+    "A --x B": ["solid", "", "x", ""],
+    "A x-- no --x B": ["solid", "no", "x", "x"],
+    "A o--o B": ["solid", "", "o", "o"],
+  };
+  for (const [src, [kind, label, head, tail]] of Object.entries(cases)) {
+    const [e] = ok(`graph TD\n${src}`).edges;
+    assert.deepEqual([e.kind, e.label, e.head, e.tail, e.from, e.to], [kind, label, head, tail, "A", "B"], src);
+  }
+});
+
+test("chains, groups, semicolons, hyphenated ids, comments, fences, front matter", () => {
+  assert.deepEqual(edgeList(ok("graph LR; A-->B-->C; A-->C")), ["A>B", "B>C", "A>C"]);
+  assert.deepEqual(edgeList(ok("graph LR\nA & B --> C & D")), ["A>C", "A>D", "B>C", "B>D"]);
+  assert.deepEqual(edgeList(ok("graph LR\norder-svc-->user.db %% note")), ["order-svc>user.db"]);
+  const g = ok("```mermaid\n---\ntitle: 訂單系統\n---\nflowchart TB\n%% hi\nA-->B\n```");
+  assert.equal(g.title, "訂單系統");
+  assert.equal(g.direction, "TD");
+});
+
+test("subgraphs, including nested ones and edges that point at them", () => {
+  const g = ok(`flowchart TD
+    subgraph core [核心服務]
+      A --> B
+      subgraph inner
+        C
+      end
+    end
+    subgraph Data
+      D[(db)]
+    end
+    B --> Data
+    style A fill:#f00
+    classDef x fill:#fff`);
+  assert.deepEqual(g.clusters.map((c) => c.title), ["核心服務", "inner", "Data"]);
+  assert.equal(g.clusters[1].parent, g.clusters[0].index);
+  assert.equal(node(g, "C").cluster, g.clusters[1].index);
+  assert.equal(g.edges[1].toGroup, g.clusters[2].index);
+  assert.equal(g.edges[1].fromGroup, undefined);
+  assert.equal(g.ignored, 2);
+});
+
+test("focal node: explicit role wins, otherwise the best-connected box", () => {
+  const src = "flowchart LR\nA-->H\nB-->H\nH-->C";
+  assert.equal(node(ok(src), "H").role, "core");
+  assert.ok(!ok("flowchart LR\nA-->H\nB-->H\nH-->Q{ok?}\nQ-->C").nodes.some((n) => n.role === "core"), "a process with decisions highlights nothing by itself");
+  assert.ok(!ok("flowchart LR\nA-->H\nB-->H\nH-->I\nI-->C\nI-->D").nodes.some((n) => n.role === "core"), "two equal hubs: no guess");
+  const g = ok(`${src}\nclass A core`);
+  assert.equal(node(g, "A").role, "core");
+  assert.equal(node(g, "H").role, "service");
+});
+
+test("common class names, hexagons and cross or circle ends keep their meaning", () => {
+  const g = ok(`flowchart LR
+    a[(DB)] --> h{{Kafka}}
+    h --x s[Stripe]
+    s --o a
+    h <--> s
+    h --- s
+    classDef external fill:#fff
+    class s external
+    class a fancy`);
+  assert.equal(node(g, "h").shape, "hex");
+  assert.equal(node(g, "s").role, "ext");
+  assert.equal(node(g, "a").role, "store");
+  assert.deepEqual(g.edges.map((e) => [e.tail, e.head]), [["", "arrow"], ["", "x"], ["", "o"], ["arrow", "arrow"], ["", ""]]);
+  assert.equal(g.ignored, 2);
+});
+
+test("plain steps work without knowing Mermaid", () => {
+  const read = (src) => {
+    const g = ok(src);
+    const name = (id) => node(g, id).lines.join("/");
+    return g.edges.map((e) => `${name(e.from)}>${name(e.to)}${e.label ? `:${e.label}` : ""}`).join(" ") || g.nodes.map((n) => n.lines[0]).join(" ");
+  };
+  const chain = "下單>查庫存 查庫存>出貨";
+  for (const src of [
+    "下單 -> 查庫存 -> 出貨", "下單 → 查庫存 → 出貨", "下單 －－＞ 查庫存 => 出貨", "下單 > 查庫存 > 出貨",
+    "下單\n查庫存\n出貨", "- 下單\n- 查庫存\n- 出貨", "1. 下單\n2. 查庫存\n3. 出貨", "下單，查庫存，出貨",
+    "flowchart LR\n下單 -> 查庫存 -> 出貨", "［下單］ --> ［查庫存］ --> ［出貨］", "flowchart LR\n［下單］ --> ［查庫存］ --> ［出貨］",
+  ]) assert.equal(read(src), chain, src);
+  assert.equal(read("下單，查庫存，有貨就出貨，否則通知客戶"), "下單>查庫存 查庫存>有貨就出貨 查庫存>否則通知客戶");
+  assert.equal(read("有貨？ -> 出貨: 有\n有貨？ -> 通知客戶：沒有"), "有貨？>出貨:有 有貨？>通知客戶:沒有");
+  assert.equal(node(ok("下單 -> 有貨？"), "有貨？").shape, "diamond");
+  assert.equal(read("Check stock > Ship to R&D"), "Check stock>Ship to R&D");
+  assert.equal(read("hello"), "hello");
+});
+
+test("a pasted chat answer is reduced to its diagram, with the right line numbers", () => {
+  const chat = (code) => `好的，這是流程圖：\n\n\`\`\`mermaid\n${code}\n\`\`\`\n\n希望有幫助！`;
+  assert.deepEqual(edgeList(ok(chat("flowchart TD\nA --> B"))), ["A>B"]);
+  assert.deepEqual(edgeList(ok("如下：\nflowchart LR\nA --> B")), ["A>B"]);
+  assert.deepEqual(parse(chat("flowchart TD\nA[oops --> B")).error.line, 5);
+  assert.equal(parse(chat("sequenceDiagram\nA->>B: hi")).error.code, "unsupported");
+});
+
+test("no text is dropped from names with brackets, and labels keep their arrows", () => {
+  const g = ok("flowchart LR\n出貨(黑貓) --> B[x -> y]\ndb(Postgres) --> B");
+  assert.deepEqual(g.nodes.map((n) => n.lines[0]), ["出貨(黑貓)", "x -> y", "Postgres"]);
+});
+
+test("errors name the line and the reason", () => {
+  const fail = (src) => { const r = parse(src); assert.equal(r.ok, false, src); return [r.error.line, r.error.code]; };
+  assert.deepEqual(fail(""), [1, "empty"]);
+  assert.deepEqual(fail("sequenceDiagram\nA->>B: hi"), [1, "unsupported"]);
+  assert.deepEqual(fail("graph TD\nA-->B\nA-->[oops"), [3, "syntax"]);
+  assert.deepEqual(fail("graph TD\nA[no close-->B"), [2, "unclosed"]);
+  assert.deepEqual(fail("graph TD\nA-->"), [2, "dangling"]);
+  assert.deepEqual(fail("graph TD\nsubgraph X\nA"), [3, "noend"]);
+  assert.deepEqual(fail("---\ntitle: t\n---\ngraph TD\nA[no close"), [5, "unclosed"]);
+  assert.equal(fail(`graph TD\n${Array.from({ length: 90 }, (_, i) => `n${i}-->n${i + 1}`).join("\n")}`)[1], "toobig");
+});
+
+/* ---- Layout invariants ---- */
+const overlap = (a, b, slack = 0) =>
+  a.x < b.x + b.w - slack && b.x < a.x + a.w - slack && a.y < b.y + b.h - slack && b.y < a.y + a.h - slack;
+const inside = (a, b) => a.x >= b.x - 0.01 && a.y >= b.y - 0.01 && a.x + a.w <= b.x + b.w + 0.01 && a.y + a.h <= b.y + b.h + 0.01;
+
+function assertClean(src, what = src) {
+  const g = ok(src);
+  const L = layout(g);
+  const page = { x: 0, y: 0, w: L.width, h: L.height };
+  const byId = new Map(L.nodes.map((n) => [n.id, n]));
+  const within = (c, outer) => c !== null && (c === outer || within(g.clusters.find((k) => k.index === c).parent, outer));
+  for (const v of [L.width, L.height]) assert.ok(Number.isFinite(v), what);
+
+  L.nodes.forEach((a, i) => {
+    assert.ok(inside(a, page), `${what}: ${a.id} leaves the page`);
+    L.nodes.slice(i + 1).forEach((b) => assert.ok(!overlap(a, b), `${what}: ${a.id} overlaps ${b.id}`));
+  });
+  L.clusters.forEach((c, i) => {
+    assert.ok(inside(c, page), `${what}: cluster ${c.title} leaves the page`);
+    L.clusters.slice(i + 1).forEach((d) => {
+      const [p, q] = [c, d].map((x) => g.clusters.find((k) => k.title === x.title).index);
+      if (within(q, p)) assert.ok(inside(d, c), `${what}: ${d.title} sticks out of ${c.title}`);
+      else assert.ok(within(p, q) || !overlap(c, d), `${what}: clusters ${c.title}/${d.title} overlap`);
+    });
+    const id = g.clusters.find((k) => k.title === c.title).index;
+    for (const n of g.nodes) {
+      const box = byId.get(n.id);
+      if (within(n.cluster, id)) assert.ok(inside(box, c), `${what}: ${n.id} outside its cluster`);
+      else assert.ok(!overlap(box, c), `${what}: ${n.id} intrudes into ${c.title}`);
+    }
+  });
+
+  const labels = L.edges.filter((e) => e.label).map((e) => e.label);
+  labels.forEach((a, i) => {
+    labels.slice(i + 1).forEach((b) => assert.ok(!overlap(a, b), `${what}: labels "${a.text}" / "${b.text}" overlap`));
+    L.nodes.forEach((n) => assert.ok(!overlap(a, n), `${what}: label "${a.text}" covers ${n.id}`));
+  });
+
+  for (const e of L.edges) {
+    for (let i = 1; i < e.points.length; i++) {
+      const [x1, y1] = e.points[i - 1];
+      const [x2, y2] = e.points[i];
+      assert.ok(Math.abs(x1 - x2) < 0.01 || Math.abs(y1 - y2) < 0.01, `${what}: ${e.from}>${e.to} is not orthogonal`);
+      const seg = { x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x1 - x2), h: Math.abs(y1 - y2) };
+      for (const n of L.nodes) {
+        if (n.id === e.from || n.id === e.to) continue;
+        assert.ok(!overlap(seg, n), `${what}: ${e.from}>${e.to} runs through ${n.id}`);
+      }
+    }
+  }
+  return L;
+}
+
+const SAMPLES = {
+  order: `flowchart LR
+    C([顧客 App]) -->|HTTPS| G[API Gateway]
+    subgraph svc [訂單領域]
+      G --> O[訂單服務<br/>order-svc]
+      O --> P[付款服務]
+    end
+    O --> D[(PostgreSQL)]
+    O -.->|事件| K[[Kafka]]
+    K -.-> N[通知服務]
+    N --> C`,
+  decision: `flowchart TD
+    A([開始]) --> B{需要核准?}
+    B -->|是| C[送主管審核]
+    B -->|否，自動放行| D[執行]
+    C --> E{核准?}
+    E -->|是| D
+    E -->|否| F([結束])
+    D --> F
+    D --> D`,
+  mesh: `flowchart TD
+    A --> D & E & F
+    B --> D & E & F
+    C --> D & E & F
+    A --> G
+    F --> G`,
+};
+
+test("sample diagrams have no overlaps in any direction", () => {
+  for (const [name, src] of Object.entries(SAMPLES)) {
+    for (const dir of ["LR", "RL", "TD", "BT"]) assertClean(src.replace(/flowchart \w+/, `flowchart ${dir}`), `${name}/${dir}`);
+  }
+});
+
+test("direction controls which way edges advance", () => {
+  const at = (dir) => { const L = layout(ok(`flowchart ${dir}\nA-->B`)); return L.nodes; };
+  assert.ok(at("LR")[0].x < at("LR")[1].x);
+  assert.ok(at("RL")[0].x > at("RL")[1].x);
+  assert.ok(at("TD")[0].y < at("TD")[1].y);
+  assert.ok(at("BT")[0].y > at("BT")[1].y);
+});
+
+test("random graphs with clusters, cycles and labels stay clean", () => {
+  let seed = 20261224;
+  const rnd = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor((seed / 2147483648) * n); };
+  for (let round = 0; round < 240; round++) {
+    const count = 2 + rnd(16);
+    const dir = ["LR", "RL", "TD", "BT"][rnd(4)];
+    const lines = [`flowchart ${dir}`];
+    const shapes = [["[", "]"], ["(", ")"], ["{", "}"], ["[(", ")]"], ["([", "])"], ["{{", "}}"]];
+    for (let i = 0; i < count; i++) {
+      const [o, c] = shapes[rnd(shapes.length)];
+      lines.push(`n${i}${o}${["服務", "Gateway", "很長很長的中文節點名稱需要自動換行才放得下", "x"][rnd(4)]} ${i}${c}`);
+    }
+    const groups = rnd(4);
+    for (let k = 0; k < groups; k++) {
+      lines.push(`subgraph g${k} [群組 ${k}]`);
+      for (let i = 0; i < count; i++) if (i % 4 === k) lines.push(`n${i}`);
+      lines.push("end");
+    }
+    for (let k = 0; k < count + rnd(count); k++) {
+      lines.push(`n${rnd(count)} ${["-->", "-.->", "-->|標籤|", "-->|a longer label|", "<-->"][rnd(5)]} n${rnd(count)}`);
+    }
+    assertClean(lines.join("\n"), `round ${round}\n${lines.join("\n")}\n`);
+  }
+});
+
+/* Writes a graph as "a -label-> b" pairs. "?" marks decisions, "/" a second line in the box. */
+const story = (src) => {
+  const g = ok(src);
+  const name = (id) => node(g, id).lines.join("/");
+  return g.edges.map((e) => `${name(e.from)} -${e.label}-> ${name(e.to)}`).join(", ");
+};
+
+test("small talk around a pasted answer is left out and counted", () => {
+  const answer = "好的！以下是客戶下單的流程：\n\n1. **下單**：在網站送出\n2. 確認付款\n3. 揀貨\n   - 核對品項\n   - 貼標籤\n\n希望對你有幫助！";
+  assert.equal(story(answer), "下單/在網站送出 --> 確認付款, 確認付款 --> 揀貨/核對品項、貼標籤");
+  assert.equal(ok(answer).skipped, 2);
+  assert.equal(story("Hi 大家,\n先收到訂單，然後確認庫存，最後出貨。\n謝謝！\nAmy"), "先收到訂單 --> 確認庫存, 確認庫存 --> 出貨");
+  assert.equal(ok("新人報到流程：\n1. 繳資料\n2. 開帳號").title, "新人報到流程");
+  assert.equal(ok("## 部署流程\n**Step 1:** 打包\n**Step 2:** 上傳").title, "部署流程");
+  assert.equal(story("flowchart TD\n A[下單] --> B[出貨]\n\n你可以貼到任何支援 Mermaid 的工具。"), "下單 --> 出貨");
+});
+
+test("every common way of numbering steps", () => {
+  for (const src of ["一、甲\n二、乙", "（一）甲\n（二）乙", "① 甲\n② 乙", "第一步：甲\n第二步：乙", "- [ ] 甲\n- [x] 乙", "1、甲\n2、乙", "Step 1: 甲\nStep 2: 乙", "甲 ▶ 乙", "甲,乙"]) {
+    assert.equal(story(src), "甲 --> 乙", src);
+  }
+  assert.equal(story("9:00 開會\n10:30 訪客"), "9:00 開會 --> 10:30 訪客");
+  assert.equal(story("升級到 2.0\n營收 1,000 元"), "升級到 2.0 --> 營收 1,000 元");
+});
+
+test("if and otherwise become a decision with two labelled ways", () => {
+  const two = "有貨？ -是-> 出貨, 有貨？ -否-> 通知客戶";
+  assert.equal(story("如果有貨就出貨，否則通知客戶"), two);
+  assert.equal(story("如果有貨，則出貨\n否則，就通知客戶"), two);
+  assert.equal(story("有貨？\n出貨\n否則通知客戶"), two);
+  assert.equal(story("如果有貨就出貨，否則通知客戶\n結案"), `${two}, 出貨 --> 結案, 通知客戶 --> 結案`);
+  assert.equal(story("If paid, ship it, otherwise send a reminder"), "paid? -yes-> ship it, paid? -no-> send a reminder");
+});
+
+test("spreadsheet rows and chat tables", () => {
+  assert.equal(story("步驟\t負責人\t期限\n收單\t業務\t當天\n出貨\t物流\t2 天"), "收單/業務 · 當天 --> 出貨/物流 · 2 天");
+  assert.equal(story("編號\t步驟\n1\t收單\n2\t出貨"), "收單 --> 出貨");
+  assert.equal(story("從\t到\t條件\n首頁\t登入\t\n登入\t後台\t成功"), "首頁 --> 登入, 登入 -成功-> 後台");
+  assert.equal(story("| 步驟 | 負責人 |\n|---|---|\n| 收單 | 業務 |\n| 出貨 | 倉庫 |"), "收單/業務 --> 出貨/倉庫");
+});
+
+test("a link label between single dashes", () => {
+  assert.equal(story("C -是-> D\nC -否-> E"), "C -是-> D, C -否-> E");
+});
+
+test("odd input neither throws nor hangs", () => {
+  const bits = ["如果", "否則", "就", "，", "。", "\n", "\t", "|", "-", "->", "- ", "1. ", "一、", "？", "[", "]", "**", "# ", "甲", "if ", " then ", "flowchart LR\n", "```", " "];
+  let seed = 7;
+  const next = (n) => (seed = (seed * 48271) % 2147483647) % n;
+  for (let i = 0; i < 4000; i++) {
+    const src = Array.from({ length: 1 + next(30) }, () => bits[next(bits.length)]).join("");
+    const res = parse(src);
+    if (res.ok) layout(res.graph);
+  }
+  for (const bit of bits) {
+    const start = performance.now();
+    parse(bit.repeat(4000));
+    assert.ok(performance.now() - start < 1500, `${JSON.stringify(bit)} repeated took ${Math.round(performance.now() - start)} ms`);
+  }
+});
+
+test("a table with a next-step column is drawn as it says, not row by row", () => {
+  const table = "步驟\t部門\t下一步\t條件\n申請\t業務\t審核\t\n審核\t主管\t付款\t核准\n審核\t主管\t申請\t退件\n付款\t財務\t\t";
+  assert.equal(story(table), "申請/業務 --> 審核/主管, 審核/主管 -核准-> 付款/財務, 審核/主管 -退件-> 申請/業務");
+  assert.equal(node(ok(table), "審核").shape, "diamond");
+  assert.equal(story("No.\tStep\tNext\n1\tOrder\t2, 3\n2\tPack\t\n3\tBill\t"), "Order --> Pack, Order --> Bill");
+});
+
+test("who does a step stays part of its name", () => {
+  assert.equal(story("業務：接單 -> 倉庫：有貨？\n倉庫：有貨？ -> 倉庫：出貨：有"), "業務：接單 --> 倉庫：有貨？, 倉庫：有貨？ -有-> 倉庫：出貨");
+});
+
+test("both sides of a decision meet again, unless one ends or goes back", () => {
+  assert.equal(story("如果超過 50 萬就審查，否則直接開單\n付款"), "超過 50 萬？ -是-> 審查, 超過 50 萬？ -否-> 直接開單, 審查 --> 付款, 直接開單 --> 付款");
+  assert.equal(story("如果齊全就審核，否則退回補件\n核發"), "齊全？ -是-> 審核, 齊全？ -否-> 退回補件, 審核 --> 核發");
+  assert.equal(story("1. Run tests\n2. If tests fail, fix and rerun, otherwise tag\n3. Publish"), "Run tests --> tests fail?, tests fail? -yes-> fix and rerun, tests fail? -no-> tag, tag --> Publish");
+});
+
+test("nothing is invented and nothing goes missing in newer or rarer Mermaid", () => {
+  const g = ok("---\ntitle: T\nconfig:\n  layout: elk\n---\nflowchart LR\naccTitle: Short\naccDescr {\n Two\n lines\n}\nA e1@--> B\ne1@{ animate: true }\nB --> C@{ shape: das, label: \"Queue\" }\nC --> u(fa:fa-user Customer)\nu --> m[\"`**Bold**\n second`\"] --> A");
+  assert.deepEqual(g.nodes.map((n) => n.lines.join("/")), ["A", "B", "Queue", "Customer", "Bold/second"]);
+  assert.deepEqual(edgeList(g), ["A>B", "B>C", "C>u", "u>m", "m>A"]);
+  assert.deepEqual(g.alt, { title: "Short", desc: "Two lines" });
+  assert.equal(node(g, "C").shape, "hex");
+  const fail = (src) => { const r = parse(src); assert.equal(r.ok, false, src); return [r.error.line, r.error.code]; };
+  assert.deepEqual(fail("flowchart LR\nA-->B\nend"), [3, "end"]);
+  assert.deepEqual(fail("flowchart LR\nsubgraph g\na\nend\na-->g"), [5, "inside"]);
+  assert.deepEqual(fail("flowchart LR\nA-->B\nthis is a typo\nB-->C"), [3, "syntax"]);
+  assert.deepEqual(ok("flowchart LR\nsubgraph s1\na\nend\nsubgraph s2\na\nend\na-->b").nodes.map((n) => n.id), ["a", "b"]);
+  assert.deepEqual(ok("flowchart LR\nx-->g\nsubgraph g[Later]\nend").nodes.map((n) => n.lines[0]), ["x", "Later"]);
+});
+
+test("frames inside frames, and links that stop at a frame", () => {
+  const src = (dir) => `flowchart ${dir}
+    cdn --> vpc
+    subgraph vpc[VPC]
+      web --> pay
+      subgraph pci[PCI zone]
+        pay --> vault
+        subgraph hsm[HSM]
+          key
+        end
+        vault --> hsm
+      end
+      web --> log
+    end
+    vpc -.->|traces| dog
+    dog --> cdn`;
+  for (const dir of ["LR", "TD", "RL", "BT"]) {
+    const L = assertClean(src(dir));
+    const frame = (title) => L.clusters.find((c) => c.title === title);
+    const touches = ([x, y], f) => (Math.min(Math.abs(x - f.x), Math.abs(x - f.x - f.w)) < 0.1 && y >= f.y && y <= f.y + f.h)
+      || (Math.min(Math.abs(y - f.y), Math.abs(y - f.y - f.h)) < 0.1 && x >= f.x && x <= f.x + f.w);
+    const [into, , , deep] = L.edges;
+    assert.ok(touches(into.points.at(-1), frame("VPC")), `${dir}: stops at the frame`);
+    assert.ok(touches(L.edges.find((e) => e.label).points[0], frame("VPC")), `${dir}: leaves from the frame`);
+    assert.ok(touches(L.edges.find((e) => e.from === "vault").points.at(-1), frame("HSM")), `${dir}: ${deep.from}`);
+  }
+});
+
+test("unrelated parts keep the order they were written in and sit close together", () => {
+  const L = assertClean("flowchart LR\nsubgraph now[Today]\na-->b-->c{ok?}\nc-->d\nc-->e-->d\nend\nsubgraph next[Tomorrow]\nf-->g-->h{ok?}\nh-->i\nh-->j-->i\nend");
+  const [now, next] = L.clusters;
+  assert.equal(now.title, "Today");
+  assert.ok(next.y > now.y + now.h && next.y - now.y - now.h < 60);
+});

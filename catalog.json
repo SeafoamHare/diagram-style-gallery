@@ -101,11 +101,6 @@
         "flowchart": "specimens/concrete-fluted/flowchart.html",
         "sequence": "specimens/concrete-fluted/sequence.html"
       },
-      "thumbs": {
-        "architecture": "thumbs/concrete-fluted-architecture.png",
-        "flowchart": "thumbs/concrete-fluted-flowchart.png",
-        "sequence": "thumbs/concrete-fluted-sequence.png"
-      },
       "profilePath": "profiles/concrete-fluted.json",
       "prompt": "請使用「長虹玻璃 × 藝廊掛畫（Fluted Glass & Gallery Frames）」風格繪製這張圖表：\n- 靈感與氣質：台日極簡清水模住宅 × 美術館無框掛畫\n- 色票：清水模 #dad9d4 / 藝廊白 #faf9f5 / 長虹玻 #e4e6e5 / 胡桃褐 #85421a / 板岩藍 #27475e\n- 視覺工藝：底牆為純清水模 #dad9d4 配 192×120 模板分割縫與六孔 P-cone；分區隔間使用垂直條紋長虹玻璃與上下黑鋁軌道；節點皆採不透明霧白／淺石灰實體面、底部 1.8px 厚度收邊與微浮雕離牆陰影；主焦點採胡桃褐 #85421a 框與 4px 雙線美術館內襯。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
@@ -165,11 +160,6 @@
         "flowchart": "specimens/concrete-bronze/flowchart.html",
         "sequence": "specimens/concrete-bronze/sequence.html"
       },
-      "thumbs": {
-        "architecture": "thumbs/concrete-bronze-architecture.png",
-        "flowchart": "thumbs/concrete-bronze-flowchart.png",
-        "sequence": "thumbs/concrete-bronze-sequence.png"
-      },
       "profilePath": "profiles/concrete-bronze.json",
       "prompt": "請使用「茶色玻璃 × 暖橡木家具（Bronze Tea Glass & Oak Furniture）」風格繪製這張圖表：\n- 靈感與氣質：京都建築旅宿 × 煙燻茶玻與實木層板\n- 色票：清水模 #dbd9d4 / 茶玻 #cdc5b9 / 暖灰泥 #f9f7f2 / 深橡木 #7b3d16 / 氧化青 #2c4c48\n- 視覺工藝：純清水模 #dbd9d4 底牆搭配暖煙燻茶色玻璃隔間與斜向暖光折射；節點採不透明暖灰泥 #f9f7f2 與淡橡木核心面 #f6ecdc，底部附 1.8px 實木收邊條 #9c6d42 與柔和離牆陰影。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
@@ -227,11 +217,6 @@
         "architecture": "specimens/concrete-frosted/architecture.html",
         "flowchart": "specimens/concrete-frosted/flowchart.html",
         "sequence": "specimens/concrete-frosted/sequence.html"
-      },
-      "thumbs": {
-        "architecture": "thumbs/concrete-frosted-architecture.png",
-        "flowchart": "thumbs/concrete-frosted-flowchart.png",
-        "sequence": "thumbs/concrete-frosted-sequence.png"
       },
       "profilePath": "profiles/concrete-frosted.json",
       "prompt": "請使用「霧面玉砂玻璃 × 無印白灰（Acid-Etched Frosted Glass & Matte Objects）」風格繪製這張圖表：\n- 靈感與氣質：無印極簡建築 × 柔霧玉砂玻璃隔屏\n- 色票：清水模 #d9d8d4 / 玉砂霧 #ecebe8 / 純霧白 #ffffff / 磚陶紅 #8d3c1f / 北歐藍 #24495e\n- 視覺工藝：純清水模 #d9d8d4 底牆搭配柔霧乳白玉砂玻璃隔間與白光頂邊；節點皆為霧白 #ffffff／淺灰白不透明實體＋微浮雕陰影；核心焦點採低飽和磚陶紅 #8d3c1f 雙線畫框。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
@@ -291,11 +276,6 @@
         "flowchart": "specimens/concrete-clear/flowchart.html",
         "sequence": "specimens/concrete-clear/sequence.html"
       },
-      "thumbs": {
-        "architecture": "thumbs/concrete-clear-architecture.png",
-        "flowchart": "thumbs/concrete-clear-flowchart.png",
-        "sequence": "thumbs/concrete-clear-sequence.png"
-      },
       "profilePath": "profiles/concrete-clear.json",
       "prompt": "請使用「超白清玻璃 × 黑鐵石材（Ultra-Clear Low-Iron Glass & Black Steel）」風格繪製這張圖表：\n- 靈感與氣質：極簡點支式玻璃幕牆 × 黑鐵礦物石材量體\n- 色票：冷灰模 #dadbd9 / 清玻青 #dce4e3 / 礦物白 #f9fafa / 氧化青 #185861 / 鋼鐵藍 #224668\n- 視覺工藝：冷灰清水模 #dadbd9 底牆搭配高透低鐵清玻與四角點支式不鏽鋼圓釘；節點採礦物冷白 #f9fafa 與霧黑鐵細框，核心焦點採氧化青鋼 #185861 雙線框。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
@@ -353,11 +333,6 @@
         "architecture": "specimens/concrete-atelier/architecture.html",
         "flowchart": "specimens/concrete-atelier/flowchart.html",
         "sequence": "specimens/concrete-atelier/sequence.html"
-      },
-      "thumbs": {
-        "architecture": "thumbs/concrete-atelier-architecture.png",
-        "flowchart": "thumbs/concrete-atelier-flowchart.png",
-        "sequence": "thumbs/concrete-atelier-sequence.png"
       },
       "profilePath": "profiles/concrete-atelier.json",
       "prompt": "請使用「清水模 × 光・玻・木極簡總合（Concrete Atelier · Light, Glass & Timber）」風格繪製這張圖表：\n- 靈感與氣質：極簡建築工作室（安藤光影 × 低鐵玻璃 × 檜木）\n- 色票：畫廊灰 #dad8d2 / 淡檜木 #f5ebd9 / 橡木褐 #804218 / 玻璃青 #1e545e / 炭黑 #1a1c1c\n- 視覺工藝：清水模 #dad8d2 基底疊加斜射晨光漸層；分區為低鐵微青磨砂玻璃；核心節點採淡檜木直紋與左側 4.5px 實木收邊 #8b4b1e；搭配 3×4px 建築日照陰影。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
@@ -417,11 +392,6 @@
         "flowchart": "specimens/concrete-shadow/flowchart.html",
         "sequence": "specimens/concrete-shadow/sequence.html"
       },
-      "thumbs": {
-        "architecture": "thumbs/concrete-shadow-architecture.png",
-        "flowchart": "thumbs/concrete-shadow-flowchart.png",
-        "sequence": "thumbs/concrete-shadow-sequence.png"
-      },
       "profilePath": "profiles/concrete-shadow.json",
       "prompt": "請使用「暗室天光清水模（Nocturnal Concrete · Gallery Skylight）」風格繪製這張圖表：\n- 靈感與氣質：Peter Zumthor 瓦爾斯溫泉 × 深夜混凝土藝廊\n- 色票：玄武黑 #1b1d1f / 暗石面 #24272a / 石灰白 #eeede9 / 暖木金 #e2a45c / 月光青 #7ac0cc\n- 視覺工藝：深玄武岩清水模 #1b1d1f 與凹陷暗孔 P-cone；一束斜向藝廊暖光掃過牆面；分區採煙燻玻璃與頂邊微光；核心採背光琥珀木 #e2a45c 與左側實木光條，遠端 API 為月光青 #7ac0cc。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
@@ -477,11 +447,6 @@
         "architecture": "specimens/concrete-light/architecture.html",
         "flowchart": "specimens/concrete-light/flowchart.html",
         "sequence": "specimens/concrete-light/sequence.html"
-      },
-      "thumbs": {
-        "architecture": "thumbs/concrete-light-architecture.png",
-        "flowchart": "thumbs/concrete-light-flowchart.png",
-        "sequence": "thumbs/concrete-light-sequence.png"
       },
       "profilePath": "profiles/concrete-light.json",
       "prompt": "請使用「清水模 × 晨光切面（Concrete · Skylight & Hard Shadow）」風格繪製這張圖表：\n- 靈感與氣質：安藤忠雄《光之教堂》斜射天光與硬邊建築陰影\n- 色票：清水模 #d9d8d3 / 受光面 #f0efeb / 暖天光 #fff9e8 / 古銅褐 #7c3c0a / 影岩藍 #24435e\n- 視覺工藝：素面清水模 #d9d8d3 搭配兩道斜射暖天光柱與右下微陰影；節點投射 4×5px 硬邊日照陰影；古銅褐 #7c3c0a 與影岩藍 #24435e 強調核心與遠端路徑。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
@@ -539,11 +504,6 @@
         "flowchart": "specimens/concrete-glass/flowchart.html",
         "sequence": "specimens/concrete-glass/sequence.html"
       },
-      "thumbs": {
-        "architecture": "thumbs/concrete-glass-architecture.png",
-        "flowchart": "thumbs/concrete-glass-flowchart.png",
-        "sequence": "thumbs/concrete-glass-sequence.png"
-      },
       "profilePath": "profiles/concrete-glass.json",
       "prompt": "請使用「清水模 × 清玻璃幕牆（Concrete · Low-Iron Frosted Curtain）」風格繪製這張圖表：\n- 靈感與氣質：21_21 Design Sight 銀灰混凝土與低鐵玻璃幕牆\n- 色票：銀灰模 #d6dbdc / 冰玻璃 #f2f8f8 / 玻璃青 #175961 / 冷鋼藍 #21486b / 墨青 #172226\n- 視覺工藝：冷銀灰清水模 #d6dbdc 配低鐵微青磨砂玻璃分區、45° 反光條紋與 1px 白色高光頂邊；核心路徑採玻璃青 #175961。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
@@ -599,11 +559,6 @@
         "architecture": "specimens/concrete-wood/architecture.html",
         "flowchart": "specimens/concrete-wood/flowchart.html",
         "sequence": "specimens/concrete-wood/sequence.html"
-      },
-      "thumbs": {
-        "architecture": "thumbs/concrete-wood-architecture.png",
-        "flowchart": "thumbs/concrete-wood-flowchart.png",
-        "sequence": "thumbs/concrete-wood-sequence.png"
       },
       "profilePath": "profiles/concrete-wood.json",
       "prompt": "請使用「清水模 × 檜木格柵（Concrete · Hinoki Timber & Louvers）」風格繪製這張圖表：\n- 靈感與氣質：隈研吾日式木格柵 × 住宅清水模\n- 色票：暖灰模 #ddd9d0 / 淡檜木 #f4e8d4 / 杉木褐 #7e4016 / 苔岩綠 #2b4b41 / 墨炭 #201d19\n- 視覺工藝：暖灰清水模 #ddd9d0 搭配左右邊緣垂直木格柵與頁首格柵條；核心節點使用淡檜木直紋 #f4e8d4 與左側 4.5px 杉木實木條 #8b4b1e。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
@@ -661,11 +616,6 @@
         "flowchart": "specimens/concrete-cedar/flowchart.html",
         "sequence": "specimens/concrete-cedar/sequence.html"
       },
-      "thumbs": {
-        "architecture": "thumbs/concrete-cedar-architecture.png",
-        "flowchart": "thumbs/concrete-cedar-flowchart.png",
-        "sequence": "thumbs/concrete-cedar-sequence.png"
-      },
       "profilePath": "profiles/concrete-cedar.json",
       "prompt": "請使用「杉板紋板模清水模（Board-Formed Cedar Concrete & Black Steel）」風格繪製這張圖表：\n- 靈感與氣質：傳統杉板紋板模清水混凝土 × 霧黑鐵件與胡桃木\n- 色票：杉板灰 #dbd8d1 / 灰泥白 #f2f0ea / 深胡桃 #6d3a1c / 黑鋼藍 #284b63 / 霧黑鐵 #1d1c1a\n- 視覺工藝：水平 36px 交替灰階杉板板模紋路底牆 #dbd8d1，配霧黑鐵件 1.2px 線框、深胡桃木 #6d3a1c 收邊與 2×3px 俐落陰影。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
@@ -720,11 +670,6 @@
         "architecture": "specimens/concrete/architecture.html",
         "flowchart": "specimens/concrete/flowchart.html",
         "sequence": "specimens/concrete/sequence.html"
-      },
-      "thumbs": {
-        "architecture": "thumbs/concrete-architecture.png",
-        "flowchart": "thumbs/concrete-flowchart.png",
-        "sequence": "thumbs/concrete-sequence.png"
       },
       "profilePath": "profiles/concrete.json",
       "prompt": "請使用「原版純清水模（Pure Exposed Concrete · Baseline）」風格繪製這張圖表：\n- 靈感與氣質：安藤忠雄純素面清水混凝土 × 耐候鋼鏽紅\n- 色票：清水模 #dfdeda / 灰白石 #eae9e5 / 耐候鏽 #9e3b20 / 冷鋼藍 #2a435c / 深炭 #1c1d1f\n- 視覺工藝：素面清水模 #dfdeda 搭配 192×120 模板分割縫與六孔 P-cone，純直角 rx=0，耐候鋼紅鏽 #9e3b20 與冷鋼藍 #2a435c 區分核心與遠端 API。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
@@ -782,11 +727,6 @@
         "flowchart": "specimens/blueprint/flowchart.html",
         "sequence": "specimens/blueprint/sequence.html"
       },
-      "thumbs": {
-        "architecture": "thumbs/blueprint-architecture.png",
-        "flowchart": "thumbs/blueprint-flowchart.png",
-        "sequence": "thumbs/blueprint-sequence.png"
-      },
       "profilePath": "profiles/blueprint.json",
       "prompt": "請使用「工程藍圖（淺）（Blueprint · Light Preset）」風格繪製這張圖表：\n- 靈感與氣質：傳統建築工程藍圖與系統白皮書\n- 色票：藍圖紙 #f4f7fb / 純白 #ffffff / 藏青墨 #1a2744 / 藍圖藍 #1b4f9c / 石青灰 #3d4f72\n- 視覺工藝：藍圖淡藍紙底 #f4f7fb、藏青主墨 #1a2744、工程藍強調色 #1b4f9c，簡潔圓角與正交連線。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
@@ -843,11 +783,6 @@
         "flowchart": "specimens/blueprint-dark/flowchart.html",
         "sequence": "specimens/blueprint-dark/sequence.html"
       },
-      "thumbs": {
-        "architecture": "thumbs/blueprint-dark-architecture.png",
-        "flowchart": "thumbs/blueprint-dark-flowchart.png",
-        "sequence": "thumbs/blueprint-dark-sequence.png"
-      },
       "profilePath": "profiles/blueprint-dark.json",
       "prompt": "請使用「工程藍圖（深）（Blueprint · Dark Preset）」風格繪製這張圖表：\n- 靈感與氣質：深海藍圖夜覽模式\n- 色票：深藍圖 #1b2436 / 深藍卡 #243044 / 雪白字 #f4f7fb / 天藍光 #7eb3f0 / 柔藍灰 #b7c3d4\n- 視覺工藝：深海軍藍底 #1b2436、雪白字 #f4f7fb、天藍強調色 #7eb3f0，所有文字維持 WCAG AA 以上對比。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
@@ -903,11 +838,6 @@
         "architecture": "specimens/default/architecture.html",
         "flowchart": "specimens/default/flowchart.html",
         "sequence": "specimens/default/sequence.html"
-      },
-      "thumbs": {
-        "architecture": "thumbs/default-architecture.png",
-        "flowchart": "thumbs/default-flowchart.png",
-        "sequence": "thumbs/default-sequence.png"
       },
       "profilePath": "profiles/default.json",
       "prompt": "請使用「編輯部象牙紙（淺）（Default Editorial · Light Preset）」風格繪製這張圖表：\n- 靈感與氣質：經典學術論文與設計評論雜誌\n- 色票：淺灰紙 #f5f5f5 / 純白 #ffffff / 石板墨 #2d3142 / 磚橘 #bf4520 / 鋼藍 #2e5aa8\n- 視覺工藝：淺灰紙 #f5f5f5、襯線大標、石板墨 #2d3142 與磚橘 #bf4520 焦點色，遠端連線用鋼藍 #2e5aa8。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
@@ -966,11 +896,6 @@
         "flowchart": "specimens/default-dark/flowchart.html",
         "sequence": "specimens/default-dark/sequence.html"
       },
-      "thumbs": {
-        "architecture": "thumbs/default-dark-architecture.png",
-        "flowchart": "thumbs/default-dark-flowchart.png",
-        "sequence": "thumbs/default-dark-sequence.png"
-      },
       "profilePath": "profiles/default-dark.json",
       "prompt": "請使用「編輯部深炭紙（深）（Default Editorial · Dark Preset）」風格繪製這張圖表：\n- 靈感與氣質：深夜書房精裝出版風\n- 色票：石板藍 #2d3142 / 石板卡 #393e53 / 淺灰白 #f5f5f5 / 亮橘 #f08a59 / 天藍 #739fdf\n- 視覺工藝：石板藍底 #2d3142、淺灰白 #f5f5f5、亮橘強調色 #f08a59 與襯線標題。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
@@ -1026,11 +951,6 @@
         "architecture": "specimens/graphite/architecture.html",
         "flowchart": "specimens/graphite/flowchart.html",
         "sequence": "specimens/graphite/sequence.html"
-      },
-      "thumbs": {
-        "architecture": "thumbs/graphite-architecture.png",
-        "flowchart": "thumbs/graphite-flowchart.png",
-        "sequence": "thumbs/graphite-sequence.png"
       },
       "profilePath": "profiles/graphite.json",
       "prompt": "請使用「石墨銅色（淺）（Graphite Copper · Light Preset）」風格繪製這張圖表：\n- 靈感與氣質：精密製圖石墨筆芯與氧化紅銅\n- 色票：暖石墨紙 #f3f1ec / 亮白 #ffffff / 石墨墨 #1c1b19 / 紅銅 #a2572c / 深銅 #8a4a24\n- 視覺工藝：暖石墨紙 #f3f1ec、石墨墨 #1c1b19 與沉穩紅銅 #a2572c 焦點強調。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
@@ -1088,11 +1008,6 @@
         "flowchart": "specimens/graphite-dark/flowchart.html",
         "sequence": "specimens/graphite-dark/sequence.html"
       },
-      "thumbs": {
-        "architecture": "thumbs/graphite-dark-architecture.png",
-        "flowchart": "thumbs/graphite-dark-flowchart.png",
-        "sequence": "thumbs/graphite-dark-sequence.png"
-      },
       "profilePath": "profiles/graphite-dark.json",
       "prompt": "請使用「石墨銅色（深）（Graphite Copper · Dark Preset）」風格繪製這張圖表：\n- 靈感與氣質：陽極氧化深灰鋁與亮銅光澤\n- 色票：深石墨 #1c1b19 / 石墨卡 #2a2824 / 暖白字 #f3f1ec / 亮銅 #e89a5c / 淺銅 #e8a070\n- 視覺工藝：深石墨底 #1c1b19、暖白字 #f3f1ec 與溫潤亮銅 #e89a5c 焦點線條。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
@@ -1148,11 +1063,6 @@
         "architecture": "specimens/mono-print/architecture.html",
         "flowchart": "specimens/mono-print/flowchart.html",
         "sequence": "specimens/mono-print/sequence.html"
-      },
-      "thumbs": {
-        "architecture": "thumbs/mono-print-architecture.png",
-        "flowchart": "thumbs/mono-print-flowchart.png",
-        "sequence": "thumbs/mono-print-sequence.png"
       },
       "profilePath": "profiles/mono-print.json",
       "prompt": "請使用「黑白印刷（淺）（Mono-Print · Light Preset）」風格繪製這張圖表：\n- 靈感與氣質：黑白雷射影印與經典教科書圖版\n- 色票：印刷紙 #f7f7f4 / 純白 #ffffff / 炭灰字 #2b2b2b / 純黑墨 #111111 / 中灰 #4a4a4a\n- 視覺工藝：100% 無彩色黑白灰階，純黑 #111111 與線寬、虛線樣式建立資訊層級，完全相容黑白列印。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
@@ -1211,11 +1121,6 @@
         "flowchart": "specimens/mono-print-dark/flowchart.html",
         "sequence": "specimens/mono-print-dark/sequence.html"
       },
-      "thumbs": {
-        "architecture": "thumbs/mono-print-dark-architecture.png",
-        "flowchart": "thumbs/mono-print-dark-flowchart.png",
-        "sequence": "thumbs/mono-print-dark-sequence.png"
-      },
       "profilePath": "profiles/mono-print-dark.json",
       "prompt": "請使用「黑白印刷（深）（Mono-Print · Dark Preset）」風格繪製這張圖表：\n- 靈感與氣質：反相底片與高對比黑白版畫\n- 色票：炭黑底 #1c1c1c / 深灰卡 #262626 / 柔白字 #f2f2f0 / 亮白線 #f0f0f0 / 銀灰 #c8c8c8\n- 視覺工藝：無彩色炭黑底 #1c1c1c 配亮白 #f0f0f0 線條與灰階階層。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
@@ -1271,11 +1176,6 @@
         "architecture": "specimens/mondrian/architecture.html",
         "flowchart": "specimens/mondrian/flowchart.html",
         "sequence": "specimens/mondrian/sequence.html"
-      },
-      "thumbs": {
-        "architecture": "thumbs/mondrian-architecture.png",
-        "flowchart": "thumbs/mondrian-flowchart.png",
-        "sequence": "thumbs/mondrian-sequence.png"
       },
       "profilePath": "profiles/mondrian.json",
       "prompt": "請使用「蒙德里安風格派（De Stijl · Neo-Plasticism）」風格繪製這張圖表：\n- 靈感與氣質：荷蘭風格派 De Stijl（蒙德里安三原色正交構成）\n- 色票：畫布白 #f6f4ec / 風格紅 #c21e26 / 原色黃 #f2c900 / 原色藍 #184799 / 純黑格 #111111\n- 視覺工藝：暖白畫布 #f6f4ec、純直角粗黑框線 #111111，以純實心紅 #c21e26、黃 #f2c900、藍 #184799 鎖定核心角色方塊。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
@@ -1334,11 +1234,6 @@
         "flowchart": "specimens/constructivism/flowchart.html",
         "sequence": "specimens/constructivism/sequence.html"
       },
-      "thumbs": {
-        "architecture": "thumbs/constructivism-architecture.png",
-        "flowchart": "thumbs/constructivism-flowchart.png",
-        "sequence": "thumbs/constructivism-sequence.png"
-      },
       "profilePath": "profiles/constructivism.json",
       "prompt": "請使用「蘇式建構主義（Soviet Constructivism · 1925）」風格繪製這張圖表：\n- 靈感與氣質：1925 蘇聯構成主義宣傳海報（Rodchenko / El Lissitzky）\n- 色票：舊報米 #efe5cf / 構成紅 #b21b16 / 炭黑 #141414 / 奶白字 #f7f1e1 / 深褐灰 #3f3a32\n- 視覺工藝：泛黃海報紙 #efe5cf、黑底紅邊頂部橫幅、四角斜切幾何三角，核心與閘道採實心構成紅 #b21b16 與炭黑 #141414 反白呈現。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
@@ -1394,11 +1289,6 @@
         "architecture": "specimens/bauhaus/architecture.html",
         "flowchart": "specimens/bauhaus/flowchart.html",
         "sequence": "specimens/bauhaus/sequence.html"
-      },
-      "thumbs": {
-        "architecture": "thumbs/bauhaus-architecture.png",
-        "flowchart": "thumbs/bauhaus-flowchart.png",
-        "sequence": "thumbs/bauhaus-sequence.png"
       },
       "profilePath": "profiles/bauhaus.json",
       "prompt": "請使用「包浩斯德紹（Bauhaus Dessau · 1923）」風格繪製這張圖表：\n- 靈感與氣質：德國包浩斯學院（紅圓・藍方・黃三角構成主義）\n- 色票：德紹紙 #f4efe2 / 純白 #ffffff / 包浩斯紅 #b82922 / 包浩斯藍 #1d4c8a / 包浩斯黃 #d9a404\n- 視覺工藝：暖紙底 #f4efe2、純直角白盒、節點左側嵌入 5px 紅／藍／黃模組實色條，頁首附經典三幾何徽標。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
@@ -1457,11 +1347,6 @@
         "flowchart": "specimens/ukiyoe/flowchart.html",
         "sequence": "specimens/ukiyoe/sequence.html"
       },
-      "thumbs": {
-        "architecture": "thumbs/ukiyoe-architecture.png",
-        "flowchart": "thumbs/ukiyoe-flowchart.png",
-        "sequence": "thumbs/ukiyoe-sequence.png"
-      },
       "profilePath": "profiles/ukiyoe.json",
       "prompt": "請使用「浮世繪和紙版畫（Ukiyo-e · Washi Woodblock Print）」風格繪製這張圖表：\n- 靈感與氣質：江戶木版浮世繪・藍染與朱紅落款印章\n- 色票：和紙底 #f4ebd9 / 淡和紙 #fbf5e8 / 江戶藍 #1b2a41 / 朱紅印 #ae3120 / 群青藍 #1f4875\n- 視覺工藝：纖維和紙底 #f4ebd9 配雙層江戶藍外框 #1b2a41、明朝襯線大標、朱紅 #ae3120 焦點與落款方印。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
@@ -1518,11 +1403,6 @@
         "architecture": "specimens/risograph/architecture.html",
         "flowchart": "specimens/risograph/flowchart.html",
         "sequence": "specimens/risograph/sequence.html"
-      },
-      "thumbs": {
-        "architecture": "thumbs/risograph-architecture.png",
-        "flowchart": "thumbs/risograph-flowchart.png",
-        "sequence": "thumbs/risograph-sequence.png"
       },
       "profilePath": "profiles/risograph.json",
       "prompt": "請使用「Risograph 雙色油印（Risograph · 2-Ink Cobalt & Coral）」風格繪製這張圖表：\n- 靈感與氣質：獨立出版孔版雙色油印（鈷藍＋珊瑚紅錯版套印）\n- 色票：再生紙 #f7f2e7 / 淡米白 #fcf9f2 / 鈷藍墨 #1d4499 / 珊瑚紅 #c43326 / 藍灰墨 #2b4f9e\n- 視覺工藝：再生米紙 #f7f2e7 疊加雙色細網點，全圖僅用鈷藍 #1d4499 與珊瑚紅 #c43326 雙墨，節點套用 4px 錯版紅墨偏移濾鏡。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
@@ -1581,11 +1461,6 @@
         "flowchart": "specimens/apollo/flowchart.html",
         "sequence": "specimens/apollo/sequence.html"
       },
-      "thumbs": {
-        "architecture": "thumbs/apollo-architecture.png",
-        "flowchart": "thumbs/apollo-flowchart.png",
-        "sequence": "thumbs/apollo-sequence.png"
-      },
       "profilePath": "profiles/apollo.json",
       "prompt": "請使用「NASA 阿波羅技術手冊（Apollo Flight Manual Schematic）」風格繪製這張圖表：\n- 靈感與氣質：1969 Apollo 太空飛行系統技術手冊圖紙\n- 色票：檔案紙 #f2efe4 / 圖紙白 #faf8f1 / 墨黑 #16191d / 航太橘 #b83f0b / 飛行藍 #1b4d78\n- 視覺工藝：舊檔案米紙 #f2efe4 搭配四周 A-D/1-3 座標工程外框、40px 製圖細格與底部工程標題欄，航太橘 #b83f0b 與飛行藍 #1b4d78 標記關鍵通道。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
@@ -1640,11 +1515,6 @@
         "architecture": "specimens/braun/architecture.html",
         "flowchart": "specimens/braun/flowchart.html",
         "sequence": "specimens/braun/sequence.html"
-      },
-      "thumbs": {
-        "architecture": "thumbs/braun-architecture.png",
-        "flowchart": "thumbs/braun-flowchart.png",
-        "sequence": "thumbs/braun-sequence.png"
       },
       "profilePath": "profiles/braun.json",
       "prompt": "請使用「Braun 德國功能主義（Braun · Dieter Rams Functionalism）」風格繪製這張圖表：\n- 靈感與氣質：Dieter Rams 1960s 德國百靈經典工業設計\n- 色票：鋁殼灰 #e8e7e2 / 霧白面 #f6f6f3 / 百靈黑 #1f2022 / 按鈕橘 #b83614 / 儀表綠 #205c40\n- 視覺工藝：陽極鋁灰 #e8e7e2 底色搭配頂部精密刻度線與紅／綠／黑三圓鈕徽標；按鈕橘 #b83614 與儀表綠 #205c40 區分焦點與遠端連線。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
@@ -1701,11 +1571,6 @@
         "architecture": "specimens/swiss/architecture.html",
         "flowchart": "specimens/swiss/flowchart.html",
         "sequence": "specimens/swiss/sequence.html"
-      },
-      "thumbs": {
-        "architecture": "thumbs/swiss-architecture.png",
-        "flowchart": "thumbs/swiss-flowchart.png",
-        "sequence": "thumbs/swiss-sequence.png"
       },
       "profilePath": "profiles/swiss.json",
       "prompt": "請使用「瑞士國際主義地鐵圖（Swiss International · Transit System）」風格繪製這張圖表：\n- 靈感與氣質：Massimo Vignelli 紐約地鐵圖與瑞士國際排印風格\n- 色票：亮灰白 #f5f5f3 / 純白 #ffffff / 軌道黑 #111111 / 訊號紅 #c22020 / 地鐵藍 #184f94\n- 視覺工藝：亮灰白 #f5f5f3 配頂部 5px 黑線、反白車站標籤膠囊與加粗 2.2px 訊號紅 #c22020／地鐵藍 #184f94 路線箭頭。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
@@ -1764,11 +1629,6 @@
         "flowchart": "specimens/crt/flowchart.html",
         "sequence": "specimens/crt/sequence.html"
       },
-      "thumbs": {
-        "architecture": "thumbs/crt-architecture.png",
-        "flowchart": "thumbs/crt-flowchart.png",
-        "sequence": "thumbs/crt-sequence.png"
-      },
       "profilePath": "profiles/crt.json",
       "prompt": "請使用「CRT 螢光示波器（Oscilloscope · P31 Phosphor Glass）」風格繪製這張圖表：\n- 靈感與氣質：實驗室 P31 綠磷光體陰極射線示波器\n- 色票：磷光黑 #0a130e / 深綠屏 #102018 / P31綠 #86f5ac / 觸發琥珀 #f2b83e / 青綠線 #5ce0cf\n- 視覺工藝：深綠螢幕 #0a130e 疊加 48px 刻度格線與水平掃描線，全面等寬字體，P31 磷光綠 #86f5ac 配琥珀金 #f2b83e 焦點。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
@@ -1824,11 +1684,6 @@
         "architecture": "specimens/matcha/architecture.html",
         "flowchart": "specimens/matcha/flowchart.html",
         "sequence": "specimens/matcha/sequence.html"
-      },
-      "thumbs": {
-        "architecture": "thumbs/matcha-architecture.png",
-        "flowchart": "thumbs/matcha-flowchart.png",
-        "sequence": "thumbs/matcha-sequence.png"
       },
       "profilePath": "profiles/matcha.json",
       "prompt": "請使用「抹茶綠 × 米白紙（Matcha Green & Warm Cream Paper）」風格繪製這張圖表：\n- 靈感與氣質：京都抹茶茶室 × 溫暖手工棉紙\n- 色票：米白紙 #f6f4ec / 純白 #ffffff / 墨松綠 #232d25 / 抹茶綠 #2f6b3e / 青松綠 #2a614f\n- 視覺工藝：米白紙底 #f6f4ec、墨松綠主字 #232d25、抹茶綠 #2f6b3e 焦點與青松綠 #2a614f 連線。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
@@ -1886,11 +1741,6 @@
         "flowchart": "specimens/indigo-amber/flowchart.html",
         "sequence": "specimens/indigo-amber/sequence.html"
       },
-      "thumbs": {
-        "architecture": "thumbs/indigo-amber-architecture.png",
-        "flowchart": "thumbs/indigo-amber-flowchart.png",
-        "sequence": "thumbs/indigo-amber-sequence.png"
-      },
       "profilePath": "profiles/indigo-amber.json",
       "prompt": "請使用「深夜靛藍 × 琥珀金（Midnight Indigo & Warm Amber Gold）」風格繪製這張圖表：\n- 靈感與氣質：深夜靛藍夜空 × 溫潤琥珀金微光\n- 色票：深夜靛 #141b2d / 靛藍卡 #1c2640 / 月白字 #eef1f8 / 琥珀金 #e5a93c / 晴空藍 #7aa2e3\n- 視覺工藝：深夜靛藍 #141b2d 底色搭配月白字 #eef1f8、琥珀金 #e5a93c 核心路徑與晴空藍 #7aa2e3 遠端連線。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
@@ -1945,9 +1795,6 @@
       ],
       "files": {
         "architecture": "specimens/explore/architecture.html"
-      },
-      "thumbs": {
-        "architecture": "thumbs/explore-architecture.png"
       },
       "profilePath": "profiles/explore.json",
       "prompt": "請使用「互動點擊展開（Explore）（Interactive Click-to-Inspect Architecture）」風格繪製這張圖表：\n- 靈感與氣質：互動式技術導覽文件（內建零依賴點擊檢視面板）\n- 色票：淺灰紙 #f5f5f5 / 純白 #ffffff / 石板墨 #2d3142 / 磚橘 #bf4520 / 連線藍 #2e5aa8\n- 視覺工藝：在靜態 SVG 上內嵌輕量原生 JS 點擊檢視器，支援點選節點展開詳細說明與高亮相連路徑。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
@@ -2004,10 +1851,6 @@
         "flowchart": "specimens/motion/flowchart.html",
         "sequence": "specimens/motion/sequence.html"
       },
-      "thumbs": {
-        "flowchart": "thumbs/motion-flowchart.png",
-        "sequence": "thumbs/motion-sequence.png"
-      },
       "profilePath": "profiles/motion.json",
       "prompt": "請使用「動態流動演示（Motion）（Animated Flow & Sequence Playback）」風格繪製這張圖表：\n- 靈感與氣質：逐步引導式動畫流程與時序圖\n- 色票：淺灰紙 #f5f5f5 / 純白 #ffffff / 石板墨 #2d3142 / 流動橘 #bf4520 / 連線藍 #2e5aa8\n- 視覺工藝：純 CSS 路徑流動與階段揭示動畫，支援播放/暫停與 prefers-reduced-motion 無障礙回退。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
@@ -2062,11 +1905,6 @@
         "architecture": "specimens/sketchy/architecture.html",
         "flowchart": "specimens/sketchy/flowchart.html",
         "sequence": "specimens/sketchy/sequence.html"
-      },
-      "thumbs": {
-        "architecture": "thumbs/sketchy-architecture.png",
-        "flowchart": "thumbs/sketchy-flowchart.png",
-        "sequence": "thumbs/sketchy-sequence.png"
       },
       "profilePath": "profiles/sketchy.json",
       "prompt": "請使用「手繪白板風（Sketchy）（Hand-Drawn Whiteboard Filter）」風格繪製這張圖表：\n- 靈感與氣質：Excalidraw / 團隊白板草圖手感\n- 色票：白板灰 #f5f5f5 / 純白 #ffffff / 石板墨 #2d3142 / 橘紅筆 #bf4520 / 藍筆 #2e5aa8\n- 視覺工藝：透過 SVG feTurbulence + feDisplacementMap 產生手繪線條筆觸，保留清晰文字不被扭曲。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
@@ -2129,11 +1967,6 @@
         "flowchart": "specimens/terminal/flowchart.html",
         "sequence": "specimens/terminal/sequence.html"
       },
-      "thumbs": {
-        "architecture": "thumbs/terminal-architecture.png",
-        "flowchart": "thumbs/terminal-flowchart.png",
-        "sequence": "thumbs/terminal-sequence.png"
-      },
       "profilePath": "profiles/terminal.json",
       "prompt": "請使用「終端機 ASCII 面板（CLI Terminal / TUI Box Drawing）」風格繪製這張圖表：\n- 靈感與氣質：現代 CLI / TUI 終端機視窗介面\n- 色票：終端黑 #141414 / 標題列灰 #1b1b1b / 亮白字 #f5f5f5 / 亮橘 #ff5a36 / 訊號灰 #9a9a9a\n- 視覺工藝：macOS/Linux 終端機視窗外框、深墨底 #141414、全等寬字體與單一亮橘 #ff5a36 強調色。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     },
@@ -2192,11 +2025,6 @@
         "architecture": "specimens/full-dotted/architecture.html",
         "flowchart": "specimens/full-dotted/flowchart.html",
         "sequence": "specimens/full-dotted/sequence.html"
-      },
-      "thumbs": {
-        "architecture": "thumbs/full-dotted-architecture.png",
-        "flowchart": "thumbs/full-dotted-flowchart.png",
-        "sequence": "thumbs/full-dotted-sequence.png"
       },
       "profilePath": "profiles/full-dotted.json",
       "prompt": "請使用「滿版點陣工作紙（Full-Bleed Dot-Grid Notebook）」風格繪製這張圖表：\n- 靈感與氣質：滿版點陣工程筆記本 × 懸浮卡片排版\n- 色票：點陣底 #f5f5f5 / 卡片白 #ffffff / 石板墨 #2d3142 / 磚橘 #bf4520 / 連線藍 #2e5aa8\n- 視覺工藝：滿版 CSS 點陣格線背景承載懸浮白框圖表卡片，保留清晰留白與列印相容性。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
