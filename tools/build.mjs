@@ -195,6 +195,7 @@ function stylePage(s, i) {
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="text/markdown" href="../profiles/${s.id}.md" title="完整規格 Full spec" />
   <link rel="stylesheet" href="../assets/style-page.css" />
+  <script src="../visits.js" defer></script>
 </head>
 <body style="--paper:${s.cssVars["--color-paper"]};--ink:${s.cssVars["--color-ink"]};--muted:${s.cssVars["--color-muted"]};--accent:${s.cssVars["--color-accent"]}">
   <header>
@@ -271,6 +272,7 @@ function communityPage(s) {
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   ${FONTS}
   <link rel="stylesheet" href="../assets/style-page.css" />
+  <script src="../visits.js" defer></script>
 </head>
 <body style="--paper:${recipe.wallColor};--ink:${recipe.inkColor};--muted:${recipe.mutedColor};--accent:${recipe.accentColor}">
   <header>
@@ -366,6 +368,7 @@ function templatesPage(lang) {
   <link rel="icon" href="${w.base}assets/favicon.svg" type="image/svg+xml" />
   ${FONTS}
   <link rel="stylesheet" href="${w.base}assets/style-page.css" />
+  <script src="${w.base}visits.js" defer></script>
 </head>
 <body class="templates">
   <header>

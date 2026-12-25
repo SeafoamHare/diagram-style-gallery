@@ -136,6 +136,13 @@
           <span id="previewHint">點圖中的方塊，可以標成重點。</span>
           <button class="wcag-pill warn" id="wcagBadge" hidden></button>
         </div>
+        <div class="star-ask" role="status">
+          <p id="starAsk" hidden>
+            <span>覺得好用嗎？給顆星，讓更多人找得到它。</span>
+            <a class="btn btn-sm" id="starAskLink" data-visit="github-after-download" href="https://github.com/SeafoamHare/diagram-style-gallery" target="_blank" rel="noopener">★ 在 GitHub 給星</a>
+            <button class="btn btn-sm" id="btnStarAskClose">不用了</button>
+          </p>
+        </div>
       </section>
 
       <section class="maker-look" aria-label="外觀">
@@ -188,6 +195,7 @@
       <!-- build:style-links --><ul><li><a href="styles/concrete-fluted.html">長虹玻璃 × 藝廊掛畫 · Fluted Glass &amp; Gallery Frames</a></li><li><a href="styles/concrete-bronze.html">茶色玻璃 × 暖橡木家具 · Bronze Tea Glass &amp; Oak Furniture</a></li><li><a href="styles/concrete-frosted.html">霧面玉砂玻璃 × 無印白灰 · Acid-Etched Frosted Glass &amp; Matte Objects</a></li><li><a href="styles/concrete-clear.html">超白清玻璃 × 黑鐵石材 · Ultra-Clear Low-Iron Glass &amp; Black Steel</a></li><li><a href="styles/concrete-atelier.html">清水模 × 光・玻・木極簡總合 · Concrete Atelier · Light, Glass &amp; Timber</a></li><li><a href="styles/concrete-shadow.html">暗室天光清水模 · Nocturnal Concrete · Gallery Skylight</a></li><li><a href="styles/concrete-light.html">清水模 × 晨光切面 · Concrete · Skylight &amp; Hard Shadow</a></li><li><a href="styles/concrete-glass.html">清水模 × 清玻璃幕牆 · Concrete · Low-Iron Frosted Curtain</a></li><li><a href="styles/concrete-wood.html">清水模 × 檜木格柵 · Concrete · Hinoki Timber &amp; Louvers</a></li><li><a href="styles/concrete-cedar.html">杉板紋板模清水模 · Board-Formed Cedar Concrete &amp; Black Steel</a></li><li><a href="styles/concrete.html">原版純清水模 · Pure Exposed Concrete · Baseline</a></li><li><a href="styles/blueprint.html">工程藍圖（淺） · Blueprint · Light Preset</a></li><li><a href="styles/blueprint-dark.html">工程藍圖（深） · Blueprint · Dark Preset</a></li><li><a href="styles/default.html">編輯部象牙紙（淺） · Default Editorial · Light Preset</a></li><li><a href="styles/default-dark.html">編輯部深炭紙（深） · Default Editorial · Dark Preset</a></li><li><a href="styles/graphite.html">石墨銅色（淺） · Graphite Copper · Light Preset</a></li><li><a href="styles/graphite-dark.html">石墨銅色（深） · Graphite Copper · Dark Preset</a></li><li><a href="styles/mono-print.html">黑白印刷（淺） · Mono-Print · Light Preset</a></li><li><a href="styles/mono-print-dark.html">黑白印刷（深） · Mono-Print · Dark Preset</a></li><li><a href="styles/mondrian.html">蒙德里安風格派 · De Stijl · Neo-Plasticism</a></li><li><a href="styles/constructivism.html">蘇式建構主義 · Soviet Constructivism · 1925</a></li><li><a href="styles/bauhaus.html">包浩斯德紹 · Bauhaus Dessau · 1923</a></li><li><a href="styles/ukiyoe.html">浮世繪和紙版畫 · Ukiyo-e · Washi Woodblock Print</a></li><li><a href="styles/risograph.html">Risograph 雙色油印 · Risograph · 2-Ink Cobalt &amp; Coral</a></li><li><a href="styles/apollo.html">NASA 阿波羅技術手冊 · Apollo Flight Manual Schematic</a></li><li><a href="styles/braun.html">Braun 德國功能主義 · Braun · Dieter Rams Functionalism</a></li><li><a href="styles/swiss.html">瑞士國際主義地鐵圖 · Swiss International · Transit System</a></li><li><a href="styles/crt.html">CRT 螢光示波器 · Oscilloscope · P31 Phosphor Glass</a></li><li><a href="styles/matcha.html">抹茶綠 × 米白紙 · Matcha Green &amp; Warm Cream Paper</a></li><li><a href="styles/indigo-amber.html">深夜靛藍 × 琥珀金 · Midnight Indigo &amp; Warm Amber Gold</a></li><li><a href="styles/explore.html">互動點擊展開（Explore） · Interactive Click-to-Inspect Architecture</a></li><li><a href="styles/motion.html">動態流動演示（Motion） · Animated Flow &amp; Sequence Playback</a></li><li><a href="styles/sketchy.html">手繪白板風（Sketchy） · Hand-Drawn Whiteboard Filter</a></li><li><a href="styles/terminal.html">終端機 ASCII 面板 · CLI Terminal / TUI Box Drawing</a></li><li><a href="styles/full-dotted.html">滿版點陣工作紙 · Full-Bleed Dot-Grid Notebook</a></li></ul><!-- /build:style-links -->
     </details>
     <p>MIT 授權。所有風格與程式碼都可自由使用。</p>
+    <p>網站只匿名統計人次和按鈕的使用次數，不用 cookie，也不含你的圖和文字。</p>
   </footer>
 
   <!-- Floating Compare Dock -->
@@ -274,6 +282,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="visits.js"></script>
   <script src="i18n.js"></script>
   <script src="catalog.js"></script>
   <script src="flow-layout.js"></script>

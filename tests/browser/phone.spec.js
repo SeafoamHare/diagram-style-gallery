@@ -74,6 +74,9 @@ test("the picture goes to the phone's share sheet", async ({ page }) => {
   await page.tap("#btnCompPng");
   await expect.poll(() => page.evaluate(() => window.sharedFile)).toEqual(["image/png", expect.any(Number)]);
   expect(await page.evaluate(() => window.sharedFile[1])).toBeGreaterThan(5000);
+  await expect(page.locator("#starAskLink")).toBeInViewport({ ratio: 1 });
+  expect(await tooSmall(page)).toEqual([]);
+  expect(await fitsWidth(page)).toBe(true);
 });
 
 test("overlaying two styles fits the smallest phone", async ({ visitor }) => {
