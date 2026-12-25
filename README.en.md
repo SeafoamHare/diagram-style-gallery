@@ -18,6 +18,14 @@ In stock? -> Tell the customer: no
 
 A step ending in "?" becomes a decision, and words after ":" are written on the line. Numbered lists, spreadsheet rows and whole AI replies can be pasted as they are, and "if ..., otherwise ..." becomes two paths. Lines that are not steps are left out, and the site says how many.
 
+## Add it to your AI tool
+
+```bash
+npx skills add SeafoamHare/diagram-style-gallery
+```
+
+Works with Claude Code, Cursor, Codex and other tools that support skills. Then ask for "a flowchart of our returns process", and it picks a style and writes the SVG. For assistants that can only chat, see [For AI agents](#for-ai-agents).
+
 ## What you can do
 
 - **[Pick a style](https://seafoamhare.github.io/diagram-style-gallery/en/)**: every style draws the same process, so you can compare them fairly. Search with words such as "cute", "corporate" or "retro", filter by use (slides, reports, handbooks, printing), save, or compare side by side.
@@ -88,7 +96,7 @@ Read https://seafoamhare.github.io/diagram-style-gallery/llms.txt, pick a style 
 
 - Agents that can run commands write the SVG. Chat assistants answer with a link that opens the finished picture.
 - Such a link is `https://seafoamhare.github.io/diagram-style-gallery/#draw/<style id>/<percent-encoded Mermaid>`. The text stays in the link and is not sent to the server.
-- For Claude Code and other tools with skills, copy [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md) into your skills folder. From then on "draw a flowchart of ..." uses it.
+- Tools with skills need no pasting: install it once with [the command above](#add-it-to-your-ai-tool). It is in [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md).
 
 ## Submit your style
 
@@ -100,6 +108,7 @@ Change a style under "Make my diagram" until you like it, then choose "Submit to
 - Mermaid `style` and `classDef` lines are ignored, because the style decides the look. A `class` named `external`, `db`, `cache`, `user` and so on maps to a node role. Subgraphs can be nested, and a link can point at a whole subgraph.
 - "Interactive Click-to-Inspect" and "Animated Flow" are demonstration pages and cannot be applied to your diagram, which leaves 33 styles to draw in.
 - Exported SVGs do not embed fonts and fall back to system fonts where Geist is missing. PNGs embed them.
+- The source of an exported SVG has one comment with this site's address. It never shows in the picture, and you can delete it.
 
 ## What the site counts
 

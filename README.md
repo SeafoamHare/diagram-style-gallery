@@ -18,6 +18,14 @@
 
 結尾是「？」的步驟會變成判斷，「：」後面的字會寫在線上。編號清單、Excel 表格、整段 AI 回覆都可以直接貼，「如果…就…，否則…」會畫成兩條路。不像步驟的文字會略過，並告訴你略過幾行。
 
+## 裝進你的 AI 工具
+
+```bash
+npx skills add SeafoamHare/diagram-style-gallery
+```
+
+支援 Claude Code、Cursor、Codex 等能用 skill 的工具。裝好後說「幫我畫退貨流程圖」，它就會挑風格並產生 SVG。只能聊天的 AI 請看[給 AI agent](#給-ai-agent)。
+
 ## 可以做什麼
 
 - **[挑風格](https://seafoamhare.github.io/diagram-style-gallery/)**：每套風格畫的都是同一張流程，方便比較。可以用「可愛」「商務」「日式」這類字搜尋，或依用途篩選（簡報、報告、手冊、列印…），也能收藏、並排或疊圖對比。
@@ -88,7 +96,7 @@ jobs:
 
 - 能執行指令的 agent 會直接產生 SVG。只能聊天的 AI 會給你一條連結，打開就是畫好的圖。
 - 連結的寫法是 `https://seafoamhare.github.io/diagram-style-gallery/#draw/<風格代號>/<編碼後的 Mermaid>`，內容只在連結裡，不會傳到伺服器。
-- Claude Code 等支援 skill 的工具，可以把 [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md) 複製到自己的 skills 資料夾，之後說「幫我畫流程圖」就會用到。
+- 支援 skill 的工具不用每次貼，照[上面的指令](#裝進你的-ai-工具)裝一次就好。內容在 [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md)。
 
 ## 投稿你的風格
 
@@ -100,6 +108,7 @@ jobs:
 - Mermaid 的 `style`、`classDef` 會略過，外觀由風格決定；`class` 名稱若是 `external`、`db`、`cache`、`user` 等，會對應到圖鑑的節點角色。subgraph 可以一層包一層，線也可以直接連到整個 subgraph。
 - 「互動點擊展開」與「動態流動演示」是示範頁，不能套到你的圖上，所以可用的風格是 33 套。
 - 匯出的 SVG 不內嵌字型，檢視端沒有安裝 Geist 時會改用系統字型。PNG 會內嵌。
+- 匯出的 SVG 原始碼裡有一行註解寫著本站網址，圖上看不到，可以刪掉。
 
 ## 網站統計
 
@@ -129,7 +138,7 @@ i18n.js  i18n/                     介面、風格與圖中文字的英文版，
 catalog.json  profiles/*.json      風格資料（來源）
 community/*.json                   社群投稿的風格（來源）
 specimens/  thumbs/                標本與縮圖
-styles/  templates.html  templates/  en/   每套風格與每份範本的頁面、英文首頁（產生的檔案）
+styles/  templates.html  templates/  en/   每套風格與每份範本的頁面、英文版頁面（產生的檔案）
 skills/                            給 AI agent 的 skill（產生的檔案）
 LICENSES/                          改作來源的授權條款
 tools/draw.mjs                     出圖指令
