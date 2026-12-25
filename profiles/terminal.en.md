@@ -8,6 +8,7 @@ When drawing from this spec, keep the user's content and apply only the look des
 - Best for: CLI tool READMEs, posts for terminal people
 - Tone: dark
 - Specimens: https://seafoamhare.github.io/diagram-style-gallery/specimens/terminal/architecture.html · https://seafoamhare.github.io/diagram-style-gallery/specimens/terminal/flowchart.html · https://seafoamhare.github.io/diagram-style-gallery/specimens/terminal/sequence.html
+- Credit: adapted from [diagram-design](https://github.com/cathrynlavery/diagram-design), Copyright (c) 2025 Cathryn Lavery, [MIT](https://seafoamhare.github.io/diagram-style-gallery/LICENSES/diagram-design-MIT.txt)
 
 ## Fastest way: let the gallery draw it
 

@@ -8,6 +8,7 @@
 - 適合: 極簡暗色簡報、黑白視覺主題站
 - 明暗: dark
 - 官方標本: https://seafoamhare.github.io/diagram-style-gallery/specimens/mono-print-dark/architecture.html · https://seafoamhare.github.io/diagram-style-gallery/specimens/mono-print-dark/flowchart.html · https://seafoamhare.github.io/diagram-style-gallery/specimens/mono-print-dark/sequence.html
+- 來源: 改作自 [diagram-design](https://github.com/cathrynlavery/diagram-design), Copyright (c) 2025 Cathryn Lavery, [MIT](https://seafoamhare.github.io/diagram-style-gallery/LICENSES/diagram-design-MIT.txt)
 
 ## 最快的做法：讓圖鑑排版
 

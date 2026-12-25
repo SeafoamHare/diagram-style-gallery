@@ -68,6 +68,7 @@
     "刪除": "Delete",
     "檢視": "View",
     "由 {0} 投稿": "by {0}",
+    "改作自 {0} 的 {1}（MIT 授權）": "Adapted from {1} by {0} (MIT)",
     "沒有符合條件的風格": "No styles match",
     "重設全部篩選": "Reset filters",
     "這裡留給你的風格": "This spot is for your style",

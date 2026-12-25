@@ -154,7 +154,9 @@ export function specMarkdown(s, lang, site) {
   out.push(`- ${T("靈感", "Inspiration")}: ${en ? s.en.inspiration : s.inspiration}`);
   out.push(`- ${T("適合", "Best for")}: ${en ? s.en.bestFor : s.bestFor}`);
   out.push(`- ${T("明暗", "Tone")}: ${s.mode}`);
-  out.push(`- ${T("官方標本", "Specimens")}: ${s.diagrams.map((d) => `${site}${s.files[d]}`).join(" · ")}`, "");
+  out.push(`- ${T("官方標本", "Specimens")}: ${s.diagrams.map((d) => `${site}${s.files[d]}`).join(" · ")}`);
+  if (s.source) out.push(`- ${T("來源", "Credit")}: ${T("改作自", "adapted from")} [${s.source.name}](${s.source.url}), ${s.source.copyright}, [MIT](${site}${s.source.license})`);
+  out.push("");
   const drawable = !globalThis.DrawKit.NOT_FOR_PICTURES.includes(s.id);
   if (drawable) {
     const [first, ...rest] = globalThis.DrawKit.agentShortcut(s.id, lang).split("\n");

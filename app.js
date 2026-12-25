@@ -709,6 +709,7 @@
         <p class="side-text">${esc(field(s, "summary"))}</p>
         <p class="side-text"><strong>${t("適用情境：")}</strong>${esc(field(s, "bestFor"))}</p>
         ${s.author ? `<p class="side-text"><a class="card-author" href="https://github.com/${s.author}" target="_blank" rel="noopener">${t("由 {0} 投稿", `@${s.author}`)}</a></p>` : ""}
+        ${s.basedOn ? `<p class="side-text"><a class="card-author" href="${DATA.sources[s.basedOn].url}" target="_blank" rel="noopener">${t("改作自 {0} 的 {1}（MIT 授權）", DATA.sources[s.basedOn].holder, s.basedOn)}</a></p>` : ""}
       </div>
       <div class="side-section">
         <h4>${t("色票（點一下複製）")}</h4>

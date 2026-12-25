@@ -111,4 +111,14 @@ python3 -m http.server 8080
 
 After changing a source file, run `node tools/build.mjs` and commit what it generates. The [Chinese README](README.md) has a map of the files.
 
-[MIT](LICENSE)
+## Credits and licence
+
+These 13 styles are adapted from [diagram-design](https://github.com/cathrynlavery/diagram-design) by Cathryn Lavery, used under the [MIT licence](LICENSES/diagram-design-MIT.txt) (Copyright (c) 2025 Cathryn Lavery):
+
+- Default Editorial, Blueprint, Mono-Print and Graphite Copper, each in light and dark
+- Full-Bleed Dot-Grid Notebook, Hand-Drawn Whiteboard, CLI Terminal
+- Animated Flow, Interactive Click-to-Inspect
+
+What was adapted: the colours, the layout, and the animation and interaction code of the last two. The page frame of the other specimens also draws on its template.
+
+This project is released under the [MIT licence](LICENSE).

@@ -8,6 +8,7 @@
 - 適合: PDF 論文、可列印規格書、專利附圖
 - 明暗: light
 - 官方標本: https://seafoamhare.github.io/diagram-style-gallery/specimens/mono-print/architecture.html · https://seafoamhare.github.io/diagram-style-gallery/specimens/mono-print/flowchart.html · https://seafoamhare.github.io/diagram-style-gallery/specimens/mono-print/sequence.html
+- 來源: 改作自 [diagram-design](https://github.com/cathrynlavery/diagram-design), Copyright (c) 2025 Cathryn Lavery, [MIT](https://seafoamhare.github.io/diagram-style-gallery/LICENSES/diagram-design-MIT.txt)
 
 ## 最快的做法：讓圖鑑排版
 

@@ -126,6 +126,7 @@ community/*.json                   社群投稿的風格（來源）
 specimens/  thumbs/                標本與縮圖
 styles/  templates.html  en/       每套風格的頁面、範本頁、英文首頁（產生的檔案）
 skills/                            給 AI agent 的 skill（產生的檔案）
+LICENSES/                          改作來源的授權條款
 tools/draw.mjs                     出圖指令
 tools/build.mjs  tools/spec.mjs    產生 catalog.js、styles/、en/、profiles/*.md、llms.txt 等
 tools/thumbs.mjs                   重拍縮圖
@@ -134,4 +135,14 @@ tests/  tests/browser/             單元測試與瀏覽器測試
 
 改過來源檔後執行 `node tools/build.mjs`，並把產生的檔案一起提交。
 
-[MIT](LICENSE)
+## 來源與授權
+
+這 13 套風格改作自 Cathryn Lavery 的 [diagram-design](https://github.com/cathrynlavery/diagram-design)，依 [MIT 授權](LICENSES/diagram-design-MIT.txt)使用（Copyright (c) 2025 Cathryn Lavery）：
+
+- 編輯部、工程藍圖、黑白印刷、石墨銅色，各有深淺兩套
+- 滿版點陣工作紙、手繪白板風、終端機
+- 動態流動演示、互動點擊展開
+
+取用的部分包括配色、版面，以及後兩套的動畫與互動程式。其他標本的頁面外框也參考了它的範本。
+
+本專案以 [MIT](LICENSE) 授權釋出。
