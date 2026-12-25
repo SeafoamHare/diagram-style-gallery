@@ -74,7 +74,7 @@ test("plain steps, standard input and edit links", () => {
   const { ok, svg, edit } = p.run(["-", "--json", "--link"], { input: FLOW }).json();
   assert.ok(ok && svg.startsWith("<svg "));
   const [, , diagram, values, source] = JSON.parse(Buffer.from(edit.split("#r/")[1], "base64url").toString());
-  assert.deepEqual([diagram, values.length, source], [3, 27, FLOW]);
+  assert.deepEqual([diagram, values.length, source], [3, 28, FLOW]);
   const bad = p.run(["-", "--json"], { input: "sequenceDiagram" });
   assert.equal(bad.code, 1);
   assert.equal(bad.json().error.code, "unsupported");

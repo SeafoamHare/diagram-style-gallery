@@ -437,7 +437,7 @@
       ((first.kind === "heading" || /[:：]$/.test(first.text)) && (others.length > 1 || others[0].free))
       || (first.kind === "plain" && first.text.length <= 24 && !/[，。！!?？]/.test(first.text) && !SMALL_TALK.test(first.text) && !GREETING.test(first.text) && (
         (marked === "number" && isStep(others[0])) || outline
-        || (others.length > 1 && PROCESS.test(first.text) && !others.some((r) => r.text.includes(first.text)))
+        || (others.length > 1 && PROCESS.test(first.text) && !others.some((r) => r.text.includes(first.text) || PROCESS.test(r.text)))
         || (others.every((r) => STEP_ARROW.test(r.text)) && !others.some((r) => r.text.split(STEP_ARROW).some((x) => x && x.trim() === first.text))))));
     if (names) {
       rows.shift();

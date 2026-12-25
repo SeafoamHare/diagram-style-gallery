@@ -87,9 +87,9 @@ const community = readdirSync(join(ROOT, "community")).filter((f) => f.endsWith(
   if (typeof inspiration !== "string" || !inspiration.trim() || inspiration.length > 120) problems.push(`${where}: "inspiration" must be 1–120 characters`);
   if (author && !HANDLE.test(author)) problems.push(`${where}: "author" is not a GitHub handle`);
   if (!recipe || typeof recipe !== "object") { problems.push(`${where}: "recipe" is missing`); return null; }
-  const missing = Engine.RECIPE_KEYS.filter((k) => !Object.hasOwn(recipe, k));
+  const missing = Engine.RECIPE_KEYS.filter((k) => k !== "frame" && !Object.hasOwn(recipe, k)); // frames came later
   const unknown = Object.keys(recipe).filter((k) => !Engine.RECIPE_KEYS.includes(k));
-  const { recipe: clean, invalid } = Engine.sanitizeRecipe(recipe, {});
+  const { recipe: clean, invalid } = Engine.sanitizeRecipe(recipe, { frame: "none" });
   if (missing.length) problems.push(`${where}: recipe is missing ${missing.join(", ")}`);
   if (unknown.length) problems.push(`${where}: recipe has unknown fields ${unknown.join(", ")}`);
   if (invalid.length) problems.push(`${where}: recipe has invalid values in ${invalid.join(", ")}`);

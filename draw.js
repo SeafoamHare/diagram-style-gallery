@@ -21,7 +21,7 @@
       glassType: "fluted", glassColor: "#e4eceb", glassOpacity: 0.54, glassBorderColor: "#2d3033", glassHardware: "rail",
       nodeStyle: "gallery", nodeSurface: "#faf9f5", nodeSecondary: "#f1f0eb", nodeHeroFill: "#faf4ea", nodeRadius: 0, trimColor: "#cfc9be",
       inkColor: "#1c1d1f", mutedColor: "#404347", accentColor: "#85421a", linkColor: "#27475e",
-      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE · FLUTED GLASS & GALLERY FRAMES", headerBar: "fluted",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE · FLUTED GLASS & GALLERY FRAMES", headerBar: "fluted", frame: "none",
     },
     "concrete-bronze": {
       wallTexture: "pcone", wallColor: "#dbd9d4", wallIntensity: 0.13,
@@ -30,7 +30,7 @@
       glassType: "bronze", glassColor: "#7a5b3e", glassOpacity: 0.34, glassBorderColor: "#684a2e", glassHardware: "none",
       nodeStyle: "shelf", nodeSurface: "#f9f7f2", nodeSecondary: "#f1eee7", nodeHeroFill: "#f6ecdc", nodeRadius: 0, trimColor: "#9c6d42",
       inkColor: "#1e1c1a", mutedColor: "#423e39", accentColor: "#7b3d16", linkColor: "#2c4c48",
-      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE · BRONZE GLASS & OAK FURNITURE", headerBar: "bronze",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE · BRONZE GLASS & OAK FURNITURE", headerBar: "bronze", frame: "none",
     },
     "concrete-frosted": {
       wallTexture: "pcone", wallColor: "#d9d8d4", wallIntensity: 0.12,
@@ -39,7 +39,7 @@
       glassType: "frosted", glassColor: "#f8f8f5", glassOpacity: 0.62, glassBorderColor: "#606468", glassHardware: "none",
       nodeStyle: "gallery", nodeSurface: "#ffffff", nodeSecondary: "#f3f2ee", nodeHeroFill: "#f9f5f0", nodeRadius: 0, trimColor: "#c9c8c2",
       inkColor: "#1b1c1e", mutedColor: "#424448", accentColor: "#8d3c1f", linkColor: "#24495e",
-      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE · FROSTED GLASS & MATTE OBJECTS", headerBar: "rule",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE · FROSTED GLASS & MATTE OBJECTS", headerBar: "rule", frame: "none",
     },
     "concrete-clear": {
       wallTexture: "pcone", wallColor: "#dadbd9", wallIntensity: 0.13,
@@ -48,7 +48,7 @@
       glassType: "clear", glassColor: "#d6ecec", glassOpacity: 0.50, glassBorderColor: "#185861", glassHardware: "pins",
       nodeStyle: "gallery", nodeSurface: "#f9fafa", nodeSecondary: "#eff2f1", nodeHeroFill: "#f1f7f7", nodeRadius: 0, trimColor: "#8d9698",
       inkColor: "#181b1d", mutedColor: "#3d4448", accentColor: "#185861", linkColor: "#224668",
-      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE · ULTRA-CLEAR GLASS & BLACK STEEL", headerBar: "clear",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE · ULTRA-CLEAR GLASS & BLACK STEEL", headerBar: "clear", frame: "none",
     },
     "concrete-atelier": {
       wallTexture: "pcone", wallColor: "#dad8d2", wallIntensity: 0.13,
@@ -57,7 +57,7 @@
       glassType: "frosted", glassColor: "#e4f2f0", glassOpacity: 0.56, glassBorderColor: "#1e545e", glassHardware: "none",
       nodeStyle: "wood-core", nodeSurface: "#f3f2ee", nodeSecondary: "#eae8e2", nodeHeroFill: "#f5ebd9", nodeRadius: 0, trimColor: "#8b4b1e",
       inkColor: "#1a1c1c", mutedColor: "#3e4143", accentColor: "#804218", linkColor: "#1e545e",
-      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE ATELIER · LIGHT · GLASS · TIMBER", headerBar: "triad",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE ATELIER · LIGHT · GLASS · TIMBER", headerBar: "triad", frame: "none",
     },
     "concrete-shadow": {
       wallTexture: "pcone", wallColor: "#1b1d1f", wallIntensity: 0.14,
@@ -66,7 +66,7 @@
       glassType: "smoked", glassColor: "#cde6eb", glassOpacity: 0.12, glassBorderColor: "#b8d4da", glassHardware: "none",
       nodeStyle: "stripe", nodeSurface: "#24272a", nodeSecondary: "#1f2225", nodeHeroFill: "#2f271e", nodeRadius: 0, trimColor: "#636870",
       inkColor: "#eeede9", mutedColor: "#b6b9be", accentColor: "#e2a45c", linkColor: "#7ac0cc",
-      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "NOCTURNAL CONCRETE · SKYLIGHT & SMOKED GLASS", headerBar: "light-slit",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "NOCTURNAL CONCRETE · SKYLIGHT & SMOKED GLASS", headerBar: "light-slit", frame: "none",
     },
     "concrete-light": {
       wallTexture: "pcone", wallColor: "#d9d8d3", wallIntensity: 0.14,
@@ -75,7 +75,7 @@
       glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#3d4045", glassHardware: "none",
       nodeStyle: "flat", nodeSurface: "#f0efeb", nodeSecondary: "#e6e5e0", nodeHeroFill: "#ebe3d9", nodeRadius: 0, trimColor: "#9c9a94",
       inkColor: "#18191b", mutedColor: "#3d4045", accentColor: "#7c3c0a", linkColor: "#24435e",
-      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE · SKYLIGHT & HARD SHADOW", headerBar: "light-slit",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE · SKYLIGHT & HARD SHADOW", headerBar: "light-slit", frame: "none",
     },
     "concrete-wood": {
       wallTexture: "pcone", wallColor: "#ddd9d0", wallIntensity: 0.13,
@@ -84,7 +84,7 @@
       glassType: "none", glassColor: "#f4e8d4", glassOpacity: 0.35, glassBorderColor: "#7e4016", glassHardware: "none",
       nodeStyle: "wood-core", nodeSurface: "#f2efe8", nodeSecondary: "#e8e4db", nodeHeroFill: "#f4e8d4", nodeRadius: 0, trimColor: "#8b4b1e",
       inkColor: "#201d19", mutedColor: "#46413a", accentColor: "#7e4016", linkColor: "#2b4b41",
-      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE · HINOKI TIMBER & LOUVERS", headerBar: "wood",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE · HINOKI TIMBER & LOUVERS", headerBar: "wood", frame: "none",
     },
     "concrete-cedar": {
       wallTexture: "cedar", wallColor: "#dbd8d1", wallIntensity: 0.14,
@@ -93,7 +93,7 @@
       glassType: "none", glassColor: "#ece9e2", glassOpacity: 0.35, glassBorderColor: "#1d1c1a", glassHardware: "none",
       nodeStyle: "stripe", nodeSurface: "#f2f0ea", nodeSecondary: "#e8e5de", nodeHeroFill: "#ece3d9", nodeRadius: 0, trimColor: "#43403b",
       inkColor: "#1d1c1a", mutedColor: "#43403b", accentColor: "#6d3a1c", linkColor: "#284b63",
-      strokeWeight: 1.2, titleFont: "sans", eyebrowTag: "BOARD-FORMED CEDAR CONCRETE", headerBar: "bronze",
+      strokeWeight: 1.2, titleFont: "sans", eyebrowTag: "BOARD-FORMED CEDAR CONCRETE", headerBar: "bronze", frame: "none",
     },
     "concrete": {
       wallTexture: "pcone", wallColor: "#dfdeda", wallIntensity: 0.13,
@@ -102,7 +102,7 @@
       glassType: "none", glassColor: "#eae9e5", glassOpacity: 0.35, glassBorderColor: "#44464a", glassHardware: "none",
       nodeStyle: "flat", nodeSurface: "#eae9e5", nodeSecondary: "#e3e2de", nodeHeroFill: "#e6dcd6", nodeRadius: 0, trimColor: "#888a8e",
       inkColor: "#1c1d1f", mutedColor: "#44464a", accentColor: "#9e3b20", linkColor: "#2a435c",
-      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "PURE EXPOSED CONCRETE · BASELINE", headerBar: "rule",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "PURE EXPOSED CONCRETE · BASELINE", headerBar: "rule", frame: "none",
     },
     "blueprint": {
       wallTexture: "none", wallColor: "#f4f7fb", wallIntensity: 0.10,
@@ -111,7 +111,7 @@
       glassType: "none", glassColor: "#e6eef8", glassOpacity: 0.35, glassBorderColor: "#3d4f72", glassHardware: "none",
       nodeStyle: "flat", nodeSurface: "#ffffff", nodeSecondary: "#eef3f9", nodeHeroFill: "#e6effa", nodeRadius: 6, trimColor: "#cbd5e1",
       inkColor: "#1a2744", mutedColor: "#3d4f72", accentColor: "#1b4f9c", linkColor: "#1b4f9c",
-      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "ENGINEERING BLUEPRINT", headerBar: "none",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "ENGINEERING BLUEPRINT", headerBar: "none", frame: "none",
     },
     "blueprint-dark": {
       wallTexture: "grid", wallColor: "#0d1526", wallIntensity: 0.10,
@@ -120,7 +120,7 @@
       glassType: "smoked", glassColor: "#7ba9eb", glassOpacity: 0.10, glassBorderColor: "#5878ad", glassHardware: "none",
       nodeStyle: "flat", nodeSurface: "#132038", nodeSecondary: "#101b30", nodeHeroFill: "#182c4e", nodeRadius: 6, trimColor: "#365282",
       inkColor: "#e8eef8", mutedColor: "#94a9cc", accentColor: "#6ba4ff", linkColor: "#7ec8e3",
-      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "ENGINEERING BLUEPRINT · DARK", headerBar: "none",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "ENGINEERING BLUEPRINT · DARK", headerBar: "none", frame: "none",
     },
     "matcha": {
       wallTexture: "washi", wallColor: "#f7f5ee", wallIntensity: 0.12,
@@ -129,7 +129,7 @@
       glassType: "frosted", glassColor: "#fbfaf5", glassOpacity: 0.55, glassBorderColor: "#56705d", glassHardware: "none",
       nodeStyle: "shelf", nodeSurface: "#fdfcf8", nodeSecondary: "#f2efe4", nodeHeroFill: "#ebf2ec", nodeRadius: 4, trimColor: "#88a48e",
       inkColor: "#1f2e24", mutedColor: "#46594c", accentColor: "#2f6b47", linkColor: "#7a5230",
-      strokeWeight: 1.1, titleFont: "serif", eyebrowTag: "MATCHA GREEN & CREAM PAPER", headerBar: "rule",
+      strokeWeight: 1.1, titleFont: "serif", eyebrowTag: "MATCHA GREEN & CREAM PAPER", headerBar: "rule", frame: "none",
     },
     "indigo-amber": {
       wallTexture: "dots", wallColor: "#0f1629", wallIntensity: 0.14,
@@ -138,7 +138,7 @@
       glassType: "smoked", glassColor: "#67c1d6", glassOpacity: 0.10, glassBorderColor: "#4a6596", glassHardware: "none",
       nodeStyle: "gallery", nodeSurface: "#17223d", nodeSecondary: "#131c33", nodeHeroFill: "#26221c", nodeRadius: 4, trimColor: "#3b4c73",
       inkColor: "#eef2fa", mutedColor: "#a2b0cc", accentColor: "#e8a838", linkColor: "#67c1d6",
-      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "MIDNIGHT INDIGO & AMBER GOLD", headerBar: "light-slit",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "MIDNIGHT INDIGO & AMBER GOLD", headerBar: "light-slit", frame: "none",
     },
     "mondrian": {
       wallTexture: "none", wallColor: "#f6f4ec", wallIntensity: 0.08,
@@ -147,7 +147,7 @@
       glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#111111", glassHardware: "none",
       nodeStyle: "color-block", nodeSurface: "#ffffff", nodeSecondary: "#edebe3", nodeHeroFill: "#c21e26", nodeRadius: 0, trimColor: "#f2c900",
       inkColor: "#111111", mutedColor: "#383838", accentColor: "#c21e26", linkColor: "#184799",
-      strokeWeight: 1.9, titleFont: "sans", eyebrowTag: "DE STIJL · NEO-PLASTICISM", headerBar: "primaries",
+      strokeWeight: 1.9, titleFont: "sans", eyebrowTag: "DE STIJL · NEO-PLASTICISM", headerBar: "primaries", frame: "heavy",
     },
     "constructivism": {
       wallTexture: "none", wallColor: "#efe5cf", wallIntensity: 0.08,
@@ -156,7 +156,7 @@
       glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#141414", glassHardware: "none",
       nodeStyle: "solid-hero", nodeSurface: "#f5eedd", nodeSecondary: "#e2d8c2", nodeHeroFill: "#b21b16", nodeRadius: 0, trimColor: "#141414",
       inkColor: "#141414", mutedColor: "#3f3a32", accentColor: "#b21b16", linkColor: "#141414",
-      strokeWeight: 2, titleFont: "sans", eyebrowTag: "SOVIET CONSTRUCTIVISM · 1925", headerBar: "poster",
+      strokeWeight: 2, titleFont: "sans", eyebrowTag: "SOVIET CONSTRUCTIVISM · 1925", headerBar: "poster", frame: "corners",
     },
     "risograph": {
       wallTexture: "dots", wallColor: "#f7f2e7", wallIntensity: 0.14,
@@ -165,7 +165,7 @@
       glassType: "none", glassColor: "#fcf9f2", glassOpacity: 0.35, glassBorderColor: "#1d4499", glassHardware: "none",
       nodeStyle: "flat", nodeSurface: "#fcf9f2", nodeSecondary: "#f4efe2", nodeHeroFill: "#faeae6", nodeRadius: 6, trimColor: "#c43326",
       inkColor: "#1d4499", mutedColor: "#2b4f9e", accentColor: "#c43326", linkColor: "#1d4499",
-      strokeWeight: 1.1, titleFont: "serif", eyebrowTag: "RISOGRAPH · 2-INK COBALT & CORAL", headerBar: "none",
+      strokeWeight: 1.1, titleFont: "serif", eyebrowTag: "RISOGRAPH · 2-INK COBALT & CORAL", headerBar: "none", frame: "none",
     },
     "bauhaus": {
       wallTexture: "none", wallColor: "#f4efe2", wallIntensity: 0.08,
@@ -174,16 +174,16 @@
       glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#161616", glassHardware: "none",
       nodeStyle: "stripe", nodeSurface: "#ffffff", nodeSecondary: "#f0eadc", nodeHeroFill: "#f7eae8", nodeRadius: 0, trimColor: "#d9a404",
       inkColor: "#161616", mutedColor: "#42403b", accentColor: "#b82922", linkColor: "#1d4c8a",
-      strokeWeight: 1.4, titleFont: "sans", eyebrowTag: "BAUHAUS DESSAU · 1923", headerBar: "rule",
+      strokeWeight: 1.4, titleFont: "sans", eyebrowTag: "BAUHAUS DESSAU · 1923", headerBar: "shapes", frame: "none",
     },
     "swiss": {
       wallTexture: "none", wallColor: "#f5f5f3", wallIntensity: 0.08,
       lightMode: "none", lightColor: "#ffffff", lightOpacity: 0.15,
       shadowMode: "none", shadowStrength: 0.1,
       glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#111111", glassHardware: "none",
-      nodeStyle: "flat", nodeSurface: "#ffffff", nodeSecondary: "#ecece8", nodeHeroFill: "#f7e8e8", nodeRadius: 2, trimColor: "#111111",
-      inkColor: "#111111", mutedColor: "#454545", accentColor: "#c22020", linkColor: "#184f94",
-      strokeWeight: 2.1, titleFont: "sans", eyebrowTag: "SWISS INTERNATIONAL TRANSIT", headerBar: "rule",
+      nodeStyle: "flat", nodeSurface: "#ffffff", nodeSecondary: "#ecece8", nodeHeroFill: "#f7e8e8", nodeRadius: 2, trimColor: "#184f94",
+      inkColor: "#111111", mutedColor: "#454545", accentColor: "#c22020", linkColor: "#c22020",
+      strokeWeight: 2.1, titleFont: "sans", eyebrowTag: "SWISS INTERNATIONAL TRANSIT", headerBar: "tags", frame: "none",
     },
     "crt": {
       wallTexture: "crt", wallColor: "#0a130e", wallIntensity: 0.16,
@@ -192,7 +192,7 @@
       glassType: "smoked", glassColor: "#86f5ac", glassOpacity: 0.08, glassBorderColor: "#4bb875", glassHardware: "none",
       nodeStyle: "flat", nodeSurface: "#102018", nodeSecondary: "#0d1a13", nodeHeroFill: "#1e1b10", nodeRadius: 4, trimColor: "#52cf82",
       inkColor: "#86f5ac", mutedColor: "#52cf82", accentColor: "#f2b83e", linkColor: "#5ce0cf",
-      strokeWeight: 1.1, titleFont: "mono", eyebrowTag: "OSC-CH1 · P31 PHOSPHOR", headerBar: "none",
+      strokeWeight: 1.1, titleFont: "mono", eyebrowTag: "OSC-CH1 · P31 PHOSPHOR", headerBar: "none", frame: "bezel",
     },
     "sketchy": {
       wallTexture: "dots", wallColor: "#faf9f5", wallIntensity: 0.10,
@@ -201,12 +201,28 @@
       glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#4a4a4a", glassHardware: "none",
       nodeStyle: "sketchy", nodeSurface: "#ffffff", nodeSecondary: "#f3f1ea", nodeHeroFill: "#fbece9", nodeRadius: 6, trimColor: "#4a4a4a",
       inkColor: "#232323", mutedColor: "#505050", accentColor: "#b8352a", linkColor: "#1e56a0",
-      strokeWeight: 1.2, titleFont: "sans", eyebrowTag: "SKETCHY WHITEBOARD", headerBar: "none",
+      strokeWeight: 1.3, titleFont: "serif", eyebrowTag: "SKETCHY WHITEBOARD", headerBar: "none", frame: "none",
     },
   };
 
   /* ---- Style to recipe ----
-     Most gallery styles have a recipe of their own. The others are derived from their colours. */
+     Most gallery styles have a recipe of their own. The others are derived from their colours,
+     plus what their colours cannot tell. */
+  const SIGNATURES = {
+    ukiyoe: { wallTexture: "washi", wallIntensity: 0.16, headerBar: "seal", frame: "double", nodeSurface: "#fbf5e8", nodeSecondary: "#efe4cd", nodeHeroFill: "#f7e2d6", nodeRadius: 0, trimColor: "#ae3120" },
+    terminal: { headerBar: "window", frame: "window", nodeSurface: "#1b1b1b", nodeSecondary: "#141414", nodeHeroFill: "#2d1a15", linkColor: "#c8c8c8", trimColor: "#ff5a36" },
+    apollo: { wallTexture: "grid", wallIntensity: 0.08, headerBar: "none", frame: "coordinates", nodeSurface: "#faf8f1", nodeSecondary: "#ebe7d9", nodeRadius: 0, linkColor: "#1b4d78" },
+    braun: { headerBar: "dots", nodeSurface: "#f6f6f3", nodeSecondary: "#dddcd6", nodeRadius: 8, linkColor: "#205c40" },
+    "concrete-glass": { glassType: "clear", glassColor: "#dff0ef", glassOpacity: 0.5, glassBorderColor: "#175961", glassHardware: "pins", nodeStyle: "gallery", nodeRadius: 0, shadowMode: "soft", trimColor: "#8d9698", headerBar: "clear" },
+    default: { headerBar: "none", nodeRadius: 6 },
+    "default-dark": { headerBar: "none", nodeRadius: 6 },
+    graphite: { nodeStyle: "shelf", trimColor: "#a2572c", nodeRadius: 2 },
+    "graphite-dark": { nodeStyle: "shelf", trimColor: "#e89a5c", nodeRadius: 2 },
+    "mono-print": { frame: "line", nodeStyle: "solid-hero", nodeRadius: 0, strokeWeight: 1.4 },
+    "mono-print-dark": { frame: "line", nodeStyle: "solid-hero", nodeRadius: 0, strokeWeight: 1.4 },
+    "full-dotted": { headerBar: "none", wallTexture: "dots", wallIntensity: 0.2, nodeRadius: 6 },
+  };
+
   function recipeOf(id, meta) {
     if (Object.hasOwn(PRESET_RECIPES, id)) return PRESET_RECIPES[id];
     if (!meta) return null;
@@ -231,7 +247,8 @@
       nodeRadius: 4, trimColor: muted,
       inkColor: ink, mutedColor: muted, accentColor: accent, linkColor: sw[4]?.hex || accent,
       strokeWeight: 1.1, titleFont: meta.tags.includes("襯線") ? "serif" : meta.tags.includes("終端") ? "mono" : "sans",
-      eyebrowTag: `${meta.enName.toUpperCase()}`, headerBar: "rule",
+      eyebrowTag: `${meta.enName.toUpperCase()}`, headerBar: "rule", frame: "none",
+      ...SIGNATURES[id],
     };
   }
 
@@ -250,7 +267,7 @@
   /* ---- Text to layout ---- */
   const PARSE_ERRORS = {
     empty: "還沒有內容",
-    unsupported: "這裡只能畫流程圖，畫不了 {0}",
+    unsupported: "這裡還不會畫 {0}，可以請 AI 照這個風格畫",
     syntax: "看不懂「{0}」",
     unclosed: "括號或引號沒有收尾：「{0}」",
     dangling: "連線後面缺少節點：「{0}」",
@@ -259,7 +276,7 @@
     inside: "不能連到包住自己的 subgraph「{0}」",
     toobig: "圖太大（{0}），請拆成幾張",
     wish: "這裡不會自己想內容，請選一個範本來改，或請 AI 列出步驟再貼上",
-    boxart: "這是用符號拼出來的圖，方塊並排時讀不出誰連到誰",
+    boxart: "這是用符號拼出來的圖，方塊並排時讀不出誰連到誰，可以請 AI 改寫成步驟",
     picture: "這是 SVG 圖檔的內容，請貼上原本的步驟或 Mermaid",
   };
 

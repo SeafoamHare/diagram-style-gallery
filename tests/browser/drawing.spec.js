@@ -14,7 +14,7 @@ test.describe("text becomes a picture", () => {
     await expect(page).toHaveURL(/#composer$/);
     await expect(picture(page)).toContainText("下單");
     await expect(boxes(page)).toHaveCount(4);
-    await expect(page.locator("#composerStage .comp-h1")).toHaveCount(0); // no title nobody asked for
+    await expect(page.locator("#composerStage [data-layer=heading]")).toHaveCount(0); // no title nobody asked for
     const png = await downloadedBy(page, () => page.click("#btnCompPng"));
     expect(png.name).toBe("下單.png");
     expect(png.bytes.subarray(1, 4).toString()).toBe("PNG");
@@ -147,7 +147,7 @@ test.describe("an older diagram is never lost", () => {
 
   test("a title written in the text follows the text", async ({ page }) => {
     await page.goto("/#composer");
-    const heading = page.locator("#composerStage .comp-h1");
+    const heading = page.locator("#composerStage [data-layer=heading]");
     await source(page).fill("---\ntitle: 第一\n---\nflowchart LR\n a-->b");
     await expect(heading).toHaveText("第一");
     await page.reload();

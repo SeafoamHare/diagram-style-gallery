@@ -851,6 +851,7 @@ a { color: inherit; text-decoration: none; }
   transition: background-color 0.16s ease;
   overflow: hidden;
 }
+.composer-stage.is-mine { padding: 0; } /* the picture brings its own margins */
 .composer-stage [data-layer] { cursor: default !important; }
 .composer-stage [data-node] { cursor: pointer !important; }
 .composer-stage [data-node]:focus { outline: none; }
@@ -878,12 +879,7 @@ a { color: inherit; text-decoration: none; }
   text-transform: uppercase;
   margin-bottom: 0.35rem;
 }
-.comp-h1 {
-  font-size: clamp(1.2rem, 1.5vw + 0.6rem, 1.55rem);
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  margin-bottom: 1rem;
-}
+.comp-title svg { display: block; width: 100%; height: auto; margin-bottom: 0.4rem; }
 .comp-svg-box {
   width: 100%;
   overflow: hidden;
@@ -1330,8 +1326,8 @@ a { color: inherit; text-decoration: none; }
   [data-view="composer"] .header-actions { width: 100%; }
   [data-view="composer"] #btnModeGallery { margin-right: auto; }
   .maker { padding-top: 0.8rem; gap: 0.9rem; }
-  .composer-stage { padding: 0.8rem 0.9rem; flex: 1 1 100%; }
-  .composer-stage .comp-h1 { font-size: 0.95rem; margin-bottom: 0.5rem; }
+  .composer-stage { flex: 1 1 100%; }
+  .composer-stage:not(.is-mine) { padding: 0.8rem 0.9rem; }
   .composer-stage .comp-eyebrow { font-size: 0.55rem; }
   .maker-preview { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .preview-bar { display: contents; }

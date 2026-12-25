@@ -116,7 +116,7 @@ function draw(source, name, style, mermaidOnly) {
   if (mermaidOnly && !/^\s*(?:flowchart(?:-elk)?|graph)\b/m.test(source)) {
     return { error: { line: 1, code: "noheader", message: say("沒有 flowchart 開頭。純文字步驟請存成 .txt", "does not start with flowchart. Save plain steps as .txt") } };
   }
-  const markup = Engine.renderDiagramSVG("mine", style.recipe, Draw.idPrefix(name, style.recipe), { plan, title: graph.title || "", heading: true });
+  const markup = Engine.renderDiagramSVG("mine", style.recipe, Draw.idPrefix(name, style.recipe), { plan, title: graph.title || "" });
   const { text, w, h } = Draw.standaloneSVG(markup);
   return { svg: text, boxes: graph.nodes.length, links: graph.edges.length, width: w, height: h, ignoredLines: graph.ignored || 0, skippedLines: graph.skipped || 0 };
 }

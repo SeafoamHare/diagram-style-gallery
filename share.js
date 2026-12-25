@@ -18,7 +18,7 @@
     "wallTexture", "wallColor", "wallIntensity", "lightMode", "lightColor", "lightOpacity", "shadowMode", "shadowStrength",
     "glassType", "glassColor", "glassOpacity", "glassBorderColor", "glassHardware", "nodeStyle", "nodeSurface", "nodeSecondary",
     "nodeHeroFill", "nodeRadius", "trimColor", "inkColor", "mutedColor", "accentColor", "linkColor", "strokeWeight",
-    "titleFont", "eyebrowTag", "headerBar",
+    "titleFont", "eyebrowTag", "headerBar", "frame",
   ];
 
   function toBase64Url(text) {
