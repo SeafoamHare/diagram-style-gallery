@@ -1,0 +1,31 @@
+{
+  "uses": [
+    { "id": "slides", "label": "簡報", "words": "投影片 提案 ppt powerpoint keynote slides presentation deck pitch",
+      "styles": ["matcha", "swiss", "bauhaus", "braun", "graphite", "indigo-amber", "default-dark", "blueprint-dark", "mondrian", "concrete-atelier", "concrete-bronze", "full-dotted"] },
+    { "id": "report", "label": "報告與論文", "words": "報告 論文 專題 作業 學術 report paper thesis academic white paper",
+      "styles": ["default", "mono-print", "blueprint", "swiss", "braun", "graphite", "concrete", "concrete-clear", "concrete-frosted"] },
+    { "id": "handbook", "label": "手冊與公告", "words": "手冊 公告 規章 sop 員工 流程 handbook manual notice policy staff",
+      "styles": ["matcha", "blueprint", "default", "bauhaus", "braun", "swiss", "sketchy", "ukiyoe", "concrete-wood", "apollo"] },
+    { "id": "docs", "label": "技術文件", "words": "技術文件 開發 工程師 readme github wiki docs documentation engineering",
+      "styles": ["blueprint", "blueprint-dark", "graphite", "graphite-dark", "terminal", "default", "mono-print", "mono-print-dark", "apollo", "crt"] },
+    { "id": "teaching", "label": "教學", "words": "教室 上課 學生 老師 課堂 講義 teaching classroom school lesson worksheet",
+      "styles": ["sketchy", "bauhaus", "risograph", "matcha", "mondrian", "blueprint", "full-dotted"] },
+    { "id": "social", "label": "貼文與海報", "words": "海報 貼文 社群 文宣 活動 ig instagram poster post social banner",
+      "styles": ["mondrian", "constructivism", "bauhaus", "risograph", "ukiyoe", "crt", "indigo-amber", "sketchy", "concrete-shadow"] },
+    { "id": "print", "label": "列印", "words": "印刷 影印 紙本 黑白列印 print printing paper",
+      "styles": ["mono-print", "default", "blueprint", "apollo", "braun", "swiss", "sketchy", "concrete"] }
+  ],
+  "words": {
+    "可愛 活潑 年輕 有趣 cute playful fun kawaii": ["sketchy", "risograph", "matcha", "bauhaus"],
+    "商務 專業 正式 公司 企業 business professional corporate formal": ["blueprint", "graphite", "braun", "swiss", "default", "mono-print", "concrete-frosted"],
+    "簡單 乾淨 簡潔 minimal simple clean plain": ["blueprint", "default", "mono-print", "braun", "swiss", "graphite", "concrete", "concrete-frosted"],
+    "日式 日本 和風 日系 無印 japanese japan zen muji": ["ukiyoe", "concrete-wood", "matcha", "concrete-frosted", "concrete-cedar"],
+    "霓虹 科技 科幻 駭客 賽博龐克 neon tech cyberpunk sci-fi hacker futuristic": ["crt", "terminal", "indigo-amber", "blueprint-dark", "concrete-shadow"],
+    "粉彩 柔和 溫柔 溫暖 pastel soft gentle cozy": ["matcha", "risograph", "ukiyoe", "default", "concrete-wood", "concrete-bronze"],
+    "復古 懷舊 經典 vintage retro classic nostalgic": ["crt", "apollo", "risograph", "constructivism", "ukiyoe", "bauhaus", "mondrian"],
+    "手寫 塗鴉 草稿 白板 doodle handdrawn hand-drawn sketch whiteboard draft": ["sketchy", "full-dotted"],
+    "彩色 鮮豔 繽紛 大膽 colorful colourful vivid bright bold": ["mondrian", "bauhaus", "constructivism", "risograph"],
+    "灰階 單色 grayscale greyscale monochrome black and white": ["mono-print", "mono-print-dark", "concrete"],
+    "高級 質感 奢華 建築 elegant luxury premium architecture": ["concrete-atelier", "concrete-shadow", "concrete-fluted", "concrete-bronze", "concrete-clear", "indigo-amber", "graphite-dark"]
+  }
+}

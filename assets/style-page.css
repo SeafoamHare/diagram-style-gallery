@@ -36,3 +36,5 @@ footer { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.
 .templates .after { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; margin-bottom: 1rem; }
 .templates pre { background: #fff; }
 @media (max-width: 640px) { .templates .picture svg { width: max(100%, 640px); max-height: none; } }
+
+.drawn svg { display: block; width: 100%; height: auto; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }

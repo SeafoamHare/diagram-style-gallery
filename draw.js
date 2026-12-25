@@ -323,6 +323,15 @@
     return { text: `${text}\n`, w, h };
   }
 
+  // Any style by its id, built-in or accepted from a visitor. null when it cannot be drawn in.
+  function styleById(id, lang) {
+    const { styles, community = [] } = window.DIAGRAM_GALLERY_CATALOG;
+    const meta = styles.find((s) => s.id === id);
+    if (meta) return NOT_FOR_PICTURES.includes(id) ? null : { baseId: id, name: lang === "en" ? meta.enName : meta.name, recipe: recipeOf(id, meta) };
+    const shared = community.find((s) => s.id === id);
+    return shared ? { baseId: id, name: shared.name, recipe: shared.recipe } : null;
+  }
+
   /* ---- What an AI assistant needs to know to get a picture without placing boxes by hand ----
      Used by the prompts the site copies, by every style spec, llms.txt and the skill. */
   const SITE = "https://seafoamhare.github.io/diagram-style-gallery/";
@@ -343,6 +352,6 @@
 
   globalThis.DrawKit = {
     DEFAULT_STYLE, NOT_FOR_PICTURES, PRESET_RECIPES, PARSE_ERRORS,
-    recipeOf, withMainColor, planOf, idPrefix, standaloneSVG, agentShortcut, SITE, COMMAND,
+    recipeOf, styleById, withMainColor, planOf, idPrefix, standaloneSVG, agentShortcut, SITE, COMMAND,
   };
 })();

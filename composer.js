@@ -304,6 +304,50 @@
     return res.ok ? res.graph.nodes.length > 1 : Flow.isWholeDiagram(text);
   }
 
+  // Everything a visitor can switch to: diagrams of their own that were set aside, then the templates.
+  let listKey = "";
+  function renderMineList() {
+    const { lang } = window.I18N;
+    const list = byId("mineSample");
+    const kept = otherKept();
+    const key = JSON.stringify([lang, kept]);
+    if (key !== listKey) {
+      listKey = key;
+      const option = (value, name) => `<option value="${value}">${E.escapeHtml(name)}</option>`;
+      const sample = (x) => option(x.id, x[lang].name);
+      const nameOf = (m) => {
+        const res = Flow.parse(m.source);
+        return (m.title || (res.ok && (res.graph.title || res.graph.nodes[0].lines[0])) || m.source.trim().split("\n")[0]).slice(0, 40);
+      };
+      list.innerHTML = option("", t(kept.length ? "我的舊圖與範本…" : "從範本開始…"))
+        + (kept.length ? `<optgroup label="${t("我的舊圖")}">${kept.map((m, i) => option(`kept:${i}`, nameOf(m))).reverse().join("")}${option("forget", t("（刪除全部舊圖）"))}</optgroup>` : "")
+        + `<optgroup label="${t("範本")}">${window.FLOW_SAMPLES.filter((x) => !x.kind).map(sample).join("")}</optgroup>`
+        + `<optgroup label="Mermaid">${window.FLOW_SAMPLES.filter((x) => x.kind).map(sample).join("")}</optgroup>`;
+    }
+    list.value = "";
+  }
+
+  function chooseFromList(value) {
+    const kept = value.match(/^kept:(\d+)$/);
+    if (kept) {
+      const chosen = otherKept()[Number(kept[1])];
+      setAside();
+      cState.mineKept = cState.mineKept.filter((m) => m.source !== chosen.source);
+      store(STORAGE_MINE_KEPT, cState.mineKept);
+      setMine({ ...chosen, own: true });
+      claim();
+      renderComposer();
+    } else if (value === "forget") {
+      if (window.confirm(t("刪除清單裡的舊圖嗎？畫面上這張會留著。"))) {
+        cState.mineKept = [];
+        store(STORAGE_MINE_KEPT, []);
+      }
+      renderMinePanel(false);
+    } else {
+      useSample(value);
+    }
+  }
+
   function renderMinePanel(resetText) {
     const panel = byId("minePanel");
     panel.hidden = cState.diagram !== "mine";
@@ -315,14 +359,7 @@
     const ask = byId("btnMineAsk");
     ask.hidden = !m.error || !["unsupported", "wish", "boxart"].includes(m.error.code);
     ask.textContent = ask.hidden ? "" : t(m.error.code === "unsupported" ? "複製給 AI 畫" : "請 AI 整理成步驟");
-    const samples = byId("mineSample");
-    if (samples.dataset.lang !== window.I18N.lang) {
-      samples.dataset.lang = window.I18N.lang;
-      const option = (x) => `<option value="${x.id}">${E.escapeHtml(x[window.I18N.lang].name)}</option>`;
-      samples.innerHTML = `<option value="">${t("從範本開始…")}</option>${window.FLOW_SAMPLES.filter((x) => !x.kind).map(option).join("")}`
-        + `<optgroup label="Mermaid">${window.FLOW_SAMPLES.filter((x) => x.kind).map(option).join("")}</optgroup>`;
-    }
-    samples.value = "";
+    renderMineList();
     byId("mineSource").placeholder = `${t("貼上 Mermaid，或直接打步驟：")}\n\n${PLACEHOLDER[window.I18N.lang]}`;
     if (resetText) {
       byId("mineSource").value = m.source;
@@ -503,20 +540,12 @@
     toast(t("已依未鎖定圖層混搭新組合 🎲"));
   }
 
-  const builtIn = (slug) => window.DIAGRAM_GALLERY_CATALOG.styles.find((s) => s.id === slug);
-  const canDrawIn = (slug) => Boolean(builtIn(slug)) && !Draw.NOT_FOR_PICTURES.includes(slug);
+  const preset = (id) => Draw.styleById(id, window.I18N.lang);
 
-  function preset(slug) {
-    const meta = builtIn(slug);
-    const recipe = Draw.recipeOf(slug, meta);
-    return recipe && { recipe, name: meta ? (window.I18N.lang === "en" ? meta.enName : meta.name) : "", baseId: slug };
-  }
-
-  function loadPreset(slug) {
-    const found = preset(slug);
-    if (!found) return false;
-    loadRecipe(found.recipe, found);
-    return true;
+  // The interactive and the animated sample cannot be drawn in; as a picture they look like "default".
+  function loadPreset(id) {
+    const { recipe, ...found } = preset(id) || preset("default");
+    loadRecipe(recipe, found);
   }
 
   function changeMainColor(hex) {
@@ -611,6 +640,7 @@
       isUserCustom: false,
       isCommunity: true,
       inspiration: x.inspiration,
+      page: x.page,
       author: Share.GITHUB_HANDLE.test(x.author) ? x.author : "",
     }));
   }
@@ -756,7 +786,8 @@
     }
     const base = window.GalleryApp.getStyle(cState.baseId);
     const inspiration = byId("submitInspiration").value.trim() || (base && !base.isUserCustom ? t("改自 {0}", window.GalleryApp.styleName(base)) : name);
-    window.open(Share.submissionUrl({ name, inspiration, recipe: cState.recipe }), "_blank", "noopener");
+    // The small caption over the sample diagrams still names the style this one started from.
+    window.open(Share.submissionUrl({ name, inspiration, recipe: { ...cState.recipe, eyebrowTag: name.toUpperCase() }, sample: window.FLOW_EVERYDAY[window.I18N.lang] }), "_blank", "noopener");
   }
 
   // For text that is not steps yet: any assistant can turn it into lines this page reads.
@@ -774,10 +805,10 @@
   const promptText = () => {
     // A gallery style as it is has a full spec, and the command and links know it by its id.
     const { baseId, recipe, original, mine, name, diagram } = cState;
-    const style = canDrawIn(baseId) && JSON.stringify(recipe) === JSON.stringify(original) ? baseId : "";
+    const style = preset(baseId) && JSON.stringify(recipe) === JSON.stringify(original) ? baseId : "";
     return window.GalleryApp.promptForAI(
       E.buildPromptFromRecipe(recipe, name || t("自訂風格")),
-      style && window.GalleryApp.specUrl(style),
+      style && window.GalleryApp.getStyle(style).profilePath ? window.GalleryApp.specUrl(style) : "",
       mine && !mine.sample && diagram === "mine" ? mine.source : "",
       style,
     );
@@ -889,7 +920,16 @@
       <label class="c-picker-btn ${on && !known ? "selected" : ""}" ${on && !known ? `style="background:${on}"` : ""} title="${t("自己選顏色")}">
         <input type="color" id="mainColorInput" value="${on || cState.recipe.accentColor}" aria-label="${t("自己選顏色")}" />
         <span>${on && !known ? "" : "+"}</span>
-      </label>`;
+      </label>
+      <input type="text" class="hex-input" id="mainHex" value="${on}" maxlength="7" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="#1b4f9c" aria-label="${t("主色色碼")}" aria-describedby="colorNote" />`;
+    renderColorNote();
+  }
+
+  // The visitor's colour is changed only when text in it could not be read; then the page says so.
+  function renderColorNote() {
+    const wanted = cState.mainColor.toLowerCase();
+    const used = cState.recipe.accentColor.toLowerCase();
+    byId("colorNote").textContent = wanted && used !== wanted ? t("{0} 在這個底色上看不清楚，圖裡改用 {1}", wanted, used) : "";
   }
 
   function renderComposer() {
@@ -1184,11 +1224,25 @@
     };
     let choosing = false;
     byId("mainColor").addEventListener("input", (e) => {
+      if (e.target.id === "mainHex") return;
       if (!choosing) { pushHistory(); choosing = true; } // one undo step for the whole drag
       changeMainColor(e.target.value);
       renderStage();
+      renderColorNote();
     });
-    byId("mainColor").addEventListener("change", () => { choosing = false; renderComposer(); });
+    byId("mainColor").addEventListener("change", (e) => {
+      choosing = false;
+      if (e.target.id === "mainHex") {
+        const [, hex] = e.target.value.trim().match(/^#?([\da-f]{6}|[\da-f]{3})$/i) || [];
+        if (!hex && e.target.value.trim()) {
+          byId("colorNote").textContent = t("色碼要像 #1b4f9c 這樣");
+          return;
+        }
+        pushHistory();
+        changeMainColor(hex ? `#${(hex.length === 3 ? hex.replace(/./g, "$&$&") : hex).toLowerCase()}` : "");
+      }
+      renderComposer();
+    });
     byId("wcagBadge").onclick = () => { pushHistory(); cState.recipe = E.autoFixContrast(cState.recipe); renderComposer(); };
 
     byId("composerDiagSwitch").onclick = (e) => {
@@ -1210,8 +1264,9 @@
     const onType = () => {
       const source = byId("mineSource").value;
       typedHere = true;
-      if (!source.trim() && cState.mine.source.trim()) { // an emptied box starts afresh
-        if (readsAsDiagram(cState.mine.source)) setAside();
+      const [old, now] = [cState.mine.source.trim(), source.trim()];
+      if (old && now.length * 4 < old.length && now.length < 12) { // emptied, or selected and typed over: this starts afresh
+        if (readsAsDiagram(old)) setAside();
         cState.mine.focus = cState.mine.dir = undefined;
         byId("mineTitle").value = "";
       }
@@ -1252,7 +1307,7 @@
       renderMinePanel(true);
     };
     byId("mineSample").onchange = (e) => {
-      useSample(e.target.value);
+      chooseFromList(e.target.value);
       window.GalleryApp.syncUrl("replace");
     };
     byId("btnMineRestore").onclick = restoreKept;
@@ -1510,7 +1565,6 @@
     init: initComposer,
     loadPreset,
     preset,
-    canDrawIn,
     pickStyle,
     useText,
     useSample,

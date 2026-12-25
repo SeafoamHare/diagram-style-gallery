@@ -65,6 +65,7 @@
               <span class="icon" aria-hidden="true">⌕</span>
               <input type="search" id="searchInput" aria-label="搜尋風格" placeholder="搜尋風格" autocomplete="off" />
             </div>
+            <select class="comp-select" id="useSelect" aria-label="用途"></select>
             <select class="comp-select" id="modeSelect" aria-label="明暗">
               <option value="all">深淺不限</option>
               <option value="light">淺色</option>
@@ -147,6 +148,7 @@
         <div class="style-picker" id="stylePicker"></div>
         <div class="look-head"><h2>主色</h2></div>
         <div class="c-swatch-row" id="mainColor"></div>
+        <p class="color-note" id="colorNote" role="status"></p>
         <details class="advanced" id="advanced">
           <summary>進階設定</summary>
           <div class="adv-row">

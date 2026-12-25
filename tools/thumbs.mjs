@@ -8,9 +8,10 @@
 
    Writes thumbs/<id>-<diagram>.webp (gallery), thumbs/en/*.webp (English gallery) and, for the first
    specimen of each style, a .png (link previews, which not every site can show as WebP).
-   thumbs/<id>-everyday.webp is drawn by the engine; assets/og*.png are the home pages' link previews. */
+   thumbs/<id>-everyday.webp is drawn by the engine; assets/og*.png are the home pages' link previews.
+   For a style in community/ it writes thumbs/<id>-everyday.png, the preview of links to its page. */
 import { createRequire } from "node:module";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -30,7 +31,7 @@ await import("../templates.js");
 await import("../draw.js");
 globalThis.DIAGRAM_TEXT_EN = english;
 globalThis.I18N = { lang: "en" };
-const { translateDiagram, renderDiagramSVG } = globalThis.DiagramEngine;
+const { translateDiagram, renderDiagramSVG, sanitizeRecipe } = globalThis.DiagramEngine;
 const { recipeOf, NOT_FOR_PICTURES } = globalThis.DrawKit;
 const FONTS = readFileSync(join(ROOT, "index.html"), "utf8").match(/https:\/\/fonts\.googleapis\.com\/css2[^"]+/)[0];
 
@@ -51,9 +52,13 @@ async function shrink(canvas, png, type, quality, size = OUT) {
   return Buffer.from(url.split(",")[1], "base64");
 }
 
+const community = readdirSync(join(ROOT, "community")).filter((f) => /^[^_].*\.json$/.test(f))
+  .map((f) => ({ id: f.slice(0, -5), recipe: JSON.parse(readFileSync(join(ROOT, "community", f), "utf8")).recipe }));
 const everyday = (id, lang) => {
   globalThis.I18N.lang = lang;
-  const svg = renderDiagramSVG("everyday", recipeOf(id, catalog.styles.find((s) => s.id === id)), `og-${id}`);
+  const own = community.find((s) => s.id === id);
+  const recipe = own ? sanitizeRecipe(own.recipe, { frame: "none" }).recipe : recipeOf(id, catalog.styles.find((s) => s.id === id));
+  const svg = renderDiagramSVG("everyday", recipe, `og-${id}`);
   globalThis.I18N.lang = "en";
   return svg;
 };
@@ -76,6 +81,10 @@ const drawings = picked.filter((s) => !NOT_FOR_PICTURES.includes(s.id)).flatMap(
   out: `thumbs/${lang === "en" ? "en/" : ""}${s.id}-everyday.webp`,
   html: sheet("body{width:1120px;height:860px;overflow:hidden}", everyday(s.id, lang)),
 })));
+// Accepted submissions are drawn live on the site; only their link preview needs a file.
+for (const { id } of community.filter((s) => !only.length || only.includes(s.id))) {
+  drawings.push({ out: `thumbs/${id}-everyday.png`, html: sheet("body{width:1120px;height:860px;overflow:hidden}", everyday(id, "zh")), view: VIEW, size: OUT });
+}
 if (!only.length) for (const lang of ["zh", "en"]) drawings.push({ out: `assets/og${lang === "en" ? "-en" : ""}.png`, html: preview(lang), size: { width: 1200, height: 630 } });
 const jobs = (everydayOnly ? [] : picked).flatMap((s) => s.diagrams.map((d, i) => ({ file: join(ROOT, s.files[d]), name: `${s.id}-${d}`, preview: i === 0 })));
 const count = jobs.length + drawings.length;
@@ -89,7 +98,7 @@ async function worker() {
     return page.screenshot();
   };
   for (let d = drawings.shift(); d; d = drawings.shift()) {
-    const { width, height } = d.size || VIEW;
+    const { width, height } = d.view || d.size || VIEW;
     await page.setViewportSize({ width, height });
     await page.setContent(d.html, { waitUntil: "networkidle" });
     const png = await capture();

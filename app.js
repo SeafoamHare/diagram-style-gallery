@@ -25,6 +25,7 @@
     category: "all",
     diagram: "everyday",
     mode: "all",
+    use: "all",
     query: "",
     onlyFavs: false,
     favorites: new Set([loadJson(STORAGE_FAV, [])].flat()),
@@ -232,21 +233,21 @@
       const shared = Share.decodeRecipe(rest[0] || "", Composer.BASE_RECIPE);
       if (shared) Composer.openShared(shared);
       else syncUrl("replace");
-      showToast(t(shared ? "已開啟分享的配方" : "連結中的配方無法讀取"));
+      showToast(t(!shared ? "連結中的配方無法讀取" : shared.mine ? "已開啟連結裡的圖，你改的是自己的一份" : "已套用連結裡的風格"));
       return;
     }
     if (head === "draw") {
       setViewMode("composer");
       const linked = Share.decodeDraw(location.hash);
-      const known = Boolean(linked) && Composer.canDrawIn(linked.styleId);
-      if (linked && linked.source.trim()) Composer.openShared({ ...Composer.preset(known ? linked.styleId : window.DrawKit.DEFAULT_STYLE), diagram: "mine", mine: { source: linked.source } });
+      const known = linked && Composer.preset(linked.styleId);
+      if (linked && linked.source.trim()) Composer.openShared({ ...(known || Composer.preset(window.DrawKit.DEFAULT_STYLE)), diagram: "mine", mine: { source: linked.source } });
       else syncUrl("replace");
       if (!linked) showToast(t("連結中的文字無法讀取"));
       else if (!known) showToast(t("找不到連結中的風格"));
       return;
     }
     if (head === "composer") {
-      if (rest[1]) Composer.loadPreset(rest[1]);
+      if (getStyle(rest[1])) Composer.pickStyle(rest[1]);
       if ([...STUDIES, "mine"].includes(rest[0])) Composer.setDiagram(rest[0]);
       else if (!rest[0]) Composer.setDiagram("mine");
       setViewMode("composer");
@@ -254,7 +255,7 @@
       return;
     }
     if (head === "template" && Composer.useSample(rest[0])) {
-      if (rest[1]) Composer.loadPreset(rest[1]);
+      if (getStyle(rest[1])) Composer.pickStyle(rest[1]);
       setViewMode("composer");
       syncUrl("replace");
       return;
@@ -315,9 +316,10 @@
       if (state.onlyFavs && !state.favorites.has(s.id)) return false;
       if (state.category !== "all" && s.category !== state.category) return false;
       if (state.mode !== "all" && s.mode !== state.mode) return false;
+      if (state.use !== "all" && !(s.uses || []).includes(state.use)) return false;
       if (!q) return true;
       const hay = [
-        s.id, s.name, s.enName, s.inspiration, s.summary, s.bestFor, s.author || "",
+        s.id, s.name, s.enName, s.inspiration, s.summary, s.bestFor, s.author || "", s.searchWords || "",
         ...s.tags, ...s.tags.map((x) => window.I18N.EN[x] || ""), ...s.swatches.map((w) => `${w.name} ${w.hex}`),
         ...(s.en ? [s.en.inspiration, s.en.summary, s.en.bestFor, ...s.en.swatches] : []),
       ].join(" ").toLowerCase();
@@ -326,12 +328,14 @@
     return state.category === "all" ? interleaveFamilies(list) : list;
   }
 
-  function interleaveFamilies(list) {
+  function interleaveFamilies(all) {
+    const demos = all.filter((s) => window.DrawKit.NOT_FOR_PICTURES.includes(s.id)); // pages to look at, not styles to draw in
+    const list = all.filter((s) => !demos.includes(s));
     const lead = list.filter((s) => !FAMILY_ORDER.includes(s.category));
     const queues = FAMILY_ORDER.map((c) => list.filter((s) => s.category === c));
     const mixed = [];
     while (queues.some((q) => q.length)) for (const q of queues) if (q.length) mixed.push(q.shift());
-    return [...lead, ...mixed];
+    return [...lead, ...mixed, ...demos];
   }
 
   function renderCategoryTabs() {
@@ -382,7 +386,7 @@
               <button class="btn btn-sm btn-ghost" data-del-custom="${s.id}">${t("刪除")}</button>
             </div>` : ""}
           </div>
-          <p class="card-summary">${esc(field(s, "summary"))}</p>
+          <p class="card-summary">${esc(s.isCommunity ? s.inspiration : field(s, "summary"))}</p>
           <button class="btn card-use" data-use="${s.id}">${t("用這套畫我的圖")}</button>
         </div>
       </article>`;
@@ -420,12 +424,12 @@
       byId("btnResetFilters").onclick = resetAllFilters;
       return;
     }
-    const unfiltered = !state.query && !state.onlyFavs && state.mode === "all" && ["all", "community"].includes(state.category);
+    const unfiltered = !state.query && !state.onlyFavs && state.mode === "all" && state.use === "all" && ["all", "community"].includes(state.category);
     byId("galleryGrid").innerHTML = list.map(renderCard).join("") + (unfiltered ? INVITE_CARD() : "");
   }
 
   function resetAllFilters() {
-    Object.assign(state, { category: "all", mode: "all", query: "", onlyFavs: false });
+    Object.assign(state, { category: "all", mode: "all", use: "all", query: "", onlyFavs: false });
     byId("searchInput").value = "";
     syncFilterUI();
     renderGallery();
@@ -433,6 +437,8 @@
 
   function syncFilterUI() {
     renderCategoryTabs();
+    byId("useSelect").innerHTML = [{ id: "all", label: "用途不限" }, ...DATA.uses].map((u) => `<option value="${u.id}">${t(u.label)}</option>`).join("");
+    byId("useSelect").value = state.use;
     byId("modeSelect").value = state.mode;
     byId("diagramSelect").value = state.diagram;
   }
@@ -638,7 +644,7 @@
   function promptForAI(prompt, spec, content, styleId) {
     return [
       prompt,
-      styleId && Composer.canDrawIn(styleId) ? window.DrawKit.agentShortcut(styleId, window.I18N.lang) : "",
+      styleId && Composer.preset(styleId) ? window.DrawKit.agentShortcut(styleId, window.I18N.lang) : "",
       spec ? t("完整規格在 {0} ，能開網頁的話請先讀完再畫。", spec) : "",
       content ? `${t("我的圖：")}\n\n\`\`\`\n${content.trim()}\n\`\`\`` : t("我的圖：（把你的步驟、系統說明或 Mermaid 貼在這裡）"),
     ].filter(Boolean).join("\n\n");
@@ -894,6 +900,7 @@
       keepFocus(`#categoryTabs [data-cat="${state.category}"]`, syncFilterUI);
       renderGallery();
     };
+    byId("useSelect").onchange = (e) => { state.use = e.target.value; renderGallery(); };
     byId("modeSelect").onchange = (e) => { state.mode = e.target.value; renderGallery(); };
     byId("diagramSelect").onchange = (e) => { state.diagram = e.target.value; renderGallery(); };
 

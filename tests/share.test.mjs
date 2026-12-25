@@ -69,6 +69,7 @@ test("submission links open the prefilled issue form", () => {
   assert.equal(url.pathname, "/SeafoamHare/diagram-style-gallery/issues/new");
   assert.equal(url.searchParams.get("template"), "submit-style.yml");
   assert.deepEqual(JSON.parse(url.searchParams.get("recipe")).recipe, RECIPE);
+  assert.deepEqual(S.decodeRecipe(url.searchParams.get("preview").split("#r/")[1], RECIPE).recipe, RECIPE);
   assert.ok(url.href.length < 8000, `${url.href.length} characters`);
 });
 

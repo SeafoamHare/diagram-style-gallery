@@ -34,6 +34,16 @@ test("search, filters and the sample diagram", async ({ page }) => {
   await expect(cards(page)).toHaveCount(1);
   await page.fill("#searchInput", "");
 
+  for (const [word, id] of [["可愛", "sketchy"], ["商務", "blueprint"], ["japanese", "ukiyoe"], ["neon", "crt"], ["報告", "default"]]) {
+    await page.fill("#searchInput", word); // the words people come with, not the names of the styles
+    await expect(page.locator(`[data-use="${id}"]`)).toBeVisible();
+  }
+  await page.fill("#searchInput", "");
+  await page.selectOption("#useSelect", "print");
+  await expect(page.locator('[data-use="mono-print"]')).toBeVisible();
+  await expect(page.locator('[data-use="crt"]')).toHaveCount(0);
+  await page.selectOption("#useSelect", "all");
+
   await page.selectOption("#modeSelect", "dark");
   await expect(cards(page)).not.toHaveCount(35);
   expect(await cards(page).count()).toBeGreaterThan(3);

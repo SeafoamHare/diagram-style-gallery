@@ -1211,6 +1211,10 @@ a { color: inherit; text-decoration: none; }
 .pick.active .pick-pic { outline: 2.5px solid var(--accent); outline-offset: 1px; }
 .pick.active .pick-name { color: var(--ink); font-weight: 600; }
 
+.hex-input { width: 6.2rem; padding: 0.35rem 0.5rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--bg); font: 0.8rem var(--font-mono); }
+.color-note { font-size: 0.8rem; color: var(--muted); }
+.color-note:empty { display: none; }
+
 .advanced > summary, .side-more > summary { cursor: pointer; padding: 0.6rem 0; font-size: 0.86rem; color: var(--muted); border-top: 1px solid var(--line); }
 .advanced > * + * { margin-top: 0.7rem; }
 .adv-row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
@@ -1311,6 +1315,7 @@ a { color: inherit; text-decoration: none; }
   .controls-row { flex-flow: column nowrap; align-items: stretch; }
   .filter-row { flex: none; }
   .filter-row .search-box { flex: 1 1 6rem; min-width: 0; }
+  .filter-row .comp-select { min-width: 0; }
   .dock-chip button, .dock-clear { min-width: 44px; min-height: 44px; }
   .mine-help summary { padding: 0.6rem 0; }
   .split-bar > span { display: none; }
@@ -1322,12 +1327,12 @@ a { color: inherit; text-decoration: none; }
 
   /* Finger-sized targets. */
   .btn { min-width: 44px; }
-  .btn, .btn-sm, .cat-tab, .diagram-switch button, .pill-choice, .dock-btn, .comp-select, .search-box input { min-height: 44px; }
+  .btn, .btn-sm, .cat-tab, .diagram-switch button, .pill-choice, .dock-btn, .comp-select, .hex-input, .search-box input { min-height: 44px; }
   .icon-btn { min-height: 44px; min-width: 44px; }
   .stage-quick [data-cmp]:not(.cmp-on) { display: none; } /* comparing starts from the detail page on phones */
   .c-swatch, .c-picker-btn { width: 40px; height: 40px; }
   .lock-btn { width: 40px; height: 40px; }
-  .mine-panel input, .mine-panel textarea, .search-box input, .form-dialog input, .comp-select { font-size: 16px; } /* below 16px iOS zooms the page */
+  .mine-panel input, .mine-panel textarea, .search-box input, .form-dialog input, .comp-select, .hex-input { font-size: 16px; } /* below 16px iOS zooms the page */
 
   /* Dialogs fill the screen and scroll as one page. */
   .modal-backdrop { padding: 0; }
@@ -1390,6 +1395,9 @@ a { color: inherit; text-decoration: none; }
 
 /* On a phone the text sits above its picture, and rows of choices swipe sideways. */
 @media (max-width: 640px) {
+  .filter-row { flex-wrap: wrap; }
+  .filter-row .search-box { flex: 1 1 100%; }
+  .filter-row .comp-select { flex: 1; }
   .hero-copy > .btn { width: 100%; }
   .hero-demo { grid-template: "label" auto "text" auto "pic" auto "styles" auto / minmax(0, 1fr); gap: 0.6rem; }
   .hero-arrow { justify-self: center; align-self: end; margin: 0 0 -1.35rem; z-index: 1; padding: 0.3rem; border-radius: 50%; background: var(--bg); transform: rotate(90deg); }

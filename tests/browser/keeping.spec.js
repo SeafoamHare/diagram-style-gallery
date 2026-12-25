@@ -73,7 +73,7 @@ test("opening someone's link leaves the visitor's own work alone", async ({ page
   const withDiagram = await linkFrom(sender);
 
   await open(page, styleOnly);
-  await expect(page.locator("#toast")).toContainText("已開啟分享的配方");
+  await expect(page.locator("#toast")).toContainText("已套用連結裡的風格");
   await expect(source(page)).toHaveValue("我 -> 自己");
   await open(page, withDiagram);
   await expect(picture(page)).toContainText("的圖");

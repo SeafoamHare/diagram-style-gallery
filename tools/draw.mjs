@@ -13,8 +13,11 @@ globalThis.window = globalThis;
 globalThis.location = new URL(`https://seafoamhare.github.io/diagram-style-gallery/?lang=${chinese ? "zh" : "en"}`);
 for (const file of ["i18n", "catalog", "flow-layout", "other-diagrams", "templates", "draw", "share"]) await import(`../${file}.js`);
 const { DiagramEngine: Engine, DrawKit: Draw, ShareKit: Share, I18N: { t } } = globalThis;
-const STYLES = globalThis.DIAGRAM_GALLERY_CATALOG.styles.filter((s) => !Draw.NOT_FOR_PICTURES.includes(s.id));
-const nameOf = (s) => (chinese ? s.name : s.enName);
+const { styles: BUILT_IN, community = [] } = globalThis.DIAGRAM_GALLERY_CATALOG;
+const STYLES = [
+  ...BUILT_IN.filter((s) => !Draw.NOT_FOR_PICTURES.includes(s.id)).map((s) => ({ id: s.id, mode: s.mode, name: say(s.name, s.enName) })),
+  ...community.map((s) => ({ id: s.id, mode: Engine.isDarkHex(s.recipe.wallColor) ? "dark" : "light", name: s.author ? `${s.name} (@${s.author})` : s.name })),
+];
 
 const HELP = say(`用法：node tools/draw.mjs <檔案或資料夾…> [選項]
 
@@ -72,8 +75,8 @@ function readStyle(value) {
     if (invalid.length) wrong(`${value} 有無效的欄位：${invalid.join("、")}`, `${value} has invalid fields: ${invalid.join(", ")}`);
     return { name: String(raw.name || ""), recipe };
   }
-  const meta = STYLES.find((s) => s.id === value);
-  if (meta) return { name: nameOf(meta), recipe: Draw.recipeOf(meta.id, meta) };
+  const known = Draw.styleById(value, chinese ? "zh" : "en");
+  if (known) return known;
   const near = STYLES.map((s) => s.id).filter((id) => value && (id.includes(value) || value.includes(id)));
   return wrong(
     `沒有「${value}」這套風格。${near.length ? `是不是 ${near.join("、")}？` : ""}用 --list 看全部`,
@@ -204,9 +207,8 @@ function main() {
   const { values: options, positionals: inputs } = args;
   if (options.help) return console.log(HELP);
   if (options.list) {
-    const list = STYLES.map((s) => ({ id: s.id, mode: s.mode, name: nameOf(s) }));
-    if (options.json) return console.log(JSON.stringify(list, null, 2));
-    return list.forEach((s) => console.log(`${s.id.padEnd(18)}${s.mode.padEnd(7)}${s.name}`));
+    if (options.json) return console.log(JSON.stringify(STYLES, null, 2));
+    return STYLES.forEach((s) => console.log(`${s.id.padEnd(18)}${s.mode.padEnd(7)}${s.name}`));
   }
   if (!inputs.length) throw new UsageError(HELP);
 

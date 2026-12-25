@@ -1,4 +1,4 @@
-import { expect, fromMenu, open, source, styleInUse, test } from "./helpers.js";
+import { copiedBy, expect, fromMenu, open, picture, source, styleInUse, test } from "./helpers.js";
 
 const own = (page) => page.locator(".card .pill-custom");
 const toast = (page) => page.locator("#toast");
@@ -66,6 +66,9 @@ test("only a changed style with a name can be submitted", async ({ page }) => {
   expect(url.pathname).toMatch(/\/issues\/new$/);
   expect(url.searchParams.get("template")).toBe("submit-style.yml");
   expect(url.searchParams.get("inspiration")).toContain("Braun");
+  expect(JSON.parse(url.searchParams.get("recipe")).recipe.eyebrowTag).toBe("測試"); // no longer the name of the style it came from
+  await page.goto(`/${new URL(url.searchParams.get("preview")).hash}`); // what the reviewer sees
+  await expect(picture(page)).toContainText("包裝出貨");
   expect(JSON.parse(url.searchParams.get("recipe"))).toMatchObject({ name: "測試", recipe: { accentColor: expect.any(String) } });
 });
 
@@ -77,4 +80,22 @@ test("a template does not cover up the visitor's own diagram", async ({ page }) 
   await page.reload();
   await expect(source(page)).toHaveValue("一 -> 二");
   await expect(page.locator("#btnMineRestore")).toBeHidden();
+});
+
+test("an accepted style is shown with its maker, its own words and its own page", async ({ page, baseURL }) => {
+  await page.route("**/catalog.js", async (route) => {
+    const response = await route.fetch();
+    const entry = { id: "memphis", name: "孟菲斯", inspiration: "孟菲斯設計團體 1981", author: "octocat", page: "styles/memphis.html", recipe: { wallColor: "#fff7f0", accentColor: "#c2185b" } };
+    await route.fulfill({ response, body: `${await response.text()}\nwindow.DIAGRAM_GALLERY_CATALOG.community.push(${JSON.stringify(entry)});` });
+  });
+  await page.goto("/");
+  await page.click('[data-cat="community"]');
+  const card = page.locator(".card", { hasText: "孟菲斯" });
+  await expect(card).toContainText("@octocat");
+  await expect(card.locator(".card-summary")).toHaveText("孟菲斯設計團體 1981");
+  await expect(card.locator("svg")).toContainText("包裝出貨");
+  await card.locator(".stage-link").click();
+  expect(await copiedBy(page, () => page.click("#btnInspShare"))).toBe(`${baseURL}styles/memphis.html`);
+  await page.goto("/#composer/mine/memphis"); // the button on that page
+  await expect(styleInUse(page)).toHaveAttribute("data-pick", "memphis");
 });

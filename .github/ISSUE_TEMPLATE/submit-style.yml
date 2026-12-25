@@ -20,6 +20,11 @@ body:
       description: 一句話就好。One sentence is enough.
     validations:
       required: true
+  - type: input
+    id: preview
+    attributes:
+      label: 預覽 Preview
+      description: 打開就能看到這套風格。Opens the style on the site.
   - type: textarea
     id: recipe
     attributes:
