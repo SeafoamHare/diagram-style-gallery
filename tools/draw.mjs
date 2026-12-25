@@ -11,7 +11,7 @@ const say = (zh, en) => (chinese ? zh : en);
 // The page's own files, in the order index.html loads them.
 globalThis.window = globalThis;
 globalThis.location = new URL(`https://seafoamhare.github.io/diagram-style-gallery/?lang=${chinese ? "zh" : "en"}`);
-for (const file of ["i18n", "catalog", "flow-layout", "templates", "draw", "share"]) await import(`../${file}.js`);
+for (const file of ["i18n", "catalog", "flow-layout", "other-diagrams", "templates", "draw", "share"]) await import(`../${file}.js`);
 const { DiagramEngine: Engine, DrawKit: Draw, ShareKit: Share, I18N: { t } } = globalThis;
 const STYLES = globalThis.DIAGRAM_GALLERY_CATALOG.styles.filter((s) => !Draw.NOT_FOR_PICTURES.includes(s.id));
 const nameOf = (s) => (chinese ? s.name : s.enName);
@@ -113,7 +113,7 @@ function draw(source, name, style, mermaidOnly) {
   const res = Draw.planOf(source);
   if (!res.ok) return fail(res.error);
   const { graph, plan } = res;
-  if (mermaidOnly && !/^\s*(?:flowchart(?:-elk)?|graph)\b/m.test(source)) {
+  if (mermaidOnly && !globalThis.FlowLayout.isWholeDiagram(source)) {
     return { error: { line: 1, code: "noheader", message: say("沒有 flowchart 開頭。純文字步驟請存成 .txt", "does not start with flowchart. Save plain steps as .txt") } };
   }
   const markup = Engine.renderDiagramSVG("mine", style.recipe, Draw.idPrefix(name, style.recipe), { plan, title: graph.title || "" });

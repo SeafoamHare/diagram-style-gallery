@@ -1,5 +1,6 @@
 /* ==========================================================================
    Diagram Style Gallery — Mermaid flowchart parser & layered auto-layout
+   (sequence and state diagrams are in other-diagrams.js)
    Pure data in, pure data out (no DOM), so it also runs under `node --test`.
 
    parse(source)  -> { ok, graph } | { ok: false, error: { line, code, detail } }
@@ -135,7 +136,8 @@
 
   /* ---- Forgiving input ----
      People paste a whole chat answer, type `A -> B`, use full-width punctuation, or just list steps. */
-  const HEADER = /^\s*(?:flowchart(?:-elk)?|graph)\b/;
+  const HEADER = /^\s*(?:flowchart(?:-elk)?|graph|sequenceDiagram|stateDiagram(?:-v2)?)\b/;
+  const kinds = {}; // other kinds of diagram register here
 
   // Keeps only the diagram out of a longer text. `skipped` keeps line numbers in errors right.
   function extractDiagram(source) {
@@ -148,7 +150,7 @@
     }
     const head = lines.findIndex((l) => HEADER.test(l) && !/[，。：,:]/.test(l));
     // A closing remark under a diagram: a sentence, without anything Mermaid would use.
-    while (head >= 0 && lines.length > head + 2 && (!lines[lines.length - 1].trim() || (/[。！？.!?：:]\s*$/.test(lines[lines.length - 1]) && !/--|==|-\.|[[\]{}|]|:::/.test(lines[lines.length - 1])))) lines.pop();
+    while (head >= 0 && lines.length > head + 2 && (!lines[lines.length - 1].trim() || (/[。！？.!?：:]\s*$/.test(lines[lines.length - 1]) && !/--|==|-\.|-[>x)]|[[\]{}|]|:::|^\s*note\b/i.test(lines[lines.length - 1])))) lines.pop();
     if (head > 0 && lines[0].trim() !== "---" && lines.slice(0, head).some((l) => l.trim() && !/^\s*%%/.test(l))) {
       return { text: lines.slice(head).join("\n"), skipped: head };
     }
@@ -731,7 +733,18 @@
 
     const first = statements[0];
     const other = first.text.match(OTHER_DIAGRAM);
-    if (other) throw new ParseError(first.line, "unsupported", other[1]);
+    const kind = other && kinds[other[1].replace("-v2", "")];
+    if (other && !kind) throw new ParseError(first.line, "unsupported", other[1]);
+    if (kind && typed.length < 2) throw new ParseError(first.line, "empty");
+    if (kind && kind.parse) {
+      const read = kind.parse(typed.slice(1));
+      return { ...read, title: title || read.title, alt };
+    }
+    if (kind) {
+      const { statements: flow, ignored, ...rest } = kind.toFlow(typed.slice(1));
+      const read = readFlow(flow);
+      return { ...read, ...rest, kind: "state", title, alt, auto: true, ignored: ignored + read.ignored };
+    }
     const head = first.text.match(/^(?:flowchart(?:-elk)?|graph)\b\s*(TB|TD|BT|LR|RL)?\s*(.*)$/);
     const direction = !head ? null : head[1] === "TB" || !head[1] ? "TD" : head[1];
     if (head) {
@@ -752,7 +765,11 @@
       const steps = parseSteps(pickSteps(typed), direction);
       return { ...steps, title: title || steps.title };
     }
+    return { title, alt, auto: !direction, direction: direction || "LR", ...readFlow(statements) };
+  }
 
+  // Boxes, links and groups out of Mermaid statements.
+  function readFlow(statements) {
     const nodes = new Map();
     const clusters = [];
     const edges = [];
@@ -794,6 +811,7 @@
         const shape = (modern[1].match(/shape:\s*([\w-]+)/) || [])[1] || "";
         if (node && label) node.lines = cleanLabel(label[1]);
         if (node && /^(?:cyl|db|database|cylinder|lin-cyl)/.test(shape)) Object.assign(node, { shape: "store", role: "store" });
+        else if (node && /^(?:fork|join|choice)$/.test(shape)) Object.assign(node, { shape: shape === "choice" ? "diamond" : "bar", lines: [""] });
         else if (node && /^(?:diam|diamond|decision|question)/.test(shape)) node.shape = "diamond";
         else if (node && /^(?:hex|hexagon|prepare|das|h-cyl|horizontal-cylinder)/.test(shape)) node.shape = "hex";
         else if (node && /^(?:stadium|pill|terminal|circ|circle)/.test(shape)) Object.assign(node, { shape: "pill", role: "input" });
@@ -941,10 +959,6 @@
     });
 
     return {
-      title,
-      alt,
-      auto: !direction,
-      direction: direction || "LR",
       nodes: nodeList,
       clusters: clusters.filter((c) => !c.empty),
       edges: flatEdges,
@@ -963,7 +977,7 @@
 
     /* Unless the author picked a focal node, the one box that clearly holds an architecture together
        becomes it. In a process with decisions, readers would take a highlight for a statement. */
-    if (!nodes.some((n) => n.explicitRole && n.role === "core") && !nodes.some((n) => n.shape === "diamond")) {
+    if (!graph.kind && !nodes.some((n) => n.explicitRole && n.role === "core") && !nodes.some((n) => n.shape === "diamond")) {
       const degree = new Map(nodes.map((n) => [n, edges.filter((e) => (e.from === n.id && e.fromGroup === undefined) || (e.to === n.id && e.toGroup === undefined)).length]));
       const [top, second] = nodes.filter((n) => !n.explicitRole && /^(?:box|round)$/.test(n.shape)).sort((p, q) => degree.get(q) - degree.get(p));
       if (top && degree.get(top) >= 3 && (!second || degree.get(top) > degree.get(second))) top.role = "core";
@@ -996,7 +1010,11 @@
     const th = titleLines.length * LINE.title + subLines.length * LINE.sub;
     let w;
     let h;
-    if (node.shape === "diamond") {
+    if (node.shape === "bar") {
+      [w, h] = horizontal ? [12, 64] : [96, 12];
+    } else if (node.shape === "diamond" && !tw) {
+      [w, h] = [72, 52];
+    } else if (node.shape === "diamond") {
       w = Math.max(132, tw * 1.35 + 56);
       h = Math.max(72, th * 1.5 + 40);
     } else {
@@ -1095,6 +1113,7 @@
   }
 
   function layout(graph) {
+    if (graph.kind === "sequence") return kinds.sequenceDiagram.layout(graph);
     const horizontal = graph.direction === "LR" || graph.direction === "RL";
     const mirrored = graph.direction === "RL" || graph.direction === "BT";
     const index = new Map(graph.nodes.map((n, i) => [n.id, i]));
@@ -1556,5 +1575,8 @@
     };
   }
 
-  globalThis.FlowLayout = { parse, layout, isWholeDiagram, wrapText, FONT, LINE, ROLES, CYL_RY, HEX_INSET };
+  globalThis.FlowLayout = {
+    parse, layout, isWholeDiagram, wrapText, FONT, LINE, ROLES, CYL_RY, HEX_INSET,
+    kinds, kit: { ParseError, cleanLabel, textWidth, CJK },
+  };
 })();

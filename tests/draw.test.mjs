@@ -31,16 +31,16 @@ function project(files) {
 const FLOW = "flowchart LR\n  a[下單] --> b{有貨？}\n  b -->|有| c[出貨]\n  style a fill:#f00\n";
 
 test("a folder becomes SVG files next to the sources, and only changes are written", () => {
-  const p = project({ "docs/order.mmd": FLOW, "docs/deep/er.mermaid": "graph TD\nA-->B", "docs/seq.mmd": "sequenceDiagram\nA->>B: hi", "docs/notes.txt": "a\nb", "docs/node_modules/x.mmd": FLOW });
+  const p = project({ "docs/order.mmd": FLOW, "docs/deep/er.mermaid": "graph TD\nA-->B", "docs/rel.mmd": "erDiagram\nA ||--o{ B : has", "docs/notes.txt": "a\nb", "docs/node_modules/x.mmd": FLOW });
   const first = p.run(["docs", "--json"]);
   assert.equal(first.code, 0, first.err);
-  assert.deepEqual(first.json().results.map((r) => [r.source, r.status]), [["docs/deep/er.mermaid", "written"], ["docs/order.mmd", "written"], ["docs/seq.mmd", "skipped"]]);
+  assert.deepEqual(first.json().results.map((r) => [r.source, r.status]), [["docs/deep/er.mermaid", "written"], ["docs/order.mmd", "written"], ["docs/rel.mmd", "skipped"]]);
   assert.equal(first.json().results[1].ignoredLines, 1);
   const svg = p.read("docs/order.svg");
   assert.match(svg, /^<svg width="\d+" height="\d+" viewBox=/);
   assert.match(svg, /下單/);
   assert.doesNotMatch(svg, /data-node|data-layer|cursor:pointer|undefined|NaN/);
-  assert.deepEqual(p.list("docs"), ["deep", "node_modules", "notes.txt", "order.mmd", "order.svg", "seq.mmd"]);
+  assert.deepEqual(p.list("docs"), ["deep", "node_modules", "notes.txt", "order.mmd", "order.svg", "rel.mmd"]);
 
   assert.match(p.run(["docs"]).out, /order\.svg \(unchanged\)/);
   assert.equal(p.run(["docs", "--check"]).code, 0);
@@ -61,8 +61,8 @@ test("a broken source names its line and does not stop the others", () => {
   assert.match(r.err, /steps\.mmd:1: does not start with flowchart/);
   assert.ok(p.has("b.svg") && !p.has("a.svg") && !p.has("steps.svg"));
   assert.match(p.run(["a.mmd"], { lang: "zh_TW.UTF-8" }).err, /a\.mmd:3: 括號或引號沒有收尾/);
-  p.put("seq.mmd", "sequenceDiagram\nA->>B: hi");
-  assert.equal(p.run(["seq.mmd"]).code, 1, "a file asked for by name is not skipped");
+  p.put("rel.mmd", "erDiagram\nA ||--o{ B : has");
+  assert.equal(p.run(["rel.mmd"]).code, 1, "a file asked for by name is not skipped");
 });
 
 test("plain steps, standard input and edit links", () => {
@@ -75,7 +75,7 @@ test("plain steps, standard input and edit links", () => {
   assert.ok(ok && svg.startsWith("<svg "));
   const [, , diagram, values, source] = JSON.parse(Buffer.from(edit.split("#r/")[1], "base64url").toString());
   assert.deepEqual([diagram, values.length, source], [3, 28, FLOW]);
-  const bad = p.run(["-", "--json"], { input: "sequenceDiagram" });
+  const bad = p.run(["-", "--json"], { input: "erDiagram" });
   assert.equal(bad.code, 1);
   assert.equal(bad.json().error.code, "unsupported");
   const big = p.run(["-", "--json", "--link"], { input: `${FLOW}%% ${"x".repeat(20001)}` });

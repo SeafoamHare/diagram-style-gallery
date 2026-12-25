@@ -273,6 +273,7 @@
     dangling: "連線後面缺少節點：「{0}」",
     end: "多了一個 end",
     noend: "subgraph「{0}」缺少 end",
+    noblockend: "「{0}」沒有收尾",
     inside: "不能連到包住自己的 subgraph「{0}」",
     toobig: "圖太大（{0}），請拆成幾張",
     wish: "這裡不會自己想內容，請選一個範本來改，或請 AI 列出步驟再貼上",

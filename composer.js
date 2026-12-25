@@ -329,7 +329,7 @@
   function renderMinePanel(resetText) {
     const panel = byId("minePanel");
     panel.hidden = cState.diagram !== "mine";
-    byId("btnMineFlip").hidden = panel.hidden || cState.mine.sample;
+    byId("btnMineFlip").hidden = panel.hidden || cState.mine.sample || Boolean(cState.mine.stats && cState.mine.stats.kind === "sequence");
     if (panel.hidden) return;
     const m = cState.mine;
     byId("btnMineClear").hidden = !m.source.trim();
@@ -360,7 +360,7 @@
       return;
     }
     status.textContent = m.sample ? t("現在是範例，貼上或打字就會換成你的。") : [
-      t("{0} 個方塊 · {1} 條線", m.stats.nodes.length, m.stats.edges.length),
+      t(m.stats.kind === "sequence" ? "{0} 個角色 · {1} 則訊息" : "{0} 個方塊 · {1} 條線", m.stats.nodes.length, m.stats.edges.length),
       m.stats.others ? t("文字裡還有 {0} 張圖，這裡只畫第一張", m.stats.others) : "",
       m.stats.skipped ? t("略過 {0} 行不像步驟的文字", m.stats.skipped) : "",
       m.stats.ignored ? t("略過 {0} 行樣式設定，外觀由風格決定", m.stats.ignored) : "",

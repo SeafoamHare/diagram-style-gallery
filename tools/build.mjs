@@ -27,6 +27,7 @@ globalThis.window = globalThis;
 globalThis.I18N = { lang: "en" }; // translateDiagram() turns specimens into English
 globalThis.DIAGRAM_TEXT_EN = json("i18n/diagram-text.en.json");
 await import("../flow-layout.js");
+await import("../other-diagrams.js");
 await import("../templates.js");
 const Engine = globalThis.DiagramEngine;
 

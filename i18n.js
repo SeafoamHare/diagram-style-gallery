@@ -137,6 +137,7 @@
     "多了一個 end": "Unexpected end",
     "不能連到包住自己的 subgraph「{0}」": "a box cannot link to the subgraph it is in: “{0}”",
     "subgraph「{0}」缺少 end": "subgraph “{0}” has no end",
+    "「{0}」沒有收尾": "“{0}” is never closed",
     "圖太大（{0}），請拆成幾張": "The diagram is too large ({0}). Split it into several.",
 
     /* Export */
@@ -238,6 +239,7 @@
     "貼上 Mermaid，或直接打步驟：": "Paste Mermaid, or just type steps:",
     "現在是範例，貼上或打字就會換成你的。": "This is a sample. Paste or type to replace it.",
     "{0} 個方塊 · {1} 條線": "Boxes: {0} · Lines: {1}",
+    "{0} 個角色 · {1} 則訊息": "{0} participants · {1} messages",
     "清空": "Clear",
     "略過 {0} 行不像步驟的文字": "{0} lines left out that are not steps",
     "略過 {0} 行樣式設定，外觀由風格決定": "{0} style lines skipped; the look comes from the style",

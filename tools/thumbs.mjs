@@ -20,6 +20,7 @@ const englishOnly = process.argv.includes("--en"); // keep the existing Chinese 
 
 globalThis.window = globalThis;
 await import("../flow-layout.js");
+await import("../other-diagrams.js");
 await import("../templates.js");
 globalThis.DIAGRAM_TEXT_EN = english;
 globalThis.I18N = { lang: "en" };

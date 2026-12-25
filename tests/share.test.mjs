@@ -4,6 +4,7 @@ import { test } from "node:test";
 globalThis.window = globalThis;
 globalThis.location = new URL("https://example.test/gallery/index.html?lang=en#composer");
 await import("../flow-layout.js");
+await import("../other-diagrams.js");
 await import("../templates.js");
 await import("../draw.js");
 await import("../share.js");

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import "../flow-layout.js";
+import "../other-diagrams.js";
 
 const { parse, layout } = globalThis.FlowLayout;
 
@@ -138,7 +139,7 @@ test("a pasted chat answer is reduced to its diagram, with the right line number
   assert.deepEqual(edgeList(ok(chat("flowchart TD\nA --> B"))), ["A>B"]);
   assert.deepEqual(edgeList(ok("如下：\nflowchart LR\nA --> B")), ["A>B"]);
   assert.deepEqual(parse(chat("flowchart TD\nA[oops --> B")).error.line, 5);
-  assert.equal(parse(chat("sequenceDiagram\nA->>B: hi")).error.code, "unsupported");
+  assert.equal(parse(chat("erDiagram\nA ||--o{ B : has")).error.code, "unsupported");
 });
 
 test("no text is dropped from names with brackets, and labels keep their arrows", () => {
@@ -149,7 +150,7 @@ test("no text is dropped from names with brackets, and labels keep their arrows"
 test("errors name the line and the reason", () => {
   const fail = (src) => { const r = parse(src); assert.equal(r.ok, false, src); return [r.error.line, r.error.code]; };
   assert.deepEqual(fail(""), [1, "empty"]);
-  assert.deepEqual(fail("sequenceDiagram\nA->>B: hi"), [1, "unsupported"]);
+  assert.deepEqual(fail("erDiagram\nA ||--o{ B : has"), [1, "unsupported"]);
   assert.deepEqual(fail("graph TD\nA-->B\nA-->[oops"), [3, "syntax"]);
   assert.deepEqual(fail("graph TD\nA[no close-->B"), [2, "unclosed"]);
   assert.deepEqual(fail("graph TD\nA-->"), [2, "dangling"]);

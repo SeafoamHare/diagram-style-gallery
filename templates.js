@@ -1110,10 +1110,8 @@
   }
 
   function renderUserDiagram(r, p, { plan, title }) {
-    const { FONT } = window.FlowLayout;
     const alt = plan.alt || {};
     const sw = Number(r.strokeWeight) || 1.1;
-    const maskGlass = getGlassMaskColor(r);
     const rxSmall = Math.min(r.nodeRadius, 2);
     const pad = FRAME_PAD[r.frame] || 0;
     // Small graphs keep a sensible page around them instead of being blown up.
@@ -1124,43 +1122,33 @@
     const H = Math.ceil(top + pad * 2 + foot + Math.max(plan.height, 240 - pad * 2));
     const dx = (W - plan.width) / 2;
     const dy = top + (H - foot - top - plan.height) / 2;
-    const inGlass = (l) => plan.clusters.some((c) => l.x + l.w / 2 > c.x && l.x + l.w / 2 < c.x + c.w && l.y + l.h / 2 > c.y && l.y + l.h / 2 < c.y + c.h);
-
-    const zones = plan.clusters.map((c) => {
-      const tw = Math.min(c.w - 16, [...c.title].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e7f ? 11.6 : 7.4), 0) + 14);
-      return `${renderGlassPane(r, p, c.x, c.y, c.w, c.h)}
-        ${c.title ? `<rect x="${c.x + 8}" y="${c.y + 8}" width="${tw}" height="18" rx="${rxSmall}" fill="${maskGlass}"/>
-        <text x="${c.x + 15}" y="${c.y + 21}" fill="${r.mutedColor}" font-size="${FONT.label}" font-weight="600" font-family="${FONT_MONO}" letter-spacing="0.06em">${escapeHtml(c.title)}</text>` : ""}`;
-    }).join("");
-
     const tone = { thick: ["accent", r.accentColor, sw + 0.3], dashed: ["", r.mutedColor, Math.max(0.95, sw - 0.1)], solid: ["link", r.linkColor, sw] };
-    const endMarks = new Map(); // cross and circle ends, defined only when used
-    const connectors = plan.edges.map((e) => {
-      const [name, color, width] = tone[e.kind];
-      const mark = (end) => {
-        const id = `${p}-${end === "arrow" ? "arrow" : `end-${end}`}${name ? `-${name}` : ""}`;
-        if (end !== "arrow") {
-          endMarks.set(id, `<marker id="${id}" markerWidth="10" markerHeight="10" refX="${end === "x" ? 6 : 8}" refY="5" orient="auto-start-reverse">${end === "x"
-            ? `<path d="M2 2 8 8M8 2 2 8" fill="none" stroke="${color}" stroke-width="1.4"/>`
-            : `<circle cx="5" cy="5" r="3" fill="${r.wallColor}" stroke="${color}" stroke-width="1.2"/>`}</marker>`);
-        }
-        return `url(#${id})`;
-      };
+    const endMarks = new Map(); // cross, circle and open ends, defined only when used
+    const markOf = (kind, end) => {
+      const [name, color] = tone[kind];
+      const id = `${p}-${end === "arrow" ? "arrow" : `end-${end}`}${name ? `-${name}` : ""}`;
+      if (end !== "arrow") {
+        const draw = {
+          x: [6, `<path d="M2 2 8 8M8 2 2 8" fill="none" stroke="${color}" stroke-width="1.4"/>`],
+          o: [8, `<circle cx="5" cy="5" r="3" fill="${r.wallColor}" stroke="${color}" stroke-width="1.2"/>`],
+          open: [8.4, `<path d="M2 1.5 8.5 5 2 8.5" fill="none" stroke="${color}" stroke-width="1.3"/>`],
+        }[end];
+        endMarks.set(id, `<marker id="${id}" markerWidth="10" markerHeight="10" refX="${draw[0]}" refY="5" orient="auto-start-reverse">${draw[1]}</marker>`);
+      }
+      return `url(#${id})`;
+    };
+    const drawLink = (e) => {
+      const [, color, width] = tone[e.kind];
       return `<path d="${r.nodeStyle === "sketchy" ? handPath(e.points) : roundedPath(e.points, 8)}" fill="none" stroke="${color}" stroke-width="${+width.toFixed(2)}"` +
-        `${e.kind === "dashed" ? ' stroke-dasharray="4,3"' : ""}${e.head ? ` marker-end="${mark(e.head)}"` : ""}${e.tail ? ` marker-start="${mark(e.tail)}"` : ""}/>`;
-    }).join("\n          ");
-
-    const labels = plan.edges.filter((e) => e.label).map(({ kind, label: l }) =>
-      `<rect x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="${rxSmall}" fill="${inGlass(l) ? maskGlass : r.wallColor}"/>` +
-      `<text x="${l.x + l.w / 2}" y="${l.y + 13}" fill="${legible(tone[kind][1], inGlass(l) ? maskGlass : r.wallColor)}" font-size="${FONT.label}" font-family="${FONT_MONO}" text-anchor="middle">${escapeHtml(l.text)}</text>`
-    ).join("\n        ");
-
-    const kinds = { core: "hero", service: "primary", input: "input", ext: "ext", opt: "opt", sandbox: "sandbox", store: "store" };
-    const nodes = plan.nodes.map((n) => {
+        `${e.kind === "dashed" ? ' stroke-dasharray="4,3"' : ""}${e.head ? ` marker-end="${markOf(e.kind, e.head)}"` : ""}${e.tail ? ` marker-start="${markOf(e.kind, e.tail)}"` : ""}/>`;
+    };
+    const drawNode = (n) => {
       if (n.shape === "diamond") return renderDiamond(r, p, n.x + n.w / 2, n.y + n.h / 2, n.w / 2, n.h / 2, "", n.role === "core", n);
+      if (n.shape === "bar") return `<rect data-layer="nodes" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${rxSmall}" fill="${r.inkColor}"/>`;
       const rxOverride = n.shape === "pill" ? n.h / 2 : n.shape === "round" ? Math.max(r.nodeRadius, 8) : undefined;
-      return renderNodeBox(r, p, { ...n, kind: kinds[n.role], rxOverride });
-    }).join("");
+      return renderNodeBox(r, p, { ...n, kind: NODE_KINDS[n.role], rxOverride });
+    };
+    const body = plan.kind === "sequence" ? sequenceBody(r, p, plan, { tone, drawLink, drawNode }) : flowBody(r, p, plan, { tone, drawLink, drawNode });
 
     return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${p}-title"${alt.desc ? ` aria-describedby="${p}-desc"` : ""}>
         <title id="${p}-title">${escapeHtml(title || alt.title || "Diagram")}</title>${alt.desc ? `
@@ -1170,15 +1158,86 @@
         ${renderFrame(r, W, H, top, title)}
         ${head.svg ? `<g data-layer="heading">${head.svg}</g>` : ""}
         <g transform="translate(${dx} ${dy})">
-        ${zones}
-        <g data-layer="connectors" style="cursor:pointer">
-          ${connectors}
-        </g>
-        ${labels}
-        ${nodes}
+        ${body}
         </g>
         ${r.lightMode !== "none" ? `<g transform="scale(${+(W / 960).toFixed(4)} ${+(H / 600).toFixed(4)})">${renderLightOverlay(r, p)}</g>` : ""}
       </svg>`;
+  }
+
+  const NODE_KINDS = { core: "hero", service: "primary", input: "input", ext: "ext", opt: "opt", sandbox: "sandbox", store: "store" };
+
+  // The name of a zone on a small plate in its corner.
+  function zoneName(r, x, y, w, name) {
+    const tw = Math.min(w - 16, [...name].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e7f ? 11.6 : 7.4), 0) + 14);
+    return `<rect x="${x + 8}" y="${y + 8}" width="${tw}" height="18" rx="${Math.min(r.nodeRadius, 2)}" fill="${getGlassMaskColor(r)}"/>
+        <text x="${x + 15}" y="${y + 21}" fill="${r.mutedColor}" font-size="${window.FlowLayout.FONT.label}" font-weight="600" font-family="${FONT_MONO}" letter-spacing="0.06em">${escapeHtml(name)}</text>`;
+  }
+
+  function sequenceBody(r, p, plan, { tone, drawLink, drawNode }) {
+    const { FONT } = window.FlowLayout;
+    const glass = getGlassMaskColor(r);
+    const ink = hexToRgbStr(r.inkColor);
+    const rx = Math.min(r.nodeRadius, 2);
+    const byHand = r.nodeStyle === "sketchy";
+    const inside = (x, y) => plan.blocks.some((b) => x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h) || plan.groups.some((g) => x > g.x && x < g.x + g.w);
+    const words = (lines, x, y, fill, anchor, more = "") => lines.map((line, i) =>
+      `<text x="${x}" y="${+(y + i * 15).toFixed(1)}" fill="${fill}" font-size="${FONT.label}" font-family="${FONT_MONO}" text-anchor="${anchor}"${more}>${escapeHtml(line)}</text>`).join("");
+
+    const groups = plan.groups.map((g) => `${renderGlassPane(r, p, g.x, g.y, g.w, g.h)}${g.title ? zoneName(r, g.x, g.y, g.w, g.title) : ""}`).join("");
+    const lifelines = plan.lifelines.map((l) => `<path d="M${l.x} ${l.y1}V${l.y2}" stroke="rgba(${ink},0.34)" stroke-width="1" stroke-dasharray="3,3"/>`
+      + (l.cut ? `<path d="M${l.x - 6} ${l.y2 - 6}l12 12m0-12l-12 12" stroke="${r.inkColor}" stroke-width="1.4"/>` : "")).join("");
+    const blocks = plan.blocks.map((b) => {
+      const pane = renderGlassPane(r, p, b.x, b.y, b.w, b.h);
+      if (b.kind === "rect") return pane;
+      const plate = (x, y, text) => (text ? `<rect x="${x - 4}" y="${y - 12}" width="${+(window.FlowLayout.kit.textWidth(text, FONT.label, 0.6) + 8).toFixed(1)}" height="16" fill="${glass}"/>${words([text], x, y, r.inkColor, "start", ' font-weight="500"')}` : "");
+      return `${pane}<rect x="${b.x}" y="${b.y}" width="${+b.tab.toFixed(1)}" height="18" rx="${rx}" fill="${r.nodeSurface}" stroke="rgba(${ink},0.45)" stroke-width="1"/>
+        <text x="${+(b.x + b.tab / 2).toFixed(1)}" y="${b.y + 12.5}" fill="${r.mutedColor}" font-size="9" font-weight="600" font-family="${FONT_MONO}" text-anchor="middle" letter-spacing="0.1em">${b.kind.toUpperCase()}</text>
+        ${plate(+(b.x + b.tab + 10).toFixed(1), b.y + 13, b.label)}
+        ${b.parts.map((q) => `<path d="M${b.x + 6} ${q.y}H${+(b.x + b.w - 6).toFixed(1)}" stroke="rgba(${ink},0.34)" stroke-width="1" stroke-dasharray="5,4"/>${plate(b.x + 14, q.y + 16, q.label)}`).join("")}`;
+    }).join("\n        ");
+    const barFill = blendHex(r.nodeSecondary, r.wallColor, 0.28);
+    const bars = plan.bars.map((b) => `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${rx}" fill="${barFill}" stroke="${r.mutedColor}" stroke-width="0.9"/>`).join("");
+    const labels = plan.messages.filter((m) => m.label).map(({ kind, lines, label: l }) => {
+      const under = inside(l.x + l.w / 2, l.y + l.h / 2) ? glass : r.wallColor;
+      return `<rect x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="${rx}" fill="${under}"/>${words(lines, +(l.start ? l.x + 4 : l.x + l.w / 2).toFixed(1), l.y + 11.5, legible(tone[kind][1], under), l.start ? "start" : "middle")}`;
+    }).join("\n        ");
+    const paper = isDarkHex(r.wallColor) ? blendHex(r.nodeSurface, r.accentColor, 0.18) : blendHex(r.nodeSurface, r.accentColor, 0.1);
+    const notes = plan.notes.map((n) => {
+      const face = `<path d="M${n.x} ${n.y}h${+(n.w - 10).toFixed(1)}l10 10v${n.h - 10}h${-n.w}z" fill="${paper}"`;
+      const edge = byHand
+        ? `${face}/><path d="${handLine([[n.x, n.y], [n.x + n.w - 10, n.y], [n.x + n.w, n.y + 10], [n.x + n.w, n.y + n.h], [n.x, n.y + n.h]], true, n.x + n.y)}" fill="none" stroke="${r.mutedColor}" stroke-width="1"/>`
+        : `${face} stroke="${r.mutedColor}" stroke-width="0.9"/>`;
+      return `${edge}<path d="M${+(n.x + n.w - 10).toFixed(1)} ${n.y}v10h10" fill="none" stroke="${r.mutedColor}" stroke-width="0.9"/>${words(n.lines, +(n.x + n.w / 2).toFixed(1), n.y + 18, legible(r.inkColor, paper), "middle")}`;
+    }).join("");
+    return `${groups}
+        ${blocks}
+        ${lifelines}
+        ${bars}
+        ${labels}
+        <g data-layer="connectors" style="cursor:pointer">
+          ${plan.messages.map(drawLink).join("\n          ")}
+        </g>
+        ${notes}
+        ${plan.nodes.map(drawNode).join("")}
+        ${plan.foot.map(({ id, ...n }) => drawNode(n)).join("")}`;
+  }
+
+  function flowBody(r, p, plan, { tone, drawLink, drawNode }) {
+    const { FONT } = window.FlowLayout;
+    const maskGlass = getGlassMaskColor(r);
+    const inGlass = (l) => plan.clusters.some((c) => l.x + l.w / 2 > c.x && l.x + l.w / 2 < c.x + c.w && l.y + l.h / 2 > c.y && l.y + l.h / 2 < c.y + c.h);
+
+    const zones = plan.clusters.map((c) => `${renderGlassPane(r, p, c.x, c.y, c.w, c.h)}${c.title ? zoneName(r, c.x, c.y, c.w, c.title) : ""}`).join("");
+    const labels = plan.edges.filter((e) => e.label).map(({ kind, label: l }) =>
+      `<rect x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="${Math.min(r.nodeRadius, 2)}" fill="${inGlass(l) ? maskGlass : r.wallColor}"/>` +
+      `<text x="${l.x + l.w / 2}" y="${l.y + 13}" fill="${legible(tone[kind][1], inGlass(l) ? maskGlass : r.wallColor)}" font-size="${FONT.label}" font-family="${FONT_MONO}" text-anchor="middle">${escapeHtml(l.text)}</text>`
+    ).join("\n        ");
+    return `${zones}
+        <g data-layer="connectors" style="cursor:pointer">
+          ${plan.edges.map(drawLink).join("\n          ")}
+        </g>
+        ${labels}
+        ${plan.nodes.map(drawNode).join("")}`;
   }
 
   /* ---- Sample diagrams are authored in Chinese; swap whole text nodes for English ---- */

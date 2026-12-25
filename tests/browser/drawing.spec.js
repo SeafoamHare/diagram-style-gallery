@@ -67,8 +67,27 @@ test.describe("text becomes a picture", () => {
 
   test("other kinds of diagram are handed to an AI", async ({ page }) => {
     await page.goto("/#composer");
-    await source(page).fill("sequenceDiagram\n A->>B: hi");
-    expect(await copiedBy(page, () => page.click("#btnMineAsk"))).toContain("A->>B: hi");
+    await source(page).fill("erDiagram\n A ||--o{ B : has");
+    expect(await copiedBy(page, () => page.click("#btnMineAsk"))).toContain("A ||--o{ B : has");
+    await source(page).fill("幫我畫一張請假流程圖");
+    const ask = await copiedBy(page, () => page.click("#btnMineAsk"));
+    expect(ask).toContain("步驟A -> 步驟B");
+    expect(ask).toContain("幫我畫一張請假流程圖");
+  });
+
+  test("sequence and state diagrams are drawn too", async ({ page }) => {
+    await page.goto("/#composer");
+    await source(page).fill("sequenceDiagram\n actor 顧客\n 顧客->>+店家: 下單\n 店家-->>-顧客: 出貨");
+    await expect(boxes(page)).toHaveCount(2);
+    await expect(status(page)).toHaveText("2 個角色 · 2 則訊息");
+    await expect(page.locator("#btnMineFlip")).toBeHidden();
+    await boxes(page).filter({ hasText: "店家" }).click();
+    await expect(picture(page)).toContainText("出貨");
+    await source(page).fill("stateDiagram-v2\n [*] --> 待付款\n 待付款 --> 已付款 : 收到款項");
+    await expect(boxes(page)).toHaveCount(3);
+    expect(await runsDown(page)).toBe(true);
+    await page.click("#btnMineFlip");
+    expect(await runsDown(page)).toBe(false);
   });
 
   test("hostile text stays text, also in the exported page", async ({ page }) => {
