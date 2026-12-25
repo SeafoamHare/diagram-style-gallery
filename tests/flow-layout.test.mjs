@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import "../flow-layout.js";
 import "../other-diagrams.js";
+import "../samples.js";
 
 const { parse, layout } = globalThis.FlowLayout;
 
@@ -302,6 +303,28 @@ test("every common way of numbering steps", () => {
   }
   assert.equal(story("9:00 開會\n10:30 訪客"), "9:00 開會 --> 10:30 訪客");
   assert.equal(story("升級到 2.0\n營收 1,000 元"), "升級到 2.0 --> 營收 1,000 元");
+});
+
+test("a step's name and its explanation, in Chinese and in longer English words", () => {
+  const boxes = (src) => ok(src).nodes.map((n) => n.lines.join("/"));
+  for (const id of ["onboarding", "research"]) {
+    const { zh, en } = globalThis.FLOW_SAMPLES.find((x) => x.id === id);
+    for (const { text } of [zh, en]) {
+      assert.deepEqual(boxes(text), text.split("\n").slice(1).map((l) => l.replace(/^\d+\. /, "").replace(/[:：]\s*/, "/")), id);
+    }
+  }
+  assert.deepEqual(boxes("- Prepare the laptop and accounts：IT\n- Meet the team：manager"), ["Prepare the laptop and accounts/IT", "Meet the team/manager"]);
+  assert.deepEqual(boxes("1. Pay: card\n2. Collect the goods: bring your ID\n3. Done"), ["Pay/card", "Collect the goods/bring your ID", "Done"], "most steps are enough");
+
+  // A sentence that happens to contain a colon stays whole.
+  const whole = (...steps) => assert.deepEqual(boxes(steps.map((s, i) => `${i + 1}. ${s}`).join("\n")), steps);
+  whole("Open the parcel", "Check these three things: size, colour and label", "Ship it");
+  whole("Unpack", "Look for two problems: dents and scratches");
+  whole("訂閱電子報", "Newsletter sign-up page: 填寫信箱");
+  const among = (sentence) => boxes(`1. Send the offer: HR\n2. ${sentence}\n3. Sign the contract: HR`)[1];
+  for (const s of ["Ask the new colleague for one of these: passport or licence", "Check the staff list: is the name there?", "Open the form at https://example.com"]) assert.equal(among(s), s);
+  // Boxes are told apart by their names, so two steps of one name would become one.
+  whole("Email the customer: ask for photos", "Study the photos closely: support", "Email the customer: send the refund");
 });
 
 test("if and otherwise become a decision with two labelled ways", () => {

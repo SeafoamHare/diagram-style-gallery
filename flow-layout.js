@@ -396,6 +396,11 @@
     return label && !STEP_ARROW.test(label) ? { label: label.trim(), text: to.trim().replace(/[。；;]$/, "") } : null;
   };
 
+  // "1. Pay: enter your card" is a step with a short explanation. 32 letters are as wide as 16 Chinese characters.
+  const NAME = /^(.{1,16}?)\s*[:：](?!\d)\s*(.{2,40})$/;
+  const LONG_NAME = /^(.{1,32}?)\s*[:：](?!\d|\/\/)\s*(.{1,39}[^?？])$/; // a question stays whole, it is a decision
+  const FULL_WIDTH = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7a3]/;
+
   // Sorts lines into the title, the steps, details that belong to a step, and small talk.
   function pickSteps(statements) {
     let title = "";
@@ -447,13 +452,19 @@
       else skipped++;
     }
 
+    // Latin names may be longer if most steps are written as "name: detail". A lone colon belongs to a sentence,
+    // and two steps of the same name would become one box.
+    const steps = rows.filter((r) => isStep(r) && !r.free);
+    const long = steps.map((r) => (r.text.match(LONG_NAME) || [])[1]);
+    const longNames = long.filter(Boolean).length * 2 > steps.length && !steps.some((r) => FULL_WIDTH.test(r.text))
+      && new Set(long.map((name, k) => name || steps[k].text)).size === steps.length;
+
     const items = [];
     if (marked) {
       for (const r of rows) {
         const last = items[items.length - 1];
         if (isStep(r)) {
-          // "1. Pay: enter your card" is a step with a short explanation.
-          const [, name, detail] = (!r.free && r.text.match(/^(.{1,16}?)\s*[:：](?!\d)\s*(.{2,40})$/)) || [];
+          const [, name, detail] = (!r.free && (r.text.match(NAME) || (longNames && r.text.match(LONG_NAME)))) || [];
           items.push({ ...r, listed: r.kind === marked, ...(name ? { text: name, sub: detail } : { text: r.text.replace(/[:：]$/, "") }), under: [] });
         } else if (last && r.kind !== "heading" && (r.kind === "bullet" || r.kind === "number" || r.indent > depth || under.has(r))) last.under.push(r);
         else skipped++;
