@@ -14,7 +14,7 @@ test.describe("text becomes a picture", () => {
     await expect(page).toHaveURL(/#composer$/);
     await expect(picture(page)).toContainText("下單");
     await expect(boxes(page)).toHaveCount(4);
-    await expect(page.locator("#composerStage .comp-h1")).toHaveCount(0); // no title nobody asked for
+    await expect(page.locator("#composerStage [data-layer=heading]")).toHaveCount(0); // no title nobody asked for
     const png = await downloadedBy(page, () => page.click("#btnCompPng"));
     expect(png.name).toBe("下單.png");
     expect(png.bytes.subarray(1, 4).toString()).toBe("PNG");
@@ -67,8 +67,28 @@ test.describe("text becomes a picture", () => {
 
   test("other kinds of diagram are handed to an AI", async ({ page }) => {
     await page.goto("/#composer");
-    await source(page).fill("sequenceDiagram\n A->>B: hi");
-    expect(await copiedBy(page, () => page.click("#btnMineAsk"))).toContain("A->>B: hi");
+    await source(page).fill("erDiagram\n A ||--o{ B : has");
+    expect(await copiedBy(page, () => page.click("#btnMineAsk"))).toContain("A ||--o{ B : has");
+    await source(page).fill("幫我畫一張請假流程圖");
+    await expect(page.locator("#btnMineAsk")).toHaveText("請 AI 整理成步驟"); // the button changes a moment after typing stops
+    const ask = await copiedBy(page, () => page.click("#btnMineAsk"));
+    expect(ask).toContain("步驟A -> 步驟B");
+    expect(ask).toContain("幫我畫一張請假流程圖");
+  });
+
+  test("sequence and state diagrams are drawn too", async ({ page }) => {
+    await page.goto("/#composer");
+    await source(page).fill("sequenceDiagram\n actor 顧客\n 顧客->>+店家: 下單\n 店家-->>-顧客: 出貨");
+    await expect(boxes(page)).toHaveCount(2);
+    await expect(status(page)).toHaveText("2 個角色 · 2 則訊息");
+    await expect(page.locator("#btnMineFlip")).toBeHidden();
+    await boxes(page).filter({ hasText: "店家" }).click();
+    await expect(picture(page)).toContainText("出貨");
+    await source(page).fill("stateDiagram-v2\n [*] --> 待付款\n 待付款 --> 已付款 : 收到款項");
+    await expect(boxes(page)).toHaveCount(3);
+    expect(await runsDown(page)).toBe(true);
+    await page.click("#btnMineFlip");
+    expect(await runsDown(page)).toBe(false);
   });
 
   test("hostile text stays text, also in the exported page", async ({ page }) => {
@@ -87,7 +107,9 @@ test.describe("text becomes a picture", () => {
   test("it all works from a file on disk", async ({ page }) => {
     await page.goto(pathToFileURL(join(__dirname, "../../index.html")).href);
     await page.locator(".stage-link").first().click();
-    await expect(page.locator("#inspectorStageWrap iframe")).toHaveCount(1);
+    await expect(page.locator("#inspectorStageWrap svg")).toBeVisible();
+    await page.click('[data-insp-diag="architecture"]');
+    await expect(page.frameLocator("#inspectorStageWrap iframe").locator("svg").first()).toBeVisible();
     await page.click("#btnInspShare");
     await expect(page.locator("#toast")).toContainText("已複製");
     await page.keyboard.press("Escape");
@@ -97,6 +119,26 @@ test.describe("text becomes a picture", () => {
 });
 
 test.describe("an older diagram is never lost", () => {
+  test("typing over a whole diagram keeps it in the list, by name", async ({ page }) => {
+    await page.goto("/#composer");
+    await source(page).fill("請款：\n填單 -> 主管簽核\n主管簽核 -> 會計付款");
+    await expect(boxes(page)).toHaveCount(3);
+    await source(page).press("ControlOrMeta+a");
+    await source(page).pressSequentially("甲 -> 乙");
+    await expect(boxes(page)).toHaveCount(2);
+    const list = page.locator("#mineSample");
+    await expect(list.locator("optgroup").first().locator("option")).toHaveText(["請款", "（刪除全部舊圖）"]);
+    await list.selectOption({ label: "請款" });
+    await expect(source(page)).toHaveValue(/會計付款/);
+    await expect(list.locator("optgroup").first().locator("option").first()).toHaveText("甲");
+    page.once("dialog", (d) => d.accept());
+    await list.selectOption("forget");
+    await expect(page.locator("#btnMineRestore")).toBeHidden();
+    await expect(source(page)).toHaveValue(/會計付款/);
+    await page.reload();
+    await expect(source(page)).toHaveValue(/會計付款/);
+  });
+
   test("pasting a whole diagram replaces the old one, which stays a click away", async ({ page }) => {
     await page.goto("/#composer");
     await source(page).fill("甲\n乙\n丙");
@@ -147,7 +189,7 @@ test.describe("an older diagram is never lost", () => {
 
   test("a title written in the text follows the text", async ({ page }) => {
     await page.goto("/#composer");
-    const heading = page.locator("#composerStage .comp-h1");
+    const heading = page.locator("#composerStage [data-layer=heading]");
     await source(page).fill("---\ntitle: 第一\n---\nflowchart LR\n a-->b");
     await expect(heading).toHaveText("第一");
     await page.reload();
@@ -177,6 +219,28 @@ test.describe("style, colour and highlight", () => {
     await expect.poll(() => markup(page)).toContain("#0a7d5a");
     await page.click('#mainColor [data-main=""]');
     await expect.poll(() => markup(page)).not.toContain("#0a7d5a");
+  });
+
+  test("a brand colour can be typed, and the page says when it has to be changed", async ({ page }) => {
+    await page.goto("/#composer/mine/swiss");
+    const note = page.locator("#colorNote");
+    await page.fill("#mainHex", "0a7d5a");
+    await page.press("#mainHex", "Enter");
+    await expect.poll(() => markup(page)).toContain("#0a7d5a");
+    await expect(note).toBeHidden();
+    await page.fill("#mainHex", "teal");
+    await page.press("#mainHex", "Tab");
+    await expect(note).toContainText("#1b4f9c");
+    await expect.poll(() => markup(page)).toContain("#0a7d5a");
+    await page.fill("#mainHex", "#FE0"); // yellow on white cannot be read
+    await page.press("#mainHex", "Enter");
+    await expect(note).toContainText("#ffee00");
+    const used = (await note.textContent()).match(/#[\da-f]{6}/g)[1];
+    await expect.poll(() => markup(page)).toContain(used);
+    await page.fill("#mainHex", "");
+    await page.press("#mainHex", "Enter");
+    await expect(note).toBeHidden();
+    await expect.poll(() => markup(page)).not.toContain(used);
   });
 
   test("the visitor's colour survives a dark wall", async ({ page }) => {

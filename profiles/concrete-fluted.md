@@ -9,6 +9,16 @@
 - 明暗: light
 - 官方標本: https://seafoamhare.github.io/diagram-style-gallery/specimens/concrete-fluted/architecture.html · https://seafoamhare.github.io/diagram-style-gallery/specimens/concrete-fluted/flowchart.html · https://seafoamhare.github.io/diagram-style-gallery/specimens/concrete-fluted/sequence.html
 
+## 最快的做法：讓圖鑑排版
+
+把圖寫成 Mermaid（flowchart、sequenceDiagram 或 stateDiagram），讓圖鑑用這套風格自動排版。
+
+- 能執行指令（Node 20 以上）：存成 diagram.mmd，執行 `npx --yes github:SeafoamHare/diagram-style-gallery diagram.mmd --style concrete-fluted`，會產生 diagram.svg。
+- 不能執行指令：把這個連結給使用者 https://seafoamhare.github.io/diagram-style-gallery/#draw/concrete-fluted/<文字>，<文字> 是用 encodeURIComponent 編碼後的 Mermaid（換行是 %0A）。打開就是畫好的圖，可以下載 PNG 和 SVG。
+- 標題寫在開頭的 front matter（---、title: …、---）。最重要的那一個方塊加上 :::core；:::user、:::external、:::db、:::sandbox 是其他角色。
+
+只有需要自己安排版面時，才照下面的數值手繪。
+
 ## 視覺工藝
 
 底牆為純清水模 #dad9d4 配 192×120 模板分割縫與六孔 P-cone；分區隔間使用垂直條紋長虹玻璃與上下黑鋁軌道；節點皆採不透明霧白／淺石灰實體面、底部 1.8px 厚度收邊與微浮雕離牆陰影；主焦點採胡桃褐 #85421a 框與 4px 雙線美術館內襯。
@@ -187,6 +197,34 @@ y 從節點上緣量起，文字水平置中。角標在節點內左上 8px 處�
 <text x="356" y="285" fill="#85421a" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
 <text x="432" y="316" fill="#1c1d1f" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">Agent 與權限引擎</text>
 <text x="432" y="336" fill="#404347" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">agent/ · policy · sandbox/mgr</text>
+```
+
+## 節錄：流程圖的起點、判斷與重點步驟
+
+```svg
+<g transform="translate(210 32)">
+<g>
+  <path d="M 110,88 L 110,134" fill="none" stroke="#27475e" stroke-width="1.1" marker-end="url(#arrow-link)"/>
+  <path d="M 110,206 L 110,272" fill="none" stroke="#27475e" stroke-width="1.1" marker-end="url(#arrow-link)"/>
+</g>
+<rect x="94.1" y="233" width="31.79" height="18" rx="0" fill="#dad9d4"/><text x="110" y="246" fill="#27475e" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">yes</text>
+<g>
+  <rect x="44" y="36" width="132" height="52" rx="26" fill="#dad9d4"/>
+  <rect x="44" y="36" width="132" height="52" rx="26" fill="#f1f0eb" stroke="#404347" stroke-width="1.05"/>
+  <text x="110" y="66" fill="#1c1d1f" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Start</text>
+</g>
+<g>
+  <polygon points="110,134 184,170 110,206 36,170" fill="#dad9d4"/>
+  <polygon points="110,134 184,170 110,206 36,170" fill="#faf9f5" stroke="#1c1d1f" stroke-width="1.1"/>
+  <text x="110" y="174" fill="#1c1d1f" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">In stock?</text>
+</g>
+<g>
+  <rect x="44" y="272" width="132" height="52" rx="0" fill="#dad9d4"/>
+  <rect x="44" y="272" width="132" height="52" rx="0" fill="#faf4ea" stroke="#85421a" stroke-width="1.3"/>
+  <line x1="48" y1="276" x2="172" y2="276" stroke="rgba(133,66,26,0.28)" stroke-width="0.7"/><line x1="48" y1="320" x2="172" y2="320" stroke="rgba(133,66,26,0.28)" stroke-width="0.7"/><line x1="48" y1="276" x2="48" y2="320" stroke="rgba(133,66,26,0.28)" stroke-width="0.7"/><line x1="172" y1="276" x2="172" y2="320" stroke="rgba(133,66,26,0.28)" stroke-width="0.7"/><line x1="45" y1="322.8" x2="175" y2="322.8" stroke="#85421a" stroke-width="2"/>
+  <text x="110" y="302" fill="#1c1d1f" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Ship it</text>
+</g>
+</g>
 ```
 
 ## 圖例

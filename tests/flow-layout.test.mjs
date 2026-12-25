@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import "../flow-layout.js";
+import "../other-diagrams.js";
 
 const { parse, layout } = globalThis.FlowLayout;
 
@@ -138,7 +139,7 @@ test("a pasted chat answer is reduced to its diagram, with the right line number
   assert.deepEqual(edgeList(ok(chat("flowchart TD\nA --> B"))), ["A>B"]);
   assert.deepEqual(edgeList(ok("如下：\nflowchart LR\nA --> B")), ["A>B"]);
   assert.deepEqual(parse(chat("flowchart TD\nA[oops --> B")).error.line, 5);
-  assert.equal(parse(chat("sequenceDiagram\nA->>B: hi")).error.code, "unsupported");
+  assert.equal(parse(chat("erDiagram\nA ||--o{ B : has")).error.code, "unsupported");
 });
 
 test("no text is dropped from names with brackets, and labels keep their arrows", () => {
@@ -149,7 +150,7 @@ test("no text is dropped from names with brackets, and labels keep their arrows"
 test("errors name the line and the reason", () => {
   const fail = (src) => { const r = parse(src); assert.equal(r.ok, false, src); return [r.error.line, r.error.code]; };
   assert.deepEqual(fail(""), [1, "empty"]);
-  assert.deepEqual(fail("sequenceDiagram\nA->>B: hi"), [1, "unsupported"]);
+  assert.deepEqual(fail("erDiagram\nA ||--o{ B : has"), [1, "unsupported"]);
   assert.deepEqual(fail("graph TD\nA-->B\nA-->[oops"), [3, "syntax"]);
   assert.deepEqual(fail("graph TD\nA[no close-->B"), [2, "unclosed"]);
   assert.deepEqual(fail("graph TD\nA-->"), [2, "dangling"]);
@@ -403,4 +404,47 @@ test("unrelated parts keep the order they were written in and sit close together
   const [now, next] = L.clusters;
   assert.equal(now.title, "Today");
   assert.ok(next.y > now.y + now.h && next.y - now.y - now.h < 60);
+});
+
+test("steps pasted the way people and chat assistants write them keep their meaning", () => {
+  // From letting people who do not code try the site: each of these used to draw something wrong without a word.
+  const cases = {
+    "收到訂單\n↓\n確認庫存\n⬇️\n出貨": "收到訂單 --> 確認庫存, 確認庫存 --> 出貨",
+    "Tokenizer\n   ↓\nSoftmax\n   ↓\nNext token": "Tokenizer --> Softmax, Softmax --> Next token",
+    "有庫存？\n↓ 是\n出貨": "有庫存？ -是-> 出貨",
+    "[User]\n  |\n  v\n[Server]": "User --> Server",
+    "┌───────┐\n│ User  │\n└───┬───┘\n    ▼\n┌───────┐\n│ API   │\n│ :443  │\n└───────┘": "User --> API/:443",
+    "在 7 天內？\n├─ 是 → 檢查商品\n└─ 否 → 拒絕退貨\n  ↓\n結束": "在 7 天內？ -是-> 檢查商品, 在 7 天內？ -否-> 拒絕退貨, 檢查商品 --> 結束",
+    "1.\t接獲客訴\n2.\t建立案件": "接獲客訴 --> 建立案件",
+    "•\t收到訂單\n•\t出貨": "收到訂單 --> 出貨",
+    "1. 是否在 7 天內？\n   是 → 進入步驟 2\n   否 → 拒絕退款\n2. 檢查商品": "是否在 7 天內？ -否-> 拒絕退款, 是否在 7 天內？ -是-> 檢查商品",
+    "1. In stock?\n   - Yes: go to step 2\n   - No: refuse\n2. Ship it": "In stock? -No-> refuse, In stock? -Yes-> Ship it",
+    "有沒有超過七天？\n有：拒絕退貨\n沒有：檢查商品\n退款": "有沒有超過七天？ -有-> 拒絕退貨, 有沒有超過七天？ -沒有-> 檢查商品, 檢查商品 --> 退款",
+    "有貨？ -> 有 -> 出貨\n有貨？ -> 沒有 -> 退款": "有貨？ -有-> 出貨, 有貨？ -沒有-> 退款",
+    "如果未滿7天就可以退，否則不能退\n收回商品": "未滿7天？ -是-> 可以退, 未滿7天？ -否-> 不能退, 可以退 --> 收回商品",
+    "1. 申請\n2. 如果超過7天，不受理\n3. 退款": "申請 --> 超過7天？, 超過7天？ -是-> 不受理, 超過7天？ -否-> 退款",
+    "如果有瑕疵，全額退款；如果沒有瑕疵，收手續費\n結案": "有瑕疵？ -是-> 全額退款, 有瑕疵？ -否-> 收手續費, 全額退款 --> 結案, 收手續費 --> 結案",
+    "主管簽核 → 若核准則登錄，若不核准則退回": "主管簽核 --> 核准？, 核准？ -是-> 登錄, 核准？ -否-> 退回",
+    "填寫姓名、電話、地址\n送出": "填寫姓名、電話、地址 --> 送出",
+    "報名>繳費>上課": "報名 --> 繳費, 繳費 --> 上課",
+    "1.填表2.簽核3.完成": "填表 --> 簽核, 簽核 --> 完成",
+    "階段\t事項\n報到前\t寄通知\n報到前\t備電腦\n當天\t簽約": "寄通知/報到前 --> 備電腦/報到前, 備電腦/報到前 --> 簽約/當天",
+    "1. 收件\n2. 歸檔\n\n如果你需要，我也可以幫你做成表格喔！": "收件 --> 歸檔",
+    "Final artwork -> Print & ship": "Final artwork --> Print & ship",
+    "Terms & conditions -> Sign": "Terms & conditions --> Sign",
+    "金額>1000 -> 主管簽核": "金額>1000 --> 主管簽核",
+    "校長\n 教務處\n  教學組\n 學務處": "校長 --> 教務處, 校長 --> 學務處, 教務處 --> 教學組",
+  };
+  for (const [src, expected] of Object.entries(cases)) assert.equal(story(src), expected, src);
+  for (const src of ["水循環：\n蒸發 -> 降雨", "水循環\n1. 蒸發\n2. 降雨", "水循環\n蒸發 → 降雨"]) assert.equal(ok(src).title, "水循環", src);
+  assert.deepEqual(edgeList(ok("A --> B & C")), ["A>B", "A>C"]);
+});
+
+test("what cannot be read is refused instead of drawn wrong", () => {
+  const code = (src) => { const r = parse(src); assert.equal(r.ok, false, src); return r.error.code; };
+  assert.equal(code("┌───┐   ┌───┐\n│ A │──▶│ B │\n└───┘   └───┘"), "boxart");
+  assert.equal(code('<svg viewBox="0 0 1 1"><rect/></svg>'), "picture");
+  assert.equal(code("幫我畫一個請假流程圖"), "wish");
+  assert.equal(code("flowchart TD\nA[Start --> B[End]\nB --> C"), "unclosed");
+  assert.equal(ok("# Doc\n```mermaid\ngraph TD\nA-->B\n```\n```mermaid\ngraph TD\nC-->D\n```").others, 1);
 });

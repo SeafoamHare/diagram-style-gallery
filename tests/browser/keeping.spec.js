@@ -73,7 +73,7 @@ test("opening someone's link leaves the visitor's own work alone", async ({ page
   const withDiagram = await linkFrom(sender);
 
   await open(page, styleOnly);
-  await expect(page.locator("#toast")).toContainText("已開啟分享的配方");
+  await expect(page.locator("#toast")).toContainText("已套用連結裡的風格");
   await expect(source(page)).toHaveValue("我 -> 自己");
   await open(page, withDiagram);
   await expect(picture(page)).toContainText("的圖");
@@ -81,6 +81,29 @@ test("opening someone's link leaves the visitor's own work alone", async ({ page
   expect(await stored(page, MINE)).toContain("自己");
   await page.click("#btnMineRestore");
   await expect(source(page)).toHaveValue("我 -> 自己");
+});
+
+test("a link written by hand or by an AI opens the finished picture", async ({ page }) => {
+  await open(page, "/#composer");
+  await source(page).fill("我的 -> 圖");
+  await page.click('[data-pick="matcha"]');
+  const text = "---\ntitle: 付款 / 退款\n---\nflowchart TD\n  a([下單]) --> b[付款<br/>POST /pay]:::core";
+  await open(page, `/#draw/mondrian/${encodeURIComponent(text).replace(/%2F/g, "/")}`);
+  await expect(picture(page)).toContainText("POST /pay");
+  await expect(source(page)).toHaveValue(text);
+  await expect(styleInUse(page)).toHaveAttribute("data-pick", "mondrian");
+  await expect(page).toHaveURL(/#draw\/mondrian/); // reloading or copying the address shows the same
+  await source(page).fill(`${text}\n  b --> c[寄信]`);
+  await expect(page).toHaveURL(/#composer$/);
+  await page.click("#btnMineRestore");
+  await expect(source(page)).toHaveValue("我的 -> 圖");
+
+  await open(page, "/#draw/no-such-style/A%20-%3E%20B"); // still useful with a style name that was made up
+  await expect(boxes(page)).toHaveCount(2);
+  await expect(page.locator("#toast")).toContainText("找不到");
+  await open(page, "/#draw/crt/100%");
+  await expect(page.locator("#toast")).toContainText("無法讀取");
+  await expect(page).toHaveURL(/#composer$/);
 });
 
 test("a broken link says so", async ({ page }) => {

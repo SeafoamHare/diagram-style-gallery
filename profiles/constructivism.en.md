@@ -9,6 +9,16 @@ When drawing from this spec, keep the user's content and apply only the look des
 - Tone: light
 - Specimens: https://seafoamhare.github.io/diagram-style-gallery/specimens/constructivism/architecture.html · https://seafoamhare.github.io/diagram-style-gallery/specimens/constructivism/flowchart.html · https://seafoamhare.github.io/diagram-style-gallery/specimens/constructivism/sequence.html
 
+## Fastest way: let the gallery draw it
+
+Write the diagram as Mermaid (flowchart, sequenceDiagram or stateDiagram) and let the gallery lay it out in this style.
+
+- If you can run commands (Node 20 or later): save it as diagram.mmd and run `npx --yes github:SeafoamHare/diagram-style-gallery diagram.mmd --style constructivism`. It writes diagram.svg.
+- If you cannot: give your user the link https://seafoamhare.github.io/diagram-style-gallery/#draw/constructivism/<text>, where <text> is the Mermaid text percent-encoded as encodeURIComponent does (line breaks are %0A). It opens the finished picture with PNG and SVG downloads.
+- Put a title in front matter (---, title: …, ---). Mark the one box that matters with :::core; :::user, :::external, :::db and :::sandbox set the other roles.
+
+Draw by hand from the numbers below only when the diagram needs a layout of its own.
+
 ## Craft
 
 Aged poster paper #efe5cf, a black top banner with a red edge, geometric triangles cutting the four corners; core and gateway are solid constructivist red #b21b16 and charcoal #141414 with reversed text.
@@ -161,6 +171,33 @@ A zone is larger than its content: 12px left and right, 40px above (including th
 <text x="356" y="285" fill="#f7f1e1" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
 <text x="432" y="316" fill="#f7f1e1" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">Agent &amp; Policy Engine</text>
 <text x="432" y="336" fill="#efe5cf" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">agent/ · policy · sandbox/mgr</text>
+```
+
+## Excerpt: start, decision and highlighted step of a flowchart
+
+```svg
+<g transform="translate(210 69)">
+<g>
+  <path d="M 110,88 L 110,134" fill="none" stroke="#141414" stroke-width="2" marker-end="url(#arrow-link)"/>
+  <path d="M 110,206 L 110,272" fill="none" stroke="#141414" stroke-width="2" marker-end="url(#arrow-link)"/>
+</g>
+<rect x="94.1" y="233" width="31.79" height="18" rx="0" fill="#efe5cf"/><text x="110" y="246" fill="#141414" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">yes</text>
+<g>
+  <rect x="44" y="36" width="132" height="52" rx="26" fill="#efe5cf"/>
+  <rect x="44" y="36" width="132" height="52" rx="26" fill="#141414" stroke="#141414" stroke-width="1.5"/>
+  <text x="110" y="66" fill="#f9f8f4" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Start</text>
+</g>
+<g>
+  <polygon points="110,134 184,170 110,206 36,170" fill="#efe5cf"/>
+  <polygon points="110,134 184,170 110,206 36,170" fill="#b21b16" stroke="#141414" stroke-width="2"/>
+  <text x="110" y="174" fill="#f9f8f4" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">In stock?</text>
+</g>
+<g>
+  <rect x="44" y="272" width="132" height="52" rx="0" fill="#efe5cf"/>
+  <rect x="44" y="272" width="132" height="52" rx="0" fill="#b21b16" stroke="#141414" stroke-width="1.75"/>
+  <text x="110" y="302" fill="#f9f8f4" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Ship it</text>
+</g>
+</g>
 ```
 
 ## Legend

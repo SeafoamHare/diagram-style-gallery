@@ -85,7 +85,7 @@
 
   // Fully saturated faces: the role's own colour with reversed text. Null means a normal material face.
   function solidFace(r, kind) {
-    if (r.nodeStyle === "solid-hero") return kind === "hero" ? r.accentColor : null;
+    if (r.nodeStyle === "solid-hero") return { hero: r.accentColor, input: r.inkColor }[kind] || null;
     if (r.nodeStyle === "color-block") return { hero: r.accentColor, input: r.linkColor, sandbox: r.trimColor }[kind] || null;
     return null;
   }
@@ -280,10 +280,9 @@
     }
     if (r.nodeStyle === "sketchy") {
       defs.push(`
-          <filter id="${p}-sketch" x="-4%" y="-4%" width="108%" height="108%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/>
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
-          </filter>`);
+          <pattern id="${p}-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-48)">
+            <line x1="0" y1="3.5" x2="7" y2="3.5" stroke="${r.accentColor}" stroke-width="1.1" stroke-opacity="0.3"/>
+          </pattern>`);
     }
 
     // 4) Glass Patterns & Gradients
@@ -403,6 +402,48 @@
     return out.join("");
   }
 
+  /* ---- Helper: lines drawn by hand ----
+     Every stroke is drawn twice, slightly bent and slightly off, always the same way for the same place. */
+  function handLine(points, closed, seed) {
+    let n = Math.abs(Math.round(seed)) % 2147483646 + 1;
+    const off = (size) => { n = (n * 48271) % 2147483647; return +(((n / 2147483647) * 2 - 1) * size).toFixed(2); };
+    const pts = closed ? [...points, points[0]] : points;
+    const f = (v) => +v.toFixed(1);
+    const strokes = [];
+    for (let pass = 0; pass < 2; pass++) {
+      for (let i = 1; i < pts.length; i++) {
+        const [[x1, y1], [x2, y2]] = [pts[i - 1], pts[i]];
+        const len = Math.hypot(x2 - x1, y2 - y1);
+        if (len < 1) continue;
+        const bend = Math.min(3.2, len / 26);
+        const slip = Math.min(1.6, len / 30);
+        const at = (t) => [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t];
+        const [[ax, ay], [bx, by]] = [at(0.33), at(0.68)];
+        strokes.push(`M${f(x1 + off(slip))} ${f(y1 + off(slip))}C${f(ax + off(bend))} ${f(ay + off(bend))} ${f(bx + off(bend))} ${f(by + off(bend))} ${f(x2 + off(slip))} ${f(y2 + off(slip))}`);
+      }
+    }
+    return strokes.join("");
+  }
+
+  // The outline of a box by hand: straight strokes for corners, one loop around twice for round shapes.
+  function handOutline({ x, y, w, h, shape }, rx, ry, hx) {
+    const seed = x * 7 + y * 13;
+    if (shape === "hex") return handLine([[x + hx, y], [x + w - hx, y], [x + w, y + h / 2], [x + w - hx, y + h], [x + hx, y + h], [x, y + h / 2]], true, seed);
+    const cy = shape === "store" ? ry : Math.min(rx, h / 2);
+    if (cy < 6) return handLine([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], true, seed);
+    const cx = shape === "store" ? w / 2 : cy;
+    const f = (v) => +v.toFixed(1);
+    const loop = (k) => {
+      const [l, t, rr, b] = [x - 1.2 * k, y + 0.9 * k, x + w + 1.4 * k, y + h - 1.1 * k];
+      const bend = 1.6 * k;
+      return `M${f(l + cx)} ${f(t)}Q${f((l + rr) / 2)} ${f(t - bend)} ${f(rr - cx)} ${f(t + bend / 2)}`
+        + `A${f(cx + k)} ${f(cy)} 0 0 1 ${f(rr)} ${f(t + cy)}L${f(rr - bend / 2)} ${f(b - cy)}A${f(cx)} ${f(cy + k)} 0 0 1 ${f(rr - cx)} ${f(b)}`
+        + `Q${f((l + rr) / 2)} ${f(b + bend)} ${f(l + cx)} ${f(b - bend / 2)}A${f(cx - k)} ${f(cy)} 0 0 1 ${f(l)} ${f(b - cy)}L${f(l + bend / 2)} ${f(t + cy)}`
+        + `A${f(cx)} ${f(cy - k)} 0 0 1 ${f(l + cx + 7 * k)} ${f(t - 0.8 * k)}`;
+    };
+    return loop(0.5) + loop(-0.9);
+  }
+
   // Lets the page tell which of the visitor's own boxes was clicked. Exports drop it.
   const nodeRef = (n) => (n && n.id !== undefined ? ` data-node="${escapeHtml(n.id)}"` : "");
 
@@ -414,7 +455,7 @@
     const inkRgb = hexToRgbStr(r.inkColor);
     const accRgb = hexToRgbStr(r.accentColor);
     const fxAttr = r.shadowMode !== "none" ? ` filter="url(#${p}-node-fx)"` : "";
-    const sketchAttr = r.nodeStyle === "sketchy" ? ` filter="url(#${p}-sketch)"` : "";
+    const byHand = r.nodeStyle === "sketchy";
     const sw = r.strokeWeight >= 1.6 ? 1.5 : 1.05;
     const heroSw = Math.max(1.2, sw + 0.25);
 
@@ -471,7 +512,7 @@
     let lid = "";
     if (opts.shape === "store") {
       outline = `<path d="M${x} ${y + ry}A${w / 2} ${ry} 0 0 1 ${x + w} ${y + ry}V${y + h - ry}A${w / 2} ${ry} 0 0 1 ${x} ${y + h - ry}Z"`;
-      lid = `<path d="M${x} ${y + ry}A${w / 2} ${ry} 0 0 0 ${x + w} ${y + ry}" fill="none" stroke="${stroke}" stroke-width="${strokeW}"${dash}${sketchAttr}/>`;
+      lid = `<path d="M${x} ${y + ry}A${w / 2} ${ry} 0 0 0 ${x + w} ${y + ry}" fill="none" stroke="${stroke}" stroke-width="${strokeW}"${dash}/>`;
     } else if (opts.shape === "hex") {
       outline = `<polygon points="${x + hx},${y} ${x + w - hx},${y} ${x + w},${y + h / 2} ${x + w - hx},${y + h} ${x + hx},${y + h} ${x},${y + h / 2}"`;
     } else if (!isPill && !isDashed) {
@@ -526,7 +567,9 @@
     return `
         <g data-layer="nodes"${nodeRef(opts)} style="cursor:pointer">
           ${outline} fill="${r.wallColor}"${fxAttr}/>
-          ${outline} fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}"${dash}${sketchAttr}/>
+          ${byHand
+            ? `${outline} fill="${fill}"/>${isHero ? `${outline} fill="url(#${p}-hatch)"/>` : ""}<path d="${handOutline(opts, rx, ry, hx)}" fill="none" stroke="${stroke}" stroke-width="${strokeW}" stroke-linecap="round"${dash}/>`
+            : `${outline} fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}"${dash}/>`}
           ${lid}${trim}
           ${textMarkup}
         </g>`;
@@ -536,8 +579,7 @@
   function renderDiamond(r, p, cx, cy, rxHalf, ryHalf, label, isHero, block) {
     const pts = `${cx},${cy - ryHalf} ${cx + rxHalf},${cy} ${cx},${cy + ryHalf} ${cx - rxHalf},${cy}`;
     const fxAttr = r.shadowMode !== "none" ? ` filter="url(#${p}-node-fx)"` : "";
-    const sketchAttr = r.nodeStyle === "sketchy" ? ` filter="url(#${p}-sketch)"` : "";
-    const solid = solidFace(r, isHero ? "hero" : "sandbox"); // decisions take the third block colour
+    const solid = solidFace(r, isHero || r.nodeStyle === "solid-hero" ? "hero" : "sandbox"); // decisions take the third block colour
     const fill = solid || isHero
       ? solid || (r.nodeStyle === "wood-core" ? `url(#${p}-wood-grain)` : r.nodeHeroFill)
       : r.nodeSurface;
@@ -549,7 +591,9 @@
     return `
         <g data-layer="nodes"${nodeRef(block)} style="cursor:pointer">
           <polygon points="${pts}" fill="${r.wallColor}"${fxAttr}/>
-          <polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${sketchAttr}/>
+          ${r.nodeStyle === "sketchy"
+            ? `<polygon points="${pts}" fill="${fill}"/>${isHero ? `<polygon points="${pts}" fill="url(#${p}-hatch)"/>` : ""}<path d="${handLine([[cx, cy - ryHalf], [cx + rxHalf, cy], [cx, cy + ryHalf], [cx - rxHalf, cy]], true, cx * 7 + cy * 13)}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round"/>`
+            : `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`}
           ${block
             ? renderTextBlock(block, txtFill, solid ? txtFill : r.mutedColor, bodyFont)
             : `<text x="${cx}" y="${cy + 4}" fill="${txtFill}" font-size="12" font-weight="600" font-family="${bodyFont}" text-anchor="middle">${label}</text>`}
@@ -906,77 +950,300 @@
     return d;
   }
 
-  // `heading` draws the title into the picture, for files that leave the page without its HTML heading.
-  function renderUserDiagram(r, p, { plan, title, heading }) {
-    const { FONT, wrapText } = window.FlowLayout;
+  // A connector in one go with bent runs. Both ends stay exact, so arrowheads touch their boxes.
+  function handPath(points) {
+    const pts = points.filter((q, i) => i === 0 || Math.hypot(q[0] - points[i - 1][0], q[1] - points[i - 1][1]) > 0.5);
+    const f = (n) => +n.toFixed(1);
+    let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
+    let from = pts[0];
+    for (let i = 1; i < pts.length; i++) {
+      const [x, y] = pts[i];
+      const last = i === pts.length - 1;
+      const [px, py] = from;
+      const len = Math.hypot(x - px, y - py);
+      const cut = last ? 0 : Math.min(12, len / 2, Math.hypot(pts[i + 1][0] - x, pts[i + 1][1] - y) / 2);
+      const [ex, ey] = [x - ((x - px) / len) * cut, y - ((y - py) / len) * cut];
+      const bend = Math.min(3, len / 28) * (Math.round(px + py * 3 + i) % 2 ? 1 : -1);
+      const [nx, ny] = [-(y - py) / len, (x - px) / len];
+      d += `C${f(px + (ex - px) * 0.35 + nx * bend)} ${f(py + (ey - py) * 0.35 + ny * bend)} ${f(px + (ex - px) * 0.7 - nx * bend * 0.8)} ${f(py + (ey - py) * 0.7 - ny * bend * 0.8)} ${f(ex)} ${f(ey)}`;
+      if (last) break;
+      const [qx, qy] = pts[i + 1];
+      const next = Math.hypot(qx - x, qy - y);
+      from = [x + ((qx - x) / next) * cut, y + ((qy - y) / next) * cut];
+      d += `Q${f(x)} ${f(y)} ${f(from[0])} ${f(from[1])}`;
+    }
+    return d;
+  }
+
+  /* What makes a style recognisable at first glance sits around the drawing: a bar, a band, a seal, a frame.
+     It is part of the picture, so a downloaded file looks exactly like the preview. */
+  const FRAME_PAD = { none: 0, line: 14, heavy: 14, double: 18, corners: 16, coordinates: 26, bezel: 22, window: 14 };
+
+  function renderHeader(r, W, title, x = { none: 36, bezel: 38 }[r.frame || "none"] || 20) {
+    const { wrapText } = window.FlowLayout;
+    const kind = r.headerBar || "rule";
+    const w = W - x * 2;
+    const font = r.titleFont === "serif" ? FONT_SERIF : r.titleFont === "mono" ? FONT_MONO : FONT_SANS;
+    const bold = ["poster", "shapes", "primaries", "tags", "window"].includes(kind);
+    const weight = r.titleFont === "serif" ? 400 : bold ? 700 : 500;
+    const em = r.titleFont === "mono" ? 0.62 : bold ? 0.6 : 0.58;
+    const rect = (rx, ry, rw, rh, fill, more = "") => `<rect x="${+rx.toFixed(1)}" y="${ry}" width="${+rw.toFixed(1)}" height="${rh}" fill="${fill}"${more}/>`;
+    const write = (lines, tx, first, fill) => lines.map((line, i) =>
+      `<text x="${tx}" y="${first + i * 30}" fill="${fill}" font-size="24" font-weight="${weight}" font-family="${font}">${escapeHtml(line)}</text>`).join("");
+    const wrap = (room) => (title ? wrapText(title, 24, em, w - room) : []);
+
+    if (kind === "poster") {
+      const lines = wrap(76);
+      const h = lines.length ? lines.length * 30 + 30 : 28;
+      const mark = lines.length ? 22 : 10;
+      return {
+        height: 20 + h + 5,
+        svg: rect(x, 20, w, h, r.inkColor) + rect(x, 20 + h, w, 5, r.accentColor) + rect(x + 18, 20 + (h - mark) / 2, mark, mark, r.accentColor) + write(lines, x + 56, 59, r.wallColor),
+      };
+    }
+    if (kind === "window") {
+      const bar = blendHex(r.wallColor, r.inkColor, 0.07);
+      const line = blendHex(r.wallColor, r.inkColor, 0.16);
+      const lines = wrap(34);
+      const dots = [r.accentColor, blendHex(r.wallColor, r.inkColor, 0.3), blendHex(r.wallColor, r.inkColor, 0.3)]
+        .map((c, i) => `<circle cx="${20 + i * 17}" cy="17" r="5" fill="${c}"/>`).join("");
+      return {
+        height: 34 + (lines.length ? lines.length * 30 + 22 : 0),
+        svg: rect(0, 0, W, 34, bar) + rect(0, 33, W, 1, line) + dots
+          + (lines.length ? `<text x="${x}" y="78" fill="${r.accentColor}" font-size="24" font-weight="700" font-family="${FONT_MONO}">$</text>${write(lines, x + 26, 78, r.inkColor)}` : ""),
+      };
+    }
+
+    // Marks at the right end of the title line.
+    const right = x + w;
+    const mark = {
+      seal: () => {
+        const sign = [...(title || "圖")].find((ch) => /[\p{L}\p{N}]/u.test(ch)) || "圖";
+        return [46, `<rect x="${right - 35}" y="25" width="34" height="34" rx="2" fill="none" stroke="${r.accentColor}" stroke-width="2"/>`
+          + `<text x="${right - 18}" y="48" fill="${legible(r.accentColor, r.wallColor)}" font-size="17" font-weight="600" font-family="'Noto Serif TC', 'Noto Serif', serif" text-anchor="middle">${escapeHtml(sign.toUpperCase())}</text>`];
+      },
+      shapes: () => [86, `<circle cx="${right - 65}" cy="43" r="9" fill="${r.accentColor}" stroke="${r.inkColor}" stroke-width="1.5"/>`
+        + rect(right - 48, 34, 18, 18, r.linkColor, ` stroke="${r.inkColor}" stroke-width="1.5"`)
+        + `<polygon points="${right - 11},33 ${right},53 ${right - 22},53" fill="${r.trimColor}"/>`],
+      dots: () => [60, [r.accentColor, r.linkColor, r.inkColor].map((c, i) => `<circle cx="${right - 37 + i * 16}" cy="43" r="4.6" fill="${c}"/>`).join("")],
+      tags: () => [92, [r.accentColor, r.trimColor, r.inkColor].map((c, i) => rect(right - 82 + i * 28, 37, 26, 12, c, ' rx="2"')).join("")],
+    }[kind];
+    if (mark) {
+      const [room, svg] = mark();
+      const lines = wrap(room);
+      const bottom = 52 + Math.max(0, lines.length - 1) * 30 + 16;
+      const under = kind === "shapes" ? rect(x, bottom, w, 2, r.inkColor) : kind === "dots" ? rect(x, bottom, w, 1, r.inkColor, ' fill-opacity="0.2"') : "";
+      const over = kind === "tags" ? rect(x, 16, w, 5, r.inkColor) : "";
+      return { height: bottom + (under ? 2 : 0), svg: over + svg + under + write(lines, x, 52, r.inkColor) };
+    }
+
+    const lines = wrap(0);
+    const bars = {
+      none: [0, () => ""],
+      rule: [2, () => rect(x, 24, w, 2, r.inkColor)],
+      fluted: [8, () => {
+        const ribs = [];
+        for (let i = 5; i < w; i += 6) ribs.push(`M${+(x + i).toFixed(1)} 24v8`);
+        return rect(x, 24, w, 8, blendHex(r.wallColor, "#ffffff", 0.6)) + `<path d="${ribs.join("")}" stroke="${r.inkColor}" stroke-opacity="0.28" stroke-width="1"/>` + rect(x, 23, w, 2, r.inkColor) + rect(x, 32, w, 1, r.inkColor);
+      }],
+      bronze: [7, () => rect(x, 24, w * 0.3 - 1.5, 7, r.accentColor) + rect(x + w * 0.3 + 1.5, 24, w * 0.7 - 1.5, 7, r.glassColor, ` fill-opacity="0.55" stroke="${r.glassBorderColor}" stroke-opacity="0.45"`)],
+      triad: [7, () => rect(x, 24, w * 0.22 - 2, 7, r.accentColor) + rect(x + w * 0.22 + 1, 24, w * 0.22 - 2, 7, r.glassColor, ` fill-opacity="0.8" stroke="${r.glassBorderColor}" stroke-opacity="0.4"`) + rect(x + w * 0.44 + 2, 24, w * 0.56 - 2, 7, r.mutedColor, ' fill-opacity="0.55"')],
+      primaries: [12, () => {
+        const parts = [[0, 3, r.accentColor], [3, 1.6, r.trimColor], [4.6, 2.2, r.linkColor], [6.8, 5, r.nodeSurface]];
+        return parts.map(([at, size, fill]) => rect(x + (w * at) / 11.8, 22, (w * size) / 11.8, 12, fill, ` stroke="${r.inkColor}" stroke-width="2"`)).join("");
+      }],
+      "light-slit": [3, () => rect(x, 24, w * 0.6, 3, r.inkColor) + rect(x + w * 0.6, 24, 44, 3, r.lightColor) + rect(x + w * 0.6 + 44, 24, w * 0.4 - 44, 3, r.inkColor)],
+      wood: [9, () => {
+        const slats = [];
+        for (let i = 0; i < w - 4; i += 11) slats.push(`M${+(x + i + 2.5).toFixed(1)} 24v8`);
+        return rect(x, 24, w, 8, r.accentColor, ' fill-opacity="0.16"') + `<path d="${slats.join("")}" stroke="${r.accentColor}" stroke-width="5"/>` + rect(x, 32, w, 1.5, r.accentColor);
+      }],
+      clear: [6, () => rect(x, 24, w, 5, r.accentColor, ' fill-opacity="0.2"') + rect(x + w * 0.3, 24, w * 0.25, 5, "#ffffff", ' fill-opacity="0.75"') + rect(x, 29, w, 1.5, r.accentColor)],
+    };
+    const [thick, draw] = bars[kind] || bars.rule;
+    if (!lines.length) return { height: thick ? 24 + thick : 0, svg: draw() };
+    const first = thick ? 24 + thick + 32 : 52;
+    return { height: first + (lines.length - 1) * 30 + 16, svg: draw() + write(lines, x, first, r.inkColor) };
+  }
+
+  // Drawn around the diagram, below the title. `y` is where the title ends.
+  function renderFrame(r, W, H, y, title) {
+    const kind = r.frame || "none";
+    const top = y + (y ? 10 : 20);
+    const box = (inset, width, more = "") => `<rect x="${inset}" y="${top + inset - 20}" width="${W - inset * 2}" height="${H - top - inset * 2 + 20}" fill="none" stroke="${r.inkColor}" stroke-width="${width}"${more}/>`;
+    if (kind === "line") return box(20, 1, ' stroke-opacity="0.25"');
+    if (kind === "heavy") return box(20, 2);
+    if (kind === "double") return box(20, 2) + box(25, 0.8);
+    if (kind === "corners") {
+      const [x2, y2] = [W - 20, H - 20];
+      return box(20, 2) + `<polygon points="${x2 - 38},${top} ${x2},${top} ${x2},${top + 38}" fill="${r.accentColor}"/><polygon points="20,${y2 - 32} 20,${y2} 52,${y2}" fill="${r.inkColor}"/>`;
+    }
+    if (kind === "bezel") {
+      return `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" fill="none" stroke="${blendHex(r.wallColor, "#000000", 0.6)}" stroke-width="16"/>`
+        + `<rect x="13" y="13" width="${W - 26}" height="${H - 26}" rx="12" fill="none" stroke="${r.trimColor}" stroke-width="1.2" stroke-opacity="0.8"/>`;
+    }
+    if (kind === "window") return `<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" fill="none" stroke="${blendHex(r.wallColor, r.inkColor, 0.22)}"/>`;
+    if (kind === "coordinates") {
+      const foot = title ? 26 : 0;
+      const [x2, y2] = [W - 20, H - 20 - foot];
+      const cols = Math.max(4, Math.round((W - 40) / 240));
+      const rows = Math.max(2, Math.round((y2 - top) / 160));
+      const marks = [];
+      const note = (tx, ty, text) => `<text x="${+tx.toFixed(1)}" y="${+ty.toFixed(1)}" fill="${r.mutedColor}" font-size="9" font-family="${FONT_MONO}" text-anchor="middle">${text}</text>`;
+      for (let i = 0; i < cols; i++) {
+        const at = 20 + ((x2 - 20) * (i + 0.5)) / cols;
+        const edge = 20 + ((x2 - 20) * i) / cols;
+        for (const ty of [top, y2 - 14]) marks.push(note(at, ty + 10.5, String.fromCharCode(65 + (i % 26))), i ? `<path d="M${+edge.toFixed(1)} ${ty}v14" stroke="${r.inkColor}" stroke-width="0.8"/>` : "");
+      }
+      for (let i = 0; i < rows; i++) {
+        const at = top + ((y2 - top) * (i + 0.5)) / rows;
+        const edge = top + ((y2 - top) * i) / rows;
+        for (const tx of [20, x2 - 14]) marks.push(note(tx + 7, at + 3, i + 1), i ? `<path d="M${tx} ${+edge.toFixed(1)}h14" stroke="${r.inkColor}" stroke-width="0.8"/>` : "");
+      }
+      const block = foot ? `<rect x="20" y="${y2}" width="${W - 40}" height="${foot}" fill="${r.nodeSurface}" stroke="${r.inkColor}" stroke-width="1.2"/>`
+        + `<path d="M${W - 210} ${y2}v${foot}M${W - 120} ${y2}v${foot}" stroke="${r.inkColor}" stroke-width="0.8"/>`
+        + [[30, "TITLE", window.FlowLayout.wrapText(title, 10, 0.62, W - 320)[0]], [W - 202, "SHEET", "1/1"], [W - 112, "SCALE", "NONE"]].map(([tx, k, v]) =>
+          `<text x="${tx}" y="${y2 + 17}" fill="${r.mutedColor}" font-size="8" font-family="${FONT_MONO}" letter-spacing="0.08em">${k}<tspan dx="8" fill="${r.inkColor}" font-size="10" letter-spacing="0">${escapeHtml(v)}</tspan></text>`).join("") : "";
+      return `<rect x="20" y="${top}" width="${W - 40}" height="${y2 - top}" fill="none" stroke="${r.inkColor}" stroke-width="1.4"/><rect x="34" y="${top + 14}" width="${W - 68}" height="${y2 - top - 28}" fill="none" stroke="${r.inkColor}" stroke-width="0.7"/>${marks.join("")}${block}`;
+    }
+    return "";
+  }
+
+  // `ratio` (width ÷ height) adds wall around the drawing until the picture has that shape.
+  function renderUserDiagram(r, p, { plan, title, ratio }) {
     const alt = plan.alt || {};
     const sw = Number(r.strokeWeight) || 1.1;
-    const maskGlass = getGlassMaskColor(r);
     const rxSmall = Math.min(r.nodeRadius, 2);
+    const pad = FRAME_PAD[r.frame] || 0;
     // Small graphs keep a sensible page around them instead of being blown up.
-    const W = Math.max(plan.width, plan.page || 640);
-    const headLines = heading && title ? wrapText(title, 24, 0.6, W - 72) : [];
-    const headH = headLines.length ? headLines.length * 30 + 22 : 0;
-    const H = Math.max(plan.height, 240) + headH;
+    const foot = r.frame === "coordinates" && title ? 26 : 0;
+    const heightWith = (heading) => Math.ceil(heading.height + pad * 2 + foot + Math.max(plan.height, 240 - pad * 2));
+    let W = Math.max(plan.width + pad * 2, plan.page || 640);
+    let head = renderHeader(r, W, title || "");
+    if (ratio && W < heightWith(head) * ratio) {
+      W = Math.round(heightWith(head) * ratio);
+      head = renderHeader(r, W, title || "");
+    }
+    const top = head.height;
+    const H = Math.max(heightWith(head), ratio ? Math.round(W / ratio) : 0);
     const dx = (W - plan.width) / 2;
-    const dy = headH + (H - headH - plan.height) / 2;
-    const headFont = r.titleFont === "serif" ? FONT_SERIF : r.titleFont === "mono" ? FONT_MONO : FONT_SANS;
-    const headText = headLines.map((line, i) =>
-      `<text x="36" y="${52 + i * 30}" fill="${r.inkColor}" font-size="24" font-weight="${r.titleFont === "serif" ? 400 : 500}" font-family="${headFont}">${escapeHtml(line)}</text>`).join("");
-    const inGlass = (l) => plan.clusters.some((c) => l.x + l.w / 2 > c.x && l.x + l.w / 2 < c.x + c.w && l.y + l.h / 2 > c.y && l.y + l.h / 2 < c.y + c.h);
-
-    const zones = plan.clusters.map((c) => {
-      const tw = Math.min(c.w - 16, [...c.title].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e7f ? 11.6 : 7.4), 0) + 14);
-      return `${renderGlassPane(r, p, c.x, c.y, c.w, c.h)}
-        ${c.title ? `<rect x="${c.x + 8}" y="${c.y + 8}" width="${tw}" height="18" rx="${rxSmall}" fill="${maskGlass}"/>
-        <text x="${c.x + 15}" y="${c.y + 21}" fill="${r.mutedColor}" font-size="${FONT.label}" font-weight="600" font-family="${FONT_MONO}" letter-spacing="0.06em">${escapeHtml(c.title)}</text>` : ""}`;
-    }).join("");
-
+    const dy = top + (H - foot - top - plan.height) / 2;
     const tone = { thick: ["accent", r.accentColor, sw + 0.3], dashed: ["", r.mutedColor, Math.max(0.95, sw - 0.1)], solid: ["link", r.linkColor, sw] };
-    const endMarks = new Map(); // cross and circle ends, defined only when used
-    const connectors = plan.edges.map((e) => {
-      const [name, color, width] = tone[e.kind];
-      const mark = (end) => {
-        const id = `${p}-${end === "arrow" ? "arrow" : `end-${end}`}${name ? `-${name}` : ""}`;
-        if (end !== "arrow") {
-          endMarks.set(id, `<marker id="${id}" markerWidth="10" markerHeight="10" refX="${end === "x" ? 6 : 8}" refY="5" orient="auto-start-reverse">${end === "x"
-            ? `<path d="M2 2 8 8M8 2 2 8" fill="none" stroke="${color}" stroke-width="1.4"/>`
-            : `<circle cx="5" cy="5" r="3" fill="${r.wallColor}" stroke="${color}" stroke-width="1.2"/>`}</marker>`);
-        }
-        return `url(#${id})`;
-      };
-      return `<path d="${roundedPath(e.points, 8)}" fill="none" stroke="${color}" stroke-width="${+width.toFixed(2)}"` +
-        `${e.kind === "dashed" ? ' stroke-dasharray="4,3"' : ""}${e.head ? ` marker-end="${mark(e.head)}"` : ""}${e.tail ? ` marker-start="${mark(e.tail)}"` : ""}/>`;
-    }).join("\n          ");
-
-    const labels = plan.edges.filter((e) => e.label).map(({ kind, label: l }) =>
-      `<rect x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="${rxSmall}" fill="${inGlass(l) ? maskGlass : r.wallColor}"/>` +
-      `<text x="${l.x + l.w / 2}" y="${l.y + 13}" fill="${legible(tone[kind][1], inGlass(l) ? maskGlass : r.wallColor)}" font-size="${FONT.label}" font-family="${FONT_MONO}" text-anchor="middle">${escapeHtml(l.text)}</text>`
-    ).join("\n        ");
-
-    const kinds = { core: "hero", service: "primary", input: "input", ext: "ext", opt: "opt", sandbox: "sandbox", store: "store" };
-    const nodes = plan.nodes.map((n) => {
+    const endMarks = new Map(); // cross, circle and open ends, defined only when used
+    const markOf = (kind, end) => {
+      const [name, color] = tone[kind];
+      const id = `${p}-${end === "arrow" ? "arrow" : `end-${end}`}${name ? `-${name}` : ""}`;
+      if (end !== "arrow") {
+        const draw = {
+          x: [6, `<path d="M2 2 8 8M8 2 2 8" fill="none" stroke="${color}" stroke-width="1.4"/>`],
+          o: [8, `<circle cx="5" cy="5" r="3" fill="${r.wallColor}" stroke="${color}" stroke-width="1.2"/>`],
+          open: [8.4, `<path d="M2 1.5 8.5 5 2 8.5" fill="none" stroke="${color}" stroke-width="1.3"/>`],
+        }[end];
+        endMarks.set(id, `<marker id="${id}" markerWidth="10" markerHeight="10" refX="${draw[0]}" refY="5" orient="auto-start-reverse">${draw[1]}</marker>`);
+      }
+      return `url(#${id})`;
+    };
+    const drawLink = (e) => {
+      const [, color, width] = tone[e.kind];
+      return `<path d="${r.nodeStyle === "sketchy" ? handPath(e.points) : roundedPath(e.points, 8)}" fill="none" stroke="${color}" stroke-width="${+width.toFixed(2)}"` +
+        `${e.kind === "dashed" ? ' stroke-dasharray="4,3"' : ""}${e.head ? ` marker-end="${markOf(e.kind, e.head)}"` : ""}${e.tail ? ` marker-start="${markOf(e.kind, e.tail)}"` : ""}/>`;
+    };
+    const drawNode = (n) => {
       if (n.shape === "diamond") return renderDiamond(r, p, n.x + n.w / 2, n.y + n.h / 2, n.w / 2, n.h / 2, "", n.role === "core", n);
+      if (n.shape === "bar") return `<rect data-layer="nodes" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${rxSmall}" fill="${r.inkColor}"/>`;
       const rxOverride = n.shape === "pill" ? n.h / 2 : n.shape === "round" ? Math.max(r.nodeRadius, 8) : undefined;
-      return renderNodeBox(r, p, { ...n, kind: kinds[n.role], rxOverride });
-    }).join("");
+      return renderNodeBox(r, p, { ...n, kind: NODE_KINDS[n.role], rxOverride });
+    };
+    const body = plan.kind === "sequence" ? sequenceBody(r, p, plan, { tone, drawLink, drawNode }) : flowBody(r, p, plan, { tone, drawLink, drawNode });
 
     return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${p}-title"${alt.desc ? ` aria-describedby="${p}-desc"` : ""}>
         <title id="${p}-title">${escapeHtml(title || alt.title || "Diagram")}</title>${alt.desc ? `
         <desc id="${p}-desc">${escapeHtml(alt.desc)}</desc>` : ""}
         ${buildDefs(r, p)}${endMarks.size ? `<defs>${[...endMarks.values()].join("")}</defs>` : ""}
         ${renderWall(r, p)}
-        ${headText}
+        ${renderFrame(r, W, H, top, title)}
+        ${head.svg ? `<g data-layer="heading">${head.svg}</g>` : ""}
         <g transform="translate(${dx} ${dy})">
-        ${zones}
-        <g data-layer="connectors" style="cursor:pointer">
-          ${connectors}
-        </g>
-        ${labels}
-        ${nodes}
+        ${body}
         </g>
         ${r.lightMode !== "none" ? `<g transform="scale(${+(W / 960).toFixed(4)} ${+(H / 600).toFixed(4)})">${renderLightOverlay(r, p)}</g>` : ""}
       </svg>`;
+  }
+
+  const NODE_KINDS = { core: "hero", service: "primary", input: "input", ext: "ext", opt: "opt", sandbox: "sandbox", store: "store" };
+
+  // The name of a zone on a small plate in its corner.
+  function zoneName(r, x, y, w, name) {
+    const tw = Math.min(w - 16, [...name].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e7f ? 11.6 : 7.4), 0) + 14);
+    return `<rect x="${x + 8}" y="${y + 8}" width="${tw}" height="18" rx="${Math.min(r.nodeRadius, 2)}" fill="${getGlassMaskColor(r)}"/>
+        <text x="${x + 15}" y="${y + 21}" fill="${r.mutedColor}" font-size="${window.FlowLayout.FONT.label}" font-weight="600" font-family="${FONT_MONO}" letter-spacing="0.06em">${escapeHtml(name)}</text>`;
+  }
+
+  function sequenceBody(r, p, plan, { tone, drawLink, drawNode }) {
+    const { FONT } = window.FlowLayout;
+    const glass = getGlassMaskColor(r);
+    const ink = hexToRgbStr(r.inkColor);
+    const rx = Math.min(r.nodeRadius, 2);
+    const byHand = r.nodeStyle === "sketchy";
+    const inside = (x, y) => plan.blocks.some((b) => x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h) || plan.groups.some((g) => x > g.x && x < g.x + g.w);
+    const words = (lines, x, y, fill, anchor, more = "") => lines.map((line, i) =>
+      `<text x="${x}" y="${+(y + i * 15).toFixed(1)}" fill="${fill}" font-size="${FONT.label}" font-family="${FONT_MONO}" text-anchor="${anchor}"${more}>${escapeHtml(line)}</text>`).join("");
+
+    const groups = plan.groups.map((g) => `${renderGlassPane(r, p, g.x, g.y, g.w, g.h)}${g.title ? zoneName(r, g.x, g.y, g.w, g.title) : ""}`).join("");
+    const lifelines = plan.lifelines.map((l) => `<path d="M${l.x} ${l.y1}V${l.y2}" stroke="rgba(${ink},0.34)" stroke-width="1" stroke-dasharray="3,3"/>`
+      + (l.cut ? `<path d="M${l.x - 6} ${l.y2 - 6}l12 12m0-12l-12 12" stroke="${r.inkColor}" stroke-width="1.4"/>` : "")).join("");
+    const blocks = plan.blocks.map((b) => {
+      const pane = renderGlassPane(r, p, b.x, b.y, b.w, b.h);
+      if (b.kind === "rect") return pane;
+      const plate = (x, y, text) => (text ? `<rect x="${x - 4}" y="${y - 12}" width="${+(window.FlowLayout.kit.textWidth(text, FONT.label, 0.6) + 8).toFixed(1)}" height="16" fill="${glass}"/>${words([text], x, y, r.inkColor, "start", ' font-weight="500"')}` : "");
+      return `${pane}<rect x="${b.x}" y="${b.y}" width="${+b.tab.toFixed(1)}" height="18" rx="${rx}" fill="${r.nodeSurface}" stroke="rgba(${ink},0.45)" stroke-width="1"/>
+        <text x="${+(b.x + b.tab / 2).toFixed(1)}" y="${b.y + 12.5}" fill="${r.mutedColor}" font-size="9" font-weight="600" font-family="${FONT_MONO}" text-anchor="middle" letter-spacing="0.1em">${b.kind.toUpperCase()}</text>
+        ${plate(+(b.x + b.tab + 10).toFixed(1), b.y + 13, b.label)}
+        ${b.parts.map((q) => `<path d="M${b.x + 6} ${q.y}H${+(b.x + b.w - 6).toFixed(1)}" stroke="rgba(${ink},0.34)" stroke-width="1" stroke-dasharray="5,4"/>${plate(b.x + 14, q.y + 16, q.label)}`).join("")}`;
+    }).join("\n        ");
+    const barFill = blendHex(r.nodeSecondary, r.wallColor, 0.28);
+    const bars = plan.bars.map((b) => `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${rx}" fill="${barFill}" stroke="${r.mutedColor}" stroke-width="0.9"/>`).join("");
+    const labels = plan.messages.filter((m) => m.label).map(({ kind, lines, label: l }) => {
+      const under = inside(l.x + l.w / 2, l.y + l.h / 2) ? glass : r.wallColor;
+      return `<rect x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="${rx}" fill="${under}"/>${words(lines, +(l.start ? l.x + 4 : l.x + l.w / 2).toFixed(1), l.y + 11.5, legible(tone[kind][1], under), l.start ? "start" : "middle")}`;
+    }).join("\n        ");
+    const paper = isDarkHex(r.wallColor) ? blendHex(r.nodeSurface, r.accentColor, 0.18) : blendHex(r.nodeSurface, r.accentColor, 0.1);
+    const notes = plan.notes.map((n) => {
+      const face = `<path d="M${n.x} ${n.y}h${+(n.w - 10).toFixed(1)}l10 10v${n.h - 10}h${-n.w}z" fill="${paper}"`;
+      const edge = byHand
+        ? `${face}/><path d="${handLine([[n.x, n.y], [n.x + n.w - 10, n.y], [n.x + n.w, n.y + 10], [n.x + n.w, n.y + n.h], [n.x, n.y + n.h]], true, n.x + n.y)}" fill="none" stroke="${r.mutedColor}" stroke-width="1"/>`
+        : `${face} stroke="${r.mutedColor}" stroke-width="0.9"/>`;
+      return `${edge}<path d="M${+(n.x + n.w - 10).toFixed(1)} ${n.y}v10h10" fill="none" stroke="${r.mutedColor}" stroke-width="0.9"/>${words(n.lines, +(n.x + n.w / 2).toFixed(1), n.y + 18, legible(r.inkColor, paper), "middle")}`;
+    }).join("");
+    return `${groups}
+        ${blocks}
+        ${lifelines}
+        ${bars}
+        ${labels}
+        <g data-layer="connectors" style="cursor:pointer">
+          ${plan.messages.map(drawLink).join("\n          ")}
+        </g>
+        ${notes}
+        ${plan.nodes.map(drawNode).join("")}
+        ${plan.foot.map(({ id, ...n }) => drawNode(n)).join("")}`;
+  }
+
+  function flowBody(r, p, plan, { tone, drawLink, drawNode }) {
+    const { FONT } = window.FlowLayout;
+    const maskGlass = getGlassMaskColor(r);
+    const inGlass = (l) => plan.clusters.some((c) => l.x + l.w / 2 > c.x && l.x + l.w / 2 < c.x + c.w && l.y + l.h / 2 > c.y && l.y + l.h / 2 < c.y + c.h);
+
+    const zones = plan.clusters.map((c) => `${renderGlassPane(r, p, c.x, c.y, c.w, c.h)}${c.title ? zoneName(r, c.x, c.y, c.w, c.title) : ""}`).join("");
+    const labels = plan.edges.filter((e) => e.label).map(({ kind, label: l }) =>
+      `<rect x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="${Math.min(r.nodeRadius, 2)}" fill="${inGlass(l) ? maskGlass : r.wallColor}"/>` +
+      `<text x="${l.x + l.w / 2}" y="${l.y + 13}" fill="${legible(tone[kind][1], inGlass(l) ? maskGlass : r.wallColor)}" font-size="${FONT.label}" font-family="${FONT_MONO}" text-anchor="middle">${escapeHtml(l.text)}</text>`
+    ).join("\n        ");
+    return `${zones}
+        <g data-layer="connectors" style="cursor:pointer">
+          ${plan.edges.map(drawLink).join("\n          ")}
+        </g>
+        ${labels}
+        ${plan.nodes.map(drawNode).join("")}`;
   }
 
   /* ---- Sample diagrams are authored in Chinese; swap whole text nodes for English ---- */
@@ -992,10 +1259,24 @@
       .replace(/(\s[\w-]+=")([^"]*[\u4e00-\u9fff][^"]*)"/g, (m, head, text) => `${head}${swap(text)}"`);
   }
 
-  // `mine` is { plan, title, heading? } and is only needed for the "mine" diagram type.
+  // The everyday sample is laid out like any visitor's text; only its shape is fixed, to fill the cards.
+  const everyday = {};
+  function everydayDiagram() {
+    if (!everyday[lang()]) {
+      const Flow = window.FlowLayout;
+      const { graph } = Flow.parse(window.FLOW_EVERYDAY[lang()]);
+      graph.direction = "TD";
+      graph.nodes[graph.nodes.length - 1].role = "core"; // shows how the style marks what matters
+      everyday[lang()] = { plan: { ...Flow.layout(graph), page: 440, alt: graph.alt }, title: graph.title, ratio: 1120 / 860 };
+    }
+    return everyday[lang()];
+  }
+
+  // `mine` is { plan, title } and is only needed for the "mine" diagram type.
   function renderDiagramSVG(diagramType, recipe, idPrefix, mine) {
     const p = idPrefix || `cmp-${diagramType}`;
     if (diagramType === "mine") return renderUserDiagram(recipe, p, mine);
+    if (diagramType === "everyday") return renderUserDiagram(recipe, p, everydayDiagram());
     if (diagramType === "flowchart") return translateDiagram(renderFlowchart(recipe, p));
     if (diagramType === "sequence") return translateDiagram(renderSequence(recipe, p));
     return translateDiagram(renderArchitecture(recipe, p));
@@ -1007,62 +1288,10 @@
     return lang() === "en" && map ? { ...meta, title: map[meta.title] || meta.title } : meta;
   }
 
-  /* ---- Header Ornament CSS + Markup for Live Stage & Exported HTML ---- */
-  function getHeaderBarMarkup(r) {
-    const t = r.headerBar || "rule";
-    if (t === "none") return { css: "", html: "" };
-    if (t === "fluted") {
-      return {
-        css: `.hbar{height:7px;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.85) 0 2px,rgba(210,214,212,0.7) 2px 5px,rgba(40,44,48,0.22) 5px 6px);border-top:2px solid ${r.inkColor};border-bottom:1px solid ${r.inkColor};margin-bottom:1.05rem;}`,
-        html: `<div class="hbar" aria-hidden="true"></div>`,
-      };
-    }
-    if (t === "bronze") {
-      return {
-        css: `.hbar{display:grid;grid-template-columns:3fr 7fr;height:6px;gap:3px;margin-bottom:1.05rem;}.hbar .a{background:${r.accentColor};}.hbar .b{background:rgba(${hexToRgbStr(r.glassColor)},0.55);border:1px solid rgba(${hexToRgbStr(r.glassBorderColor)},0.45);}`,
-        html: `<div class="hbar" aria-hidden="true"><span class="a"></span><span class="b"></span></div>`,
-      };
-    }
-    if (t === "triad") {
-      return {
-        css: `.hbar{display:grid;grid-template-columns:2.2fr 2.2fr 5.6fr;height:6px;gap:3px;margin-bottom:1.05rem;}.hbar .a{background:${r.accentColor};}.hbar .b{background:rgba(${hexToRgbStr(r.glassColor)},0.7);border:1px solid rgba(${hexToRgbStr(r.glassBorderColor)},0.4);}.hbar .c{background:linear-gradient(90deg,${r.lightColor},${r.wallColor} 40%,${r.mutedColor});}`,
-        html: `<div class="hbar" aria-hidden="true"><span class="a"></span><span class="b"></span><span class="c"></span></div>`,
-      };
-    }
-    if (t === "primaries") {
-      return {
-        css: `.hbar{display:grid;grid-template-columns:3fr 1.6fr 2.2fr 5fr;height:10px;border:2px solid ${r.inkColor};margin-bottom:1.05rem;}.hbar span:not(:last-child){border-right:2px solid ${r.inkColor};}.hbar .a{background:${r.accentColor};}.hbar .b{background:${r.trimColor};}.hbar .c{background:${r.linkColor};}.hbar .d{background:${r.nodeSurface};}`,
-        html: `<div class="hbar" aria-hidden="true"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span></div>`,
-      };
-    }
-    if (t === "poster") {
-      return {
-        css: `.hbar{height:26px;background:linear-gradient(90deg,transparent 14px,${r.accentColor} 14px 28px,transparent 28px) 0 50%/100% 10px no-repeat ${r.inkColor};border-bottom:5px solid ${r.accentColor};margin-bottom:1.05rem;}`,
-        html: `<div class="hbar" aria-hidden="true"></div>`,
-      };
-    }
-    if (t === "light-slit") {
-      return {
-        css: `.hbar{display:grid;grid-template-columns:5fr 44px 3fr;height:3px;margin-bottom:1.05rem;}.hbar .a{background:${r.inkColor};}.hbar .b{background:${r.lightColor};}`,
-        html: `<div class="hbar" aria-hidden="true"><span class="a"></span><span class="b"></span><span class="a"></span></div>`,
-      };
-    }
-    if (t === "wood") {
-      return {
-        css: `.hbar{height:8px;background:repeating-linear-gradient(90deg,${r.accentColor} 0 5px,rgba(${hexToRgbStr(r.accentColor)},0.16) 5px 11px);border-bottom:1.5px solid ${r.accentColor};margin-bottom:1.05rem;}`,
-        html: `<div class="hbar" aria-hidden="true"></div>`,
-      };
-    }
-    if (t === "clear") {
-      return {
-        css: `.hbar{height:5px;background:linear-gradient(90deg,rgba(${hexToRgbStr(r.accentColor)},0.34),rgba(245,252,252,0.90) 40%,rgba(${hexToRgbStr(r.accentColor)},0.14));border-top:1px solid rgba(255,255,255,0.92);border-bottom:1.5px solid ${r.accentColor};margin-bottom:1.05rem;}`,
-        html: `<div class="hbar" aria-hidden="true"></div>`,
-      };
-    }
-    return {
-      css: `.hbar{height:2px;background:${r.inkColor};margin-bottom:1.05rem;}`,
-      html: `<div class="hbar" aria-hidden="true"></div>`,
-    };
+  // The sample diagrams keep title and bar outside the picture; pages put this strip above them.
+  function renderTitleStrip(r, title) {
+    const { height, svg } = renderHeader(r, 960, title, 0);
+    return `<svg viewBox="0 0 960 ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(title)}">${svg}</svg>`;
   }
 
   /* ---- Build Full Standalone HTML5 Deliverable ---- */
@@ -1075,9 +1304,6 @@
   function buildStandaloneHTML(diagramType, recipe, customTitle, mine) {
     const isMine = diagramType === "mine";
     const meta = isMine ? { eyebrow: "", title: mine.title } : diagramMeta(diagramType);
-    const hFont = recipe.titleFont === "serif" ? FONT_SERIF : recipe.titleFont === "mono" ? FONT_MONO : FONT_SANS;
-    const hWeight = recipe.titleFont === "serif" ? 400 : 500;
-    const hbar = getHeaderBarMarkup(recipe);
     const svg = renderDiagramSVG(diagramType, recipe, `custom-${diagramType}`, mine)
       .replace(/ data-(?:node|layer)="[^"]*"| style="cursor:pointer"/g, "");
     const tag = (recipe.eyebrowTag || "CUSTOM STUDIO RECIPE").toUpperCase();
@@ -1121,17 +1347,8 @@
       color: var(--color-muted);
       margin-bottom: 0.45rem;
     }
-    h1 {
-      font-family: ${hFont};
-      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
-      font-weight: ${hWeight};
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      color: var(--color-ink);
-      margin-bottom: 1.4rem;
-    }
-    ${hbar.css}
-    svg { width: 100%; min-width: ${isMine ? Math.min(960, mine.plan.width) : 960}px; display: block; border: 1px solid ${borderCol}; }
+    svg { width: 100%; min-width: ${isMine ? Math.min(960, mine.plan.width) : 960}px; display: block; }${isMine ? "" : `
+    h1 + svg { border: 1px solid ${borderCol}; }`}
     @media print {
       .diagram-container { overflow-x: visible; }
       svg { min-width: 0; }
@@ -1140,10 +1357,9 @@
 </head>
 <body>
   <div class="frame">
-    ${hbar.html}
     ${isMine ? "" : `<p class="eyebrow">${meta.eyebrow} · ${escapeHtml(tag)}</p>`}
-    ${meta.title ? `<h1>${escapeHtml(meta.title)}</h1>` : ""}
     <div class="diagram-container">
+      ${isMine ? "" : `<h1>${renderTitleStrip(recipe, meta.title)}</h1>`}
       ${svg}
     </div>
   </div>
@@ -1161,6 +1377,15 @@
     glassHardware: { none: "無五金", rail: "上下細鋁框軌道", pins: "四角點支式不鏽鋼五金角釘" },
     nodeStyle: { flat: "簡約扁平細框", gallery: "美術館掛畫（主焦點附 4px 雙線畫框內襯與微浮雕）", shelf: "極簡家具（底部 2.4px 實木／石材層板收邊）", stripe: "包浩斯左側 4.5px 原色模組條", "wood-core": "淡檜木直紋核心塊＋左側實木條", "solid-hero": "實心飽和色塊主焦點反白字", "color-block": "依角色上色的實心色塊與粗外框", sketchy: "手繪白板位移抖動筆觸" },
     titleFont: { sans: "現代無襯線（Geist / Noto Sans TC）", serif: "編輯部襯線（Instrument Serif / Noto Serif TC）", mono: "工程等寬（Geist Mono）" },
+    headerBar: {
+      none: "無飾條", rule: "細墨線（標題上方 2px）", fluted: "長虹玻璃條", bronze: "木色與茶玻璃雙段條", triad: "木、玻璃、灰泥三段條", "light-slit": "細墨線中間一道光縫", wood: "木格柵條", clear: "清玻璃線",
+      primaries: "紅黃藍白四段條（2px 墨框）", poster: "海報帶（標題反白在墨色帶上，左側紅方塊、底部 5px 紅線）", seal: "落款印（標題右側方框朱印，刻標題第一個字）", shapes: "圓方三角（標題右側三原形，下方 2px 線）",
+      dots: "三顆按鈕點（標題右側，下方細線）", tags: "路線標（標題上方粗線，右側三個小色標）", window: "視窗列（頂端 34px 標題列與三顆圓點）",
+    },
+    frame: {
+      none: "無外框", line: "細框", heavy: "粗墨框（2px）", double: "雙線框（2px 加內側 0.8px）", corners: "切角框（2px 墨框，右上紅色三角、左下墨色三角）",
+      coordinates: "工程圖框（A–D、1–3 座標與底部標題欄）", bezel: "螢幕框（深色邊與圓角亮線）", window: "視窗邊",
+    },
   };
 
   const LABELS_EN = {
@@ -1171,6 +1396,15 @@
     glassHardware: { none: "none", rail: "thin aluminium rails top and bottom", pins: "round stainless fixings at the four corners" },
     nodeStyle: { flat: "Flat with a thin outline", gallery: "Gallery frame (4px inset double-line mat on the focal node, soft relief shadow)", shelf: "Minimal furniture (2.4px solid wood or stone bottom edge)", stripe: "Bauhaus module bar, 4.5px on the left edge", "wood-core": "Straight-grain hinoki core with a solid-wood left bar", "solid-hero": "Solid saturated focal block with reversed text", "color-block": "Solid colour blocks by role with heavy outlines", sketchy: "Hand-drawn whiteboard wobble" },
     titleFont: { sans: "Modern sans (Geist / Noto Sans TC)", serif: "Editorial serif (Instrument Serif / Noto Serif TC)", mono: "Engineering mono (Geist Mono)" },
+    headerBar: {
+      none: "No bar", rule: "Thin rule (2px above the title)", fluted: "Fluted glass bar", bronze: "Wood and tea glass bar", triad: "Wood, glass and plaster bar", "light-slit": "Rule with a slit of light", wood: "Wood louvre bar", clear: "Clear glass line",
+      primaries: "Red, yellow, blue and white blocks (2px ink outline)", poster: "Poster band (title reversed on an ink band, red square at the left, 5px red line below)", seal: "Seal (red outlined stamp right of the title, holding its first letter)", shapes: "Circle, square, triangle (right of the title, 2px line below)",
+      dots: "Three button dots (right of the title, hairline below)", tags: "Route tags (thick rule above the title, three small colour tags at the right)", window: "Window bar (34px title bar with three dots)",
+    },
+    frame: {
+      none: "No frame", line: "Thin frame", heavy: "Heavy frame (2px ink)", double: "Double frame (2px plus 0.8px inside)", corners: "Cut corners (2px ink frame, red triangle top right, ink triangle bottom left)",
+      coordinates: "Drawing sheet (A–D and 1–3 marks, title block at the bottom)", bezel: "Screen bezel (dark edge, rounded glowing line)", window: "Window edge",
+    },
   };
 
   function label(group, id, inLang) {
@@ -1207,7 +1441,8 @@
     glassHardware: oneOf(Object.keys(LABELS.glassHardware)),
     nodeStyle: oneOf(Object.keys(LABELS.nodeStyle)),
     titleFont: oneOf(Object.keys(LABELS.titleFont)),
-    headerBar: oneOf(["none", "rule", "fluted", "bronze", "triad", "light-slit", "wood", "clear", "primaries", "poster"]),
+    headerBar: oneOf(Object.keys(LABELS.headerBar)),
+    frame: oneOf(Object.keys(LABELS.frame)),
     wallIntensity: inRange(0.02, 0.35),
     lightOpacity: inRange(0.04, 0.55),
     shadowStrength: inRange(0.04, 0.45),
@@ -1251,7 +1486,8 @@
     }[r.shadowMode];
     const heroFill = solidFace(r, "hero") || r.nodeHeroFill;
     const heroLine = solidFace(r, "hero") ? r.inkColor : r.accentColor;
-    const blocks = r.nodeStyle !== "color-block" ? ""
+    const blocks = r.nodeStyle === "solid-hero" ? (en ? ` Start boxes are solid ${r.inkColor}, decisions solid ${r.accentColor}, both with reversed text.` : `起點為 ${r.inkColor} 實心、判斷菱形為 ${r.accentColor} 實心，都用反白字。`)
+      : r.nodeStyle !== "color-block" ? ""
       : en ? ` Input nodes are solid ${r.linkColor}, sandboxed nodes solid ${r.trimColor}; every outline is ${r.inkColor}.`
       : `輸入端節點為 ${r.linkColor} 實心、沙箱節點為 ${r.trimColor} 實心，所有外框都用 ${r.inkColor}。`;
 
@@ -1263,9 +1499,10 @@
         `3. Zones: ${L("glassType", r.glassType)}${r.glassType === "none" ? "" : ` (tint ${r.glassColor}, ${pct(r.glassOpacity)}; hardware: ${L("glassHardware", r.glassHardware)}; frame ${r.glassBorderColor}, 1px)`}.`,
         `4. Nodes: ${L("nodeStyle", r.nodeStyle)}. Corner radius ${r.nodeRadius}px, outline ${line}px. Service fill ${r.nodeSurface} with outline ${r.inkColor}; secondary fill ${r.nodeSecondary}; trim ${r.trimColor}. Exactly one focal node: fill ${heroFill}, outline ${heroLine} ${(line + 0.25).toFixed(2)}px.${blocks} Optional or sandboxed nodes use a 4,4 dash.`,
         `5. Connectors: orthogonal with 8px rounded corners. Core path ${r.accentColor} at ${(r.strokeWeight + 0.3).toFixed(1)}px, remote ${r.linkColor} at ${r.strokeWeight}px, internal ${r.mutedColor}; optional links dashed 4,3. Arrowheads are 8×6px solid triangles. Labels sit on a small rectangle in the wall colour.`,
-        `6. Type: title in ${L("titleFont", r.titleFont)}, 24–32px, ${r.inkColor}. Node title 12–13px, weight 600. Subtitles and labels in Geist Mono 9–11px, ${r.mutedColor}.`,
-        `7. Layout: canvas about 960×600, nodes 150–216px wide and 64–96px tall, 4px grid, 40px outer margin, a one-line legend at the bottom.`,
-        `8. Rules: no gradients or effects beyond the above; all text at WCAG contrast ≥ 4.5:1.`,
+        `6. Around the drawing: ${L("headerBar", r.headerBar || "rule")}; ${L("frame", r.frame || "none")}.`,
+        `7. Type: title in ${L("titleFont", r.titleFont)}, 24–32px, ${r.inkColor}. Node title 12–13px, weight 600. Subtitles and labels in Geist Mono 9–11px, ${r.mutedColor}.`,
+        `8. Layout: canvas about 960×600, nodes 150–216px wide and 64–96px tall, 4px grid, 40px outer margin, a one-line legend at the bottom.`,
+        `9. Rules: no gradients or effects beyond the above; all text at WCAG contrast ≥ 4.5:1.`,
       ].join("\n");
     }
     return [
@@ -1275,9 +1512,10 @@
       `3. 分區隔間：${L("glassType", r.glassType)}${r.glassType === "none" ? "" : `（著色 ${r.glassColor}、霧度 ${pct(r.glassOpacity)}、五金：${L("glassHardware", r.glassHardware)}、框色 ${r.glassBorderColor} 1px）`}。`,
       `4. 節點：${L("nodeStyle", r.nodeStyle)}，圓角 ${r.nodeRadius}px、外框 ${line}px。一般節點填色 ${r.nodeSurface}、外框 ${r.inkColor}；次要節點填色 ${r.nodeSecondary}；收邊色 ${r.trimColor}。全圖只有一個主焦點：填色 ${heroFill}、外框 ${heroLine} ${(line + 0.25).toFixed(2)}px。${blocks}選用或沙箱節點用 4,4 虛線框。`,
       `5. 連線：正交折線、轉角圓弧 8px。核心路徑 ${r.accentColor} ${(r.strokeWeight + 0.3).toFixed(1)}px，遠端連線 ${r.linkColor} ${r.strokeWeight}px，內部連線 ${r.mutedColor}；選用連線用 4,3 虛線。箭頭為 8×6px 實心三角。線上標籤墊一塊與底牆同色的小底。`,
-      `6. 字體：標題 ${L("titleFont", r.titleFont)} 24–32px、${r.inkColor}；節點主字 12–13px 字重 600；副標與標籤用 Geist Mono 9–11px、${r.mutedColor}；繁體中文最低 12px。`,
-      `7. 版面：畫布約 960×600，節點寬 150–216px、高 64–96px，4px 網格對齊，外圍留白 40px，底部一行圖例。`,
-      `8. 規範：不加上述以外的漸層或特效；全文字通過 WCAG ≥ 4.5:1 對比。`,
+      `6. 頁首與外框：${L("headerBar", r.headerBar || "rule")}；${L("frame", r.frame || "none")}。`,
+      `7. 字體：標題 ${L("titleFont", r.titleFont)} 24–32px、${r.inkColor}；節點主字 12–13px 字重 600；副標與標籤用 Geist Mono 9–11px、${r.mutedColor}；繁體中文最低 12px。`,
+      `8. 版面：畫布約 960×600，節點寬 150–216px、高 64–96px，4px 網格對齊，外圍留白 40px，底部一行圖例。`,
+      `9. 規範：不加上述以外的漸層或特效；全文字通過 WCAG ≥ 4.5:1 對比。`,
     ].join("\n");
   }
 
@@ -1285,6 +1523,7 @@
     adjustForContrast,
     label,
     shortLabel,
+    optionsOf: (group) => Object.keys(LABELS[group]),
     materialEyebrow,
     translateDiagram,
     diagramMeta,
@@ -1301,7 +1540,7 @@
     evaluateRecipeContrast,
     autoFixContrast,
     renderDiagramSVG,
-    getHeaderBarMarkup,
+    renderTitleStrip,
     buildStandaloneHTML,
     buildPromptFromRecipe,
   };

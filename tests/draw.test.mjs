@@ -31,16 +31,16 @@ function project(files) {
 const FLOW = "flowchart LR\n  a[下單] --> b{有貨？}\n  b -->|有| c[出貨]\n  style a fill:#f00\n";
 
 test("a folder becomes SVG files next to the sources, and only changes are written", () => {
-  const p = project({ "docs/order.mmd": FLOW, "docs/deep/er.mermaid": "graph TD\nA-->B", "docs/seq.mmd": "sequenceDiagram\nA->>B: hi", "docs/notes.txt": "a\nb", "docs/node_modules/x.mmd": FLOW });
+  const p = project({ "docs/order.mmd": FLOW, "docs/deep/er.mermaid": "graph TD\nA-->B", "docs/rel.mmd": "erDiagram\nA ||--o{ B : has", "docs/notes.txt": "a\nb", "docs/node_modules/x.mmd": FLOW });
   const first = p.run(["docs", "--json"]);
   assert.equal(first.code, 0, first.err);
-  assert.deepEqual(first.json().results.map((r) => [r.source, r.status]), [["docs/deep/er.mermaid", "written"], ["docs/order.mmd", "written"], ["docs/seq.mmd", "skipped"]]);
+  assert.deepEqual(first.json().results.map((r) => [r.source, r.status]), [["docs/deep/er.mermaid", "written"], ["docs/order.mmd", "written"], ["docs/rel.mmd", "skipped"]]);
   assert.equal(first.json().results[1].ignoredLines, 1);
   const svg = p.read("docs/order.svg");
   assert.match(svg, /^<svg width="\d+" height="\d+" viewBox=/);
   assert.match(svg, /下單/);
   assert.doesNotMatch(svg, /data-node|data-layer|cursor:pointer|undefined|NaN/);
-  assert.deepEqual(p.list("docs"), ["deep", "node_modules", "notes.txt", "order.mmd", "order.svg", "seq.mmd"]);
+  assert.deepEqual(p.list("docs"), ["deep", "node_modules", "notes.txt", "order.mmd", "order.svg", "rel.mmd"]);
 
   assert.match(p.run(["docs"]).out, /order\.svg \(unchanged\)/);
   assert.equal(p.run(["docs", "--check"]).code, 0);
@@ -61,8 +61,8 @@ test("a broken source names its line and does not stop the others", () => {
   assert.match(r.err, /steps\.mmd:1: does not start with flowchart/);
   assert.ok(p.has("b.svg") && !p.has("a.svg") && !p.has("steps.svg"));
   assert.match(p.run(["a.mmd"], { lang: "zh_TW.UTF-8" }).err, /a\.mmd:3: 括號或引號沒有收尾/);
-  p.put("seq.mmd", "sequenceDiagram\nA->>B: hi");
-  assert.equal(p.run(["seq.mmd"]).code, 1, "a file asked for by name is not skipped");
+  p.put("rel.mmd", "erDiagram\nA ||--o{ B : has");
+  assert.equal(p.run(["rel.mmd"]).code, 1, "a file asked for by name is not skipped");
 });
 
 test("plain steps, standard input and edit links", () => {
@@ -74,8 +74,8 @@ test("plain steps, standard input and edit links", () => {
   const { ok, svg, edit } = p.run(["-", "--json", "--link"], { input: FLOW }).json();
   assert.ok(ok && svg.startsWith("<svg "));
   const [, , diagram, values, source] = JSON.parse(Buffer.from(edit.split("#r/")[1], "base64url").toString());
-  assert.deepEqual([diagram, values.length, source], [3, 27, FLOW]);
-  const bad = p.run(["-", "--json"], { input: "sequenceDiagram" });
+  assert.deepEqual([diagram, values.length, source], [3, 28, FLOW]);
+  const bad = p.run(["-", "--json"], { input: "erDiagram" });
   assert.equal(bad.code, 1);
   assert.equal(bad.json().error.code, "unsupported");
   const big = p.run(["-", "--json", "--link"], { input: `${FLOW}%% ${"x".repeat(20001)}` });
@@ -99,6 +99,21 @@ test("styles come from an id, a recipe file or a share link, with an own main co
   assert.match(p.run(["a.mmd", "--style", "house.json"]).err, /invalid fields: wallColor/);
 });
 
+test("a document gives one picture per Mermaid block, with a dark version for dark readers", () => {
+  const p = project({ "docs/guide.md": `# Guide\n\`\`\`mermaid\n---\ntitle: The "big" one\n---\n${FLOW}\`\`\`\n1. list\n   ~~~mermaid\n   sequenceDiagram\n     A->>B: hi\n   ~~~\n\`\`\`mermaid\nerDiagram\n\`\`\`\n\`\`\`js\nflowchart\n\`\`\`\n` });
+  const r = p.run(["docs/guide.md", "--dark", "terminal"]);
+  assert.equal(r.code, 0, r.err);
+  assert.deepEqual(p.list("docs"), ["guide-1-dark.svg", "guide-1.svg", "guide-2-dark.svg", "guide-2.svg", "guide.md"]);
+  assert.match(r.out, /<source media="\(prefers-color-scheme: dark\)" srcset="guide-1-dark\.svg">\s+<img alt="The &quot;big&quot; one" src="guide-1\.svg">/);
+  assert.equal(r.out.match(/guide\.md:17: skipped/g).length, 1, "what cannot be drawn is said once, with its line in the document");
+  assert.notEqual(p.read("docs/guide-1.svg").match(/id="(dsg-\w+)/)[1], p.read("docs/guide-1-dark.svg").match(/id="(dsg-\w+)/)[1], "both fit in one page");
+  assert.equal(p.run(["docs/guide.md", "--dark", "terminal", "--check"]).code, 0);
+  assert.match(p.run(["docs/guide.md", "--out", "img"]).out, /!\[The "big" one\]\(\.\.\/img\/guide-1\.svg\)/);
+  p.put("bad.md", "text\n\n```mermaid\nflowchart LR\na --> b[oops\n```\n");
+  const bad = p.run(["bad.md"]);
+  assert.deepEqual([bad.code, /bad\.md:5: Unclosed/.test(bad.err)], [1, true], bad.err);
+});
+
 test("it refuses to overwrite work that is not its own, or to guess", () => {
   const p = project({ "a.mmd": FLOW, "a.svg": "<svg>drawn by hand</svg>", "x/b.mmd": FLOW, "y/b.mmd": FLOW, "a.txt": "a\nb", "doc.md": "# hi" });
   const r = p.run(["a.mmd"]);
@@ -109,7 +124,7 @@ test("it refuses to overwrite work that is not its own, or to guess", () => {
   assert.ok(p.has("img/a.svg"));
   assert.equal(p.run([".", "--out", "all"]).code, 0);
   assert.ok(p.has("all/x/b.svg") && p.has("all/y/b.svg"));
-  for (const args of [[], ["nope.mmd"], ["a.mmd", "--style", "nope"], ["a.mmd", "--color", "teal"], ["a.mmd", "--typo"], ["a.mmd", "a.txt"], ["x/b.mmd", "y/b.mmd", "--out", "o"], ["doc.md"], ["-", "--check"], ["a.mmd", "--style", "https://x/#r/broken"]]) {
+  for (const args of [[], ["nope.mmd"], ["a.mmd", "--style", "nope"], ["a.mmd", "--color", "teal"], ["a.mmd", "--typo"], ["a.mmd", "a.txt"], ["x/b.mmd", "y/b.mmd", "--out", "o"], ["doc.md"], ["a.svg"], ["-", "--check"], ["-", "--dark", "crt"], ["a.mmd", "--dark", "nope"], ["a.mmd", "--style", "https://x/#r/broken"]]) {
     const bad = p.run(args);
     assert.equal(bad.code, 2, args.join(" "));
     assert.ok(bad.err && !/\n\s+at /.test(bad.err), `${args.join(" ")}: a message, not a stack trace`);

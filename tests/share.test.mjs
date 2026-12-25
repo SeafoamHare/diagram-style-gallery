@@ -4,6 +4,7 @@ import { test } from "node:test";
 globalThis.window = globalThis;
 globalThis.location = new URL("https://example.test/gallery/index.html?lang=en#composer");
 await import("../flow-layout.js");
+await import("../other-diagrams.js");
 await import("../templates.js");
 await import("../draw.js");
 await import("../share.js");
@@ -15,7 +16,7 @@ const RECIPE = {
   glassType: "fluted", glassColor: "#e4eceb", glassOpacity: 0.54, glassBorderColor: "#2d3033", glassHardware: "rail",
   nodeStyle: "gallery", nodeSurface: "#faf9f5", nodeSecondary: "#f1f0eb", nodeHeroFill: "#faf4ea", nodeRadius: 0, trimColor: "#cfc9be",
   inkColor: "#1c1d1f", mutedColor: "#404347", accentColor: "#85421a", linkColor: "#27475e",
-  strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE · 清水模", headerBar: "fluted",
+  strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE · 清水模", headerBar: "fluted", frame: "double",
 };
 const encode = (data) => Buffer.from(JSON.stringify(data)).toString("base64url");
 
@@ -68,5 +69,24 @@ test("submission links open the prefilled issue form", () => {
   assert.equal(url.pathname, "/SeafoamHare/diagram-style-gallery/issues/new");
   assert.equal(url.searchParams.get("template"), "submit-style.yml");
   assert.deepEqual(JSON.parse(url.searchParams.get("recipe")).recipe, RECIPE);
+  assert.deepEqual(S.decodeRecipe(url.searchParams.get("preview").split("#r/")[1], RECIPE).recipe, RECIPE);
   assert.ok(url.href.length < 8000, `${url.href.length} characters`);
+});
+
+test("title, bar and frame are part of the picture itself", () => {
+  const { graph } = globalThis.FlowLayout.parse("甲 -> 乙");
+  const draw = (patch, title = "退貨 <流程>") => E.renderDiagramSVG("mine", { ...RECIPE, ...patch }, "t", { plan: globalThis.FlowLayout.layout(graph), title });
+  const size = (svg) => svg.match(/viewBox="0 0 (\S+) (\S+)"/).slice(1).map(Number);
+  const plain = draw({ headerBar: "none", frame: "none" }, "");
+  for (const headerBar of E.optionsOf("headerBar")) {
+    for (const frame of E.optionsOf("frame")) {
+      const svg = draw({ headerBar, frame });
+      assert.ok(svg.includes("退貨 &lt;流程&gt;</text>"), `${headerBar} ${frame}: the title is drawn and escaped`);
+      assert.ok(!/NaN|undefined/.test(svg), `${headerBar} ${frame}`);
+      assert.ok(size(svg)[1] > size(plain)[1], `${headerBar} ${frame}: the picture grows with its title`);
+    }
+  }
+  const { frame, ...older } = RECIPE; // saved before frames existed
+  assert.equal(E.renderDiagramSVG("mine", older, "t", { plan: globalThis.FlowLayout.layout(graph), title: "" }), draw({ frame: "none" }, ""));
+  assert.ok(frame);
 });

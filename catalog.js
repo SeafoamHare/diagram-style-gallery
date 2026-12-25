@@ -40,10 +40,41 @@ window.DIAGRAM_GALLERY_CATALOG = {
   }
  ],
  "diagramLabels": {
+  "everyday": "日常流程圖",
   "architecture": "系統架構圖",
   "flowchart": "Agent 流程圖",
   "sequence": "工具時序圖"
  },
+ "uses": [
+  {
+   "id": "slides",
+   "label": "簡報"
+  },
+  {
+   "id": "report",
+   "label": "報告與論文"
+  },
+  {
+   "id": "handbook",
+   "label": "手冊與公告"
+  },
+  {
+   "id": "docs",
+   "label": "技術文件"
+  },
+  {
+   "id": "teaching",
+   "label": "教學"
+  },
+  {
+   "id": "social",
+   "label": "貼文與海報"
+  },
+  {
+   "id": "print",
+   "label": "列印"
+  }
+ ],
  "styles": [
   {
    "id": "concrete-fluted",
@@ -91,6 +122,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#85421a"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -115,7 +147,9 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Slate blue"
     ],
     "prompt": "Draw this diagram in the “Fluted Glass & Gallery Frames” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Minimalist concrete homes × frameless museum hanging\n- Palette: Concrete #dad9d4 / Gallery white #faf9f5 / Fluted glass #e4e6e5 / Walnut #85421a / Slate blue #27475e\n- Craft: Base wall is plain concrete #dad9d4 with 192×120 formwork joints and six tie holes per panel; zones are vertically fluted glass between black aluminium top and bottom rails; nodes are opaque off-white or pale stone with a 1.8px bottom edge and a soft wall-lift shadow; the focal node has a walnut #85421a border with a 4px inset double-line mat.\n- Nodes: 200×72px, corner radius 0px (service: #faf9f5, #1c1d1f 1px). One focal node, 200×96px: #faf4ea, #85421a 1.2px.\n- Connectors: #27475e 1.2px, #404347 1px dashed 4,3, #85421a 1.4px, #404347 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 500; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [],
+   "searchWords": "淺色 亮色 light 高級 質感 奢華 建築 elegant luxury premium architecture"
   },
   {
    "id": "concrete-bronze",
@@ -164,6 +198,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#7b3d16"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -188,7 +223,11 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Oxide green"
     ],
     "prompt": "Draw this diagram in the “Bronze Tea Glass & Oak Furniture” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Kyoto design inns × smoked tea glass and oak shelving\n- Palette: Concrete #dbd9d4 / Tea glass #cdc5b9 / Warm plaster #f9f7f2 / Dark oak #7b3d16 / Oxide green #2c4c48\n- Craft: Plain concrete #dbd9d4 wall with warm smoked-bronze glass zones and a diagonal warm sheen; nodes are opaque warm plaster #f9f7f2, the core is pale oak #f6ecdc, each with a 1.8px solid-wood bottom edge #9c6d42 and a soft wall-lift shadow.\n- Nodes: 200×72px, corner radius 0px (service: #f9f7f2, #1e1c1a 1px). One focal node, 200×96px: #f6ecdc, #7b3d16 1.2px.\n- Connectors: #2c4c48 1.2px, #423e39 1px dashed 4,3, #7b3d16 1.4px, #423e39 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 500; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "slides"
+   ],
+   "searchWords": "淺色 亮色 light 簡報 投影片 提案 ppt powerpoint keynote slides presentation deck pitch 粉彩 柔和 溫柔 溫暖 pastel soft gentle cozy 高級 質感 奢華 建築 elegant luxury premium architecture"
   },
   {
    "id": "concrete-frosted",
@@ -236,6 +275,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#8d3c1f"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -260,7 +300,11 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Nordic blue"
     ],
     "prompt": "Draw this diagram in the “Acid-Etched Frosted Glass & Matte Objects” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Quiet Japanese minimalism × acid-etched screens\n- Palette: Concrete #d9d8d4 / Etched frost #ecebe8 / Matte white #ffffff / Terracotta #8d3c1f / Nordic blue #24495e\n- Craft: Plain concrete #d9d8d4 wall with soft milky etched-glass zones and a bright top edge; nodes are opaque matte white #ffffff or pale grey with a soft relief shadow; the focal node uses a muted terracotta #8d3c1f double-line frame.\n- Nodes: 200×72px, corner radius 0px (service: #ffffff, #1b1c1e 1px). One focal node, 200×96px: #f9f5f0, #8d3c1f 1.2px.\n- Connectors: #24495e 1.2px, #424448 1px dashed 4,3, #8d3c1f 1.4px, #424448 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 500; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "report"
+   ],
+   "searchWords": "淺色 亮色 light 報告與論文 報告 論文 專題 作業 學術 report paper thesis academic white paper 商務 專業 正式 公司 企業 business professional corporate formal 簡單 乾淨 簡潔 minimal simple clean plain 日式 日本 和風 日系 無印 japanese japan zen muji"
   },
   {
    "id": "concrete-clear",
@@ -308,6 +352,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#185861"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -332,7 +377,11 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Steel blue"
     ],
     "prompt": "Draw this diagram in the “Ultra-Clear Low-Iron Glass & Black Steel” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Point-fixed glass façades × blackened steel and stone\n- Palette: Cool concrete #dadbd9 / Clear glass #dce4e3 / Mineral white #f9fafa / Oxide teal #185861 / Steel blue #224668\n- Craft: Cool grey concrete #dadbd9 wall with highly transparent low-iron glass pinned by round stainless fixings at each corner; nodes are mineral white #f9fafa with thin matte-black steel lines; the focal node uses an oxide-teal #185861 double-line frame.\n- Nodes: 200×72px, corner radius 0px (service: #f9fafa, #181b1d 1px). One focal node, 200×96px: #f1f7f7, #185861 1.2px.\n- Connectors: #224668 1.2px, #3d4448 1px dashed 4,3, #185861 1.4px, #3d4448 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 500; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "report"
+   ],
+   "searchWords": "淺色 亮色 light 報告與論文 報告 論文 專題 作業 學術 report paper thesis academic white paper 高級 質感 奢華 建築 elegant luxury premium architecture"
   },
   {
    "id": "concrete-atelier",
@@ -380,6 +429,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#804218"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -404,7 +454,11 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Charcoal"
     ],
     "prompt": "Draw this diagram in the “Concrete Atelier · Light, Glass & Timber” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: A minimalist studio: Ando light × low-iron glass × hinoki\n- Palette: Gallery grey #dad8d2 / Pale hinoki #f5ebd9 / Oak brown #804218 / Glass teal #1e545e / Charcoal #1a1c1c\n- Craft: Concrete #dad8d2 base with a slanted morning-light gradient; zones are low-iron frosted glass with a hint of teal; the core node uses pale straight-grain hinoki with a 4.5px solid-wood left edge #8b4b1e; objects cast a 3×4px sunlight shadow.\n- Nodes: 200×72px, corner radius 1px (service: #f3f2ee, #1a1c1c 1px). One focal node, 200×96px: patterned fill, #804218 1.2px.\n- Connectors: #1e545e 1.2px, #3e4143 1px dashed 4,3, #804218 1.4px, #3e4143 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 500; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "slides"
+   ],
+   "searchWords": "淺色 亮色 light 簡報 投影片 提案 ppt powerpoint keynote slides presentation deck pitch 高級 質感 奢華 建築 elegant luxury premium architecture"
   },
   {
    "id": "concrete-shadow",
@@ -452,6 +506,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#e2a45c"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -476,7 +531,11 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Moonlight teal"
     ],
     "prompt": "Draw this diagram in the “Nocturnal Concrete · Gallery Skylight” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Zumthor's Therme Vals × a concrete gallery at night\n- Palette: Basalt black #1b1d1f / Dark stone #24272a / Limestone white #eeede9 / Warm wood gold #e2a45c / Moonlight teal #7ac0cc\n- Craft: Dark basalt concrete #1b1d1f with recessed tie holes; one slanted warm gallery beam crosses the wall; zones are smoked glass with a faint lit top edge; the core is back-lit amber wood #e2a45c with a solid-wood light strip on its left; remote APIs use moonlight teal #7ac0cc.\n- Nodes: 200×72px, corner radius 0px (service: #24272a, #eeede9 1px). One focal node, 200×96px: rgba(226,164,92,0.13), #e2a45c 1.2px.\n- Connectors: #7ac0cc 1.2px, #b6b9be 1px dashed 4,3, #e2a45c 1.4px, #b6b9be 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 500; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "social"
+   ],
+   "searchWords": "深色 暗色 dark night 貼文與海報 海報 貼文 社群 文宣 活動 ig instagram poster post social banner 霓虹 科技 科幻 駭客 賽博龐克 neon tech cyberpunk sci-fi hacker futuristic 高級 質感 奢華 建築 elegant luxury premium architecture"
   },
   {
    "id": "concrete-light",
@@ -522,6 +581,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#7c3c0a"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -546,7 +606,9 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Shadow blue"
     ],
     "prompt": "Draw this diagram in the “Concrete · Skylight & Hard Shadow” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Tadao Ando's Church of the Light: slanted sun, hard shadows\n- Palette: Concrete #d9d8d3 / Lit face #f0efeb / Warm skylight #fff9e8 / Bronze #7c3c0a / Shadow blue #24435e\n- Craft: Plain concrete #d9d8d3 with two slanted warm light shafts and a faint lower-right shade; nodes cast a hard 4×5px sunlight shadow; bronze #7c3c0a marks the core and shadow-rock blue #24435e marks remote paths.\n- Nodes: 200×72px, corner radius 0px (service: #f0efeb, #18191b 1px). One focal node, 200×96px: rgba(124,60,10,0.08), #7c3c0a 1.2px.\n- Connectors: #24435e 1.2px, #3d4045 1px dashed 4,3, #7c3c0a 1.4px, #3d4045 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 500; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [],
+   "searchWords": "淺色 亮色 light"
   },
   {
    "id": "concrete-glass",
@@ -592,6 +654,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#175961"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -616,7 +679,9 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Ink teal"
     ],
     "prompt": "Draw this diagram in the “Concrete · Low-Iron Frosted Curtain” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: 21_21 Design Sight: silver concrete and low-iron curtain wall\n- Palette: Silver concrete #d6dbdc / Ice glass #f2f8f8 / Glass teal #175961 / Cold steel blue #21486b / Ink teal #172226\n- Craft: Cool silver concrete #d6dbdc with faintly teal low-iron frosted zones, 45° reflection stripes and a 1px white highlight along the top edge; core paths use glass teal #175961.\n- Nodes: 200×72px, corner radius 2px (service: #f2f8f8, #172226 1px). One focal node, 200×96px: rgba(23,89,97,0.08), #175961 1.2px.\n- Connectors: #21486b 1.2px, #3a4b52 1px dashed 4,3, #175961 1.4px, #3a4b52 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 500; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [],
+   "searchWords": "淺色 亮色 light"
   },
   {
    "id": "concrete-wood",
@@ -662,6 +727,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#7e4016"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -686,7 +752,11 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Ink charcoal"
     ],
     "prompt": "Draw this diagram in the “Concrete · Hinoki Timber & Louvers” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Kengo Kuma's timber louvres × concrete houses\n- Palette: Warm concrete #ddd9d0 / Pale hinoki #f4e8d4 / Cedar brown #7e4016 / Moss green #2b4b41 / Ink charcoal #201d19\n- Craft: Warm grey concrete #ddd9d0 with vertical timber louvres on both edges and in the header; the core node uses pale straight-grain hinoki #f4e8d4 with a 4.5px solid cedar strip #8b4b1e on its left.\n- Nodes: 200×72px, corner radius 0px (service: #f2efe8, #201d19 1px). One focal node, 200×96px: patterned fill, #7e4016 1.2px.\n- Connectors: #2b4b41 1.2px, #46413a 1px dashed 4,3, #7e4016 1.4px, #46413a 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 500; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "handbook"
+   ],
+   "searchWords": "淺色 亮色 light 手冊與公告 手冊 公告 規章 sop 員工 流程 handbook manual notice policy staff 日式 日本 和風 日系 無印 japanese japan zen muji 粉彩 柔和 溫柔 溫暖 pastel soft gentle cozy"
   },
   {
    "id": "concrete-cedar",
@@ -732,6 +802,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#6d3a1c"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -756,7 +827,9 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Matte black"
     ],
     "prompt": "Draw this diagram in the “Board-Formed Cedar Concrete & Black Steel” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Board-formed concrete × black steel and walnut\n- Palette: Cedar grey #dbd8d1 / Plaster white #f2f0ea / Dark walnut #6d3a1c / Black-steel blue #284b63 / Matte black #1d1c1a\n- Craft: Wall #dbd8d1 with alternating 36px horizontal grey bands of board-formed cedar grain; 1.2px matte-black steel outlines, dark walnut #6d3a1c trim and a crisp 2×3px shadow.\n- Nodes: 200×72px, corner radius 0px (service: #f2f0ea, #1d1c1a 1.2px). One focal node, 200×96px: rgba(109,58,28,0.08), #6d3a1c 1.2px.\n- Connectors: #284b63 1.2px, #43403b 1.2px dashed 4,3, #6d3a1c 1.4px, #43403b 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 500; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [],
+   "searchWords": "淺色 亮色 light 日式 日本 和風 日系 無印 japanese japan zen muji"
   },
   {
    "id": "concrete",
@@ -801,6 +874,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#9e3b20"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -825,7 +899,12 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Dark charcoal"
     ],
     "prompt": "Draw this diagram in the “Pure Exposed Concrete · Baseline” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Tadao Ando's bare concrete × weathering-steel red\n- Palette: Concrete #dfdeda / Pale stone #eae9e5 / Weathered rust #9e3b20 / Cold steel blue #2a435c / Dark charcoal #1c1d1f\n- Craft: Plain concrete #dfdeda with 192×120 formwork joints and six tie holes, square corners (rx=0); weathering-steel rust #9e3b20 for the core and cold steel blue #2a435c for remote APIs.\n- Nodes: 200×72px, corner radius 0px (service: #eae9e5, #1c1d1f 1px). One focal node, 200×96px: rgba(158,59,32,0.08), #9e3b20 1.4px.\n- Connectors: #2a435c 1.4px, #44464a 1px dashed 4,3, #9e3b20 1.4px, #44464a 1.4px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 500; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "report",
+    "print"
+   ],
+   "searchWords": "淺色 亮色 light 報告與論文 報告 論文 專題 作業 學術 report paper thesis academic white paper 列印 印刷 影印 紙本 黑白列印 print printing paper 簡單 乾淨 簡潔 minimal simple clean plain 灰階 單色 grayscale greyscale monochrome black and white"
   },
   {
    "id": "blueprint",
@@ -871,6 +950,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#1b4f9c"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -895,7 +975,15 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Azurite grey"
     ],
     "prompt": "Draw this diagram in the “Blueprint · Light Preset” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Classic engineering blueprints and system white papers\n- Palette: Blueprint paper #f4f7fb / Pure white #ffffff / Navy ink #1a2744 / Blueprint blue #1b4f9c / Azurite grey #3d4f72\n- Craft: Pale blueprint paper #f4f7fb, navy ink #1a2744 and engineering-blue accent #1b4f9c, with modest rounded corners and orthogonal connectors.\n- Nodes: 200×72px, corner radius 6px (service: #ffffff, #1a2744 1px). One focal node, 200×96px: rgba(27,79,156,0.08), #1b4f9c 1.2px.\n- Connectors: #3d4f72 1px dashed 4,3, #1b4f9c 1.2px, #1b4f9c 1.4px, #3d4f72 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "report",
+    "handbook",
+    "docs",
+    "teaching",
+    "print"
+   ],
+   "searchWords": "淺色 亮色 light 報告與論文 報告 論文 專題 作業 學術 report paper thesis academic white paper 手冊與公告 手冊 公告 規章 sop 員工 流程 handbook manual notice policy staff 技術文件 技術文件 開發 工程師 readme github wiki docs documentation engineering 教學 教室 上課 學生 老師 課堂 講義 teaching classroom school lesson worksheet 列印 印刷 影印 紙本 黑白列印 print printing paper 商務 專業 正式 公司 企業 business professional corporate formal 簡單 乾淨 簡潔 minimal simple clean plain"
   },
   {
    "id": "blueprint-dark",
@@ -941,6 +1029,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#7eb3f0"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -965,7 +1054,12 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Soft blue grey"
     ],
     "prompt": "Draw this diagram in the “Blueprint · Dark Preset” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Reading a deep-sea blueprint at night\n- Palette: Deep blueprint #1b2436 / Navy card #243044 / Snow text #f4f7fb / Sky light #7eb3f0 / Soft blue grey #b7c3d4\n- Craft: Deep navy background #1b2436, snow-white text #f4f7fb and sky-blue accent #7eb3f0, with every text at WCAG AA contrast or better.\n- Nodes: 200×72px, corner radius 6px (service: #243044, #f4f7fb 1px). One focal node, 200×96px: rgba(126,179,240,0.10), #7eb3f0 1.2px.\n- Connectors: #b7c3d4 1px dashed 4,3, #7eb3f0 1.2px, #7eb3f0 1.4px, #b7c3d4 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "slides",
+    "docs"
+   ],
+   "searchWords": "深色 暗色 dark night 簡報 投影片 提案 ppt powerpoint keynote slides presentation deck pitch 技術文件 技術文件 開發 工程師 readme github wiki docs documentation engineering 霓虹 科技 科幻 駭客 賽博龐克 neon tech cyberpunk sci-fi hacker futuristic"
   },
   {
    "id": "default",
@@ -1011,6 +1105,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#bf4520"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1035,7 +1130,14 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Steel blue"
     ],
     "prompt": "Draw this diagram in the “Default Editorial · Light Preset” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Academic papers and design criticism magazines\n- Palette: Pale paper #f5f5f5 / Pure white #ffffff / Slate ink #2d3142 / Brick orange #bf4520 / Steel blue #2e5aa8\n- Craft: Pale grey paper #f5f5f5, large serif title, slate ink #2d3142 and brick-orange #bf4520 focal colour; remote links use steel blue #2e5aa8.\n- Nodes: 200×72px, corner radius 6px (service: #ffffff, #2d3142 1px). One focal node, 200×96px: rgba(191,69,32,0.08), #bf4520 1.2px.\n- Connectors: #2e5aa8 1.2px, #4f5d75 1px dashed 4,3, #bf4520 1.4px, #4f5d75 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "report",
+    "handbook",
+    "docs",
+    "print"
+   ],
+   "searchWords": "淺色 亮色 light 報告與論文 報告 論文 專題 作業 學術 report paper thesis academic white paper 手冊與公告 手冊 公告 規章 sop 員工 流程 handbook manual notice policy staff 技術文件 技術文件 開發 工程師 readme github wiki docs documentation engineering 列印 印刷 影印 紙本 黑白列印 print printing paper 商務 專業 正式 公司 企業 business professional corporate formal 簡單 乾淨 簡潔 minimal simple clean plain 粉彩 柔和 溫柔 溫暖 pastel soft gentle cozy"
   },
   {
    "id": "default-dark",
@@ -1082,6 +1184,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#f08a59"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1106,7 +1209,11 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Sky blue"
     ],
     "prompt": "Draw this diagram in the “Default Editorial · Dark Preset” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: A hardback edition in a late-night study\n- Palette: Slate blue #2d3142 / Slate card #393e53 / Off-white #f5f5f5 / Bright orange #f08a59 / Sky blue #739fdf\n- Craft: Slate-blue background #2d3142, off-white #f5f5f5, bright orange accent #f08a59 and a serif title.\n- Nodes: 200×72px, corner radius 6px (service: #393e53, #f5f5f5 1px). One focal node, 200×96px: rgba(240,138,89,0.10), #f08a59 1.2px.\n- Connectors: #739fdf 1.2px, #bfc0c0 1px dashed 4,3, #f08a59 1.4px, #bfc0c0 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "slides"
+   ],
+   "searchWords": "深色 暗色 dark night 簡報 投影片 提案 ppt powerpoint keynote slides presentation deck pitch"
   },
   {
    "id": "graphite",
@@ -1152,6 +1259,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#a2572c"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1176,7 +1284,13 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Deep bronze"
     ],
     "prompt": "Draw this diagram in the “Graphite Copper · Light Preset” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Drafting graphite and oxidised copper\n- Palette: Warm graphite paper #f3f1ec / Bright white #ffffff / Graphite ink #1c1b19 / Copper #a2572c / Deep bronze #8a4a24\n- Craft: Warm graphite paper #f3f1ec, graphite ink #1c1b19 and steady copper #a2572c for emphasis.\n- Nodes: 200×72px, corner radius 6px (service: #ffffff, #1c1b19 1px). One focal node, 200×96px: rgba(162,87,44,0.08), #a2572c 1.2px.\n- Connectors: #8a4a24 1.2px, #4f4b44 1px dashed 4,3, #a2572c 1.4px, #4f4b44 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "slides",
+    "report",
+    "docs"
+   ],
+   "searchWords": "淺色 亮色 light 簡報 投影片 提案 ppt powerpoint keynote slides presentation deck pitch 報告與論文 報告 論文 專題 作業 學術 report paper thesis academic white paper 技術文件 技術文件 開發 工程師 readme github wiki docs documentation engineering 商務 專業 正式 公司 企業 business professional corporate formal 簡單 乾淨 簡潔 minimal simple clean plain"
   },
   {
    "id": "graphite-dark",
@@ -1222,6 +1336,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#e89a5c"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1246,7 +1361,11 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Light bronze"
     ],
     "prompt": "Draw this diagram in the “Graphite Copper · Dark Preset” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Anodised dark aluminium with bright copper\n- Palette: Deep graphite #1c1b19 / Graphite card #2a2824 / Warm white #f3f1ec / Bright copper #e89a5c / Light bronze #e8a070\n- Craft: Deep graphite background #1c1b19, warm white text #f3f1ec and warm bright-copper #e89a5c focal lines.\n- Nodes: 200×72px, corner radius 6px (service: #2a2824, #f3f1ec 1px). One focal node, 200×96px: rgba(232,154,92,0.10), #e89a5c 1.2px.\n- Connectors: #e8a070 1.2px, #c8c3b8 1px dashed 4,3, #e89a5c 1.4px, #c8c3b8 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "docs"
+   ],
+   "searchWords": "深色 暗色 dark night 技術文件 技術文件 開發 工程師 readme github wiki docs documentation engineering 高級 質感 奢華 建築 elegant luxury premium architecture"
   },
   {
    "id": "mono-print",
@@ -1292,6 +1411,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#111111"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1316,7 +1436,13 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Mid grey"
     ],
     "prompt": "Draw this diagram in the “Mono-Print · Light Preset” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Laser copies and textbook plates\n- Palette: Print paper #f7f7f4 / Pure white #ffffff / Charcoal text #2b2b2b / Pure black #111111 / Mid grey #4a4a4a\n- Craft: Fully achromatic greyscale; pure black #111111, line weight and dash patterns carry the hierarchy, so it survives black-and-white printing.\n- Nodes: 200×72px, corner radius 6px (service: #ffffff, #2b2b2b 1px). One focal node, 200×96px: rgba(17,17,17,0.08), #111111 1.2px.\n- Connectors: #4a4a4a 1px dashed 4,3, #111111 1.2px, #111111 1.4px, #4a4a4a 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "report",
+    "docs",
+    "print"
+   ],
+   "searchWords": "淺色 亮色 light 報告與論文 報告 論文 專題 作業 學術 report paper thesis academic white paper 技術文件 技術文件 開發 工程師 readme github wiki docs documentation engineering 列印 印刷 影印 紙本 黑白列印 print printing paper 商務 專業 正式 公司 企業 business professional corporate formal 簡單 乾淨 簡潔 minimal simple clean plain 灰階 單色 grayscale greyscale monochrome black and white"
   },
   {
    "id": "mono-print-dark",
@@ -1363,6 +1489,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#f0f0f0"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1387,7 +1514,11 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Silver grey"
     ],
     "prompt": "Draw this diagram in the “Mono-Print · Dark Preset” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Film negatives and high-contrast woodcuts\n- Palette: Charcoal #1c1c1c / Dark grey card #262626 / Soft white #f2f2f0 / Bright line #f0f0f0 / Silver grey #c8c8c8\n- Craft: Achromatic charcoal background #1c1c1c with bright #f0f0f0 lines and a greyscale hierarchy.\n- Nodes: 200×72px, corner radius 6px (service: #262626, #f2f2f0 1px). One focal node, 200×96px: rgba(240,240,240,0.10), #f0f0f0 1.2px.\n- Connectors: #c8c8c8 1px dashed 4,3, #f0f0f0 1.2px, #f0f0f0 1.4px, #c8c8c8 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "docs"
+   ],
+   "searchWords": "深色 暗色 dark night 技術文件 技術文件 開發 工程師 readme github wiki docs documentation engineering 灰階 單色 grayscale greyscale monochrome black and white"
   },
   {
    "id": "mondrian",
@@ -1433,6 +1564,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#c21e26"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1457,7 +1589,13 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Grid black"
     ],
     "prompt": "Draw this diagram in the “De Stijl · Neo-Plasticism” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: De Stijl: Mondrian's primary-colour grid\n- Palette: Canvas white #f6f4ec / De Stijl red #c21e26 / Primary yellow #f2c900 / Primary blue #184799 / Grid black #111111\n- Craft: Warm white canvas #f6f4ec, square corners and heavy black lines #111111; solid red #c21e26, yellow #f2c900 and blue #184799 mark the key role blocks.\n- Nodes: 200×72px, corner radius 0px (service: #ffffff, #111111 2px). One focal node, 200×96px: #c21e26, #111111 2px.\n- Connectors: #184799 2px, #111111 2px dashed 4,3, #c21e26 2.4px, #111111 2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 700; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "slides",
+    "teaching",
+    "social"
+   ],
+   "searchWords": "淺色 亮色 light 簡報 投影片 提案 ppt powerpoint keynote slides presentation deck pitch 教學 教室 上課 學生 老師 課堂 講義 teaching classroom school lesson worksheet 貼文與海報 海報 貼文 社群 文宣 活動 ig instagram poster post social banner 復古 懷舊 經典 vintage retro classic nostalgic 彩色 鮮豔 繽紛 大膽 colorful colourful vivid bright bold"
   },
   {
    "id": "constructivism",
@@ -1504,6 +1642,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#b21b16"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1528,7 +1667,11 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Deep taupe"
     ],
     "prompt": "Draw this diagram in the “Soviet Constructivism · 1925” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: 1925 Soviet Constructivist posters (Rodchenko, El Lissitzky)\n- Palette: Aged newsprint #efe5cf / Constructivist red #b21b16 / Charcoal #141414 / Cream text #f7f1e1 / Deep taupe #3f3a32\n- Craft: Aged poster paper #efe5cf, a black top banner with a red edge, geometric triangles cutting the four corners; core and gateway are solid constructivist red #b21b16 and charcoal #141414 with reversed text.\n- Nodes: 200×72px, corner radius 0px (service: #141414, #141414 1.8px). One focal node, 200×96px: #b21b16, #141414 2px.\n- Connectors: #3f3a32 1.8px dashed 4,3, #141414 2px, #b21b16 2.4px, #3f3a32 2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 700; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "social"
+   ],
+   "searchWords": "淺色 亮色 light 貼文與海報 海報 貼文 社群 文宣 活動 ig instagram poster post social banner 復古 懷舊 經典 vintage retro classic nostalgic 彩色 鮮豔 繽紛 大膽 colorful colourful vivid bright bold"
   },
   {
    "id": "bauhaus",
@@ -1574,6 +1717,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#b82922"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1598,7 +1742,14 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Bauhaus yellow"
     ],
     "prompt": "Draw this diagram in the “Bauhaus Dessau · 1923” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: The Bauhaus school: red circle, blue square, yellow triangle\n- Palette: Dessau paper #f4efe2 / Pure white #ffffff / Bauhaus red #b82922 / Bauhaus blue #1d4c8a / Bauhaus yellow #d9a404\n- Craft: Warm paper #f4efe2, square white boxes with a 5px solid red, blue or yellow module bar on the left; the header carries the three classic shapes.\n- Nodes: 200×72px, corner radius 0px (service: #ffffff, #161616 1.4px). One focal node, 200×96px: rgba(184,41,34,0.08), #b82922 1.6px.\n- Connectors: #1d4c8a 1.6px, #42403b 1.4px dashed 4,3, #b82922 1.4px, #42403b 1.6px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 700; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "slides",
+    "handbook",
+    "teaching",
+    "social"
+   ],
+   "searchWords": "淺色 亮色 light 簡報 投影片 提案 ppt powerpoint keynote slides presentation deck pitch 手冊與公告 手冊 公告 規章 sop 員工 流程 handbook manual notice policy staff 教學 教室 上課 學生 老師 課堂 講義 teaching classroom school lesson worksheet 貼文與海報 海報 貼文 社群 文宣 活動 ig instagram poster post social banner 可愛 活潑 年輕 有趣 cute playful fun kawaii 復古 懷舊 經典 vintage retro classic nostalgic 彩色 鮮豔 繽紛 大膽 colorful colourful vivid bright bold"
   },
   {
    "id": "ukiyoe",
@@ -1645,6 +1796,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#ae3120"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1669,7 +1821,12 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Ultramarine"
     ],
     "prompt": "Draw this diagram in the “Ukiyo-e · Washi Woodblock Print” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Edo woodblock prints: indigo dye and a vermilion seal\n- Palette: Washi #f4ebd9 / Light washi #fbf5e8 / Edo indigo #1b2a41 / Vermilion seal #ae3120 / Ultramarine #1f4875\n- Craft: Fibrous washi paper #f4ebd9 with double Edo-indigo outlines #1b2a41, a large Ming-style serif title, vermilion #ae3120 focus and a square signature seal.\n- Nodes: 200×72px, corner radius 2px (service: #fbf5e8, #1b2a41 1px). One focal node, 200×96px: rgba(174,49,32,0.08), #ae3120 1.2px.\n- Connectors: #1f4875 1.2px, #3b4d63 1px dashed 4,3, #ae3120 1.4px, #3b4d63 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Instrument Serif 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "handbook",
+    "social"
+   ],
+   "searchWords": "淺色 亮色 light 手冊與公告 手冊 公告 規章 sop 員工 流程 handbook manual notice policy staff 貼文與海報 海報 貼文 社群 文宣 活動 ig instagram poster post social banner 日式 日本 和風 日系 無印 japanese japan zen muji 粉彩 柔和 溫柔 溫暖 pastel soft gentle cozy 復古 懷舊 經典 vintage retro classic nostalgic"
   },
   {
    "id": "risograph",
@@ -1716,6 +1873,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#c43326"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1740,7 +1898,12 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Blue-grey ink"
     ],
     "prompt": "Draw this diagram in the “Risograph · 2-Ink Cobalt & Coral” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Indie two-ink risograph printing, slightly out of register\n- Palette: Recycled paper #f7f2e7 / Pale cream #fcf9f2 / Cobalt ink #1d4499 / Coral ink #c43326 / Blue-grey ink #2b4f9e\n- Craft: Recycled paper #f7f2e7 with a fine two-colour dot grain; only cobalt #1d4499 and coral #c43326 inks are used; nodes have a 4px misregistration filter in translucent red.\n- Nodes: 200×72px, corner radius 6px (service: #fcf9f2, #1d4499 1px). One focal node, 200×96px: rgba(196,51,38,0.08), #c43326 1.2px.\n- Connectors: #2b4f9e 1px dashed 4,3, #1d4499 1.2px, #c43326 1.4px, #2b4f9e 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Instrument Serif 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "teaching",
+    "social"
+   ],
+   "searchWords": "淺色 亮色 light 教學 教室 上課 學生 老師 課堂 講義 teaching classroom school lesson worksheet 貼文與海報 海報 貼文 社群 文宣 活動 ig instagram poster post social banner 可愛 活潑 年輕 有趣 cute playful fun kawaii 粉彩 柔和 溫柔 溫暖 pastel soft gentle cozy 復古 懷舊 經典 vintage retro classic nostalgic 彩色 鮮豔 繽紛 大膽 colorful colourful vivid bright bold"
   },
   {
    "id": "apollo",
@@ -1787,6 +1950,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#b83f0b"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1811,7 +1975,13 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Flight blue"
     ],
     "prompt": "Draw this diagram in the “Apollo Flight Manual Schematic” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: 1969 Apollo flight-system manuals\n- Palette: Archive paper #f2efe4 / Drawing white #faf8f1 / Ink black #16191d / Aerospace orange #b83f0b / Flight blue #1b4d78\n- Craft: Archive paper #f2efe4 inside an A–D / 1–3 coordinate frame, a fine 40px drafting grid and an engineering title block at the bottom; NASA orange #b83f0b and flight blue #1b4d78 mark key channels.\n- Nodes: 200×72px, corner radius 2px (service: #faf8f1, #16191d 1px). One focal node, 200×96px: rgba(184,63,11,0.08), #b83f0b 1.2px.\n- Connectors: #1b4d78 1.2px, #3f444c 1px dashed 4,3, #b83f0b 1.4px, #3f444c 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 600; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "handbook",
+    "docs",
+    "print"
+   ],
+   "searchWords": "淺色 亮色 light 手冊與公告 手冊 公告 規章 sop 員工 流程 handbook manual notice policy staff 技術文件 技術文件 開發 工程師 readme github wiki docs documentation engineering 列印 印刷 影印 紙本 黑白列印 print printing paper 復古 懷舊 經典 vintage retro classic nostalgic"
   },
   {
    "id": "braun",
@@ -1856,6 +2026,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#b83614"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1880,7 +2051,14 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Instrument green"
     ],
     "prompt": "Draw this diagram in the “Braun · Dieter Rams Functionalism” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Dieter Rams' 1960s Braun products\n- Palette: Aluminium #e8e7e2 / Matte white #f6f6f3 / Braun black #1f2022 / Button orange #b83614 / Instrument green #205c40\n- Craft: Anodised aluminium grey #e8e7e2 with precise tick marks along the top and a red, green and black three-button mark; button orange #b83614 marks the focus and instrument green #205c40 marks remote links.\n- Nodes: 200×72px, corner radius 2px (service: #f6f6f3, #1f2022 1px). One focal node, 200×96px: rgba(184,54,20,0.08), #b83614 1.2px.\n- Connectors: #205c40 1.2px, #45474a 1px dashed 4,3, #b83614 1.4px, #45474a 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 500; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "slides",
+    "report",
+    "handbook",
+    "print"
+   ],
+   "searchWords": "淺色 亮色 light 簡報 投影片 提案 ppt powerpoint keynote slides presentation deck pitch 報告與論文 報告 論文 專題 作業 學術 report paper thesis academic white paper 手冊與公告 手冊 公告 規章 sop 員工 流程 handbook manual notice policy staff 列印 印刷 影印 紙本 黑白列印 print printing paper 商務 專業 正式 公司 企業 business professional corporate formal 簡單 乾淨 簡潔 minimal simple clean plain"
   },
   {
    "id": "swiss",
@@ -1926,6 +2104,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#c22020"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1950,7 +2129,14 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Subway blue"
     ],
     "prompt": "Draw this diagram in the “Swiss International · Transit System” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Vignelli's New York subway map and Swiss typography\n- Palette: Off-white #f5f5f3 / Pure white #ffffff / Track black #111111 / Signal red #c22020 / Subway blue #184f94\n- Craft: Bright off-white #f5f5f3 with a 5px black top bar, reversed station-pill tags and bold 2.2px route arrows in signal red #c22020 and subway blue #184f94.\n- Nodes: 200×72px, corner radius 6px (service: #ffffff, #111111 1px). One focal node, 200×96px: rgba(194,32,32,0.08), #c22020 1.2px.\n- Connectors: #184f94 1.8px, #454545 1.4px dashed 4,3, #c22020 2.2px, #454545 1.8px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 700; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "slides",
+    "report",
+    "handbook",
+    "print"
+   ],
+   "searchWords": "淺色 亮色 light 簡報 投影片 提案 ppt powerpoint keynote slides presentation deck pitch 報告與論文 報告 論文 專題 作業 學術 report paper thesis academic white paper 手冊與公告 手冊 公告 規章 sop 員工 流程 handbook manual notice policy staff 列印 印刷 影印 紙本 黑白列印 print printing paper 商務 專業 正式 公司 企業 business professional corporate formal 簡單 乾淨 簡潔 minimal simple clean plain"
   },
   {
    "id": "crt",
@@ -1997,6 +2183,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#f2b83e"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -2021,7 +2208,12 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Cyan line"
     ],
     "prompt": "Draw this diagram in the “Oscilloscope · P31 Phosphor Glass” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: A lab oscilloscope with a P31 green phosphor tube\n- Palette: Phosphor black #0a130e / Deep green screen #102018 / P31 green #86f5ac / Trigger amber #f2b83e / Cyan line #5ce0cf\n- Craft: Dark green screen #0a130e with a 48px graticule and horizontal scan lines; monospace throughout; P31 phosphor green #86f5ac with amber #f2b83e focus.\n- Nodes: 200×72px, corner radius 6px (service: #102018, #86f5ac 1px). One focal node, 200×96px: rgba(242,184,62,0.12), #f2b83e 1.2px.\n- Connectors: #5ce0cf 1.2px, #52cf82 1px dashed 4,3, #f2b83e 1.4px, #52cf82 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist Mono 600; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "docs",
+    "social"
+   ],
+   "searchWords": "深色 暗色 dark night 技術文件 技術文件 開發 工程師 readme github wiki docs documentation engineering 貼文與海報 海報 貼文 社群 文宣 活動 ig instagram poster post social banner 霓虹 科技 科幻 駭客 賽博龐克 neon tech cyberpunk sci-fi hacker futuristic 復古 懷舊 經典 vintage retro classic nostalgic"
   },
   {
    "id": "matcha",
@@ -2067,6 +2259,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#2f6b3e"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -2091,7 +2284,13 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Pine teal"
     ],
     "prompt": "Draw this diagram in the “Matcha Green & Warm Cream Paper” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Kyoto tea rooms × warm handmade paper\n- Palette: Cream paper #f6f4ec / Pure white #ffffff / Dark pine #232d25 / Matcha green #2f6b3e / Pine teal #2a614f\n- Craft: Cream paper #f6f4ec, dark pine text #232d25, matcha green #2f6b3e focus and pine-teal #2a614f connectors.\n- Nodes: 200×72px, corner radius 6px (service: #ffffff, #232d25 1px). One focal node, 200×96px: rgba(47,107,62,0.08), #2f6b3e 1.2px.\n- Connectors: #2a614f 1.2px, #445347 1px dashed 4,3, #2f6b3e 1.4px, #445347 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "slides",
+    "handbook",
+    "teaching"
+   ],
+   "searchWords": "淺色 亮色 light 簡報 投影片 提案 ppt powerpoint keynote slides presentation deck pitch 手冊與公告 手冊 公告 規章 sop 員工 流程 handbook manual notice policy staff 教學 教室 上課 學生 老師 課堂 講義 teaching classroom school lesson worksheet 可愛 活潑 年輕 有趣 cute playful fun kawaii 日式 日本 和風 日系 無印 japanese japan zen muji 粉彩 柔和 溫柔 溫暖 pastel soft gentle cozy"
   },
   {
    "id": "indigo-amber",
@@ -2137,6 +2336,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#e5a93c"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -2161,7 +2361,12 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Clear-sky blue"
     ],
     "prompt": "Draw this diagram in the “Midnight Indigo & Warm Amber Gold” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: A midnight indigo sky with amber light\n- Palette: Midnight indigo #141b2d / Indigo card #1c2640 / Moon white #eef1f8 / Amber gold #e5a93c / Clear-sky blue #7aa2e3\n- Craft: Midnight indigo background #141b2d, moon-white text #eef1f8, amber gold #e5a93c core path and clear-sky blue #7aa2e3 remote links.\n- Nodes: 200×72px, corner radius 6px (service: #1c2640, #eef1f8 1px). One focal node, 200×96px: rgba(229,169,60,0.10), #e5a93c 1.2px.\n- Connectors: #7aa2e3 1.2px, #b4bfd8 1px dashed 4,3, #e5a93c 1.4px, #b4bfd8 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "slides",
+    "social"
+   ],
+   "searchWords": "深色 暗色 dark night 簡報 投影片 提案 ppt powerpoint keynote slides presentation deck pitch 貼文與海報 海報 貼文 社群 文宣 活動 ig instagram poster post social banner 霓虹 科技 科幻 駭客 賽博龐克 neon tech cyberpunk sci-fi hacker futuristic 高級 質感 奢華 建築 elegant luxury premium architecture"
   },
   {
    "id": "explore",
@@ -2230,7 +2435,9 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Link blue"
     ],
     "prompt": "Draw this diagram in the “Interactive Click-to-Inspect Architecture” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Interactive technical tours with a built-in inspector\n- Palette: Pale paper #f5f5f5 / Pure white #ffffff / Slate ink #2d3142 / Brick orange #bf4520 / Link blue #2e5aa8\n- Craft: A static SVG with a small vanilla-JS click inspector: select a node to expand its description and highlight the paths connected to it.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [],
+   "searchWords": "淺色 亮色 light"
   },
   {
    "id": "motion",
@@ -2299,7 +2506,9 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Link blue"
     ],
     "prompt": "Draw this diagram in the “Animated Flow & Sequence Playback” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Step-by-step animated flows and sequences\n- Palette: Pale paper #f5f5f5 / Pure white #ffffff / Slate ink #2d3142 / Flow orange #bf4520 / Link blue #2e5aa8\n- Craft: Pure-CSS path flow and staged reveal animation, with play and pause and a prefers-reduced-motion fallback.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [],
+   "searchWords": "淺色 亮色 light"
   },
   {
    "id": "sketchy",
@@ -2344,6 +2553,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#bf4520"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -2368,7 +2578,14 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Blue pen"
     ],
     "prompt": "Draw this diagram in the “Hand-Drawn Whiteboard Filter” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Excalidraw and team whiteboard sketches\n- Palette: Whiteboard grey #f5f5f5 / Pure white #ffffff / Slate ink #2d3142 / Orange-red pen #bf4520 / Blue pen #2e5aa8\n- Craft: Hand-drawn strokes from SVG feTurbulence plus feDisplacementMap, applied to shapes only so text stays sharp.\n- Nodes: 200×72px, corner radius 6px (service: #ffffff, #2d3142 1px). One focal node, 200×96px: rgba(191,69,32,0.08), #bf4520 1.2px.\n- Connectors: #2e5aa8 1.2px, #4f5d75 1px dashed 4,3, #bf4520 1.4px, #4f5d75 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "handbook",
+    "teaching",
+    "social",
+    "print"
+   ],
+   "searchWords": "淺色 亮色 light 手冊與公告 手冊 公告 規章 sop 員工 流程 handbook manual notice policy staff 教學 教室 上課 學生 老師 課堂 講義 teaching classroom school lesson worksheet 貼文與海報 海報 貼文 社群 文宣 活動 ig instagram poster post social banner 列印 印刷 影印 紙本 黑白列印 print printing paper 可愛 活潑 年輕 有趣 cute playful fun kawaii 手寫 塗鴉 草稿 白板 doodle handdrawn hand-drawn sketch whiteboard draft"
   },
   {
    "id": "terminal",
@@ -2419,6 +2636,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent-tint": "rgba(255,90,54,0.12)"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -2443,7 +2661,11 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Signal grey"
     ],
     "prompt": "Draw this diagram in the “CLI Terminal / TUI Box Drawing” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: Modern CLI and TUI windows\n- Palette: Terminal black #141414 / Title-bar grey #1b1b1b / Bright text #f5f5f5 / Bright orange #ff5a36 / Signal grey #9a9a9a\n- Craft: A macOS/Linux terminal window frame, dark ink background #141414, monospace throughout and one bright orange #ff5a36 accent.\n- Nodes: 200×72px, corner radius 6px (service: #1b1b1b, #f5f5f5 1px). One focal node, 200×96px: rgba(255,90,54,0.12), #ff5a36 1.2px.\n- Connectors: #f5f5f5 1.2px, #9a9a9a 1px dashed 4,3, #ff5a36 1.4px, #9a9a9a 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist Mono 700; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "docs"
+   ],
+   "searchWords": "深色 暗色 dark night 技術文件 技術文件 開發 工程師 readme github wiki docs documentation engineering 霓虹 科技 科幻 駭客 賽博龐克 neon tech cyberpunk sci-fi hacker futuristic"
   },
   {
    "id": "full-dotted",
@@ -2492,6 +2714,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-link": "#2e5aa8"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -2516,7 +2739,12 @@ window.DIAGRAM_GALLERY_CATALOG = {
      "Link blue"
     ],
     "prompt": "Draw this diagram in the “Full-Bleed Dot-Grid Notebook” style. Output one self-contained SVG (or HTML with inline SVG).\n- Character: A full-bleed dot-grid engineering notebook\n- Palette: Dot-grid ground #f5f5f5 / Card white #ffffff / Slate ink #2d3142 / Brick orange #bf4520 / Link blue #2e5aa8\n- Craft: A full-bleed CSS dot grid carries a floating white-framed diagram card, keeping generous margins and print compatibility.\n- Nodes: 200×72px, corner radius 6px (service: #ffffff, #2d3142 1px). One focal node, 200×96px: rgba(191,69,32,0.08), #bf4520 1.2px.\n- Connectors: #2e5aa8 1.2px, #4f5d75 1px dashed 4,3, #bf4520 1.4px, #4f5d75 1.2px; 8px rounded corners, 8×6px solid arrowheads.\n- Type: page title in Geist 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.\n- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.\n- Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1."
-   }
+   },
+   "uses": [
+    "slides",
+    "teaching"
+   ],
+   "searchWords": "淺色 亮色 light 簡報 投影片 提案 ppt powerpoint keynote slides presentation deck pitch 教學 教室 上課 學生 老師 課堂 講義 teaching classroom school lesson worksheet 手寫 塗鴉 草稿 白板 doodle handdrawn hand-drawn sketch whiteboard draft"
   }
  ],
  "community": []

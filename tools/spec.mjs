@@ -126,6 +126,18 @@ export function promptDetails(sp, lang) {
   ];
 }
 
+// The start, decision and highlighted step of a flowchart, as the gallery itself draws them.
+function flowExcerpt(s, defs) {
+  const { DiagramEngine: Engine, DrawKit: Draw } = globalThis;
+  const { plan } = Draw.planOf("flowchart TD\nstart([Start]) --> check{In stock?}\ncheck -->|yes| ship[Ship it]:::core");
+  const { text } = Draw.standaloneSVG(Engine.renderDiagramSVG("mine", Draw.recipeOf(s.id, s), "x", { plan, title: "" }));
+  const known = (id) => defs.includes(`id="${id}"`);
+  const arrow = (defs.match(/<marker\b[^>]*\bid="([^"]+)"/) || [])[1];
+  return text.slice(text.indexOf('<g transform="translate(')).replace("</svg>", "").replace(/^[ ]{8}/gm, "").replace(/\n\s*\n/g, "\n").trim()
+    .replace(/ (filter|marker-end|fill)="url\(#x-([\w-]+)\)"/g, (m, name, id) => (known(id) ? ` ${name}="url(#${id})"` : name === "marker-end" && arrow ? ` marker-end="url(#${arrow})"` : name === "fill" ? ' fill="none"' : ""))
+    .replace(/(\d+\.\d{2})\d+/g, "$1");
+}
+
 export function specMarkdown(s, lang, site) {
   const en = lang === "en";
   const sp = s.specimen;
@@ -143,6 +155,12 @@ export function specMarkdown(s, lang, site) {
   out.push(`- ${T("適合", "Best for")}: ${en ? s.en.bestFor : s.bestFor}`);
   out.push(`- ${T("明暗", "Tone")}: ${s.mode}`);
   out.push(`- ${T("官方標本", "Specimens")}: ${s.diagrams.map((d) => `${site}${s.files[d]}`).join(" · ")}`, "");
+  const drawable = !globalThis.DrawKit.NOT_FOR_PICTURES.includes(s.id);
+  if (drawable) {
+    const [first, ...rest] = globalThis.DrawKit.agentShortcut(s.id, lang).split("\n");
+    out.push(`## ${T("最快的做法：讓圖鑑排版", "Fastest way: let the gallery draw it")}`, "", first.replace(/^[^:：]+[:：]\s*/, "").replace(/^./, (c) => c.toUpperCase()), "", ...rest, "");
+    out.push(T("只有需要自己安排版面時，才照下面的數值手繪。", "Draw by hand from the numbers below only when the diagram needs a layout of its own."), "");
+  }
   out.push(`## ${T("視覺工藝", "Craft")}`, "", s.spec[lang], "");
 
   out.push(`## ${T("色彩", "Colour")}`, "", row(T("名稱", "Name"), "Hex"), row("---", "---"));
@@ -201,6 +219,9 @@ export function specMarkdown(s, lang, site) {
   }
   if (sp.excerpt.length) {
     out.push(`## ${T("節錄：一般節點、核心連線與主焦點", "Excerpt: a service node, the core link and the focal node")}`, "", "```svg", ...sp.excerpt, "```", "");
+  }
+  if (drawable) {
+    out.push(`## ${T("節錄：流程圖的起點、判斷與重點步驟", "Excerpt: start, decision and highlighted step of a flowchart")}`, "", "```svg", flowExcerpt(s, sp.defs), "```", "");
   }
   if (sp.legend.length) {
     out.push(`## ${T("圖例", "Legend")}`, "", "```svg", ...sp.legend, "```", "");

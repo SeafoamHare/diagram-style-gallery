@@ -150,39 +150,6 @@
     zh: "客戶下單 -> 有庫存？\n有庫存？ -> 出貨：有\n有庫存？ -> 通知客戶：沒有",
     en: "Customer orders -> In stock?\nIn stock? -> Ship it: yes\nIn stock? -> Tell the customer: no",
   };
-  const EXAMPLE = {
-    zh: {
-      title: "訂單系統",
-      source: `flowchart LR
-  user([顧客]) -->|HTTPS| gw[API Gateway<br/>TLS :443]
-  subgraph core [訂單領域]
-    order[訂單服務<br/>order-svc]:::core
-    pay[付款服務<br/>payment-svc]
-    order ==>|扣款| pay
-  end
-  gw --> order
-  order --> db[(PostgreSQL)]
-  order -.->|事件| bus[[Kafka]]
-  bus -.-> mail[通知服務<br/>Email · 簡訊]
-  pay --> bank[銀行 API]:::ext`,
-    },
-    en: {
-      title: "Order system",
-      source: `flowchart LR
-  user([Customer]) -->|HTTPS| gw[API Gateway<br/>TLS :443]
-  subgraph core [Order domain]
-    order[Order service<br/>order-svc]:::core
-    pay[Payment service<br/>payment-svc]
-    order ==>|charge| pay
-  end
-  gw --> order
-  order --> db[(PostgreSQL)]
-  order -.->|events| bus[[Kafka]]
-  bus -.-> mail[Notifications<br/>Email · SMS]
-  pay --> bank[Bank API]:::ext`,
-    },
-  };
-
   // focus: the id of the box picked as the focal point, "" for none, undefined to let the parser decide.
   // dir: "LR" or "TD" once the visitor turned a diagram whose text names no direction.
   function readKept(m) {
@@ -227,7 +194,7 @@
   function claim() {
     if (!cState.borrowed) return;
     cState.borrowed = false;
-    if (location.hash.startsWith("#r/")) window.GalleryApp.syncUrl("replace");
+    if (Share.IS_SHARED.test(location.hash)) window.GalleryApp.syncUrl("replace");
   }
 
   function restoreDraft() {
@@ -263,6 +230,17 @@
   function showBorrowed(input) {
     setAside();
     setMine({ ...input, own: false });
+  }
+
+  // A ready-made text to change. The visitor's own text, if any, stays one click away.
+  function useSample(id) {
+    const sample = window.FLOW_SAMPLES.find((x) => x.id === id);
+    if (!sample) return false;
+    showBorrowed({ source: sample[window.I18N.lang].text });
+    cState.diagram = "mine";
+    claim();
+    renderComposer();
+    return true;
   }
 
   // Pressing the button again walks through every diagram kept.
@@ -326,15 +304,62 @@
     return res.ok ? res.graph.nodes.length > 1 : Flow.isWholeDiagram(text);
   }
 
+  // Everything a visitor can switch to: diagrams of their own that were set aside, then the templates.
+  let listKey = "";
+  function renderMineList() {
+    const { lang } = window.I18N;
+    const list = byId("mineSample");
+    const kept = otherKept();
+    const key = JSON.stringify([lang, kept]);
+    if (key !== listKey) {
+      listKey = key;
+      const option = (value, name) => `<option value="${value}">${E.escapeHtml(name)}</option>`;
+      const sample = (x) => option(x.id, x[lang].name);
+      const nameOf = (m) => {
+        const res = Flow.parse(m.source);
+        return (m.title || (res.ok && (res.graph.title || res.graph.nodes[0].lines[0])) || m.source.trim().split("\n")[0]).slice(0, 40);
+      };
+      list.innerHTML = option("", t(kept.length ? "我的舊圖與範本…" : "從範本開始…"))
+        + (kept.length ? `<optgroup label="${t("我的舊圖")}">${kept.map((m, i) => option(`kept:${i}`, nameOf(m))).reverse().join("")}${option("forget", t("（刪除全部舊圖）"))}</optgroup>` : "")
+        + `<optgroup label="${t("範本")}">${window.FLOW_SAMPLES.filter((x) => !x.kind).map(sample).join("")}</optgroup>`
+        + `<optgroup label="Mermaid">${window.FLOW_SAMPLES.filter((x) => x.kind).map(sample).join("")}</optgroup>`;
+    }
+    list.value = "";
+  }
+
+  function chooseFromList(value) {
+    const kept = value.match(/^kept:(\d+)$/);
+    if (kept) {
+      const chosen = otherKept()[Number(kept[1])];
+      setAside();
+      cState.mineKept = cState.mineKept.filter((m) => m.source !== chosen.source);
+      store(STORAGE_MINE_KEPT, cState.mineKept);
+      setMine({ ...chosen, own: true });
+      claim();
+      renderComposer();
+    } else if (value === "forget") {
+      if (window.confirm(t("刪除清單裡的舊圖嗎？畫面上這張會留著。"))) {
+        cState.mineKept = [];
+        store(STORAGE_MINE_KEPT, []);
+      }
+      renderMinePanel(false);
+    } else {
+      useSample(value);
+    }
+  }
+
   function renderMinePanel(resetText) {
     const panel = byId("minePanel");
     panel.hidden = cState.diagram !== "mine";
-    byId("btnMineFlip").hidden = panel.hidden || cState.mine.sample;
+    byId("btnMineFlip").hidden = panel.hidden || cState.mine.sample || Boolean(cState.mine.stats && cState.mine.stats.kind === "sequence");
     if (panel.hidden) return;
     const m = cState.mine;
     byId("btnMineClear").hidden = !m.source.trim();
     byId("btnMineRestore").hidden = !otherKept().length;
-    byId("btnMineAsk").hidden = !m.error || m.error.code !== "unsupported";
+    const ask = byId("btnMineAsk");
+    ask.hidden = !m.error || !["unsupported", "wish", "boxart"].includes(m.error.code);
+    ask.textContent = ask.hidden ? "" : t(m.error.code === "unsupported" ? "複製給 AI 畫" : "請 AI 整理成步驟");
+    renderMineList();
     byId("mineSource").placeholder = `${t("貼上 Mermaid，或直接打步驟：")}\n\n${PLACEHOLDER[window.I18N.lang]}`;
     if (resetText) {
       byId("mineSource").value = m.source;
@@ -358,7 +383,8 @@
       return;
     }
     status.textContent = m.sample ? t("現在是範例，貼上或打字就會換成你的。") : [
-      t("{0} 個方塊 · {1} 條線", m.stats.nodes.length, m.stats.edges.length),
+      t(m.stats.kind === "sequence" ? "{0} 個角色 · {1} 則訊息" : "{0} 個方塊 · {1} 條線", m.stats.nodes.length, m.stats.edges.length),
+      m.stats.others ? t("文字裡還有 {0} 張圖，這裡只畫第一張", m.stats.others) : "",
       m.stats.skipped ? t("略過 {0} 行不像步驟的文字", m.stats.skipped) : "",
       m.stats.ignored ? t("略過 {0} 行樣式設定，外觀由風格決定", m.stats.ignored) : "",
     ].filter(Boolean).join(" · ");
@@ -514,12 +540,12 @@
     toast(t("已依未鎖定圖層混搭新組合 🎲"));
   }
 
-  function loadPreset(slug) {
-    const meta = window.DIAGRAM_GALLERY_CATALOG.styles.find((s) => s.id === slug);
-    const base = Draw.recipeOf(slug, meta);
-    if (!base) return false;
-    loadRecipe(base, { name: meta ? (window.I18N.lang === "en" ? meta.enName : meta.name) : "", baseId: slug });
-    return true;
+  const preset = (id) => Draw.styleById(id, window.I18N.lang);
+
+  // The interactive and the animated sample cannot be drawn in; as a picture they look like "default".
+  function loadPreset(id) {
+    const { recipe, ...found } = preset(id) || preset("default");
+    loadRecipe(recipe, found);
   }
 
   function changeMainColor(hex) {
@@ -583,7 +609,7 @@
         { name: t("焦點"), hex: r.accentColor },
         { name: t("遠端"), hex: r.linkColor },
       ],
-      diagrams: ["architecture", "flowchart", "sequence"],
+      diagrams: ["everyday", "architecture", "flowchart", "sequence"],
       recipe: r,
       prompt: E.buildPromptFromRecipe(r, name),
       savedAt,
@@ -614,6 +640,7 @@
       isUserCustom: false,
       isCommunity: true,
       inspiration: x.inspiration,
+      page: x.page,
       author: Share.GITHUB_HANDLE.test(x.author) ? x.author : "",
     }));
   }
@@ -676,14 +703,14 @@
   // Links and files must hold what the visitor sees, which a source with an error cannot give.
   function blockedByError() {
     if (cState.diagram !== "mine" || !cState.mine.error) return false;
-    toast(t("請先修正 Mermaid 語法，再匯出或分享"));
+    toast(t("文字還有地方看不懂，修好後就能下載或分享"));
     return true;
   }
 
   const exportPrefix = () => Draw.idPrefix(exportBasename(), cState.recipe);
 
   // What leaves the page: the visitor's title is drawn into the picture.
-  const pictureOf = (prefix) => E.renderDiagramSVG(cState.diagram, cState.recipe, prefix, cState.mine && { ...cState.mine, title: mineTitle(), heading: true });
+  const pictureOf = (prefix) => E.renderDiagramSVG(cState.diagram, cState.recipe, prefix, cState.mine && { ...cState.mine, title: mineTitle() });
 
   // Phones hand the picture to the share sheet, where "save image" puts it in the photo album.
   const canSendPicture = () => window.GalleryApp && window.GalleryApp.isNarrow() && Boolean(navigator.canShare)
@@ -716,7 +743,7 @@
   async function downloadCurrent(kind) {
     if (blockedByError()) return;
     const content = kind === "html"
-      ? E.buildStandaloneHTML(cState.diagram, cState.recipe, "", cState.mine)
+      ? E.buildStandaloneHTML(cState.diagram, cState.recipe, "", cState.mine && { ...cState.mine, title: mineTitle() })
       : pictureOf(exportPrefix());
     try {
       toast(t("已下載 {0}", await Share.download(kind, exportBasename(), content)));
@@ -759,10 +786,33 @@
     }
     const base = window.GalleryApp.getStyle(cState.baseId);
     const inspiration = byId("submitInspiration").value.trim() || (base && !base.isUserCustom ? t("改自 {0}", window.GalleryApp.styleName(base)) : name);
-    window.open(Share.submissionUrl({ name, inspiration, recipe: cState.recipe }), "_blank", "noopener");
+    // The small caption over the sample diagrams still names the style this one started from.
+    window.open(Share.submissionUrl({ name, inspiration, recipe: { ...cState.recipe, eyebrowTag: name.toUpperCase() }, sample: window.FLOW_EVERYDAY[window.I18N.lang] }), "_blank", "noopener");
   }
 
-  const promptText = () => window.GalleryApp.promptForAI(E.buildPromptFromRecipe(cState.recipe, cState.name || t("自訂風格")), "", cState.mine && !cState.mine.sample && cState.diagram === "mine" ? cState.mine.source : "");
+  // For text that is not steps yet: any assistant can turn it into lines this page reads.
+  const rewritePrompt = () => {
+    const { source, sample } = cState.mine;
+    const { zh, en } = {
+      zh: "請把下面的內容整理成流程步驟，只回覆步驟，不要說明。\n格式：\n- 第一行寫標題，用冒號結尾。\n- 之後一行一條連線：「步驟A -> 步驟B」。\n- 判斷用「？」結尾，每個答案各寫一行：「有庫存？ -> 出貨：有」「有庫存？ -> 通知客戶：沒有」。\n- 每個步驟 12 字以內；同一個步驟每次都用一樣的名字。\n- 不要加原文沒有的步驟。",
+      en: "Turn the text below into the steps of a flow. Reply with the steps only, no explanation.\nFormat:\n- First line: a title ending with a colon.\n- Then one link per line: \"Step A -> Step B\".\n- Decisions end with \"?\" and get one line per answer: \"In stock? -> Ship it: yes\" and \"In stock? -> Tell the customer: no\".\n- Keep each step under six words, and always write the same step the same way.\n- Do not add steps that are not in the text.",
+    };
+    const ask = window.I18N.lang === "en" ? en : zh;
+    return `${ask}\n\n${sample ? t("（把你的內容貼在這裡）") : source.trim()}`;
+  };
+  const copyRewrite = () => window.GalleryApp.copyText(rewritePrompt(), t("給 AI 的說明"));
+
+  const promptText = () => {
+    // A gallery style as it is has a full spec, and the command and links know it by its id.
+    const { baseId, recipe, original, mine, name, diagram } = cState;
+    const style = preset(baseId) && JSON.stringify(recipe) === JSON.stringify(original) ? baseId : "";
+    return window.GalleryApp.promptForAI(
+      E.buildPromptFromRecipe(recipe, name || t("自訂風格")),
+      style && window.GalleryApp.getStyle(style).profilePath ? window.GalleryApp.specUrl(style) : "",
+      mine && !mine.sample && diagram === "mine" ? mine.source : "",
+      style,
+    );
+  };
 
   function buildBOMText(r) {
     return [
@@ -777,10 +827,7 @@
     const r = cState.recipe;
     const isMine = cState.diagram === "mine";
     if (isMine) ensureMine();
-    const meta = isMine ? { title: mineTitle() } : E.diagramMeta(cState.diagram);
-    const hbar = E.getHeaderBarMarkup(r);
-    const hFont = r.titleFont === "serif" ? E.FONT_SERIF : r.titleFont === "mono" ? E.FONT_MONO : E.FONT_SANS;
-    const hWeight = r.titleFont === "serif" ? 400 : 500;
+    const meta = E.diagramMeta(cState.diagram);
     const borderCol = E.isDarkHex(r.wallColor) ? "rgba(255,255,255,0.14)" : "rgba(24,26,28,0.16)";
     const drawable = !isMine || cState.mine.plan;
     storeDraft();
@@ -789,22 +836,20 @@
     stageEl.style.background = r.wallColor;
     stageEl.style.color = r.inkColor;
     stageEl.innerHTML = `
-      <style>.comp-preview-frame ${hbar.css}</style>
       <div class="comp-preview-frame" data-raw>
-        ${hbar.html}
-        ${isMine ? "" : `<p class="comp-eyebrow" style="color:${r.mutedColor}">${meta.eyebrow} · ${E.escapeHtml((r.eyebrowTag || "CUSTOM STUDIO").toUpperCase())}</p>`}
-        ${meta.title ? `<h2 class="comp-h1" style="font-family:${hFont};font-weight:${hWeight};color:${r.inkColor}">${E.escapeHtml(meta.title)}</h2>` : ""}
-        <div class="comp-svg-box${isMine ? " is-mine" : ""}" style="border:1px solid ${borderCol}">
+        ${isMine ? "" : `<p class="comp-eyebrow" style="color:${r.mutedColor}">${meta.eyebrow} · ${E.escapeHtml((r.eyebrowTag || "CUSTOM STUDIO").toUpperCase())}</p>
+        <h2 class="comp-title">${E.renderTitleStrip(r, meta.title)}</h2>`}
+        <div class="comp-svg-box${isMine ? " is-mine" : ""}"${isMine ? "" : ` style="border:1px solid ${borderCol}"`}>
           ${drawable
-            ? E.renderDiagramSVG(cState.diagram, r, "live", cState.mine)
-            : `<p class="mine-empty">${t("文字修好後，圖會出現在這裡。")}</p>`}
+            ? pictureOf("live")
+            : `<p class="mine-empty">${t("文字看得懂之後，圖會出現在這裡。")}</p>`}
         </div>
       </div>`;
 
     const stale = isMine && Boolean(cState.mine.error);
     stageEl.classList.toggle("is-stale", stale);
     stageEl.classList.toggle("is-mine", isMine);
-    stageEl.dataset.note = stale && drawable ? t("上一版的圖，文字有誤") : isMine && cState.mine.sample ? t("範例") : "";
+    stageEl.dataset.note = stale && drawable ? t("這是上一版的圖") : isMine && cState.mine.sample ? t("範例") : "";
     byId("previewHint").hidden = !isMine || stale;
 
     // One tab stop for the whole picture; the arrow keys walk from box to box.
@@ -875,7 +920,16 @@
       <label class="c-picker-btn ${on && !known ? "selected" : ""}" ${on && !known ? `style="background:${on}"` : ""} title="${t("自己選顏色")}">
         <input type="color" id="mainColorInput" value="${on || cState.recipe.accentColor}" aria-label="${t("自己選顏色")}" />
         <span>${on && !known ? "" : "+"}</span>
-      </label>`;
+      </label>
+      <input type="text" class="hex-input" id="mainHex" value="${on}" maxlength="7" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="#1b4f9c" aria-label="${t("主色色碼")}" aria-describedby="colorNote" />`;
+    renderColorNote();
+  }
+
+  // The visitor's colour is changed only when text in it could not be read; then the page says so.
+  function renderColorNote() {
+    const wanted = cState.mainColor.toLowerCase();
+    const used = cState.recipe.accentColor.toLowerCase();
+    byId("colorNote").textContent = wanted && used !== wanted ? t("{0} 在這個底色上看不清楚，圖裡改用 {1}", wanted, used) : "";
   }
 
   function renderComposer() {
@@ -938,6 +992,8 @@
     const el = byId("composerDrawer");
     const scrollTop = el.scrollTop;
 
+    const choices = (field) => E.optionsOf(field).map((id) =>
+      `<button class="pill-choice ${(r[field] || "none") === id ? "active" : ""}" data-field="${field}" data-val="${id}">${E.shortLabel(field, id)}</button>`).join("");
     const wallDark = E.isDarkHex(r.wallColor);
     const tileInk = wallDark ? "rgba(255,255,255,0.34)" : "rgba(25,27,30,0.32)";
     const tileLine = wallDark ? "rgba(255,255,255,0.18)" : "rgba(25,27,30,0.13)";
@@ -1132,10 +1188,11 @@
               <button class="pill-choice ${r.titleFont === "mono" ? "active" : ""}" data-field="titleFont" data-val="mono">工程等寬</button>
             </div>
             <div class="pill-grid" style="margin-top:0.35rem">
-              ${[
-                ["none", "無飾條"], ["rule", "細黑線"], ["fluted", "長虹條"], ["bronze", "茶玻條"],
-                ["triad", "三材條"], ["light-slit", "光縫線"], ["wood", "木格柵"], ["clear", "清玻線"], ["primaries", "原色條"], ["poster", "海報帶"],
-              ].map(([id, lb]) => `<button class="pill-choice ${r.headerBar === id ? "active" : ""}" data-field="headerBar" data-val="${id}">${lb}</button>`).join("")}
+              ${choices("headerBar")}
+            </div>
+            <div class="ctrl-label">圖的外框</div>
+            <div class="pill-grid">
+              ${choices("frame")}
             </div>
           </div>` : ""}
       </section>`;
@@ -1167,11 +1224,25 @@
     };
     let choosing = false;
     byId("mainColor").addEventListener("input", (e) => {
+      if (e.target.id === "mainHex") return;
       if (!choosing) { pushHistory(); choosing = true; } // one undo step for the whole drag
       changeMainColor(e.target.value);
       renderStage();
+      renderColorNote();
     });
-    byId("mainColor").addEventListener("change", () => { choosing = false; renderComposer(); });
+    byId("mainColor").addEventListener("change", (e) => {
+      choosing = false;
+      if (e.target.id === "mainHex") {
+        const [, hex] = e.target.value.trim().match(/^#?([\da-f]{6}|[\da-f]{3})$/i) || [];
+        if (!hex && e.target.value.trim()) {
+          byId("colorNote").textContent = t("色碼要像 #1b4f9c 這樣");
+          return;
+        }
+        pushHistory();
+        changeMainColor(hex ? `#${(hex.length === 3 ? hex.replace(/./g, "$&$&") : hex).toLowerCase()}` : "");
+      }
+      renderComposer();
+    });
     byId("wcagBadge").onclick = () => { pushHistory(); cState.recipe = E.autoFixContrast(cState.recipe); renderComposer(); };
 
     byId("composerDiagSwitch").onclick = (e) => {
@@ -1193,8 +1264,9 @@
     const onType = () => {
       const source = byId("mineSource").value;
       typedHere = true;
-      if (!source.trim() && cState.mine.source.trim()) { // an emptied box starts afresh
-        if (readsAsDiagram(cState.mine.source)) setAside();
+      const [old, now] = [cState.mine.source.trim(), source.trim()];
+      if (old && now.length * 4 < old.length && now.length < 12) { // emptied, or selected and typed over: this starts afresh
+        if (readsAsDiagram(old)) setAside();
         cState.mine.focus = cState.mine.dir = undefined;
         byId("mineTitle").value = "";
       }
@@ -1218,7 +1290,11 @@
       useText(text);
       toast(t("已換成新貼的圖，舊的可以按「換回」"));
     });
-    byId("btnMineAsk").onclick = () => window.GalleryApp.copyText(promptText(), t("給 AI 的說明"));
+    byId("btnMineAsk").onclick = () => {
+      if (cState.mine.error && cState.mine.error.code !== "unsupported") copyRewrite();
+      else window.GalleryApp.copyText(promptText(), t("給 AI 的說明"));
+    };
+    byId("btnMineRewrite").onclick = copyRewrite;
     byId("btnMineFlip").onclick = () => {
       const { mine } = cState;
       const flip = { LR: "TD", RL: "TD", TD: "LR", TB: "LR", BT: "LR" };
@@ -1230,10 +1306,9 @@
       renderStage();
       renderMinePanel(true);
     };
-    byId("btnMineExample").onclick = () => {
-      const ex = EXAMPLE[window.I18N.lang];
-      showBorrowed(ex);
-      renderComposer();
+    byId("mineSample").onchange = (e) => {
+      chooseFromList(e.target.value);
+      window.GalleryApp.syncUrl("replace");
     };
     byId("btnMineRestore").onclick = restoreKept;
     byId("btnMineClear").onclick = () => {
@@ -1331,7 +1406,7 @@
       if (!byId("advanced").open) return;
       const target = e.target.closest("[data-layer]");
       if (!target) return;
-      const map = { wall: "wall", glass: "glass", nodes: "nodes", connectors: "colors" };
+      const map = { wall: "wall", glass: "glass", nodes: "nodes", connectors: "colors", heading: "colors" };
       const layer = map[target.dataset.layer];
       if (!layer) return;
       cState.activeLayer = layer;
@@ -1457,10 +1532,10 @@
   }
 
   // Opens a decoded share link: recipe, name, diagram and optionally the sender's own diagram.
-  function openShared({ name, diagram, recipe, mine }) {
+  function openShared({ name, diagram, recipe, mine, baseId }) {
     if (mine) showBorrowed(mine);
     cState.diagram = diagram;
-    loadRecipe(recipe, { name, keepColor: false, borrowed: true });
+    loadRecipe(recipe, { name, keepColor: false, borrowed: true, baseId });
   }
 
   window.I18N.onChange(() => {
@@ -1489,8 +1564,10 @@
     BASE_RECIPE,
     init: initComposer,
     loadPreset,
+    preset,
     pickStyle,
     useText,
+    useSample,
     readsAsDiagram,
     renameCustomStyle,
     loadCustomStyles,

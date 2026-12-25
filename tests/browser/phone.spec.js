@@ -27,7 +27,7 @@ test("everything is large enough for a finger and nothing runs off the side", as
 test("Back closes the enlarged picture first, then the style", async ({ page }) => {
   await page.goto("/");
   await page.locator(".stage-link").first().tap();
-  const image = await page.locator("#inspectorStageWrap img").boundingBox();
+  const image = await page.locator("#inspectorStageWrap svg").boundingBox();
   expect(image.width).toBeGreaterThanOrEqual(380);
   await page.tap(".stage-tap");
   await expect(page.locator("#zoomBody svg")).toBeVisible();

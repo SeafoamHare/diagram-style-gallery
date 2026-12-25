@@ -80,7 +80,26 @@
     "並排對比最多可選 4 套風格": "You can compare up to 4 styles",
     "找不到連結中的風格": "The style in this link was not found",
     "連結中的配方無法讀取": "The recipe in this link could not be read",
-    "已開啟分享的配方": "Opened the shared recipe",
+    "連結中的文字無法讀取": "The text in this link could not be read",
+    "已開啟連結裡的圖，你改的是自己的一份": "Opened the diagram in this link. Your changes stay with you",
+    "已套用連結裡的風格": "This link's style is in use",
+    "主色色碼": "Main colour code",
+    "{0} 在這個底色上看不清楚，圖裡改用 {1}": "{0} is hard to read on this background, so the picture uses {1}",
+    "色碼要像 #1b4f9c 這樣": "A colour code looks like #1b4f9c",
+    "我的舊圖與範本…": "Saved & templates…",
+    "我的舊圖": "My earlier diagrams",
+    "（刪除全部舊圖）": "(Delete all of these)",
+    "刪除清單裡的舊圖嗎？畫面上這張會留著。": "Delete the earlier diagrams in this list? The one on screen stays.",
+    "範本": "Templates",
+    "用途": "Use",
+    "用途不限": "Any use",
+    "簡報": "Slides",
+    "報告與論文": "Reports & papers",
+    "手冊與公告": "Handbooks & notices",
+    "技術文件": "Technical docs",
+    "教學": "Teaching",
+    "貼文與海報": "Posts & posters",
+    "列印": "Printing",
     "分享連結": "Share link",
     "連結": "link",
     "匯出失敗，請改用線上版網站再試": "Export failed. Try again on the online version.",
@@ -108,7 +127,6 @@
     "關閉 (Esc)": "Close (Esc)",
     "適用情境：": "Best for: ",
     "CSS 變數": "CSS variables",
-    "交給 AI 照著畫": "Hand it to your AI",
     "複製完整規格": "Copy full spec",
     "含尺寸、字級、線寬與可直接貼用的 SVG 定義": "Sizes, type, line weights and paste-ready SVG defs",
     "完整規格": "full spec",
@@ -128,7 +146,7 @@
 
     /* My diagram */
     "換方向": "Flip direction",
-    "文字修好後，圖會出現在這裡。": "The picture appears here once the text is fixed.",
+    "文字看得懂之後，圖會出現在這裡。": "The picture appears here once the text can be read.",
     "第 {0} 行：{1}": "Line {0}: {1}",
     "還沒有內容": "Nothing here yet",
     "看不懂「{0}」": "Could not read “{0}”",
@@ -137,13 +155,14 @@
     "多了一個 end": "Unexpected end",
     "不能連到包住自己的 subgraph「{0}」": "a box cannot link to the subgraph it is in: “{0}”",
     "subgraph「{0}」缺少 end": "subgraph “{0}” has no end",
+    "「{0}」沒有收尾": "“{0}” is never closed",
     "圖太大（{0}），請拆成幾張": "The diagram is too large ({0}). Split it into several.",
 
     /* Export */
     "全套 3 張 HTML": "All 3 as HTML",
     "正在下載全套 3 份獨立 HTML（架構 / 流程 / 時序）": "Downloading 3 standalone HTML files",
     "5 層配方 JSON": "the 5-layer recipe JSON",
-    "請先修正 Mermaid 語法，再匯出或分享": "Fix the Mermaid syntax before exporting or sharing",
+    "文字還有地方看不懂，修好後就能下載或分享": "Part of the text could not be read. Fix it to download or share",
     "放大": "Enlarge",
     "縮小": "Shrink",
     "放大檢視": "Enlarged view",
@@ -184,7 +203,7 @@
     "建築策展主題配色組合": "Colour pairs", "核心焦點主色": "Accent colour", "遠端 API 連線色": "Remote link colour", "主墨文字色": "Ink colour",
     "連線線寬": "Line weight", "極細 0.9": "Hairline 0.9", "標準 1.1": "Regular 1.1", "粗線 1.6": "Bold 1.6", "地鐵 2.1": "Transit 2.1",
     "標題字體與頁首飾條": "Title font and header bar", "現代無襯線": "Sans", "編輯部襯線": "Serif", "工程等寬": "Mono",
-    "無飾條": "No bar", "細黑線": "Thin rule", "長虹條": "Fluted", "茶玻條": "Tea glass", "三材條": "Triad", "光縫線": "Light slit", "木格柵": "Louvre", "清玻線": "Clear glass", "原色條": "Primaries", "海報帶": "Poster band",
+    "圖的外框": "Frame around the diagram",
     "素面紙": "Plain", "P-cone 清水模": "Tie-hole concrete", "杉板紋板模": "Board-formed", "工程格線": "Grid", "點陣紙": "Dots", "和紙纖維": "Washi", "CRT 掃描": "CRT",
     "無光束": "No beam", "斜射晨光": "Morning light", "雙束天光": "Twin skylights", "藝廊頂光": "Gallery light",
     "無陰影": "No shadow", "離牆軟陰影": "Soft lift", "硬邊日照影": "Hard sun", "Riso 錯版": "Riso offset",
@@ -238,10 +257,19 @@
     "貼上 Mermaid，或直接打步驟：": "Paste Mermaid, or just type steps:",
     "現在是範例，貼上或打字就會換成你的。": "This is a sample. Paste or type to replace it.",
     "{0} 個方塊 · {1} 條線": "Boxes: {0} · Lines: {1}",
+    "{0} 個角色 · {1} 則訊息": "{0} participants · {1} messages",
     "清空": "Clear",
     "略過 {0} 行不像步驟的文字": "{0} lines left out that are not steps",
     "略過 {0} 行樣式設定，外觀由風格決定": "{0} style lines skipped; the look comes from the style",
-    "這裡只能畫流程圖，畫不了 {0}": "Only flowcharts can be drawn here, not {0}",
+    "這裡還不會畫 {0}，可以請 AI 照這個風格畫": "{0} cannot be drawn here yet. An AI can draw it in this style",
+    "這裡不會自己想內容，請選一個範本來改，或請 AI 列出步驟再貼上": "This page does not make up content. Start from a template, or ask an AI to list the steps and paste them here",
+    "這是用符號拼出來的圖，方塊並排時讀不出誰連到誰，可以請 AI 改寫成步驟": "This is a picture made of characters. With boxes side by side, the links cannot be read. An AI can rewrite it as steps",
+    "這是 SVG 圖檔的內容，請貼上原本的步驟或 Mermaid": "This is the content of an SVG file. Paste the original steps or Mermaid instead",
+    "請 AI 整理成步驟": "Ask an AI to list the steps",
+    "文字裡還有 {0} 張圖，這裡只畫第一張": "{0} more diagrams in this text; only the first is drawn",
+    "內容還是一段文章？先請你用的 AI 整理成步驟，再把它的回覆整段貼回來。": "Still a paragraph of prose? Ask your AI assistant to turn it into steps first, then paste its whole reply here.",
+    "複製「請整理成步驟」給 AI": "Copy “turn this into steps” for an AI",
+    "（把你的內容貼在這裡）": "(paste your text here)",
     "我的 {0}": "My {0}",
     "我的風格": "My style",
     "正在產生圖片…": "Making the picture…",
@@ -251,7 +279,7 @@
     "請先取個名字": "Please give it a name",
     "改自 {0}": "Based on {0}",
     "自訂風格": "Custom style",
-    "上一版的圖，文字有誤": "Previous version: the text has an error",
+    "這是上一版的圖": "This is the previous version",
     "範例": "Sample",
     "有些字看不清楚，幫我修正": "Some text is hard to read. Fix it",
     "原色": "Original",
@@ -269,7 +297,21 @@
     "更新這套風格": "Update this style",
     "存成我的風格": "Save as my style",
     "另存成新的風格": "Save as a new style",
-    "打幾行步驟或貼上 Mermaid，挑一套風格，下載好看的流程圖。也能把風格交給 AI 照著畫。免費、免登入。": "Type a few steps or paste Mermaid, pick a style, download a good-looking flowchart. Or hand the style to your AI. Free, no sign-up.",
+    "免費流程圖產生器｜打字就能畫，33 套風格，免登入": "Free flowchart maker with 33 Mermaid styles, no sign-up",
+    "打幾行步驟或貼上 Mermaid，自動排成流程圖，套用藍圖、蒙德里安、清水模等 33 套風格，下載 PNG 或 SVG。免費、免登入。": "Turn plain steps or Mermaid flowcharts into styled diagrams: blueprint, Bauhaus, risograph and 30 more. Download PNG or SVG. Free, no account.",
+    "幾行字，變成好看的流程圖": "Turn a few lines of text into a polished flowchart",
+    "打幾行步驟或貼上 Mermaid，從 33 套風格挑一套，下載 PNG 或 SVG。免費、免登入、無浮水印。": "Type steps or paste Mermaid, pick one of 33 styles, download PNG or SVG. Free, no sign-up, no watermark.",
+    "或從範本開始改": "Or start from a template",
+    "全部範本": "All templates",
+    "流程圖範本": "Flowchart templates",
+    "你打的字": "What you type",
+    "看這套風格": "See this style",
+    "換一套風格看看": "Try another style",
+    "從範本開始": "Start from a template",
+    "從範本開始…": "Templates…",
+    "日常流程圖": "Everyday process",
+    "日常": "Everyday",
+    "看日常流程": "Everyday process",
     "← 所有風格": "← All styles",
     "深淺不限": "Light & dark",
     "看架構圖": "Architecture",
@@ -278,8 +320,7 @@
     "複製給 AI 畫": "Copy for an AI to draw",
     "寫法說明": "How to write it",
     "一行一個步驟，或用 -> 連起來。結尾加「？」會變成判斷。「有貨？ -> 出貨：有」會在線上寫「有」。": "One step per line, or join steps with ->. End with ? for a decision. \"In stock? -> Ship: yes\" writes \"yes\" on the line.",
-    "編號清單、Excel 表格、Mermaid 的 flowchart、整段 AI 回覆都可以直接貼。「如果有貨就出貨，否則通知客戶」會畫成兩條路。內容只存在你的瀏覽器。": "Numbered lists, spreadsheet rows, Mermaid flowcharts and whole AI replies can be pasted as they are. \"If paid, ship it, otherwise send a reminder\" becomes two paths. Your text stays in your browser.",
-    "放入 Mermaid 範例": "Insert a Mermaid example",
+    "編號清單、Excel 表格、Mermaid 的流程圖、時序圖和狀態圖、整段 AI 回覆都可以直接貼。「如果有貨就出貨，否則通知客戶」會畫成兩條路。內容只存在你的瀏覽器。": "Numbered lists, spreadsheet rows, Mermaid flowcharts, sequence and state diagrams, and whole AI replies can be pasted as they are. \"If paid, ship it, otherwise send a reminder\" becomes two paths. Your text stays in your browser.",
     "⤢ 放大": "⤢ Enlarge",
     "⇄ 換方向": "⇄ Flip",
     "複製圖片": "Copy image",
@@ -308,7 +349,11 @@
     "外觀": "Look",
   };
 
+  // en/index.html is the English home page: it never turns Chinese in place.
+  const ROOT = globalThis.document ? document.documentElement.dataset : {}; // tools/build.mjs has no page
+
   function detect() {
+    if (ROOT.home) return "en";
     const asked = new URLSearchParams(location.search).get("lang");
     if (asked === "en" || asked === "zh") return asked;
     try {
@@ -359,12 +404,14 @@
   function setLang(next) {
     lang = next;
     try { localStorage.setItem(STORAGE_LANG, next); } catch {}
+    if (ROOT.home && next !== "en") { location.href = `${ROOT.home}${location.hash}`; return; }
     apply();
     listeners.forEach((fn) => fn());
   }
 
   function apply() {
     document.documentElement.lang = lang === "en" ? "en" : "zh-Hant";
+    localize(document.querySelector("title"));
     localize(document.body);
   }
 

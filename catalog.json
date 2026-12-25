@@ -41,6 +41,7 @@
     }
   ],
   "diagramLabels": {
+    "everyday": "日常流程圖",
     "architecture": "系統架構圖",
     "flowchart": "Agent 流程圖",
     "sequence": "工具時序圖"

@@ -11,8 +11,10 @@
 
   const STORAGE_FAV = "dsg_favorites_v1";
   const STORAGE_THEME = "dsg_theme_v1";
-  const DIAGRAMS = ["architecture", "flowchart", "sequence"];
-  const SHORT_DIAGRAM = { architecture: "架構", flowchart: "流程", sequence: "時序" };
+  const STUDIES = ["architecture", "flowchart", "sequence"]; // drawn by hand for each style
+  const DIAGRAMS = ["everyday", ...STUDIES];
+  const SHORT_DIAGRAM = { everyday: "日常", architecture: "架構", flowchart: "流程", sequence: "時序" };
+  const HERO_STYLES = ["ukiyoe", "blueprint", "mondrian", "sketchy", "terminal"];
   // One style per family in turn, so the first screen shows how different they are.
   const FAMILY_ORDER = ["art", "concrete", "industrial", "custom", "presets", "interactive"];
   const isEn = () => window.I18N.lang === "en";
@@ -21,8 +23,9 @@
   const state = {
     viewMode: "gallery", // gallery | composer
     category: "all",
-    diagram: "architecture",
+    diagram: "everyday",
     mode: "all",
+    use: "all",
     query: "",
     onlyFavs: false,
     favorites: new Set([loadJson(STORAGE_FAV, [])].flat()),
@@ -31,9 +34,9 @@
     compareIds: [],
     compareOpen: false,
     inspectorId: null,
-    inspectorDiagram: "architecture",
+    inspectorDiagram: "everyday",
     compareView: "grid",
-    compareDiagram: "architecture",
+    compareDiagram: "everyday",
     splitLeft: null,
     splitRight: null,
     splitPct: 50,
@@ -136,29 +139,55 @@
   const promptOf = (s) => (s.recipe ? E.buildPromptFromRecipe(s.recipe, s.name) : field(s, "prompt"));
   const diagramLabel = (d) => t(DATA.diagramLabels[d]);
 
+  const recipeFor = (s) => s.recipe || window.DrawKit.recipeOf(s.id, s);
+  // Drawn by the engine on this page, as opposed to a hand-made file.
+  const isDrawn = (s, diag) => Boolean(s.recipe) || diag === "everyday";
+  const drawn = (s, diag, prefix, tag = "div") =>
+    `<${tag} class="custom-svg-thumb${diag === "everyday" ? " is-whole" : ""}" style="background:${recipeFor(s).wallColor}">${E.renderDiagramSVG(diag, recipeFor(s), prefix)}</${tag}>`;
+  const thumbSrc = (s, diag) => Share.asset(`thumbs/${isEn() ? "en/" : ""}${s.id}-${diag}.webp`);
+
   // Small picture for the style picker; the name is written next to it.
   function thumbnail(s) {
-    if (s.recipe) return `<span class="custom-svg-thumb" style="background:${s.recipe.wallColor}">${E.renderDiagramSVG("architecture", s.recipe, `pick-${s.id}`)}</span>`;
-    return `<img src="thumbs/${isEn() ? "en/" : ""}${s.id}-${resolveDiagram(s, "architecture")}.webp" width="960" height="737" alt="" loading="lazy" decoding="async" />`;
+    if (s.recipe) return drawn(s, "everyday", `pick-${s.id}`, "span");
+    return `<img src="${thumbSrc(s, "everyday")}" width="960" height="737" alt="" loading="lazy" decoding="async" />`;
   }
 
   // `size` is "card" for grid tiles and "full" for large previews.
   function mediaFor(s, diag, size, eager) {
-    if (s.recipe) {
-      return `<div class="custom-svg-thumb" style="background:${s.recipe.wallColor}">${E.renderDiagramSVG(diag, s.recipe, `${size}-${s.id}-${diag}`)}</div>`;
-    }
-    const src = `thumbs/${isEn() ? "en/" : ""}${s.id}-${diag}.webp`;
-    return `<img src="${src}" width="960" height="737" alt="${esc(styleName(s))}, ${diagramLabel(diag)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />`;
+    if (s.recipe || (size !== "card" && isDrawn(s, diag))) return drawn(s, diag, `${size}-${s.id}-${diag}`);
+    return `<img src="${thumbSrc(s, diag)}" width="960" height="737" alt="${esc(styleName(s))}, ${diagramLabel(diag)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />`;
+  }
+
+  /* ---- The top of the home page: the text on the left becomes the picture on the right ---- */
+  let heroStyle = HERO_STYLES[0];
+  function renderHero() {
+    const s = getStyle(heroStyle);
+    byId("heroText").textContent = window.FLOW_EVERYDAY[window.I18N.lang];
+    byId("heroPic").innerHTML = mediaFor(s, "everyday", "card", true);
+    byId("heroStyles").innerHTML = HERO_STYLES.map((id) => {
+      const x = getStyle(id);
+      return `<button data-hero="${id}" aria-pressed="${id === heroStyle}" class="${id === heroStyle ? "active" : ""}"><i style="background:linear-gradient(135deg, ${x.swatches[0].hex} 50%, ${x.cssVars["--color-accent"]} 50%)"></i>${esc(styleName(x).split(/ · |（| × | \/ /)[0])}</button>`;
+    }).join("");
+    byId("heroSamples").innerHTML = window.FLOW_SAMPLES.slice(0, 6).map((x) => `<button class="chip" data-sample="${x.id}">${esc(x[window.I18N.lang].name)}</button>`).join("")
+      + `<a class="chip" href="${Share.asset(isEn() ? "en/templates.html" : "templates.html")}">${t("全部範本")} →</a>`;
+  }
+
+  function startSample(id) {
+    if (!Composer.useSample(id)) return false;
+    if (state.viewMode === "composer") syncUrl("replace");
+    else goTo("composer");
+    return true;
   }
 
   /* ---- Views & Routes ----
-     #style/<id>[/<diagram>]  #compare/<id>,<id>[/<diagram>]  #composer[/<diagram>[/<preset>]]  #r/<recipe>
+     #style/<id>[/<diagram>]  #compare/<id>,<id>[/<diagram>]  #composer[/<diagram>[/<preset>]]
+     #template/<id>[/<preset>]  #draw/<preset>/<percent-encoded text>  #r/<recipe>
      #composer alone is the visitor's own diagram. */
   function routeHash() {
     if (state.inspectorId) return `#style/${state.inspectorId}/${state.inspectorDiagram}`;
     if (state.compareOpen) return `#compare/${state.compareIds.join(",")}/${state.compareDiagram}`;
     if (state.viewMode !== "composer") return "";
-    if (Composer.isBorrowed() && location.hash.startsWith("#r/")) return location.hash; // until the visitor changes something
+    if (Composer.isBorrowed() && Share.IS_SHARED.test(location.hash)) return location.hash; // until the visitor changes something
     const diagram = Composer.diagram(); // kept in the address so a reload shows the same diagram
     return diagram === "mine" ? "#composer" : `#composer/${diagram}`;
   }
@@ -204,15 +233,31 @@
       const shared = Share.decodeRecipe(rest[0] || "", Composer.BASE_RECIPE);
       if (shared) Composer.openShared(shared);
       else syncUrl("replace");
-      showToast(t(shared ? "已開啟分享的配方" : "連結中的配方無法讀取"));
+      showToast(t(!shared ? "連結中的配方無法讀取" : shared.mine ? "已開啟連結裡的圖，你改的是自己的一份" : "已套用連結裡的風格"));
+      return;
+    }
+    if (head === "draw") {
+      setViewMode("composer");
+      const linked = Share.decodeDraw(location.hash);
+      const known = linked && Composer.preset(linked.styleId);
+      if (linked && linked.source.trim()) Composer.openShared({ ...(known || Composer.preset(window.DrawKit.DEFAULT_STYLE)), diagram: "mine", mine: { source: linked.source } });
+      else syncUrl("replace");
+      if (!linked) showToast(t("連結中的文字無法讀取"));
+      else if (!known) showToast(t("找不到連結中的風格"));
       return;
     }
     if (head === "composer") {
-      if (rest[1]) Composer.loadPreset(rest[1]);
-      if ([...DIAGRAMS, "mine"].includes(rest[0])) Composer.setDiagram(rest[0]);
+      if (getStyle(rest[1])) Composer.pickStyle(rest[1]);
+      if ([...STUDIES, "mine"].includes(rest[0])) Composer.setDiagram(rest[0]);
       else if (!rest[0]) Composer.setDiagram("mine");
       setViewMode("composer");
       syncUrl("replace"); // Coming Back here must not reload the preset over later edits.
+      return;
+    }
+    if (head === "template" && Composer.useSample(rest[0])) {
+      if (getStyle(rest[1])) Composer.pickStyle(rest[1]);
+      setViewMode("composer");
+      syncUrl("replace");
       return;
     }
     if (head === "style" || head === "compare") {
@@ -271,9 +316,10 @@
       if (state.onlyFavs && !state.favorites.has(s.id)) return false;
       if (state.category !== "all" && s.category !== state.category) return false;
       if (state.mode !== "all" && s.mode !== state.mode) return false;
+      if (state.use !== "all" && !(s.uses || []).includes(state.use)) return false;
       if (!q) return true;
       const hay = [
-        s.id, s.name, s.enName, s.inspiration, s.summary, s.bestFor, s.author || "",
+        s.id, s.name, s.enName, s.inspiration, s.summary, s.bestFor, s.author || "", s.searchWords || "",
         ...s.tags, ...s.tags.map((x) => window.I18N.EN[x] || ""), ...s.swatches.map((w) => `${w.name} ${w.hex}`),
         ...(s.en ? [s.en.inspiration, s.en.summary, s.en.bestFor, ...s.en.swatches] : []),
       ].join(" ").toLowerCase();
@@ -282,12 +328,14 @@
     return state.category === "all" ? interleaveFamilies(list) : list;
   }
 
-  function interleaveFamilies(list) {
+  function interleaveFamilies(all) {
+    const demos = all.filter((s) => window.DrawKit.NOT_FOR_PICTURES.includes(s.id)); // pages to look at, not styles to draw in
+    const list = all.filter((s) => !demos.includes(s));
     const lead = list.filter((s) => !FAMILY_ORDER.includes(s.category));
     const queues = FAMILY_ORDER.map((c) => list.filter((s) => s.category === c));
     const mixed = [];
     while (queues.some((q) => q.length)) for (const q of queues) if (q.length) mixed.push(q.shift());
-    return [...lead, ...mixed];
+    return [...lead, ...mixed, ...demos];
   }
 
   function renderCategoryTabs() {
@@ -338,7 +386,7 @@
               <button class="btn btn-sm btn-ghost" data-del-custom="${s.id}">${t("刪除")}</button>
             </div>` : ""}
           </div>
-          <p class="card-summary">${esc(field(s, "summary"))}</p>
+          <p class="card-summary">${esc(s.isCommunity ? s.inspiration : field(s, "summary"))}</p>
           <button class="btn card-use" data-use="${s.id}">${t("用這套畫我的圖")}</button>
         </div>
       </article>`;
@@ -376,12 +424,12 @@
       byId("btnResetFilters").onclick = resetAllFilters;
       return;
     }
-    const unfiltered = !state.query && !state.onlyFavs && state.mode === "all" && ["all", "community"].includes(state.category);
+    const unfiltered = !state.query && !state.onlyFavs && state.mode === "all" && state.use === "all" && ["all", "community"].includes(state.category);
     byId("galleryGrid").innerHTML = list.map(renderCard).join("") + (unfiltered ? INVITE_CARD() : "");
   }
 
   function resetAllFilters() {
-    Object.assign(state, { category: "all", mode: "all", query: "", onlyFavs: false });
+    Object.assign(state, { category: "all", mode: "all", use: "all", query: "", onlyFavs: false });
     byId("searchInput").value = "";
     syncFilterUI();
     renderGallery();
@@ -389,6 +437,8 @@
 
   function syncFilterUI() {
     renderCategoryTabs();
+    byId("useSelect").innerHTML = [{ id: "all", label: "用途不限" }, ...DATA.uses].map((u) => `<option value="${u.id}">${t(u.label)}</option>`).join("");
+    byId("useSelect").value = state.use;
     byId("modeSelect").value = state.mode;
     byId("diagramSelect").value = state.diagram;
   }
@@ -503,7 +553,7 @@
   async function showSpecimen(wrap, s, diag) {
     const title = `${esc(styleName(s))}, ${diagramLabel(diag)}`;
     if (!isEn()) {
-      wrap.innerHTML = `<iframe src="${s.files[diag]}" title="${title}"></iframe>`;
+      wrap.innerHTML = `<iframe src="${Share.asset(s.files[diag])}" title="${title}"></iframe>`;
       return;
     }
     wrap.innerHTML = mediaFor(s, diag, "full", true);
@@ -515,7 +565,7 @@
   }
 
   const inspectedSVG = async (s, diag, prefix) =>
-    (s.recipe ? E.renderDiagramSVG(diag, s.recipe, prefix) : Share.specimenSVG(await Share.fetchSpecimen(s.files[diag])));
+    (isDrawn(s, diag) ? E.renderDiagramSVG(diag, recipeFor(s), prefix) : Share.specimenSVG(await Share.fetchSpecimen(s.files[diag])));
 
   /* ---- Enlarged view, shared by the inspector (phones) and "my diagram" ---- */
   const zoom = { scale: 1, width: 0 };
@@ -591,16 +641,17 @@
   }
 
   // One text that works in any chat: the style, where the full spec is, and a place for the content.
-  function promptForAI(prompt, spec, content) {
+  function promptForAI(prompt, spec, content, styleId) {
     return [
       prompt,
+      styleId && Composer.preset(styleId) ? window.DrawKit.agentShortcut(styleId, window.I18N.lang) : "",
       spec ? t("完整規格在 {0} ，能開網頁的話請先讀完再畫。", spec) : "",
       content ? `${t("我的圖：")}\n\n\`\`\`\n${content.trim()}\n\`\`\`` : t("我的圖：（把你的步驟、系統說明或 Mermaid 貼在這裡）"),
     ].filter(Boolean).join("\n\n");
   }
 
-  function specUrl(s) {
-    return `${Share.siteBase()}profiles/${s.id}${isEn() ? ".en" : ""}.md`;
+  function specUrl(id) {
+    return `${Share.siteBase()}profiles/${id}${isEn() ? ".en" : ""}.md`;
   }
 
   function cssVariables(s) {
@@ -620,7 +671,8 @@
     ).join("");
 
     const wrap = byId("inspectorStageWrap");
-    if (s.recipe && live) wrap.innerHTML = `<iframe srcdoc="${esc(E.buildStandaloneHTML(diag, s.recipe, s.name))}" title="${esc(s.name)}"></iframe>`;
+    if (diag === "everyday" && live) wrap.innerHTML = mediaFor(s, diag, "full", true);
+    else if (s.recipe && live) wrap.innerHTML = `<iframe srcdoc="${esc(E.buildStandaloneHTML(diag, s.recipe, s.name))}" title="${esc(s.name)}"></iframe>`;
     else if (live) showSpecimen(wrap, s, diag);
     else wrap.innerHTML = `<button class="stage-tap" data-zoom-inspected aria-label="${t("放大")}">${mediaFor(s, diag, "full", true)}<span class="btn btn-sm">⤢ ${t("放大")}</span></button>`;
 
@@ -630,8 +682,8 @@
   async function openRaw(path) {
     const tab = window.open("", "_blank");
     try {
-      tab.location = isEn() ? URL.createObjectURL(new Blob([await Share.fetchSpecimen(path)], { type: "text/html" })) : new URL(path, location.href).href;
-    } catch { tab.location = new URL(path, location.href).href; }
+      tab.location = isEn() ? URL.createObjectURL(new Blob([await Share.fetchSpecimen(path)], { type: "text/html" })) : new URL(Share.asset(path), location.href).href;
+    } catch { tab.location = new URL(Share.asset(path), location.href).href; }
   }
 
   function renderSidebar(s) {
@@ -673,7 +725,7 @@
           <button class="btn btn-sm" id="btnSidePng">${t("下載 PNG")}</button>
           ${s.recipe ? "" : `
           <button class="btn btn-sm" id="btnSideSpec" title="${t("含尺寸、字級、線寬與可直接貼用的 SVG 定義")}">${t("複製完整規格")}</button>
-          <button class="btn btn-sm" id="btnSideRaw">${t("開原始 HTML")}</button>`}
+          ${isDrawn(s, state.inspectorDiagram) ? "" : `<button class="btn btn-sm" id="btnSideRaw">${t("開原始 HTML")}</button>`}`}
           <button class="btn btn-sm" id="btnSideCss">${t("複製 CSS 變數")}</button>
           <button class="btn btn-sm" id="btnSideCopyJson">${t("複製 JSON")}</button>
         </div>
@@ -682,14 +734,14 @@
     const name = styleName(s);
     const on = (id, fn) => { if (byId(id)) byId(id).onclick = fn; };
     on("btnSideMine", () => openInComposer(s.id));
-    on("btnSideCopyPrompt", () => copyText(promptForAI(promptOf(s), s.recipe ? "" : specUrl(s)), t("「{0}」的說明，貼給 AI 就能照著畫", name)));
+    on("btnSideCopyPrompt", () => copyText(promptForAI(promptOf(s), s.recipe ? "" : specUrl(s.id), "", s.id), t("「{0}」的說明，貼給 AI 就能照著畫", name)));
     on("btnSideCss", () => copyText(cssVariables(s), t("CSS 變數")));
     on("btnSideSpec", async () => {
       try {
-        const res = await fetch(specUrl(s));
+        const res = await fetch(specUrl(s.id));
         if (!res.ok) throw new Error(res.status);
         copyText(await res.text(), t("完整規格"));
-      } catch { copyText(specUrl(s), t("完整規格")); }
+      } catch { copyText(specUrl(s.id), t("完整規格")); }
     });
     on("btnSideRaw", () => openRaw(s.files[state.inspectorDiagram]));
     on("btnSideSvg", () => downloadInspected("svg"));
@@ -823,6 +875,9 @@
     ["[data-open-id]", (el) => openInspector(el.dataset.openId, el.dataset.openDiag)],
     ["[data-insp-diag]", (el) => setInspectorDiagram(el.dataset.inspDiag)],
     ["[data-start-composer]", startMine],
+    ["[data-sample]", (el) => startSample(el.dataset.sample)],
+    ["[data-hero]", (el) => { heroStyle = el.dataset.hero; keepFocus(`[data-hero="${heroStyle}"]`, renderHero); }],
+    ["#heroPic", () => openInspector(heroStyle, "everyday")],
   ];
 
   function bindEvents() {
@@ -845,6 +900,7 @@
       keepFocus(`#categoryTabs [data-cat="${state.category}"]`, syncFilterUI);
       renderGallery();
     };
+    byId("useSelect").onchange = (e) => { state.use = e.target.value; renderGallery(); };
     byId("modeSelect").onchange = (e) => { state.mode = e.target.value; renderGallery(); };
     byId("diagramSelect").onchange = (e) => { state.diagram = e.target.value; renderGallery(); };
 
@@ -944,7 +1000,7 @@
       if (state.inspectorId) {
         if (e.key === "ArrowLeft") stepInspector(-1);
         else if (e.key === "ArrowRight") stepInspector(1);
-        else if ("123".includes(e.key)) setInspectorDiagram(DIAGRAMS[Number(e.key) - 1]);
+        else if ("1234".includes(e.key)) setInspectorDiagram(DIAGRAMS[Number(e.key) - 1]);
         return;
       }
       if (e.key === "/" && state.viewMode === "gallery" && !state.compareOpen) {
@@ -965,6 +1021,7 @@
   function renderAll() {
     state.communityStyles = Composer.loadCommunityStyles();
     refreshCustomStyles();
+    renderHero();
     syncFilterUI();
     renderCompareDock();
     if (state.inspectorId) renderInspector();
@@ -972,7 +1029,7 @@
   }
 
   window.GalleryApp = {
-    showToast, copyText, shareLink, refreshCustomStyles, styleName, syncUrl, isNarrow, getStyle, thumbnail, promptForAI, openZoom,
+    showToast, copyText, shareLink, refreshCustomStyles, styleName, syncUrl, isNarrow, getStyle, thumbnail, promptForAI, specUrl, openZoom,
     // The interactive and the animated sample differ from "default" only in ways a picture cannot show.
     pickerStyles: () => interleaveFamilies(allStyles()).filter((s) => !window.DrawKit.NOT_FOR_PICTURES.includes(s.id)),
   };

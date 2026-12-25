@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         從網站的[畫我的圖](https://seafoamhare.github.io/diagram-style-gallery/#composer)按「更多」裡的「投稿到圖鑑」，下面的欄位會自動填好，確認後送出即可。收錄後卡片會標上你的 GitHub 帳號，不想署名請在留言說一聲。
-        Choose "Submit to gallery" under "More" on [the site](https://seafoamhare.github.io/diagram-style-gallery/?lang=en#composer) and the fields below fill themselves in. Your GitHub handle appears on the card; leave a comment if you would rather not be named.
+        Choose "Submit to gallery" under "More" on [the site](https://seafoamhare.github.io/diagram-style-gallery/en/#composer) and the fields below fill themselves in. Your GitHub handle appears on the card; leave a comment if you would rather not be named.
   - type: input
     id: style
     attributes:
@@ -20,6 +20,11 @@ body:
       description: 一句話就好。One sentence is enough.
     validations:
       required: true
+  - type: input
+    id: preview
+    attributes:
+      label: 預覽 Preview
+      description: 打開就能看到這套風格。Opens the style on the site.
   - type: textarea
     id: recipe
     attributes:

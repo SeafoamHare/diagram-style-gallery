@@ -6,7 +6,7 @@
 
   const E = window.DiagramEngine;
   const Draw = window.DrawKit;
-  const SITE = "https://seafoamhare.github.io/diagram-style-gallery/";
+  const { SITE } = Draw;
   const REPO = "https://github.com/SeafoamHare/diagram-style-gallery";
   const DIAGRAMS = ["architecture", "flowchart", "sequence", "mine"];
   const MAX_SOURCE = 20000; // characters of diagram text a link may carry
@@ -18,7 +18,7 @@
     "wallTexture", "wallColor", "wallIntensity", "lightMode", "lightColor", "lightOpacity", "shadowMode", "shadowStrength",
     "glassType", "glassColor", "glassOpacity", "glassBorderColor", "glassHardware", "nodeStyle", "nodeSurface", "nodeSecondary",
     "nodeHeroFill", "nodeRadius", "trimColor", "inkColor", "mutedColor", "accentColor", "linkColor", "strokeWeight",
-    "titleFont", "eyebrowTag", "headerBar",
+    "titleFont", "eyebrowTag", "headerBar", "frame",
   ];
 
   function toBase64Url(text) {
@@ -42,6 +42,14 @@
     return toBase64Url(JSON.stringify(data));
   }
 
+  /* ---- Links anyone can write by hand: #draw/<style id>/<percent-encoded text> ---- */
+  const IS_SHARED = /^#(?:r|draw)\//;
+  const drawUrl = (styleId, source) => `${siteBase()}#draw/${styleId}/${encodeURIComponent(source)}`;
+  function decodeDraw(hash) {
+    const [, styleId, text = ""] = hash.match(/^#draw\/([^/]*)\/?([\s\S]*)$/) || [];
+    try { return { styleId, source: decodeURIComponent(text).slice(0, MAX_SOURCE) }; } catch { return null; }
+  }
+
   // Links come from strangers: every field is validated, and null means "do not use any of it".
   function decodeRecipe(code, base) {
     try {
@@ -61,9 +69,13 @@
     } catch { return null; }
   }
 
+  // The English home page lives one folder down and says where the files are.
+  const home = () => document.documentElement.dataset.home || "";
+  const asset = (path) => `${home()}${path}`;
+
   // Opened from disk, links should still point somewhere other people can reach.
   function siteBase() {
-    return /^https?:$/.test(location.protocol) ? new URL("./", location.href.split(/[?#]/)[0]).href : SITE;
+    return /^https?:$/.test(location.protocol) ? new URL(home() || "./", location.href.split(/[?#]/)[0]).href : SITE;
   }
 
   // Built-in styles share their static page because link previews cannot read a #hash.
@@ -71,7 +83,9 @@
     return style.page ? `${siteBase()}${style.page}` : `${siteBase()}#style/${style.id}`;
   }
 
-  function submissionUrl({ name, inspiration, author, recipe }) {
+  // The preview link lets whoever reviews the style see it, drawn around `sample`, with one click.
+  function submissionUrl({ name, inspiration, author, recipe, sample = "" }) {
+    const mine = { source: sample, title: "" };
     const entry = { name, inspiration, ...(author && { author }), recipe };
     const q = new URLSearchParams({
       template: "submit-style.yml",
@@ -79,6 +93,7 @@
       style: name,
       inspiration,
       ...(author && { author }),
+      preview: `${SITE}#r/${encodeRecipe({ name, diagram: "mine", recipe, mine })}`,
       recipe: JSON.stringify(entry, null, 1),
     });
     return `${REPO}/issues/new?${q}`;
@@ -194,7 +209,7 @@
 
   /* ---- Built-in specimens ---- */
   async function fetchSpecimen(path) {
-    const res = await fetch(path);
+    const res = await fetch(asset(path));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return E.translateDiagram(await res.text());
   }
@@ -212,8 +227,8 @@
   }
 
   window.ShareKit = {
-    SITE, REPO, GITHUB_HANDLE, MAX_SOURCE, LINK_KEYS,
-    encodeRecipe, decodeRecipe, siteBase, styleUrl, submissionUrl,
+    SITE, REPO, GITHUB_HANDLE, MAX_SOURCE, LINK_KEYS, IS_SHARED,
+    encodeRecipe, decodeRecipe, drawUrl, decodeDraw, asset, siteBase, styleUrl, submissionUrl,
     download, pngBlob, saveBlob, fetchSpecimen, specimenSVG,
   };
 })();
