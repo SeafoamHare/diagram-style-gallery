@@ -1109,17 +1109,23 @@
     return "";
   }
 
-  function renderUserDiagram(r, p, { plan, title }) {
+  // `ratio` (width ÷ height) adds wall around the drawing until the picture has that shape.
+  function renderUserDiagram(r, p, { plan, title, ratio }) {
     const alt = plan.alt || {};
     const sw = Number(r.strokeWeight) || 1.1;
     const rxSmall = Math.min(r.nodeRadius, 2);
     const pad = FRAME_PAD[r.frame] || 0;
     // Small graphs keep a sensible page around them instead of being blown up.
-    const W = Math.max(plan.width + pad * 2, plan.page || 640);
-    const head = renderHeader(r, W, title || "");
     const foot = r.frame === "coordinates" && title ? 26 : 0;
+    const heightWith = (heading) => Math.ceil(heading.height + pad * 2 + foot + Math.max(plan.height, 240 - pad * 2));
+    let W = Math.max(plan.width + pad * 2, plan.page || 640);
+    let head = renderHeader(r, W, title || "");
+    if (ratio && W < heightWith(head) * ratio) {
+      W = Math.round(heightWith(head) * ratio);
+      head = renderHeader(r, W, title || "");
+    }
     const top = head.height;
-    const H = Math.ceil(top + pad * 2 + foot + Math.max(plan.height, 240 - pad * 2));
+    const H = Math.max(heightWith(head), ratio ? Math.round(W / ratio) : 0);
     const dx = (W - plan.width) / 2;
     const dy = top + (H - foot - top - plan.height) / 2;
     const tone = { thick: ["accent", r.accentColor, sw + 0.3], dashed: ["", r.mutedColor, Math.max(0.95, sw - 0.1)], solid: ["link", r.linkColor, sw] };
@@ -1253,10 +1259,24 @@
       .replace(/(\s[\w-]+=")([^"]*[\u4e00-\u9fff][^"]*)"/g, (m, head, text) => `${head}${swap(text)}"`);
   }
 
+  // The everyday sample is laid out like any visitor's text; only its shape is fixed, to fill the cards.
+  const everyday = {};
+  function everydayDiagram() {
+    if (!everyday[lang()]) {
+      const Flow = window.FlowLayout;
+      const { graph } = Flow.parse(window.FLOW_EVERYDAY[lang()]);
+      graph.direction = "TD";
+      graph.nodes[graph.nodes.length - 1].role = "core"; // shows how the style marks what matters
+      everyday[lang()] = { plan: { ...Flow.layout(graph), page: 440, alt: graph.alt }, title: graph.title, ratio: 1120 / 860 };
+    }
+    return everyday[lang()];
+  }
+
   // `mine` is { plan, title } and is only needed for the "mine" diagram type.
   function renderDiagramSVG(diagramType, recipe, idPrefix, mine) {
     const p = idPrefix || `cmp-${diagramType}`;
     if (diagramType === "mine") return renderUserDiagram(recipe, p, mine);
+    if (diagramType === "everyday") return renderUserDiagram(recipe, p, everydayDiagram());
     if (diagramType === "flowchart") return translateDiagram(renderFlowchart(recipe, p));
     if (diagramType === "sequence") return translateDiagram(renderSequence(recipe, p));
     return translateDiagram(renderArchitecture(recipe, p));

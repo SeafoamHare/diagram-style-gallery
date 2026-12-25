@@ -279,7 +279,21 @@
     "更新這套風格": "Update this style",
     "存成我的風格": "Save as my style",
     "另存成新的風格": "Save as a new style",
-    "打幾行步驟或貼上 Mermaid，挑一套風格，下載好看的流程圖。也能把風格交給 AI 照著畫。免費、免登入。": "Type a few steps or paste Mermaid, pick a style, download a good-looking flowchart. Or hand the style to your AI. Free, no sign-up.",
+    "免費流程圖產生器｜打字就能畫，33 套風格，免登入": "Free flowchart maker with 33 Mermaid styles, no sign-up",
+    "打幾行步驟或貼上 Mermaid，自動排成流程圖，套用藍圖、蒙德里安、清水模等 33 套風格，下載 PNG 或 SVG。免費、免登入。": "Turn plain steps or Mermaid flowcharts into styled diagrams: blueprint, Bauhaus, risograph and 30 more. Download PNG or SVG. Free, no account.",
+    "幾行字，變成好看的流程圖": "Turn a few lines of text into a polished flowchart",
+    "打幾行步驟或貼上 Mermaid，從 33 套風格挑一套，下載 PNG 或 SVG。免費、免登入、無浮水印。": "Type steps or paste Mermaid, pick one of 33 styles, download PNG or SVG. Free, no sign-up, no watermark.",
+    "或從範本開始改": "Or start from a template",
+    "全部範本": "All templates",
+    "流程圖範本": "Flowchart templates",
+    "你打的字": "What you type",
+    "看這套風格": "See this style",
+    "換一套風格看看": "Try another style",
+    "從範本開始": "Start from a template",
+    "從範本開始…": "Start from a template…",
+    "日常流程圖": "Everyday process",
+    "日常": "Everyday",
+    "看日常流程": "Everyday process",
     "← 所有風格": "← All styles",
     "深淺不限": "Light & dark",
     "看架構圖": "Architecture",
@@ -288,8 +302,7 @@
     "複製給 AI 畫": "Copy for an AI to draw",
     "寫法說明": "How to write it",
     "一行一個步驟，或用 -> 連起來。結尾加「？」會變成判斷。「有貨？ -> 出貨：有」會在線上寫「有」。": "One step per line, or join steps with ->. End with ? for a decision. \"In stock? -> Ship: yes\" writes \"yes\" on the line.",
-    "編號清單、Excel 表格、Mermaid 的 flowchart、整段 AI 回覆都可以直接貼。「如果有貨就出貨，否則通知客戶」會畫成兩條路。內容只存在你的瀏覽器。": "Numbered lists, spreadsheet rows, Mermaid flowcharts and whole AI replies can be pasted as they are. \"If paid, ship it, otherwise send a reminder\" becomes two paths. Your text stays in your browser.",
-    "放入 Mermaid 範例": "Insert a Mermaid example",
+    "編號清單、Excel 表格、Mermaid 的流程圖、時序圖和狀態圖、整段 AI 回覆都可以直接貼。「如果有貨就出貨，否則通知客戶」會畫成兩條路。內容只存在你的瀏覽器。": "Numbered lists, spreadsheet rows, Mermaid flowcharts, sequence and state diagrams, and whole AI replies can be pasted as they are. \"If paid, ship it, otherwise send a reminder\" becomes two paths. Your text stays in your browser.",
     "⤢ 放大": "⤢ Enlarge",
     "⇄ 換方向": "⇄ Flip",
     "複製圖片": "Copy image",
@@ -318,7 +331,11 @@
     "外觀": "Look",
   };
 
+  // en/index.html is the English home page: it never turns Chinese in place.
+  const ROOT = globalThis.document ? document.documentElement.dataset : {}; // tools/build.mjs has no page
+
   function detect() {
+    if (ROOT.home) return "en";
     const asked = new URLSearchParams(location.search).get("lang");
     if (asked === "en" || asked === "zh") return asked;
     try {
@@ -369,12 +386,14 @@
   function setLang(next) {
     lang = next;
     try { localStorage.setItem(STORAGE_LANG, next); } catch {}
+    if (ROOT.home && next !== "en") { location.href = `${ROOT.home}${location.hash}`; return; }
     apply();
     listeners.forEach((fn) => fn());
   }
 
   function apply() {
     document.documentElement.lang = lang === "en" ? "en" : "zh-Hant";
+    localize(document.querySelector("title"));
     localize(document.body);
   }
 

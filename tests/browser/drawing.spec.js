@@ -106,7 +106,9 @@ test.describe("text becomes a picture", () => {
   test("it all works from a file on disk", async ({ page }) => {
     await page.goto(pathToFileURL(join(__dirname, "../../index.html")).href);
     await page.locator(".stage-link").first().click();
-    await expect(page.locator("#inspectorStageWrap iframe")).toHaveCount(1);
+    await expect(page.locator("#inspectorStageWrap svg")).toBeVisible();
+    await page.click('[data-insp-diag="architecture"]');
+    await expect(page.frameLocator("#inspectorStageWrap iframe").locator("svg").first()).toBeVisible();
     await page.click("#btnInspShare");
     await expect(page.locator("#toast")).toContainText("已複製");
     await page.keyboard.press("Escape");

@@ -40,6 +40,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
   }
  ],
  "diagramLabels": {
+  "everyday": "日常流程圖",
   "architecture": "系統架構圖",
   "flowchart": "Agent 流程圖",
   "sequence": "工具時序圖"
@@ -91,6 +92,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#85421a"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -164,6 +166,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#7b3d16"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -236,6 +239,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#8d3c1f"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -308,6 +312,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#185861"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -380,6 +385,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#804218"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -452,6 +458,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#e2a45c"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -522,6 +529,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#7c3c0a"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -592,6 +600,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#175961"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -662,6 +671,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#7e4016"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -732,6 +742,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#6d3a1c"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -801,6 +812,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#9e3b20"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -871,6 +883,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#1b4f9c"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -941,6 +954,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#7eb3f0"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1011,6 +1025,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#bf4520"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1082,6 +1097,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#f08a59"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1152,6 +1168,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#a2572c"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1222,6 +1239,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#e89a5c"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1292,6 +1310,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#111111"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1363,6 +1382,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#f0f0f0"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1433,6 +1453,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#c21e26"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1504,6 +1525,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#b21b16"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1574,6 +1596,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#b82922"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1645,6 +1668,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#ae3120"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1716,6 +1740,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#c43326"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1787,6 +1812,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#b83f0b"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1856,6 +1882,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#b83614"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1926,6 +1953,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#c22020"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -1997,6 +2025,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#f2b83e"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -2067,6 +2096,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#2f6b3e"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -2137,6 +2167,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#e5a93c"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -2344,6 +2375,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent": "#bf4520"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -2419,6 +2451,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-accent-tint": "rgba(255,90,54,0.12)"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"
@@ -2492,6 +2525,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "--color-link": "#2e5aa8"
    },
    "diagrams": [
+    "everyday",
     "architecture",
     "flowchart",
     "sequence"

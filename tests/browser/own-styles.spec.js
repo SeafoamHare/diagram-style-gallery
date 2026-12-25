@@ -69,11 +69,10 @@ test("only a changed style with a name can be submitted", async ({ page }) => {
   expect(JSON.parse(url.searchParams.get("recipe"))).toMatchObject({ name: "測試", recipe: { accentColor: expect.any(String) } });
 });
 
-test("the example does not cover up the visitor's own diagram", async ({ page }) => {
+test("a template does not cover up the visitor's own diagram", async ({ page }) => {
   await open(page, "/#composer");
   await source(page).fill("一 -> 二");
-  await page.click(".mine-help summary");
-  await page.click("#btnMineExample");
+  await page.selectOption("#mineSample", "order-system");
   await expect(source(page)).toHaveValue(/PostgreSQL/);
   await page.reload();
   await expect(source(page)).toHaveValue("一 -> 二");

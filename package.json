@@ -8,7 +8,7 @@
   "repository": "github:SeafoamHare/diagram-style-gallery",
   "engines": { "node": ">=20" },
   "bin": "tools/draw.mjs",
-  "files": ["tools/draw.mjs", "i18n.js", "catalog.js", "flow-layout.js", "templates.js", "draw.js", "share.js"],
+  "files": ["tools/draw.mjs", "i18n.js", "catalog.js", "flow-layout.js", "other-diagrams.js", "templates.js", "draw.js", "share.js"],
   "scripts": {
     "test": "node --test \"tests/*.test.mjs\"",
     "build": "node tools/build.mjs"

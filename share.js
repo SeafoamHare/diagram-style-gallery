@@ -61,9 +61,13 @@
     } catch { return null; }
   }
 
+  // The English home page lives one folder down and says where the files are.
+  const home = () => document.documentElement.dataset.home || "";
+  const asset = (path) => `${home()}${path}`;
+
   // Opened from disk, links should still point somewhere other people can reach.
   function siteBase() {
-    return /^https?:$/.test(location.protocol) ? new URL("./", location.href.split(/[?#]/)[0]).href : SITE;
+    return /^https?:$/.test(location.protocol) ? new URL(home() || "./", location.href.split(/[?#]/)[0]).href : SITE;
   }
 
   // Built-in styles share their static page because link previews cannot read a #hash.
@@ -194,7 +198,7 @@
 
   /* ---- Built-in specimens ---- */
   async function fetchSpecimen(path) {
-    const res = await fetch(path);
+    const res = await fetch(asset(path));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return E.translateDiagram(await res.text());
   }
@@ -213,7 +217,7 @@
 
   window.ShareKit = {
     SITE, REPO, GITHUB_HANDLE, MAX_SOURCE, LINK_KEYS,
-    encodeRecipe, decodeRecipe, siteBase, styleUrl, submissionUrl,
+    encodeRecipe, decodeRecipe, asset, siteBase, styleUrl, submissionUrl,
     download, pngBlob, saveBlob, fetchSpecimen, specimenSVG,
   };
 })();

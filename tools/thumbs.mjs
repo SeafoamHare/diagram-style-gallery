@@ -1,11 +1,14 @@
 #!/usr/bin/env node
-/* Captures gallery thumbnails from the specimens. Needed only after adding or changing a specimen.
+/* Captures the pictures the gallery shows. Needed after adding a style, changing a specimen, or
+   changing how the engine draws.
 
      npm install --no-save playwright && npx playwright install chromium
      node tools/thumbs.mjs [style-id ...]        all styles when no id is given
+     node tools/thumbs.mjs --everyday            only what the engine draws, and the link previews
 
    Writes thumbs/<id>-<diagram>.webp (gallery), thumbs/en/*.webp (English gallery) and, for the first
-   diagram of each style, a .png (link previews, which not every site can show as WebP). */
+   specimen of each style, a .png (link previews, which not every site can show as WebP).
+   thumbs/<id>-everyday.webp is drawn by the engine; assets/og*.png are the home pages' link previews. */
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -17,19 +20,24 @@ const catalog = JSON.parse(readFileSync(join(ROOT, "catalog.json"), "utf8"));
 const english = JSON.parse(readFileSync(join(ROOT, "i18n/diagram-text.en.json"), "utf8"));
 const only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const englishOnly = process.argv.includes("--en"); // keep the existing Chinese captures
+const everydayOnly = process.argv.includes("--everyday");
 
 globalThis.window = globalThis;
 await import("../flow-layout.js");
 await import("../other-diagrams.js");
+await import("../samples.js");
 await import("../templates.js");
+await import("../draw.js");
 globalThis.DIAGRAM_TEXT_EN = english;
 globalThis.I18N = { lang: "en" };
-const { translateDiagram } = globalThis.DiagramEngine;
+const { translateDiagram, renderDiagramSVG } = globalThis.DiagramEngine;
+const { recipeOf, NOT_FOR_PICTURES } = globalThis.DrawKit;
+const FONTS = readFileSync(join(ROOT, "index.html"), "utf8").match(/https:\/\/fonts\.googleapis\.com\/css2[^"]+/)[0];
 
 const VIEW = { width: 1120, height: 860 };
 const OUT = { width: 960, height: 737 };
 const browser = await chromium.launch();
-async function shrink(canvas, png, type, quality) {
+async function shrink(canvas, png, type, quality, size = OUT) {
   const url = await canvas.evaluate(async ([src, size, mime, q]) => {
     const img = new Image();
     img.src = src;
@@ -39,15 +47,38 @@ async function shrink(canvas, png, type, quality) {
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(img, 0, 0, size.width, size.height);
     return c.toDataURL(mime, q);
-  }, [`data:image/png;base64,${png.toString("base64")}`, OUT, type, quality]);
+  }, [`data:image/png;base64,${png.toString("base64")}`, size, type, quality]);
   return Buffer.from(url.split(",")[1], "base64");
 }
 
+const everyday = (id, lang) => {
+  globalThis.I18N.lang = lang;
+  const svg = renderDiagramSVG("everyday", recipeOf(id, catalog.styles.find((s) => s.id === id)), `og-${id}`);
+  globalThis.I18N.lang = "en";
+  return svg;
+};
+const sheet = (css, body) => `<!DOCTYPE html><link rel="stylesheet" href="${FONTS}"><style>*{box-sizing:border-box;margin:0}svg{display:block;width:100%;height:100%}${css}</style>${body}`;
+
+/* The home page's link preview: the promise, and the same flow in four styles. */
+const PROMISE = {
+  zh: ["幾行字，<br>變成好看的流程圖", "打字或貼上 Mermaid，33 套風格<br>免費、免登入、無浮水印"],
+  en: ["A few lines of text,<br>a polished flowchart", "Type steps or paste Mermaid. 33 styles.<br>Free, no sign-up, no watermark."],
+};
+const preview = (lang) => sheet(`
+  body{width:1200px;height:630px;overflow:hidden;background:#f4f3ef;color:#17181a;font-family:Geist,'Noto Sans TC',sans-serif;padding:0 0 0 56px;display:grid;grid-template-columns:430px 1fr;gap:44px;align-items:center}
+  h1{font-size:${lang === "zh" ? 50 : 45}px;line-height:1.25;letter-spacing:-.02em;font-weight:700}p{margin-top:24px;font-size:23px;line-height:1.6;color:#4b4e54}small{display:block;margin-top:34px;font-size:20px;color:#1d4d57;font-weight:600}
+  div{display:grid;grid-template-columns:392px 392px;gap:18px}b{display:block;font-weight:400;height:301px;border-radius:10px;overflow:hidden;box-shadow:0 6px 22px rgba(20,22,26,.16)}`,
+  `<section><h1>${PROMISE[lang][0]}</h1><p>${PROMISE[lang][1]}</p><small>Diagram Style Gallery</small></section><div>${["ukiyoe", "mondrian", "terminal", "blueprint"].map((id) => `<b>${everyday(id, lang)}</b>`).join("")}</div>`);
+
 mkdirSync(join(ROOT, "thumbs/en"), { recursive: true });
-const jobs = catalog.styles
-  .filter((s) => !only.length || only.includes(s.id))
-  .flatMap((s) => s.diagrams.map((d, i) => ({ file: join(ROOT, s.files[d]), name: `${s.id}-${d}`, preview: i === 0 })));
-const count = jobs.length;
+const picked = catalog.styles.filter((s) => !only.length || only.includes(s.id));
+const drawings = picked.filter((s) => !NOT_FOR_PICTURES.includes(s.id)).flatMap((s) => ["zh", "en"].map((lang) => ({
+  out: `thumbs/${lang === "en" ? "en/" : ""}${s.id}-everyday.webp`,
+  html: sheet("body{width:1120px;height:860px;overflow:hidden}", everyday(s.id, lang)),
+})));
+if (!only.length) for (const lang of ["zh", "en"]) drawings.push({ out: `assets/og${lang === "en" ? "-en" : ""}.png`, html: preview(lang), size: { width: 1200, height: 630 } });
+const jobs = (everydayOnly ? [] : picked).flatMap((s) => s.diagrams.map((d, i) => ({ file: join(ROOT, s.files[d]), name: `${s.id}-${d}`, preview: i === 0 })));
+const count = jobs.length + drawings.length;
 
 async function worker() {
   const page = await browser.newPage({ viewport: VIEW, deviceScaleFactor: 2 });
@@ -57,6 +88,14 @@ async function worker() {
     await page.waitForTimeout(150);
     return page.screenshot();
   };
+  for (let d = drawings.shift(); d; d = drawings.shift()) {
+    const { width, height } = d.size || VIEW;
+    await page.setViewportSize({ width, height });
+    await page.setContent(d.html, { waitUntil: "networkidle" });
+    const png = await capture();
+    writeFileSync(join(ROOT, d.out), d.size ? await shrink(canvas, png, "image/png", undefined, d.size) : await shrink(canvas, png, "image/webp", 0.86));
+  }
+  await page.setViewportSize(VIEW);
   for (let job = jobs.shift(); job; job = jobs.shift()) {
     const { file, name, preview } = job;
     if (!englishOnly) {
@@ -71,4 +110,4 @@ async function worker() {
 }
 await Promise.all(Array.from({ length: 4 }, worker));
 await browser.close();
-console.log(`✓ captured ${count} specimens`);
+console.log(`✓ captured ${count} pictures`);

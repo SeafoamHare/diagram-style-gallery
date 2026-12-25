@@ -150,39 +150,6 @@
     zh: "客戶下單 -> 有庫存？\n有庫存？ -> 出貨：有\n有庫存？ -> 通知客戶：沒有",
     en: "Customer orders -> In stock?\nIn stock? -> Ship it: yes\nIn stock? -> Tell the customer: no",
   };
-  const EXAMPLE = {
-    zh: {
-      title: "訂單系統",
-      source: `flowchart LR
-  user([顧客]) -->|HTTPS| gw[API Gateway<br/>TLS :443]
-  subgraph core [訂單領域]
-    order[訂單服務<br/>order-svc]:::core
-    pay[付款服務<br/>payment-svc]
-    order ==>|扣款| pay
-  end
-  gw --> order
-  order --> db[(PostgreSQL)]
-  order -.->|事件| bus[[Kafka]]
-  bus -.-> mail[通知服務<br/>Email · 簡訊]
-  pay --> bank[銀行 API]:::ext`,
-    },
-    en: {
-      title: "Order system",
-      source: `flowchart LR
-  user([Customer]) -->|HTTPS| gw[API Gateway<br/>TLS :443]
-  subgraph core [Order domain]
-    order[Order service<br/>order-svc]:::core
-    pay[Payment service<br/>payment-svc]
-    order ==>|charge| pay
-  end
-  gw --> order
-  order --> db[(PostgreSQL)]
-  order -.->|events| bus[[Kafka]]
-  bus -.-> mail[Notifications<br/>Email · SMS]
-  pay --> bank[Bank API]:::ext`,
-    },
-  };
-
   // focus: the id of the box picked as the focal point, "" for none, undefined to let the parser decide.
   // dir: "LR" or "TD" once the visitor turned a diagram whose text names no direction.
   function readKept(m) {
@@ -265,6 +232,17 @@
     setMine({ ...input, own: false });
   }
 
+  // A ready-made text to change. The visitor's own text, if any, stays one click away.
+  function useSample(id) {
+    const sample = window.FLOW_SAMPLES.find((x) => x.id === id);
+    if (!sample) return false;
+    showBorrowed({ source: sample[window.I18N.lang].text });
+    cState.diagram = "mine";
+    claim();
+    renderComposer();
+    return true;
+  }
+
   // Pressing the button again walks through every diagram kept.
   const otherKept = () => cState.mineKept.filter((m) => m.source !== cState.mine.source);
   function restoreKept() {
@@ -337,6 +315,14 @@
     const ask = byId("btnMineAsk");
     ask.hidden = !m.error || !["unsupported", "wish", "boxart"].includes(m.error.code);
     ask.textContent = ask.hidden ? "" : t(m.error.code === "unsupported" ? "複製給 AI 畫" : "請 AI 整理成步驟");
+    const samples = byId("mineSample");
+    if (samples.dataset.lang !== window.I18N.lang) {
+      samples.dataset.lang = window.I18N.lang;
+      const option = (x) => `<option value="${x.id}">${E.escapeHtml(x[window.I18N.lang].name)}</option>`;
+      samples.innerHTML = `<option value="">${t("從範本開始…")}</option>${window.FLOW_SAMPLES.filter((x) => !x.kind).map(option).join("")}`
+        + `<optgroup label="Mermaid">${window.FLOW_SAMPLES.filter((x) => x.kind).map(option).join("")}</optgroup>`;
+    }
+    samples.value = "";
     byId("mineSource").placeholder = `${t("貼上 Mermaid，或直接打步驟：")}\n\n${PLACEHOLDER[window.I18N.lang]}`;
     if (resetText) {
       byId("mineSource").value = m.source;
@@ -586,7 +572,7 @@
         { name: t("焦點"), hex: r.accentColor },
         { name: t("遠端"), hex: r.linkColor },
       ],
-      diagrams: ["architecture", "flowchart", "sequence"],
+      diagrams: ["everyday", "architecture", "flowchart", "sequence"],
       recipe: r,
       prompt: E.buildPromptFromRecipe(r, name),
       savedAt,
@@ -1247,10 +1233,9 @@
       renderStage();
       renderMinePanel(true);
     };
-    byId("btnMineExample").onclick = () => {
-      const ex = EXAMPLE[window.I18N.lang];
-      showBorrowed(ex);
-      renderComposer();
+    byId("mineSample").onchange = (e) => {
+      useSample(e.target.value);
+      window.GalleryApp.syncUrl("replace");
     };
     byId("btnMineRestore").onclick = restoreKept;
     byId("btnMineClear").onclick = () => {
@@ -1508,6 +1493,7 @@
     loadPreset,
     pickStyle,
     useText,
+    useSample,
     readsAsDiagram,
     renameCustomStyle,
     loadCustomStyles,
