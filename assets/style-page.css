@@ -35,6 +35,16 @@ footer { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.
 .templates .picture svg { display: block; width: 100%; height: auto; max-height: 640px; }
 .templates .after { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; margin-bottom: 1rem; }
 .templates pre { background: #fff; }
+/* templates/<id>.html: one process per page, with room to show tall pictures at full size. */
+.template header { padding-bottom: 0; }
+.template main > div { padding-bottom: 1.6rem; }
+.template .tall { max-width: 640px; }
+.template .tall svg { max-height: none; }
+.templates ul:not(.cards) { padding-left: 1.3em; max-width: 68ch; }
+.templates li { margin: 0.4rem 0; }
+.templates code { font: 0.88em ui-monospace, monospace; padding: 0.1em 0.35em; border-radius: 4px; background: #fff; }
+.templates .cards { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.6rem 1.1rem; margin: 0.8rem 0; }
+.templates .cards img { display: block; width: 100%; height: auto; margin-bottom: 0.4rem; border-radius: 6px; box-shadow: 0 1px 8px rgba(20, 22, 26, 0.12); }
 @media (max-width: 640px) { .templates .picture svg { width: max(100%, 640px); max-height: none; } }
 
 .drawn svg { display: block; width: 100%; height: auto; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }

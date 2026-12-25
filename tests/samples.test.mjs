@@ -4,8 +4,13 @@ import { test } from "node:test";
 import "../flow-layout.js";
 import "../other-diagrams.js";
 import "../samples.js";
+import { TEMPLATE_PAGES } from "../tools/template-pages.mjs";
 
-const texts = [["everyday", globalThis.FLOW_EVERYDAY.zh, globalThis.FLOW_EVERYDAY.en], ...globalThis.FLOW_SAMPLES.map((x) => [x.id, x.zh.text, x.en.text])];
+const texts = [
+  ["everyday", globalThis.FLOW_EVERYDAY.zh, globalThis.FLOW_EVERYDAY.en],
+  ...globalThis.FLOW_SAMPLES.map((x) => [x.id, x.zh.text, x.en.text]),
+  ...Object.entries(TEMPLATE_PAGES).map(([id, { zh, en }]) => [`${id} (variant)`, zh.variant.text, en.variant.text]),
+];
 
 test("every template is read completely, and says the same in both languages", () => {
   const shapes = (g) => [g.nodes.map((n) => [n.shape, n.role]), g.edges.map((e) => [e.kind, Boolean(e.label || (e.lines && e.lines.length))])];
@@ -20,6 +25,17 @@ test("every template is read completely, and says the same in both languages", (
     assert.deepEqual(shapes(a), shapes(b), id);
     assert.doesNotMatch(en, /[\u4e00-\u9fff]/, id);
   }
+});
+
+test("every template has a page of its own in both languages, with nothing left in Chinese", () => {
+  assert.deepEqual(Object.keys(TEMPLATE_PAGES).sort(), globalThis.FLOW_SAMPLES.map((x) => x.id).sort());
+  const titles = new Set();
+  for (const [id, { zh, en }] of Object.entries(TEMPLATE_PAGES)) {
+    assert.equal(zh.decide.length, en.decide.length, id);
+    assert.doesNotMatch(JSON.stringify(en), /[\u4e00-\u9fff]/, id);
+    for (const page of [zh, en]) titles.add(page.title).add(page.lead);
+  }
+  assert.equal(titles.size, 4 * globalThis.FLOW_SAMPLES.length, "search results tell the pages apart");
 });
 
 test("the command is installed with every file it needs", () => {

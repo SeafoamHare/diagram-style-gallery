@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>系統架構圖範本：用 Mermaid 寫，含分區、資料庫與訊息佇列</title>
+  <meta name="description" content="README 和設計文件最常用的一張：請求從哪裡進來、哪些服務在同一區、資料放在哪裡。" />
+  <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/templates/order-system.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/templates/order-system.html" />
+  <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/templates/order-system.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Diagram Style Gallery" />
+  <meta property="og:title" content="系統架構圖範本：用 Mermaid 寫，含分區、資料庫與訊息佇列" />
+  <meta property="og:description" content="README 和設計文件最常用的一張：請求從哪裡進來、哪些服務在同一區、資料放在哪裡。" />
+  <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/templates/order-system.html" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/templates/order-system.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="../assets/style-page.css" />
+  <script src="../visits.js" defer></script>
+</head>
+<body class="templates template">
+  <header>
+    <a href="../templates.html">← 流程圖範本</a>
+    <h1>系統架構圖（Mermaid）</h1>
+    <p>README 和設計文件最常用的一張：請求從哪裡進來、哪些服務在同一區、資料放在哪裡。</p>
+  </header>
+  <main>
+    <div>
+      <div class="picture" style="background:#141414"><svg width="1072" height="504" viewBox="0 0 1072 504" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dsg-25thpp-title">
+<title id="dsg-25thpp-title">訂單系統</title>
+<defs>
+<marker id="dsg-25thpp-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#9a9a9a"/>
+</marker>
+<marker id="dsg-25thpp-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#ff5a36"/>
+</marker>
+<marker id="dsg-25thpp-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#c8c8c8"/>
+</marker>
+<marker id="dsg-25thpp-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polyline points="0 0, 8 3, 0 6" fill="none" stroke="#9a9a9a" stroke-width="1.2"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#141414"/>
+<rect x="0.5" y="0.5" width="1071" height="503" fill="none" stroke="#464646"/>
+<g><rect x="0" y="0" width="1072" height="34" fill="#242424"/><rect x="0" y="33" width="1072" height="1" fill="#383838"/><circle cx="20" cy="17" r="5" fill="#ff5a36"/><circle cx="37" cy="17" r="5" fill="#585858"/><circle cx="54" cy="17" r="5" fill="#585858"/><text x="20" y="78" fill="#ff5a36" font-size="24" font-weight="700" font-family="'Geist Mono', ui-monospace, monospace">$</text><text x="46" y="78" fill="#f5f5f5" font-size="24" font-weight="700" font-family="'Geist Mono', ui-monospace, monospace">訂單系統</text></g>
+<g transform="translate(14 100)">
+<rect x="443" y="134" width="386.44000000000005" height="128" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.14)" stroke-width="0.9"/><rect x="451" y="142" width="60.4" height="18" rx="2" fill="#141414"/>
+<text x="458" y="155" fill="#9a9a9a" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">訂單領域</text>
+<g>
+<path d="M 168,206 L 265,206" fill="none" stroke="#c8c8c8" stroke-width="1.1" marker-end="url(#dsg-25thpp-arrow-link)"/>
+<path d="M 593,206 L 679.4,206" fill="none" stroke="#ff5a36" stroke-width="1.4" marker-end="url(#dsg-25thpp-arrow-accent)"/>
+<path d="M 397,206 L 461,206" fill="none" stroke="#c8c8c8" stroke-width="1.1" marker-end="url(#dsg-25thpp-arrow-link)"/>
+<path d="M 593,186 L 600,186 Q 607,186 607,179 L 607,76 Q 607,68 615,68 L 679.4,68" fill="none" stroke="#c8c8c8" stroke-width="1.1" marker-end="url(#dsg-25thpp-arrow-link)"/>
+<path d="M 593,226 L 600,226 Q 607,226 607,233 L 607,314 Q 607,322 615,322 L 679.4,322" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dsg-25thpp-arrow)"/>
+<path d="M 811.4,322 L 875.4,322" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dsg-25thpp-arrow)"/>
+<path d="M 811.4,206 L 875.4,206" fill="none" stroke="#c8c8c8" stroke-width="1.1" marker-end="url(#dsg-25thpp-arrow-link)"/>
+</g>
+<rect x="197" y="196.99763997395834" width="45" height="18" rx="2" fill="#141414"/><text x="219.5" y="209.99763997395834" fill="#c8c8c8" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">HTTPS</text>
+<rect x="622" y="197" width="34.44" height="18" rx="2" fill="#141414"/><text x="639.22" y="210" fill="#ff5a36" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">扣款</text>
+<rect x="622" y="313" width="34.44" height="18" rx="2" fill="#141414"/><text x="639.22" y="326" fill="#9a9a9a" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">事件</text>
+<g>
+<rect x="36" y="179.99763997395834" width="132" height="52" rx="26" fill="#141414"/>
+<rect x="36" y="179.99763997395834" width="132" height="52" rx="26" fill="#141414" stroke="#9a9a9a" stroke-width="1.05"/>
+<text x="102" y="210" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">顧客</text>
+</g>
+<g>
+<rect x="265" y="173.99763997395834" width="132" height="63.99999999999997" rx="4" fill="#141414"/>
+<rect x="265" y="173.99763997395834" width="132" height="63.99999999999997" rx="4" fill="#1b1b1b" stroke="#f5f5f5" stroke-width="1.05"/>
+<text x="331" y="202.5" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">API Gateway</text><text x="331" y="218.9" fill="#9a9a9a" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">TLS :443</text>
+</g>
+<g>
+<rect x="461" y="168" width="132" height="76" rx="4" fill="#141414"/>
+<rect x="461" y="168" width="132" height="76" rx="4" fill="#2d1a15" stroke="#ff5a36" stroke-width="1.3"/>
+<text x="527" y="202.5" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">訂單服務</text><text x="527" y="218.9" fill="#9a9a9a" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">order-svc</text>
+</g>
+<g>
+<rect x="679.44" y="173.97786458333334" width="132" height="63.99999999999997" rx="4" fill="#141414"/>
+<rect x="679.44" y="173.97786458333334" width="132" height="63.99999999999997" rx="4" fill="#1b1b1b" stroke="#f5f5f5" stroke-width="1.05"/>
+<text x="745.44" y="202.4" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">付款服務</text><text x="745.44" y="218.9" fill="#9a9a9a" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">payment-svc</text>
+</g>
+<g>
+<path d="M679.44 42A66 6 0 0 1 811.44 42V94A66 6 0 0 1 679.44 94Z" fill="#141414"/>
+<path d="M679.44 42A66 6 0 0 1 811.44 42V94A66 6 0 0 1 679.44 94Z" fill="#141414" stroke="#9a9a9a" stroke-width="1.05"/>
+<path d="M679.44 42A66 6 0 0 0 811.44 42" fill="none" stroke="#9a9a9a" stroke-width="1.05"/>
+<text x="745.44" y="78" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PostgreSQL</text>
+</g>
+<g>
+<rect x="679.44" y="296" width="132" height="52" rx="4" fill="#141414"/>
+<rect x="679.44" y="296" width="132" height="52" rx="4" fill="#1b1b1b" stroke="#f5f5f5" stroke-width="1.05"/>
+<text x="745.44" y="326" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Kafka</text>
+</g>
+<g>
+<rect x="875.44" y="290" width="132" height="64" rx="4" fill="#141414"/>
+<rect x="875.44" y="290" width="132" height="64" rx="4" fill="#1b1b1b" stroke="#f5f5f5" stroke-width="1.05"/>
+<text x="941.44" y="318.5" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">通知服務</text><text x="941.44" y="334.9" fill="#9a9a9a" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Email · 簡訊</text>
+</g>
+<g>
+<rect x="875.44" y="179.97786458333334" width="132" height="52" rx="4" fill="#141414"/>
+<rect x="875.44" y="179.97786458333334" width="132" height="52" rx="4" fill="#171717" stroke="rgba(245,245,245,0.42)" stroke-width="1.05"/>
+<text x="941.44" y="209.9" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">銀行 API</text>
+</g>
+</g>
+</svg></div>
+      <p class="after"><a class="cta" href="../#template/order-system/terminal">改成我的</a> <span>這張的風格：<a href="../styles/terminal.html">終端機 ASCII 面板</a></span></p>
+      <pre>---
+title: 訂單系統
+---
+flowchart LR
+  user([顧客]) --&gt;|HTTPS| gw[API Gateway&lt;br/&gt;TLS :443]
+  subgraph core [訂單領域]
+    order[訂單服務&lt;br/&gt;order-svc]:::core
+    pay[付款服務&lt;br/&gt;payment-svc]
+    order ==&gt;|扣款| pay
+  end
+  gw --&gt; order
+  order --&gt; db[(PostgreSQL)]
+  order -.-&gt;|事件| bus[[Kafka]]
+  bus -.-&gt; mail[通知服務&lt;br/&gt;Email · 簡訊]
+  pay --&gt; bank[銀行 API]:::ext</pre>
+    </div>
+    <section>
+      <h2>改之前，先想好這幾件事</h2>
+      <ul><li>用 <code>subgraph</code> 框出同一個團隊或同一個網路區域，一張圖兩三個就夠。</li><li>線的意思要一致。範例裡 <code>--&gt;</code> 是同步呼叫，<code>-.-&gt;</code> 是事件，<code>==&gt;</code> 是最重要的那一條。</li><li>在方塊後面加 <code>:::core</code> 標出主角，加 <code>:::ext</code> 標出外部系統。</li><li>超過 12 個方塊就拆成兩張，一張看全貌，一張看細節。</li></ul>
+    </section>
+    <section id="variant">
+      <h2>網站架構：CDN、API、快取與背景工作</h2>
+      <p>一般網站的起點，刪掉你沒有用到的就好。</p>
+      <div class="picture" style="background:#141414"><svg width="858" height="432" viewBox="0 0 858 432" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dsg-ephivm-title">
+<title id="dsg-ephivm-title">網站架構</title>
+<defs>
+<marker id="dsg-ephivm-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#9a9a9a"/>
+</marker>
+<marker id="dsg-ephivm-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#ff5a36"/>
+</marker>
+<marker id="dsg-ephivm-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#c8c8c8"/>
+</marker>
+<marker id="dsg-ephivm-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polyline points="0 0, 8 3, 0 6" fill="none" stroke="#9a9a9a" stroke-width="1.2"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#141414"/>
+<rect x="0.5" y="0.5" width="857" height="431" fill="none" stroke="#464646"/>
+<g><rect x="0" y="0" width="858" height="34" fill="#242424"/><rect x="0" y="33" width="858" height="1" fill="#383838"/><circle cx="20" cy="17" r="5" fill="#ff5a36"/><circle cx="37" cy="17" r="5" fill="#585858"/><circle cx="54" cy="17" r="5" fill="#585858"/><text x="20" y="78" fill="#ff5a36" font-size="24" font-weight="700" font-family="'Geist Mono', ui-monospace, monospace">$</text><text x="46" y="78" fill="#f5f5f5" font-size="24" font-weight="700" font-family="'Geist Mono', ui-monospace, monospace">網站架構</text></g>
+<g transform="translate(14 100)">
+<g>
+<path d="M 166.2,108 L 174.1,108 Q 182,108 182,100.1 L 182,76 Q 182,68 190,68 L 265,68" fill="none" stroke="#c8c8c8" stroke-width="1.1" marker-end="url(#dsg-ephivm-arrow-link)"/>
+<path d="M 166.2,128 L 174.1,128 Q 182,128 182,135.9 L 182,160 Q 182,168 190,168 L 265,168" fill="none" stroke="#c8c8c8" stroke-width="1.1" marker-end="url(#dsg-ephivm-arrow-link)"/>
+<path d="M 397,148 L 404,148 Q 411,148 411,141 L 411,82 Q 411,74 419,74 L 483.4,74" fill="none" stroke="#c8c8c8" stroke-width="1.1" marker-end="url(#dsg-ephivm-arrow-link)"/>
+<path d="M 397,168 L 483.4,168" fill="none" stroke="#c8c8c8" stroke-width="1.1" marker-end="url(#dsg-ephivm-arrow-link)"/>
+<path d="M 397,188 L 404,188 Q 411,188 411,195 L 411,248 Q 411,256 419,256 L 483.4,256" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dsg-ephivm-arrow)"/>
+<path d="M 615.4,256 L 661.4,256" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dsg-ephivm-arrow)"/>
+</g>
+<rect x="197" y="159" width="45" height="18" rx="2" fill="#141414"/><text x="219.5" y="172" fill="#c8c8c8" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">HTTPS</text>
+<rect x="426" y="247" width="34.44" height="18" rx="2" fill="#141414"/><text x="443.22" y="260" fill="#9a9a9a" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">工作</text>
+<g>
+<rect x="36" y="90" width="132" height="56" rx="28" fill="#141414"/>
+<rect x="36" y="90" width="132" height="56" rx="28" fill="#141414" stroke="#9a9a9a" stroke-width="1.05"/>
+<text x="102" y="122" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">使用者</text>
+</g>
+<g>
+<rect x="265" y="36" width="132" height="64" rx="4" fill="#141414"/>
+<rect x="265" y="36" width="132" height="64" rx="4" fill="#1b1b1b" stroke="#f5f5f5" stroke-width="1.05"/>
+<text x="331" y="64.5" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">CDN</text><text x="331" y="80.9" fill="#9a9a9a" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">靜態檔案</text>
+</g>
+<g>
+<rect x="265" y="130" width="132" height="76" rx="4" fill="#141414"/>
+<rect x="265" y="130" width="132" height="76" rx="4" fill="#2d1a15" stroke="#ff5a36" stroke-width="1.3"/>
+<text x="331" y="172" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">後端 API</text>
+</g>
+<g>
+<path d="M483.44000000000005 48A66 6 0 0 1 615.44 48V100A66 6 0 0 1 483.44000000000005 100Z" fill="#141414"/>
+<path d="M483.44000000000005 48A66 6 0 0 1 615.44 48V100A66 6 0 0 1 483.44000000000005 100Z" fill="#141414" stroke="#9a9a9a" stroke-width="1.05"/>
+<path d="M483.44000000000005 48A66 6 0 0 0 615.44 48" fill="none" stroke="#9a9a9a" stroke-width="1.05"/>
+<text x="549.44" y="84" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Redis</text>
+</g>
+<g>
+<path d="M483.44000000000005 142A66 6 0 0 1 615.44 142V194A66 6 0 0 1 483.44000000000005 194Z" fill="#141414"/>
+<path d="M483.44000000000005 142A66 6 0 0 1 615.44 142V194A66 6 0 0 1 483.44000000000005 194Z" fill="#141414" stroke="#9a9a9a" stroke-width="1.05"/>
+<path d="M483.44000000000005 142A66 6 0 0 0 615.44 142" fill="none" stroke="#9a9a9a" stroke-width="1.05"/>
+<text x="549.44" y="178" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">資料庫</text>
+</g>
+<g>
+<rect x="483.44000000000005" y="230" width="132" height="52" rx="4" fill="#141414"/>
+<rect x="483.44000000000005" y="230" width="132" height="52" rx="4" fill="#1b1b1b" stroke="#f5f5f5" stroke-width="1.05"/>
+<text x="549.44" y="260" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">工作佇列</text>
+</g>
+<g>
+<rect x="661.44" y="230" width="132" height="52" rx="4" fill="#141414"/>
+<rect x="661.44" y="230" width="132" height="52" rx="4" fill="#171717" stroke="rgba(245,245,245,0.42)" stroke-width="1.05"/>
+<text x="727.44" y="260" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">寄信服務</text>
+</g>
+</g>
+</svg></div>
+      <p class="after"><a class="cta" href="../#draw/terminal/---%0Atitle%3A%20%E7%B6%B2%E7%AB%99%E6%9E%B6%E6%A7%8B%0A---%0Aflowchart%20LR%0A%20%20user(%5B%E4%BD%BF%E7%94%A8%E8%80%85%5D)%20--%3E%20cdn%5BCDN%3Cbr%2F%3E%E9%9D%9C%E6%85%8B%E6%AA%94%E6%A1%88%5D%0A%20%20user%20--%3E%7CHTTPS%7C%20api%5B%E5%BE%8C%E7%AB%AF%20API%5D%3A%3A%3Acore%0A%20%20api%20--%3E%20cache%5B(Redis)%5D%0A%20%20api%20--%3E%20db%5B(%E8%B3%87%E6%96%99%E5%BA%AB)%5D%0A%20%20api%20-.-%3E%7C%E5%B7%A5%E4%BD%9C%7C%20queue%5B%5B%E5%B7%A5%E4%BD%9C%E4%BD%87%E5%88%97%5D%5D%0A%20%20queue%20-.-%3E%20mail%5B%E5%AF%84%E4%BF%A1%E6%9C%8D%E5%8B%99%5D%3A%3A%3Aext">改成我的</a></p>
+      <pre>---
+title: 網站架構
+---
+flowchart LR
+  user([使用者]) --&gt; cdn[CDN&lt;br/&gt;靜態檔案]
+  user --&gt;|HTTPS| api[後端 API]:::core
+  api --&gt; cache[(Redis)]
+  api --&gt; db[(資料庫)]
+  api -.-&gt;|工作| queue[[工作佇列]]
+  queue -.-&gt; mail[寄信服務]:::ext</pre>
+    </section>
+    <section>
+      <h2>其他範本</h2>
+      <ul class="cards"><li><a href="login.html"><img src="../thumbs/templates/login.png" width="1200" height="630" alt="" loading="lazy" />會員登入時序圖（Mermaid）</a></li><li><a href="order-status.html"><img src="../thumbs/templates/order-status.png" width="1200" height="630" alt="" loading="lazy" />訂單狀態圖（Mermaid）</a></li><li><a href="leave-request.html"><img src="../thumbs/templates/leave-request.png" width="1200" height="630" alt="" loading="lazy" />請假流程圖</a></li><li><a href="returns.html"><img src="../thumbs/templates/returns.png" width="1200" height="630" alt="" loading="lazy" />退貨退款流程圖</a></li></ul>
+      <p><a href="../templates.html">看全部 13 份範本</a></p>
+    </section>
+  </main>
+  <footer>
+    <a href="../">Diagram Style Gallery</a>
+    <a href="../en/templates/order-system.html">English</a>
+    <a href="https://github.com/SeafoamHare/diagram-style-gallery">GitHub</a>
+  </footer>
+</body>
+</html>

@@ -4,14 +4,16 @@
      node tools/build.mjs            write generated files
      node tools/build.mjs --check    exit 1 if a generated file is stale or a source is invalid (used in CI)
 
-   Sources:   catalog.json, profiles/<id>.json, specimens/, i18n/*.json, community/<id>.json, samples.js, index.html
-   Generated: catalog.js, profiles/<id>.md, profiles/<id>.en.md, styles/<id>.html, templates.html,
-              en/index.html, en/templates.html, llms.txt, skills/styled-diagrams/SKILL.md, sitemap.xml,
-              and the style links inside index.html */
+   Sources:   catalog.json, profiles/<id>.json, specimens/, i18n/*.json, community/<id>.json, samples.js,
+              tools/template-pages.mjs, index.html
+   Generated: catalog.js, profiles/<id>.md, profiles/<id>.en.md, styles/<id>.html, templates.html, templates/<id>.html,
+              en/index.html, en/templates.html, en/templates/<id>.html, llms.txt, skills/styled-diagrams/SKILL.md,
+              sitemap.xml, and the style links inside index.html */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readSpecimen, specMarkdown, promptDetails } from "./spec.mjs";
+import { TEMPLATE_PAGES } from "./template-pages.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
@@ -195,6 +197,7 @@ function stylePage(s, i) {
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="text/markdown" href="../profiles/${s.id}.md" title="完整規格 Full spec" />
   <link rel="stylesheet" href="../assets/style-page.css" />
+  <script src="../visits.js" defer></script>
 </head>
 <body style="--paper:${s.cssVars["--color-paper"]};--ink:${s.cssVars["--color-ink"]};--muted:${s.cssVars["--color-muted"]};--accent:${s.cssVars["--color-accent"]}">
   <header>
@@ -271,6 +274,7 @@ function communityPage(s) {
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   ${FONTS}
   <link rel="stylesheet" href="../assets/style-page.css" />
+  <script src="../visits.js" defer></script>
 </head>
 <body style="--paper:${recipe.wallColor};--ink:${recipe.inkColor};--muted:${recipe.mutedColor};--accent:${recipe.accentColor}">
   <header>
@@ -312,6 +316,7 @@ const PAGES = {
     heading: "流程圖範本", suffix: "流程圖",
     lead: "{0} 份常用流程，每一份都附上原本的文字。按「改成我的」就能換成你的內容、換風格，再下載 PNG 或 SVG。免費、免登入。",
     cta: "改成我的", style: "這張的風格：", other: ["English", "en/templates.html"], back: "Diagram Style Gallery",
+    more: "怎麼改、還有哪種版本 →", decide: "改之前，先想好這幾件事", others: "其他範本", all: "看全部 {0} 份範本",
   },
   en: {
     lang: "en", path: "en/templates.html", home: "en/", base: "../",
@@ -319,27 +324,34 @@ const PAGES = {
     heading: "Flowchart templates", suffix: " flowchart",
     lead: "{0} everyday processes, each with the text it is made from. Press “Make it mine” to change the words and the style, then download a PNG or SVG. Free, no sign-up.",
     cta: "Make it mine", style: "Style: ", other: ["中文", "../templates.html"], back: "Diagram Style Gallery",
+    more: "How to adapt it, and another version →", decide: "Settle these before you use it", others: "Other templates", all: "See all {0} templates",
   },
 };
 const samples = globalThis.FLOW_SAMPLES;
 const alternates = (zh, en) => `<link rel="alternate" hreflang="zh-Hant" href="${SITE}${zh}" />
   <link rel="alternate" hreflang="en" href="${SITE}${en}" />`;
+const styleOf = (x) => styles.find((s) => s.id === x.style);
+// `id` keeps the names inside two pictures on one page apart.
+function templatePicture(id, x, text, where) {
+  const res = Draw.planOf(text);
+  if (!res.ok || !styleOf(x)) { problems.push(`${where} cannot be drawn`); return ""; }
+  const recipe = Draw.recipeOf(x.style, styleOf(x));
+  const svg = Engine.renderDiagramSVG("mine", recipe, Draw.idPrefix(id, recipe), { plan: res.plan, title: res.graph.title });
+  const { text: markup, w, h } = Draw.standaloneSVG(svg);
+  return `<div class="picture${h > w ? " tall" : ""}" style="background:${recipe.wallColor}">${markup.trim().replace(/\n\s*/g, "\n")}</div>`;
+}
 function templatesPage(lang) {
   const w = PAGES[lang];
   const n = samples.length;
   const sections = samples.map((x) => {
     const { name, use, text } = x[lang];
-    const style = styles.find((s) => s.id === x.style);
-    const res = Draw.planOf(text);
-    if (!res.ok || !style) { problems.push(`samples.js: "${x.id}" (${lang}) cannot be drawn`); return ""; }
-    const recipe = Draw.recipeOf(x.style, style);
-    const svg = Engine.renderDiagramSVG("mine", recipe, Draw.idPrefix(x.id, recipe), { plan: res.plan, title: res.graph.title });
+    const style = styleOf(x);
     return `
     <section id="${x.id}">
-      <h2>${esc(x.kind ? name : `${name}${w.suffix}`)}</h2>
+      <h2><a href="templates/${x.id}.html">${esc(x.kind ? name : `${name}${w.suffix}`)}</a></h2>
       <p>${esc(use)}</p>
-      <div class="picture" style="background:${recipe.wallColor}">${Draw.standaloneSVG(svg).text.trim().replace(/\n\s*/g, "\n")}</div>
-      <p class="after"><a class="cta" href="./#template/${x.id}/${x.style}">${w.cta}</a> <span>${w.style}<a href="${w.base}${style.page}">${esc(lang === "en" ? style.enName : style.name)}</a></span></p>
+      ${templatePicture(x.id, x, text, `samples.js: "${x.id}" (${lang})`)}
+      <p class="after"><a class="cta" href="./#template/${x.id}/${x.style}">${w.cta}</a> <a href="templates/${x.id}.html">${w.more}</a> <span>${w.style}<a href="${w.base}${style.page}">${esc(lang === "en" ? style.enName : style.name)}</a></span></p>
       <pre>${esc(text)}</pre>
     </section>`;
   }).join("");
@@ -366,6 +378,7 @@ function templatesPage(lang) {
   <link rel="icon" href="${w.base}assets/favicon.svg" type="image/svg+xml" />
   ${FONTS}
   <link rel="stylesheet" href="${w.base}assets/style-page.css" />
+  <script src="${w.base}visits.js" defer></script>
 </head>
 <body class="templates">
   <header>
@@ -387,6 +400,87 @@ function templatesPage(lang) {
 }
 outputs.set("templates.html", templatesPage("zh"));
 outputs.set("en/templates.html", templatesPage("en"));
+
+/* ---- A page for each template, for people who search for that one process ---- */
+const templatePath = (lang, id) => `${PAGES[lang].home}templates/${id}.html`;
+const templateImage = (lang, id) => `thumbs/${PAGES[lang].home}templates/${id}.png`;
+function templatePage(x, i, lang) {
+  const w = PAGES[lang];
+  const page = TEMPLATE_PAGES[x.id][lang];
+  const where = `tools/template-pages.mjs: "${x.id}" (${lang})`;
+  const base = `../${w.base}`; // the site's root, and ../ is the home page in this language
+  const style = styleOf(x);
+  const url = `${SITE}${templatePath(lang, x.id)}`;
+  const { variant } = page;
+  const more = [1, 2, 3, 4].map((step) => samples[(i + step) % samples.length]);
+  const image = templateImage(lang, x.id);
+  if (!existsSync(join(ROOT, image))) problems.push(`${image} does not exist, run "node tools/thumbs.mjs --templates"`);
+  return `<!DOCTYPE html>
+<html lang="${w.lang}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(page.title)}</title>
+  <meta name="description" content="${esc(page.lead)}" />
+  <link rel="canonical" href="${url}" />
+  ${alternates(templatePath("zh", x.id), templatePath("en", x.id))}
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Diagram Style Gallery" />
+  <meta property="og:title" content="${esc(page.title)}" />
+  <meta property="og:description" content="${esc(page.lead)}" />
+  <meta property="og:url" content="${url}" />
+  <meta property="og:image" content="${SITE}${image}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml" />
+  ${FONTS}
+  <link rel="stylesheet" href="${base}assets/style-page.css" />
+  <script src="${base}visits.js" defer></script>
+</head>
+<body class="templates template">
+  <header>
+    <a href="../templates.html">← ${esc(w.heading)}</a>
+    <h1>${esc(page.heading)}</h1>
+    <p>${esc(page.lead)}</p>
+  </header>
+  <main>
+    <div>
+      ${templatePicture(x.id, x, x[lang].text, `samples.js: "${x.id}" (${lang})`)}
+      <p class="after"><a class="cta" href="../#template/${x.id}/${x.style}">${w.cta}</a> <span>${w.style}<a href="${base}${style.page}">${esc(lang === "en" ? style.enName : style.name)}</a></span></p>
+      <pre>${esc(x[lang].text)}</pre>
+    </div>
+    <section>
+      <h2>${w.decide}</h2>
+      <ul>${page.decide.map((d) => `<li>${esc(d).replace(/`([^`]+)`/g, "<code>$1</code>")}</li>`).join("")}</ul>
+    </section>
+    <section id="variant">
+      <h2>${esc(variant.name)}</h2>
+      <p>${esc(variant.why)}</p>
+      ${templatePicture(`${x.id}-2`, x, variant.text, where)}
+      <p class="after"><a class="cta" href="../#draw/${x.style}/${encodeURIComponent(variant.text)}">${w.cta}</a></p>
+      <pre>${esc(variant.text)}</pre>
+    </section>
+    <section>
+      <h2>${w.others}</h2>
+      <ul class="cards">${more.map((o) => `<li><a href="${o.id}.html"><img src="${base}${templateImage(lang, o.id)}" width="1200" height="630" alt="" loading="lazy" />${esc(TEMPLATE_PAGES[o.id][lang].heading)}</a></li>`).join("")}</ul>
+      <p><a href="../templates.html">${w.all.replace("{0}", samples.length)}</a></p>
+    </section>
+  </main>
+  <footer>
+    <a href="../">${w.back}</a>
+    <a href="${base}${templatePath(lang === "en" ? "zh" : "en", x.id)}">${w.other[0]}</a>
+    <a href="https://github.com/SeafoamHare/diagram-style-gallery">GitHub</a>
+  </footer>
+</body>
+</html>
+`;
+}
+for (const id of Object.keys(TEMPLATE_PAGES)) if (!samples.some((x) => x.id === id)) problems.push(`tools/template-pages.mjs: "${id}" is not in samples.js`);
+samples.forEach((x, i) => {
+  if (!TEMPLATE_PAGES[x.id]) { problems.push(`tools/template-pages.mjs: "${x.id}" is missing`); return; }
+  for (const lang of ["zh", "en"]) outputs.set(templatePath(lang, x.id), templatePage(x, i, lang));
+});
 
 /* ---- Indexes ---- */
 const usableStyles = styles.filter((s) => canDraw(s.id));
@@ -471,7 +565,7 @@ ${usableStyles.map((s) => `| \`${s.id}\` | ${s.mode} | ${s.en?.bestFor} |`).join
 
 outputs.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${["", "en/", "templates.html", "en/templates.html", ...[...styles, ...community].map((s) => s.page)].map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join("\n")}
+${["", "en/", "templates.html", "en/templates.html", ...["zh", "en"].flatMap((lang) => samples.map((x) => templatePath(lang, x.id))), ...[...styles, ...community].map((s) => s.page)].map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join("\n")}
 </urlset>
 `);
 

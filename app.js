@@ -635,6 +635,7 @@
     try {
       const svg = await inspectedSVG(s, diag, "dsg");
       showToast(t("已下載 {0}", await Share.download(kind, `${s.id}-${diag}`, svg)));
+      if (window.VisitKit) window.VisitKit.count("download-sample");
     } catch {
       showToast(t("匯出失敗，請改用線上版網站再試"));
     }

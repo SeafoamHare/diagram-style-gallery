@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign-in sequence diagram template in Mermaid: success and failure</title>
+  <meta name="description" content="Shows who calls whom between the member, the site and the auth service, and what comes back when the password is right or wrong." />
+  <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/en/templates/login.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/templates/login.html" />
+  <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/templates/login.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Diagram Style Gallery" />
+  <meta property="og:title" content="Sign-in sequence diagram template in Mermaid: success and failure" />
+  <meta property="og:description" content="Shows who calls whom between the member, the site and the auth service, and what comes back when the password is right or wrong." />
+  <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/en/templates/login.html" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/templates/login.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="../../assets/style-page.css" />
+  <script src="../../visits.js" defer></script>
+</head>
+<body class="templates template">
+  <header>
+    <a href="../templates.html">← Flowchart templates</a>
+    <h1>Sign-in sequence diagram (Mermaid)</h1>
+    <p>Shows who calls whom between the member, the site and the auth service, and what comes back when the password is right or wrong.</p>
+  </header>
+  <main>
+    <div>
+      <div class="picture" style="background:#0f1629"><svg width="640" height="531" viewBox="0 0 640 531" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dsg-1ftrx2c-title">
+<title id="dsg-1ftrx2c-title">Sign-in</title>
+<defs>
+<marker id="dsg-1ftrx2c-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#a2b0cc"/>
+</marker>
+<marker id="dsg-1ftrx2c-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#e8a838"/>
+</marker>
+<marker id="dsg-1ftrx2c-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#67c1d6"/>
+</marker>
+<marker id="dsg-1ftrx2c-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polyline points="0 0, 8 3, 0 6" fill="none" stroke="#a2b0cc" stroke-width="1.2"/>
+</marker>
+<pattern id="dsg-1ftrx2c-wall-tex" width="20" height="20" patternUnits="userSpaceOnUse">
+<circle cx="10" cy="10" r="1.0" fill="rgba(0,0,0,0.532)"/>
+</pattern>
+<linearGradient id="dsg-1ftrx2c-beam-1" x1="0%" y1="0%" x2="82%" y2="100%">
+<stop offset="0%" stop-color="#e8a838" stop-opacity="0.100"/>
+<stop offset="56%" stop-color="#e8a838" stop-opacity="0.042"/>
+<stop offset="100%" stop-color="#e8a838" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="dsg-1ftrx2c-beam-2" x1="0%" y1="0%" x2="82%" y2="100%">
+<stop offset="0%" stop-color="#e8a838" stop-opacity="0.065"/>
+<stop offset="65%" stop-color="#e8a838" stop-opacity="0.022"/>
+<stop offset="100%" stop-color="#e8a838" stop-opacity="0"/>
+</linearGradient>
+<filter id="dsg-1ftrx2c-node-fx" x="-8%" y="-8%" width="120%" height="130%">
+<feDropShadow dx="0" dy="3.5" stdDeviation="2.8" flood-color="#14161a" flood-opacity="0.320"/>
+<feDropShadow dx="0" dy="1" stdDeviation="0.5" flood-color="#14161a" flood-opacity="0.192"/>
+</filter>
+<linearGradient id="dsg-1ftrx2c-glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="rgba(103,193,214,0.072)"/>
+<stop offset="55%" stop-color="rgba(103,193,214,0.050)"/>
+<stop offset="100%" stop-color="rgba(103,193,214,0.078)"/>
+</linearGradient>
+<pattern id="dsg-1ftrx2c-glass-sheen" width="110" height="110" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+<rect x="0" y="0" width="20" height="110" fill="rgba(255,248,236,0.11)"/>
+<rect x="28" y="0" width="5" height="110" fill="rgba(255,248,236,0.06)"/>
+</pattern>
+</defs>
+<rect width="100%" height="100%" fill="#0f1629"/>
+<rect width="100%" height="100%" fill="url(#dsg-1ftrx2c-wall-tex)"/>
+<g><rect x="36" y="24" width="340.8" height="3" fill="#eef2fa"/><rect x="376.8" y="24" width="44" height="3" fill="#e8a838"/><rect x="420.8" y="24" width="183.2" height="3" fill="#eef2fa"/><text x="36" y="59" fill="#eef2fa" font-size="24" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">Sign-in</text></g>
+<g transform="translate(68.5 75)">
+<rect x="68" y="182" width="358.8" height="216" rx="4" fill="url(#dsg-1ftrx2c-glass-fill)"/>
+<rect x="68" y="182" width="358.8" height="216" rx="4" fill="url(#dsg-1ftrx2c-glass-sheen)" stroke="rgba(74,101,150,0.42)" stroke-width="1"/>
+<line x1="69" y1="183" x2="425.8" y2="183" stroke="rgba(255,255,255,0.22)" stroke-width="1.1"/>
+<line x1="69" y1="183" x2="69" y2="397" stroke="rgba(255,255,255,0.22)" stroke-width="0.7"/><rect x="68" y="182" width="38.3" height="18" rx="2" fill="#17223d" stroke="rgba(238,242,250,0.45)" stroke-width="1"/>
+<text x="87.1" y="194.5" fill="#a2b0cc" font-size="9" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.1em">ALT</text>
+<rect x="112.3" y="183" width="120.2" height="16" fill="#18273a"/><text x="116.3" y="195" fill="#eef2fa" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" font-weight="500">password is right</text>
+<path d="M74 292H420.8" stroke="rgba(238,242,250,0.34)" stroke-width="1" stroke-dasharray="5,4"/><rect x="78" y="296" width="120.2" height="16" fill="#18273a"/><text x="82" y="308" fill="#eef2fa" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" font-weight="500">password is wrong</text>
+<path d="M92 84V420" stroke="rgba(238,242,250,0.34)" stroke-width="1" stroke-dasharray="3,3"/><path d="M254.8 84V420" stroke="rgba(238,242,250,0.34)" stroke-width="1" stroke-dasharray="3,3"/><path d="M402.8 84V420" stroke="rgba(238,242,250,0.34)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="397.8" y="162" width="10" height="179" rx="2" fill="#121a30" stroke="#a2b0cc" stroke-width="0.9"/><rect x="249.8" y="125" width="10" height="253" rx="2" fill="#121a30" stroke="#a2b0cc" stroke-width="0.9"/>
+<rect x="110" y="105" width="126.8" height="15" rx="2" fill="#0f1629"/><text x="173.4" y="116.5" fill="#67c1d6" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">email and password</text>
+<rect x="288.5" y="142" width="80.6" height="15" rx="2" fill="#0f1629"/><text x="328.8" y="153.5" fill="#67c1d6" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">POST /login</text>
+<rect x="288.5" y="215" width="80.6" height="15" rx="2" fill="#18273a"/><text x="328.8" y="226.5" fill="#a2b0cc" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">200 + token</text>
+<rect x="139.7" y="252" width="67.4" height="15" rx="2" fill="#18273a"/><text x="173.4" y="263.5" fill="#a2b0cc" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">home page</text>
+<rect x="314.9" y="321" width="27.8" height="15" rx="2" fill="#18273a"/><text x="328.8" y="332.5" fill="#a2b0cc" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">401</text>
+<rect x="139.7" y="358" width="67.4" height="15" rx="2" fill="#18273a"/><text x="173.4" y="369.5" fill="#a2b0cc" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">try again</text>
+<g>
+<path d="M 92,125 L 249.8,125" fill="none" stroke="#67c1d6" stroke-width="1.1" marker-end="url(#dsg-1ftrx2c-arrow-link)"/>
+<path d="M 259.8,162 L 397.8,162" fill="none" stroke="#67c1d6" stroke-width="1.1" marker-end="url(#dsg-1ftrx2c-arrow-link)"/>
+<path d="M 397.8,235 L 259.8,235" fill="none" stroke="#a2b0cc" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dsg-1ftrx2c-arrow)"/>
+<path d="M 249.8,272 L 92,272" fill="none" stroke="#a2b0cc" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dsg-1ftrx2c-arrow)"/>
+<path d="M 397.8,341 L 259.8,341" fill="none" stroke="#a2b0cc" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dsg-1ftrx2c-arrow)"/>
+<path d="M 249.8,378 L 92,378" fill="none" stroke="#a2b0cc" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dsg-1ftrx2c-arrow)"/>
+</g>
+<g>
+<rect x="36" y="36" width="112" height="48" rx="24" fill="#0f1629" filter="url(#dsg-1ftrx2c-node-fx)"/>
+<rect x="36" y="36" width="112" height="48" rx="24" fill="#131c33" stroke="#a2b0cc" stroke-width="1.05"/>
+<text x="92" y="64" fill="#eef2fa" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Member</text>
+</g>
+<g>
+<rect x="198.8" y="36" width="112" height="48" rx="4" fill="#0f1629" filter="url(#dsg-1ftrx2c-node-fx)"/>
+<rect x="198.8" y="36" width="112" height="48" rx="4" fill="#17223d" stroke="#eef2fa" stroke-width="1.05"/>
+<line x1="199.8" y1="37" x2="309.8" y2="37" stroke="rgba(255,255,255,0.14)" stroke-width="0.8"/><line x1="199.8" y1="82.8" x2="309.8" y2="82.8" stroke="#3b4c73" stroke-width="1.8"/>
+<text x="254.8" y="64" fill="#eef2fa" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Web</text>
+</g>
+<g>
+<rect x="338.8" y="36" width="128" height="48" rx="4" fill="#0f1629" filter="url(#dsg-1ftrx2c-node-fx)"/>
+<rect x="338.8" y="36" width="128" height="48" rx="4" fill="#17223d" stroke="#eef2fa" stroke-width="1.05"/>
+<line x1="339.8" y1="37" x2="465.8" y2="37" stroke="rgba(255,255,255,0.14)" stroke-width="0.8"/><line x1="339.8" y1="82.8" x2="465.8" y2="82.8" stroke="#3b4c73" stroke-width="1.8"/>
+<text x="402.8" y="64" fill="#eef2fa" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Auth service</text>
+</g>
+</g>
+<g transform="scale(0.6667 0.885)"><polygon points="100,0 540,0 300,600 0,600" fill="url(#dsg-1ftrx2c-beam-1)" style="pointer-events:none"/></g>
+</svg></div>
+      <p class="after"><a class="cta" href="../#template/login/indigo-amber">Make it mine</a> <span>Style: <a href="../../styles/indigo-amber.html">Midnight Indigo &amp; Warm Amber Gold</a></span></p>
+      <pre>sequenceDiagram
+  title Sign-in
+  actor Member
+  participant Web
+  participant Auth as Auth service
+  Member-&gt;&gt;+Web: email and password
+  Web-&gt;&gt;+Auth: POST /login
+  alt password is right
+    Auth--&gt;&gt;Web: 200 + token
+    Web--&gt;&gt;Member: home page
+  else password is wrong
+    Auth--&gt;&gt;-Web: 401
+    Web--&gt;&gt;-Member: try again
+  end</pre>
+    </div>
+    <section>
+      <h2>Settle these before you use it</h2>
+      <ul><li>Name your own systems with <code>participant</code>. They are drawn from left to right in that order.</li><li>Put success and failure in <code>alt … else … end</code>, and one picture covers both.</li><li><code>-&gt;&gt;</code> is a request and <code>--&gt;&gt;</code> is a reply. A <code>+</code> or <code>-</code> after the arrow draws how long something is busy.</li><li>Leave out real accounts, internal addresses and keys.</li></ul>
+    </section>
+    <section id="variant">
+      <h2>Forgotten password: with an inbox in between</h2>
+      <p>The question that follows sign-in. What matters is what happens when the link has expired.</p>
+      <div class="picture" style="background:#0f1629"><svg width="640" height="568" viewBox="0 0 640 568" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dsg-1qke1nj-title">
+<title id="dsg-1qke1nj-title">Forgotten password</title>
+<defs>
+<marker id="dsg-1qke1nj-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#a2b0cc"/>
+</marker>
+<marker id="dsg-1qke1nj-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#e8a838"/>
+</marker>
+<marker id="dsg-1qke1nj-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#67c1d6"/>
+</marker>
+<marker id="dsg-1qke1nj-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polyline points="0 0, 8 3, 0 6" fill="none" stroke="#a2b0cc" stroke-width="1.2"/>
+</marker>
+<pattern id="dsg-1qke1nj-wall-tex" width="20" height="20" patternUnits="userSpaceOnUse">
+<circle cx="10" cy="10" r="1.0" fill="rgba(0,0,0,0.532)"/>
+</pattern>
+<linearGradient id="dsg-1qke1nj-beam-1" x1="0%" y1="0%" x2="82%" y2="100%">
+<stop offset="0%" stop-color="#e8a838" stop-opacity="0.100"/>
+<stop offset="56%" stop-color="#e8a838" stop-opacity="0.042"/>
+<stop offset="100%" stop-color="#e8a838" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="dsg-1qke1nj-beam-2" x1="0%" y1="0%" x2="82%" y2="100%">
+<stop offset="0%" stop-color="#e8a838" stop-opacity="0.065"/>
+<stop offset="65%" stop-color="#e8a838" stop-opacity="0.022"/>
+<stop offset="100%" stop-color="#e8a838" stop-opacity="0"/>
+</linearGradient>
+<filter id="dsg-1qke1nj-node-fx" x="-8%" y="-8%" width="120%" height="130%">
+<feDropShadow dx="0" dy="3.5" stdDeviation="2.8" flood-color="#14161a" flood-opacity="0.320"/>
+<feDropShadow dx="0" dy="1" stdDeviation="0.5" flood-color="#14161a" flood-opacity="0.192"/>
+</filter>
+<linearGradient id="dsg-1qke1nj-glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="rgba(103,193,214,0.072)"/>
+<stop offset="55%" stop-color="rgba(103,193,214,0.050)"/>
+<stop offset="100%" stop-color="rgba(103,193,214,0.078)"/>
+</linearGradient>
+<pattern id="dsg-1qke1nj-glass-sheen" width="110" height="110" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+<rect x="0" y="0" width="20" height="110" fill="rgba(255,248,236,0.11)"/>
+<rect x="28" y="0" width="5" height="110" fill="rgba(255,248,236,0.06)"/>
+</pattern>
+</defs>
+<rect width="100%" height="100%" fill="#0f1629"/>
+<rect width="100%" height="100%" fill="url(#dsg-1qke1nj-wall-tex)"/>
+<g><rect x="36" y="24" width="340.8" height="3" fill="#eef2fa"/><rect x="376.8" y="24" width="44" height="3" fill="#e8a838"/><rect x="420.8" y="24" width="183.2" height="3" fill="#eef2fa"/><text x="36" y="59" fill="#eef2fa" font-size="24" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">Forgotten password</text></g>
+<g transform="translate(61.5 75)">
+<rect x="68" y="293" width="237.2" height="142" rx="4" fill="url(#dsg-1qke1nj-glass-fill)"/>
+<rect x="68" y="293" width="237.2" height="142" rx="4" fill="url(#dsg-1qke1nj-glass-sheen)" stroke="rgba(74,101,150,0.42)" stroke-width="1"/>
+<line x1="69" y1="294" x2="304.2" y2="294" stroke="rgba(255,255,255,0.22)" stroke-width="1.1"/>
+<line x1="69" y1="294" x2="69" y2="434" stroke="rgba(255,255,255,0.22)" stroke-width="0.7"/><rect x="68" y="293" width="38.3" height="18" rx="2" fill="#17223d" stroke="rgba(238,242,250,0.45)" stroke-width="1"/>
+<text x="87.1" y="305.5" fill="#a2b0cc" font-size="9" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.1em">ALT</text>
+<rect x="112.3" y="294" width="113.6" height="16" fill="#18273a"/><text x="116.3" y="306" fill="#eef2fa" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" font-weight="500">link still works</text>
+<path d="M74 366H299.2" stroke="rgba(238,242,250,0.34)" stroke-width="1" stroke-dasharray="5,4"/><rect x="78" y="370" width="113.6" height="16" fill="#18273a"/><text x="82" y="382" fill="#eef2fa" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" font-weight="500">link has expired</text>
+<path d="M92 84V457" stroke="rgba(238,242,250,0.34)" stroke-width="1" stroke-dasharray="3,3"/><path d="M281.2 84V457" stroke="rgba(238,242,250,0.34)" stroke-width="1" stroke-dasharray="3,3"/><path d="M424.2 84V457" stroke="rgba(238,242,250,0.34)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="276.2" y="125" width="10" height="74" rx="2" fill="#121a30" stroke="#a2b0cc" stroke-width="0.9"/><rect x="276.2" y="273" width="10" height="142" rx="2" fill="#121a30" stroke="#a2b0cc" stroke-width="0.9"/>
+<rect x="146.3" y="105" width="80.6" height="15" rx="2" fill="#0f1629"/><text x="186.6" y="116.5" fill="#67c1d6" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">enter email</text>
+<rect x="299.2" y="142" width="107" height="15" rx="2" fill="#0f1629"/><text x="352.7" y="153.5" fill="#67c1d6" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">send reset link</text>
+<rect x="129.8" y="179" width="113.6" height="15" rx="2" fill="#0f1629"/><text x="186.6" y="190.5" fill="#a2b0cc" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">check your inbox</text>
+<rect x="211.2" y="216" width="93.8" height="15" rx="2" fill="#0f1629"/><text x="258.1" y="227.5" fill="#67c1d6" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">open the link</text>
+<rect x="123.2" y="253" width="126.8" height="15" rx="2" fill="#0f1629"/><text x="186.6" y="264.5" fill="#67c1d6" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">set a new password</text>
+<rect x="110" y="326" width="153.2" height="15" rx="2" fill="#18273a"/><text x="186.6" y="337.5" fill="#a2b0cc" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">updated, sign in again</text>
+<rect x="123.2" y="395" width="126.8" height="15" rx="2" fill="#18273a"/><text x="186.6" y="406.5" fill="#a2b0cc" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ask for a new link</text>
+<g>
+<path d="M 92,125 L 276.2,125" fill="none" stroke="#67c1d6" stroke-width="1.1" marker-end="url(#dsg-1qke1nj-arrow-link)"/>
+<path d="M 286.2,162 L 424.2,162" fill="none" stroke="#67c1d6" stroke-width="1.1" marker-end="url(#dsg-1qke1nj-arrow-link)"/>
+<path d="M 276.2,199 L 92,199" fill="none" stroke="#a2b0cc" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dsg-1qke1nj-arrow)"/>
+<path d="M 92,236 L 424.2,236" fill="none" stroke="#67c1d6" stroke-width="1.1" marker-end="url(#dsg-1qke1nj-arrow-link)"/>
+<path d="M 92,273 L 276.2,273" fill="none" stroke="#67c1d6" stroke-width="1.1" marker-end="url(#dsg-1qke1nj-arrow-link)"/>
+<path d="M 276.2,346 L 92,346" fill="none" stroke="#a2b0cc" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dsg-1qke1nj-arrow)"/>
+<path d="M 276.2,415 L 92,415" fill="none" stroke="#a2b0cc" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dsg-1qke1nj-arrow)"/>
+</g>
+<g>
+<rect x="36" y="36" width="112" height="48" rx="24" fill="#0f1629" filter="url(#dsg-1qke1nj-node-fx)"/>
+<rect x="36" y="36" width="112" height="48" rx="24" fill="#131c33" stroke="#a2b0cc" stroke-width="1.05"/>
+<text x="92" y="64" fill="#eef2fa" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Member</text>
+</g>
+<g>
+<rect x="225.2" y="36" width="112" height="48" rx="4" fill="#0f1629" filter="url(#dsg-1qke1nj-node-fx)"/>
+<rect x="225.2" y="36" width="112" height="48" rx="4" fill="#17223d" stroke="#eef2fa" stroke-width="1.05"/>
+<line x1="226.2" y1="37" x2="336.2" y2="37" stroke="rgba(255,255,255,0.14)" stroke-width="0.8"/><line x1="226.2" y1="82.8" x2="336.2" y2="82.8" stroke="#3b4c73" stroke-width="1.8"/>
+<text x="281.2" y="64" fill="#eef2fa" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Web</text>
+</g>
+<g>
+<rect x="368.2" y="36" width="112" height="48" rx="4" fill="#0f1629" filter="url(#dsg-1qke1nj-node-fx)"/>
+<rect x="368.2" y="36" width="112" height="48" rx="4" fill="#17223d" stroke="#eef2fa" stroke-width="1.05"/>
+<line x1="369.2" y1="37" x2="479.2" y2="37" stroke="rgba(255,255,255,0.14)" stroke-width="0.8"/><line x1="369.2" y1="82.8" x2="479.2" y2="82.8" stroke="#3b4c73" stroke-width="1.8"/>
+<text x="424.2" y="64" fill="#eef2fa" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Inbox</text>
+</g>
+</g>
+<g transform="scale(0.6667 0.9467)"><polygon points="100,0 540,0 300,600 0,600" fill="url(#dsg-1qke1nj-beam-1)" style="pointer-events:none"/></g>
+</svg></div>
+      <p class="after"><a class="cta" href="../#draw/indigo-amber/sequenceDiagram%0A%20%20title%20Forgotten%20password%0A%20%20actor%20Member%0A%20%20participant%20Web%0A%20%20participant%20Inbox%0A%20%20Member-%3E%3E%2BWeb%3A%20enter%20email%0A%20%20Web-%3E%3EInbox%3A%20send%20reset%20link%0A%20%20Web--%3E%3E-Member%3A%20check%20your%20inbox%0A%20%20Member-%3E%3EInbox%3A%20open%20the%20link%0A%20%20Member-%3E%3E%2BWeb%3A%20set%20a%20new%20password%0A%20%20alt%20link%20still%20works%0A%20%20%20%20Web--%3E%3EMember%3A%20updated%2C%20sign%20in%20again%0A%20%20else%20link%20has%20expired%0A%20%20%20%20Web--%3E%3E-Member%3A%20ask%20for%20a%20new%20link%0A%20%20end">Make it mine</a></p>
+      <pre>sequenceDiagram
+  title Forgotten password
+  actor Member
+  participant Web
+  participant Inbox
+  Member-&gt;&gt;+Web: enter email
+  Web-&gt;&gt;Inbox: send reset link
+  Web--&gt;&gt;-Member: check your inbox
+  Member-&gt;&gt;Inbox: open the link
+  Member-&gt;&gt;+Web: set a new password
+  alt link still works
+    Web--&gt;&gt;Member: updated, sign in again
+  else link has expired
+    Web--&gt;&gt;-Member: ask for a new link
+  end</pre>
+    </section>
+    <section>
+      <h2>Other templates</h2>
+      <ul class="cards"><li><a href="order-status.html"><img src="../../thumbs/en/templates/order-status.png" width="1200" height="630" alt="" loading="lazy" />Order status state diagram (Mermaid)</a></li><li><a href="leave-request.html"><img src="../../thumbs/en/templates/leave-request.png" width="1200" height="630" alt="" loading="lazy" />Leave request flowchart</a></li><li><a href="returns.html"><img src="../../thumbs/en/templates/returns.png" width="1200" height="630" alt="" loading="lazy" />Returns and refunds flowchart</a></li><li><a href="complaints.html"><img src="../../thumbs/en/templates/complaints.png" width="1200" height="630" alt="" loading="lazy" />Complaint handling flowchart</a></li></ul>
+      <p><a href="../templates.html">See all 13 templates</a></p>
+    </section>
+  </main>
+  <footer>
+    <a href="../">Diagram Style Gallery</a>
+    <a href="../../templates/login.html">中文</a>
+    <a href="https://github.com/SeafoamHare/diagram-style-gallery">GitHub</a>
+  </footer>
+</body>
+</html>

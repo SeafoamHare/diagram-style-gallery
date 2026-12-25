@@ -101,6 +101,10 @@ Change a style under "Make my diagram" until you like it, then choose "Submit to
 - "Interactive Click-to-Inspect" and "Animated Flow" are demonstration pages and cannot be applied to your diagram, which leaves 33 styles to draw in.
 - Exported SVGs do not embed fonts and fall back to system fonts where Geist is missing. PNGs embed them.
 
+## What the site counts
+
+The official site uses [GoatCounter](https://www.goatcounter.com) to count, anonymously, page visits, the sites they come from, and how often people draw, open a template, download, copy, share or follow a link to GitHub. There are no cookies, and your diagram, your text and the part of the address after `#` are never sent. All of it is in [`visits.js`](visits.js). Copies you host yourself and the command send nothing.
+
 ## Run it locally
 
 Open `index.html`. English specimens, "Copy full spec" and specimen downloads read files over HTTP, so for those start a static server:

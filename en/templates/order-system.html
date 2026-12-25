@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System architecture diagram template in Mermaid: zones, database, queue</title>
+  <meta name="description" content="The picture most READMEs and design docs need: where requests come in, which services belong together, and where the data lives." />
+  <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/en/templates/order-system.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/templates/order-system.html" />
+  <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/templates/order-system.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Diagram Style Gallery" />
+  <meta property="og:title" content="System architecture diagram template in Mermaid: zones, database, queue" />
+  <meta property="og:description" content="The picture most READMEs and design docs need: where requests come in, which services belong together, and where the data lives." />
+  <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/en/templates/order-system.html" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/templates/order-system.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="../../assets/style-page.css" />
+  <script src="../../visits.js" defer></script>
+</head>
+<body class="templates template">
+  <header>
+    <a href="../templates.html">← Flowchart templates</a>
+    <h1>System architecture diagram (Mermaid)</h1>
+    <p>The picture most READMEs and design docs need: where requests come in, which services belong together, and where the data lives.</p>
+  </header>
+  <main>
+    <div>
+      <div class="picture" style="background:#141414"><svg width="1129" height="504" viewBox="0 0 1129 504" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dsg-25thpp-title">
+<title id="dsg-25thpp-title">Order system</title>
+<defs>
+<marker id="dsg-25thpp-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#9a9a9a"/>
+</marker>
+<marker id="dsg-25thpp-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#ff5a36"/>
+</marker>
+<marker id="dsg-25thpp-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#c8c8c8"/>
+</marker>
+<marker id="dsg-25thpp-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polyline points="0 0, 8 3, 0 6" fill="none" stroke="#9a9a9a" stroke-width="1.2"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#141414"/>
+<rect x="0.5" y="0.5" width="1128" height="503" fill="none" stroke="#464646"/>
+<g><rect x="0" y="0" width="1129" height="34" fill="#242424"/><rect x="0" y="33" width="1129" height="1" fill="#383838"/><circle cx="20" cy="17" r="5" fill="#ff5a36"/><circle cx="37" cy="17" r="5" fill="#585858"/><circle cx="54" cy="17" r="5" fill="#585858"/><text x="20" y="78" fill="#ff5a36" font-size="24" font-weight="700" font-family="'Geist Mono', ui-monospace, monospace">$</text><text x="46" y="78" fill="#f5f5f5" font-size="24" font-weight="700" font-family="'Geist Mono', ui-monospace, monospace">Order system</text></g>
+<g transform="translate(14 100)">
+<rect x="443" y="134" width="435.6" height="128" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.14)" stroke-width="0.9"/><rect x="451" y="142" width="102.80000000000001" height="18" rx="2" fill="#141414"/>
+<text x="458" y="155" fill="#9a9a9a" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">Order domain</text>
+<g>
+<path d="M 168,206 L 265,206" fill="none" stroke="#c8c8c8" stroke-width="1.1" marker-end="url(#dsg-25thpp-arrow-link)"/>
+<path d="M 601,206 L 704.6,206" fill="none" stroke="#ff5a36" stroke-width="1.4" marker-end="url(#dsg-25thpp-arrow-accent)"/>
+<path d="M 397,206 L 461,206" fill="none" stroke="#c8c8c8" stroke-width="1.1" marker-end="url(#dsg-25thpp-arrow-link)"/>
+<path d="M 601,186 L 608,186 Q 615,186 615,179 L 615,76 Q 615,68 623,68 L 716.6,68" fill="none" stroke="#c8c8c8" stroke-width="1.1" marker-end="url(#dsg-25thpp-arrow-link)"/>
+<path d="M 601,226 L 608,226 Q 615,226 615,233 L 615,314 Q 615,322 623,322 L 716.6,322" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dsg-25thpp-arrow)"/>
+<path d="M 848.6,322 L 924.6,322" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dsg-25thpp-arrow)"/>
+<path d="M 860.6,206 L 928.6,206" fill="none" stroke="#c8c8c8" stroke-width="1.1" marker-end="url(#dsg-25thpp-arrow-link)"/>
+</g>
+<rect x="197" y="196.99763997395834" width="45" height="18" rx="2" fill="#141414"/><text x="219.5" y="209.99763997395834" fill="#c8c8c8" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">HTTPS</text>
+<rect x="630.0000000000001" y="197" width="51.6" height="18" rx="2" fill="#141414"/><text x="655.8000000000001" y="210" fill="#ff5a36" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">charge</text>
+<rect x="630.0000000000001" y="313" width="51.6" height="18" rx="2" fill="#141414"/><text x="655.8000000000001" y="326" fill="#9a9a9a" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">events</text>
+<g>
+<rect x="36" y="179.99763997395834" width="132" height="52" rx="26" fill="#141414"/>
+<rect x="36" y="179.99763997395834" width="132" height="52" rx="26" fill="#141414" stroke="#9a9a9a" stroke-width="1.05"/>
+<text x="102" y="210" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Customer</text>
+</g>
+<g>
+<rect x="265" y="173.99763997395834" width="132" height="63.99999999999997" rx="4" fill="#141414"/>
+<rect x="265" y="173.99763997395834" width="132" height="63.99999999999997" rx="4" fill="#1b1b1b" stroke="#f5f5f5" stroke-width="1.05"/>
+<text x="331" y="202.5" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">API Gateway</text><text x="331" y="218.9" fill="#9a9a9a" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">TLS :443</text>
+</g>
+<g>
+<rect x="461" y="168" width="140" height="76" rx="4" fill="#141414"/>
+<rect x="461" y="168" width="140" height="76" rx="4" fill="#2d1a15" stroke="#ff5a36" stroke-width="1.3"/>
+<text x="531" y="202.5" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Order service</text><text x="531" y="218.9" fill="#9a9a9a" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">order-svc</text>
+</g>
+<g>
+<rect x="704.6" y="173.97786458333334" width="156" height="63.99999999999997" rx="4" fill="#141414"/>
+<rect x="704.6" y="173.97786458333334" width="156" height="63.99999999999997" rx="4" fill="#1b1b1b" stroke="#f5f5f5" stroke-width="1.05"/>
+<text x="782.6" y="202.4" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Payment service</text><text x="782.6" y="218.9" fill="#9a9a9a" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">payment-svc</text>
+</g>
+<g>
+<path d="M716.6 42A66 6 0 0 1 848.6 42V94A66 6 0 0 1 716.6 94Z" fill="#141414"/>
+<path d="M716.6 42A66 6 0 0 1 848.6 42V94A66 6 0 0 1 716.6 94Z" fill="#141414" stroke="#9a9a9a" stroke-width="1.05"/>
+<path d="M716.6 42A66 6 0 0 0 848.6 42" fill="none" stroke="#9a9a9a" stroke-width="1.05"/>
+<text x="782.6" y="78" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PostgreSQL</text>
+</g>
+<g>
+<rect x="716.6" y="296" width="132" height="52" rx="4" fill="#141414"/>
+<rect x="716.6" y="296" width="132" height="52" rx="4" fill="#1b1b1b" stroke="#f5f5f5" stroke-width="1.05"/>
+<text x="782.6" y="326" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Kafka</text>
+</g>
+<g>
+<rect x="924.6" y="290" width="139.9999999999999" height="64" rx="4" fill="#141414"/>
+<rect x="924.6" y="290" width="139.9999999999999" height="64" rx="4" fill="#1b1b1b" stroke="#f5f5f5" stroke-width="1.05"/>
+<text x="994.5999999999999" y="318.5" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Notifications</text><text x="994.5999999999999" y="334.9" fill="#9a9a9a" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Email · SMS</text>
+</g>
+<g>
+<rect x="928.6" y="179.97786458333334" width="131.9999999999999" height="52" rx="4" fill="#141414"/>
+<rect x="928.6" y="179.97786458333334" width="131.9999999999999" height="52" rx="4" fill="#171717" stroke="rgba(245,245,245,0.42)" stroke-width="1.05"/>
+<text x="994.5999999999999" y="209.9" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Bank API</text>
+</g>
+</g>
+</svg></div>
+      <p class="after"><a class="cta" href="../#template/order-system/terminal">Make it mine</a> <span>Style: <a href="../../styles/terminal.html">CLI Terminal / TUI Box Drawing</a></span></p>
+      <pre>---
+title: Order system
+---
+flowchart LR
+  user([Customer]) --&gt;|HTTPS| gw[API Gateway&lt;br/&gt;TLS :443]
+  subgraph core [Order domain]
+    order[Order service&lt;br/&gt;order-svc]:::core
+    pay[Payment service&lt;br/&gt;payment-svc]
+    order ==&gt;|charge| pay
+  end
+  gw --&gt; order
+  order --&gt; db[(PostgreSQL)]
+  order -.-&gt;|events| bus[[Kafka]]
+  bus -.-&gt; mail[Notifications&lt;br/&gt;Email · SMS]
+  pay --&gt; bank[Bank API]:::ext</pre>
+    </div>
+    <section>
+      <h2>Settle these before you use it</h2>
+      <ul><li>Use <code>subgraph</code> for one team or one network zone. Two or three are enough for a picture.</li><li>Give each kind of line one meaning. Here <code>--&gt;</code> is a call, <code>-.-&gt;</code> is an event and <code>==&gt;</code> is the path that matters most.</li><li>Add <code>:::core</code> to the service the document is about, and <code>:::ext</code> to systems that are not yours.</li><li>Past 12 boxes, split it: one picture for the overview, one for the details.</li></ul>
+    </section>
+    <section id="variant">
+      <h2>A web app: CDN, API, cache and background jobs</h2>
+      <p>A starting point for an ordinary site. Delete what you do not use.</p>
+      <div class="picture" style="background:#141414"><svg width="870" height="432" viewBox="0 0 870 432" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dsg-ephivm-title">
+<title id="dsg-ephivm-title">Web app</title>
+<defs>
+<marker id="dsg-ephivm-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#9a9a9a"/>
+</marker>
+<marker id="dsg-ephivm-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#ff5a36"/>
+</marker>
+<marker id="dsg-ephivm-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#c8c8c8"/>
+</marker>
+<marker id="dsg-ephivm-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polyline points="0 0, 8 3, 0 6" fill="none" stroke="#9a9a9a" stroke-width="1.2"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#141414"/>
+<rect x="0.5" y="0.5" width="869" height="431" fill="none" stroke="#464646"/>
+<g><rect x="0" y="0" width="870" height="34" fill="#242424"/><rect x="0" y="33" width="870" height="1" fill="#383838"/><circle cx="20" cy="17" r="5" fill="#ff5a36"/><circle cx="37" cy="17" r="5" fill="#585858"/><circle cx="54" cy="17" r="5" fill="#585858"/><text x="20" y="78" fill="#ff5a36" font-size="24" font-weight="700" font-family="'Geist Mono', ui-monospace, monospace">$</text><text x="46" y="78" fill="#f5f5f5" font-size="24" font-weight="700" font-family="'Geist Mono', ui-monospace, monospace">Web app</text></g>
+<g transform="translate(14 100)">
+<g>
+<path d="M 166.2,108 L 174.1,108 Q 182,108 182,100.1 L 182,76 Q 182,68 190,68 L 265,68" fill="none" stroke="#c8c8c8" stroke-width="1.1" marker-end="url(#dsg-ephivm-arrow-link)"/>
+<path d="M 166.2,128 L 174.1,128 Q 182,128 182,135.9 L 182,160 Q 182,168 190,168 L 265,168" fill="none" stroke="#c8c8c8" stroke-width="1.1" marker-end="url(#dsg-ephivm-arrow-link)"/>
+<path d="M 397,148 L 404,148 Q 411,148 411,141 L 411,82 Q 411,74 419,74 L 487.4,74" fill="none" stroke="#c8c8c8" stroke-width="1.1" marker-end="url(#dsg-ephivm-arrow-link)"/>
+<path d="M 397,168 L 487.4,168" fill="none" stroke="#c8c8c8" stroke-width="1.1" marker-end="url(#dsg-ephivm-arrow-link)"/>
+<path d="M 397,188 L 404,188 Q 411,188 411,195 L 411,248 Q 411,256 419,256 L 487.4,256" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dsg-ephivm-arrow)"/>
+<path d="M 619.4,256 L 665.4,256" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dsg-ephivm-arrow)"/>
+</g>
+<rect x="197" y="159" width="45" height="18" rx="2" fill="#141414"/><text x="219.5" y="172" fill="#c8c8c8" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">HTTPS</text>
+<rect x="426" y="247" width="38.4" height="18" rx="2" fill="#141414"/><text x="445.2" y="260" fill="#9a9a9a" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">jobs</text>
+<g>
+<rect x="36" y="90" width="132" height="56" rx="28" fill="#141414"/>
+<rect x="36" y="90" width="132" height="56" rx="28" fill="#141414" stroke="#9a9a9a" stroke-width="1.05"/>
+<text x="102" y="122" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Visitor</text>
+</g>
+<g>
+<rect x="265" y="36" width="132" height="64" rx="4" fill="#141414"/>
+<rect x="265" y="36" width="132" height="64" rx="4" fill="#1b1b1b" stroke="#f5f5f5" stroke-width="1.05"/>
+<text x="331" y="64.5" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">CDN</text><text x="331" y="80.9" fill="#9a9a9a" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">static files</text>
+</g>
+<g>
+<rect x="265" y="130" width="132" height="76" rx="4" fill="#141414"/>
+<rect x="265" y="130" width="132" height="76" rx="4" fill="#2d1a15" stroke="#ff5a36" stroke-width="1.3"/>
+<text x="331" y="172" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Backend API</text>
+</g>
+<g>
+<path d="M487.4 48A66 6 0 0 1 619.4 48V100A66 6 0 0 1 487.4 100Z" fill="#141414"/>
+<path d="M487.4 48A66 6 0 0 1 619.4 48V100A66 6 0 0 1 487.4 100Z" fill="#141414" stroke="#9a9a9a" stroke-width="1.05"/>
+<path d="M487.4 48A66 6 0 0 0 619.4 48" fill="none" stroke="#9a9a9a" stroke-width="1.05"/>
+<text x="553.4" y="84" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Redis</text>
+</g>
+<g>
+<path d="M487.4 142A66 6 0 0 1 619.4 142V194A66 6 0 0 1 487.4 194Z" fill="#141414"/>
+<path d="M487.4 142A66 6 0 0 1 619.4 142V194A66 6 0 0 1 487.4 194Z" fill="#141414" stroke="#9a9a9a" stroke-width="1.05"/>
+<path d="M487.4 142A66 6 0 0 0 619.4 142" fill="none" stroke="#9a9a9a" stroke-width="1.05"/>
+<text x="553.4" y="178" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Database</text>
+</g>
+<g>
+<rect x="487.4" y="230" width="132" height="52" rx="4" fill="#141414"/>
+<rect x="487.4" y="230" width="132" height="52" rx="4" fill="#1b1b1b" stroke="#f5f5f5" stroke-width="1.05"/>
+<text x="553.4" y="260" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Job queue</text>
+</g>
+<g>
+<rect x="665.4" y="230" width="140" height="52" rx="4" fill="#141414"/>
+<rect x="665.4" y="230" width="140" height="52" rx="4" fill="#171717" stroke="rgba(245,245,245,0.42)" stroke-width="1.05"/>
+<text x="735.4" y="260" fill="#f5f5f5" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Email service</text>
+</g>
+</g>
+</svg></div>
+      <p class="after"><a class="cta" href="../#draw/terminal/---%0Atitle%3A%20Web%20app%0A---%0Aflowchart%20LR%0A%20%20user(%5BVisitor%5D)%20--%3E%20cdn%5BCDN%3Cbr%2F%3Estatic%20files%5D%0A%20%20user%20--%3E%7CHTTPS%7C%20api%5BBackend%20API%5D%3A%3A%3Acore%0A%20%20api%20--%3E%20cache%5B(Redis)%5D%0A%20%20api%20--%3E%20db%5B(Database)%5D%0A%20%20api%20-.-%3E%7Cjobs%7C%20queue%5B%5BJob%20queue%5D%5D%0A%20%20queue%20-.-%3E%20mail%5BEmail%20service%5D%3A%3A%3Aext">Make it mine</a></p>
+      <pre>---
+title: Web app
+---
+flowchart LR
+  user([Visitor]) --&gt; cdn[CDN&lt;br/&gt;static files]
+  user --&gt;|HTTPS| api[Backend API]:::core
+  api --&gt; cache[(Redis)]
+  api --&gt; db[(Database)]
+  api -.-&gt;|jobs| queue[[Job queue]]
+  queue -.-&gt; mail[Email service]:::ext</pre>
+    </section>
+    <section>
+      <h2>Other templates</h2>
+      <ul class="cards"><li><a href="login.html"><img src="../../thumbs/en/templates/login.png" width="1200" height="630" alt="" loading="lazy" />Sign-in sequence diagram (Mermaid)</a></li><li><a href="order-status.html"><img src="../../thumbs/en/templates/order-status.png" width="1200" height="630" alt="" loading="lazy" />Order status state diagram (Mermaid)</a></li><li><a href="leave-request.html"><img src="../../thumbs/en/templates/leave-request.png" width="1200" height="630" alt="" loading="lazy" />Leave request flowchart</a></li><li><a href="returns.html"><img src="../../thumbs/en/templates/returns.png" width="1200" height="630" alt="" loading="lazy" />Returns and refunds flowchart</a></li></ul>
+      <p><a href="../templates.html">See all 13 templates</a></p>
+    </section>
+  </main>
+  <footer>
+    <a href="../">Diagram Style Gallery</a>
+    <a href="../../templates/order-system.html">中文</a>
+    <a href="https://github.com/SeafoamHare/diagram-style-gallery">GitHub</a>
+  </footer>
+</body>
+</html>
