@@ -583,10 +583,10 @@
   }
 
   // One text that works in any chat: the style, where the full spec is, and a place for the content.
-  function promptForAI(prompt, spec, content, styleId) {
+  function promptForAI(prompt, spec, content, styleId, unsupported) {
     return [
       prompt,
-      styleId && Composer.preset(styleId) ? window.DrawKit.agentShortcut(styleId, window.I18N.lang) : "",
+      styleId && Composer.preset(styleId) ? window.DrawKit.agentShortcut(styleId, window.I18N.lang, unsupported) : "",
       spec ? t("完整規格在 {0} ，能開網頁的話請先讀完再畫。", spec) : "",
       content ? `${t("我的圖：")}\n\n\`\`\`\n${content.trim()}\n\`\`\`` : t("我的圖：（把你的步驟、系統說明或 Mermaid 貼在這裡）"),
     ].filter(Boolean).join("\n\n");
@@ -818,6 +818,7 @@
     ["[data-open-id]", (el) => openInspector(el.dataset.openId, el.dataset.openDiag)],
     ["[data-insp-diag]", (el) => setInspectorDiagram(el.dataset.inspDiag)],
     ["[data-start-composer]", startMine],
+    ["[data-copy-from]", (el) => copyText(byId(el.dataset.copyFrom).textContent, el.textContent.trim())],
     ["[data-sample]", (el) => startSample(el.dataset.sample)],
     ["[data-hero]", (el) => { heroStyle = el.dataset.hero; keepFocus(`[data-hero="${heroStyle}"]`, renderHero); }],
     ["#heroPic", () => openInspector(heroStyle, "everyday")],

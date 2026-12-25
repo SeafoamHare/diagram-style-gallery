@@ -49,6 +49,7 @@
         <button class="btn btn-accent btn-lg" id="btnModeComposer">✎ Make my diagram</button>
         <p class="hero-or">Or start from a template</p>
         <div class="chips" id="heroSamples"><!-- build:hero-samples --><a class="chip" href="../en/templates/leave-request.html" data-sample="leave-request">Leave request</a><a class="chip" href="../en/templates/returns.html" data-sample="returns">Returns and refunds</a><a class="chip" href="../en/templates/onboarding.html" data-sample="onboarding">New hire onboarding</a><a class="chip" href="../en/templates/research.html" data-sample="research">Survey research</a><a class="chip" href="../en/templates/experiment.html" data-sample="experiment">Science experiment</a><a class="chip" href="../en/templates/order-system.html" data-sample="order-system">System architecture</a><a class="chip" href="../en/templates.html">All templates →</a><!-- /build:hero-samples --></div>
+        <p class="hero-also"><a href="guides/draw-with-ai.html">Let your AI draw it</a> <a href="guides/mermaid-in-readme.html">Use it in a README</a></p>
       </div>
       <figure class="hero-demo">
         <figcaption>What you type</figcaption>
@@ -1004,6 +1005,27 @@ Restock -&gt; Pack and ship<!-- /build:hero-text --></pre>
 </div>
 </article><!-- /build:gallery --></div>
     </main>
+
+    <section class="doors" aria-label="Other ways to use it">
+      <div class="door">
+        <h2>Hand it to your AI</h2>
+        <p>Send this sentence and your process to ChatGPT, Claude or Gemini. It answers with a link that opens the finished picture.</p>
+        <pre id="aiLine">Read https://seafoamhare.github.io/diagram-style-gallery/llms.txt , pick a style that fits, and draw this process for me:</pre>
+        <div class="card-actions">
+          <button class="btn btn-sm" data-copy-from="aiLine">Copy the sentence</button>
+          <a href="guides/draw-with-ai.html">What to say for a better picture</a>
+        </div>
+      </div>
+      <div class="door">
+        <h2>For your README and CI</h2>
+        <p>One command turns Mermaid into SVG for light and dark mode and folds the source away under it. No Chromium to install.</p>
+        <pre data-raw id="readmeLine">npx --yes github:SeafoamHare/diagram-style-gallery README.md --dark blueprint-dark --write</pre>
+        <div class="card-actions">
+          <button class="btn btn-sm" data-copy-from="readmeLine">Copy the command</button>
+          <a href="guides/mermaid-in-readme.html">Update it with a GitHub Action</a>
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- ==================== COMPOSER STUDIO MODE ==================== -->

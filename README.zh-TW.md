@@ -8,7 +8,7 @@
 
 ## 最快的用法
 
-打開[畫我的圖](https://seafoamhare.github.io/diagram-style-gallery/#composer)，貼上文字，按「下載 PNG」。也可以從[範本](https://seafoamhare.github.io/diagram-style-gallery/templates.html)改起：請假、退貨、客訴、報到、採購等 13 份。不會 Mermaid 也可以，一行一個步驟：
+打開[畫我的圖](https://seafoamhare.github.io/diagram-style-gallery/#composer)，貼上文字，按「下載 PNG」。也可以從[範本](https://seafoamhare.github.io/diagram-style-gallery/templates.html)改起：請假、退貨、報到、論文研究、實驗步驟、PR 審查等 21 份。不會 Mermaid 也可以，一行一個步驟：
 
 ```text
 客戶下單 -> 有庫存？
@@ -16,7 +16,7 @@
 有庫存？ -> 通知客戶：沒有
 ```
 
-結尾是「？」的步驟會變成判斷，「：」後面的字會寫在線上。編號清單、Excel 表格、整段 AI 回覆都可以直接貼，「如果…就…，否則…」會畫成兩條路。不像步驟的文字會略過，並告訴你略過幾行。
+結尾是「？」的步驟會變成判斷，「：」後面的字會寫在線上。編號清單、Excel 表格、整段 AI 回覆都可以直接貼，「如果…就…，否則…」會畫成兩條路。不像步驟的文字會略過，並告訴你略過幾行。畫好後點圖上的方塊，可以直接改字、標重點、加下一步。
 
 ## 裝進你的 AI 工具
 
@@ -24,19 +24,26 @@
 npx skills add SeafoamHare/diagram-style-gallery
 ```
 
-支援 Claude Code、Cursor、Codex 等能用 skill 的工具。裝好後說「幫我畫退貨流程圖」，它就會挑風格並產生 SVG。只能聊天的 AI 請看[給 AI agent](#給-ai-agent)。
+支援 Claude Code、Cursor、Codex 等能用 skill 的工具。Claude Code 也可以裝成 plugin：`/plugin install styled-diagrams --marketplace SeafoamHare/diagram-style-gallery`。裝好後說「幫我畫退貨流程圖」，它就會挑風格並產生 SVG。只能聊天的 AI 請看[給 AI agent](#給-ai-agent)。
 
 ## 可以做什麼
 
 - **[挑風格](https://seafoamhare.github.io/diagram-style-gallery/)**：每套風格畫的都是同一張流程，方便比較。可以用「可愛」「商務」「日式」這類字搜尋，或依用途篩選（簡報、報告、手冊、列印…），也能收藏、並排或疊圖對比。
 - **[畫你的圖](https://seafoamhare.github.io/diagram-style-gallery/#composer)**：自動排版並套用風格，下載 PNG、SVG 或 HTML，也能直接複製圖片貼到簡報。內容只留在你的瀏覽器，除非你主動分享連結。
+- **排成要用的版面**：簡報 16:9、A4、方形貼文、限時動態 9:16，太長的圖會自動折成幾欄，字不會縮到看不見。
 - **換成公司的顏色**：選一個主色或直接輸入色碼。想改得更細，「進階設定」可以分五層更換底牆、光影、玻璃、方框與配色。
 - **分享**：每套風格有自己的網址，你改過的風格與你的圖會編進連結，對方打開就是同一套。
 - **交給 AI**：AI 只要寫出 Mermaid，就能用指令或一條連結給你畫好的圖。每套風格也有完整規格，含尺寸、字級、線寬與可貼用的 SVG 定義。
 
 ## 用指令出圖
 
-不開網頁也能畫，適合一次處理很多張圖。需要 Node 20 以上，不會安裝其他套件：
+不開網頁也能畫，只需要 Node 20 以上，不用安裝 Chromium。這行指令把 README 裡的 Mermaid 換成淺色和深色兩版圖，原始碼收在圖下面：
+
+```bash
+npx --yes github:SeafoamHare/diagram-style-gallery README.md --style blueprint --dark blueprint-dark --write
+```
+
+改了原始碼就再跑一次，檔名不會變。整個資料夾的圖也能一次畫完：
 
 ```bash
 npx --yes github:SeafoamHare/diagram-style-gallery docs --style blueprint
@@ -48,23 +55,25 @@ npx --yes github:SeafoamHare/diagram-style-gallery docs --style blueprint
 |---|---|
 | `--style` | 風格代號（用 `--list` 查），或網站複製出來的配方 `.json`、網站的分享連結 |
 | `--dark blueprint-dark` | 另外畫一份深色版，並列出隨讀者明暗模式切換的 `<picture>`，可以直接貼進 README |
+| `--write` | 用在 `.md` 檔：把圖放到每段 Mermaid 原本的位置。讀者點圖可以打開一份自己改 |
 | `--color 00857c` | 換成公司的主色 |
+| `--page 16:9` | 排成這個形狀（`16:9`、`a4`、`a4-wide`、`1:1`、`9:16`），太長的圖折成幾欄 |
 | `--out 資料夾` | SVG 改放別處 |
 | `--link` | 列出每張圖在網站上手動調整的連結，也可以從那裡下載 PNG |
-| `--check` | 不寫檔，只檢查 SVG 是不是最新的 |
+| `--check` | 不寫檔，只檢查 SVG 是不是最新的（加上 `--write` 時連 `.md` 一起檢查） |
 | `--json` | 用 JSON 回報，給程式或 AI agent 讀 |
 
 有圖畫不出來時會指出檔名和行號，結束代碼為 1。資料夾裡還不支援的圖種（class、ER 等）會略過。
 
-想在原始檔改動後自動更新，把這個檔案放進你的 GitHub 專案：
+想在每次推上去時自動更新，把這個檔案放進你的 GitHub 專案。可以設定的有 `files`、`style`、`dark`、`page`、`out`、`write`、`check`：
 
 ```yaml
 # .github/workflows/diagrams.yml
 name: diagrams
 on:
   push:
-    branches: ["**"]
-    paths: ["docs/**.mmd"]
+    branches: [main]
+    paths: ["README.md"]
 permissions:
   contents: write
 jobs:
@@ -72,19 +81,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: SeafoamHare/diagram-style-gallery@main
         with:
-          node-version: 22
-      - run: npx --yes github:SeafoamHare/diagram-style-gallery docs --style blueprint
+          files: README.md
+          style: blueprint
+          dark: blueprint-dark
+          write: true
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs
+          git add -A
           git diff --cached --quiet || git commit -m "Update diagrams"
           git push
 ```
 
-想固定外觀、不隨圖鑑更新而變，在套件名稱後面加上版本，例如 `github:SeafoamHare/diagram-style-gallery#<commit>`。
+想固定外觀、不隨圖鑑更新而變，就指定 commit：指令用 `github:SeafoamHare/diagram-style-gallery#<commit>`，Action 用 `SeafoamHare/diagram-style-gallery@<commit>`。
 
 ## 給 AI agent
 
@@ -95,12 +106,12 @@ jobs:
 ```
 
 - 能執行指令的 agent 會直接產生 SVG。只能聊天的 AI 會給你一條連結，打開就是畫好的圖。
-- 連結的寫法是 `https://seafoamhare.github.io/diagram-style-gallery/#draw/<風格代號>/<編碼後的 Mermaid>`，內容只在連結裡，不會傳到伺服器。
+- 連結的寫法是 `https://seafoamhare.github.io/diagram-style-gallery/#draw/<風格代號>/<編碼後的 Mermaid>`，內容只在連結裡，不會傳到伺服器。寫成 `#draw/<風格代號>@16:9/…` 可以指定版面。
 - 支援 skill 的工具不用每次貼，照[上面的指令](#裝進你的-ai-工具)裝一次就好。內容在 [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md)。
 
 ## 投稿你的風格
 
-在「畫我的圖」改出一套喜歡的，按「更多」裡的「投稿到圖鑑」，取個名字，就會開啟已填好的 GitHub 投稿單。不用 fork，也不用寫程式。收錄後卡片會標上你的帳號，並有一個寫著你名字的專屬頁和徽章，指令也能用它的代號出圖。細節見 [CONTRIBUTING.md](CONTRIBUTING.md)。
+在「畫我的圖」改出一套喜歡的，按「更多」裡的「投稿到圖鑑」，取個名字、寫一句靈感來源，就會開啟已填好的 GitHub 投稿單。不用 fork，也不用寫程式。收錄後卡片會標上你的帳號，並有一個寫著你名字的專屬頁和徽章，指令也能用它的代號出圖。細節見 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 限制
 
@@ -126,9 +137,11 @@ python3 -m http.server 8080
 
 ```text
 index.html  styles.css  app.js     圖鑑、檢視窗、對比、網址路由
+home-parts.js                      首頁的各個區塊，網頁會用，build 也會先寫進 HTML
 composer.js                        「畫我的圖」頁：文字、風格、主色、進階設定
 visits.js                          匿名統計人次與按鈕使用次數
 samples.js                         範本與示範圖的文字（來源）
+text-edit.js                       在圖上改方塊時，把改動寫回文字
 flow-layout.js                     步驟文字與 Mermaid flowchart 的解析、自動排版
 other-diagrams.js                  Mermaid 時序圖與狀態圖的解析、排版
 templates.js                       由配方產生 SVG、HTML 與 Prompt
@@ -138,13 +151,17 @@ i18n.js  i18n/                     介面、風格與圖中文字的英文版，
 catalog.json  profiles/*.json      風格資料（來源）
 community/*.json                   社群投稿的風格（來源）
 specimens/  thumbs/                標本與縮圖
-styles/  templates.html  templates/  en/   每套風格與每份範本的頁面、英文版頁面（產生的檔案）
-skills/                            給 AI agent 的 skill（產生的檔案）
+styles/  templates.html  templates/  guides/  en/   風格、範本、說明的頁面和英文版（產生的檔案）
+assets/page.js                     這些頁面上的複製、分享、貼上
+skills/  .claude-plugin/           給 AI agent 的 skill（產生的檔案），以及把它做成 plugin 的設定
+action.yml                         GitHub Action
 LICENSES/                          改作來源的授權條款
 tools/draw.mjs                     出圖指令
 tools/build.mjs  tools/spec.mjs    產生 catalog.js、styles/、en/、profiles/*.md、llms.txt 等
 tools/template-pages.mjs           每份範本獨立頁的說明與變化版（來源）
+tools/guide-pages.mjs              說明頁的文字（來源）
 tools/thumbs.mjs                   重拍縮圖
+docs/user-research.md              網站給誰用、試用時發現了什麼
 tests/  tests/browser/             單元測試與瀏覽器測試
 ```
 

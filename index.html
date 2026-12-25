@@ -49,6 +49,7 @@
         <button class="btn btn-accent btn-lg" id="btnModeComposer">✎ 畫我的圖</button>
         <p class="hero-or">或從範本開始改</p>
         <div class="chips" id="heroSamples"><!-- build:hero-samples --><a class="chip" href="templates/leave-request.html" data-sample="leave-request">請假</a><a class="chip" href="templates/returns.html" data-sample="returns">退貨退款</a><a class="chip" href="templates/onboarding.html" data-sample="onboarding">新人報到</a><a class="chip" href="templates/research.html" data-sample="research">問卷研究</a><a class="chip" href="templates/experiment.html" data-sample="experiment">實驗步驟</a><a class="chip" href="templates/order-system.html" data-sample="order-system">系統架構</a><a class="chip" href="templates.html">全部範本 →</a><!-- /build:hero-samples --></div>
+        <p class="hero-also"><a href="guides/draw-with-ai.html">讓 AI 幫你畫</a> <a href="guides/mermaid-in-readme.html">用指令放進 README</a></p>
       </div>
       <figure class="hero-demo">
         <figcaption>你打的字</figcaption>
@@ -1004,6 +1005,27 @@
 </div>
 </article><!-- /build:gallery --></div>
     </main>
+
+    <section class="doors" aria-label="其他用法">
+      <div class="door">
+        <h2>交給你的 AI</h2>
+        <p>把這句話和你的流程貼給 ChatGPT、Claude 或 Gemini，它會給你一個連結，打開就是畫好的圖。</p>
+        <pre id="aiLine">請讀 https://seafoamhare.github.io/diagram-style-gallery/llms.txt ，挑一套適合的風格，幫我把這個流程畫成圖：</pre>
+        <div class="card-actions">
+          <button class="btn btn-sm" data-copy-from="aiLine">複製這句話</button>
+          <a href="guides/draw-with-ai.html">怎麼說，結果會更好</a>
+        </div>
+      </div>
+      <div class="door">
+        <h2>放進 README 和 CI</h2>
+        <p>一行指令把 Mermaid 換成淺色和深色兩版 SVG，原始碼收在圖下面。不用安裝 Chromium。</p>
+        <pre data-raw id="readmeLine">npx --yes github:SeafoamHare/diagram-style-gallery README.md --dark blueprint-dark --write</pre>
+        <div class="card-actions">
+          <button class="btn btn-sm" data-copy-from="readmeLine">複製指令</button>
+          <a href="guides/mermaid-in-readme.html">用 GitHub Action 自動更新</a>
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- ==================== COMPOSER STUDIO MODE ==================== -->

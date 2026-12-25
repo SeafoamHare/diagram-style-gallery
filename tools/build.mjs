@@ -14,7 +14,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readSpecimen, specMarkdown, promptDetails } from "./spec.mjs";
 import { TEMPLATE_PAGES } from "./template-pages.mjs";
-import { GUIDES } from "./guide-pages.mjs";
+import { GUIDES, WORKFLOW } from "./guide-pages.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
@@ -535,23 +535,23 @@ function guidePage(id, lang) {
   const w = PAGES[lang];
   const g = GUIDES[id];
   const drawable = styles.filter((s) => canDraw(s.id));
-  const fill = (text) => text.replaceAll("{n}", drawable.length);
+  const fill = (text) => text.replaceAll("{n}", drawable.length).replaceAll("{site}", SITE).replaceAll("{workflow}", WORKFLOW);
   const page = g[lang];
   const base = `../${w.base}`;
   const url = `${SITE}${guidePath(lang, id)}`;
-  const intro = page.box ? `
+  const intro = `${page.box ? `
     <form class="paste" action="../" data-style="${g.style}">
       <label for="pasted">${esc(page.box)}</label>
       <textarea id="pasted" rows="7" spellcheck="false" placeholder="${esc(page.placeholder)}"></textarea>
       <button class="cta" type="submit">${esc(page.go)}</button>
-    </form>
-    ${templatePicture(id, { style: g.style }, page.text, `tools/guide-pages.mjs: "${id}" (${lang})`)}` : "";
+    </form>` : ""}${page.text ? `
+    ${templatePicture(id, { style: g.style }, page.text, `tools/guide-pages.mjs: "${id}" (${lang})`)}` : ""}`;
   const sections = page.sections.map((s, k) => `
     <section>
       <h2>${esc(s.h)}</h2>${s.p ? `
       <p>${coded(s.p)}</p>` : ""}${s.list ? `
       <ul>${s.list.map((x) => `<li>${coded(x)}</li>`).join("")}</ul>` : ""}${s.code ? `
-      <pre id="code-${k}">${esc(s.code)}</pre>
+      <pre id="code-${k}">${esc(fill(s.code))}</pre>
       <p class="after"><button class="btn" data-copy aria-controls="code-${k}">${w.copy}</button></p>` : ""}
     </section>`).join("");
   const gallery = g.themes ? `
@@ -619,13 +619,14 @@ const usableStyles = styles.filter((s) => canDraw(s.id));
 const mermaidExample = "flowchart TD\n  start([Order arrives]) --> stock{In stock?}\n  stock -->|yes| ship[Pack and ship]:::core\n  stock -->|no| wait[Tell the customer]";
 const HOW_TO_DRAW = `## Write the diagram
 
-Write Mermaid: \`flowchart\`, \`sequenceDiagram\` or \`stateDiagram-v2\`. Class, ER, Gantt and other kinds are not supported.
+Write Mermaid: \`flowchart\`, \`sequenceDiagram\` or \`stateDiagram-v2\`. Class, ER, Gantt and other kinds are not supported. Rewrite them as a flowchart: one box per table or class, such as \`[(ORDER<br/>id, status)]\`, and "1 to many" on the line.
 
 - Put a title in front matter: \`---\`, \`title: Order system\`, \`---\` before the first line. It is drawn into the picture.
 - Mark the one box that matters most with \`:::core\`. \`:::user\`, \`:::external\`, \`:::db\`, \`:::optional\` and \`:::sandbox\` give boxes the look of their role.
 - A second line in a box (\`[Order service<br/>order-svc]\`) becomes its subtitle.
 - Leave out \`style\`, \`classDef\` and colours: the style decides the look.
-- Up to 80 boxes and 160 links. About 12 boxes read best.
+- Up to 80 boxes and 160 links. About 12 boxes read best. For a longer process, make two pictures, or group the steps with \`subgraph\` and give the picture a page shape (below).
+- Keep a box under about 8 words, or 12 Chinese characters.
 
 ## Draw it with a command (Node 20 or later, nothing to install)
 
@@ -635,6 +636,8 @@ Write Mermaid: \`flowchart\`, \`sequenceDiagram\` or \`stateDiagram-v2\`. Class,
 - "edit" is a link where your user can change the diagram and download a PNG. It contains the diagram's text.
 - \`--dark <style id>\` also writes diagram-dark.svg and prints a \`<picture>\` element for a README.
 - \`--color 00857c\` uses the user's main colour.
+- \`--page 16:9\` fills a page of that shape and folds long diagrams into columns: ${Object.keys(Draw.PAPERS).join(", ")}.
+- For a README, \`README.md --write\` puts the pictures in place and folds the Mermaid away under them.
 - \`README.md\` instead of a .mmd file draws every Mermaid block in it. A folder draws every .mmd in it. \`-\` reads standard input.
 
 ## Or give your user a link
@@ -645,7 +648,9 @@ Write Mermaid: \`flowchart\`, \`sequenceDiagram\` or \`stateDiagram-v2\`. Class,
 
     ${SITE}#draw/blueprint/${encodeURIComponent(mermaidExample).replace(/\(/g, "%28").replace(/\)/g, "%29")}
 
-Inside a Markdown link, encode parentheses too: %28 and %29.
+Inside a Markdown link, encode parentheses too: %28 and %29. Leave a space after the link. Chinese and other letters may stay as they are; %, # and line breaks may not.
+
+Add a page shape after the style for slides and paper: \`#draw/blueprint@16:9/<text>\`, \`#draw/blueprint@a4/<text>\`.
 
 Text after # stays in the browser and is not sent to the server.
 
@@ -654,11 +659,22 @@ Text after # stays in the browser and is not sent to the server.
 Only when the diagram needs a layout of its own, read the style's spec at ${SITE}profiles/<style id>.en.md. It has colours, sizes, type, line weights, paste-ready SVG <defs> and reference excerpts.
 `;
 
+// The same words the gallery's search understands, so "something cute" means the same to an assistant.
+const MOODS = `## Pick by mood
+
+${Object.entries(search.words).map(([words, ids]) => `- ${words}: ${ids.filter(canDraw).map((id) => `\`${id}\``).join(", ")}`).join("\n")}
+
+## Pick by where it goes
+
+${search.uses.map((u) => `- ${EN[u.label]}: ${u.styles.filter(canDraw).map((id) => `\`${id}\``).join(", ")}`).join("\n")}
+`;
+
 outputs.set("llms.txt", `# Diagram Style Gallery
 
 > Turns Mermaid (flowchart, sequence and state diagrams) or plain steps into good-looking SVG and PNG in ${usableStyles.length} visual styles. In the browser or from the command line. Free, no sign-up. Each style also has a full spec in Markdown.
 
 ${HOW_TO_DRAW}
+${MOODS}
 ## Styles
 
 ${styles.map((s) => `- [${s.enName}](${SITE}profiles/${s.id}.en.md): id \`${s.id}\`, ${s.mode}. ${s.en?.summary} Best for: ${s.en?.bestFor}.${canDraw(s.id) ? "" : " An interactive page, spec only: the command and links cannot draw it."}`).join("\n")}
@@ -682,9 +698,10 @@ description: Draws flowcharts, architecture, sequence and state diagrams as good
 
 Pick a style, write the diagram as Mermaid, and let the gallery lay it out. Do not place boxes by hand.
 
-Pick by where the picture goes: \`blueprint\` or \`swiss\` for engineering docs, \`default\` for articles, \`matcha\` for slides and handbooks, \`sketchy\` for drafts, \`mono-print\` for paper, \`terminal\` or \`blueprint-dark\` for dark pages. If the user names a mood or a brand, choose from the table at the end.
+Pick by where the picture goes: \`blueprint\` or \`swiss\` for engineering docs, \`default\` for articles, \`matcha\` for slides and handbooks, \`sketchy\` for drafts, \`mono-print\` for paper, \`terminal\` or \`blueprint-dark\` for dark pages. If the user names a mood or a colour, see "Pick by mood".
 
 ${HOW_TO_DRAW}
+${MOODS}
 ## Before you hand it over
 
 Read the report: no errors, and no lines left out that belong to the diagram. If you can view images, look at the SVG. Tell the user which style you used and how to change it.

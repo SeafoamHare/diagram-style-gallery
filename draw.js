@@ -455,7 +455,11 @@
   const SITE = "https://seafoamhare.github.io/diagram-style-gallery/";
   const REPO = "https://github.com/SeafoamHare/diagram-style-gallery";
   const COMMAND = "npx --yes github:SeafoamHare/diagram-style-gallery";
-  function agentShortcut(styleId, lang) {
+  // "kind" is a sort of Mermaid diagram the gallery cannot lay out: drawing that again would only bring the user back.
+  function agentShortcut(styleId, lang, kind = "") {
+    if (kind) return lang === "en"
+      ? `The gallery cannot draw ${kind}. Rewrite it as a Mermaid flowchart first (an ER or class diagram becomes one box per table or class, such as [(ORDER<br/>id, status)], with "1 to many" on the lines), then give your user the link ${SITE}#draw/${styleId}/<text>, where <text> is the Mermaid text percent-encoded as encodeURIComponent does. If a flowchart cannot show it, draw the SVG yourself from the description above.`
+      : `圖鑑畫不了 ${kind}。請先改寫成 Mermaid flowchart（ER 圖或類別圖就一張表或一個類別一格，像 [(ORDER<br/>id, status)]，線上寫「1 對多」），再把這個連結給使用者 ${SITE}#draw/${styleId}/<文字>，<文字> 是用 encodeURIComponent 編碼後的 Mermaid。流程圖表達不了的話，就照上面的說明自己畫 SVG。`;
     return lang === "en" ? [
       `Fastest way: write the diagram as Mermaid (flowchart, sequenceDiagram or stateDiagram) and let the gallery lay it out in this style.`,
       `- If you can run commands (Node 20 or later): save it as diagram.mmd and run \`${COMMAND} diagram.mmd --style ${styleId}\`. It writes diagram.svg.`,

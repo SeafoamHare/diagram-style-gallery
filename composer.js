@@ -12,6 +12,7 @@
   const { t, localize } = window.I18N;
   const STORAGE_CUSTOM = "dsg_custom_styles_v1";
   const STORAGE_MINE = "dsg_my_diagram_v1";
+  let savedMine = ""; // the diagram as this tab last read or wrote it; here, because the text is read while the page starts
   const STORAGE_MINE_KEPT = "dsg_my_diagram_kept_v1";
   const STORAGE_DRAFT = "dsg_draft_style_v1"; // the style being worked on, so closing the page loses nothing
   const STORAGE_STAR_ASKED = "dsg_star_asked_v1";
@@ -176,9 +177,19 @@
   function loadMine() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_MINE));
-      if (saved && typeof saved.source === "string") return { ...readKept(saved), own: true, plan: null, stats: null, error: null };
+      if (saved && typeof saved.source === "string") {
+        savedMine = JSON.stringify(readKept(saved));
+        return { ...readKept(saved), own: true, plan: null, stats: null, error: null };
+      }
     } catch {}
     return null;
+  }
+  // Written only when it changed here, so a second tab never puts older text back.
+  function storeMine(mine = cState.mine) {
+    const text = JSON.stringify(readKept(mine));
+    if (text === savedMine) return;
+    savedMine = text;
+    try { localStorage.setItem(STORAGE_MINE, text); } catch {}
   }
 
   function loadKept() {
@@ -194,7 +205,7 @@
     const { recipe, name, editingCustomId, baseId, original, mainColor } = cState;
     return JSON.stringify({ recipe, name, editingCustomId, baseId, original, mainColor });
   };
-  // Written only when it changed here, so a second tab never puts an older style back.
+  // The same goes for the style.
   function storeDraft() {
     const text = draftText();
     if (cState.borrowed || text === savedDraft) return;
@@ -209,7 +220,7 @@
       cState.borrowed = false;
       if (cState.diagram === "mine" && mine && !mine.own && !mine.sample) { // a shared picture in a new style must survive a reload
         mine.own = true;
-        store(STORAGE_MINE, readKept(mine));
+        storeMine(mine);
       }
     }
     if (document.body.dataset.view === "composer" && /^#(?:r|draw|template)\//.test(location.hash)) window.GalleryApp.syncUrl("replace");
@@ -302,7 +313,7 @@
   // The visitor's own text is kept; shared diagrams and examples are not.
   function setMine(input) {
     drawMine(input);
-    if (cState.mine.own) store(STORAGE_MINE, readKept(cState.mine));
+    if (cState.mine.own) storeMine();
   }
 
   // Text the visitor typed or pasted just became a picture. Once per page load is enough to know.
@@ -938,6 +949,7 @@
       style && window.GalleryApp.getStyle(style).profilePath ? window.GalleryApp.specUrl(style) : "",
       mine && !mine.sample && diagram === "mine" ? mine.source : "",
       style,
+      mine && mine.error && mine.error.code === "unsupported" ? mine.error.detail : "",
     );
   };
 
@@ -1435,7 +1447,7 @@
       const { start, startId } = editing;
       if (cState.mine.source !== start.source && !(start.sample && !cState.mine.own)) {
         setMine(start.sample ? { source: "" } : { ...cState.mine, ...start });
-        if (start.own || start.sample) store(STORAGE_MINE, readKept(cState.mine));
+        if (start.own || start.sample) storeMine();
         renderStage();
         renderMinePanel(true);
       }
@@ -1542,7 +1554,7 @@
         byId("mineTitle").value = "";
       }
       Object.assign(cState.mine, { source, title: byId("mineTitle").value.trim(), own: true });
-      store(STORAGE_MINE, readKept(cState.mine)); // kept even if the page closes right now
+      storeMine(); // kept even if the page closes right now
       claim();
       clearTimeout(typing);
       typing = setTimeout(readMine, 160);

@@ -91,6 +91,23 @@ test("a style's page copies a colour, the description for an AI and the Mermaid 
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /porcelain-everyday\.jpg$/);
 });
 
+test("the sentence for an AI and the README command can be copied, in the language of the page", async ({ page }) => {
+  await page.goto("/");
+  expect(await copiedBy(page, () => page.click('[data-copy-from="aiLine"]'))).toMatch(/^請讀 https:\S+llms\.txt /);
+  await page.goto("/en/");
+  expect(await copiedBy(page, () => page.click('[data-copy-from="aiLine"]'))).toMatch(/^Read https:\S+llms\.txt /);
+  expect(await copiedBy(page, () => page.click('[data-copy-from="readmeLine"]'))).toMatch(/^npx .*--write$/);
+  await page.click(".door a[href*=readme]");
+  await expect(page.locator("h1")).toContainText("README");
+});
+
+test("a kind that cannot be drawn is not sent round in circles", async ({ page }) => {
+  await page.goto(`/#draw/blueprint/${encodeURIComponent("erDiagram\n  CUSTOMER ||--o{ ORDER : places")}`);
+  const text = await copiedBy(page, async () => { await page.click("#moreMenu > summary"); await page.click("#btnCompCopyPrompt"); });
+  expect(text).toContain("改寫成 Mermaid flowchart");
+  expect(text).not.toContain("最快的做法");
+});
+
 test("every template on the templates page opens as the picture shown there", async ({ page }) => {
   await page.goto("/templates.html");
   const links = await page.locator("section .cta").evaluateAll((all) => all.map((a) => a.getAttribute("href")));

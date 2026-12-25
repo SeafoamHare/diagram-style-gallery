@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>把 README 的 Mermaid 換成好看的 SVG：一行指令，GitHub Action 自動更新</title>
+  <meta name="description" content="一行指令把 Markdown 裡的 Mermaid 畫成 SVG，換到原本的位置，原始碼收在圖下面。有淺色和深色版，不用安裝 Chromium。" />
+  <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/guides/mermaid-in-readme.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/guides/mermaid-in-readme.html" />
+  <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/guides/mermaid-in-readme.html" />
+  <link rel="alternate" hreflang="x-default" href="https://seafoamhare.github.io/diagram-style-gallery/en/guides/mermaid-in-readme.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Diagram Style Gallery" />
+  <meta property="og:title" content="把 README 的 Mermaid 換成好看的 SVG：一行指令，GitHub Action 自動更新" />
+  <meta property="og:description" content="一行指令把 Markdown 裡的 Mermaid 畫成 SVG，換到原本的位置，原始碼收在圖下面。有淺色和深色版，不用安裝 Chromium。" />
+  <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/guides/mermaid-in-readme.html" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="../assets/style-page.css" />
+  <script src="../visits.js" defer></script>
+  <script src="../assets/page.js" defer></script>
+</head>
+<body class="templates template guide">
+  <header>
+    <a href="../">← Diagram Style Gallery</a>
+    <h1>README 裡的 Mermaid，換成好看的圖</h1>
+    <p>一行指令把 Markdown 裡的 Mermaid 畫成 SVG，換到原本的位置，原始碼收在圖下面。有淺色和深色版，不用安裝 Chromium。</p>
+  </header>
+  <main>
+    <div class="picture" style="background:#f4f7fb"><svg width="1089" height="308" viewBox="0 0 1089 308" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dsg-yfva4b-title">
+<!-- Made with https://seafoamhare.github.io/diagram-style-gallery/ -->
+<title id="dsg-yfva4b-title">README 的圖怎麼保持最新</title>
+<defs>
+<marker id="dsg-yfva4b-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/>
+</marker>
+<marker id="dsg-yfva4b-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/>
+</marker>
+<marker id="dsg-yfva4b-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/>
+</marker>
+<marker id="dsg-yfva4b-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polyline points="0 0, 8 3, 0 6" fill="none" stroke="#3d4f72" stroke-width="1.2"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f4f7fb"/>
+<g><text x="36" y="52" fill="#1a2744" font-size="24" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">README 的圖怎麼保持最新</text></g>
+<g transform="translate(0 85)">
+<g>
+<path d="M 252,103 L 298,103" fill="none" stroke="#1b4f9c" stroke-width="1.1" marker-end="url(#dsg-yfva4b-arrow-link)"/>
+<path d="M 430,103 L 476,103" fill="none" stroke="#1b4f9c" stroke-width="1.1" marker-end="url(#dsg-yfva4b-arrow-link)"/>
+<path d="M 604.5,93 L 630,93 Q 638,93 638,85 L 638,70 Q 638,62 646,62 L 710.4,62" fill="none" stroke="#1b4f9c" stroke-width="1.1" marker-end="url(#dsg-yfva4b-arrow-link)"/>
+<path d="M 604.5,113 L 630,113 Q 638,113 638,121 L 638,136 Q 638,144 646,144 L 726.4,144" fill="none" stroke="#1b4f9c" stroke-width="1.1" marker-end="url(#dsg-yfva4b-arrow-link)"/>
+<path d="M 874.4,62 L 920.4,62" fill="none" stroke="#1b4f9c" stroke-width="1.1" marker-end="url(#dsg-yfva4b-arrow-link)"/>
+</g>
+<rect x="658.61" y="53" width="23.22" height="18" rx="2" fill="#f4f7fb"/><text x="670.22" y="66" fill="#1b4f9c" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">有</text>
+<rect x="653" y="135" width="34.44" height="18" rx="2" fill="#f4f7fb"/><text x="670.22" y="148" fill="#1b4f9c" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">沒有</text>
+<g>
+<rect x="36" y="77" width="216" height="52" rx="26" fill="#f4f7fb"/>
+<rect x="36" y="77" width="216" height="52" rx="26" fill="#eef3f9" stroke="#3d4f72" stroke-width="1.05"/>
+<text x="144" y="107" fill="#1a2744" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">改 README 裡的 Mermaid</text>
+</g>
+<g>
+<rect x="298" y="77" width="132" height="52" rx="6" fill="#f4f7fb"/>
+<rect x="298" y="77" width="132" height="52" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1.05"/>
+<text x="364" y="107" fill="#1a2744" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">推上 GitHub</text>
+</g>
+<g>
+<polygon points="550,65 624,103 550,141 476,103" fill="#f4f7fb"/>
+<polygon points="550,65 624,103 550,141 476,103" fill="#ffffff" stroke="#1a2744" stroke-width="1.1"/>
+<text x="550" y="107" fill="#1a2744" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">圖有變嗎？</text>
+</g>
+<g>
+<rect x="710.44" y="36" width="164" height="52" rx="6" fill="#f4f7fb"/>
+<rect x="710.44" y="36" width="164" height="52" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1.05"/>
+<text x="792.44" y="66" fill="#1a2744" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Action 重新畫 SVG</text>
+</g>
+<g>
+<rect x="726.44" y="118" width="132" height="52" rx="6" fill="#f4f7fb"/>
+<rect x="726.44" y="118" width="132" height="52" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1.05"/>
+<text x="792.44" y="148" fill="#1a2744" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">什麼都不做</text>
+</g>
+<g>
+<rect x="920.44" y="36" width="132" height="52" rx="6" fill="#f4f7fb"/>
+<rect x="920.44" y="36" width="132" height="52" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1.05"/>
+<text x="986.44" y="66" fill="#1a2744" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">自動提交</text>
+</g>
+</g>
+</svg></div>
+    <section>
+      <h2>一行指令</h2>
+      <p>需要 Node 20 以上。<code>--write</code> 會改寫 README：放上圖、收好原始碼。之後改了原始碼，再跑一次就會更新，檔名不變。</p>
+      <pre id="code-0">npx --yes github:SeafoamHare/diagram-style-gallery README.md --style blueprint --dark blueprint-dark --write</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="code-0">複製文字</button></p>
+    </section>
+    <section>
+      <h2>推上 GitHub 就自動更新</h2>
+      <p>存成 <code>.github/workflows/diagrams.yml</code>：</p>
+      <pre id="code-1">name: diagrams
+on:
+  push:
+    branches: [main]
+    paths: [&quot;README.md&quot;]
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: SeafoamHare/diagram-style-gallery@main
+        with:
+          files: README.md
+          style: blueprint
+          dark: blueprint-dark
+          write: true
+      - run: |
+          git config user.name &quot;github-actions[bot]&quot;
+          git config user.email &quot;41898282+github-actions[bot]@users.noreply.github.com&quot;
+          git add -A
+          git diff --cached --quiet || git commit -m &quot;Update diagrams&quot;
+          git push</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="code-1">複製文字</button></p>
+    </section>
+    <section>
+      <h2>只想在 CI 檢查圖有沒有過期</h2>
+      <p>加上 <code>--check</code>。它不改任何檔案，有圖過期就以 1 結束。</p>
+      <pre id="code-2">npx --yes github:SeafoamHare/diagram-style-gallery README.md --style blueprint --dark blueprint-dark --write --check</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="code-2">複製文字</button></p>
+    </section>
+    <section>
+      <h2>常用的選項</h2>
+      <ul><li><code>--color 00857c</code>：換成你們的品牌色。</li><li><code>--page 16:9</code>：排成簡報的形狀，太長的圖會折成幾欄。</li><li><code>docs</code>：給資料夾，就畫裡面所有的 <code>.mmd</code> 檔。</li><li><code>--json</code>：用 JSON 回報，方便腳本和 AI agent 讀。</li></ul>
+    </section>
+    <section>
+      <h2>先知道這些限制</h2>
+      <ul><li>支援 <code>flowchart</code>、<code>sequenceDiagram</code>、<code>stateDiagram</code>。類別圖、ER 圖、甘特圖還不行。</li><li>上限是 80 個節點、160 條線。</li><li>SVG 不內嵌字型，讀者沒有的字型會換成系統字型。</li></ul>
+    </section>
+    <section>
+      <ul><li><a href="mermaid-to-image.html">把 Mermaid 變成圖片</a></li><li><a href="mermaid-themes.html">Mermaid 主題比較</a></li><li><a href="draw-with-ai.html">讓 AI 幫你畫流程圖</a></li><li><a href="../templates.html">看全部 21 份範本</a></li></ul>
+    </section>
+  </main>
+  <footer>
+    <a href="../">Diagram Style Gallery</a>
+    <a href="../en/guides/mermaid-in-readme.html">English</a>
+    <a href="https://github.com/SeafoamHare/diagram-style-gallery">GitHub</a>
+  </footer>
+</body>
+</html>
