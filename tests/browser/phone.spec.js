@@ -79,6 +79,18 @@ test("the picture goes to the phone's share sheet", async ({ page }) => {
   expect(await fitsWidth(page)).toBe(true);
 });
 
+test("the header is one row on small phones, with the link to GitHub in it", async ({ visitor }) => {
+  for (const locale of ["en-US", "zh-TW"]) {
+    const page = await visitor({ ...asPhone(devices["iPhone SE"]), locale });
+    for (const view of ["/", "/#composer"]) {
+      await open(page, view);
+      await expect(page.locator("#headerGithub")).toBeInViewport({ ratio: 1 });
+      expect((await page.locator(".site-header").boundingBox()).height, `${locale} ${view}`).toBeLessThan(75);
+      expect(await fitsWidth(page)).toBe(true);
+    }
+  }
+});
+
 test("overlaying two styles fits the smallest phone", async ({ visitor }) => {
   const page = await visitor({ ...asPhone(devices["iPhone SE"]), locale: "en-US" });
   await open(page, "/#compare/braun,crt");

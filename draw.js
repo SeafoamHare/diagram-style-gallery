@@ -314,11 +314,12 @@
   }
 
   // An SVG that stands on its own: a real size, and none of the marks the page uses for clicking.
+  // A comment, which no viewer shows, tells whoever opens the file later where it was made.
   function standaloneSVG(markup) {
     const svg = markup.trim();
     const [, w, h] = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).map(Number);
     const text = svg
-      .replace(/^<svg\b[^>]*>/, (tag) => tag.replace(/ (?:width|height)="[^"]*"/g, "").replace(/^<svg/, `<svg width="${w}" height="${h}"`))
+      .replace(/^<svg\b[^>]*>/, (tag) => tag.replace(/ (?:width|height)="[^"]*"/g, "").replace(/^<svg/, `<svg width="${w}" height="${h}"`) + `\n        <!-- Made with ${SITE} -->`)
       .replace(/<[a-z]+\b[^>]*\sdata-layer="[^>]*>/gi, (tag) => tag.replace(/ (?:data-layer|data-node|style)="[^"]*"/g, ""));
     return { text: `${text}\n`, w, h };
   }

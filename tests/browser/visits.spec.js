@@ -39,7 +39,9 @@ test("visits and buttons are counted, and never what the visitor wrote", async (
   await page.click("#starAskLink");
   await expect(page.locator("#starAsk")).toBeHidden();
   await page.click("#btnCompShare");
-  await expect.poll(sent.names).toEqual(["/diagram-style-gallery/", "draw", "download-png", "github-after-download", "share-link"]);
+  await page.locator("#headerGithub").evaluate((a) => a.addEventListener("click", (e) => e.preventDefault()));
+  await page.click("#headerGithub");
+  await expect.poll(sent.names).toEqual(["/diagram-style-gallery/", "draw", "download-png", "github-after-download", "share-link", "github-header"]);
   for (const url of sent.urls) expect(decodeURIComponent(url.href)).not.toMatch(/機密|#|blueprint/);
 });
 

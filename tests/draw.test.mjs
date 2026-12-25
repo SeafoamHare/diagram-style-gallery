@@ -39,6 +39,7 @@ test("a folder becomes SVG files next to the sources, and only changes are writt
   const svg = p.read("docs/order.svg");
   assert.match(svg, /^<svg width="\d+" height="\d+" viewBox=/);
   assert.match(svg, /下單/);
+  assert.equal(svg.match(/<!-- Made with https:\/\/seafoamhare\.github\.io\/diagram-style-gallery\/ -->/g).length, 1);
   assert.doesNotMatch(svg, /data-node|data-layer|cursor:pointer|undefined|NaN/);
   assert.deepEqual(p.list("docs"), ["deep", "node_modules", "notes.txt", "order.mmd", "order.svg", "rel.mmd"]);
 

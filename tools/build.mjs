@@ -7,7 +7,7 @@
    Sources:   catalog.json, profiles/<id>.json, specimens/, i18n/*.json, community/<id>.json, samples.js,
               tools/template-pages.mjs, index.html
    Generated: catalog.js, profiles/<id>.md, profiles/<id>.en.md, styles/<id>.html, templates.html, templates/<id>.html,
-              en/index.html, en/templates.html, en/templates/<id>.html, llms.txt, skills/styled-diagrams/SKILL.md,
+              en/index.html, en/styles/<id>.html, en/templates.html, en/templates/<id>.html, llms.txt, skills/styled-diagrams/SKILL.md,
               sitemap.xml, and the style links inside index.html */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -54,7 +54,7 @@ const styles = catalog.styles.map((s) => {
     problems.push(`i18n/styles.en.json: "${s.id}" is missing or has the wrong number of swatches`);
     return s;
   }
-  for (const f of [s.profilePath, ...Object.values(s.files), `thumbs/${s.id}-${s.diagrams[0]}.png`, ...s.diagrams.flatMap((d) => [`thumbs/${s.id}-${d}.webp`, `thumbs/en/${s.id}-${d}.webp`])]) {
+  for (const f of [s.profilePath, ...Object.values(s.files), `thumbs/${s.id}-${s.diagrams[0]}.png`, `thumbs/en/${s.id}-${s.diagrams[0]}.jpg`, ...s.diagrams.flatMap((d) => [`thumbs/${s.id}-${d}.webp`, `thumbs/en/${s.id}-${d}.webp`])]) {
     if (!existsSync(join(ROOT, f))) problems.push(`${s.id}: ${f} does not exist`);
   }
   for (const f of canDraw(s.id) ? [`thumbs/${s.id}-everyday.webp`, `thumbs/en/${s.id}-everyday.webp`] : []) {
@@ -85,7 +85,7 @@ const styles = catalog.styles.map((s) => {
     prompt: zhPrompt,
     page: `styles/${s.id}.html`,
     source: source && { name: s.basedOn, ...source },
-    en: { inspiration: en.inspiration, summary: en.summary, bestFor: en.bestFor, swatches: en.swatches, prompt: enPrompt },
+    en: { page: `en/styles/${s.id}.html`, inspiration: en.inspiration, summary: en.summary, bestFor: en.bestFor, swatches: en.swatches, prompt: enPrompt },
     specimen,
     spec: { zh: profile.spec, en: en.spec },
   };
@@ -164,81 +164,103 @@ for (const s of styles) {
 
 const FONTS = read("index.html").match(/<link href="https:\/\/fonts\.googleapis\.com[^>]+>/)[0];
 
-/* ---- One static page per style, so links get their own preview image and search result ---- */
-function stylePage(s, i) {
+const alternates = (zh, en) => `<link rel="alternate" hreflang="zh-Hant" href="${SITE}${zh}" />
+  <link rel="alternate" hreflang="en" href="${SITE}${en}" />`;
+
+/* ---- A static page per style and language, so links get their own preview image and search result ---- */
+const STYLE_PAGE = {
+  zh: {
+    lang: "zh-Hant", base: "../", thumbs: "thumbs/", spec: ".md",
+    title: "{0}流程圖風格｜貼上文字就能套用", draw: "用這套畫我的圖", open: "在圖鑑開啟", full: "完整規格",
+    palette: "色票", prompt: "給 AI 的 Prompt", credit: "來源", other: "English",
+    adapted: (src, licence) => `改作自 ${src.holder} 的 <a href="${src.url}">${src.name}</a>，依 <a href="${licence}">MIT 授權</a>使用。`,
+  },
+  en: {
+    lang: "en", base: "../../", thumbs: "thumbs/en/", spec: ".en.md",
+    title: "{0} flowchart style for text or Mermaid", draw: "Use this for my diagram", open: "Open in gallery", full: "Full spec",
+    palette: "Palette", prompt: "Prompt for your AI", credit: "Credit", other: "中文",
+    adapted: (src, licence) => `Adapted from <a href="${src.url}">${src.name}</a> by ${src.holder}, used under the <a href="${licence}">MIT licence</a>.`,
+  },
+};
+// A style in community/ has one page for both languages.
+const pageOf = (s, lang) => (lang === "en" && s.en ? s.en.page : s.page);
+const nameOf = (s, lang) => (lang === "en" && s.enName ? s.enName : s.name);
+const previewOf = (s, lang) => (lang === "en" ? `thumbs/en/${s.id}-${s.diagrams[0]}.jpg` : `thumbs/${s.id}-${s.diagrams[0]}.png`);
+function stylePage(s, i, lang) {
+  const w = STYLE_PAGE[lang];
   const prev = styles[(i - 1 + styles.length) % styles.length];
   const next = styles[(i + 1) % styles.length];
-  const title = `${s.enName}｜${s.name} · Diagram Style Gallery`;
-  const lead = s.diagrams[0];
+  const name = nameOf(s, lang);
+  const { summary, prompt } = lang === "en" ? s.en : s;
+  const title = canDraw(s.id) ? w.title.replace("{0}", name) : `${name} · Diagram Style Gallery`;
   const shown = [...(canDraw(s.id) ? ["everyday"] : []), ...s.diagrams];
-  const url = `${SITE}${s.page}`;
+  const url = `${SITE}${pageOf(s, lang)}`;
+  // The files of the specimens are Chinese; the English gallery shows them translated.
+  const larger = (d) => (lang === "zh" && s.files[d] ? `${w.base}${s.files[d]}` : `../#style/${s.id}/${d}`);
   const figure = (d) => `
       <figure>
-        <a href="${s.files[d] ? `../${s.files[d]}` : `../#style/${s.id}/${d}`}"><img src="../thumbs/${s.id}-${d}.webp" width="960" height="737" alt="${esc(`${s.enName}: ${LABEL.en[d]} diagram`)}" ${d === shown[0] ? 'fetchpriority="high"' : 'loading="lazy"'} /></a>
-        <figcaption>${LABEL.zh[d]} · ${LABEL.en[d]}</figcaption>
+        <a href="${larger(d)}"><img src="${w.base}${w.thumbs}${s.id}-${d}.webp" width="960" height="737" alt="${esc(lang === "en" ? `${name}: ${LABEL.en[d]}` : `${name}：${LABEL.zh[d]}`)}" ${d === shown[0] ? 'fetchpriority="high"' : 'loading="lazy"'} /></a>
+        <figcaption>${LABEL[lang][d]}</figcaption>
       </figure>`;
   return `<!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="${w.lang}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(title)}</title>
-  <meta name="description" content="${esc(`${s.summary} ${s.en.summary}`)}" />
+  <meta name="description" content="${esc(summary)}" />
   <link rel="canonical" href="${url}" />
+  ${alternates(s.page, s.en.page)}
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
-  <meta property="og:title" content="${esc(`${s.enName}｜${s.name}`)}" />
-  <meta property="og:description" content="${esc(s.en.summary)}" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(summary)}" />
   <meta property="og:url" content="${url}" />
-  <meta property="og:image" content="${SITE}thumbs/${s.id}-${lead}.png" />
+  <meta property="og:image" content="${SITE}${previewOf(s, lang)}" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-  <link rel="alternate" type="text/markdown" href="../profiles/${s.id}.md" title="完整規格 Full spec" />
-  <link rel="stylesheet" href="../assets/style-page.css" />
-  <script src="../visits.js" defer></script>
+  <link rel="icon" href="${w.base}assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="text/markdown" href="${w.base}profiles/${s.id}${w.spec}" title="${w.full}" />
+  <link rel="stylesheet" href="${w.base}assets/style-page.css" />
+  <script src="${w.base}visits.js" defer></script>
 </head>
 <body style="--paper:${s.cssVars["--color-paper"]};--ink:${s.cssVars["--color-ink"]};--muted:${s.cssVars["--color-muted"]};--accent:${s.cssVars["--color-accent"]}">
   <header>
     <a href="../">← Diagram Style Gallery</a>
-    <h1>${esc(s.name)}<span lang="en">${esc(s.enName)}</span></h1>
-    <p>${esc(s.summary)}</p>
-    <p lang="en">${esc(s.en.summary)}</p>
-    <nav>
-      <a class="cta" href="../#composer/mine/${s.id}">用這套畫我的圖 <span lang="en">Use this for my diagram</span></a>
-      <a href="../#style/${s.id}">在圖鑑開啟 <span lang="en">Open in gallery</span></a>
-      <a href="../profiles/${s.id}.md">完整規格</a>
-      <a href="../profiles/${s.id}.en.md" lang="en">Full spec</a>
+    <h1>${esc(name)}${lang === "zh" ? `<span lang="en">${esc(s.enName)}</span>` : ""}</h1>
+    <p>${esc(summary)}</p>
+    <nav>${canDraw(s.id) ? `
+      <a class="cta" href="../#composer/mine/${s.id}">${w.draw}</a>` : ""}
+      <a${canDraw(s.id) ? "" : ' class="cta"'} href="../#style/${s.id}">${w.open}</a>
+      <a href="${w.base}profiles/${s.id}${w.spec}">${w.full}</a>
+      <a href="${w.base}${pageOf(s, lang === "en" ? "zh" : "en")}" lang="${lang === "en" ? "zh-Hant" : "en"}">${w.other}</a>
     </nav>
   </header>
   <main>${shown.map(figure).join("")}
     <section>
-      <h2>色票 Palette</h2>
-      <ul class="palette">${s.swatches.map((w, k) => `<li><i style="background:${w.hex}"></i>${esc(w.name)} <span lang="en">${esc(s.en.swatches[k])}</span> <code>${w.hex}</code></li>`).join("")}</ul>
+      <h2>${w.palette}</h2>
+      <ul class="palette">${s.swatches.map((c, k) => `<li><i style="background:${c.hex}"></i>${esc(lang === "en" ? s.en.swatches[k] : c.name)} <code>${c.hex}</code></li>`).join("")}</ul>
     </section>
     <section>
-      <h2>Prompt（中文）</h2>
-      <pre>${esc(s.prompt)}</pre>
-      <h2 lang="en">Prompt (English)</h2>
-      <pre lang="en">${esc(s.en.prompt)}</pre>
+      <h2>${w.prompt}</h2>
+      <pre>${esc(prompt)}</pre>
     </section>${s.source ? `
     <section>
-      <h2>來源 Credit</h2>
-      <p>改作自 ${s.source.holder} 的 <a href="${s.source.url}">${s.source.name}</a>，依 <a href="../${s.source.license}">MIT 授權</a>使用。</p>
-      <p lang="en">Adapted from <a href="${s.source.url}">${s.source.name}</a> by ${s.source.holder}, used under the <a href="../${s.source.license}">MIT licence</a>.</p>
+      <h2>${w.credit}</h2>
+      <p>${w.adapted(s.source, `${w.base}${s.source.license}`)}</p>
     </section>` : ""}
   </main>
   <footer>
-    <a href="${prev.id}.html">← ${esc(prev.name)}</a>
+    <a href="${prev.id}.html">← ${esc(nameOf(prev, lang))}</a>
     <a href="https://github.com/SeafoamHare/diagram-style-gallery">GitHub</a>
-    <a href="${next.id}.html">${esc(next.name)} →</a>
+    <a href="${next.id}.html">${esc(nameOf(next, lang))} →</a>
   </footer>
 </body>
 </html>
 `;
 }
-styles.forEach((s, i) => { if (s.en) outputs.set(s.page, stylePage(s, i)); });
+styles.forEach((s, i) => { if (s.en) for (const lang of ["zh", "en"]) outputs.set(pageOf(s, lang), stylePage(s, i, lang)); });
 
 /* ---- The same for every accepted submission, with its maker's name on it ---- */
 function communityPage(s) {
@@ -328,8 +350,6 @@ const PAGES = {
   },
 };
 const samples = globalThis.FLOW_SAMPLES;
-const alternates = (zh, en) => `<link rel="alternate" hreflang="zh-Hant" href="${SITE}${zh}" />
-  <link rel="alternate" hreflang="en" href="${SITE}${en}" />`;
 const styleOf = (x) => styles.find((s) => s.id === x.style);
 // `id` keeps the names inside two pictures on one page apart.
 function templatePicture(id, x, text, where) {
@@ -351,7 +371,7 @@ function templatesPage(lang) {
       <h2><a href="templates/${x.id}.html">${esc(x.kind ? name : `${name}${w.suffix}`)}</a></h2>
       <p>${esc(use)}</p>
       ${templatePicture(x.id, x, text, `samples.js: "${x.id}" (${lang})`)}
-      <p class="after"><a class="cta" href="./#template/${x.id}/${x.style}">${w.cta}</a> <a href="templates/${x.id}.html">${w.more}</a> <span>${w.style}<a href="${w.base}${style.page}">${esc(lang === "en" ? style.enName : style.name)}</a></span></p>
+      <p class="after"><a class="cta" href="./#template/${x.id}/${x.style}">${w.cta}</a> <a href="templates/${x.id}.html">${w.more}</a> <span>${w.style}<a href="${w.base}${pageOf(style, lang)}">${esc(nameOf(style, lang))}</a></span></p>
       <pre>${esc(text)}</pre>
     </section>`;
   }).join("");
@@ -447,7 +467,7 @@ function templatePage(x, i, lang) {
   <main>
     <div>
       ${templatePicture(x.id, x, x[lang].text, `samples.js: "${x.id}" (${lang})`)}
-      <p class="after"><a class="cta" href="../#template/${x.id}/${x.style}">${w.cta}</a> <span>${w.style}<a href="${base}${style.page}">${esc(lang === "en" ? style.enName : style.name)}</a></span></p>
+      <p class="after"><a class="cta" href="../#template/${x.id}/${x.style}">${w.cta}</a> <span>${w.style}<a href="${base}${pageOf(style, lang)}">${esc(nameOf(style, lang))}</a></span></p>
       <pre>${esc(x[lang].text)}</pre>
     </div>
     <section>
@@ -565,12 +585,12 @@ ${usableStyles.map((s) => `| \`${s.id}\` | ${s.mode} | ${s.en?.bestFor} |`).join
 
 outputs.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${["", "en/", "templates.html", "en/templates.html", ...["zh", "en"].flatMap((lang) => samples.map((x) => templatePath(lang, x.id))), ...[...styles, ...community].map((s) => s.page)].map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join("\n")}
+${["", "en/", "templates.html", "en/templates.html", ...["zh", "en"].flatMap((lang) => samples.map((x) => templatePath(lang, x.id))), ...styles.map((s) => s.page), ...styles.flatMap((s) => (s.en ? [s.en.page] : [])), ...community.map((s) => s.page)].map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join("\n")}
 </urlset>
 `);
 
-const withLinks = (html, label, base = "") => html.replace(/(<!-- build:style-links -->)[\s\S]*?(<!-- \/build:style-links -->)/,
-  (m, open, close) => `${open}<ul>${[...styles, ...community].map((s) => `<li><a href="${base}${s.page}">${esc(s.enName ? label(s) : s.name)}</a></li>`).join("")}</ul>${close}`);
+const withLinks = (html, label, lang = "zh", base = "") => html.replace(/(<!-- build:style-links -->)[\s\S]*?(<!-- \/build:style-links -->)/,
+  (m, open, close) => `${open}<ul>${[...styles, ...community].map((s) => `<li><a href="${base}${pageOf(s, lang)}">${esc(s.enName ? label(s) : s.name)}</a></li>`).join("")}</ul>${close}`);
 const home = withLinks(read("index.html"), (s) => `${s.name} · ${s.enName}`);
 outputs.set("index.html", home);
 for (const [, n] of home.matchAll(/(\d+) 套/g)) if (Number(n) !== usableStyles.length) problems.push(`index.html: says ${n} styles, there are ${usableStyles.length} to draw in`);
@@ -592,7 +612,7 @@ function englishHome() {
     .replace(/ (href|src)="(?!https?:|#|\.\/)([^"]+)"/g, (m, name, path) => ` ${name}="${path === "templates.html" ? path : `../${path}`}"`)
     .replace(/(rel="canonical" href="|property="og:url" content=")([^"]+)"/g, (m, head, url) => `${head}${url}en/"`)
     .replace("assets/og.png", "assets/og-en.png");
-  return withLinks(page, (s) => s.enName, "../");
+  return withLinks(page, (s) => s.enName, "en", "../");
 }
 outputs.set("en/index.html", englishHome());
 

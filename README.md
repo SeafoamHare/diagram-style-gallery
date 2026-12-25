@@ -1,54 +1,62 @@
 # Diagram Style Gallery
 
-[English](README.en.md) · **[開啟網站](https://seafoamhare.github.io/diagram-style-gallery/)**
+[中文](README.zh-TW.md) · **[Open the site](https://seafoamhare.github.io/diagram-style-gallery/en/)**
 
-打幾行步驟或貼上 Mermaid，從 33 套風格挑一套，下載好看的流程圖。也能交給 AI 或用指令出圖。免費、免登入、無浮水印。
+Type a few steps or paste Mermaid, pick one of 33 styles, download a polished flowchart. Your AI agent or your terminal can do it too. Free, no sign-up, no watermark.
 
-[![同一段 Mermaid 換上四套風格](assets/restyle.webp)](https://seafoamhare.github.io/diagram-style-gallery/#composer/mine/mondrian)
+[![One Mermaid diagram in four styles](assets/restyle.webp)](https://seafoamhare.github.io/diagram-style-gallery/en/#composer/mine/mondrian)
 
-## 最快的用法
+## The quickest way
 
-打開[畫我的圖](https://seafoamhare.github.io/diagram-style-gallery/#composer)，貼上文字，按「下載 PNG」。也可以從[範本](https://seafoamhare.github.io/diagram-style-gallery/templates.html)改起：請假、退貨、客訴、報到、採購等 13 份。不會 Mermaid 也可以，一行一個步驟：
+Open [Make my diagram](https://seafoamhare.github.io/diagram-style-gallery/en/#composer), paste your text, press "Download PNG". Or start from one of 13 [templates](https://seafoamhare.github.io/diagram-style-gallery/en/templates.html): leave requests, returns, complaints, onboarding, purchasing and more. No Mermaid needed, one step per line will do:
 
 ```text
-客戶下單 -> 有庫存？
-有庫存？ -> 出貨：有
-有庫存？ -> 通知客戶：沒有
+Customer orders -> In stock?
+In stock? -> Ship it: yes
+In stock? -> Tell the customer: no
 ```
 
-結尾是「？」的步驟會變成判斷，「：」後面的字會寫在線上。編號清單、Excel 表格、整段 AI 回覆都可以直接貼，「如果…就…，否則…」會畫成兩條路。不像步驟的文字會略過，並告訴你略過幾行。
+A step ending in "?" becomes a decision, and words after ":" are written on the line. Numbered lists, spreadsheet rows and whole AI replies can be pasted as they are, and "if ..., otherwise ..." becomes two paths. Lines that are not steps are left out, and the site says how many.
 
-## 可以做什麼
+## Add it to your AI tool
 
-- **[挑風格](https://seafoamhare.github.io/diagram-style-gallery/)**：每套風格畫的都是同一張流程，方便比較。可以用「可愛」「商務」「日式」這類字搜尋，或依用途篩選（簡報、報告、手冊、列印…），也能收藏、並排或疊圖對比。
-- **[畫你的圖](https://seafoamhare.github.io/diagram-style-gallery/#composer)**：自動排版並套用風格，下載 PNG、SVG 或 HTML，也能直接複製圖片貼到簡報。內容只留在你的瀏覽器，除非你主動分享連結。
-- **換成公司的顏色**：選一個主色或直接輸入色碼。想改得更細，「進階設定」可以分五層更換底牆、光影、玻璃、方框與配色。
-- **分享**：每套風格有自己的網址，你改過的風格與你的圖會編進連結，對方打開就是同一套。
-- **交給 AI**：AI 只要寫出 Mermaid，就能用指令或一條連結給你畫好的圖。每套風格也有完整規格，含尺寸、字級、線寬與可貼用的 SVG 定義。
+```bash
+npx skills add SeafoamHare/diagram-style-gallery
+```
 
-## 用指令出圖
+Works with Claude Code, Cursor, Codex and other tools that support skills. Then ask for "a flowchart of our returns process", and it picks a style and writes the SVG. For assistants that can only chat, see [For AI agents](#for-ai-agents).
 
-不開網頁也能畫，適合一次處理很多張圖。需要 Node 20 以上，不會安裝其他套件：
+## What you can do
+
+- **[Pick a style](https://seafoamhare.github.io/diagram-style-gallery/en/)**: every style draws the same process, so you can compare them fairly. Search with words such as "cute", "corporate" or "retro", filter by use (slides, reports, handbooks, printing), save, or compare side by side.
+- **[Draw your diagram](https://seafoamhare.github.io/diagram-style-gallery/en/#composer)**: it is laid out and styled for you. Download PNG, SVG or HTML, or copy the picture straight into your slides. Your text stays in your browser unless you share a link.
+- **Use your company colour**: pick one main colour or type its code. For more, "Advanced settings" changes the wall, light, glass, boxes and colours layer by layer.
+- **Share**: each style has its own URL. Your changes and your diagram travel inside the link.
+- **Hand it to AI**: an assistant that can write Mermaid can give you the finished picture, with a command or a single link. Each style also has a full spec with sizes, type, line weights and paste-ready SVG definitions.
+
+## Draw from the command line
+
+No web page needed, which suits a whole folder of diagrams. It needs Node 20 or later and installs nothing else:
 
 ```bash
 npx --yes github:SeafoamHare/diagram-style-gallery docs --style blueprint
 ```
 
-這會找出 `docs` 裡所有的 `.mmd`，在旁邊各產生一個 SVG，和網站畫的一樣。直接指定 `.md` 檔時，裡面每一段 Mermaid 各畫成一張，例如 `README-1.svg`。純文字步驟請存成 `.txt` 並直接指定檔名。
+This finds every `.mmd` file in `docs` and puts an SVG next to each, the same as the site would draw. Name a `.md` file and every Mermaid block in it becomes a picture, such as `README-1.svg`. Save plain steps as `.txt` and name the file.
 
-| 選項 | 作用 |
+| Option | What it does |
 |---|---|
-| `--style` | 風格代號（用 `--list` 查），或網站複製出來的配方 `.json`、網站的分享連結 |
-| `--dark blueprint-dark` | 另外畫一份深色版，並列出隨讀者明暗模式切換的 `<picture>`，可以直接貼進 README |
-| `--color 00857c` | 換成公司的主色 |
-| `--out 資料夾` | SVG 改放別處 |
-| `--link` | 列出每張圖在網站上手動調整的連結，也可以從那裡下載 PNG |
-| `--check` | 不寫檔，只檢查 SVG 是不是最新的 |
-| `--json` | 用 JSON 回報，給程式或 AI agent 讀 |
+| `--style` | a style id (see `--list`), a recipe `.json` copied from the site, or a share link |
+| `--dark blueprint-dark` | also draws a dark version and prints a `<picture>` that follows the reader's light or dark mode, ready for a README |
+| `--color 00857c` | uses your company colour |
+| `--out folder` | puts the SVG files somewhere else |
+| `--link` | prints a link for changing each diagram by hand on the site, where you can also get a PNG |
+| `--check` | writes nothing, only checks that the SVG files are up to date |
+| `--json` | reports as JSON, for scripts and AI agents |
 
-有圖畫不出來時會指出檔名和行號，結束代碼為 1。資料夾裡還不支援的圖種（class、ER 等）會略過。
+A diagram that cannot be drawn is reported with its file and line, and the exit code is 1. Kinds that are not supported yet (class, ER and so on) are skipped when they are in a folder.
 
-想在原始檔改動後自動更新，把這個檔案放進你的 GitHub 專案：
+To update the pictures whenever a source changes, add this file to your GitHub project:
 
 ```yaml
 # .github/workflows/diagrams.yml
@@ -76,79 +84,80 @@ jobs:
           git push
 ```
 
-想固定外觀、不隨圖鑑更新而變，在套件名稱後面加上版本，例如 `github:SeafoamHare/diagram-style-gallery#<commit>`。
+To keep the look fixed while the gallery changes, add a version to the package name, such as `github:SeafoamHare/diagram-style-gallery#<commit>`.
 
-## 給 AI agent
+## For AI agents
 
-把這句話貼給你的 AI：
+Paste this to your assistant:
 
 ```text
-請先閱讀 https://seafoamhare.github.io/diagram-style-gallery/llms.txt，挑一套適合的風格，幫我把這個流程畫成圖：
+Read https://seafoamhare.github.io/diagram-style-gallery/llms.txt, pick a style that fits, and draw this process for me:
 ```
 
-- 能執行指令的 agent 會直接產生 SVG。只能聊天的 AI 會給你一條連結，打開就是畫好的圖。
-- 連結的寫法是 `https://seafoamhare.github.io/diagram-style-gallery/#draw/<風格代號>/<編碼後的 Mermaid>`，內容只在連結裡，不會傳到伺服器。
-- Claude Code 等支援 skill 的工具，可以把 [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md) 複製到自己的 skills 資料夾，之後說「幫我畫流程圖」就會用到。
+- Agents that can run commands write the SVG. Chat assistants answer with a link that opens the finished picture.
+- Such a link is `https://seafoamhare.github.io/diagram-style-gallery/#draw/<style id>/<percent-encoded Mermaid>`. The text stays in the link and is not sent to the server.
+- Tools with skills need no pasting: install it once with [the command above](#add-it-to-your-ai-tool). It is in [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md).
 
-## 投稿你的風格
+## Submit your style
 
-在「畫我的圖」改出一套喜歡的，按「更多」裡的「投稿到圖鑑」，取個名字，就會開啟已填好的 GitHub 投稿單。不用 fork，也不用寫程式。收錄後卡片會標上你的帳號，並有一個寫著你名字的專屬頁和徽章，指令也能用它的代號出圖。細節見 [CONTRIBUTING.md](CONTRIBUTING.md)。
+Change a style under "Make my diagram" until you like it, then choose "Submit to gallery" under "More" and give it a name. It opens a GitHub issue with everything filled in. No fork, no code. Once it is accepted, your handle appears on the card, the style gets a page and a badge of its own, and the command draws in it by name. See [CONTRIBUTING.md](CONTRIBUTING.md#english).
 
-## 限制
+## Limits
 
-- 自動排版支援純文字步驟與 Mermaid 的 `flowchart`、`sequenceDiagram`、`stateDiagram`，單張上限 80 個節點、160 條連線。其他圖種（class、ER、gantt 等）還不支援。
-- Mermaid 的 `style`、`classDef` 會略過，外觀由風格決定；`class` 名稱若是 `external`、`db`、`cache`、`user` 等，會對應到圖鑑的節點角色。subgraph 可以一層包一層，線也可以直接連到整個 subgraph。
-- 「互動點擊展開」與「動態流動演示」是示範頁，不能套到你的圖上，所以可用的風格是 33 套。
-- 匯出的 SVG 不內嵌字型，檢視端沒有安裝 Geist 時會改用系統字型。PNG 會內嵌。
+- Automatic layout covers plain steps and Mermaid `flowchart`, `sequenceDiagram` and `stateDiagram`, up to 80 nodes and 160 links. Other kinds (class, ER, Gantt and so on) are not supported yet.
+- Mermaid `style` and `classDef` lines are ignored, because the style decides the look. A `class` named `external`, `db`, `cache`, `user` and so on maps to a node role. Subgraphs can be nested, and a link can point at a whole subgraph.
+- "Interactive Click-to-Inspect" and "Animated Flow" are demonstration pages and cannot be applied to your diagram, which leaves 33 styles to draw in.
+- Exported SVGs do not embed fonts and fall back to system fonts where Geist is missing. PNGs embed them.
+- The source of an exported SVG has one comment with this site's address. It never shows in the picture, and you can delete it.
 
-## 網站統計
+## What the site counts
 
-官方網站用 [GoatCounter](https://www.goatcounter.com) 匿名統計頁面人次、來源網站，以及「畫圖、用範本、下載、複製、分享、點 GitHub」的次數。不用 cookie，也不會送出你的圖、文字，或網址 `#` 後面的內容。全部寫在 [`visits.js`](visits.js)，自己架設的版本和指令都不會送出任何統計。
+The official site uses [GoatCounter](https://www.goatcounter.com) to count, anonymously, page visits, the sites they come from, and how often people draw, open a template, download, copy, share or follow a link to GitHub. There are no cookies, and your diagram, your text and the part of the address after `#` are never sent. All of it is in [`visits.js`](visits.js). Copies you host yourself and the command send nothing.
 
-## 在本機執行
+## Run it locally
 
-直接開啟 `index.html` 就能用。英文標本、複製完整規格與下載標本需要透過網址讀檔，請開一個靜態伺服器：
+Open `index.html`. English specimens, "Copy full spec" and specimen downloads read files over HTTP, so for those start a static server:
 
 ```bash
 python3 -m http.server 8080
 ```
 
-## 專案結構
+## Files
 
 ```text
-index.html  styles.css  app.js     圖鑑、檢視窗、對比、網址路由
-composer.js                        「畫我的圖」頁：文字、風格、主色、進階設定
-visits.js                          匿名統計人次與按鈕使用次數
-samples.js                         範本與示範圖的文字（來源）
-flow-layout.js                     步驟文字與 Mermaid flowchart 的解析、自動排版
-other-diagrams.js                  Mermaid 時序圖與狀態圖的解析、排版
-templates.js                       由配方產生 SVG、HTML 與 Prompt
-draw.js                            風格配方、從文字到成品的流程，網頁與指令共用
-share.js                           分享連結、投稿連結、SVG／PNG 匯出
-i18n.js  i18n/                     介面、風格與圖中文字的英文版，搜尋用詞與用途（search.json）
-catalog.json  profiles/*.json      風格資料（來源）
-community/*.json                   社群投稿的風格（來源）
-specimens/  thumbs/                標本與縮圖
-styles/  templates.html  templates/  en/   每套風格與每份範本的頁面、英文首頁（產生的檔案）
-skills/                            給 AI agent 的 skill（產生的檔案）
-LICENSES/                          改作來源的授權條款
-tools/draw.mjs                     出圖指令
-tools/build.mjs  tools/spec.mjs    產生 catalog.js、styles/、en/、profiles/*.md、llms.txt 等
-tools/template-pages.mjs           每份範本獨立頁的說明與變化版（來源）
-tools/thumbs.mjs                   重拍縮圖
-tests/  tests/browser/             單元測試與瀏覽器測試
+index.html  styles.css  app.js     gallery, viewer, comparison, addresses
+composer.js                        the "Make my diagram" page: text, style, main colour, advanced settings
+visits.js                          anonymous counts of visits and button presses
+samples.js                         text of the templates and the sample diagram (source)
+flow-layout.js                     reads plain steps and Mermaid flowcharts, lays them out
+other-diagrams.js                  reads Mermaid sequence and state diagrams, lays them out
+templates.js                       turns a recipe into SVG, HTML and prompts
+draw.js                            style recipes, and the way from text to picture that the site and the command share
+share.js                           share links, submission links, SVG and PNG export
+i18n.js  i18n/                     English for the interface, styles and diagrams; search words and uses (search.json)
+catalog.json  profiles/*.json      style data (source)
+community/*.json                   styles submitted by people (source)
+specimens/  thumbs/                sample diagrams and thumbnails
+styles/  templates.html  templates/  en/   pages for every style and template, and the English pages (generated)
+skills/                            the skill for AI agents (generated)
+LICENSES/                          licences of adapted work
+tools/draw.mjs                     the drawing command
+tools/build.mjs  tools/spec.mjs    write catalog.js, styles/, en/, profiles/*.md, llms.txt and more
+tools/template-pages.mjs           advice and second version on each template's page (source)
+tools/thumbs.mjs                   retakes the thumbnails
+tests/  tests/browser/             unit tests and browser tests
 ```
 
-改過來源檔後執行 `node tools/build.mjs`，並把產生的檔案一起提交。
+After changing a source file, run `node tools/build.mjs` and commit what it generates.
 
-## 來源與授權
+## Credits and licence
 
-這 13 套風格改作自 Cathryn Lavery 的 [diagram-design](https://github.com/cathrynlavery/diagram-design)，依 [MIT 授權](LICENSES/diagram-design-MIT.txt)使用（Copyright (c) 2025 Cathryn Lavery）：
+These 13 styles are adapted from [diagram-design](https://github.com/cathrynlavery/diagram-design) by Cathryn Lavery, used under the [MIT licence](LICENSES/diagram-design-MIT.txt) (Copyright (c) 2025 Cathryn Lavery):
 
-- 編輯部、工程藍圖、黑白印刷、石墨銅色，各有深淺兩套
-- 滿版點陣工作紙、手繪白板風、終端機
-- 動態流動演示、互動點擊展開
+- Default Editorial, Blueprint, Mono-Print and Graphite Copper, each in light and dark
+- Full-Bleed Dot-Grid Notebook, Hand-Drawn Whiteboard, CLI Terminal
+- Animated Flow, Interactive Click-to-Inspect
 
-取用的部分包括配色、版面，以及後兩套的動畫與互動程式。其他標本的頁面外框也參考了它的範本。
+What was adapted: the colours, the layout, and the animation and interaction code of the last two. The page frame of the other specimens also draws on its template.
 
-本專案以 [MIT](LICENSE) 授權釋出。
+This project is released under the [MIT licence](LICENSE).

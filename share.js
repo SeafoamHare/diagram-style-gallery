@@ -80,7 +80,8 @@
 
   // Built-in styles share their static page because link previews cannot read a #hash.
   function styleUrl(style) {
-    return style.page ? `${siteBase()}${style.page}` : `${siteBase()}#style/${style.id}`;
+    const page = (window.I18N && window.I18N.lang === "en" && style.en && style.en.page) || style.page;
+    return page ? `${siteBase()}${page}` : `${siteBase()}#style/${style.id}`;
   }
 
   // The preview link lets whoever reviews the style see it, drawn around `sample`, with one click.

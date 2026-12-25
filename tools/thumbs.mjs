@@ -8,7 +8,7 @@
      node tools/thumbs.mjs --templates           only the templates' link previews
 
    Writes thumbs/<id>-<diagram>.webp (gallery), thumbs/en/*.webp (English gallery) and, for the first
-   specimen of each style, a .png (link previews, which not every site can show as WebP).
+   specimen of each style, a .png and an English .jpg (link previews, which not every site can show as WebP).
    thumbs/<id>-everyday.webp is drawn by the engine; assets/og*.png are the home pages' link previews.
    thumbs/templates/<id>.png and thumbs/en/templates/<id>.png are the link previews of the templates.
    For a style in community/ it writes thumbs/<id>-everyday.png, the preview of links to its page. */
@@ -135,7 +135,9 @@ async function worker() {
       writeFileSync(join(ROOT, `thumbs/${name}.webp`), await shrink(canvas, png, "image/webp", 0.86));
     }
     await page.setContent(translateDiagram(readFileSync(file, "utf8")), { waitUntil: "load" });
-    writeFileSync(join(ROOT, `thumbs/en/${name}.webp`), await shrink(canvas, await capture(), "image/webp", 0.86));
+    const png = await capture();
+    if (preview) writeFileSync(join(ROOT, `thumbs/en/${name}.jpg`), await shrink(canvas, png, "image/jpeg", 0.86));
+    writeFileSync(join(ROOT, `thumbs/en/${name}.webp`), await shrink(canvas, png, "image/webp", 0.86));
   }
 }
 await Promise.all(Array.from({ length: 4 }, worker));
