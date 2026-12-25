@@ -1,0 +1,94 @@
+import { devices } from "playwright/test";
+import { boxes, expect, open, picture, source, test } from "./helpers.js";
+
+const asPhone = ({ defaultBrowserType, ...device }) => device; // Chromium stands in for every phone
+test.use({ ...asPhone(devices["iPhone 13"]), permissions: [] });
+
+const fitsWidth = (page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+const tooSmall = (page) => page.evaluate(() => [...document.querySelectorAll("button, a, select, input, summary.btn")]
+  .filter((e) => e.checkVisibility() && !e.closest(".footer-links, .footer-styles, .brand-title, label"))
+  .filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.height < 40; })
+  .map((e) => `${e.id || e.className}: ${e.textContent.trim().slice(0, 20)}`));
+
+test("everything is large enough for a finger and nothing runs off the side", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".card").first()).toBeVisible();
+  await expect(page.locator(".controls-wrap")).toHaveCSS("position", "static"); // filters scroll away
+  expect(await tooSmall(page)).toEqual([]);
+  expect(await fitsWidth(page)).toBe(true);
+  await page.tap("#btnModeComposer");
+  await expect(page.locator("#btnCompPng")).toBeInViewport({ ratio: 1 });
+  expect(await tooSmall(page)).toEqual([]);
+  expect(await fitsWidth(page)).toBe(true);
+  await page.goto("/styles/crt.html");
+  expect(await fitsWidth(page)).toBe(true);
+});
+
+test("Back closes the enlarged picture first, then the style", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".stage-link").first().tap();
+  const image = await page.locator("#inspectorStageWrap img").boundingBox();
+  expect(image.width).toBeGreaterThanOrEqual(380);
+  await page.tap(".stage-tap");
+  await expect(page.locator("#zoomBody svg")).toBeVisible();
+  await page.goBack();
+  await expect(page.locator("#zoomDialog")).toBeHidden();
+  await expect(page.locator("#inspectorModal.open")).toBeVisible();
+  await page.goBack();
+  await expect(page.locator("#inspectorModal.open")).toHaveCount(0);
+  await expect(page).toHaveURL("/");
+});
+
+test("the words in a diagram are readable, also after turning the phone", async ({ page }) => {
+  await page.goto("/#composer");
+  await source(page).fill("起床\n刷牙洗臉\n吃早餐\n出門上班");
+  await expect(picture(page)).toContainText("出門上班");
+  const size = await picture(page).locator("text").first().evaluate((t) => parseFloat(getComputedStyle(t).fontSize) * t.getScreenCTM().a);
+  expect(size).toBeGreaterThanOrEqual(11);
+  await page.tap("#btnZoom");
+  await page.tap("#btnZoomClose");
+  await expect(page).toHaveURL(/#composer$/);
+  await page.setViewportSize({ width: 750, height: 342 });
+  await expect(source(page)).toHaveValue(/刷牙洗臉/);
+  await expect(picture(page)).toContainText("出門上班");
+});
+
+test("a big diagram does not open on an empty corner", async ({ page }) => {
+  await page.goto("/#composer");
+  await source(page).fill(["flowchart LR", ...Array.from({ length: 40 }, (_, i) => `n${i >> 1}[服務 ${i >> 1}]-->n${i + 1}[服務 ${i + 1}]`)].join("\n"));
+  await expect(boxes(page)).toHaveCount(41);
+  await page.tap("#btnZoom");
+  await expect.poll(() => page.locator("#zoomBody [data-node]").evaluateAll((all) => all.some((n) => {
+    const r = n.getBoundingClientRect();
+    return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight;
+  }))).toBe(true);
+});
+
+test("the picture goes to the phone's share sheet", async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.canShare = () => true;
+    navigator.share = async ({ files }) => { window.sharedFile = [files[0].type, files[0].size]; };
+  });
+  await page.goto("/#composer");
+  await expect(page.locator("#btnCompPng")).toHaveText("傳送或儲存圖片");
+  await page.tap("#btnCompPng");
+  await expect.poll(() => page.evaluate(() => window.sharedFile)).toEqual(["image/png", expect.any(Number)]);
+  expect(await page.evaluate(() => window.sharedFile[1])).toBeGreaterThan(5000);
+});
+
+test("overlaying two styles fits the smallest phone", async ({ visitor }) => {
+  const page = await visitor({ ...asPhone(devices["iPhone SE"]), locale: "en-US" });
+  await open(page, "/#compare/braun,crt");
+  await page.tap("#btnCmpSplit");
+  await expect(page.locator("#splitHandle")).toBeVisible();
+  expect(await page.locator(".split-bar *").evaluateAll((all) => all.map((e) => e.getBoundingClientRect())
+    .filter((r) => r.width && (r.left < 0 || r.right > innerWidth)).length)).toBe(0);
+});
+
+test("a phone set to dark gets the dark page", async ({ visitor }) => {
+  const page = await visitor({ colorScheme: "dark" });
+  await page.goto("/#style/braun");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.tap("#btnCloseInspector");
+  await expect(page.locator("#btnModeGallery")).toBeHidden();
+});

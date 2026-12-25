@@ -38,6 +38,18 @@ node --test "tests/*.test.mjs"
 node tools/build.mjs --check
 ```
 
+改了畫面或操作，再跑瀏覽器測試（約半分鐘，第一次要先安裝，需要 Python 3）：
+
+```bash
+npm install --no-save playwright@1.63.0 && npx playwright install chromium
+```
+
+```bash
+npx playwright test -c tests/browser
+```
+
+測試在 `tests/browser/`，按使用情境分檔。GitHub 會在每個 PR 自動跑全部檢查。
+
 改了 `specimens/` 之後，用 `node tools/thumbs.mjs <代號>` 重拍縮圖（需要 Playwright，說明在檔案開頭）。
 
 ---
@@ -63,4 +75,5 @@ Maintainers: save the JSON from the issue as `community/<id>.json`, add `"author
 - The page and `tools/draw.mjs` share `draw.js`, `flow-layout.js` and `templates.js`, so these must not touch the DOM.
 - `LINK_KEYS` in `share.js` is append-only. Reordering it breaks links people have already shared.
 - Before you send a PR, run `node --test "tests/*.test.mjs"` and `node tools/build.mjs --check`.
+- If you changed the page, also run the browser tests (half a minute, needs Python 3): `npm install --no-save playwright@1.63.0 && npx playwright install chromium` once, then `npx playwright test -c tests/browser`. GitHub runs everything on each PR.
 - After changing `specimens/`, retake thumbnails with `node tools/thumbs.mjs <id>` (needs Playwright; see the top of the file).

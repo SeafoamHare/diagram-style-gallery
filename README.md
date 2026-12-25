@@ -121,7 +121,7 @@ styles/                            每套風格的靜態頁（產生的檔案）
 tools/draw.mjs                     出圖指令
 tools/build.mjs  tools/spec.mjs    產生 catalog.js、styles/、profiles/*.md、llms.txt、sitemap.xml
 tools/thumbs.mjs                   重拍縮圖
-tests/                             單元測試
+tests/  tests/browser/             單元測試與瀏覽器測試
 ```
 
 改過來源檔後執行 `node tools/build.mjs`，並把產生的檔案一起提交。
