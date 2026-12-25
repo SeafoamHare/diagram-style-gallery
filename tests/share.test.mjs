@@ -90,3 +90,26 @@ test("title, bar and frame are part of the picture itself", () => {
   assert.equal(E.renderDiagramSVG("mine", older, "t", { plan: globalThis.FlowLayout.layout(graph), title: "" }), draw({ frame: "none" }, ""));
   assert.ok(frame);
 });
+
+test("a hand-written link is read even when its encoding is slightly wrong", () => {
+  const text = "flowchart TD\n  A[Order arrives] --> B{In stock?}\n  B -->|yes| C[付款]";
+  const code = encodeURIComponent;
+  for (const written of [
+    code(text),
+    code(text.replace(/\n/g, "\\n")),
+    code(text).replace(/%20/g, "+"),
+    code(code(text)),
+    code(text.replace(/>/g, "&gt;")),
+  ]) assert.deepEqual(S.decodeDraw(`#draw/crt/${written}`), { styleId: "crt", source: text }, written.slice(0, 60));
+  assert.equal(S.decodeDraw("#draw/crt/付 50% 訂金 -> 出貨%0A出貨 -> C++ 課").source, "付 50% 訂金 -> 出貨\n出貨 -> C++ 課");
+  assert.equal(S.decodeDraw(`#draw/crt/${code("申請退貨 -> 退款").slice(0, -4)}`).source, "申請退貨 -> 退");
+  assert.deepEqual(S.decodeDraw(`#draw/${code("甲 -> 乙\n乙 -> 丙")}`), { styleId: "", source: "甲 -> 乙\n乙 -> 丙" });
+  assert.deepEqual(S.decodeDraw("#draw/"), { styleId: "", source: "" });
+});
+
+test("a style that was remembered roughly is still found", async () => {
+  await import("../catalog.js");
+  for (const [asked, id] of [["Blueprint", "blueprint"], ["blue-print", "blueprint"], ["ukiyo-e", "ukiyoe"], ["CRT", "crt"], ["japanese", "ukiyoe"], ["no-such-style", ""], ["", ""]]) {
+    assert.equal(S.findStyleId(asked), id, asked);
+  }
+});

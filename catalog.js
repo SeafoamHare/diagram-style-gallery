@@ -83,6 +83,88 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "label": "列印"
   }
  ],
+ "moods": {
+  "可愛 活潑 年輕 有趣 cute playful fun kawaii": [
+   "sketchy",
+   "risograph",
+   "matcha",
+   "bauhaus"
+  ],
+  "商務 專業 正式 公司 企業 business professional corporate formal": [
+   "blueprint",
+   "graphite",
+   "braun",
+   "swiss",
+   "default",
+   "mono-print",
+   "concrete-frosted"
+  ],
+  "簡單 乾淨 簡潔 minimal simple clean plain": [
+   "blueprint",
+   "default",
+   "mono-print",
+   "braun",
+   "swiss",
+   "graphite",
+   "concrete",
+   "concrete-frosted"
+  ],
+  "日式 日本 和風 日系 無印 japanese japan zen muji": [
+   "ukiyoe",
+   "concrete-wood",
+   "matcha",
+   "concrete-frosted",
+   "concrete-cedar"
+  ],
+  "霓虹 科技 科幻 駭客 賽博龐克 neon tech cyberpunk sci-fi hacker futuristic": [
+   "crt",
+   "terminal",
+   "indigo-amber",
+   "blueprint-dark",
+   "concrete-shadow"
+  ],
+  "粉彩 柔和 溫柔 溫暖 pastel soft gentle cozy": [
+   "matcha",
+   "risograph",
+   "ukiyoe",
+   "default",
+   "concrete-wood",
+   "concrete-bronze"
+  ],
+  "復古 懷舊 經典 vintage retro classic nostalgic": [
+   "crt",
+   "apollo",
+   "risograph",
+   "constructivism",
+   "ukiyoe",
+   "bauhaus",
+   "mondrian"
+  ],
+  "手寫 塗鴉 草稿 白板 doodle handdrawn hand-drawn sketch whiteboard draft": [
+   "sketchy",
+   "full-dotted"
+  ],
+  "彩色 鮮豔 繽紛 大膽 colorful colourful vivid bright bold": [
+   "mondrian",
+   "bauhaus",
+   "constructivism",
+   "risograph"
+  ],
+  "灰階 單色 grayscale greyscale monochrome black and white": [
+   "mono-print",
+   "mono-print-dark",
+   "concrete"
+  ],
+  "高級 質感 奢華 建築 elegant luxury premium architecture": [
+   "concrete-atelier",
+   "concrete-shadow",
+   "concrete-fluted",
+   "concrete-bronze",
+   "concrete-clear",
+   "indigo-amber",
+   "graphite-dark"
+  ]
+ },
  "styles": [
   {
    "id": "concrete-fluted",

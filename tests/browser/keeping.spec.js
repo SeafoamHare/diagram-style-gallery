@@ -23,6 +23,8 @@ test("a link shows exactly what the sender saw", async ({ page, visitor }) => {
   await page.click("#btnMineFlip");
   await expect.poll(() => runsDown(page)).toBe(true);
   await boxes(page).last().click();
+  await page.click("#btnBoxFocus");
+  await page.keyboard.press("Escape");
   await expect.poll(() => stored(page, MINE)).toContain('"focus":"丙"');
   await page.click('#mainColor [data-main="#b3261e"]');
   const sent = await markup(page);
@@ -101,9 +103,36 @@ test("a link written by hand or by an AI opens the finished picture", async ({ p
   await open(page, "/#draw/no-such-style/A%20-%3E%20B"); // still useful with a style name that was made up
   await expect(boxes(page)).toHaveCount(2);
   await expect(page.locator("#toast")).toContainText("找不到");
-  await open(page, "/#draw/crt/100%");
-  await expect(page.locator("#toast")).toContainText("無法讀取");
+  await open(page, "/#draw/ukiyo-e/折扣 50% -> 結帳"); // not encoded at all, and a style that is only nearly right
+  await expect(picture(page)).toContainText("折扣 50%");
+  await expect(styleInUse(page)).toHaveAttribute("data-pick", "ukiyoe");
+  await open(page, "/#draw/crt/");
+  await expect(page.locator("#toast")).toContainText("沒有圖的文字");
   await expect(page).toHaveURL(/#composer$/);
+});
+
+test("a link that cannot be drawn says why, and gives the assistant its mistake back", async ({ page }) => {
+  await page.goto("/#composer");
+  await source(page).fill("我的 -> 圖");
+  await expect(picture(page)).toContainText("我的");
+  await open(page, `/#draw/crt/${encodeURIComponent("flowchart TD\n  A[開始 --> B")}`);
+  await expect(page.locator("#mineStatus")).toContainText("第 2 行");
+  await expect(picture(page)).toHaveCount(0); // and never someone else's picture
+  const said = await copiedBy(page, () => page.click("#btnMineAsk"));
+  expect(said).toContain("A[開始 --> B");
+  expect(said).toContain("#draw/crt/");
+});
+
+test("a shared picture in another style is still there after a reload", async ({ page, visitor }) => {
+  const sender = await visitor();
+  await sender.goto("/#composer/mine/crt");
+  await source(sender).fill("甲 -> 乙");
+  await expect(boxes(sender)).toHaveCount(2);
+  await page.goto(await linkFrom(sender));
+  await page.click('[data-pick="mondrian"]');
+  await page.reload();
+  await expect(source(page)).toHaveValue("甲 -> 乙");
+  await expect(styleInUse(page)).toHaveAttribute("data-pick", "mondrian");
 });
 
 test("a broken link says so", async ({ page }) => {
@@ -121,6 +150,7 @@ test("two tabs never overwrite each other with something older", async ({ page, 
   await source(page).fill("A -> B\nB -> 新的一行");
   await expect(source(other)).toHaveValue(/新的一行/);
   await boxes(other).last().click();
+  await other.click("#btnBoxFocus");
   await expect.poll(() => stored(other, MINE)).toContain('"focus"');
   expect(await stored(page, MINE)).toContain("新的一行");
 

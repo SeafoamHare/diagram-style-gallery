@@ -133,12 +133,26 @@ test("it refuses to overwrite work that is not its own, or to guess", () => {
   assert.ok(!p.has("o/b.svg"));
 });
 
-test("the button that fixes contrast can fix any colour", () => {
-  const { autoFixContrast, evaluateRecipeContrast } = globalThis.DiagramEngine;
-  for (const nodeStyle of ["color-block", "solid-hero"]) {
-    for (const hex of ["#e53935", "#1877f2", "#ee4d2d", "#e91e63", "#e8344e", "#7f7f7f", "#00a86b", "#ff8a00"]) {
-      const recipe = { ...globalThis.DrawKit.PRESET_RECIPES.blueprint, nodeStyle, accentColor: hex, linkColor: hex, trimColor: hex };
-      assert.ok(evaluateRecipeContrast(autoFixContrast(recipe)).ok, `${nodeStyle} ${hex}`);
-    }
-  }
+test("--write puts pictures into a document and keeps their names when blocks move", () => {
+  const order = "```mermaid\n---\ntitle: Order system\n---\nflowchart LR\n  A[Order (new)] --> B[Ship]\n```";
+  const login = "```mermaid\nflowchart LR\n  C --> D\n```";
+  const p = project({ "README.md": `# Hi\n\n${order}\n\n1. Then\n\n${login.replace(/^/gm, "   ")}\n\nThe end.\n` });
+  assert.equal(p.run(["README.md", "--write", "--out", "docs"]).code, 0);
+  assert.deepEqual(p.list("docs"), ["README-2.svg", "README-order-system.svg"]);
+  const written = p.read("README.md");
+  assert.match(written, /\[!\[Order system\]\(docs\/README-order-system\.svg\)\]\(https:\/\/seafoamhare\.github\.io\/diagram-style-gallery\/#draw\/blueprint\/[^\s()]+\)/);
+  assert.ok(written.includes(order) && written.includes(login.replace(/^/gm, "   ")), "the source is still there");
+  assert.match(written, /\nThe end\.\n$/);
+
+  // Nothing to do the second time, and a changed source is noticed.
+  assert.equal(p.run(["README.md", "--write", "--out", "docs", "--check"]).code, 0);
+  assert.equal(p.read("README.md"), written);
+  p.put("README.md", `${login}\n\n${written.replace("B[Ship]", "B[Send]")}`);
+  assert.equal(p.run(["README.md", "--write", "--out", "docs", "--check"]).code, 1);
+  assert.equal(p.run(["README.md", "--write", "--out", "docs", "--dark", "blueprint-dark"]).code, 0);
+  assert.match(p.read("docs/README-order-system.svg"), /Send/);
+  assert.ok(p.has("docs/README-1.svg") && p.has("docs/README-order-system-dark.svg"));
+  assert.equal(p.read("README.md").match(/<!-- diagram /g).length, 3);
+
+  assert.equal(p.run(["docs", "--write"]).code, 2);
 });

@@ -125,6 +125,7 @@
                 <button id="btnCompSvg">Download SVG</button>
                 <button id="btnCompHtml">Download HTML</button>
                 <button id="btnCompCopyPrompt">Copy for AI</button>
+                <button id="btnCompTheme" title="For places that only show Mermaid's own drawing, such as GitHub and Notion">Copy as Mermaid theme</button>
                 <button id="btnCompSave">Save as my style</button>
                 <button id="btnCompSaveNew" hidden>Save as a new style</button>
                 <button id="btnCompSubmit">Submit to the gallery</button>
@@ -133,8 +134,17 @@
           </div>
         </div>
         <div class="composer-stage" id="composerStage"></div>
+        <form class="box-edit" id="boxEdit" role="dialog" aria-label="Change this box" autocomplete="off" hidden>
+          <input type="text" id="boxName" maxlength="120" aria-label="Words in the box" enterkeyhint="done" />
+          <div class="box-edit-actions">
+            <button type="button" class="btn btn-sm" id="btnBoxFocus" aria-pressed="false">Highlight</button>
+            <button type="button" class="btn btn-sm" id="btnBoxNext">+ Next step</button>
+            <button class="btn btn-sm btn-accent">Done</button>
+          </div>
+          <p class="box-edit-note" id="boxNote" role="status"></p>
+        </form>
         <div class="preview-foot">
-          <span id="previewHint">Click a box to highlight it.</span>
+          <span id="previewHint">Click a box to rename it, highlight it or add a step.</span>
           <button class="wcag-pill warn" id="wcagBadge" hidden></button>
         </div>
         <div class="star-ask" role="status">
@@ -288,6 +298,7 @@
   <script src="../catalog.js"></script>
   <script src="../flow-layout.js"></script>
   <script src="../other-diagrams.js"></script>
+  <script src="../text-edit.js"></script>
   <script src="../samples.js"></script>
   <script src="../templates.js"></script>
   <script src="../draw.js"></script>

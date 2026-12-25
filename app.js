@@ -79,12 +79,12 @@
 
   /* ---- Toast, Clipboard, Sharing ---- */
   let toastTimer = null;
-  function showToast(msg) {
+  function showToast(msg, ms = 2400) {
     const el = byId("toast");
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    toastTimer = setTimeout(() => el.classList.remove("show"), ms);
   }
 
   function copyText(text, label) {
@@ -174,6 +174,7 @@
 
   function startSample(id) {
     if (!Composer.useSample(id)) return false;
+    Composer.pictureFirst(true);
     if (state.viewMode === "composer") syncUrl("replace");
     else goTo("composer");
     return true;
@@ -188,6 +189,8 @@
     if (state.compareOpen) return `#compare/${state.compareIds.join(",")}/${state.compareDiagram}`;
     if (state.viewMode !== "composer") return "";
     if (Composer.isBorrowed() && Share.IS_SHARED.test(location.hash)) return location.hash; // until the visitor changes something
+    const template = Composer.openTemplate();
+    if (template) return `#template/${template}`;
     const diagram = Composer.diagram(); // kept in the address so a reload shows the same diagram
     return diagram === "mine" ? "#composer" : `#composer/${diagram}`;
   }
@@ -227,6 +230,7 @@
     }
     if (state.inspectorId) hideInspector();
     if (state.compareOpen) hideCompare();
+    if (["r", "draw", "template"].includes(head)) Composer.pictureFirst(true);
 
     if (head === "r") {
       setViewMode("composer");
@@ -238,12 +242,16 @@
     }
     if (head === "draw") {
       setViewMode("composer");
-      const linked = Share.decodeDraw(location.hash);
-      const known = linked && Composer.preset(linked.styleId);
-      if (linked && linked.source.trim()) Composer.openShared({ ...(known || Composer.preset(window.DrawKit.DEFAULT_STYLE)), diagram: "mine", mine: { source: linked.source } });
-      else syncUrl("replace");
-      if (!linked) showToast(t("連結中的文字無法讀取"));
-      else if (!known) showToast(t("找不到連結中的風格"));
+      const { styleId, source } = Share.decodeDraw(location.hash);
+      const known = Share.findStyleId(styleId);
+      if (source.trim()) Composer.openShared({ ...Composer.preset(known || window.DrawKit.DEFAULT_STYLE), diagram: "mine", mine: { source } });
+      else {
+        if (known) Composer.pickStyle(known);
+        Composer.setDiagram("mine");
+        syncUrl("replace");
+      }
+      if (!source.trim()) showToast(t("連結裡沒有圖的文字，請對方重新傳一次完整的連結"), 6000);
+      else if (styleId && !known) showToast(t("找不到連結中的風格"));
       return;
     }
     if (head === "composer") {
@@ -297,6 +305,7 @@
   }
 
   function startMine() {
+    Composer.pictureFirst(false);
     Composer.setDiagram("mine");
     goTo("composer");
     if (!isNarrow()) byId("mineSource").focus({ preventScroll: true }); // on a phone the keyboard would hide the page

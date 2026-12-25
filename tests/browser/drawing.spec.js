@@ -264,19 +264,62 @@ test.describe("style, colour and highlight", () => {
     }
   });
 
-  test("a box is highlighted by mouse or keyboard", async ({ page }) => {
+  test("a box is renamed, highlighted and followed by another one on the picture itself", async ({ page }) => {
     await page.goto("/#composer");
     await source(page).fill("一 -> 二\n二 -> 三");
     await expect(boxes(page)).toHaveCount(3);
     const plain = await markup(page);
     await boxes(page).last().click();
+    await page.click("#btnBoxFocus");
     await expect.poll(() => markup(page)).not.toBe(plain);
     await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":"三"');
-    await page.focus('#composerStage [data-node][tabindex="0"]');
-    await page.keyboard.press("ArrowLeft");
+    await page.fill("#boxName", "收尾");
+    await page.click("#btnBoxNext");
+    await expect(page.locator("#boxName")).toBeFocused();
+    await page.keyboard.type("開香檳");
     await page.keyboard.press("Enter");
-    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":"二"');
+    await expect(page.locator("#boxEdit")).toBeHidden();
+    await expect(source(page)).toHaveValue("一 -> 二\n二 -> 收尾\n收尾 -> 開香檳");
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":"收尾"');
+  });
+
+  test("a box is changed with the keyboard alone, and Escape takes it back", async ({ page }) => {
+    await page.goto("/#composer");
+    await source(page).fill("一 -> 二\n二 -> 三");
+    await expect(boxes(page)).toHaveCount(3);
+    await page.focus('#composerStage [data-node][tabindex="0"]');
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#boxName")).toBeFocused();
+    await page.keyboard.type("兩");
+    await expect(picture(page)).toContainText("兩");
+    await page.keyboard.press("Escape");
+    await expect(source(page)).toHaveValue("一 -> 二\n二 -> 三");
     await expect(page.locator('#composerStage [data-node="二"]')).toBeFocused();
+    await page.keyboard.press("Enter");
+    await page.keyboard.type("兩");
+    await page.keyboard.press("Enter");
+    await expect(source(page)).toHaveValue("一 -> 兩\n兩 -> 三");
+    await expect(page.locator('#composerStage [data-node="兩"]')).toBeFocused();
+  });
+
+  test("the example can be changed on the picture too", async ({ page }) => {
+    await page.goto("/#composer");
+    await boxes(page).first().click();
+    await page.fill("#boxName", "學生報名");
+    await page.keyboard.press("Enter");
+    await expect(source(page)).toHaveValue(/^學生報名 -> 有庫存？/);
+    await page.reload();
+    await expect(source(page)).toHaveValue(/^學生報名/);
+  });
+
+  test("a step written under two names is pointed out and mended with one click", async ({ page }) => {
+    await page.goto("/#composer");
+    await source(page).fill("員工填單 -> 經理簽核\n總經理簽核 -> 存檔");
+    await expect(page.locator("#mineStatus")).toContainText("是不是「經理簽核」");
+    await page.locator("#mineStatus").getByRole("button").click();
+    await expect(source(page)).toHaveValue("員工填單 -> 經理簽核\n經理簽核 -> 存檔");
+    await expect(boxes(page)).toHaveCount(3);
   });
 
   test("undo and redo keep the keyboard focus", async ({ page }) => {

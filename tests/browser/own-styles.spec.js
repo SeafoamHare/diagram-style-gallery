@@ -77,7 +77,12 @@ test("a template does not cover up the visitor's own diagram", async ({ page }) 
   await source(page).fill("一 -> 二");
   await page.selectOption("#mineSample", "order-system");
   await expect(source(page)).toHaveValue(/PostgreSQL/);
+  await expect(page).toHaveURL(/#template\/order-system$/); // reloading or copying the address shows the same
+  await page.click('[data-pick="mondrian"]');
   await page.reload();
+  await expect(source(page)).toHaveValue(/PostgreSQL/);
+  await expect(styleInUse(page)).toHaveAttribute("data-pick", "mondrian");
+  await open(page, "/#composer");
   await expect(source(page)).toHaveValue("一 -> 二");
   await expect(page.locator("#btnMineRestore")).toBeHidden();
 });

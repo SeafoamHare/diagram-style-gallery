@@ -314,6 +314,20 @@
     return `dsg-${h.toString(36)}`;
   }
 
+  /* The colours of a style as a Mermaid theme, for places that only show Mermaid's own drawing (GitHub, Notion,
+     Obsidian). Frames, materials and layout cannot come along. */
+  function mermaidTheme(recipe) {
+    const r = recipe;
+    const themeVariables = {
+      background: r.wallColor, primaryColor: r.nodeSurface, primaryTextColor: r.inkColor, primaryBorderColor: r.inkColor,
+      secondaryColor: r.nodeHeroFill, tertiaryColor: r.nodeSecondary, lineColor: r.linkColor, textColor: r.inkColor,
+      edgeLabelBackground: r.wallColor, clusterBkg: r.nodeSecondary, clusterBorder: r.trimColor, titleColor: r.inkColor,
+      actorBkg: r.nodeSurface, actorBorder: r.inkColor, actorTextColor: r.inkColor, signalColor: r.linkColor, signalTextColor: r.inkColor,
+      noteBkgColor: r.nodeHeroFill, noteTextColor: r.inkColor, noteBorderColor: r.accentColor, activationBkgColor: r.nodeSecondary, activationBorderColor: r.accentColor,
+    };
+    return `%%{init: ${JSON.stringify({ theme: "base", themeVariables })}}%%`;
+  }
+
   // An SVG that stands on its own: a real size, and none of the marks the page uses for clicking.
   // A comment, which no viewer shows, tells whoever opens the file later where it was made.
   function standaloneSVG(markup) {
@@ -354,6 +368,6 @@
 
   globalThis.DrawKit = {
     DEFAULT_STYLE, NOT_FOR_PICTURES, PRESET_RECIPES, PARSE_ERRORS,
-    recipeOf, styleById, withMainColor, planOf, idPrefix, standaloneSVG, agentShortcut, SITE, COMMAND,
+    recipeOf, styleById, withMainColor, planOf, idPrefix, standaloneSVG, mermaidTheme, agentShortcut, SITE, COMMAND,
   };
 })();

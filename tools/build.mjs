@@ -141,6 +141,7 @@ const forBrowser = {
   diagramLabels: catalog.diagramLabels,
   sources: catalog.sources,
   uses: search.uses.map(({ id, label }) => ({ id, label })),
+  moods: search.words, // the styles for each group of words, best first
   // Styles the engine can draw in are shown with the everyday diagram first.
   styles: styles.map(({ specimen, spec, source, ...s }) => ({
     ...s,

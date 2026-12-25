@@ -28,7 +28,7 @@ test("a template can be changed at once and never costs the visitor their own te
   await expect(picture(page)).toContainText("我的第二步");
   await page.click("#btnModeGallery");
   await page.click('[data-sample="returns"]');
-  await expect(page).toHaveURL(/#composer$/);
+  await expect(page).toHaveURL(/#template\/returns$/);
   await expect(source(page)).toHaveValue(/客人提出退貨/);
   await expect(boxes(page)).toHaveCount(7);
   await page.selectOption("#mineSample", "login"); // the list in the drawing view, a sequence diagram
@@ -51,7 +51,7 @@ test("the English home page is English before any script runs, and all of it wor
   await page.goto("/en/#template/returns");
   await expect(picture(page)).toContainText("Full refund");
   await page.click("#btnLang");
-  await expect(page).toHaveURL(`${baseURL}#composer`);
+  await expect(page).toHaveURL(`${baseURL}#template/returns`);
   await expect(page.locator("#btnCompPng")).toHaveText("下載 PNG");
 });
 

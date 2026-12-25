@@ -45,9 +45,41 @@
   /* ---- Links anyone can write by hand: #draw/<style id>/<percent-encoded text> ---- */
   const IS_SHARED = /^#(?:r|draw)\//;
   const drawUrl = (styleId, source) => `${siteBase()}#draw/${styleId}/${encodeURIComponent(source)}`;
+  /* Assistants get the encoding slightly wrong all the time: a bare %, + for a space, everything encoded
+     twice, \\n or &gt; as they stood in their answer, or a link cut off in the middle. All of that can be read. */
+  const decodeRuns = (text) => text.replace(/(?:%[\da-f]{2})+/gi, (run) => // a character cut in half is left out
+    new TextDecoder().decode(Uint8Array.from(run.match(/[\da-f]{2}/gi), (byte) => parseInt(byte, 16))).replace(/\ufffd/g, ""));
+  function readDrawText(text) {
+    let s;
+    try { s = decodeURIComponent(text); } catch { s = decodeRuns(text.replace(/%[\da-f]?$/i, "")); }
+    if (!/\s/.test(s) && /%(?:20|0a|3e|e[3-9]%)/i.test(s)) s = decodeRuns(s);
+    if (!/ /.test(s) && /\+[-=.]*>|>\+|(?:^|\n)(?:flowchart|graph|title:)\+/.test(s)) s = s.replace(/\+/g, " ");
+    if (!/\n/.test(s)) s = s.replace(/\\n/g, "\n");
+    return s.replace(/&(gt|lt|amp|quot);/g, (m, name) => ({ gt: ">", lt: "<", amp: "&", quot: '"' })[name]).slice(0, MAX_SOURCE);
+  }
+  // A link without a style has its text right after #draw/.
   function decodeDraw(hash) {
-    const [, styleId, text = ""] = hash.match(/^#draw\/([^/]*)\/?([\s\S]*)$/) || [];
-    try { return { styleId, source: decodeURIComponent(text).slice(0, MAX_SOURCE) }; } catch { return null; }
+    const [, first, text] = hash.match(/^#draw\/([^/]*)(?:\/([\s\S]*))?$/) || [, ""];
+    const styleId = readDrawText(first).trim();
+    if (/\n|[-=]>|→/.test(styleId)) return { styleId: "", source: readDrawText(hash.slice(6)) };
+    return { styleId, source: readDrawText(text || "") };
+  }
+
+  // A style by its id, or by what someone remembered of it: "Blueprint", "blue-print", "ukiyo-e", "japanese".
+  function findStyleId(asked) {
+    const { styles, community = [], moods = {} } = window.DIAGRAM_GALLERY_CATALOG;
+    const all = [...styles.filter((s) => !Draw.NOT_FOR_PICTURES.includes(s.id)), ...community];
+    const bare = (text) => text.toLowerCase().replace(/[\s_-]+/g, "");
+    const wanted = bare(asked);
+    if (!wanted) return "";
+    const words = asked.toLowerCase().split(/[\s_-]+/).filter(Boolean);
+    const hay = (s) => [s.id, s.name, s.enName || "", s.searchWords || "", ...(s.tags || [])].join(" ").toLowerCase();
+    const mood = Object.entries(moods).find(([names]) => names.split(" ").some((name) => words.includes(name)));
+    const found = all.find((s) => bare(s.id) === wanted)
+      || all.find((s) => bare(s.id).includes(wanted) || wanted.includes(bare(s.id)))
+      || (mood && all.find((s) => s.id === mood[1][0]))
+      || all.find((s) => words.every((w) => hay(s).includes(w)));
+    return found ? found.id : "";
   }
 
   // Links come from strangers: every field is validated, and null means "do not use any of it".
@@ -229,7 +261,7 @@
 
   window.ShareKit = {
     SITE, REPO, GITHUB_HANDLE, MAX_SOURCE, LINK_KEYS, IS_SHARED,
-    encodeRecipe, decodeRecipe, drawUrl, decodeDraw, asset, siteBase, styleUrl, submissionUrl,
+    encodeRecipe, decodeRecipe, drawUrl, decodeDraw, findStyleId, asset, siteBase, styleUrl, submissionUrl,
     download, pngBlob, saveBlob, fetchSpecimen, specimenSVG,
   };
 })();

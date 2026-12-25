@@ -125,6 +125,7 @@
                 <button id="btnCompSvg">下載 SVG</button>
                 <button id="btnCompHtml">下載 HTML</button>
                 <button id="btnCompCopyPrompt">複製給 AI</button>
+                <button id="btnCompTheme" title="給只能顯示 Mermaid 原本樣子的地方，例如 GitHub 和 Notion">複製成 Mermaid 主題</button>
                 <button id="btnCompSave">存成我的風格</button>
                 <button id="btnCompSaveNew" hidden>另存成新的風格</button>
                 <button id="btnCompSubmit">投稿到圖鑑</button>
@@ -133,8 +134,17 @@
           </div>
         </div>
         <div class="composer-stage" id="composerStage"></div>
+        <form class="box-edit" id="boxEdit" role="dialog" aria-label="改這個方塊" autocomplete="off" hidden>
+          <input type="text" id="boxName" maxlength="120" aria-label="方塊上的字" enterkeyhint="done" />
+          <div class="box-edit-actions">
+            <button type="button" class="btn btn-sm" id="btnBoxFocus" aria-pressed="false">標成重點</button>
+            <button type="button" class="btn btn-sm" id="btnBoxNext">＋ 下一步</button>
+            <button class="btn btn-sm btn-accent">完成</button>
+          </div>
+          <p class="box-edit-note" id="boxNote" role="status"></p>
+        </form>
         <div class="preview-foot">
-          <span id="previewHint">點圖中的方塊，可以標成重點。</span>
+          <span id="previewHint">點圖中的方塊，可以直接改字、標重點、加下一步。</span>
           <button class="wcag-pill warn" id="wcagBadge" hidden></button>
         </div>
         <div class="star-ask" role="status">
@@ -288,6 +298,7 @@
   <script src="catalog.js"></script>
   <script src="flow-layout.js"></script>
   <script src="other-diagrams.js"></script>
+  <script src="text-edit.js"></script>
   <script src="samples.js"></script>
   <script src="templates.js"></script>
   <script src="draw.js"></script>
