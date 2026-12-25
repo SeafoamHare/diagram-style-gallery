@@ -453,6 +453,7 @@
   /* ---- What an AI assistant needs to know to get a picture without placing boxes by hand ----
      Used by the prompts the site copies, by every style spec, llms.txt and the skill. */
   const SITE = "https://seafoamhare.github.io/diagram-style-gallery/";
+  const REPO = "https://github.com/SeafoamHare/diagram-style-gallery";
   const COMMAND = "npx --yes github:SeafoamHare/diagram-style-gallery";
   function agentShortcut(styleId, lang) {
     return lang === "en" ? [
@@ -470,6 +471,6 @@
 
   globalThis.DrawKit = {
     DEFAULT_STYLE, NOT_FOR_PICTURES, PAPERS, PRESET_RECIPES, PARSE_ERRORS,
-    recipeOf, styleById, withMainColor, planOf, idPrefix, standaloneSVG, mermaidTheme, agentShortcut, SITE, COMMAND,
+    recipeOf, styleById, withMainColor, planOf, idPrefix, standaloneSVG, mermaidTheme, agentShortcut, SITE, REPO, COMMAND,
   };
 })();

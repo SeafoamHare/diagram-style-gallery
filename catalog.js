@@ -2977,6 +2977,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "category": "color",
    "mode": "light",
    "featured": true,
+   "added": "2026-12-25",
    "tags": [
     "彩色",
     "活潑",
@@ -3053,6 +3054,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "category": "color",
    "mode": "light",
    "featured": true,
+   "added": "2026-12-25",
    "tags": [
     "彩色",
     "東方",
@@ -3130,6 +3132,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "category": "color",
    "mode": "dark",
    "featured": true,
+   "added": "2026-12-25",
    "tags": [
     "彩色",
     "深色",
@@ -3207,6 +3210,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "category": "color",
    "mode": "light",
    "featured": true,
+   "added": "2026-12-25",
    "tags": [
     "彩色",
     "印刷",
@@ -3285,6 +3289,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "category": "color",
    "mode": "light",
    "featured": false,
+   "added": "2026-12-25",
    "tags": [
     "彩色",
     "可愛",
@@ -3362,6 +3367,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "category": "color",
    "mode": "dark",
    "featured": false,
+   "added": "2026-12-25",
    "tags": [
     "彩色",
     "深色",
@@ -3434,6 +3440,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "category": "color",
    "mode": "light",
    "featured": false,
+   "added": "2026-12-25",
    "tags": [
     "彩色",
     "復古",
@@ -3510,6 +3517,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "category": "color",
    "mode": "light",
    "featured": false,
+   "added": "2026-12-25",
    "tags": [
     "彩色",
     "台灣",
@@ -3587,6 +3595,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "category": "color",
    "mode": "dark",
    "featured": false,
+   "added": "2026-12-25",
    "tags": [
     "彩色",
     "海報",
@@ -3658,6 +3667,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "category": "color",
    "mode": "dark",
    "featured": false,
+   "added": "2026-12-25",
    "tags": [
     "彩色",
     "深色",

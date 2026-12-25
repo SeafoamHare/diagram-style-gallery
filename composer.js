@@ -361,8 +361,7 @@
       };
       list.innerHTML = option("", t(kept.length ? "我的舊圖與範本…" : "從範本開始…"))
         + (kept.length ? `<optgroup label="${t("我的舊圖")}">${kept.map((m, i) => option(`kept:${i}`, nameOf(m))).reverse().join("")}${option("forget", t("（刪除全部舊圖）"))}</optgroup>` : "")
-        + `<optgroup label="${t("範本")}">${window.FLOW_SAMPLES.filter((x) => !x.kind).map(sample).join("")}</optgroup>`
-        + `<optgroup label="Mermaid">${window.FLOW_SAMPLES.filter((x) => x.kind).map(sample).join("")}</optgroup>`;
+        + window.FLOW_GROUPS.map(([group, zh, en]) => `<optgroup label="${window.I18N.lang === "en" ? en : zh}">${window.FLOW_SAMPLES.filter((x) => x.group === group).map(sample).join("")}</optgroup>`).join("");
     }
     list.value = "";
   }

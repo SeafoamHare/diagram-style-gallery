@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PR 審查流程圖：用 Mermaid 寫，可放進 CONTRIBUTING</title>
+  <meta name="description" content="從發 PR 到部署，檢查沒過和要改的時候都回到同一格。文字就是 Mermaid，可以直接放進 repo。" />
+  <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/templates/pull-request.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/templates/pull-request.html" />
+  <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/templates/pull-request.html" />
+  <link rel="alternate" hreflang="x-default" href="https://seafoamhare.github.io/diagram-style-gallery/en/templates/pull-request.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Diagram Style Gallery" />
+  <meta property="og:title" content="PR 審查流程圖：用 Mermaid 寫，可放進 CONTRIBUTING" />
+  <meta property="og:description" content="從發 PR 到部署，檢查沒過和要改的時候都回到同一格。文字就是 Mermaid，可以直接放進 repo。" />
+  <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/templates/pull-request.html" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/templates/pull-request.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="../assets/style-page.css" />
+  <script src="../visits.js" defer></script>
+  <script src="../assets/page.js" defer></script>
+</head>
+<body class="templates template">
+  <header>
+    <a href="../templates.html">← 流程圖範本</a>
+    <h1>PR 審查流程圖</h1>
+    <p>從發 PR 到部署，檢查沒過和要改的時候都回到同一格。文字就是 Mermaid，可以直接放進 repo。</p>
+  </header>
+  <main>
+    <div>
+      <div class="picture" style="background:#1a0b2e"><svg width="1250" height="355" viewBox="0 0 1250 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dsg-rem3tg-title">
+<!-- Made with https://seafoamhare.github.io/diagram-style-gallery/ -->
+<title id="dsg-rem3tg-title">PR 審查流程</title>
+<defs>
+<marker id="dsg-rem3tg-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#c9b0ee"/>
+</marker>
+<marker id="dsg-rem3tg-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#ff5fae"/>
+</marker>
+<marker id="dsg-rem3tg-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#3fe0ff"/>
+</marker>
+<marker id="dsg-rem3tg-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polyline points="0 0, 8 3, 0 6" fill="none" stroke="#c9b0ee" stroke-width="1.2"/>
+</marker>
+<pattern id="dsg-rem3tg-wall-tex" width="40" height="40" patternUnits="userSpaceOnUse">
+<path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.165)" stroke-width="0.65"/>
+</pattern>
+<linearGradient id="dsg-rem3tg-beam-1" x1="0%" y1="0%" x2="82%" y2="100%">
+<stop offset="0%" stop-color="#ff4fa3" stop-opacity="0.200"/>
+<stop offset="56%" stop-color="#ff4fa3" stop-opacity="0.084"/>
+<stop offset="100%" stop-color="#ff4fa3" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="dsg-rem3tg-beam-2" x1="0%" y1="0%" x2="82%" y2="100%">
+<stop offset="0%" stop-color="#ff4fa3" stop-opacity="0.130"/>
+<stop offset="65%" stop-color="#ff4fa3" stop-opacity="0.044"/>
+<stop offset="100%" stop-color="#ff4fa3" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect width="100%" height="100%" fill="#1a0b2e"/>
+<rect width="100%" height="100%" fill="url(#dsg-rem3tg-wall-tex)"/>
+<rect x="1" y="1" width="1248" height="353" fill="none" stroke="#0a0412" stroke-width="16"/><rect x="13" y="13" width="1224" height="329" rx="12" fill="none" stroke="#7b5cff" stroke-width="1.2" stroke-opacity="0.8"/>
+<g><text x="38" y="52" fill="#f7ecff" font-size="24" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">PR 審查流程</text></g>
+<g transform="translate(22 90)">
+<g>
+<path d="M 168,132 L 214,132" fill="none" stroke="#3fe0ff" stroke-width="1.6" marker-end="url(#dsg-rem3tg-arrow-link)"/>
+<path d="M 362,132 L 766.2,132 Q 774.2,132 774.2,140 L 774.2,160 Q 774.2,168 782.2,168 L 859.7,168" fill="none" stroke="#3fe0ff" stroke-width="1.6" marker-end="url(#dsg-rem3tg-arrow-link)"/>
+<path d="M 859.7,188 L 769.2,188 Q 761.2,188 761.2,180 L 761.2,164 Q 761.2,156 753.2,156 L 378,156 Q 376,156 376,154 L 376,154 Q 376,152 374,152 L 333.5,152" fill="none" stroke="#3fe0ff" stroke-width="1.6" marker-end="url(#dsg-rem3tg-arrow-link)"/>
+<path d="M 333.5,112 L 368,112 Q 376,112 376,104 L 376,94 Q 376,86 384,86 L 437.2,86" fill="none" stroke="#3fe0ff" stroke-width="1.6" marker-end="url(#dsg-rem3tg-arrow-link)"/>
+<path d="M 569.2,74 L 615.2,74" fill="none" stroke="#3fe0ff" stroke-width="1.6" marker-end="url(#dsg-rem3tg-arrow-link)"/>
+<path d="M 729.9,84 L 779.2,84 Q 787.2,84 787.2,92 L 787.2,140 Q 787.2,148 795.2,148 L 859.7,148" fill="none" stroke="#3fe0ff" stroke-width="1.6" marker-end="url(#dsg-rem3tg-arrow-link)"/>
+<path d="M 729.9,64 L 859.7,64" fill="none" stroke="#3fe0ff" stroke-width="1.6" marker-end="url(#dsg-rem3tg-arrow-link)"/>
+<path d="M 991.7,74 L 1037.7,74" fill="none" stroke="#3fe0ff" stroke-width="1.6" marker-end="url(#dsg-rem3tg-arrow-link)"/>
+</g>
+<rect x="807.83" y="159" width="23.22" height="18" rx="2" fill="#1a0b2e"/><text x="819.44" y="172" fill="#3fe0ff" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">否</text>
+<rect x="391" y="77" width="23.22" height="18" rx="2" fill="#1a0b2e"/><text x="402.61" y="90" fill="#3fe0ff" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">是</text>
+<rect x="802.22" y="139" width="34.44" height="18" rx="2" fill="#1a0b2e"/><text x="819.44" y="152" fill="#3fe0ff" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">要改</text>
+<rect x="802.22" y="55" width="34.44" height="18" rx="2" fill="#1a0b2e"/><text x="819.44" y="68" fill="#3fe0ff" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">核准</text>
+<g>
+<rect x="36" y="106" width="132" height="52" rx="26" fill="#1a0b2e"/>
+<rect x="36" y="106" width="132" height="52" rx="26" fill="#22103f" stroke="#c9b0ee" stroke-width="1.5"/>
+<text x="102" y="136" fill="#f7ecff" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">發 PR</text>
+</g>
+<g>
+<polygon points="288,80 362,132 288,184 214,132" fill="#1a0b2e"/>
+<polygon points="288,80 362,132 288,184 214,132" fill="#2a1450" stroke="#f7ecff" stroke-width="1.6"/>
+<text x="288" y="136" fill="#f7ecff" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">檢查通過？</text>
+</g>
+<g>
+<rect x="859.66" y="130" width="132" height="76" rx="10" fill="#1a0b2e"/>
+<rect x="859.66" y="130" width="132" height="76" rx="10" fill="#2a1450" stroke="#f7ecff" stroke-width="1.5"/>
+<text x="925.66" y="172" fill="#f7ecff" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">修正再推</text>
+</g>
+<g>
+<rect x="437.22" y="60" width="132" height="52" rx="10" fill="#1a0b2e"/>
+<rect x="437.22" y="60" width="132" height="52" rx="10" fill="#2a1450" stroke="#f7ecff" stroke-width="1.5"/>
+<text x="503.22" y="90" fill="#f7ecff" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">同事審查</text>
+</g>
+<g>
+<polygon points="681.22,36 747.22,74 681.22,112 615.22,74" fill="#1a0b2e"/>
+<polygon points="681.22,36 747.22,74 681.22,112 615.22,74" fill="#2a1450" stroke="#f7ecff" stroke-width="1.6"/>
+<text x="681.22" y="78" fill="#f7ecff" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">核准？</text>
+</g>
+<g>
+<rect x="859.66" y="48" width="132" height="52" rx="10" fill="#1a0b2e"/>
+<rect x="859.66" y="48" width="132" height="52" rx="10" fill="#4a1450" stroke="#ff5fae" stroke-width="1.75"/>
+<text x="925.66" y="78" fill="#f7ecff" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">合併</text>
+</g>
+<g>
+<rect x="1037.66" y="48" width="132" height="52" rx="10" fill="#1a0b2e"/>
+<rect x="1037.66" y="48" width="132" height="52" rx="10" fill="#2a1450" stroke="#f7ecff" stroke-width="1.5"/>
+<text x="1103.66" y="78" fill="#f7ecff" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">部署</text>
+</g>
+</g>
+<g transform="scale(1.3021 0.5917)"><polygon points="100,0 540,0 300,600 0,600" fill="url(#dsg-rem3tg-beam-1)" style="pointer-events:none"/></g>
+</svg></div>
+      <p class="after"><a class="cta" href="../#template/pull-request/synthwave">改成我的</a> <a class="btn" href="../thumbs/templates/pull-request-picture.png" download="PR 審查流程圖.png" data-visit="template-png">下載 PNG</a> <button class="btn" data-share>分享</button> <span>這張的風格：<a href="../styles/synthwave.html">合成波夜色</a></span></p>
+      <pre id="source">---
+title: PR 審查流程
+---
+flowchart LR
+  A([發 PR]) --&gt; B{檢查通過？}
+  B --&gt;|否| C[修正再推]
+  C --&gt; B
+  B --&gt;|是| D[同事審查]
+  D --&gt; E{核准？}
+  E --&gt;|要改| C
+  E --&gt;|核准| F[合併]:::core
+  F --&gt; G[部署]</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="source">複製文字</button></p>
+    </div>
+    <section>
+      <h2>改之前，先想好這幾件事</h2>
+      <ul><li>需要幾個人核准，寫在審查那一格的第二行：<code>D[同事審查&lt;br/&gt;兩人核准]</code>。</li><li>哪些檢查一定要過，例如測試、型別、格式。</li><li>誰可以按合併，是作者還是維護者。</li><li>想讓 README 的圖跟著文字更新，用 <code>node tools/draw.mjs README.md --write</code>。</li></ul>
+    </section>
+    <section id="variant">
+      <h2>緊急修正：先上線再補審查</h2>
+      <p>正式環境壞掉時走的路，事後一定要補上審查。</p>
+      <div class="picture" style="background:#1a0b2e"><svg width="1455" height="308" viewBox="0 0 1455 308" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dsg-11vnjv3-title">
+<!-- Made with https://seafoamhare.github.io/diagram-style-gallery/ -->
+<title id="dsg-11vnjv3-title">緊急修正</title>
+<defs>
+<marker id="dsg-11vnjv3-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#c9b0ee"/>
+</marker>
+<marker id="dsg-11vnjv3-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#ff5fae"/>
+</marker>
+<marker id="dsg-11vnjv3-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polygon points="0 0, 8 3, 0 6" fill="#3fe0ff"/>
+</marker>
+<marker id="dsg-11vnjv3-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+<polyline points="0 0, 8 3, 0 6" fill="none" stroke="#c9b0ee" stroke-width="1.2"/>
+</marker>
+<pattern id="dsg-11vnjv3-wall-tex" width="40" height="40" patternUnits="userSpaceOnUse">
+<path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.165)" stroke-width="0.65"/>
+</pattern>
+<linearGradient id="dsg-11vnjv3-beam-1" x1="0%" y1="0%" x2="82%" y2="100%">
+<stop offset="0%" stop-color="#ff4fa3" stop-opacity="0.200"/>
+<stop offset="56%" stop-color="#ff4fa3" stop-opacity="0.084"/>
+<stop offset="100%" stop-color="#ff4fa3" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="dsg-11vnjv3-beam-2" x1="0%" y1="0%" x2="82%" y2="100%">
+<stop offset="0%" stop-color="#ff4fa3" stop-opacity="0.130"/>
+<stop offset="65%" stop-color="#ff4fa3" stop-opacity="0.044"/>
+<stop offset="100%" stop-color="#ff4fa3" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect width="100%" height="100%" fill="#1a0b2e"/>
+<rect width="100%" height="100%" fill="url(#dsg-11vnjv3-wall-tex)"/>
+<rect x="1" y="1" width="1453" height="306" fill="none" stroke="#0a0412" stroke-width="16"/><rect x="13" y="13" width="1429" height="282" rx="12" fill="none" stroke="#7b5cff" stroke-width="1.2" stroke-opacity="0.8"/>
+<g><text x="38" y="52" fill="#f7ecff" font-size="24" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">緊急修正</text></g>
+<g transform="translate(22 114)">
+<g>
+<path d="M 168,74 L 214,74" fill="none" stroke="#3fe0ff" stroke-width="1.6" marker-end="url(#dsg-11vnjv3-arrow-link)"/>
+<path d="M 358,74 L 404,74" fill="none" stroke="#3fe0ff" stroke-width="1.6" marker-end="url(#dsg-11vnjv3-arrow-link)"/>
+<path d="M 536,74 L 582,74" fill="none" stroke="#3fe0ff" stroke-width="1.6" marker-end="url(#dsg-11vnjv3-arrow-link)"/>
+<path d="M 741.8,64 L 874.9,64" fill="none" stroke="#3fe0ff" stroke-width="1.6" marker-end="url(#dsg-11vnjv3-arrow-link)"/>
+<path d="M 741.8,84 L 874.9,84" fill="none" stroke="#3fe0ff" stroke-width="1.6" marker-end="url(#dsg-11vnjv3-arrow-link)"/>
+<path d="M 1006.9,74 L 1052.9,74" fill="none" stroke="#3fe0ff" stroke-width="1.6" marker-end="url(#dsg-11vnjv3-arrow-link)"/>
+<path d="M 1196.9,74 L 1242.9,74" fill="none" stroke="#3fe0ff" stroke-width="1.6" marker-end="url(#dsg-11vnjv3-arrow-link)"/>
+</g>
+<rect x="811.83" y="55" width="23.22" height="18" rx="2" fill="#1a0b2e"/><text x="823.44" y="68" fill="#3fe0ff" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">是</text>
+<rect x="795" y="75" width="56.88" height="18" rx="2" fill="#1a0b2e"/><text x="823.44" y="88" fill="#3fe0ff" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">找不到人</text>
+<g>
+<rect x="36" y="48" width="132" height="52" rx="26" fill="#1a0b2e"/>
+<rect x="36" y="48" width="132" height="52" rx="26" fill="#22103f" stroke="#c9b0ee" stroke-width="1.5"/>
+<text x="102" y="78" fill="#f7ecff" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">正式環境出錯</text>
+</g>
+<g>
+<rect x="214" y="48" width="144" height="52" rx="10" fill="#1a0b2e"/>
+<rect x="214" y="48" width="144" height="52" rx="10" fill="#2a1450" stroke="#f7ecff" stroke-width="1.5"/>
+<text x="286" y="78" fill="#f7ecff" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">開 hotfix 分支</text>
+</g>
+<g>
+<rect x="404" y="48" width="132" height="52" rx="10" fill="#1a0b2e"/>
+<rect x="404" y="48" width="132" height="52" rx="10" fill="#2a1450" stroke="#f7ecff" stroke-width="1.5"/>
+<text x="470" y="78" fill="#f7ecff" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">修正並加測試</text>
+</g>
+<g>
+<polygon points="674,36 766,74 674,112 582,74" fill="#1a0b2e"/>
+<polygon points="674,36 766,74 674,112 582,74" fill="#2a1450" stroke="#f7ecff" stroke-width="1.6"/>
+<text x="674" y="78" fill="#f7ecff" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">一位同事看過？</text>
+</g>
+<g>
+<rect x="874.88" y="46" width="132" height="56" rx="10" fill="#1a0b2e"/>
+<rect x="874.88" y="46" width="132" height="56" rx="10" fill="#4a1450" stroke="#ff5fae" stroke-width="1.75"/>
+<text x="940.88" y="78" fill="#f7ecff" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">部署</text>
+</g>
+<g>
+<rect x="1052.88" y="48" width="144" height="52" rx="10" fill="#1a0b2e"/>
+<rect x="1052.88" y="48" width="144" height="52" rx="10" fill="#2a1450" stroke="#f7ecff" stroke-width="1.5"/>
+<text x="1124.88" y="78" fill="#f7ecff" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">24 小時內補審查</text>
+</g>
+<g>
+<rect x="1242.88" y="48" width="132" height="52" rx="10" fill="#1a0b2e"/>
+<rect x="1242.88" y="48" width="132" height="52" rx="10" fill="#2a1450" stroke="#f7ecff" stroke-width="1.5"/>
+<text x="1308.88" y="78" fill="#f7ecff" font-size="13" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">寫下原因</text>
+</g>
+</g>
+<g transform="scale(1.5156 0.5133)"><polygon points="100,0 540,0 300,600 0,600" fill="url(#dsg-11vnjv3-beam-1)" style="pointer-events:none"/></g>
+</svg></div>
+      <p class="after"><a class="cta" href="../#draw/synthwave/---%0Atitle%3A%20%E7%B7%8A%E6%80%A5%E4%BF%AE%E6%AD%A3%0A---%0Aflowchart%20LR%0A%20%20A(%5B%E6%AD%A3%E5%BC%8F%E7%92%B0%E5%A2%83%E5%87%BA%E9%8C%AF%5D)%20--%3E%20B%5B%E9%96%8B%20hotfix%20%E5%88%86%E6%94%AF%5D%0A%20%20B%20--%3E%20C%5B%E4%BF%AE%E6%AD%A3%E4%B8%A6%E5%8A%A0%E6%B8%AC%E8%A9%A6%5D%0A%20%20C%20--%3E%20D%7B%E4%B8%80%E4%BD%8D%E5%90%8C%E4%BA%8B%E7%9C%8B%E9%81%8E%EF%BC%9F%7D%0A%20%20D%20--%3E%7C%E6%98%AF%7C%20E%5B%E9%83%A8%E7%BD%B2%5D%3A%3A%3Acore%0A%20%20D%20--%3E%7C%E6%89%BE%E4%B8%8D%E5%88%B0%E4%BA%BA%7C%20E%0A%20%20E%20--%3E%20F%5B24%20%E5%B0%8F%E6%99%82%E5%85%A7%E8%A3%9C%E5%AF%A9%E6%9F%A5%5D%0A%20%20F%20--%3E%20G%5B%E5%AF%AB%E4%B8%8B%E5%8E%9F%E5%9B%A0%5D">改成我的</a></p>
+      <pre>---
+title: 緊急修正
+---
+flowchart LR
+  A([正式環境出錯]) --&gt; B[開 hotfix 分支]
+  B --&gt; C[修正並加測試]
+  C --&gt; D{一位同事看過？}
+  D --&gt;|是| E[部署]:::core
+  D --&gt;|找不到人| E
+  E --&gt; F[24 小時內補審查]
+  F --&gt; G[寫下原因]</pre>
+    </section>
+    <section>
+      <h2>其他範本</h2>
+      <ul class="cards"><li><a href="order-system.html"><img src="../thumbs/templates/order-system.png" width="1200" height="630" alt="" loading="lazy" />系統架構圖（Mermaid）</a></li><li><a href="login.html"><img src="../thumbs/templates/login.png" width="1200" height="630" alt="" loading="lazy" />會員登入時序圖（Mermaid）</a></li><li><a href="order-status.html"><img src="../thumbs/templates/order-status.png" width="1200" height="630" alt="" loading="lazy" />訂單狀態圖（Mermaid）</a></li><li><a href="leave-request.html"><img src="../thumbs/templates/leave-request.png" width="1200" height="630" alt="" loading="lazy" />請假流程圖</a></li></ul>
+      <p><a href="../templates.html">看全部 21 份範本</a></p>
+    </section>
+  </main>
+  <footer>
+    <a href="../">Diagram Style Gallery</a>
+    <a href="../en/templates/pull-request.html">English</a>
+    <a href="https://github.com/SeafoamHare/diagram-style-gallery">GitHub</a>
+  </footer>
+</body>
+</html>

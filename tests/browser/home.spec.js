@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { boxes, expect, open, picture, source, styleInUse, test } from "./helpers.js";
+import { boxes, copiedBy, expect, open, picture, source, styleInUse, test } from "./helpers.js";
 
 // A few at a time: the test server drops connections when hundreds arrive at once.
 async function inTurn(items, visit) {
@@ -41,7 +41,7 @@ test("the English home page is English before any script runs, and all of it wor
   const html = await (await request.get("/en/")).text();
   expect(html).toContain("<title>Free flowchart maker");
   expect(html).toContain('hreflang="zh-Hant"');
-  expect(html.replace(/<button[^>]*id="btnLang".*?<\/button>/, "").match(/[\u4e00-\u9fff]+/g)).toBeNull();
+  expect(html.replace(/<a[^>]*id="btnLang".*?<\/a>/, "").match(/[\u4e00-\u9fff]+/g)).toBeNull();
 
   await page.goto("/en/"); // a Chinese browser that followed an English link still gets English
   await expect(page.locator("h1")).toHaveText(/polished flowchart/);
@@ -53,6 +53,32 @@ test("the English home page is English before any script runs, and all of it wor
   await page.click("#btnLang");
   await expect(page).toHaveURL(`${baseURL}#template/returns`);
   await expect(page.locator("#btnCompPng")).toHaveText("下載 PNG");
+});
+
+test("a guide draws what is pasted into it, and copies a theme", async ({ page }) => {
+  await page.goto("/guides/mermaid-to-image.html");
+  await page.fill("#pasted", "Sure! Here it is:\n```mermaid\nflowchart TD\n  A[寫好 100%] --> B[貼上]\n```");
+  await page.click(".paste .cta");
+  await expect(page).toHaveURL(/#draw\/blueprint\//);
+  await expect(boxes(page)).toHaveCount(2);
+  await page.goto("/en/guides/mermaid-themes.html");
+  await expect(page.locator(".themes li")).toHaveCount(43);
+  expect(await copiedBy(page, () => page.locator("#memphis [data-copy]").click())).toContain('"theme":"base"');
+  await expect(page.locator(".note")).toHaveText("Copied");
+});
+
+test("the home page can be read before any script has run", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto("/");
+  await expect(page.locator(".card")).toHaveCount(46); // every style and the invitation
+  await expect(page.locator("#heroText")).toContainText("客戶下單");
+  await page.click("#heroSamples a");
+  await expect(page.locator("h1")).toHaveText("請假流程圖");
+  await page.goto("/");
+  await page.click("#btnLang");
+  await expect(page.locator("h1")).toHaveText(/polished flowchart/);
+  await context.close();
 });
 
 test("every template on the templates page opens as the picture shown there", async ({ page }) => {
@@ -87,10 +113,10 @@ test("a template's own page leads to both of its pictures, in its style", async 
 test("every address in the sitemap exists, and so does every link on the template and style pages", async ({ request }) => {
   const site = "https://seafoamhare.github.io/diagram-style-gallery/";
   const pages = [...readFileSync(join(__dirname, "../../sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)/g)].map(([, url]) => url.replace(site, "/"));
-  expect(pages.filter((p) => p.includes("templates/"))).toHaveLength(26);
+  expect(pages.filter((p) => p.includes("templates/"))).toHaveLength(42);
   const targets = new Set(pages);
   expect(pages.filter((p) => p.startsWith("/en/styles/"))).toHaveLength(45);
-  await inTurn(pages.filter((p) => /templates|styles/.test(p)), async (path) => {
+  await inTurn(pages.filter((p) => /templates|styles|guides/.test(p)), async (path) => {
     const html = await (await request.get(path)).text();
     for (const [, link] of html.matchAll(/ (?:href|src)="(?!https?:|#)([^"#]+)/g)) targets.add(new URL(link, `http://x${path}`).pathname);
     for (const [, link] of html.matchAll(/(?:href|content)="https:\/\/seafoamhare\.github\.io\/diagram-style-gallery\/([^"#]*)/g)) targets.add(`/${link}`);

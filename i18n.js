@@ -62,6 +62,9 @@
     /* Cards */
     "自訂": "Custom",
     "社群": "Community",
+    "新": "New",
+    "把 Mermaid 變成圖片": "Turn Mermaid into a picture",
+    "Mermaid 主題比較": "Mermaid themes compared",
     "僅 {0}": "{0} only",
     "加入收藏": "Save",
     "取消收藏": "Remove from saved",
@@ -386,6 +389,7 @@
   // en/index.html is the English home page: it never turns Chinese in place.
   const ROOT = globalThis.document ? document.documentElement.dataset : {}; // tools/build.mjs has no page
 
+  let unsure = false; // the reader's browser prefers another language than the page
   function detect() {
     if (ROOT.home) return "en";
     const asked = new URLSearchParams(location.search).get("lang");
@@ -394,7 +398,12 @@
       const saved = localStorage.getItem(STORAGE_LANG);
       if (saved === "en" || saved === "zh") return saved;
     } catch {}
-    return /^zh\b/i.test(navigator.language || "") ? "zh" : "en";
+    if (/^zh\b/i.test(navigator.language || "")) return "zh";
+    // Someone who was sent a link to a diagram or a style gets it in their language. The home page itself stays what its
+    // address says, Chinese here and English at en/, so that search engines never index one as the other.
+    if (location.hash.length > 1 || !globalThis.document) return "en";
+    unsure = true;
+    return "zh";
   }
 
   let lang = detect();
@@ -437,6 +446,7 @@
 
   function setLang(next) {
     lang = next;
+    unsure = false;
     try { localStorage.setItem(STORAGE_LANG, next); } catch {}
     if (ROOT.home && next !== "en") { location.href = `${ROOT.home}${location.hash}`; return; }
     apply();
@@ -456,6 +466,7 @@
     setLang,
     onChange: (fn) => listeners.push(fn),
     get lang() { return lang; },
+    get unsure() { return unsure; },
     EN,
   };
 })();

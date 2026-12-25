@@ -8,6 +8,7 @@
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/en/templates/login.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/templates/login.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/templates/login.html" />
+  <link rel="alternate" hreflang="x-default" href="https://seafoamhare.github.io/diagram-style-gallery/en/templates/login.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="Sign-in sequence diagram template in Mermaid: success and failure" />
@@ -21,6 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="../../assets/style-page.css" />
   <script src="../../visits.js" defer></script>
+  <script src="../../assets/page.js" defer></script>
 </head>
 <body class="templates template">
   <header>
@@ -121,8 +123,8 @@
 </g>
 <g transform="scale(0.6667 0.885)"><polygon points="100,0 540,0 300,600 0,600" fill="url(#dsg-1ftrx2c-beam-1)" style="pointer-events:none"/></g>
 </svg></div>
-      <p class="after"><a class="cta" href="../#template/login/indigo-amber">Make it mine</a> <span>Style: <a href="../../en/styles/indigo-amber.html">Midnight Indigo &amp; Warm Amber Gold</a></span></p>
-      <pre>sequenceDiagram
+      <p class="after"><a class="cta" href="../#template/login/indigo-amber">Make it mine</a> <a class="btn" href="../../thumbs/en/templates/login-picture.png" download="Sign-in sequence diagram (Mermaid).png" data-visit="template-png">Download PNG</a> <button class="btn" data-share>Share</button> <span>Style: <a href="../../en/styles/indigo-amber.html">Midnight Indigo &amp; Warm Amber Gold</a></span></p>
+      <pre id="source">sequenceDiagram
   title Sign-in
   actor Member
   participant Web
@@ -136,6 +138,7 @@
     Auth--&gt;&gt;-Web: 401
     Web--&gt;&gt;-Member: try again
   end</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="source">Copy the text</button></p>
     </div>
     <section>
       <h2>Settle these before you use it</h2>
@@ -256,8 +259,8 @@
     </section>
     <section>
       <h2>Other templates</h2>
-      <ul class="cards"><li><a href="order-status.html"><img src="../../thumbs/en/templates/order-status.png" width="1200" height="630" alt="" loading="lazy" />Order status state diagram (Mermaid)</a></li><li><a href="leave-request.html"><img src="../../thumbs/en/templates/leave-request.png" width="1200" height="630" alt="" loading="lazy" />Leave request flowchart</a></li><li><a href="returns.html"><img src="../../thumbs/en/templates/returns.png" width="1200" height="630" alt="" loading="lazy" />Returns and refunds flowchart</a></li><li><a href="complaints.html"><img src="../../thumbs/en/templates/complaints.png" width="1200" height="630" alt="" loading="lazy" />Complaint handling flowchart</a></li></ul>
-      <p><a href="../templates.html">See all 13 templates</a></p>
+      <ul class="cards"><li><a href="order-status.html"><img src="../../thumbs/en/templates/order-status.png" width="1200" height="630" alt="" loading="lazy" />Order status state diagram (Mermaid)</a></li><li><a href="pull-request.html"><img src="../../thumbs/en/templates/pull-request.png" width="1200" height="630" alt="" loading="lazy" />Pull request flowchart</a></li><li><a href="order-system.html"><img src="../../thumbs/en/templates/order-system.png" width="1200" height="630" alt="" loading="lazy" />System architecture diagram (Mermaid)</a></li><li><a href="leave-request.html"><img src="../../thumbs/en/templates/leave-request.png" width="1200" height="630" alt="" loading="lazy" />Leave request flowchart</a></li></ul>
+      <p><a href="../templates.html">See all 21 templates</a></p>
     </section>
   </main>
   <footer>

@@ -22,6 +22,8 @@ const allEnglish = (page) => expect.poll(() => chineseLeft(page)).toEqual([]);
 
 test("the gallery and a style", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator("h1")).toHaveText("幾行字，變成好看的流程圖"); // the address says Chinese; search engines rely on it
+  await page.locator("#btnLang", { hasText: "View in English" }).click();
   await expect(page.locator(".card").first()).toBeVisible();
   await allEnglish(page);
   await page.goto("/#style/explore");

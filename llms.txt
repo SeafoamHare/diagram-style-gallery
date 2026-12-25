@@ -90,6 +90,8 @@ Only when the diagram needs a layout of its own, read the style's spec at https:
 
 - [Gallery](https://seafoamhare.github.io/diagram-style-gallery/en/): browse the styles
 - [Templates](https://seafoamhare.github.io/diagram-style-gallery/en/templates.html): everyday processes with their text
+- [Turn Mermaid into a picture](https://seafoamhare.github.io/diagram-style-gallery/en/guides/mermaid-to-image.html)
+- [Mermaid themes compared](https://seafoamhare.github.io/diagram-style-gallery/en/guides/mermaid-themes.html)
 - [Skill](https://seafoamhare.github.io/diagram-style-gallery/skills/styled-diagrams/SKILL.md): this guide as a skill file for coding agents
 - [Source](https://github.com/SeafoamHare/diagram-style-gallery): MIT licensed
 - [diagram-design](https://github.com/cathrynlavery/diagram-design) by Cathryn Lavery: 13 styles are adapted from it, under the [MIT licence](https://seafoamhare.github.io/diagram-style-gallery/LICENSES/diagram-design-MIT.txt)

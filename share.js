@@ -6,8 +6,7 @@
 
   const E = window.DiagramEngine;
   const Draw = window.DrawKit;
-  const { SITE } = Draw;
-  const REPO = "https://github.com/SeafoamHare/diagram-style-gallery";
+  const { SITE, REPO } = Draw;
   const DIAGRAMS = ["architecture", "flowchart", "sequence", "mine"];
   const MAX_SOURCE = 20000; // characters of diagram text a link may carry
   const GITHUB_HANDLE = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;

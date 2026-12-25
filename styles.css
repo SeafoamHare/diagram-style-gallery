@@ -839,6 +839,8 @@ a { color: inherit; text-decoration: none; }
 .view-section.active { display: block; }
 
 .pill-custom { background: rgba(29, 77, 87, 0.90); }
+.pill-new { background: var(--accent); color: var(--accent-ink, #fff); border-color: transparent; }
+.to-maker :is(#galleryView, .site-footer) { display: none; }
 .comp-select {
   padding: 0.38rem 0.6rem;
   border-radius: var(--radius-sm);

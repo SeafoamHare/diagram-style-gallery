@@ -5,6 +5,7 @@
   const E = window.DiagramEngine;
   const Share = window.ShareKit;
   const Composer = window.StyleComposer;
+  const Parts = window.HomeParts;
   const { t } = window.I18N;
   const byId = (id) => document.getElementById(id);
   const esc = E.escapeHtml;
@@ -13,10 +14,6 @@
   const STORAGE_THEME = "dsg_theme_v1";
   const STUDIES = ["architecture", "flowchart", "sequence"]; // drawn by hand for each style
   const DIAGRAMS = ["everyday", ...STUDIES];
-  const SHORT_DIAGRAM = { everyday: "日常", architecture: "架構", flowchart: "流程", sequence: "時序" };
-  const HERO_STYLES = ["porcelain", "blueprint", "memphis", "sketchy", "synthwave"];
-  // One style per family in turn, so the first screen shows how different they are.
-  const FAMILY_ORDER = ["color", "art", "color", "concrete", "color", "industrial", "custom", "color", "presets", "interactive"]; // whose turn it is; the colourful ones come round more often
   const isEn = () => window.I18N.lang === "en";
   const isNarrow = () => window.matchMedia("(max-width: 960px)").matches;
 
@@ -74,7 +71,10 @@
     byId("btnTheme").textContent = isDark ? "☀" : "☾";
     byId("btnTheme").title = themeName;
     byId("btnTheme").setAttribute("aria-label", themeName);
-    byId("btnLang").textContent = isEn() ? "中文" : "English";
+    const other = byId("btnLang"); // a real link, so that people and search engines without scripts can follow it
+    other.textContent = isEn() ? "中文" : window.I18N.unsure && !isNarrow() ? "View in English" : "English";
+    other.lang = other.hreflang = isEn() ? "zh-Hant" : "en";
+    other.classList.toggle("btn-accent", window.I18N.unsure);
   }
 
   /* ---- Toast, Clipboard, Sharing ---- */
@@ -129,22 +129,10 @@
     return style.diagrams.includes(preferred) ? preferred : style.diagrams[0];
   }
 
-  // Built-in styles carry an `en` block; user and community styles have one language only.
-  function field(s, key) {
-    return isEn() && s.en && s.en[key] ? s.en[key] : s[key];
-  }
-  const styleName = (s) => (isEn() && s.enName && !s.recipe ? s.enName : s.name);
-  const altName = (s) => (s.recipe ? s.enName : isEn() ? s.name : s.enName);
+  const { field, styleName, recipeFor, isDrawn, drawn, thumbSrc, media: mediaFor } = Parts;
   const swatchName = (s, i) => (isEn() && s.en ? s.en.swatches[i] : s.swatches[i].name);
   const promptOf = (s) => (s.recipe ? E.buildPromptFromRecipe(s.recipe, s.name) : field(s, "prompt"));
   const diagramLabel = (d) => t(DATA.diagramLabels[d]);
-
-  const recipeFor = (s) => s.recipe || window.DrawKit.recipeOf(s.id, s);
-  // Drawn by the engine on this page, as opposed to a hand-made file.
-  const isDrawn = (s, diag) => Boolean(s.recipe) || diag === "everyday";
-  const drawn = (s, diag, prefix, tag = "div") =>
-    `<${tag} class="custom-svg-thumb${diag === "everyday" ? " is-whole" : ""}" style="background:${recipeFor(s).wallColor}">${E.renderDiagramSVG(diag, recipeFor(s), prefix)}</${tag}>`;
-  const thumbSrc = (s, diag) => Share.asset(`thumbs/${isEn() ? "en/" : ""}${s.id}-${diag}.webp`);
 
   // Small picture for the style picker; the name is written next to it.
   function thumbnail(s) {
@@ -152,24 +140,17 @@
     return `<img src="${thumbSrc(s, "everyday")}" width="960" height="737" alt="" loading="lazy" decoding="async" />`;
   }
 
-  // `size` is "card" for grid tiles and "full" for large previews.
-  function mediaFor(s, diag, size, eager) {
-    if (s.recipe || (size !== "card" && isDrawn(s, diag))) return drawn(s, diag, `${size}-${s.id}-${diag}`);
-    return `<img src="${thumbSrc(s, diag)}" width="960" height="737" alt="${esc(styleName(s))}, ${diagramLabel(diag)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />`;
-  }
+  // tools/build.mjs has already written the home page as a first visit sees it. Drawing the same again would only make it flicker.
+  let written = isEn() ? Boolean(Parts.home) : !Parts.home;
+  const asWritten = () => written && !state.customStyles.length && !state.favorites.size;
 
-  /* ---- The top of the home page: the text on the left becomes the picture on the right ---- */
-  let heroStyle = HERO_STYLES[0];
+  let heroStyle = Parts.HERO_STYLES[0];
   function renderHero() {
-    const s = getStyle(heroStyle);
-    byId("heroText").textContent = window.FLOW_EVERYDAY[window.I18N.lang];
-    byId("heroPic").innerHTML = mediaFor(s, "everyday", "card", true);
-    byId("heroStyles").innerHTML = HERO_STYLES.map((id) => {
-      const x = getStyle(id);
-      return `<button data-hero="${id}" aria-pressed="${id === heroStyle}" class="${id === heroStyle ? "active" : ""}"><i style="background:linear-gradient(135deg, ${x.swatches[0].hex} 50%, ${x.cssVars["--color-accent"]} 50%)"></i>${esc(styleName(x).split(/ · |（| × | \/ /)[0])}</button>`;
-    }).join("");
-    byId("heroSamples").innerHTML = window.FLOW_SAMPLES.slice(0, 6).map((x) => `<button class="chip" data-sample="${x.id}">${esc(x[window.I18N.lang].name)}</button>`).join("")
-      + `<a class="chip" href="${Share.asset(isEn() ? "en/templates.html" : "templates.html")}">${t("全部範本")} →</a>`;
+    if (asWritten()) return;
+    byId("heroText").textContent = Parts.heroText();
+    byId("heroPic").innerHTML = Parts.heroPic(getStyle(heroStyle));
+    byId("heroStyles").innerHTML = Parts.heroStyles(getStyle, heroStyle);
+    byId("heroSamples").innerHTML = Parts.heroSamples();
   }
 
   function startSample(id) {
@@ -334,17 +315,7 @@
       ].join(" ").toLowerCase();
       return q.split(/\s+/).every((word) => hay.includes(word));
     });
-    return state.category === "all" ? interleaveFamilies(list) : list;
-  }
-
-  function interleaveFamilies(all) {
-    const demos = all.filter((s) => window.DrawKit.NOT_FOR_PICTURES.includes(s.id)); // pages to look at, not styles to draw in
-    const list = all.filter((s) => !demos.includes(s));
-    const lead = list.filter((s) => !FAMILY_ORDER.includes(s.category));
-    const queues = new Map(FAMILY_ORDER.map((c) => [c, list.filter((s) => s.category === c)]));
-    const mixed = [];
-    while ([...queues.values()].some((q) => q.length)) for (const c of FAMILY_ORDER) mixed.push(...queues.get(c).splice(0, 1));
-    return [...lead, ...mixed, ...demos];
+    return state.category === "all" ? Parts.interleave(list) : list;
   }
 
   function renderCategoryTabs() {
@@ -352,65 +323,18 @@
     if (state.communityStyles.length) cats.push({ id: "community", label: "社群投稿" });
     if (state.customStyles.length) cats.splice(1, 0, { id: "custom-user", label: "✦ 我的自訂" });
     if (!cats.some((c) => c.id === state.category)) state.category = "all";
-    const listAll = allStyles();
-    byId("categoryTabs").innerHTML = cats.map((cat) => {
-      const count = cat.id === "all" ? listAll.length : listAll.filter((s) => s.category === cat.id).length;
-      const active = state.category === cat.id;
-      return `<button class="cat-tab ${active ? "active" : ""}" aria-pressed="${active}" data-cat="${cat.id}">${t(cat.label)}<span class="n">${count}</span></button>`;
-    }).join("");
+    byId("categoryTabs").innerHTML = Parts.tabs(cats, allStyles(), state.category);
   }
 
   /* ---- Gallery ---- */
-  function renderCard(s, index) {
-    const diag = resolveDiagram(s, state.diagram);
-    const isFav = state.favorites.has(s.id);
-    const isCmp = state.compareIds.includes(s.id);
-    const name = esc(styleName(s));
-    const badge = s.isUserCustom ? `<span class="pill pill-custom">${t("自訂")}</span>`
-      : s.isCommunity ? `<span class="pill pill-custom">${t("社群")}</span>` : "";
-    const only = diag !== state.diagram
-      ? `<span class="pill pill-note">${t("僅 {0}", s.diagrams.map((d) => t(SHORT_DIAGRAM[d])).join("/"))}</span>` : "";
-    const byline = s.author
-      ? `<a class="card-author" href="https://github.com/${s.author}" target="_blank" rel="noopener">${t("由 {0} 投稿", `@${s.author}`)}</a>`
-      : `<div class="card-en">${esc(altName(s))}</div>`;
-
-    return `
-      <article class="card ${isCmp ? "in-compare" : ""}">
-        <div class="card-stage">
-          <a class="stage-link" href="#style/${s.id}/${diag}" data-open-id="${s.id}" data-open-diag="${diag}">${mediaFor(s, diag, "card", index < 3)}</a>
-          <div class="stage-badges">${badge}${only}</div>
-          <div class="stage-quick">
-            <button class="icon-btn ${isFav ? "fav-on" : ""}" data-fav="${s.id}" aria-pressed="${isFav}" title="${t(isFav ? "取消收藏" : "加入收藏")}" aria-label="${t(isFav ? "取消收藏" : "加入收藏")}">${isFav ? "★" : "☆"}</button>
-            <button class="icon-btn ${isCmp ? "cmp-on" : ""}" data-cmp="${s.id}" aria-pressed="${isCmp}" title="${t("加入並排對比（最多 4 套）")}">${t(isCmp ? "✓ 對比中" : "＋ 對比")}</button>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="card-title-row">
-            <div>
-              <h2 class="card-title" data-open-id="${s.id}" data-open-diag="${diag}">${name}</h2>
-              ${byline}
-            </div>
-            ${s.isUserCustom ? `<div class="card-own">
-              <button class="btn btn-sm btn-ghost" data-rename-custom="${s.id}">${t("改名")}</button>
-              <button class="btn btn-sm btn-ghost" data-del-custom="${s.id}">${t("刪除")}</button>
-            </div>` : ""}
-          </div>
-          <p class="card-summary">${esc(s.isCommunity ? s.inspiration : field(s, "summary"))}</p>
-          <button class="btn card-use" data-use="${s.id}">${t("用這套畫我的圖")}</button>
-        </div>
-      </article>`;
+  // Styles added in the last weeks say so.
+  function markNew() {
+    const since = Date.now() - 45 * 864e5;
+    for (const el of byId("galleryGrid").querySelectorAll("[data-added]")) {
+      if (Date.parse(el.dataset.added) > since) el.insertAdjacentHTML("afterbegin", `<span class="pill pill-new">${t("新")}</span>`);
+      el.removeAttribute("data-added");
+    }
   }
-
-  const INVITE_CARD = () => `
-    <article class="card card-invite">
-      <div class="invite-mark" aria-hidden="true">＋</div>
-      <h2 class="card-title">${t("這裡留給你的風格")}</h2>
-      <p>${t("改一套成你喜歡的樣子，在「更多」裡按投稿。收錄後卡片會標上你的 GitHub 帳號。")}</p>
-      <div class="card-actions">
-        <button class="btn btn-sm" data-start-composer>${t("開始做一套")}</button>
-        <a class="btn btn-sm" href="${Share.REPO}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">${t("怎麼投稿")}</a>
-      </div>
-    </article>`;
 
   function renderGallery() {
     const favBtn = byId("btnFavOnly");
@@ -434,7 +358,12 @@
       return;
     }
     const unfiltered = !state.query && !state.onlyFavs && state.mode === "all" && state.use === "all" && ["all", "community"].includes(state.category);
-    byId("galleryGrid").innerHTML = list.map(renderCard).join("") + (unfiltered ? INVITE_CARD() : "");
+    if (!asWritten()) {
+      byId("galleryGrid").innerHTML = list.map((s, index) => Parts.card(s, {
+        index, diagram: state.diagram, isFav: state.favorites.has(s.id), isCmp: state.compareIds.includes(s.id),
+      })).join("") + (unfiltered ? Parts.inviteCard() : "");
+    }
+    markNew();
   }
 
   function resetAllFilters() {
@@ -446,7 +375,7 @@
 
   function syncFilterUI() {
     renderCategoryTabs();
-    byId("useSelect").innerHTML = [{ id: "all", label: "用途不限" }, ...DATA.uses].map((u) => `<option value="${u.id}">${t(u.label)}</option>`).join("");
+    byId("useSelect").innerHTML = Parts.useOptions(DATA.uses);
     byId("useSelect").value = state.use;
     byId("modeSelect").value = state.mode;
     byId("diagramSelect").value = state.diagram;
@@ -901,7 +830,11 @@
       window.scrollTo({ top: 0 });
     };
     byId("btnTheme").onclick = toggleTheme;
-    byId("btnLang").onclick = () => window.I18N.setLang(isEn() ? "zh" : "en");
+    byId("btnLang").onclick = (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      window.I18N.setLang(isEn() ? "zh" : "en");
+    };
     byId("btnFavOnly").onclick = () => { state.onlyFavs = !state.onlyFavs; renderGallery(); };
 
     byId("categoryTabs").onclick = (e) => {
@@ -1042,7 +975,7 @@
   window.GalleryApp = {
     showToast, copyText, shareLink, refreshCustomStyles, styleName, syncUrl, isNarrow, getStyle, thumbnail, promptForAI, specUrl, openZoom,
     // The interactive and the animated sample differ from "default" only in ways a picture cannot show.
-    pickerStyles: () => interleaveFamilies(allStyles()).filter((s) => !window.DrawKit.NOT_FOR_PICTURES.includes(s.id)),
+    pickerStyles: () => Parts.interleave(allStyles()).filter((s) => !window.DrawKit.NOT_FOR_PICTURES.includes(s.id)),
   };
 
   /* ---- Boot ---- */
@@ -1050,6 +983,8 @@
   window.I18N.apply();
   Composer.init();
   renderAll();
+  written = false;
   bindEvents();
   applyRoute();
+  document.documentElement.classList.remove("to-maker");
 })();

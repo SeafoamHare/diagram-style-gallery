@@ -5,15 +5,16 @@
      node tools/build.mjs --check    exit 1 if a generated file is stale or a source is invalid (used in CI)
 
    Sources:   catalog.json, profiles/<id>.json, specimens/, i18n/*.json, community/<id>.json, samples.js,
-              tools/template-pages.mjs, index.html
+              tools/template-pages.mjs, tools/guide-pages.mjs, home-parts.js, index.html
    Generated: catalog.js, profiles/<id>.md, profiles/<id>.en.md, styles/<id>.html, templates.html, templates/<id>.html,
-              en/index.html, en/styles/<id>.html, en/templates.html, en/templates/<id>.html, llms.txt, skills/styled-diagrams/SKILL.md,
-              sitemap.xml, and the style links inside index.html */
+              en/index.html, en/styles/<id>.html, en/templates.html, en/templates/<id>.html, guides/<id>.html, en/guides/<id>.html, llms.txt, skills/styled-diagrams/SKILL.md,
+              sitemap.xml, and inside index.html the parts between build: comments */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readSpecimen, specMarkdown, promptDetails } from "./spec.mjs";
 import { TEMPLATE_PAGES } from "./template-pages.mjs";
+import { GUIDES } from "./guide-pages.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
@@ -34,6 +35,7 @@ await import("../other-diagrams.js");
 await import("../samples.js");
 await import("../templates.js");
 await import("../draw.js");
+await import("../home-parts.js");
 const { EN } = globalThis.I18N;
 const Engine = globalThis.DiagramEngine;
 const Draw = globalThis.DrawKit;
@@ -166,7 +168,8 @@ for (const s of styles) {
 const FONTS = read("index.html").match(/<link href="https:\/\/fonts\.googleapis\.com[^>]+>/)[0];
 
 const alternates = (zh, en) => `<link rel="alternate" hreflang="zh-Hant" href="${SITE}${zh}" />
-  <link rel="alternate" hreflang="en" href="${SITE}${en}" />`;
+  <link rel="alternate" hreflang="en" href="${SITE}${en}" />
+  <link rel="alternate" hreflang="x-default" href="${SITE}${en}" />`;
 
 /* ---- A static page per style and language, so links get their own preview image and search result ---- */
 const STYLE_PAGE = {
@@ -339,6 +342,7 @@ const PAGES = {
     heading: "流程圖範本", suffix: "流程圖",
     lead: "{0} 份常用流程，每一份都附上原本的文字。按「改成我的」就能換成你的內容、換風格，再下載 PNG 或 SVG。免費、免登入。",
     cta: "改成我的", style: "這張的風格：", other: ["English", "en/templates.html"], back: "Diagram Style Gallery",
+    png: "下載 PNG", share: "分享", copy: "複製文字",
     more: "怎麼改、還有哪種版本 →", decide: "改之前，先想好這幾件事", others: "其他範本", all: "看全部 {0} 份範本",
   },
   en: {
@@ -347,6 +351,7 @@ const PAGES = {
     heading: "Flowchart templates", suffix: " flowchart",
     lead: "{0} everyday processes, each with the text it is made from. Press “Make it mine” to change the words and the style, then download a PNG or SVG. Free, no sign-up.",
     cta: "Make it mine", style: "Style: ", other: ["中文", "../templates.html"], back: "Diagram Style Gallery",
+    png: "Download PNG", share: "Share", copy: "Copy the text",
     more: "How to adapt it, and another version →", decide: "Settle these before you use it", others: "Other templates", all: "See all {0} templates",
   },
 };
@@ -406,7 +411,9 @@ function templatesPage(lang) {
     <a href="./">← ${w.back}</a>
     <h1>${esc(w.heading)}</h1>
     <p>${esc(lead)}</p>
-    <nav>${samples.map((x) => `<a href="#${x.id}">${esc(x[lang].name)}</a>`).join("\n      ")}</nav>
+    <nav class="groups">${globalThis.FLOW_GROUPS.map(([group, zh, en]) => `
+      <p><b>${lang === "en" ? en : zh}</b> ${samples.filter((x) => x.group === group).map((x) => `<a href="#${x.id}">${esc(x[lang].name)}</a>`).join(" ")}</p>`).join("")}
+    </nav>
   </header>
   <main>${sections}
   </main>
@@ -433,7 +440,11 @@ function templatePage(x, i, lang) {
   const style = styleOf(x);
   const url = `${SITE}${templatePath(lang, x.id)}`;
   const { variant } = page;
-  const more = [1, 2, 3, 4].map((step) => samples[(i + step) % samples.length]);
+  // Others of the same kind first, then whatever comes next.
+  const following = samples.map((_, step) => samples[(i + step) % samples.length]).slice(1);
+  const more = [...following.filter((o) => o.group === x.group), ...following.filter((o) => o.group !== x.group)].slice(0, 4);
+  const picture = templateImage(lang, `${x.id}-picture`);
+  if (!existsSync(join(ROOT, picture))) problems.push(`${picture} does not exist, run "node tools/thumbs.mjs --templates"`);
   const image = templateImage(lang, x.id);
   if (!existsSync(join(ROOT, image))) problems.push(`${image} does not exist, run "node tools/thumbs.mjs --templates"`);
   return `<!DOCTYPE html>
@@ -458,6 +469,7 @@ function templatePage(x, i, lang) {
   ${FONTS}
   <link rel="stylesheet" href="${base}assets/style-page.css" />
   <script src="${base}visits.js" defer></script>
+  <script src="${base}assets/page.js" defer></script>
 </head>
 <body class="templates template">
   <header>
@@ -468,8 +480,9 @@ function templatePage(x, i, lang) {
   <main>
     <div>
       ${templatePicture(x.id, x, x[lang].text, `samples.js: "${x.id}" (${lang})`)}
-      <p class="after"><a class="cta" href="../#template/${x.id}/${x.style}">${w.cta}</a> <span>${w.style}<a href="${base}${pageOf(style, lang)}">${esc(nameOf(style, lang))}</a></span></p>
-      <pre>${esc(x[lang].text)}</pre>
+      <p class="after"><a class="cta" href="../#template/${x.id}/${x.style}">${w.cta}</a> <a class="btn" href="${base}${picture}" download="${esc(page.heading)}.png" data-visit="template-png">${w.png}</a> <button class="btn" data-share>${w.share}</button> <span>${w.style}<a href="${base}${pageOf(style, lang)}">${esc(nameOf(style, lang))}</a></span></p>
+      <pre id="source">${esc(x[lang].text)}</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="source">${w.copy}</button></p>
     </div>
     <section>
       <h2>${w.decide}</h2>
@@ -497,6 +510,86 @@ function templatePage(x, i, lang) {
 </html>
 `;
 }
+/* ---- Guides: one question each, answered with the tool at hand ---- */
+const guidePath = (lang, id) => `${PAGES[lang].home}guides/${id}.html`;
+const coded = (text) => esc(text).replace(/`([^`]+)`/g, "<code>$1</code>");
+function guidePage(id, lang) {
+  const w = PAGES[lang];
+  const g = GUIDES[id];
+  const drawable = styles.filter((s) => canDraw(s.id));
+  const fill = (text) => text.replaceAll("{n}", drawable.length);
+  const page = g[lang];
+  const base = `../${w.base}`;
+  const url = `${SITE}${guidePath(lang, id)}`;
+  const intro = page.box ? `
+    <form class="paste" action="../" data-style="${g.style}">
+      <label for="pasted">${esc(page.box)}</label>
+      <textarea id="pasted" rows="7" spellcheck="false" placeholder="${esc(page.placeholder)}"></textarea>
+      <button class="cta" type="submit">${esc(page.go)}</button>
+    </form>
+    ${templatePicture(id, { style: g.style }, page.text, `tools/guide-pages.mjs: "${id}" (${lang})`)}` : "";
+  const sections = page.sections.map((s, k) => `
+    <section>
+      <h2>${esc(s.h)}</h2>${s.p ? `
+      <p>${coded(s.p)}</p>` : ""}${s.list ? `
+      <ul>${s.list.map((x) => `<li>${coded(x)}</li>`).join("")}</ul>` : ""}${s.code ? `
+      <pre id="code-${k}">${esc(s.code)}</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="code-${k}">${w.copy}</button></p>` : ""}
+    </section>`).join("");
+  const gallery = g.themes ? `
+    <section>
+      <h2>${esc(fill(page.all))}</h2>
+      <ul class="cards themes">${globalThis.HomeParts.interleave(drawable).map((s, k) => `<li id="${s.id}">
+        <a href="${base}${pageOf(s, lang)}"><img src="${base}thumbs/${w.home}${s.id}-everyday.webp" width="960" height="737" alt="${esc(lang === "en" ? `The flowchart in the ${s.enName} style` : `「${s.name}」風格的流程圖`)}" ${k < 3 ? "" : 'loading="lazy" '}/>${esc(nameOf(s, lang))}</a>
+        <p><a href="../#composer/mine/${s.id}">${esc(page.use)}</a> <button class="link" data-copy aria-controls="theme-${s.id}">${esc(page.copy)}</button></p>
+        <details><summary>${esc(page.see)}</summary><pre id="theme-${s.id}">${esc(Draw.mermaidTheme(Draw.recipeOf(s.id, s)))}</pre></details></li>`).join("")}</ul>
+    </section>` : "";
+  return `<!DOCTYPE html>
+<html lang="${w.lang}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(fill(page.title))}</title>
+  <meta name="description" content="${esc(fill(page.lead))}" />
+  <link rel="canonical" href="${url}" />
+  ${alternates(guidePath("zh", id), guidePath("en", id))}
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Diagram Style Gallery" />
+  <meta property="og:title" content="${esc(fill(page.title))}" />
+  <meta property="og:description" content="${esc(fill(page.lead))}" />
+  <meta property="og:url" content="${url}" />
+  <meta property="og:image" content="${SITE}assets/og${lang === "en" ? "-en" : ""}.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml" />
+  ${FONTS}
+  <link rel="stylesheet" href="${base}assets/style-page.css" />
+  <script src="${base}visits.js" defer></script>
+  <script src="${base}assets/page.js" defer></script>
+</head>
+<body class="templates template guide">
+  <header>
+    <a href="../">← ${w.back}</a>
+    <h1>${esc(page.heading)}</h1>
+    <p>${esc(fill(page.lead))}</p>
+  </header>
+  <main>${intro}${gallery}${sections}
+    <section>
+      <ul>${Object.keys(GUIDES).filter((o) => o !== id).map((o) => `<li><a href="${o}.html">${esc(GUIDES[o][lang].heading)}</a></li>`).join("")}<li><a href="../templates.html">${w.all.replace("{0}", samples.length)}</a></li></ul>
+    </section>
+  </main>
+  <footer>
+    <a href="../">${w.back}</a>
+    <a href="${base}${guidePath(lang === "en" ? "zh" : "en", id)}">${w.other[0]}</a>
+    <a href="https://github.com/SeafoamHare/diagram-style-gallery">GitHub</a>
+  </footer>
+</body>
+</html>
+`;
+}
+for (const id of Object.keys(GUIDES)) for (const lang of ["zh", "en"]) outputs.set(guidePath(lang, id), guidePage(id, lang));
+
 for (const id of Object.keys(TEMPLATE_PAGES)) if (!samples.some((x) => x.id === id)) problems.push(`tools/template-pages.mjs: "${id}" is not in samples.js`);
 samples.forEach((x, i) => {
   if (!TEMPLATE_PAGES[x.id]) { problems.push(`tools/template-pages.mjs: "${x.id}" is missing`); return; }
@@ -556,6 +649,7 @@ ${styles.map((s) => `- [${s.enName}](${SITE}profiles/${s.id}.en.md): id \`${s.id
 
 - [Gallery](${SITE}en/): browse the styles
 - [Templates](${SITE}en/templates.html): everyday processes with their text
+${Object.entries(GUIDES).map(([id, g]) => `- [${g.en.heading}](${SITE}${guidePath("en", id)})`).join("\n")}
 - [Skill](${SITE}skills/styled-diagrams/SKILL.md): this guide as a skill file for coding agents
 - [Source](https://github.com/SeafoamHare/diagram-style-gallery): MIT licensed
 ${Object.entries(catalog.sources).map(([name, src]) => `- [${name}](${src.url}) by ${src.holder}: ${styles.filter((s) => s.basedOn === name).length} styles are adapted from it, under the [MIT licence](${SITE}${src.license})`).join("\n")}
@@ -586,15 +680,36 @@ ${usableStyles.map((s) => `| \`${s.id}\` | ${s.mode} | ${s.en?.bestFor} |`).join
 
 outputs.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${["", "en/", "templates.html", "en/templates.html", ...["zh", "en"].flatMap((lang) => samples.map((x) => templatePath(lang, x.id))), ...styles.map((s) => s.page), ...styles.flatMap((s) => (s.en ? [s.en.page] : [])), ...community.map((s) => s.page)].map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join("\n")}
+${["", "en/", "templates.html", "en/templates.html", ...["zh", "en"].flatMap((lang) => [...Object.keys(GUIDES).map((id) => guidePath(lang, id)), ...samples.map((x) => templatePath(lang, x.id))]), ...styles.map((s) => s.page), ...styles.flatMap((s) => (s.en ? [s.en.page] : [])), ...community.map((s) => s.page)].map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join("\n")}
 </urlset>
 `);
 
 const withLinks = (html, label, lang = "zh", base = "") => html.replace(/(<!-- build:style-links -->)[\s\S]*?(<!-- \/build:style-links -->)/,
   (m, open, close) => `${open}<ul>${[...styles, ...community].map((s) => `<li><a href="${base}${pageOf(s, lang)}">${esc(s.enName ? label(s) : s.name)}</a></li>`).join("")}</ul>${close}`);
+/* What a first visit shows is written into the page, so nothing jumps while the scripts load and search engines
+   see every style. The page draws the same pieces itself later, from home-parts.js. */
+const PIECE = /(<!-- build:(hero-[a-z]+|tabs|uses|gallery) -->)[\s\S]*?(<!-- \/build:\2 -->)/g;
+function withPieces(html, lang) {
+  const before = globalThis.I18N;
+  const t = (zh, ...values) => (lang === "en" && Object.hasOwn(EN, zh) ? EN[zh] : zh).replace(/\{(\d)\}/g, (m, i) => values[i] ?? m);
+  globalThis.I18N = { lang, t };
+  globalThis.DIAGRAM_GALLERY_CATALOG = forBrowser;
+  const Parts = globalThis.HomeParts;
+  Parts.home = lang === "en" ? "../" : "";
+  const all = [...forBrowser.styles, ...community.map((s) => ({ ...s, enName: "", category: "community", isCommunity: true, diagrams: ["everyday"] }))];
+  const getStyle = (id) => all.find((s) => s.id === id);
+  const cats = [...forBrowser.categories, ...(community.length ? [{ id: "community", label: "社群投稿" }] : [])];
+  const pieces = {
+    "hero-text": esc(Parts.heroText()), "hero-pic": Parts.heroPic(getStyle(Parts.HERO_STYLES[0])), "hero-styles": Parts.heroStyles(getStyle, Parts.HERO_STYLES[0]),
+    "hero-samples": Parts.heroSamples(), tabs: Parts.tabs(cats, all, "all"), uses: Parts.useOptions(forBrowser.uses),
+    gallery: Parts.interleave(all).map((s, index) => Parts.card(s, { index })).join("") + Parts.inviteCard(),
+  };
+  globalThis.I18N = before;
+  return html.replace(PIECE, (m, open, name, close) => `${open}${pieces[name].replace(/\n\s*/g, "\n")}${close}`);
+}
 const home = withLinks(read("index.html"), (s) => `${s.name} · ${s.enName}`);
-outputs.set("index.html", home);
-for (const [, n] of home.matchAll(/(\d+) 套/g)) if (Number(n) !== usableStyles.length) problems.push(`index.html: says ${n} styles, there are ${usableStyles.length} to draw in`);
+outputs.set("index.html", withPieces(home, "zh"));
+for (const [, n] of home.replace(PIECE, "").matchAll(/(\d+) 套/g)) if (Number(n) !== usableStyles.length) problems.push(`index.html: says ${n} styles, there are ${usableStyles.length} to draw in`);
 
 /* ---- The English home page: the same page, already translated, for readers and search engines ---- */
 function englishHome() {
@@ -606,14 +721,16 @@ function englishHome() {
     return text;
   };
   const page = home.replace(/<ul>.*?<\/ul>(?=<!-- \/build:style-links)/, "") // names of styles stay as they are
+    .replace(PIECE, "$1$3")
+    .replace(/<a class="btn" id="btnLang".*?<\/a>/, `<a class="btn" id="btnLang" href="./" hreflang="zh-Hant" lang="zh-Hant" data-raw>中文</a>`)
     .replace(/<!-- tools\/build[^>]*-->/, "<!-- Generated by tools/build.mjs from index.html -->")
     .replace('<html lang="zh-Hant"', '<html lang="en" data-home="../"')
     .replace(/>([^<>]*[\u4e00-\u9fff][^<>]*)</g, (m, text) => `>${say(text)}<`)
     .replace(/ (title|placeholder|aria-label|content)="([^"]*[\u4e00-\u9fff][^"]*)"/g, (m, name, text) => ` ${name}="${say(text)}"`)
-    .replace(/ (href|src)="(?!https?:|#|\.\/)([^"]+)"/g, (m, name, path) => ` ${name}="${path === "templates.html" ? path : `../${path}`}"`)
+    .replace(/ (href|src)="(?!https?:|#|\.\/)([^"]+)"/g, (m, name, path) => ` ${name}="${/^(?:templates\.html|guides\/)/.test(path) ? path : `../${path}`}"`)
     .replace(/(rel="canonical" href="|property="og:url" content=")([^"]+)"/g, (m, head, url) => `${head}${url}en/"`)
     .replace("assets/og.png", "assets/og-en.png");
-  return withLinks(page, (s) => s.enName, "en", "../");
+  return withPieces(withLinks(page.replace('id="btnLang" href="./"', 'id="btnLang" href="../"'), (s) => s.enName, "en", "../"), "en");
 }
 outputs.set("en/index.html", englishHome());
 

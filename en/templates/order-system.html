@@ -8,6 +8,7 @@
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/en/templates/order-system.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/templates/order-system.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/templates/order-system.html" />
+  <link rel="alternate" hreflang="x-default" href="https://seafoamhare.github.io/diagram-style-gallery/en/templates/order-system.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="System architecture diagram template in Mermaid: zones, database, queue" />
@@ -21,6 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="../../assets/style-page.css" />
   <script src="../../visits.js" defer></script>
+  <script src="../../assets/page.js" defer></script>
 </head>
 <body class="templates template">
   <header>
@@ -108,8 +110,8 @@
 </g>
 </g>
 </svg></div>
-      <p class="after"><a class="cta" href="../#template/order-system/terminal">Make it mine</a> <span>Style: <a href="../../en/styles/terminal.html">CLI Terminal / TUI Box Drawing</a></span></p>
-      <pre>---
+      <p class="after"><a class="cta" href="../#template/order-system/terminal">Make it mine</a> <a class="btn" href="../../thumbs/en/templates/order-system-picture.png" download="System architecture diagram (Mermaid).png" data-visit="template-png">Download PNG</a> <button class="btn" data-share>Share</button> <span>Style: <a href="../../en/styles/terminal.html">CLI Terminal / TUI Box Drawing</a></span></p>
+      <pre id="source">---
 title: Order system
 ---
 flowchart LR
@@ -124,6 +126,7 @@ flowchart LR
   order -.-&gt;|events| bus[[Kafka]]
   bus -.-&gt; mail[Notifications&lt;br/&gt;Email · SMS]
   pay --&gt; bank[Bank API]:::ext</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="source">Copy the text</button></p>
     </div>
     <section>
       <h2>Settle these before you use it</h2>
@@ -216,8 +219,8 @@ flowchart LR
     </section>
     <section>
       <h2>Other templates</h2>
-      <ul class="cards"><li><a href="login.html"><img src="../../thumbs/en/templates/login.png" width="1200" height="630" alt="" loading="lazy" />Sign-in sequence diagram (Mermaid)</a></li><li><a href="order-status.html"><img src="../../thumbs/en/templates/order-status.png" width="1200" height="630" alt="" loading="lazy" />Order status state diagram (Mermaid)</a></li><li><a href="leave-request.html"><img src="../../thumbs/en/templates/leave-request.png" width="1200" height="630" alt="" loading="lazy" />Leave request flowchart</a></li><li><a href="returns.html"><img src="../../thumbs/en/templates/returns.png" width="1200" height="630" alt="" loading="lazy" />Returns and refunds flowchart</a></li></ul>
-      <p><a href="../templates.html">See all 13 templates</a></p>
+      <ul class="cards"><li><a href="login.html"><img src="../../thumbs/en/templates/login.png" width="1200" height="630" alt="" loading="lazy" />Sign-in sequence diagram (Mermaid)</a></li><li><a href="order-status.html"><img src="../../thumbs/en/templates/order-status.png" width="1200" height="630" alt="" loading="lazy" />Order status state diagram (Mermaid)</a></li><li><a href="pull-request.html"><img src="../../thumbs/en/templates/pull-request.png" width="1200" height="630" alt="" loading="lazy" />Pull request flowchart</a></li><li><a href="leave-request.html"><img src="../../thumbs/en/templates/leave-request.png" width="1200" height="630" alt="" loading="lazy" />Leave request flowchart</a></li></ul>
+      <p><a href="../templates.html">See all 21 templates</a></p>
     </section>
   </main>
   <footer>
