@@ -1,7 +1,7 @@
 {
   "name": "diagram-style-gallery",
   "version": "1.0.0",
-  "description": "Draws Mermaid flowcharts and plain steps in a visual style of your choice, without a browser",
+  "description": "Draws Mermaid flowcharts, sequence and state diagrams and plain steps in a visual style of your choice, without a browser",
   "private": true,
   "license": "MIT",
   "homepage": "https://seafoamhare.github.io/diagram-style-gallery/",

@@ -70,6 +70,7 @@ test.describe("text becomes a picture", () => {
     await source(page).fill("erDiagram\n A ||--o{ B : has");
     expect(await copiedBy(page, () => page.click("#btnMineAsk"))).toContain("A ||--o{ B : has");
     await source(page).fill("幫我畫一張請假流程圖");
+    await expect(page.locator("#btnMineAsk")).toHaveText("請 AI 整理成步驟"); // the button changes a moment after typing stops
     const ask = await copiedBy(page, () => page.click("#btnMineAsk"));
     expect(ask).toContain("步驟A -> 步驟B");
     expect(ask).toContain("幫我畫一張請假流程圖");

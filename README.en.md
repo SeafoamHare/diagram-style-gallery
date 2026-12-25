@@ -1,14 +1,14 @@
 # Diagram Style Gallery
 
-[中文](README.md) · **[Open the site](https://seafoamhare.github.io/diagram-style-gallery/?lang=en)**
+[中文](README.md) · **[Open the site](https://seafoamhare.github.io/diagram-style-gallery/en/)**
 
-Type a few steps or paste Mermaid, pick a style, download a good-looking flowchart. 35 styles, which your AI agent can follow too. Free, no sign-up, no dependencies.
+Type a few steps or paste Mermaid, pick one of 33 styles, download a polished flowchart. Your AI agent or your terminal can do it too. Free, no sign-up, no watermark.
 
-[![One Mermaid diagram in four styles](assets/restyle.webp)](https://seafoamhare.github.io/diagram-style-gallery/?lang=en#composer/mine/mondrian)
+[![One Mermaid diagram in four styles](assets/restyle.webp)](https://seafoamhare.github.io/diagram-style-gallery/en/#composer/mine/mondrian)
 
 ## The quickest way
 
-Open [Make my diagram](https://seafoamhare.github.io/diagram-style-gallery/?lang=en#composer), paste your text, press "Download PNG". No Mermaid needed, one step per line will do:
+Open [Make my diagram](https://seafoamhare.github.io/diagram-style-gallery/en/#composer), paste your text, press "Download PNG". Or start from one of 13 [templates](https://seafoamhare.github.io/diagram-style-gallery/en/templates.html): leave requests, returns, complaints, onboarding, purchasing and more. No Mermaid needed, one step per line will do:
 
 ```text
 Customer orders -> In stock?
@@ -20,11 +20,11 @@ A step ending in "?" becomes a decision, and words after ":" are written on the 
 
 ## What you can do
 
-- **[Pick a style](https://seafoamhare.github.io/diagram-style-gallery/?lang=en)**: every style shows the same architecture, flowchart and sequence diagrams, so you can compare them fairly. Search, save, or compare side by side.
-- **[Draw your diagram](https://seafoamhare.github.io/diagram-style-gallery/?lang=en#composer)**: it is laid out and styled for you. Download PNG, SVG or HTML, or copy the picture straight into your slides. Your text stays in your browser unless you share a link.
-- **Use your company colour**: pick one main colour. For more, "Advanced settings" changes the wall, light, glass, boxes and colours layer by layer.
+- **[Pick a style](https://seafoamhare.github.io/diagram-style-gallery/en/)**: every style draws the same process, so you can compare them fairly. Search with words such as "cute", "corporate" or "retro", filter by use (slides, reports, handbooks, printing), save, or compare side by side.
+- **[Draw your diagram](https://seafoamhare.github.io/diagram-style-gallery/en/#composer)**: it is laid out and styled for you. Download PNG, SVG or HTML, or copy the picture straight into your slides. Your text stays in your browser unless you share a link.
+- **Use your company colour**: pick one main colour or type its code. For more, "Advanced settings" changes the wall, light, glass, boxes and colours layer by layer.
 - **Share**: each style has its own URL. Your changes and your diagram travel inside the link.
-- **Hand it to AI**: each style has a full spec with sizes, type, line weights and paste-ready SVG definitions.
+- **Hand it to AI**: an assistant that can write Mermaid can give you the finished picture, with a command or a single link. Each style also has a full spec with sizes, type, line weights and paste-ready SVG definitions.
 
 ## Draw from the command line
 
@@ -34,18 +34,19 @@ No web page needed, which suits a whole folder of diagrams. It needs Node 20 or 
 npx --yes github:SeafoamHare/diagram-style-gallery docs --style blueprint
 ```
 
-This finds every `.mmd` file in `docs` and puts an SVG next to each, the same as the site would draw. Save plain steps as `.txt` and name the file.
+This finds every `.mmd` file in `docs` and puts an SVG next to each, the same as the site would draw. Name a `.md` file and every Mermaid block in it becomes a picture, such as `README-1.svg`. Save plain steps as `.txt` and name the file.
 
 | Option | What it does |
 |---|---|
 | `--style` | a style id (see `--list`), a recipe `.json` copied from the site, or a share link |
+| `--dark blueprint-dark` | also draws a dark version and prints a `<picture>` that follows the reader's light or dark mode, ready for a README |
 | `--color 00857c` | uses your company colour |
 | `--out folder` | puts the SVG files somewhere else |
 | `--link` | prints a link for changing each diagram by hand on the site, where you can also get a PNG |
 | `--check` | writes nothing, only checks that the SVG files are up to date |
 | `--json` | reports as JSON, for scripts and AI agents |
 
-A diagram that cannot be drawn is reported with its file and line, and the exit code is 1. Sequence diagrams and other kinds in a folder are skipped.
+A diagram that cannot be drawn is reported with its file and line, and the exit code is 1. Kinds that are not supported yet (class, ER and so on) are skipped when they are in a folder.
 
 To update the pictures whenever a source changes, add this file to your GitHub project:
 
@@ -79,21 +80,25 @@ To keep the look fixed while the gallery changes, add a version to the package n
 
 ## For AI agents
 
-Paste this to your agent. Style ids are listed in [llms.txt](https://seafoamhare.github.io/diagram-style-gallery/llms.txt).
+Paste this to your assistant:
 
 ```text
-Read https://seafoamhare.github.io/diagram-style-gallery/profiles/risograph.en.md first, then draw my diagram to that spec.
+Read https://seafoamhare.github.io/diagram-style-gallery/llms.txt, pick a style that fits, and draw this process for me:
 ```
+
+- Agents that can run commands write the SVG. Chat assistants answer with a link that opens the finished picture.
+- Such a link is `https://seafoamhare.github.io/diagram-style-gallery/#draw/<style id>/<percent-encoded Mermaid>`. The text stays in the link and is not sent to the server.
+- For Claude Code and other tools with skills, copy [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md) into your skills folder. From then on "draw a flowchart of ..." uses it.
 
 ## Submit your style
 
-Change a style under "Make my diagram" until you like it, then choose "Submit to gallery" under "More" and give it a name. It opens a GitHub issue with everything filled in. No fork, no code. Your handle appears on the card once it is accepted. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Change a style under "Make my diagram" until you like it, then choose "Submit to gallery" under "More" and give it a name. It opens a GitHub issue with everything filled in. No fork, no code. Once it is accepted, your handle appears on the card, the style gets a page and a badge of its own, and the command draws in it by name. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Limits
 
-- Automatic layout covers plain steps and Mermaid `flowchart` / `graph`, up to 80 nodes and 160 links. Other diagram types are not supported yet.
+- Automatic layout covers plain steps and Mermaid `flowchart`, `sequenceDiagram` and `stateDiagram`, up to 80 nodes and 160 links. Other kinds (class, ER, Gantt and so on) are not supported yet.
 - Mermaid `style` and `classDef` lines are ignored, because the style decides the look. A `class` named `external`, `db`, `cache`, `user` and so on maps to a node role. Subgraphs can be nested, and a link can point at a whole subgraph.
-- On your own diagram a style is rebuilt from five material layers, so header ornaments and special frames can differ slightly from the samples in the gallery.
+- "Interactive Click-to-Inspect" and "Animated Flow" are demonstration pages and cannot be applied to your diagram, which leaves 33 styles to draw in.
 - Exported SVGs do not embed fonts and fall back to system fonts where Geist is missing. PNGs embed them.
 
 ## Run it locally
