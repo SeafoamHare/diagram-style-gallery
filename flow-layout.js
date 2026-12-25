@@ -201,15 +201,18 @@
   // "Next token" is a name; "Next, ship it" and "next pack the box" only connect.
   const CONNECTIVE = /^(?:首先|然後|接著|接下來|最後|(?:then|finally)\b|(?:first|next)\b(?=\s*[,:：，]|\s+\S+\s+\S))[，,:：]?\s*(?=\S{2})/i;
   const LEAVES = /不能|不可|不得|不予|不受理|無法|拒絕|婉拒|駁回|結束|終止|中止|停止|取消|放棄|作廢|退回|重新|重做|重試|重填|回到|返回|\b(?:end|stop|cancel|abort|exit|retry|re-?run|redo|repeat|return|go back|start over|refuse|reject|deny|decline)\b/i;
-  const NOTE = /^(?:※|＊|\*(?=\S)(?!\*)|註\s*\d*\s*[:：]|備註|附註|注意事項|note\s*:)/i;
+  const NOTE = /^(?:※|＊|\*(?=\S)(?!\*)|註\s*\d*\s*[:：]|[【［「[]?(?:備註|附註|注意事項|補充說明)|(?:notes?|remarks?)\s*:)/i;
+  const NOTE_HEAD = /^[【［「[]?(?:注意事項|備註|附註|補充說明|notes?|remarks?)[】］」\]]?\s*[:：]?$/i;
   const PROCESS = /(?:流程圖?|步驟|程序|作業|SOP|process|workflow|steps|procedure)$/i;
   // Answers people write under a question, on their own or in front of ":" or an arrow.
   const ANSWER = /^(?:是的?|否|有的?|沒有?|無|對|錯|不對|不是|要|不要|可以?|不可以?|行|不行|能|不能|會|不會|(?:不|未|沒)?(?:同意|核准|通過|合格|完整|符合|足夠|成功|滿意|合理|及格|正確)|失敗|退件|超過|(?:沒|未|不)超過|懂了?|(?:還)?不懂|yes|no|y|n|true|false|ok|pass(?:ed)?|fail(?:ed)?|approved?|rejected?|valid|invalid|success|failure|found|not found)$/i;
   const ASKS = /[?？]$|是否|有沒有|有無|是不是|能不能|可不可以|能否|可否|要不要|會不會|夠不夠|\bwhether\b/i;
   const BRANCH = /^(.{1,14}?)\s*(?:[-－—–]+[>＞]|[=＝]+[>＞]|[→⟶➔➜➝⇒▶►➤]|[:：](?!\d))\s*(\S.*)$/;
   // "go to step 3" and "continue" name a place in the list instead of a step of their own.
-  const JUMP = /^(?:請|則|就)?(?:(?:進入|回到|返回|跳到|前往|接|到|至|go (?:back )?to|back to|return to|jump to|continue (?:to|with)|proceed to)\s*)?(?:第\s*(\d+|[一二三四五六七八九十])\s*步驟?|步驟\s*(\d+|[一二三四五六七八九十])|step\s*(\d+))$/i;
-  const GO_ON = /^(?:請|則|就)?(?:(?:進入|前往|到)?下一步驟?|繼續(?:下一步|流程|往下)?|往下|continue|next step|go on|proceed)$/i;
+  const JUMP = /^(?:請|則|就)?(?:(?:進入|進行|進到|執行|回到|返回|重回|退回到?|退至|退到|回|跳到?|跳至|前往|接續?|到|至|go (?:back )?to|back to|return to|jump to|continue (?:to|with)|proceed to)\s*)?(?:第\s*(\d+|[一二三四五六七八九十]{1,3})\s*[步項點]驟?|步驟\s*(\d+|[一二三四五六七八九十]{1,3})|step\s*(\d+)|(?<=[到至回])\s*[（(]?(\d+|[一二三四五六七八九十]{1,3})[）)]?)$/i;
+  // "back to evaporation" names a step that is already there.
+  const BACK_TO = /^(?:請|則|就|再|並)?(?:重新)?(?:回到|返回|退回到?|跳回|再?回去?|(?:go |jump |loop )?back to|return to)\s*[「『"“]?(.+?)[」』"”]?$/i;
+  const GO_ON = /^(?:請|則|就)?(?:(?:進入|進行|進到|執行|前往|到)?下一步驟?|繼續(?:下一步|流程|往下)?|往下|continue|next step|go on|proceed)$/i;
   // The wording of a condition without its "not", so that a pair of opposites can be told apart from two questions.
   const bareCondition = (text) => text.replace(/沒有|不是|是否|的話|[沒未不無有是已了\s?？]|\b(?:not|no|is|are|do|does|doesn't|don't|isn't|aren't)\b/gi, "").toLowerCase();
   const NEGATIONS = /[沒未不無]|\bnot\b|n't\b|\bno\b/gi;
@@ -224,13 +227,14 @@
   const untab = (text) => text.replace(new RegExp(`^([ \\t]*)(\\d+(?:\\.\\d+)*[.)、．]|\\d+(?:\\.\\d+)+|${NUM}[、.．]|[（(](?:\\d+|${NUM})[)）]|[*•·・‧▪◦●○■□○-])\\t+`, "gm"), "$1$2 ");
 
   // Spreadsheet cells arrive separated by tabs, tables in chat answers as | a | b |.
-  const TABLE_HEAD = /^(?:步驟|流程|階段|項目|事項|活動|內容|工作|作業|(?:工作|作業|活動)(?:內容|項目)|負責.*|人員|部門|單位|時間|期限|日期|說明|備註|名稱|編號|序號|從|到|起點|終點|來源|目的地?|目標|角色|系統|下一步驟?|後續|條件|判斷|結果|標籤|steps?|tasks?|names?|owner|who|role|team|department|from|to|source|target|next(?: steps?)?|label|condition|when|no\.?|#|id|time|dates?|notes?|description)$/i;
+  const TABLE_HEAD = /^(?:步驟|流程|階段|項目|事項|活動|內容|工作|作業|(?:工作|作業|活動|流程|步驟)(?:內容|項目|流程|步驟|名稱|說明)|(?:負責|權責|承辦|經辦|執行|主辦|協辦).*|人員|部門|單位|.{0,2}(?:時間|時限|期限|日期)|天數|工時|說明|備註|注意事項|(?:使用|相關|應附)?(?:表單|文件|附件)|名稱|編號|序號|項次|從|到|起點|終點|來源|目的地?|目標|角色|系統|下一步驟?|後續|條件|判斷|結果|標籤|steps?|tasks?|names?|owner|who|role|team|department|from|to|source|target|next(?: steps?)?|label|condition|when|no\.?|#|id|time|dates?|notes?|description)$/i;
   const COLUMN = {
-    name: /^(?:步驟|流程|項目|事項|活動|工作|作業|(?:工作|作業|活動)(?:內容|項目)|名稱|從|起點|來源|steps?|tasks?|activit(?:y|ies)|names?|from|source)$/i,
+    name: /^(?:步驟|流程|項目|事項|活動|工作|作業|(?:工作|作業|活動|流程|步驟)(?:內容|項目|流程|步驟|名稱)|名稱|從|起點|來源|steps?|tasks?|activit(?:y|ies)|names?|from|source)$/i,
     next: /^(?:下一步驟?|後續|到|終點|目的地?|目標|next(?: steps?)?|to|target)$/i,
     label: /^(?:條件|判斷|結果|標籤|condition|when|label)$/i,
-    number: /^(?:編號|序號|no\.?|#|id)$/i,
+    number: /^(?:編號|序號|項次|no\.?|#|id)$/i,
   };
+  const VERDICT = /^(?:有|沒有|無|是|否|可|不可|可以|不可以|支援|不支援|高|中|低|yes|no|high|low|medium|[✓✔✗✘×○●△▲oxvyn])$/i;
   function readTable(text) {
     // Word puts a tab after the number or bullet of a list. That is a list, not a table.
     const source = untab(text);
@@ -246,6 +250,8 @@
     });
     if (rows.length < 2 || others > rows.length) return null;
     const known = rows[0].cells.filter((c) => TABLE_HEAD.test(c)).length;
+    const verdicts = rows.slice(1).flatMap((r) => r.cells.slice(1)).filter(Boolean);
+    if (!known && rows[0].cells.length > 2 && verdicts.filter((c) => VERDICT.test(c)).length * 2 > verdicts.length) throw new ParseError(rows[0].line, "compare");
     const head = piped || known * 2 >= rows[0].cells.length ? rows.shift().cells : [];
     const column = (kind) => head.findIndex((c) => COLUMN[kind].test(c));
     const next = column("next");
@@ -391,9 +397,23 @@
     return [...out, rest].map((t) => ({ ...st, text: out.length ? t.trim().replace(/[；;，,、]\s*$/, "") : t })).filter((x) => x.text);
   }
 
+  // 「3.」「三、」「第三步」「⑶」 all say 3.
+  const HAN = "一二三四五六七八九";
+  const hanNumber = (text) => {
+    const [, tens, ten, ones] = text.match(/^([一二三四五六七八九])?(十)?([一二三四五六七八九])?$/) || [];
+    return ten ? (tens ? HAN.indexOf(tens) + 1 : 1) * 10 + (ones ? HAN.indexOf(ones) + 1 : 0) : tens ? HAN.indexOf(tens) + 1 : 0;
+  };
+  const numberOf = (mark) => {
+    const circled = mark.match(/[①-⑳]/);
+    if (circled) return circled[0].codePointAt(0) - 0x245f;
+    return Number((mark.match(/\d+/) || [0])[0]) || hanNumber((mark.match(/[一二三四五六七八九十]+/) || [""])[0]);
+  };
+
   const branchOf = (text) => {
     const [, label, to] = text.match(BRANCH) || [];
-    return label && !STEP_ARROW.test(label) ? { label: label.trim(), text: to.trim().replace(/[。；;]$/, "") } : null;
+    if (label && !STEP_ARROW.test(label)) return { label: label.trim(), text: to.trim().replace(/[。；;]$/, "") };
+    const [, answer, then] = text.match(/^(\S{1,4})[ \u3000]+(\S.*)$/) || [];
+    return answer && CJK.test(answer) && ANSWER.test(answer) ? { label: answer, text: then.trim().replace(/[。；;]$/, "") } : null;
   };
 
   // "1. Pay: enter your card" is a step with a short explanation. 32 letters are as wide as 16 Chinese characters.
@@ -414,10 +434,17 @@
       const mark = kind === "number" ? inner.match(NUMBERED)[0] : "";
       const bare = (kind === "number" ? inner.replace(NUMBERED, "") : inner).trim();
       const style = !mark ? "" : /^\d+(?:\.\d+)+\s/.test(mark) ? "deep" : /^\d/.test(mark) ? "digit" : /^[（(]/.test(mark) ? "bracket" : new RegExp(`^${NUM}`).test(mark) ? "han" : "word";
-      return { ...s, kind, style, no: Number((mark.match(/\d+/) || [0])[0]), text: bare, free: STEP_ARROW.test(bare) || IF.test(bare) || OTHERWISE.test(bare) };
+      return { ...s, kind, style, no: numberOf(mark), text: bare, free: STEP_ARROW.test(bare) || IF.test(bare) || OTHERWISE.test(bare) };
     });
     // Offers of further help and footnotes come after the steps, whatever they look like.
     const notes = rows.filter((r, i) => i > 1 && (NOTE.test(r.text) || (i > rows.length - 3 && (SMALL_TALK.test(r.text) || SIGNOFF.test(r.text)))));
+    // "Notes:" on a line of its own takes the list below it along, up to the next chapter.
+    for (const n of notes.filter((r) => NOTE_HEAD.test(r.text))) {
+      for (let k = rows.indexOf(n) + 1; k < rows.length && rows[k].kind !== "heading" && !(rows[k].style === "han" && n.style === "han"); k++) {
+        if (rows[k].kind === "plain" && rows[k].free) break;
+        if (!notes.includes(rows[k])) notes.push(rows[k]);
+      }
+    }
     const from = rows.indexOf(notes.find((n) => SMALL_TALK.test(n.text) || SIGNOFF.test(n.text)));
     for (const r of from > 0 ? [...new Set([...notes, ...rows.slice(from)])] : notes) { rows.splice(rows.indexOf(r), 1); skipped++; }
 
@@ -476,7 +503,7 @@
           continue;
         }
         for (const r of item.under) {
-          if ((item.sub || "").length + r.text.length <= 40) item.sub = [item.sub, r.text].filter(Boolean).join("、");
+          if ((item.sub || "").length + r.text.length <= 40) item.sub = [item.sub, r.text.replace(/[。；;]$/, "")].filter(Boolean).join("、");
           else skipped++;
         }
       }
@@ -495,6 +522,21 @@
       if (levels.length > 2 && items[0].indent === Math.min(...levels) && !items.some((r) => r.free || r.branches || ASKS.test(r.text))) {
         items.forEach((r, i) => { r.next = items.slice(i + 1, items.findIndex((x, k) => k > i && x.indent <= r.indent) + 1 || undefined).filter((x, k, all) => x.indent > r.indent && x.indent === all[0].indent).map((x) => x.text); });
       }
+      // So is one of two levels when at least two headings have two or more lines of their own.
+      if (levels.length === 2 && !items.some((r) => r.free || r.branches || ASKS.test(r.text) || r.next)) {
+        const top = Math.min(...levels);
+        const heads = items.filter((r) => r.indent === top);
+        const below = (r) => { const at = items.indexOf(r) + 1; const end = items.findIndex((x, k) => k >= at && x.indent === top); return items.slice(at, end < 0 ? undefined : end); };
+        const full = heads.filter((r) => below(r).length > 1);
+        if (full.length > 1 && full.length >= heads.length - 1 && !PROCESS.test(title) && items[0].indent === top) {
+          const root = title || (below(items[0]).length ? "" : heads.shift().text);
+          for (const r of heads) r.next = below(r).map((x) => x.text);
+          for (const r of items) if (!r.next) r.next = [];
+          if (title) items.unshift({ ...items[0], text: title });
+          if (root) items[0].next = heads.map((r) => r.text);
+          return { title: "", items, skipped };
+        }
+      }
       // A single line of short words is a list of steps too.
       if (items.length === 1 && !items[0].free) {
         const words = items[0].text.split(/\s+/);
@@ -505,14 +547,43 @@
     return { title, items: items.length ? items : rows, skipped };
   }
 
+  // 「超過 3 天？」 and 「超過3天?」 are one step. So are "Ship it" and "ship it".
+  const sameName = (text) => {
+    const plain = text.normalize("NFKC").replace(/[ \t]+/g, " ").replace(/ (?=[\u3000-\u9fff])|(?<=[\u3000-\u9fff]) /g, "");
+    return plain.length > 3 ? plain.toLowerCase() : plain;
+  };
+
+  /* A step nothing leads to, next to one that is called almost the same, is mostly a name changed in
+     one place and not in the other. Reported, never corrected: only the writer can know. */
+  function looksRenamed(nodes, edges) {
+    const near = (a, b) => {
+      const [x, y] = [sameName(a), sameName(b)].map((t) => [...t.replace(/[?.!。]$/, "")]);
+      const [short, long] = x.length < y.length ? [x, y] : [y, x];
+      if (short.length < 2) return false;
+      if (long.length - short.length <= Math.max(1, short.length / 2) && long.join("").includes(short.join(""))) return true;
+      if (short.length < 4) return false;
+      let row = Array.from({ length: short.length + 1 }, (_, i) => i);
+      long.forEach((ch, i) => { const next = [i + 1]; short.forEach((c, j) => next.push(Math.min(row[j + 1] + 1, next[j] + 1, row[j] + (c === ch ? 0 : 1)))); row = next; });
+      return row[short.length] <= Math.floor(short.length / 4);
+    };
+    const joined = (a, b) => edges.some((e) => (e.from === a.id && e.to === b.id) || (e.from === b.id && e.to === a.id));
+    return nodes.slice(1).filter((n) => !edges.some((e) => e.to === n.id)).flatMap((n) => {
+      const like = nodes.find((o) => o !== n && !joined(o, n) && !edges.some((e) => e.from === o.id) && near(o.lines[0], n.lines[0]));
+      return like ? [{ lost: n.id, like: like.id }] : [];
+    });
+  }
+
   function parseSteps({ title, items, skipped }, direction) {
     const nodes = new Map();
+    const names = new Map(); // spelling without spaces and width -> the name it was first written with
     const edges = [];
     const numbers = new Map(); // step number -> its box
     const touch = (label, sub) => {
       const lines = cleanLabel(label);
-      const key = lines.join("\n");
-      if (!key) return null;
+      const spelled = lines.join("\n");
+      if (!spelled) return null;
+      if (!names.has(sameName(spelled))) names.set(sameName(spelled), spelled);
+      const key = names.get(sameName(spelled));
       if (!nodes.has(key)) {
         const asks = /[?？]$/.test(key);
         nodes.set(key, { id: key, lines, shape: asks ? "diamond" : "box", role: "service", explicitRole: false, cluster: null });
@@ -539,6 +610,9 @@
     let asked = null; // the decision an "otherwise" belongs to
     let condition = ""; // the wording of the last "if"
     const jumps = []; // links to a step by its number, drawn once every step is known
+    const order = []; // the steps as listed, for lists without numbers
+    const arrowed = joined.filter((s) => s.listed && STEP_ARROW.test(s.text)).length;
+    const mostlyPlain = arrowed * 2 < joined.filter((s) => s.listed).length;
     const say = (yes) => (CJK.test(asked) ? (yes ? "是" : "否") : yes ? "yes" : "no");
     // A way that ends, refuses or goes back does not run on into the next step, unless nothing else does.
     const goingOn = () => {
@@ -548,7 +622,8 @@
     const step = (text, line, sub) => {
       const to = touch(text, sub);
       if (!to) return null;
-      const came = open.length > 1 ? goingOn() : open;
+      // A way already led here by name, and now the list gets to that step: the other ways went elsewhere.
+      const came = open.some((o) => o.from === to) ? [] : open.length > 1 ? goingOn() : open;
       for (const o of came) link(o.from, to, o.label, "solid", line);
       before = came.length ? came[0].from : null;
       open = [{ from: to, label: "" }];
@@ -605,9 +680,9 @@
       nodes.get(question).shape = "diamond";
       open = [];
       for (const way of ways) {
-        const [, a, b, c] = way.text.match(JUMP) || [];
+        const at = (way.text.match(JUMP) || []).slice(1).find(Boolean);
         if (GO_ON.test(way.text)) { open.push({ from: question, label: way.label }); continue; }
-        if (a || b || c) { jumps.push({ from: question, label: way.label, no: a || b || c, line }); continue; }
+        if (at) { jumps.push({ from: question, label: way.label, no: at, line, text: way.text }); continue; }
         const [name, ...then] = way.text.split(STEP_ARROW).filter((x, i) => i % 2 === 0);
         let end = touch(name);
         link(question, end, way.label, "solid", line);
@@ -632,6 +707,7 @@
       }
       if (branches) {
         const question = step(text, line, sub);
+        order.push(question);
         if (no) numbers.set(no, question);
         if (question) branch(question, branches, line);
         longest = Math.max(longest, nodes.size);
@@ -642,7 +718,14 @@
         // `A -> B: yes` names the link, as in PlantUML and D2.
         const named = parts[parts.length - 1].match(NAMED);
         if (named) parts[parts.length - 1] = named[1];
+        const inList = listed && mostlyPlain;
+        const known = nodes.size;
         let from = touch(parts[0]);
+        if (inList && nodes.size > known) {
+          for (const o of open.length > 1 ? goingOn() : open) link(o.from, from, o.label, "solid", line);
+        }
+        if (no) numbers.set(no, from);
+        order.push(from);
         let answer = "";
         let rule = "";
         for (let i = 2; i < parts.length; i += 2) {
@@ -656,7 +739,7 @@
           answer = "";
           if (to) from = to;
         }
-        open = []; // the next plain line starts a chain of its own
+        open = inList && from ? [{ from, label: "" }] : []; // elsewhere the next plain line starts a chain of its own
         before = asked = null;
         condition = "";
         if (rule) { open = [{ from, label: answer }]; conditions(rule, line); }
@@ -674,17 +757,29 @@
       } else if (OTHERWISE.test(text) && asked) plain(text, line);
       else if (sub || (listed && !OTHERWISE.test(text))) step(text.replace(/[。；;]$/, ""), line, sub);
       else plain(text, line);
-      if (no) numbers.set(no, [...nodes.keys()][was] || (open[0] && open[0].from));
+      const here = [...nodes.keys()][was] || (open[0] && open[0].from);
+      order.push(here);
+      if (no) numbers.set(no, here);
       longest = Math.max(longest, nodes.size);
     }
-    for (const { from, label, no, line } of jumps) link(from, numbers.get(Number(no) || "一二三四五六七八九十".indexOf(no) + 1), label, "solid", line);
+    // Without numbers in the list, "step 2" is the second one. A place that does not exist stays readable as a box.
+    const placeOf = (no) => numbers.get(no) || (numbers.size ? null : order[no - 1]);
+    for (const { from, label, no, line, text } of jumps) link(from, placeOf(Number(no) || hanNumber(no)) || touch(text), label, "solid", line);
+    for (const n of [...nodes.values()]) {
+      const [, name] = n.lines.length === 1 ? n.lines[0].match(BACK_TO) || [] : [];
+      const back = name && names.get(sameName(name));
+      if (!back || back === n.id || edges.some((e) => e.from === n.id) || !edges.some((e) => e.to === n.id)) continue;
+      for (const e of edges) if (e.to === n.id) e.to = back;
+      nodes.delete(n.id);
+    }
     // A step that branches on a condition is a decision, question mark or not.
     for (const n of nodes.values()) if (edges.filter((e) => e.from === n.id && e.label).length > 1) n.shape = "diamond";
     // The step everything starts from gets the rounded start shape people expect.
     for (const n of nodes.values()) {
       if (n.shape === "box" && !edges.some((e) => e.to === n.id) && edges.some((e) => e.from === n.id)) Object.assign(n, { shape: "pill", role: "input" });
     }
-    return { title, auto: !direction, direction: direction || (longest > 6 ? "TD" : "LR"), nodes: [...nodes.values()], clusters: [], edges, ignored: 0, skipped, steps: true };
+    const boxes = [...nodes.values()];
+    return { title, auto: !direction, direction: direction || (longest > 6 ? "TD" : "LR"), nodes: boxes, clusters: [], edges, ignored: 0, skipped, steps: true, renamed: looksRenamed(boxes, edges) };
   }
 
   function parse(source) {
@@ -1121,6 +1216,26 @@
       bwd.set(it, x);
     }
     for (const it of order) it.pos = (fwd.get(it) + bwd.get(it)) / 2;
+  }
+
+  // The words of a line cut short at a frame move to the part that is left, clear of boxes and other words.
+  function backOnLine(label, points, taken) {
+    const [cx, cy] = [label.x + label.w / 2, label.y + label.h / 2];
+    const pairs = points.slice(1).map((q, i) => [points[i], q]);
+    const on = ([[x0, y0], [x1, y1]]) => cx > Math.min(x0, x1) - 1 && cx < Math.max(x0, x1) + 1 && cy > Math.min(y0, y1) - 1 && cy < Math.max(y0, y1) + 1;
+    if (pairs.some(on)) return label;
+    const hits = (at) => taken.filter((o) => at.x < o.x + o.w && at.x + at.w > o.x && at.y < o.y + o.h && at.y + at.h > o.y).length;
+    let best = null;
+    for (const [[x0, y0], [x1, y1]] of pairs) {
+      const long = Math.abs(x1 - x0) + Math.abs(y1 - y0);
+      const room = long - (y0 === y1 ? label.w : label.h);
+      for (const f of [0.5, 0.4, 0.6, 0.3, 0.7]) {
+        const at = { ...label, x: x0 + (x1 - x0) * f - label.w / 2, y: y0 + (y1 - y0) * f - label.h / 2 };
+        const bad = hits(at) * 1000 + Math.max(0, 16 - room) * 4 - Math.min(long, 200) / 10;
+        if (!best || bad < best.bad) best = { bad, at };
+      }
+    }
+    return best ? best.at : label;
   }
 
   function layout(graph) {
@@ -1560,8 +1675,10 @@
       }
       let points = pts.map(([m, c]) => point(m, c));
       if (e.reversed) points.reverse();
+      const uncut = points;
       if (e.src.toGroup !== undefined) points = cutAtFrame(points, frameRect.get(e.src.toGroup));
       if (e.src.fromGroup !== undefined) points = cutAtFrame(points.reverse(), frameRect.get(e.src.fromGroup)).reverse();
+      if (label && points !== uncut) label = backOnLine(label, points, [...outNodes, ...outEdges.map((o) => o.label).filter(Boolean)]);
       outEdges.push({ points, kind: e.src.kind, head: e.src.head, tail: e.src.tail, label, from: e.src.from, to: e.src.to });
     }
     for (const e of loops) {

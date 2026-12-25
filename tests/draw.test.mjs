@@ -132,3 +132,13 @@ test("it refuses to overwrite work that is not its own, or to guess", () => {
   }
   assert.ok(!p.has("o/b.svg"));
 });
+
+test("the button that fixes contrast can fix any colour", () => {
+  const { autoFixContrast, evaluateRecipeContrast } = globalThis.DiagramEngine;
+  for (const nodeStyle of ["color-block", "solid-hero"]) {
+    for (const hex of ["#e53935", "#1877f2", "#ee4d2d", "#e91e63", "#e8344e", "#7f7f7f", "#00a86b", "#ff8a00"]) {
+      const recipe = { ...globalThis.DrawKit.PRESET_RECIPES.blueprint, nodeStyle, accentColor: hex, linkColor: hex, trimColor: hex };
+      assert.ok(evaluateRecipeContrast(autoFixContrast(recipe)).ok, `${nodeStyle} ${hex}`);
+    }
+  }
+});
