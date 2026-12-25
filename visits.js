@@ -8,7 +8,7 @@
 (function () {
   "use strict";
 
-  const CODE = ""; // yours in https://<code>.goatcounter.com; while it is empty nothing is sent
+  const CODE = "seafoamhare"; // https://seafoamhare.goatcounter.com; empty turns counting off
   const SITE = "https://seafoamhare.github.io/diagram-style-gallery/";
   const REPO = "https://github.com/SeafoamHare/diagram-style-gallery";
   const STORAGE_SKIP = "skipgc"; // the name GoatCounter's own script uses
