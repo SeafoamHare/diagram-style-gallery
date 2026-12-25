@@ -194,7 +194,7 @@
   function claim() {
     if (!cState.borrowed) return;
     cState.borrowed = false;
-    if (location.hash.startsWith("#r/")) window.GalleryApp.syncUrl("replace");
+    if (Share.IS_SHARED.test(location.hash)) window.GalleryApp.syncUrl("replace");
   }
 
   function restoreDraft() {
@@ -503,11 +503,19 @@
     toast(t("已依未鎖定圖層混搭新組合 🎲"));
   }
 
+  const builtIn = (slug) => window.DIAGRAM_GALLERY_CATALOG.styles.find((s) => s.id === slug);
+  const canDrawIn = (slug) => Boolean(builtIn(slug)) && !Draw.NOT_FOR_PICTURES.includes(slug);
+
+  function preset(slug) {
+    const meta = builtIn(slug);
+    const recipe = Draw.recipeOf(slug, meta);
+    return recipe && { recipe, name: meta ? (window.I18N.lang === "en" ? meta.enName : meta.name) : "", baseId: slug };
+  }
+
   function loadPreset(slug) {
-    const meta = window.DIAGRAM_GALLERY_CATALOG.styles.find((s) => s.id === slug);
-    const base = Draw.recipeOf(slug, meta);
-    if (!base) return false;
-    loadRecipe(base, { name: meta ? (window.I18N.lang === "en" ? meta.enName : meta.name) : "", baseId: slug });
+    const found = preset(slug);
+    if (!found) return false;
+    loadRecipe(found.recipe, found);
     return true;
   }
 
@@ -763,7 +771,17 @@
   };
   const copyRewrite = () => window.GalleryApp.copyText(rewritePrompt(), t("給 AI 的說明"));
 
-  const promptText = () => window.GalleryApp.promptForAI(E.buildPromptFromRecipe(cState.recipe, cState.name || t("自訂風格")), "", cState.mine && !cState.mine.sample && cState.diagram === "mine" ? cState.mine.source : "");
+  const promptText = () => {
+    // A gallery style as it is has a full spec, and the command and links know it by its id.
+    const { baseId, recipe, original, mine, name, diagram } = cState;
+    const style = canDrawIn(baseId) && JSON.stringify(recipe) === JSON.stringify(original) ? baseId : "";
+    return window.GalleryApp.promptForAI(
+      E.buildPromptFromRecipe(recipe, name || t("自訂風格")),
+      style && window.GalleryApp.specUrl(style),
+      mine && !mine.sample && diagram === "mine" ? mine.source : "",
+      style,
+    );
+  };
 
   function buildBOMText(r) {
     return [
@@ -1459,10 +1477,10 @@
   }
 
   // Opens a decoded share link: recipe, name, diagram and optionally the sender's own diagram.
-  function openShared({ name, diagram, recipe, mine }) {
+  function openShared({ name, diagram, recipe, mine, baseId }) {
     if (mine) showBorrowed(mine);
     cState.diagram = diagram;
-    loadRecipe(recipe, { name, keepColor: false, borrowed: true });
+    loadRecipe(recipe, { name, keepColor: false, borrowed: true, baseId });
   }
 
   window.I18N.onChange(() => {
@@ -1491,6 +1509,8 @@
     BASE_RECIPE,
     init: initComposer,
     loadPreset,
+    preset,
+    canDrawIn,
     pickStyle,
     useText,
     useSample,

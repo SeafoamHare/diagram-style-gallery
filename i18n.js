@@ -80,6 +80,7 @@
     "並排對比最多可選 4 套風格": "You can compare up to 4 styles",
     "找不到連結中的風格": "The style in this link was not found",
     "連結中的配方無法讀取": "The recipe in this link could not be read",
+    "連結中的文字無法讀取": "The text in this link could not be read",
     "已開啟分享的配方": "Opened the shared recipe",
     "分享連結": "Share link",
     "連結": "link",

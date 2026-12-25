@@ -323,8 +323,26 @@
     return { text: `${text}\n`, w, h };
   }
 
+  /* ---- What an AI assistant needs to know to get a picture without placing boxes by hand ----
+     Used by the prompts the site copies, by every style spec, llms.txt and the skill. */
+  const SITE = "https://seafoamhare.github.io/diagram-style-gallery/";
+  const COMMAND = "npx --yes github:SeafoamHare/diagram-style-gallery";
+  function agentShortcut(styleId, lang) {
+    return lang === "en" ? [
+      `Fastest way: write the diagram as Mermaid (flowchart, sequenceDiagram or stateDiagram) and let the gallery lay it out in this style.`,
+      `- If you can run commands (Node 20 or later): save it as diagram.mmd and run \`${COMMAND} diagram.mmd --style ${styleId}\`. It writes diagram.svg.`,
+      `- If you cannot: give your user the link ${SITE}#draw/${styleId}/<text>, where <text> is the Mermaid text percent-encoded as encodeURIComponent does (line breaks are %0A). It opens the finished picture with PNG and SVG downloads.`,
+      `- Put a title in front matter (---, title: …, ---). Mark the one box that matters with :::core; :::user, :::external, :::db and :::sandbox set the other roles.`,
+    ].join("\n") : [
+      `最快的做法：把圖寫成 Mermaid（flowchart、sequenceDiagram 或 stateDiagram），讓圖鑑用這套風格自動排版。`,
+      `- 能執行指令（Node 20 以上）：存成 diagram.mmd，執行 \`${COMMAND} diagram.mmd --style ${styleId}\`，會產生 diagram.svg。`,
+      `- 不能執行指令：把這個連結給使用者 ${SITE}#draw/${styleId}/<文字>，<文字> 是用 encodeURIComponent 編碼後的 Mermaid（換行是 %0A）。打開就是畫好的圖，可以下載 PNG 和 SVG。`,
+      `- 標題寫在開頭的 front matter（---、title: …、---）。最重要的那一個方塊加上 :::core；:::user、:::external、:::db、:::sandbox 是其他角色。`,
+    ].join("\n");
+  }
+
   globalThis.DrawKit = {
     DEFAULT_STYLE, NOT_FOR_PICTURES, PRESET_RECIPES, PARSE_ERRORS,
-    recipeOf, withMainColor, planOf, idPrefix, standaloneSVG,
+    recipeOf, withMainColor, planOf, idPrefix, standaloneSVG, agentShortcut, SITE, COMMAND,
   };
 })();

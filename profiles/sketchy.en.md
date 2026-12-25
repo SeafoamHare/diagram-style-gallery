@@ -9,6 +9,16 @@ When drawing from this spec, keep the user's content and apply only the look des
 - Tone: light
 - Specimens: https://seafoamhare.github.io/diagram-style-gallery/specimens/sketchy/architecture.html · https://seafoamhare.github.io/diagram-style-gallery/specimens/sketchy/flowchart.html · https://seafoamhare.github.io/diagram-style-gallery/specimens/sketchy/sequence.html
 
+## Fastest way: let the gallery draw it
+
+Write the diagram as Mermaid (flowchart, sequenceDiagram or stateDiagram) and let the gallery lay it out in this style.
+
+- If you can run commands (Node 20 or later): save it as diagram.mmd and run `npx --yes github:SeafoamHare/diagram-style-gallery diagram.mmd --style sketchy`. It writes diagram.svg.
+- If you cannot: give your user the link https://seafoamhare.github.io/diagram-style-gallery/#draw/sketchy/<text>, where <text> is the Mermaid text percent-encoded as encodeURIComponent does (line breaks are %0A). It opens the finished picture with PNG and SVG downloads.
+- Put a title in front matter (---, title: …, ---). Mark the one box that matters with :::core; :::user, :::external, :::db and :::sandbox set the other roles.
+
+Draw by hand from the numbers below only when the diagram needs a layout of its own.
+
 ## Craft
 
 Hand-drawn strokes from SVG feTurbulence plus feDisplacementMap, applied to shapes only so text stays sharp.
@@ -155,6 +165,33 @@ A zone is larger than its content: 12px left and right, 40px above (including th
 <text x="356" y="285" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
 <text x="432" y="316" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">Agent &amp; Policy Engine</text>
 <text x="432" y="336" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">agent/ · policy · sandbox/mgr</text>
+```
+
+## Excerpt: start, decision and highlighted step of a flowchart
+
+```svg
+<g transform="translate(210 0)">
+<g>
+  <path d="M110 88C108.4 104.1 111.3 120.2 110 134" fill="none" stroke="#1e56a0" stroke-width="1.3" marker-end="url(#arrow-link)"/>
+  <path d="M110 206C107.6 229.1 111.9 252.2 110 272" fill="none" stroke="#1e56a0" stroke-width="1.3" marker-end="url(#arrow-link)"/>
+</g>
+<rect x="94.1" y="233" width="31.79" height="18" rx="2" fill="#faf9f5"/><text x="110" y="246" fill="#1e56a0" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">yes</text>
+<g>
+  <rect x="44" y="36" width="132" height="52" rx="26" fill="#faf9f5"/>
+  <rect x="44" y="36" width="132" height="52" rx="26" fill="#f3f1ea"/><path d="M69.4 36.5Q110 35.7 150.7 36.9A26.5 26 0 0 1 176.7 62.5L176.3 61.5A26 26.5 0 0 1 150.7 87.5Q110 88.3 69.4 87A25.5 26 0 0 1 43.4 61.5L43.8 62.5A26 25.5 0 0 1 72.9 36.1M71.1 35.2Q109.9 36.6 148.7 34.5A25.1 26 0 0 1 174.7 61.2L175.5 63A26 25.1 0 0 1 148.7 89Q109.9 87.5 71.1 89.7A26.9 26 0 0 1 45.1 63L44.4 61.2A26 26.9 0 0 1 64.8 35.9" fill="none" stroke="#505050" stroke-width="1.05" stroke-linecap="round"/>
+  <text x="110" y="66" fill="#232323" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Start</text>
+</g>
+<g>
+  <polygon points="110,134 184,170 110,206 36,170" fill="#faf9f5"/>
+  <polygon points="110,134 184,170 110,206 36,170" fill="#ffffff"/><path d="M108.6 133.9C135.3 148.4 160.2 158.3 182.9 169.9M184.7 169.7C162.4 182 134.5 193.3 110 205.7M109.2 205.5C87.7 193.9 60.7 178.7 35.7 170.3M35.9 169.5C57.3 159.1 85.1 145.5 111.4 132.6M110 135.3C136.2 144.9 159.3 158.3 185.5 168.8M185.2 170.2C158 183.3 135.5 196.7 110.4 207.4M110.2 205.3C84.3 194.7 58.9 181 37.2 169.8M35 168.8C59.8 155.3 84.5 146.5 109.3 133" fill="none" stroke="#232323" stroke-width="1.3" stroke-linecap="round"/>
+  <text x="110" y="174" fill="#232323" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">In stock?</text>
+</g>
+<g>
+  <rect x="44" y="272" width="132" height="52" rx="6" fill="#faf9f5"/>
+  <rect x="44" y="272" width="132" height="52" rx="6" fill="#fbece9"/><rect x="44" y="272" width="132" height="52" rx="6" fill="none"/><path d="M49.4 272.4Q110 271.6 170.7 272.8A6.5 6 0 0 1 176.7 278.4L176.3 317.4A6 6.5 0 0 1 170.7 323.4Q110 324.3 49.4 323.1A5.5 6 0 0 1 43.4 317.4L43.8 278.4A6 5.5 0 0 1 52.9 272.1M51.1 271.2Q109.9 272.6 168.7 270.5A5.1 6 0 0 1 174.7 277.2L175.5 319A6 5.1 0 0 1 168.7 325Q109.9 323.6 51.1 325.7A6.9 6 0 0 1 45.1 319L44.4 277.2A6 6.9 0 0 1 44.8 271.9" fill="none" stroke="#b8352a" stroke-width="1.3" stroke-linecap="round"/>
+  <text x="110" y="302" fill="#232323" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Ship it</text>
+</g>
+</g>
 ```
 
 ## Legend

@@ -9,6 +9,16 @@
 - 明暗: dark
 - 官方標本: https://seafoamhare.github.io/diagram-style-gallery/specimens/blueprint-dark/architecture.html · https://seafoamhare.github.io/diagram-style-gallery/specimens/blueprint-dark/flowchart.html · https://seafoamhare.github.io/diagram-style-gallery/specimens/blueprint-dark/sequence.html
 
+## 最快的做法：讓圖鑑排版
+
+把圖寫成 Mermaid（flowchart、sequenceDiagram 或 stateDiagram），讓圖鑑用這套風格自動排版。
+
+- 能執行指令（Node 20 以上）：存成 diagram.mmd，執行 `npx --yes github:SeafoamHare/diagram-style-gallery diagram.mmd --style blueprint-dark`，會產生 diagram.svg。
+- 不能執行指令：把這個連結給使用者 https://seafoamhare.github.io/diagram-style-gallery/#draw/blueprint-dark/<文字>，<文字> 是用 encodeURIComponent 編碼後的 Mermaid（換行是 %0A）。打開就是畫好的圖，可以下載 PNG 和 SVG。
+- 標題寫在開頭的 front matter（---、title: …、---）。最重要的那一個方塊加上 :::core；:::user、:::external、:::db、:::sandbox 是其他角色。
+
+只有需要自己安排版面時，才照下面的數值手繪。
+
 ## 視覺工藝
 
 深海軍藍底 #1b2436、雪白字 #f4f7fb、天藍強調色 #7eb3f0，所有文字維持 WCAG AA 以上對比。
@@ -150,6 +160,33 @@ y 從節點上緣量起，文字水平置中。角標在節點內左上 8px 處�
 <text x="356" y="285" fill="#7eb3f0" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
 <text x="432" y="316" fill="#f4f7fb" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">Agent 與權限引擎</text>
 <text x="432" y="336" fill="#b7c3d4" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">agent/ · policy · sandbox/mgr</text>
+```
+
+## 節錄：流程圖的起點、判斷與重點步驟
+
+```svg
+<g transform="translate(210 0)">
+<g>
+  <path d="M 110,88 L 110,134" fill="none" stroke="#7ec8e3" stroke-width="1.1" marker-end="url(#arrow-link)"/>
+  <path d="M 110,206 L 110,272" fill="none" stroke="#7ec8e3" stroke-width="1.1" marker-end="url(#arrow-link)"/>
+</g>
+<rect x="94.1" y="233" width="31.79" height="18" rx="2" fill="#0d1526"/><text x="110" y="246" fill="#7ec8e3" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">yes</text>
+<g>
+  <rect x="44" y="36" width="132" height="52" rx="26" fill="#0d1526"/>
+  <rect x="44" y="36" width="132" height="52" rx="26" fill="#101b30" stroke="#94a9cc" stroke-width="1.05"/>
+  <text x="110" y="66" fill="#e8eef8" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Start</text>
+</g>
+<g>
+  <polygon points="110,134 184,170 110,206 36,170" fill="#0d1526"/>
+  <polygon points="110,134 184,170 110,206 36,170" fill="#132038" stroke="#e8eef8" stroke-width="1.1"/>
+  <text x="110" y="174" fill="#e8eef8" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">In stock?</text>
+</g>
+<g>
+  <rect x="44" y="272" width="132" height="52" rx="6" fill="#0d1526"/>
+  <rect x="44" y="272" width="132" height="52" rx="6" fill="#182c4e" stroke="#6ba4ff" stroke-width="1.3"/>
+  <text x="110" y="302" fill="#e8eef8" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Ship it</text>
+</g>
+</g>
 ```
 
 ## 圖例

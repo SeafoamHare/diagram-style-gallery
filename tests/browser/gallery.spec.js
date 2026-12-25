@@ -66,6 +66,8 @@ test("a style's page shares, copies, downloads and leads to drawing", async ({ p
 
   const brief = await copiedBy(page, () => page.click("#btnSideCopyPrompt"));
   expect(brief).toContain("profiles/braun.md");
+  expect(brief).toContain("--style braun");
+  expect(brief).toContain("#draw/braun/");
   expect(brief).toContain("我的圖");
   await page.click("#sideMore summary");
   const spec = await copiedBy(page, () => page.click("#btnSideSpec"));

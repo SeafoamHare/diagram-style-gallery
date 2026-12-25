@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Draws Mermaid flowcharts and plain steps in a gallery style, exactly as the website does.
+/* Draws Mermaid diagrams and plain steps in a gallery style, exactly as the website does.
    No browser and no dependencies; needs Node 20+. Run it with --help for the options. */
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join, relative } from "node:path";
@@ -18,10 +18,12 @@ const nameOf = (s) => (chinese ? s.name : s.enName);
 
 const HELP = say(`用法：node tools/draw.mjs <檔案或資料夾…> [選項]
 
-  把 Mermaid flowchart（.mmd、.mermaid）或純文字步驟（.txt）畫成 SVG，放在原始檔旁邊。
+  把 Mermaid 流程圖、時序圖、狀態圖（.mmd、.mermaid）或純文字步驟（.txt）畫成 SVG，放在原始檔旁邊。
+  指定 .md 檔時，裡面每一段 \`\`\`mermaid 各畫成一張：README.md 會產生 README-1.svg、README-2.svg。
   資料夾會連同子資料夾一起找 .mmd 和 .mermaid。用 - 代表從標準輸入讀取，SVG 會寫到標準輸出。
 
   -s, --style <風格>   風格代號（預設 ${Draw.DEFAULT_STYLE}）、網站複製出來的配方檔 .json，或網站的分享連結
+  -d, --dark <風格>    另外用這套深色風格畫一份 <檔名>-dark.svg，並列出隨讀者明暗模式切換的 HTML
   -c, --color <色碼>   換成你的主色，例如 00857c
   -o, --out <資料夾>   SVG 改放到這個資料夾
       --link           一併列出可在網站上手動調整的連結（圖的內容就在連結裡）
@@ -32,11 +34,14 @@ const HELP = say(`用法：node tools/draw.mjs <檔案或資料夾…> [選項]
 
   結束代碼：0 成功，1 有圖畫不出來或不是最新，2 指令寫錯`, `Usage: node tools/draw.mjs <files or folders...> [options]
 
-  Draws Mermaid flowcharts (.mmd, .mermaid) and plain steps (.txt) as SVG files next to their sources.
-  Folders are searched for .mmd and .mermaid files, subfolders included. Use - to read from standard
-  input and write the SVG to standard output.
+  Draws Mermaid flowcharts, sequence and state diagrams (.mmd, .mermaid) and plain steps (.txt) as SVG
+  files next to their sources. In a .md file named directly, every \`\`\`mermaid block becomes a picture:
+  README.md gives README-1.svg, README-2.svg and so on. Folders are searched for .mmd and .mermaid
+  files, subfolders included. Use - to read from standard input and write the SVG to standard output.
 
   -s, --style <style>  a style id (default ${Draw.DEFAULT_STYLE}), a recipe .json copied from the site, or a share link
+  -d, --dark <style>   also draw <name>-dark.svg in this style, and print the HTML that shows
+                       each reader the one for their light or dark mode
   -c, --color <hex>    your main colour, such as 00857c
   -o, --out <folder>   put the SVG files in this folder instead
       --link           also print links for changing each diagram by hand (the link contains the diagram)
@@ -78,6 +83,14 @@ function readStyle(value) {
 
 /* ---- Files ---- */
 const MERMAID = /\.(?:mmd|mermaid)$/i;
+const MARKDOWN = /\.(?:md|markdown)$/i;
+// `line`: how many lines of the document come before the block, so messages can name the right one.
+function mermaidBlocks(text) {
+  return [...text.matchAll(/^([ \t]*)(`{3,}|~{3,})[ \t]*mermaid\b.*\r?\n([\s\S]*?)^[ \t]*\2[ \t]*$/gm)].map((m) => ({
+    source: m[3].replace(new RegExp(`^${m[1]}`, "gm"), ""),
+    line: text.slice(0, m.index).split("\n").length,
+  }));
+}
 function findSources(folder) {
   return readdirSync(folder, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1)).flatMap((entry) => {
     const path = join(folder, entry.name);
@@ -94,12 +107,22 @@ function collect(args, out) {
     const files = folder ? findSources(arg) : [arg];
     if (!files.length) wrong(`${arg} 裡沒有 .mmd 或 .mermaid 檔`, `There are no .mmd or .mermaid files in ${arg}`);
     for (const file of files) {
-      if (/\.(?:md|markdown|svg)$/i.test(file)) wrong(`${file}：請把每張圖各存成一個 .mmd 檔`, `${file}: save each diagram in a .mmd file of its own`);
-      const target = out === undefined ? file : join(out, folder ? relative(arg, file) : basename(file));
-      jobs.push({ file, folder, target: target.slice(0, target.length - extname(target).length) + ".svg" });
+      if (/\.svg$/i.test(file)) wrong(`${file} 已經是圖了，請指定原始檔`, `${file} is a picture already; name its source`);
+      const path = out === undefined ? file : join(out, folder ? relative(arg, file) : basename(file));
+      const target = path.slice(0, path.length - extname(path).length);
+      const text = readFileSync(file, "utf8").replace(/^\ufeff/, "");
+      if (!MARKDOWN.test(file)) { jobs.push({ file, target, source: text, line: 0, lenient: folder, mermaid: MERMAID.test(file) }); continue; }
+      const blocks = mermaidBlocks(text);
+      if (!blocks.length) wrong(`${file} 裡沒有 \`\`\`mermaid 區塊`, `There are no \`\`\`mermaid blocks in ${file}`);
+      blocks.forEach((b, i) => jobs.push({ file, target: `${target}-${i + 1}`, ...b, lenient: true, mermaid: true, embed: true }));
     }
   }
-  const unique = jobs.filter((job, i) => jobs.findIndex((o) => o.file === job.file && o.target === job.target) === i);
+  return jobs.filter((job, i) => jobs.findIndex((o) => o.file === job.file && o.target === job.target) === i);
+}
+
+// One picture per job and style; no two may end up in the same file.
+function pictures(jobs, styles) {
+  const unique = jobs.flatMap((job) => styles.map(({ style, suffix }) => ({ ...job, style, suffix, target: `${job.target}${suffix}.svg` })));
   for (const job of unique) {
     const twin = unique.find((o) => o !== job && o.target === job.target);
     if (twin) wrong(`${job.file} 和 ${twin.file} 會寫到同一個檔案 ${job.target}`, `${job.file} and ${twin.file} would both be written to ${job.target}`);
@@ -118,7 +141,7 @@ function draw(source, name, style, mermaidOnly) {
   }
   const markup = Engine.renderDiagramSVG("mine", style.recipe, Draw.idPrefix(name, style.recipe), { plan, title: graph.title || "" });
   const { text, w, h } = Draw.standaloneSVG(markup);
-  return { svg: text, boxes: graph.nodes.length, links: graph.edges.length, width: w, height: h, ignoredLines: graph.ignored || 0, skippedLines: graph.skipped || 0 };
+  return { svg: text, title: graph.title || "", boxes: graph.nodes.length, links: graph.edges.length, width: w, height: h, ignoredLines: graph.ignored || 0, skippedLines: graph.skipped || 0 };
 }
 
 function editLink(source, style) {
@@ -126,12 +149,12 @@ function editLink(source, style) {
   return `${Share.SITE}#r/${Share.encodeRecipe({ name: style.name, diagram: "mine", recipe: style.recipe, mine: { source, title: "" } })}`;
 }
 
-function run({ file, folder, target }, style, options) {
-  const source = readFileSync(file, "utf8").replace(/^\ufeff/, "");
-  const { svg, error, ...facts } = draw(source, basename(target, ".svg"), style, MERMAID.test(file));
+function run({ file, target, source, line, lenient, mermaid, style }, options) {
+  const { svg, error, ...facts } = draw(source, basename(target, ".svg"), style, mermaid);
   if (error) {
-    // A folder may well hold sequence diagrams and others for a different tool.
-    return { source: file, status: folder && error.code === "unsupported" ? "skipped" : "error", error };
+    if (error.line) error.line += line;
+    // A folder or document may well hold class diagrams and others for a different tool.
+    return { source: file, status: lenient && error.code === "unsupported" ? "skipped" : "error", error };
   }
   const result = { source: file, output: target, status: "", ...facts, ...(options.link && { edit: editLink(source, style) }) };
   const old = existsSync(target) ? readFileSync(target, "utf8").replace(/\r\n/g, "\n") : null;
@@ -146,6 +169,14 @@ function run({ file, folder, target }, style, options) {
   return { ...result, status: "written" };
 }
 
+// What to paste into a README: the picture, or the pair that follows the reader's light or dark mode.
+function embedHTML(light, dark) {
+  const near = (path) => relative(dirname(light.source), path).replace(/\\/g, "/");
+  const alt = (light.title || basename(light.output, ".svg")).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  if (!dark) return `![${light.title || basename(light.output, ".svg")}](${encodeURI(near(light.output))})`;
+  return `<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="${encodeURI(near(dark.output))}">\n  <img alt="${alt}" src="${encodeURI(near(light.output))}">\n</picture>`;
+}
+
 function report(r) {
   const at = r.error && r.error.line ? `${r.source}:${r.error.line}` : r.source;
   if (r.status === "error") return console.error(`✗ ${at}: ${r.error.message}`);
@@ -156,6 +187,7 @@ function report(r) {
   if (r.skippedLines) console.log(say(`    略過 ${r.skippedLines} 行不像步驟的文字`, `    lines left out because they are not steps: ${r.skippedLines}`));
   if (r.edit) console.log(`    ${r.edit}`);
   if (r.edit === null) console.log(say("    圖太大，連結放不下", "    too large for a link"));
+  if (r.embed) console.log(r.embed.replace(/^/gm, "    "));
 }
 
 function main() {
@@ -164,7 +196,7 @@ function main() {
     args = parseArgs({
       allowPositionals: true,
       options: {
-        style: { type: "string", short: "s", default: Draw.DEFAULT_STYLE }, color: { type: "string", short: "c" }, out: { type: "string", short: "o" },
+        style: { type: "string", short: "s", default: Draw.DEFAULT_STYLE }, dark: { type: "string", short: "d" }, color: { type: "string", short: "c" }, out: { type: "string", short: "o" },
         link: { type: "boolean" }, check: { type: "boolean" }, json: { type: "boolean" }, list: { type: "boolean" }, help: { type: "boolean", short: "h" },
       },
     });
@@ -179,16 +211,19 @@ function main() {
   if (!inputs.length) throw new UsageError(HELP);
 
   const style = readStyle(options.style);
+  const styles = [{ style, suffix: "" }, ...(options.dark !== undefined ? [{ style: readStyle(options.dark), suffix: "-dark" }] : [])];
   if (options.color !== undefined) {
     if (!/^#?[\da-f]{6}$/i.test(options.color)) wrong(`色碼要像 00857c 這樣的六位數，收到的是「${options.color}」`, `A colour is six digits such as 00857c, not "${options.color}"`);
     const hex = `#${options.color.replace("#", "").toLowerCase()}`;
-    style.recipe = Draw.withMainColor(style.recipe, hex);
-    const used = style.recipe.accentColor.toLowerCase();
-    if (used !== hex) console.error(say(`注意：${hex} 在這個底色上看不清楚，改用 ${used}`, `Note: ${hex} is hard to see on this background, so ${used} is used`));
+    for (const { style: s } of styles) {
+      s.recipe = Draw.withMainColor(s.recipe, hex);
+      const used = s.recipe.accentColor.toLowerCase();
+      if (used !== hex) console.error(say(`注意：${hex} 在 ${s.name || "這套風格"} 的底色上看不清楚，改用 ${used}`, `Note: ${hex} is hard to see on the background of ${s.name || "this style"}, so ${used} is used`));
+    }
   }
 
   if (inputs.includes("-")) {
-    if (inputs.length > 1 || options.out !== undefined || options.check) wrong("- 只能單獨使用，不能搭配其他檔案、--out 或 --check", "- cannot be combined with other files, --out or --check");
+    if (inputs.length > 1 || options.out !== undefined || options.check || styles.length > 1) wrong("- 只能單獨使用，不能搭配其他檔案、--out、--dark 或 --check", "- cannot be combined with other files, --out, --dark or --check");
     const source = readFileSync(0, "utf8");
     const { svg, error, ...facts } = draw(source, "stdin", style, false);
     if (error) process.exitCode = 1;
@@ -201,7 +236,14 @@ function main() {
     return;
   }
 
-  const results = collect(inputs, options.out).map((job) => run(job, style, options));
+  const jobs = pictures(collect(inputs, options.out), styles);
+  const all = jobs.map((job) => run(job, options));
+  jobs.forEach((job, i) => {
+    if (options.check || job.suffix || !all[i].output || !(job.embed || styles.length > 1)) return;
+    const last = i + styles.length - 1; // the dark version comes right after the light one
+    all[last].embed = embedHTML(all[i], last > i ? all[last] : null);
+  });
+  const results = all.filter((r, i) => r.output || !jobs[i].suffix); // what cannot be read is said once, not once per style
   const bad = results.filter((r) => r.status === "error" || r.status === "stale");
   if (bad.length) process.exitCode = 1;
   if (options.json) console.log(JSON.stringify({ ok: !bad.length, results }, null, 2));

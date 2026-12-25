@@ -30,3 +30,18 @@ test("the command is installed with every file it needs", () => {
   assert.ok(needed.length > 4);
   assert.deepEqual(needed.filter((f) => !files.includes(f)), []);
 });
+
+test("the link shown to AI assistants opens a diagram", async () => {
+  globalThis.location = new URL("https://example.com/?lang=en");
+  globalThis.window = globalThis;
+  for (const file of ["i18n", "catalog", "templates", "draw", "share"]) await import(`../${file}.js`);
+  const { decodeDraw } = globalThis.ShareKit;
+  for (const file of ["llms.txt", "skills/styled-diagrams/SKILL.md"]) {
+    const link = readFileSync(new URL(`../${file}`, import.meta.url), "utf8").match(/https:\S+#draw\/blueprint\/\S+/)[0];
+    const { styleId, source } = decodeDraw(new URL(link).hash);
+    const { graph } = globalThis.FlowLayout.parse(source);
+    assert.deepEqual([styleId, graph.nodes.length, graph.edges.length], ["blueprint", 4, 3]);
+  }
+  assert.deepEqual(decodeDraw("#draw/crt/GET /a -> 200%0A"), { styleId: "crt", source: "GET /a -> 200\n" }, "slashes need no encoding");
+  assert.equal(decodeDraw("#draw/crt/100%"), null);
+});

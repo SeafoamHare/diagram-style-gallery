@@ -696,7 +696,7 @@
     const front = source.match(/^\s*(?:```\w*\s*\n)?---\s*\n([\s\S]*?)\n---\s*\n/);
     if (front) {
       const t = front[1].match(/^\s*title:\s*(.+)$/m);
-      if (t) title = t[1].trim().replace(/^["']|["']$/g, "");
+      if (t) title = t[1].trim().replace(/^(["'])(.*)\1$/, "$2");
       lineOffset += front[0].split("\n").length - 1;
       source = source.slice(front[0].length);
     }

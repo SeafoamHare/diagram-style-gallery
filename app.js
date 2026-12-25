@@ -180,13 +180,13 @@
 
   /* ---- Views & Routes ----
      #style/<id>[/<diagram>]  #compare/<id>,<id>[/<diagram>]  #composer[/<diagram>[/<preset>]]
-     #template/<id>[/<preset>]  #r/<recipe>
+     #template/<id>[/<preset>]  #draw/<preset>/<percent-encoded text>  #r/<recipe>
      #composer alone is the visitor's own diagram. */
   function routeHash() {
     if (state.inspectorId) return `#style/${state.inspectorId}/${state.inspectorDiagram}`;
     if (state.compareOpen) return `#compare/${state.compareIds.join(",")}/${state.compareDiagram}`;
     if (state.viewMode !== "composer") return "";
-    if (Composer.isBorrowed() && location.hash.startsWith("#r/")) return location.hash; // until the visitor changes something
+    if (Composer.isBorrowed() && Share.IS_SHARED.test(location.hash)) return location.hash; // until the visitor changes something
     const diagram = Composer.diagram(); // kept in the address so a reload shows the same diagram
     return diagram === "mine" ? "#composer" : `#composer/${diagram}`;
   }
@@ -233,6 +233,16 @@
       if (shared) Composer.openShared(shared);
       else syncUrl("replace");
       showToast(t(shared ? "已開啟分享的配方" : "連結中的配方無法讀取"));
+      return;
+    }
+    if (head === "draw") {
+      setViewMode("composer");
+      const linked = Share.decodeDraw(location.hash);
+      const known = Boolean(linked) && Composer.canDrawIn(linked.styleId);
+      if (linked && linked.source.trim()) Composer.openShared({ ...Composer.preset(known ? linked.styleId : window.DrawKit.DEFAULT_STYLE), diagram: "mine", mine: { source: linked.source } });
+      else syncUrl("replace");
+      if (!linked) showToast(t("連結中的文字無法讀取"));
+      else if (!known) showToast(t("找不到連結中的風格"));
       return;
     }
     if (head === "composer") {
@@ -625,16 +635,17 @@
   }
 
   // One text that works in any chat: the style, where the full spec is, and a place for the content.
-  function promptForAI(prompt, spec, content) {
+  function promptForAI(prompt, spec, content, styleId) {
     return [
       prompt,
+      styleId && Composer.canDrawIn(styleId) ? window.DrawKit.agentShortcut(styleId, window.I18N.lang) : "",
       spec ? t("完整規格在 {0} ，能開網頁的話請先讀完再畫。", spec) : "",
       content ? `${t("我的圖：")}\n\n\`\`\`\n${content.trim()}\n\`\`\`` : t("我的圖：（把你的步驟、系統說明或 Mermaid 貼在這裡）"),
     ].filter(Boolean).join("\n\n");
   }
 
-  function specUrl(s) {
-    return `${Share.siteBase()}profiles/${s.id}${isEn() ? ".en" : ""}.md`;
+  function specUrl(id) {
+    return `${Share.siteBase()}profiles/${id}${isEn() ? ".en" : ""}.md`;
   }
 
   function cssVariables(s) {
@@ -717,14 +728,14 @@
     const name = styleName(s);
     const on = (id, fn) => { if (byId(id)) byId(id).onclick = fn; };
     on("btnSideMine", () => openInComposer(s.id));
-    on("btnSideCopyPrompt", () => copyText(promptForAI(promptOf(s), s.recipe ? "" : specUrl(s)), t("「{0}」的說明，貼給 AI 就能照著畫", name)));
+    on("btnSideCopyPrompt", () => copyText(promptForAI(promptOf(s), s.recipe ? "" : specUrl(s.id), "", s.id), t("「{0}」的說明，貼給 AI 就能照著畫", name)));
     on("btnSideCss", () => copyText(cssVariables(s), t("CSS 變數")));
     on("btnSideSpec", async () => {
       try {
-        const res = await fetch(specUrl(s));
+        const res = await fetch(specUrl(s.id));
         if (!res.ok) throw new Error(res.status);
         copyText(await res.text(), t("完整規格"));
-      } catch { copyText(specUrl(s), t("完整規格")); }
+      } catch { copyText(specUrl(s.id), t("完整規格")); }
     });
     on("btnSideRaw", () => openRaw(s.files[state.inspectorDiagram]));
     on("btnSideSvg", () => downloadInspected("svg"));
@@ -1011,7 +1022,7 @@
   }
 
   window.GalleryApp = {
-    showToast, copyText, shareLink, refreshCustomStyles, styleName, syncUrl, isNarrow, getStyle, thumbnail, promptForAI, openZoom,
+    showToast, copyText, shareLink, refreshCustomStyles, styleName, syncUrl, isNarrow, getStyle, thumbnail, promptForAI, specUrl, openZoom,
     // The interactive and the animated sample differ from "default" only in ways a picture cannot show.
     pickerStyles: () => interleaveFamilies(allStyles()).filter((s) => !window.DrawKit.NOT_FOR_PICTURES.includes(s.id)),
   };

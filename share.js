@@ -6,7 +6,7 @@
 
   const E = window.DiagramEngine;
   const Draw = window.DrawKit;
-  const SITE = "https://seafoamhare.github.io/diagram-style-gallery/";
+  const { SITE } = Draw;
   const REPO = "https://github.com/SeafoamHare/diagram-style-gallery";
   const DIAGRAMS = ["architecture", "flowchart", "sequence", "mine"];
   const MAX_SOURCE = 20000; // characters of diagram text a link may carry
@@ -40,6 +40,14 @@
       data.push(mine.source, mine.title, mine.focus === undefined ? null : mine.focus, mine.dir || "");
     }
     return toBase64Url(JSON.stringify(data));
+  }
+
+  /* ---- Links anyone can write by hand: #draw/<style id>/<percent-encoded text> ---- */
+  const IS_SHARED = /^#(?:r|draw)\//;
+  const drawUrl = (styleId, source) => `${siteBase()}#draw/${styleId}/${encodeURIComponent(source)}`;
+  function decodeDraw(hash) {
+    const [, styleId, text = ""] = hash.match(/^#draw\/([^/]*)\/?([\s\S]*)$/) || [];
+    try { return { styleId, source: decodeURIComponent(text).slice(0, MAX_SOURCE) }; } catch { return null; }
   }
 
   // Links come from strangers: every field is validated, and null means "do not use any of it".
@@ -216,8 +224,8 @@
   }
 
   window.ShareKit = {
-    SITE, REPO, GITHUB_HANDLE, MAX_SOURCE, LINK_KEYS,
-    encodeRecipe, decodeRecipe, asset, siteBase, styleUrl, submissionUrl,
+    SITE, REPO, GITHUB_HANDLE, MAX_SOURCE, LINK_KEYS, IS_SHARED,
+    encodeRecipe, decodeRecipe, drawUrl, decodeDraw, asset, siteBase, styleUrl, submissionUrl,
     download, pngBlob, saveBlob, fetchSpecimen, specimenSVG,
   };
 })();

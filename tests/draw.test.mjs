@@ -99,6 +99,21 @@ test("styles come from an id, a recipe file or a share link, with an own main co
   assert.match(p.run(["a.mmd", "--style", "house.json"]).err, /invalid fields: wallColor/);
 });
 
+test("a document gives one picture per Mermaid block, with a dark version for dark readers", () => {
+  const p = project({ "docs/guide.md": `# Guide\n\`\`\`mermaid\n---\ntitle: The "big" one\n---\n${FLOW}\`\`\`\n1. list\n   ~~~mermaid\n   sequenceDiagram\n     A->>B: hi\n   ~~~\n\`\`\`mermaid\nerDiagram\n\`\`\`\n\`\`\`js\nflowchart\n\`\`\`\n` });
+  const r = p.run(["docs/guide.md", "--dark", "terminal"]);
+  assert.equal(r.code, 0, r.err);
+  assert.deepEqual(p.list("docs"), ["guide-1-dark.svg", "guide-1.svg", "guide-2-dark.svg", "guide-2.svg", "guide.md"]);
+  assert.match(r.out, /<source media="\(prefers-color-scheme: dark\)" srcset="guide-1-dark\.svg">\s+<img alt="The &quot;big&quot; one" src="guide-1\.svg">/);
+  assert.equal(r.out.match(/guide\.md:17: skipped/g).length, 1, "what cannot be drawn is said once, with its line in the document");
+  assert.notEqual(p.read("docs/guide-1.svg").match(/id="(dsg-\w+)/)[1], p.read("docs/guide-1-dark.svg").match(/id="(dsg-\w+)/)[1], "both fit in one page");
+  assert.equal(p.run(["docs/guide.md", "--dark", "terminal", "--check"]).code, 0);
+  assert.match(p.run(["docs/guide.md", "--out", "img"]).out, /!\[The "big" one\]\(\.\.\/img\/guide-1\.svg\)/);
+  p.put("bad.md", "text\n\n```mermaid\nflowchart LR\na --> b[oops\n```\n");
+  const bad = p.run(["bad.md"]);
+  assert.deepEqual([bad.code, /bad\.md:5: Unclosed/.test(bad.err)], [1, true], bad.err);
+});
+
 test("it refuses to overwrite work that is not its own, or to guess", () => {
   const p = project({ "a.mmd": FLOW, "a.svg": "<svg>drawn by hand</svg>", "x/b.mmd": FLOW, "y/b.mmd": FLOW, "a.txt": "a\nb", "doc.md": "# hi" });
   const r = p.run(["a.mmd"]);
@@ -109,7 +124,7 @@ test("it refuses to overwrite work that is not its own, or to guess", () => {
   assert.ok(p.has("img/a.svg"));
   assert.equal(p.run([".", "--out", "all"]).code, 0);
   assert.ok(p.has("all/x/b.svg") && p.has("all/y/b.svg"));
-  for (const args of [[], ["nope.mmd"], ["a.mmd", "--style", "nope"], ["a.mmd", "--color", "teal"], ["a.mmd", "--typo"], ["a.mmd", "a.txt"], ["x/b.mmd", "y/b.mmd", "--out", "o"], ["doc.md"], ["-", "--check"], ["a.mmd", "--style", "https://x/#r/broken"]]) {
+  for (const args of [[], ["nope.mmd"], ["a.mmd", "--style", "nope"], ["a.mmd", "--color", "teal"], ["a.mmd", "--typo"], ["a.mmd", "a.txt"], ["x/b.mmd", "y/b.mmd", "--out", "o"], ["doc.md"], ["a.svg"], ["-", "--check"], ["-", "--dark", "crt"], ["a.mmd", "--dark", "nope"], ["a.mmd", "--style", "https://x/#r/broken"]]) {
     const bad = p.run(args);
     assert.equal(bad.code, 2, args.join(" "));
     assert.ok(bad.err && !/\n\s+at /.test(bad.err), `${args.join(" ")}: a message, not a stack trace`);

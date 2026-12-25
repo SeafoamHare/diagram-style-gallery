@@ -9,6 +9,16 @@ When drawing from this spec, keep the user's content and apply only the look des
 - Tone: light
 - Specimens: https://seafoamhare.github.io/diagram-style-gallery/specimens/concrete-cedar/architecture.html · https://seafoamhare.github.io/diagram-style-gallery/specimens/concrete-cedar/flowchart.html · https://seafoamhare.github.io/diagram-style-gallery/specimens/concrete-cedar/sequence.html
 
+## Fastest way: let the gallery draw it
+
+Write the diagram as Mermaid (flowchart, sequenceDiagram or stateDiagram) and let the gallery lay it out in this style.
+
+- If you can run commands (Node 20 or later): save it as diagram.mmd and run `npx --yes github:SeafoamHare/diagram-style-gallery diagram.mmd --style concrete-cedar`. It writes diagram.svg.
+- If you cannot: give your user the link https://seafoamhare.github.io/diagram-style-gallery/#draw/concrete-cedar/<text>, where <text> is the Mermaid text percent-encoded as encodeURIComponent does (line breaks are %0A). It opens the finished picture with PNG and SVG downloads.
+- Put a title in front matter (---, title: …, ---). Mark the one box that matters with :::core; :::user, :::external, :::db and :::sandbox set the other roles.
+
+Draw by hand from the numbers below only when the diagram needs a layout of its own.
+
 ## Craft
 
 Wall #dbd8d1 with alternating 36px horizontal grey bands of board-formed cedar grain; 1.2px matte-black steel outlines, dark walnut #6d3a1c trim and a crisp 2×3px shadow.
@@ -184,6 +194,34 @@ A zone is larger than its content: 12px left and right, 40px above (including th
 <text x="356" y="285" fill="#6d3a1c" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
 <text x="432" y="316" fill="#1d1c1a" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">Agent &amp; Policy Engine</text>
 <text x="432" y="336" fill="#43403b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">agent/ · policy · sandbox/mgr</text>
+```
+
+## Excerpt: start, decision and highlighted step of a flowchart
+
+```svg
+<g transform="translate(210 31)">
+<g>
+  <path d="M 110,88 L 110,134" fill="none" stroke="#284b63" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+  <path d="M 110,206 L 110,272" fill="none" stroke="#284b63" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+</g>
+<rect x="94.1" y="233" width="31.79" height="18" rx="0" fill="#dbd8d1"/><text x="110" y="246" fill="#284b63" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">yes</text>
+<g>
+  <rect x="44" y="36" width="132" height="52" rx="26" fill="#dbd8d1"/>
+  <rect x="44" y="36" width="132" height="52" rx="26" fill="#e8e5de" stroke="#43403b" stroke-width="1.05"/>
+  <text x="110" y="66" fill="#1d1c1a" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Start</text>
+</g>
+<g>
+  <polygon points="110,134 184,170 110,206 36,170" fill="#dbd8d1"/>
+  <polygon points="110,134 184,170 110,206 36,170" fill="#f2f0ea" stroke="#1d1c1a" stroke-width="1.2"/>
+  <text x="110" y="174" fill="#1d1c1a" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">In stock?</text>
+</g>
+<g>
+  <rect x="44" y="272" width="132" height="52" rx="0" fill="#dbd8d1"/>
+  <rect x="44" y="272" width="132" height="52" rx="0" fill="#ece3d9" stroke="#6d3a1c" stroke-width="1.3"/>
+  <line x1="46.5" y1="273" x2="46.5" y2="323" stroke="#6d3a1c" stroke-width="4.5"/>
+  <text x="110" y="302" fill="#1d1c1a" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Ship it</text>
+</g>
+</g>
 ```
 
 ## Legend
