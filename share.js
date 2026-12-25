@@ -118,8 +118,10 @@
   }
 
   // The preview link lets whoever reviews the style see it, drawn around `sample`, with one click.
+  // Opens a style of the visitor's own, on a sample diagram instead of theirs.
+  const ownStyleUrl = (name, recipe, sample = "") => `${SITE}#r/${encodeRecipe({ name, diagram: "mine", recipe, mine: { source: sample, title: "" } })}`;
+
   function submissionUrl({ name, inspiration, author, recipe, sample = "" }) {
-    const mine = { source: sample, title: "" };
     const entry = { name, inspiration, ...(author && { author }), recipe };
     const q = new URLSearchParams({
       template: "submit-style.yml",
@@ -127,7 +129,7 @@
       style: name,
       inspiration,
       ...(author && { author }),
-      preview: `${SITE}#r/${encodeRecipe({ name, diagram: "mine", recipe, mine })}`,
+      preview: ownStyleUrl(name, recipe, sample),
       recipe: JSON.stringify(entry, null, 1),
     });
     return `${REPO}/issues/new?${q}`;
@@ -262,7 +264,7 @@
 
   window.ShareKit = {
     SITE, REPO, GITHUB_HANDLE, MAX_SOURCE, LINK_KEYS, IS_SHARED,
-    encodeRecipe, decodeRecipe, drawUrl, decodeDraw, findStyleId, asset, siteBase, styleUrl, submissionUrl,
+    encodeRecipe, decodeRecipe, drawUrl, decodeDraw, findStyleId, asset, siteBase, styleUrl, ownStyleUrl, submissionUrl,
     download, pngBlob, saveBlob, fetchSpecimen, specimenSVG,
   };
 })();

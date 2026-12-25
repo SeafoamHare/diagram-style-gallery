@@ -50,17 +50,19 @@ const LABEL = {
   en: { everyday: "Everyday process", architecture: "Architecture", flowchart: "Flowchart", sequence: "Sequence" },
 };
 
+// The first picture on a style's page, which is what a link to it shows.
+const previewOf = (s, lang) => `thumbs/${lang === "en" ? "en/" : ""}${s.id}-${canDraw(s.id) ? "everyday" : s.diagrams[0]}.jpg`;
 const styles = catalog.styles.map((s) => {
   const en = english[s.id];
   if (!en || en.swatches.length !== s.swatches.length) {
     problems.push(`i18n/styles.en.json: "${s.id}" is missing or has the wrong number of swatches`);
     return s;
   }
-  for (const f of [s.profilePath, ...Object.values(s.files), `thumbs/${s.id}-${s.diagrams[0]}.png`, `thumbs/en/${s.id}-${s.diagrams[0]}.jpg`, ...s.diagrams.flatMap((d) => [`thumbs/${s.id}-${d}.webp`, `thumbs/en/${s.id}-${d}.webp`])]) {
+  for (const f of [s.profilePath, ...Object.values(s.files), ...s.diagrams.flatMap((d) => [`thumbs/${s.id}-${d}.webp`, `thumbs/en/${s.id}-${d}.webp`])]) {
     if (!existsSync(join(ROOT, f))) problems.push(`${s.id}: ${f} does not exist`);
   }
-  for (const f of canDraw(s.id) ? [`thumbs/${s.id}-everyday.webp`, `thumbs/en/${s.id}-everyday.webp`] : []) {
-    if (!existsSync(join(ROOT, f))) problems.push(`${s.id}: ${f} does not exist, run "node tools/thumbs.mjs ${s.id} --everyday"`);
+  for (const f of [previewOf(s, "zh"), previewOf(s, "en"), ...(canDraw(s.id) ? [`thumbs/${s.id}-everyday.webp`, `thumbs/en/${s.id}-everyday.webp`] : [])]) {
+    if (!existsSync(join(ROOT, f))) problems.push(`${s.id}: ${f} does not exist, run "node tools/thumbs.mjs ${s.id}"`);
   }
   const profile = json(s.profilePath);
   for (const key of ["name", "enName", "mode", "inspiration", "summary", "tags", "swatches", "cssVars", "prompt"]) {
@@ -176,26 +178,30 @@ const STYLE_PAGE = {
   zh: {
     lang: "zh-Hant", base: "../", thumbs: "thumbs/", spec: ".md",
     title: "{0}流程圖風格｜貼上文字就能套用", draw: "用這套畫我的圖", open: "在圖鑑開啟", full: "完整規格",
-    palette: "色票", prompt: "給 AI 的 Prompt", credit: "來源", other: "English",
+    palette: "色票", prompt: "給 AI 的說明", credit: "來源", other: "English", from: "靈感：", share: "分享", copy: "複製", hex: "複製 {0}",
+    theme: "Mermaid 主題", themeText: "GitHub、Notion 這類直接顯示 Mermaid 的地方，把這一行貼在圖的最前面，就會換成這套的顏色。",
+    described: "用「{0}」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。",
     adapted: (src, licence) => `改作自 ${src.holder} 的 <a href="${src.url}">${src.name}</a>，依 <a href="${licence}">MIT 授權</a>使用。`,
   },
   en: {
     lang: "en", base: "../../", thumbs: "thumbs/en/", spec: ".en.md",
     title: "{0} flowchart style for text or Mermaid", draw: "Use this for my diagram", open: "Open in gallery", full: "Full spec",
-    palette: "Palette", prompt: "Prompt for your AI", credit: "Credit", other: "中文",
+    palette: "Palette", prompt: "Prompt for your AI", credit: "Credit", other: "中文", from: "Inspired by: ", share: "Share", copy: "Copy", hex: "Copy {0}",
+    theme: "Mermaid theme", themeText: "Where Mermaid is shown as it is, such as GitHub and Notion, put this line before the diagram to give it the colours of this style.",
+    described: "Draw flowcharts in the {0} style from plain text or Mermaid. Download as PNG or SVG.",
     adapted: (src, licence) => `Adapted from <a href="${src.url}">${src.name}</a> by ${src.holder}, used under the <a href="${licence}">MIT licence</a>.`,
   },
 };
 // A style in community/ has one page for both languages.
 const pageOf = (s, lang) => (lang === "en" && s.en ? s.en.page : s.page);
 const nameOf = (s, lang) => (lang === "en" && s.enName ? s.enName : s.name);
-const previewOf = (s, lang) => (lang === "en" ? `thumbs/en/${s.id}-${s.diagrams[0]}.jpg` : `thumbs/${s.id}-${s.diagrams[0]}.png`);
 function stylePage(s, i, lang) {
   const w = STYLE_PAGE[lang];
   const prev = styles[(i - 1 + styles.length) % styles.length];
   const next = styles[(i + 1) % styles.length];
   const name = nameOf(s, lang);
-  const { summary, prompt } = lang === "en" ? s.en : s;
+  const { summary, prompt, inspiration } = lang === "en" ? s.en : s;
+  const description = `${canDraw(s.id) ? `${w.described.replace("{0}", name)}${lang === "en" ? " " : ""}` : ""}${summary}`;
   const title = canDraw(s.id) ? w.title.replace("{0}", name) : `${name} · Diagram Style Gallery`;
   const shown = [...(canDraw(s.id) ? ["everyday"] : []), ...s.diagrams];
   const url = `${SITE}${pageOf(s, lang)}`;
@@ -212,13 +218,13 @@ function stylePage(s, i, lang) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(title)}</title>
-  <meta name="description" content="${esc(summary)}" />
+  <meta name="description" content="${esc(description)}" />
   <link rel="canonical" href="${url}" />
   ${alternates(s.page, s.en.page)}
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="${esc(title)}" />
-  <meta property="og:description" content="${esc(summary)}" />
+  <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${url}" />
   <meta property="og:image" content="${SITE}${previewOf(s, lang)}" />
   <meta property="og:image:width" content="960" />
@@ -228,14 +234,17 @@ function stylePage(s, i, lang) {
   <link rel="alternate" type="text/markdown" href="${w.base}profiles/${s.id}${w.spec}" title="${w.full}" />
   <link rel="stylesheet" href="${w.base}assets/style-page.css" />
   <script src="${w.base}visits.js" defer></script>
+  <script src="${w.base}assets/page.js" defer></script>
 </head>
 <body style="--paper:${s.cssVars["--color-paper"]};--ink:${s.cssVars["--color-ink"]};--muted:${s.cssVars["--color-muted"]};--accent:${s.cssVars["--color-accent"]}">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>${esc(name)}${lang === "zh" ? `<span lang="en">${esc(s.enName)}</span>` : ""}</h1>
     <p>${esc(summary)}</p>
+    <p class="from">${w.from}${esc(inspiration)}</p>
     <nav>${canDraw(s.id) ? `
       <a class="cta" href="../#composer/mine/${s.id}">${w.draw}</a>` : ""}
+      <button class="btn" data-share>${w.share}</button>
       <a${canDraw(s.id) ? "" : ' class="cta"'} href="../#style/${s.id}">${w.open}</a>
       <a href="${w.base}profiles/${s.id}${w.spec}">${w.full}</a>
       <a href="${w.base}${pageOf(s, lang === "en" ? "zh" : "en")}" lang="${lang === "en" ? "zh-Hant" : "en"}">${w.other}</a>
@@ -244,12 +253,19 @@ function stylePage(s, i, lang) {
   <main>${shown.map(figure).join("")}
     <section>
       <h2>${w.palette}</h2>
-      <ul class="palette">${s.swatches.map((c, k) => `<li><i style="background:${c.hex}"></i>${esc(lang === "en" ? s.en.swatches[k] : c.name)} <code>${c.hex}</code></li>`).join("")}</ul>
+      <ul class="palette">${s.swatches.map((c, k) => `<li><i style="background:${c.hex}"></i>${esc(lang === "en" ? s.en.swatches[k] : c.name)} <button class="link" data-copy="${c.hex}" title="${w.hex.replace("{0}", c.hex)}"><code>${c.hex}</code></button></li>`).join("")}</ul>
     </section>
     <section>
       <h2>${w.prompt}</h2>
-      <pre>${esc(prompt)}</pre>
-    </section>${s.source ? `
+      <pre id="prompt">${esc(prompt)}</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">${w.copy}</button></p>
+    </section>${canDraw(s.id) ? `
+    <section>
+      <h2>${w.theme}</h2>
+      <p>${w.themeText}</p>
+      <pre id="theme">${esc(Draw.mermaidTheme(Draw.recipeOf(s.id, s)))}</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">${w.copy}</button></p>
+    </section>` : ""}${s.source ? `
     <section>
       <h2>${w.credit}</h2>
       <p>${w.adapted(s.source, `${w.base}${s.source.license}`)}</p>
@@ -301,6 +317,7 @@ function communityPage(s) {
   ${FONTS}
   <link rel="stylesheet" href="../assets/style-page.css" />
   <script src="../visits.js" defer></script>
+  <script src="../assets/page.js" defer></script>
 </head>
 <body style="--paper:${recipe.wallColor};--ink:${recipe.inkColor};--muted:${recipe.mutedColor};--accent:${recipe.accentColor}">
   <header>
@@ -310,6 +327,7 @@ function communityPage(s) {
     ${by ? `<p>由 ${by} 投稿 <span lang="en">Made by ${by}</span></p>
     ` : ""}<nav>
       <a class="cta" href="../#composer/mine/${s.id}">用這套畫我的圖 <span lang="en">Use this for my diagram</span></a>
+      <button class="btn" data-share>分享 <span lang="en">Share</span></button>
       <a href="../#style/${s.id}">在圖鑑開啟 <span lang="en">Open in gallery</span></a>
     </nav>
   </header>

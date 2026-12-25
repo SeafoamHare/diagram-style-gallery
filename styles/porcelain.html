@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>青花瓷流程圖風格｜貼上文字就能套用</title>
-  <meta name="description" content="白釉底、鈷藍線條和雙線外框，右上角一方小印。只用一種藍，安靜又有份量。" />
+  <meta name="description" content="用「青花瓷」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。白釉底、鈷藍線條和雙線外框，右上角一方小印。只用一種藍，安靜又有份量。" />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/styles/porcelain.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/porcelain.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/porcelain.html" />
@@ -12,9 +12,9 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="青花瓷流程圖風格｜貼上文字就能套用" />
-  <meta property="og:description" content="白釉底、鈷藍線條和雙線外框，右上角一方小印。只用一種藍，安靜又有份量。" />
+  <meta property="og:description" content="用「青花瓷」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。白釉底、鈷藍線條和雙線外框，右上角一方小印。只用一種藍，安靜又有份量。" />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/styles/porcelain.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/porcelain-architecture.png" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/porcelain-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../profiles/porcelain.md" title="完整規格" />
   <link rel="stylesheet" href="../assets/style-page.css" />
   <script src="../visits.js" defer></script>
+  <script src="../assets/page.js" defer></script>
 </head>
 <body style="--paper:#f6f9fb;--ink:#0f2f78;--muted:#2f4f8f;--accent:#1746a2">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>青花瓷<span lang="en">Blue-and-White Porcelain</span></h1>
     <p>白釉底、鈷藍線條和雙線外框，右上角一方小印。只用一種藍，安靜又有份量。</p>
+    <p class="from">靈感：明代青花瓷，鈷藍畫在白釉上</p>
     <nav>
       <a class="cta" href="../#composer/mine/porcelain">用這套畫我的圖</a>
+      <button class="btn" data-share>分享</button>
       <a href="../#style/porcelain">在圖鑑開啟</a>
       <a href="../profiles/porcelain.md">完整規格</a>
       <a href="../en/styles/porcelain.html" lang="en">English</a>
@@ -54,15 +57,22 @@
       </figure>
     <section>
       <h2>色票</h2>
-      <ul class="palette"><li><i style="background:#f6f9fb"></i>白釉 <code>#f6f9fb</code></li><li><i style="background:#ffffff"></i>純白 <code>#ffffff</code></li><li><i style="background:#e6eef8"></i>淡青 <code>#e6eef8</code></li><li><i style="background:#1746a2"></i>鈷藍 <code>#1746a2</code></li><li><i style="background:#0f2f78"></i>深青 <code>#0f2f78</code></li></ul>
+      <ul class="palette"><li><i style="background:#f6f9fb"></i>白釉 <button class="link" data-copy="#f6f9fb" title="複製 #f6f9fb"><code>#f6f9fb</code></button></li><li><i style="background:#ffffff"></i>純白 <button class="link" data-copy="#ffffff" title="複製 #ffffff"><code>#ffffff</code></button></li><li><i style="background:#e6eef8"></i>淡青 <button class="link" data-copy="#e6eef8" title="複製 #e6eef8"><code>#e6eef8</code></button></li><li><i style="background:#1746a2"></i>鈷藍 <button class="link" data-copy="#1746a2" title="複製 #1746a2"><code>#1746a2</code></button></li><li><i style="background:#0f2f78"></i>深青 <button class="link" data-copy="#0f2f78" title="複製 #0f2f78"><code>#0f2f78</code></button></li></ul>
     </section>
     <section>
-      <h2>給 AI 的 Prompt</h2>
-      <pre>請使用「青花瓷（Blue-and-White Porcelain）」風格繪製這張圖表：
+      <h2>給 AI 的說明</h2>
+      <pre id="prompt">請使用「青花瓷（Blue-and-White Porcelain）」風格繪製這張圖表：
 - 靈感與氣質：明代青花瓷，鈷藍畫在白釉上
 - 色票：白釉 #f6f9fb / 純白 #ffffff / 淡青 #e6eef8 / 鈷藍 #1746a2 / 深青 #0f2f78
 - 視覺工藝：白釉底 #f6f9fb、鈷藍 #1746a2 的雙線外框、連線與主角方塊，深青文字 #0f2f78，標題用襯線體，右上角印章。
 - 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">複製</button></p>
+    </section>
+    <section>
+      <h2>Mermaid 主題</h2>
+      <p>GitHub、Notion 這類直接顯示 Mermaid 的地方，把這一行貼在圖的最前面，就會換成這套的顏色。</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#f6f9fb&quot;,&quot;primaryColor&quot;:&quot;#ffffff&quot;,&quot;primaryTextColor&quot;:&quot;#0f2f78&quot;,&quot;primaryBorderColor&quot;:&quot;#0f2f78&quot;,&quot;secondaryColor&quot;:&quot;#1746a2&quot;,&quot;tertiaryColor&quot;:&quot;#e6eef8&quot;,&quot;lineColor&quot;:&quot;#1746a2&quot;,&quot;textColor&quot;:&quot;#0f2f78&quot;,&quot;edgeLabelBackground&quot;:&quot;#f6f9fb&quot;,&quot;clusterBkg&quot;:&quot;#e6eef8&quot;,&quot;clusterBorder&quot;:&quot;#1746a2&quot;,&quot;titleColor&quot;:&quot;#0f2f78&quot;,&quot;actorBkg&quot;:&quot;#ffffff&quot;,&quot;actorBorder&quot;:&quot;#0f2f78&quot;,&quot;actorTextColor&quot;:&quot;#0f2f78&quot;,&quot;signalColor&quot;:&quot;#1746a2&quot;,&quot;signalTextColor&quot;:&quot;#0f2f78&quot;,&quot;noteBkgColor&quot;:&quot;#1746a2&quot;,&quot;noteTextColor&quot;:&quot;#0f2f78&quot;,&quot;noteBorderColor&quot;:&quot;#1746a2&quot;,&quot;activationBkgColor&quot;:&quot;#e6eef8&quot;,&quot;activationBorderColor&quot;:&quot;#1746a2&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">複製</button></p>
     </section>
   </main>
   <footer>

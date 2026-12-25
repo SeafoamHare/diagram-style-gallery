@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Matcha Green &amp; Warm Cream Paper flowchart style for text or Mermaid</title>
-  <meta name="description" content="Soft cream paper with deep matcha and pine-green connectors: a warm, natural style that stays easy to read." />
+  <meta name="description" content="Draw flowcharts in the Matcha Green &amp; Warm Cream Paper style from plain text or Mermaid. Download as PNG or SVG. Soft cream paper with deep matcha and pine-green connectors: a warm, natural style that stays easy to read." />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/matcha.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/matcha.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/matcha.html" />
@@ -12,9 +12,9 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="Matcha Green &amp; Warm Cream Paper flowchart style for text or Mermaid" />
-  <meta property="og:description" content="Soft cream paper with deep matcha and pine-green connectors: a warm, natural style that stays easy to read." />
+  <meta property="og:description" content="Draw flowcharts in the Matcha Green &amp; Warm Cream Paper style from plain text or Mermaid. Download as PNG or SVG. Soft cream paper with deep matcha and pine-green connectors: a warm, natural style that stays easy to read." />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/en/styles/matcha.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/matcha-architecture.jpg" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/matcha-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../../profiles/matcha.en.md" title="Full spec" />
   <link rel="stylesheet" href="../../assets/style-page.css" />
   <script src="../../visits.js" defer></script>
+  <script src="../../assets/page.js" defer></script>
 </head>
 <body style="--paper:#f6f4ec;--ink:#232d25;--muted:#445347;--accent:#2f6b3e">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>Matcha Green &amp; Warm Cream Paper</h1>
     <p>Soft cream paper with deep matcha and pine-green connectors: a warm, natural style that stays easy to read.</p>
+    <p class="from">Inspired by: Kyoto tea rooms × warm handmade paper</p>
     <nav>
       <a class="cta" href="../#composer/mine/matcha">Use this for my diagram</a>
+      <button class="btn" data-share>Share</button>
       <a href="../#style/matcha">Open in gallery</a>
       <a href="../../profiles/matcha.en.md">Full spec</a>
       <a href="../../styles/matcha.html" lang="zh-Hant">中文</a>
@@ -54,11 +57,11 @@
       </figure>
     <section>
       <h2>Palette</h2>
-      <ul class="palette"><li><i style="background:#f6f4ec"></i>Cream paper <code>#f6f4ec</code></li><li><i style="background:#ffffff"></i>Pure white <code>#ffffff</code></li><li><i style="background:#232d25"></i>Dark pine <code>#232d25</code></li><li><i style="background:#2f6b3e"></i>Matcha green <code>#2f6b3e</code></li><li><i style="background:#2a614f"></i>Pine teal <code>#2a614f</code></li></ul>
+      <ul class="palette"><li><i style="background:#f6f4ec"></i>Cream paper <button class="link" data-copy="#f6f4ec" title="Copy #f6f4ec"><code>#f6f4ec</code></button></li><li><i style="background:#ffffff"></i>Pure white <button class="link" data-copy="#ffffff" title="Copy #ffffff"><code>#ffffff</code></button></li><li><i style="background:#232d25"></i>Dark pine <button class="link" data-copy="#232d25" title="Copy #232d25"><code>#232d25</code></button></li><li><i style="background:#2f6b3e"></i>Matcha green <button class="link" data-copy="#2f6b3e" title="Copy #2f6b3e"><code>#2f6b3e</code></button></li><li><i style="background:#2a614f"></i>Pine teal <button class="link" data-copy="#2a614f" title="Copy #2a614f"><code>#2a614f</code></button></li></ul>
     </section>
     <section>
       <h2>Prompt for your AI</h2>
-      <pre>Draw this diagram in the “Matcha Green &amp; Warm Cream Paper” style. Output one self-contained SVG (or HTML with inline SVG).
+      <pre id="prompt">Draw this diagram in the “Matcha Green &amp; Warm Cream Paper” style. Output one self-contained SVG (or HTML with inline SVG).
 - Character: Kyoto tea rooms × warm handmade paper
 - Palette: Cream paper #f6f4ec / Pure white #ffffff / Dark pine #232d25 / Matcha green #2f6b3e / Pine teal #2a614f
 - Craft: Cream paper #f6f4ec, dark pine text #232d25, matcha green #2f6b3e focus and pine-teal #2a614f connectors.
@@ -67,6 +70,13 @@
 - Type: page title in Geist 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.
 - Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.
 - Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1.</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">Copy</button></p>
+    </section>
+    <section>
+      <h2>Mermaid theme</h2>
+      <p>Where Mermaid is shown as it is, such as GitHub and Notion, put this line before the diagram to give it the colours of this style.</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#f7f5ee&quot;,&quot;primaryColor&quot;:&quot;#fdfcf8&quot;,&quot;primaryTextColor&quot;:&quot;#1f2e24&quot;,&quot;primaryBorderColor&quot;:&quot;#1f2e24&quot;,&quot;secondaryColor&quot;:&quot;#ebf2ec&quot;,&quot;tertiaryColor&quot;:&quot;#f2efe4&quot;,&quot;lineColor&quot;:&quot;#7a5230&quot;,&quot;textColor&quot;:&quot;#1f2e24&quot;,&quot;edgeLabelBackground&quot;:&quot;#f7f5ee&quot;,&quot;clusterBkg&quot;:&quot;#f2efe4&quot;,&quot;clusterBorder&quot;:&quot;#88a48e&quot;,&quot;titleColor&quot;:&quot;#1f2e24&quot;,&quot;actorBkg&quot;:&quot;#fdfcf8&quot;,&quot;actorBorder&quot;:&quot;#1f2e24&quot;,&quot;actorTextColor&quot;:&quot;#1f2e24&quot;,&quot;signalColor&quot;:&quot;#7a5230&quot;,&quot;signalTextColor&quot;:&quot;#1f2e24&quot;,&quot;noteBkgColor&quot;:&quot;#ebf2ec&quot;,&quot;noteTextColor&quot;:&quot;#1f2e24&quot;,&quot;noteBorderColor&quot;:&quot;#2f6b47&quot;,&quot;activationBkgColor&quot;:&quot;#f2efe4&quot;,&quot;activationBorderColor&quot;:&quot;#2f6b47&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">Copy</button></p>
     </section>
   </main>
   <footer>

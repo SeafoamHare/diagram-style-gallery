@@ -1,6 +1,6 @@
 # Concrete · Low-Iron Frosted Curtain
 
-Cool silver concrete with icy low-iron frosted partitions, 45° reflections and a soft glass relief shadow. Clear and calm.
+A cool silver wall with icy teal for the key box. Clear and calm. Groups of steps sit on icy glass with slanted reflections.
 
 When drawing from this spec, keep the user's content and apply only the look described here. Every number is measured from the official specimen.
 

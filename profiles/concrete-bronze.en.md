@@ -1,6 +1,6 @@
 # Bronze Tea Glass & Oak Furniture
 
-Plain concrete with warm smoked-tea glass partitions. Nodes are warm plaster on a 1.8px solid-oak edge: calm, warm and clearly layered.
+A concrete wall with warm white boxes, each on a strip of oak. Calm and warm. Groups of steps sit on smoked tea glass.
 
 When drawing from this spec, keep the user's content and apply only the look described here. Every number is measured from the official specimen.
 

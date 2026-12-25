@@ -1,6 +1,6 @@
 # Ultra-Clear Low-Iron Glass & Black Steel
 
-Low-iron clear glass lets the tie-hole concrete show through, pinned at four corners with stainless fixings, plus cool stone and hairline black steel.
+Cool white boxes with hairline black frames. Groups of steps sit on clear glass, pinned at the four corners with stainless fixings.
 
 When drawing from this spec, keep the user's content and apply only the look described here. Every number is measured from the official specimen.
 

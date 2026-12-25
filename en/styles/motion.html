@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Animated Flow &amp; Sequence Playback · Diagram Style Gallery</title>
-  <meta name="description" content="Moving dashes and progressive highlights (with reduced-motion support) make data flow and ordering obvious at a glance." />
+  <meta name="description" content="Dashes flow and steps light up in turn, so you see at a glance where the data goes. It holds still when the system asks for reduced motion." />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/motion.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/motion.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/motion.html" />
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="Animated Flow &amp; Sequence Playback · Diagram Style Gallery" />
-  <meta property="og:description" content="Moving dashes and progressive highlights (with reduced-motion support) make data flow and ordering obvious at a glance." />
+  <meta property="og:description" content="Dashes flow and steps light up in turn, so you see at a glance where the data goes. It holds still when the system asks for reduced motion." />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/en/styles/motion.html" />
   <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/motion-flowchart.jpg" />
   <meta property="og:image:width" content="960" />
@@ -22,13 +22,16 @@
   <link rel="alternate" type="text/markdown" href="../../profiles/motion.en.md" title="Full spec" />
   <link rel="stylesheet" href="../../assets/style-page.css" />
   <script src="../../visits.js" defer></script>
+  <script src="../../assets/page.js" defer></script>
 </head>
 <body style="--paper:#f5f5f5;--ink:#2d3142;--muted:#4f5d75;--accent:#bf4520">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>Animated Flow &amp; Sequence Playback</h1>
-    <p>Moving dashes and progressive highlights (with reduced-motion support) make data flow and ordering obvious at a glance.</p>
+    <p>Dashes flow and steps light up in turn, so you see at a glance where the data goes. It holds still when the system asks for reduced motion.</p>
+    <p class="from">Inspired by: Step-by-step animated flows and sequences</p>
     <nav>
+      <button class="btn" data-share>Share</button>
       <a class="cta" href="../#style/motion">Open in gallery</a>
       <a href="../../profiles/motion.en.md">Full spec</a>
       <a href="../../styles/motion.html" lang="zh-Hant">中文</a>
@@ -45,15 +48,16 @@
       </figure>
     <section>
       <h2>Palette</h2>
-      <ul class="palette"><li><i style="background:#f5f5f5"></i>Pale paper <code>#f5f5f5</code></li><li><i style="background:#ffffff"></i>Pure white <code>#ffffff</code></li><li><i style="background:#2d3142"></i>Slate ink <code>#2d3142</code></li><li><i style="background:#bf4520"></i>Flow orange <code>#bf4520</code></li><li><i style="background:#2e5aa8"></i>Link blue <code>#2e5aa8</code></li></ul>
+      <ul class="palette"><li><i style="background:#f5f5f5"></i>Pale paper <button class="link" data-copy="#f5f5f5" title="Copy #f5f5f5"><code>#f5f5f5</code></button></li><li><i style="background:#ffffff"></i>Pure white <button class="link" data-copy="#ffffff" title="Copy #ffffff"><code>#ffffff</code></button></li><li><i style="background:#2d3142"></i>Slate ink <button class="link" data-copy="#2d3142" title="Copy #2d3142"><code>#2d3142</code></button></li><li><i style="background:#bf4520"></i>Flow orange <button class="link" data-copy="#bf4520" title="Copy #bf4520"><code>#bf4520</code></button></li><li><i style="background:#2e5aa8"></i>Link blue <button class="link" data-copy="#2e5aa8" title="Copy #2e5aa8"><code>#2e5aa8</code></button></li></ul>
     </section>
     <section>
       <h2>Prompt for your AI</h2>
-      <pre>Draw this diagram in the “Animated Flow &amp; Sequence Playback” style. Output one self-contained SVG (or HTML with inline SVG).
+      <pre id="prompt">Draw this diagram in the “Animated Flow &amp; Sequence Playback” style. Output one self-contained SVG (or HTML with inline SVG).
 - Character: Step-by-step animated flows and sequences
 - Palette: Pale paper #f5f5f5 / Pure white #ffffff / Slate ink #2d3142 / Flow orange #bf4520 / Link blue #2e5aa8
 - Craft: Pure-CSS path flow and staged reveal animation, with play and pause and a prefers-reduced-motion fallback.
 - Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1.</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">Copy</button></p>
     </section>
     <section>
       <h2>Credit</h2>

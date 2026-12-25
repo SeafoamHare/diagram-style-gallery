@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Homework Notebook flowchart style for text or Mermaid</title>
-  <meta name="description" content="Pale green grid paper with pencil-like lines, and the teacher's red pen around what matters. Every child in Taiwan knows it." />
+  <meta name="description" content="Draw flowcharts in the Homework Notebook style from plain text or Mermaid. Download as PNG or SVG. Pale green grid paper with pencil-like lines, and the teacher's red pen around what matters. Every child in Taiwan knows it." />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/homework-grid.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/homework-grid.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/homework-grid.html" />
@@ -12,9 +12,9 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="Homework Notebook flowchart style for text or Mermaid" />
-  <meta property="og:description" content="Pale green grid paper with pencil-like lines, and the teacher's red pen around what matters. Every child in Taiwan knows it." />
+  <meta property="og:description" content="Draw flowcharts in the Homework Notebook style from plain text or Mermaid. Download as PNG or SVG. Pale green grid paper with pencil-like lines, and the teacher's red pen around what matters. Every child in Taiwan knows it." />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/en/styles/homework-grid.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/homework-grid-architecture.jpg" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/homework-grid-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../../profiles/homework-grid.en.md" title="Full spec" />
   <link rel="stylesheet" href="../../assets/style-page.css" />
   <script src="../../visits.js" defer></script>
+  <script src="../../assets/page.js" defer></script>
 </head>
 <body style="--paper:#eef6e6;--ink:#1d4a30;--muted:#2c6242;--accent:#d02a1e">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>Homework Notebook</h1>
     <p>Pale green grid paper with pencil-like lines, and the teacher's red pen around what matters. Every child in Taiwan knows it.</p>
+    <p class="from">Inspired by: The green-grid notebooks of Taiwanese schools, and the teacher's red pen</p>
     <nav>
       <a class="cta" href="../#composer/mine/homework-grid">Use this for my diagram</a>
+      <button class="btn" data-share>Share</button>
       <a href="../#style/homework-grid">Open in gallery</a>
       <a href="../../profiles/homework-grid.en.md">Full spec</a>
       <a href="../../styles/homework-grid.html" lang="zh-Hant">中文</a>
@@ -54,15 +57,22 @@
       </figure>
     <section>
       <h2>Palette</h2>
-      <ul class="palette"><li><i style="background:#eef6e6"></i>Grid paper <code>#eef6e6</code></li><li><i style="background:#fbfef7"></i>Paper white <code>#fbfef7</code></li><li><i style="background:#2c7a4b"></i>Notebook green <code>#2c7a4b</code></li><li><i style="background:#d02a1e"></i>Red pen <code>#d02a1e</code></li><li><i style="background:#1d4a30"></i>Dark green <code>#1d4a30</code></li></ul>
+      <ul class="palette"><li><i style="background:#eef6e6"></i>Grid paper <button class="link" data-copy="#eef6e6" title="Copy #eef6e6"><code>#eef6e6</code></button></li><li><i style="background:#fbfef7"></i>Paper white <button class="link" data-copy="#fbfef7" title="Copy #fbfef7"><code>#fbfef7</code></button></li><li><i style="background:#2c7a4b"></i>Notebook green <button class="link" data-copy="#2c7a4b" title="Copy #2c7a4b"><code>#2c7a4b</code></button></li><li><i style="background:#d02a1e"></i>Red pen <button class="link" data-copy="#d02a1e" title="Copy #d02a1e"><code>#d02a1e</code></button></li><li><i style="background:#1d4a30"></i>Dark green <button class="link" data-copy="#1d4a30" title="Copy #1d4a30"><code>#1d4a30</code></button></li></ul>
     </section>
     <section>
       <h2>Prompt for your AI</h2>
-      <pre>Draw this diagram in the “Homework Notebook” style. Output one self-contained SVG (or HTML with inline SVG).
+      <pre id="prompt">Draw this diagram in the “Homework Notebook” style. Output one self-contained SVG (or HTML with inline SVG).
 - Character: The green-grid notebooks of Taiwanese schools, and the teacher's red pen
 - Palette: Grid paper #eef6e6 / Paper white #fbfef7 / Notebook green #2c7a4b / Red pen #d02a1e / Dark green #1d4a30
 - Craft: Pale green grid paper #eef6e6; hand-drawn lines in notebook green #2c7a4b, the key box hatched in red pen #d02a1e, dark green text #1d4a30.
 - Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1.</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">Copy</button></p>
+    </section>
+    <section>
+      <h2>Mermaid theme</h2>
+      <p>Where Mermaid is shown as it is, such as GitHub and Notion, put this line before the diagram to give it the colours of this style.</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#eef6e6&quot;,&quot;primaryColor&quot;:&quot;#fbfef7&quot;,&quot;primaryTextColor&quot;:&quot;#1d4a30&quot;,&quot;primaryBorderColor&quot;:&quot;#1d4a30&quot;,&quot;secondaryColor&quot;:&quot;#fde9e6&quot;,&quot;tertiaryColor&quot;:&quot;#e2f0d6&quot;,&quot;lineColor&quot;:&quot;#2c7a4b&quot;,&quot;textColor&quot;:&quot;#1d4a30&quot;,&quot;edgeLabelBackground&quot;:&quot;#eef6e6&quot;,&quot;clusterBkg&quot;:&quot;#e2f0d6&quot;,&quot;clusterBorder&quot;:&quot;#2c7a4b&quot;,&quot;titleColor&quot;:&quot;#1d4a30&quot;,&quot;actorBkg&quot;:&quot;#fbfef7&quot;,&quot;actorBorder&quot;:&quot;#1d4a30&quot;,&quot;actorTextColor&quot;:&quot;#1d4a30&quot;,&quot;signalColor&quot;:&quot;#2c7a4b&quot;,&quot;signalTextColor&quot;:&quot;#1d4a30&quot;,&quot;noteBkgColor&quot;:&quot;#fde9e6&quot;,&quot;noteTextColor&quot;:&quot;#1d4a30&quot;,&quot;noteBorderColor&quot;:&quot;#d02a1e&quot;,&quot;activationBkgColor&quot;:&quot;#e2f0d6&quot;,&quot;activationBorderColor&quot;:&quot;#d02a1e&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">Copy</button></p>
     </section>
   </main>
   <footer>

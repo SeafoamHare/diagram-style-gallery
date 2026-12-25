@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>互動點擊展開（Explore） · Diagram Style Gallery</title>
-  <meta name="description" content="點擊任一元件節點即可即時展開模組說明、實際原始碼路徑與安全邊界細節，適合新人 Onboarding。" />
+  <meta name="description" content="點任何一個元件，就會打開它的說明、程式碼位置和安全邊界。適合帶新人認識系統。" />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/styles/explore.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/explore.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/explore.html" />
@@ -12,9 +12,9 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="互動點擊展開（Explore） · Diagram Style Gallery" />
-  <meta property="og:description" content="點擊任一元件節點即可即時展開模組說明、實際原始碼路徑與安全邊界細節，適合新人 Onboarding。" />
+  <meta property="og:description" content="點任何一個元件，就會打開它的說明、程式碼位置和安全邊界。適合帶新人認識系統。" />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/styles/explore.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/explore-architecture.png" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/explore-architecture.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,13 +22,16 @@
   <link rel="alternate" type="text/markdown" href="../profiles/explore.md" title="完整規格" />
   <link rel="stylesheet" href="../assets/style-page.css" />
   <script src="../visits.js" defer></script>
+  <script src="../assets/page.js" defer></script>
 </head>
 <body style="--paper:#f5f5f5;--ink:#2d3142;--muted:#4f5d75;--accent:#bf4520">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>互動點擊展開（Explore）<span lang="en">Interactive Click-to-Inspect Architecture</span></h1>
-    <p>點擊任一元件節點即可即時展開模組說明、實際原始碼路徑與安全邊界細節，適合新人 Onboarding。</p>
+    <p>點任何一個元件，就會打開它的說明、程式碼位置和安全邊界。適合帶新人認識系統。</p>
+    <p class="from">靈感：互動式技術導覽文件（內建零依賴點擊檢視面板）</p>
     <nav>
+      <button class="btn" data-share>分享</button>
       <a class="cta" href="../#style/explore">在圖鑑開啟</a>
       <a href="../profiles/explore.md">完整規格</a>
       <a href="../en/styles/explore.html" lang="en">English</a>
@@ -41,15 +44,16 @@
       </figure>
     <section>
       <h2>色票</h2>
-      <ul class="palette"><li><i style="background:#f5f5f5"></i>淺灰紙 <code>#f5f5f5</code></li><li><i style="background:#ffffff"></i>純白 <code>#ffffff</code></li><li><i style="background:#2d3142"></i>石板墨 <code>#2d3142</code></li><li><i style="background:#bf4520"></i>磚橘 <code>#bf4520</code></li><li><i style="background:#2e5aa8"></i>連線藍 <code>#2e5aa8</code></li></ul>
+      <ul class="palette"><li><i style="background:#f5f5f5"></i>淺灰紙 <button class="link" data-copy="#f5f5f5" title="複製 #f5f5f5"><code>#f5f5f5</code></button></li><li><i style="background:#ffffff"></i>純白 <button class="link" data-copy="#ffffff" title="複製 #ffffff"><code>#ffffff</code></button></li><li><i style="background:#2d3142"></i>石板墨 <button class="link" data-copy="#2d3142" title="複製 #2d3142"><code>#2d3142</code></button></li><li><i style="background:#bf4520"></i>磚橘 <button class="link" data-copy="#bf4520" title="複製 #bf4520"><code>#bf4520</code></button></li><li><i style="background:#2e5aa8"></i>連線藍 <button class="link" data-copy="#2e5aa8" title="複製 #2e5aa8"><code>#2e5aa8</code></button></li></ul>
     </section>
     <section>
-      <h2>給 AI 的 Prompt</h2>
-      <pre>請使用「互動點擊展開（Explore）（Interactive Click-to-Inspect Architecture）」風格繪製這張圖表：
+      <h2>給 AI 的說明</h2>
+      <pre id="prompt">請使用「互動點擊展開（Explore）（Interactive Click-to-Inspect Architecture）」風格繪製這張圖表：
 - 靈感與氣質：互動式技術導覽文件（內建零依賴點擊檢視面板）
 - 色票：淺灰紙 #f5f5f5 / 純白 #ffffff / 石板墨 #2d3142 / 磚橘 #bf4520 / 連線藍 #2e5aa8
 - 視覺工藝：在靜態 SVG 上內嵌輕量原生 JS 點擊檢視器，支援點選節點展開詳細說明與高亮相連路徑。
 - 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">複製</button></p>
     </section>
     <section>
       <h2>來源</h2>

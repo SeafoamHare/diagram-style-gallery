@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>動態流動演示（Motion） · Diagram Style Gallery</title>
-  <meta name="description" content="內建 CSS 流動虛線與漸進高亮動畫（支援減少動態偏好），一眼看懂資料流向與時序先後。" />
+  <meta name="description" content="虛線會流動、步驟會依序亮起，一眼看懂資料往哪裡走。系統設定減少動態時會停下來。" />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/styles/motion.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/motion.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/motion.html" />
@@ -12,9 +12,9 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="動態流動演示（Motion） · Diagram Style Gallery" />
-  <meta property="og:description" content="內建 CSS 流動虛線與漸進高亮動畫（支援減少動態偏好），一眼看懂資料流向與時序先後。" />
+  <meta property="og:description" content="虛線會流動、步驟會依序亮起，一眼看懂資料往哪裡走。系統設定減少動態時會停下來。" />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/styles/motion.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/motion-flowchart.png" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/motion-flowchart.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,13 +22,16 @@
   <link rel="alternate" type="text/markdown" href="../profiles/motion.md" title="完整規格" />
   <link rel="stylesheet" href="../assets/style-page.css" />
   <script src="../visits.js" defer></script>
+  <script src="../assets/page.js" defer></script>
 </head>
 <body style="--paper:#f5f5f5;--ink:#2d3142;--muted:#4f5d75;--accent:#bf4520">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>動態流動演示（Motion）<span lang="en">Animated Flow &amp; Sequence Playback</span></h1>
-    <p>內建 CSS 流動虛線與漸進高亮動畫（支援減少動態偏好），一眼看懂資料流向與時序先後。</p>
+    <p>虛線會流動、步驟會依序亮起，一眼看懂資料往哪裡走。系統設定減少動態時會停下來。</p>
+    <p class="from">靈感：逐步引導式動畫流程與時序圖</p>
     <nav>
+      <button class="btn" data-share>分享</button>
       <a class="cta" href="../#style/motion">在圖鑑開啟</a>
       <a href="../profiles/motion.md">完整規格</a>
       <a href="../en/styles/motion.html" lang="en">English</a>
@@ -45,15 +48,16 @@
       </figure>
     <section>
       <h2>色票</h2>
-      <ul class="palette"><li><i style="background:#f5f5f5"></i>淺灰紙 <code>#f5f5f5</code></li><li><i style="background:#ffffff"></i>純白 <code>#ffffff</code></li><li><i style="background:#2d3142"></i>石板墨 <code>#2d3142</code></li><li><i style="background:#bf4520"></i>流動橘 <code>#bf4520</code></li><li><i style="background:#2e5aa8"></i>連線藍 <code>#2e5aa8</code></li></ul>
+      <ul class="palette"><li><i style="background:#f5f5f5"></i>淺灰紙 <button class="link" data-copy="#f5f5f5" title="複製 #f5f5f5"><code>#f5f5f5</code></button></li><li><i style="background:#ffffff"></i>純白 <button class="link" data-copy="#ffffff" title="複製 #ffffff"><code>#ffffff</code></button></li><li><i style="background:#2d3142"></i>石板墨 <button class="link" data-copy="#2d3142" title="複製 #2d3142"><code>#2d3142</code></button></li><li><i style="background:#bf4520"></i>流動橘 <button class="link" data-copy="#bf4520" title="複製 #bf4520"><code>#bf4520</code></button></li><li><i style="background:#2e5aa8"></i>連線藍 <button class="link" data-copy="#2e5aa8" title="複製 #2e5aa8"><code>#2e5aa8</code></button></li></ul>
     </section>
     <section>
-      <h2>給 AI 的 Prompt</h2>
-      <pre>請使用「動態流動演示（Motion）（Animated Flow &amp; Sequence Playback）」風格繪製這張圖表：
+      <h2>給 AI 的說明</h2>
+      <pre id="prompt">請使用「動態流動演示（Motion）（Animated Flow &amp; Sequence Playback）」風格繪製這張圖表：
 - 靈感與氣質：逐步引導式動畫流程與時序圖
 - 色票：淺灰紙 #f5f5f5 / 純白 #ffffff / 石板墨 #2d3142 / 流動橘 #bf4520 / 連線藍 #2e5aa8
 - 視覺工藝：純 CSS 路徑流動與階段揭示動畫，支援播放/暫停與 prefers-reduced-motion 無障礙回退。
 - 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">複製</button></p>
     </section>
     <section>
       <h2>來源</h2>

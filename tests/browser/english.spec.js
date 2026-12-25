@@ -9,7 +9,7 @@ const chineseLeft = (page) => page.evaluate(() => {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const { data, parentElement: el } = walker.currentNode;
-    if (chinese.test(data) && !el.closest("script, style, .card-en, .footer-styles, #btnLang") && el.getClientRects().length) found.add(data.trim());
+    if (chinese.test(data) && !el.closest("script, style, .footer-styles, #btnLang") && el.getClientRects().length) found.add(data.trim());
   }
   for (const el of document.querySelectorAll("[title], [aria-label], [placeholder], [alt]")) {
     for (const name of ["title", "aria-label", "placeholder", "alt"]) {

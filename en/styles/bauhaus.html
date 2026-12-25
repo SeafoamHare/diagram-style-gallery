@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bauhaus Dessau · 1923 flowchart style for text or Mermaid</title>
-  <meta name="description" content="Warm paper with the red-circle, blue-square, yellow-triangle mark, and a 5px red, blue or yellow module bar on each box. Calmer than Mondrian." />
+  <meta name="description" content="Draw flowcharts in the Bauhaus Dessau · 1923 style from plain text or Mermaid. Download as PNG or SVG. Warm paper with the red-circle, blue-square, yellow-triangle mark, and a 5px red, blue or yellow module bar on each box. Calmer than Mondrian." />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/bauhaus.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/bauhaus.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/bauhaus.html" />
@@ -12,9 +12,9 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="Bauhaus Dessau · 1923 flowchart style for text or Mermaid" />
-  <meta property="og:description" content="Warm paper with the red-circle, blue-square, yellow-triangle mark, and a 5px red, blue or yellow module bar on each box. Calmer than Mondrian." />
+  <meta property="og:description" content="Draw flowcharts in the Bauhaus Dessau · 1923 style from plain text or Mermaid. Download as PNG or SVG. Warm paper with the red-circle, blue-square, yellow-triangle mark, and a 5px red, blue or yellow module bar on each box. Calmer than Mondrian." />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/en/styles/bauhaus.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/bauhaus-architecture.jpg" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/bauhaus-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../../profiles/bauhaus.en.md" title="Full spec" />
   <link rel="stylesheet" href="../../assets/style-page.css" />
   <script src="../../visits.js" defer></script>
+  <script src="../../assets/page.js" defer></script>
 </head>
 <body style="--paper:#f4efe2;--ink:#161616;--muted:#42403b;--accent:#b82922">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>Bauhaus Dessau · 1923</h1>
     <p>Warm paper with the red-circle, blue-square, yellow-triangle mark, and a 5px red, blue or yellow module bar on each box. Calmer than Mondrian.</p>
+    <p class="from">Inspired by: The Bauhaus school: red circle, blue square, yellow triangle</p>
     <nav>
       <a class="cta" href="../#composer/mine/bauhaus">Use this for my diagram</a>
+      <button class="btn" data-share>Share</button>
       <a href="../#style/bauhaus">Open in gallery</a>
       <a href="../../profiles/bauhaus.en.md">Full spec</a>
       <a href="../../styles/bauhaus.html" lang="zh-Hant">中文</a>
@@ -54,11 +57,11 @@
       </figure>
     <section>
       <h2>Palette</h2>
-      <ul class="palette"><li><i style="background:#f4efe2"></i>Dessau paper <code>#f4efe2</code></li><li><i style="background:#ffffff"></i>Pure white <code>#ffffff</code></li><li><i style="background:#b82922"></i>Bauhaus red <code>#b82922</code></li><li><i style="background:#1d4c8a"></i>Bauhaus blue <code>#1d4c8a</code></li><li><i style="background:#d9a404"></i>Bauhaus yellow <code>#d9a404</code></li></ul>
+      <ul class="palette"><li><i style="background:#f4efe2"></i>Dessau paper <button class="link" data-copy="#f4efe2" title="Copy #f4efe2"><code>#f4efe2</code></button></li><li><i style="background:#ffffff"></i>Pure white <button class="link" data-copy="#ffffff" title="Copy #ffffff"><code>#ffffff</code></button></li><li><i style="background:#b82922"></i>Bauhaus red <button class="link" data-copy="#b82922" title="Copy #b82922"><code>#b82922</code></button></li><li><i style="background:#1d4c8a"></i>Bauhaus blue <button class="link" data-copy="#1d4c8a" title="Copy #1d4c8a"><code>#1d4c8a</code></button></li><li><i style="background:#d9a404"></i>Bauhaus yellow <button class="link" data-copy="#d9a404" title="Copy #d9a404"><code>#d9a404</code></button></li></ul>
     </section>
     <section>
       <h2>Prompt for your AI</h2>
-      <pre>Draw this diagram in the “Bauhaus Dessau · 1923” style. Output one self-contained SVG (or HTML with inline SVG).
+      <pre id="prompt">Draw this diagram in the “Bauhaus Dessau · 1923” style. Output one self-contained SVG (or HTML with inline SVG).
 - Character: The Bauhaus school: red circle, blue square, yellow triangle
 - Palette: Dessau paper #f4efe2 / Pure white #ffffff / Bauhaus red #b82922 / Bauhaus blue #1d4c8a / Bauhaus yellow #d9a404
 - Craft: Warm paper #f4efe2, square white boxes with a 5px solid red, blue or yellow module bar on the left; the header carries the three classic shapes.
@@ -67,6 +70,13 @@
 - Type: page title in Geist 700; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.
 - Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.
 - Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1.</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">Copy</button></p>
+    </section>
+    <section>
+      <h2>Mermaid theme</h2>
+      <p>Where Mermaid is shown as it is, such as GitHub and Notion, put this line before the diagram to give it the colours of this style.</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#f4efe2&quot;,&quot;primaryColor&quot;:&quot;#ffffff&quot;,&quot;primaryTextColor&quot;:&quot;#161616&quot;,&quot;primaryBorderColor&quot;:&quot;#161616&quot;,&quot;secondaryColor&quot;:&quot;#f7eae8&quot;,&quot;tertiaryColor&quot;:&quot;#f0eadc&quot;,&quot;lineColor&quot;:&quot;#1d4c8a&quot;,&quot;textColor&quot;:&quot;#161616&quot;,&quot;edgeLabelBackground&quot;:&quot;#f4efe2&quot;,&quot;clusterBkg&quot;:&quot;#f0eadc&quot;,&quot;clusterBorder&quot;:&quot;#d9a404&quot;,&quot;titleColor&quot;:&quot;#161616&quot;,&quot;actorBkg&quot;:&quot;#ffffff&quot;,&quot;actorBorder&quot;:&quot;#161616&quot;,&quot;actorTextColor&quot;:&quot;#161616&quot;,&quot;signalColor&quot;:&quot;#1d4c8a&quot;,&quot;signalTextColor&quot;:&quot;#161616&quot;,&quot;noteBkgColor&quot;:&quot;#f7eae8&quot;,&quot;noteTextColor&quot;:&quot;#161616&quot;,&quot;noteBorderColor&quot;:&quot;#b82922&quot;,&quot;activationBkgColor&quot;:&quot;#f0eadc&quot;,&quot;activationBorderColor&quot;:&quot;#b82922&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">Copy</button></p>
     </section>
   </main>
   <footer>

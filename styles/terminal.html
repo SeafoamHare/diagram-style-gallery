@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>終端機 ASCII 面板流程圖風格｜貼上文字就能套用</title>
-  <meta name="description" content="深墨終端機視窗框架搭配等寬字體與單一亮橘強調色，與 CLI 開發工具氣質天然契合。" />
+  <meta name="description" content="用「終端機 ASCII 面板」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。深墨終端機視窗框架搭配等寬字體與單一亮橘強調色，與 CLI 開發工具氣質天然契合。" />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/styles/terminal.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/terminal.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/terminal.html" />
@@ -12,9 +12,9 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="終端機 ASCII 面板流程圖風格｜貼上文字就能套用" />
-  <meta property="og:description" content="深墨終端機視窗框架搭配等寬字體與單一亮橘強調色，與 CLI 開發工具氣質天然契合。" />
+  <meta property="og:description" content="用「終端機 ASCII 面板」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。深墨終端機視窗框架搭配等寬字體與單一亮橘強調色，與 CLI 開發工具氣質天然契合。" />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/styles/terminal.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/terminal-architecture.png" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/terminal-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../profiles/terminal.md" title="完整規格" />
   <link rel="stylesheet" href="../assets/style-page.css" />
   <script src="../visits.js" defer></script>
+  <script src="../assets/page.js" defer></script>
 </head>
 <body style="--paper:#141414;--ink:#f5f5f5;--muted:#9a9a9a;--accent:#ff5a36">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>終端機 ASCII 面板<span lang="en">CLI Terminal / TUI Box Drawing</span></h1>
     <p>深墨終端機視窗框架搭配等寬字體與單一亮橘強調色，與 CLI 開發工具氣質天然契合。</p>
+    <p class="from">靈感：現代 CLI / TUI 終端機視窗介面</p>
     <nav>
       <a class="cta" href="../#composer/mine/terminal">用這套畫我的圖</a>
+      <button class="btn" data-share>分享</button>
       <a href="../#style/terminal">在圖鑑開啟</a>
       <a href="../profiles/terminal.md">完整規格</a>
       <a href="../en/styles/terminal.html" lang="en">English</a>
@@ -54,11 +57,11 @@
       </figure>
     <section>
       <h2>色票</h2>
-      <ul class="palette"><li><i style="background:#141414"></i>終端黑 <code>#141414</code></li><li><i style="background:#1b1b1b"></i>標題列灰 <code>#1b1b1b</code></li><li><i style="background:#f5f5f5"></i>亮白字 <code>#f5f5f5</code></li><li><i style="background:#ff5a36"></i>亮橘 <code>#ff5a36</code></li><li><i style="background:#9a9a9a"></i>訊號灰 <code>#9a9a9a</code></li></ul>
+      <ul class="palette"><li><i style="background:#141414"></i>終端黑 <button class="link" data-copy="#141414" title="複製 #141414"><code>#141414</code></button></li><li><i style="background:#1b1b1b"></i>標題列灰 <button class="link" data-copy="#1b1b1b" title="複製 #1b1b1b"><code>#1b1b1b</code></button></li><li><i style="background:#f5f5f5"></i>亮白字 <button class="link" data-copy="#f5f5f5" title="複製 #f5f5f5"><code>#f5f5f5</code></button></li><li><i style="background:#ff5a36"></i>亮橘 <button class="link" data-copy="#ff5a36" title="複製 #ff5a36"><code>#ff5a36</code></button></li><li><i style="background:#9a9a9a"></i>訊號灰 <button class="link" data-copy="#9a9a9a" title="複製 #9a9a9a"><code>#9a9a9a</code></button></li></ul>
     </section>
     <section>
-      <h2>給 AI 的 Prompt</h2>
-      <pre>請使用「終端機 ASCII 面板（CLI Terminal / TUI Box Drawing）」風格繪製這張圖表：
+      <h2>給 AI 的說明</h2>
+      <pre id="prompt">請使用「終端機 ASCII 面板（CLI Terminal / TUI Box Drawing）」風格繪製這張圖表：
 - 靈感與氣質：現代 CLI / TUI 終端機視窗介面
 - 色票：終端黑 #141414 / 標題列灰 #1b1b1b / 亮白字 #f5f5f5 / 亮橘 #ff5a36 / 訊號灰 #9a9a9a
 - 視覺工藝：macOS/Linux 終端機視窗外框、深墨底 #141414、全等寬字體與單一亮橘 #ff5a36 強調色。
@@ -67,6 +70,13 @@
 - 字體：頁面標題 Geist Mono 700；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。
 - 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。
 - 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">複製</button></p>
+    </section>
+    <section>
+      <h2>Mermaid 主題</h2>
+      <p>GitHub、Notion 這類直接顯示 Mermaid 的地方，把這一行貼在圖的最前面，就會換成這套的顏色。</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#141414&quot;,&quot;primaryColor&quot;:&quot;#1b1b1b&quot;,&quot;primaryTextColor&quot;:&quot;#f5f5f5&quot;,&quot;primaryBorderColor&quot;:&quot;#f5f5f5&quot;,&quot;secondaryColor&quot;:&quot;#2d1a15&quot;,&quot;tertiaryColor&quot;:&quot;#141414&quot;,&quot;lineColor&quot;:&quot;#c8c8c8&quot;,&quot;textColor&quot;:&quot;#f5f5f5&quot;,&quot;edgeLabelBackground&quot;:&quot;#141414&quot;,&quot;clusterBkg&quot;:&quot;#141414&quot;,&quot;clusterBorder&quot;:&quot;#ff5a36&quot;,&quot;titleColor&quot;:&quot;#f5f5f5&quot;,&quot;actorBkg&quot;:&quot;#1b1b1b&quot;,&quot;actorBorder&quot;:&quot;#f5f5f5&quot;,&quot;actorTextColor&quot;:&quot;#f5f5f5&quot;,&quot;signalColor&quot;:&quot;#c8c8c8&quot;,&quot;signalTextColor&quot;:&quot;#f5f5f5&quot;,&quot;noteBkgColor&quot;:&quot;#2d1a15&quot;,&quot;noteTextColor&quot;:&quot;#f5f5f5&quot;,&quot;noteBorderColor&quot;:&quot;#ff5a36&quot;,&quot;activationBkgColor&quot;:&quot;#141414&quot;,&quot;activationBorderColor&quot;:&quot;#ff5a36&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">複製</button></p>
     </section>
     <section>
       <h2>來源</h2>

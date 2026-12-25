@@ -1,6 +1,6 @@
 # Concrete · Hinoki Timber & Louvers
 
-Fine hinoki louvres line both sides and the header; the core decision node warms things up with pale straight grain and a dark cedar edge.
+A row of hinoki louvres along the top, a wooden edge on every box, and pale straight grain on the key box.
 
 When drawing from this spec, keep the user's content and apply only the look described here. Every number is measured from the official specimen.
 

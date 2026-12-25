@@ -81,6 +81,16 @@ test("the home page can be read before any script has run", async ({ browser, ba
   await context.close();
 });
 
+test("a style's page copies a colour, the description for an AI and the Mermaid theme, and says what inspired it", async ({ page }) => {
+  await page.goto("/styles/porcelain.html");
+  await expect(page.locator(".from")).toContainText("明代青花瓷");
+  expect(await copiedBy(page, () => page.locator(".palette [data-copy]").first().click())).toMatch(/^#[0-9a-f]{6}$/i);
+  expect(await copiedBy(page, () => page.click('[aria-controls="prompt"]'))).toContain("青花瓷");
+  expect(await copiedBy(page, () => page.click('[aria-controls="theme"]'))).toMatch(/^%%\{init:/);
+  expect(await copiedBy(page, () => page.click("[data-share]"))).toBe("https://seafoamhare.github.io/diagram-style-gallery/styles/porcelain.html");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /porcelain-everyday\.jpg$/);
+});
+
 test("every template on the templates page opens as the picture shown there", async ({ page }) => {
   await page.goto("/templates.html");
   const links = await page.locator("section .cta").evaluateAll((all) => all.map((a) => a.getAttribute("href")));

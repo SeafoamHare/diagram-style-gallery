@@ -267,7 +267,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "極簡"
    ],
    "inspiration": "台日極簡清水模住宅 × 美術館無框掛畫",
-   "summary": "純 P-cone 清水模牆搭配垂直 7px 長虹壓花玻璃與霧黑鋁框，所有方框如離牆懸掛的藝廊畫作，主核心含雙線畫框內襯。",
+   "summary": "清水模牆配霧黑細框，重點方塊多一圈畫框內襯，像掛在藝廊裡。步驟有分組時，分組底下是直紋的長虹玻璃。",
    "bestFor": "架構設計書、設計系統展示、高質感技術簡報",
    "swatches": [
     {
@@ -314,7 +314,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "en": {
     "page": "en/styles/concrete-fluted.html",
     "inspiration": "Minimalist concrete homes × frameless museum hanging",
-    "summary": "Form-tie concrete wall with 7px vertical fluted glass and matte-black rails. Every box hangs off the wall like a gallery piece; the core node gets a double-line mat.",
+    "summary": "A concrete wall with fine matte-black frames, and a picture mat around the key box, as if hung in a gallery. Groups of steps sit on ribbed, fluted glass.",
     "bestFor": "Architecture design docs, design-system showcases, polished technical decks",
     "swatches": [
      "Concrete",
@@ -344,7 +344,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "極簡"
    ],
    "inspiration": "京都建築旅宿 × 煙燻茶玻與實木層板",
-   "summary": "純清水模牆疊加暖煙燻茶玻隔間，節點採暖白灰泥面搭配底部 1.8px 實木橡木收邊，沉靜溫潤且立體分明。",
+   "summary": "清水模牆配暖白方塊，每個方塊底下一條橡木收邊，沉靜溫潤。步驟有分組時，分組底下是煙燻茶色玻璃。",
    "bestFor": "產品架構提案、溫潤閱讀體驗文件、作品集",
    "swatches": [
     {
@@ -391,7 +391,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "en": {
     "page": "en/styles/concrete-bronze.html",
     "inspiration": "Kyoto design inns × smoked tea glass and oak shelving",
-    "summary": "Plain concrete with warm smoked-tea glass partitions. Nodes are warm plaster on a 1.8px solid-oak edge: calm, warm and clearly layered.",
+    "summary": "A concrete wall with warm white boxes, each on a strip of oak. Calm and warm. Groups of steps sit on smoked tea glass.",
     "bestFor": "Product architecture proposals, comfortable long reads, portfolios",
     "swatches": [
      "Concrete",
@@ -422,7 +422,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "極簡"
    ],
    "inspiration": "無印極簡建築 × 柔霧玉砂玻璃隔屏",
-   "summary": "乳白細噴砂玉砂玻璃柔化後方清水模孔洞，搭配純霧白與淺灰白極簡物件與低飽和紅磚焦點。",
+   "summary": "清水模牆、霧白方塊，只有重點用一點低飽和的紅磚色。步驟有分組時，分組底下是乳白的霧面玻璃。",
    "bestFor": "清爽現代技術文件、極簡產品說明、白皮書",
    "swatches": [
     {
@@ -469,7 +469,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "en": {
     "page": "en/styles/concrete-frosted.html",
     "inspiration": "Quiet Japanese minimalism × acid-etched screens",
-    "summary": "Milky etched glass softens the concrete behind it, with matte white and pale grey objects and a low-saturation brick focal colour.",
+    "summary": "A concrete wall and matte white boxes, with a muted brick red for the key box only. Groups of steps sit on milky etched glass.",
     "bestFor": "Clean modern technical docs, minimal product explainers, white papers",
     "swatches": [
      "Concrete",
@@ -500,7 +500,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "極簡"
    ],
    "inspiration": "極簡點支式玻璃幕牆 × 黑鐵礦物石材量體",
-   "summary": "高透超白低鐵清玻完整透出後方 P-cone 清水模，四角綴以極簡點支式不鏽鋼五金角釘，搭配冷白石材與極細黑鐵框。",
+   "summary": "冷白方塊配極細的黑鐵框，清爽俐落。步驟有分組時，分組底下是透明玻璃，四個角用不鏽鋼釘固定。",
    "bestFor": "工程系統藍圖、雲端安全架構、極簡現代科技展示",
    "swatches": [
     {
@@ -547,7 +547,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "en": {
     "page": "en/styles/concrete-clear.html",
     "inspiration": "Point-fixed glass façades × blackened steel and stone",
-    "summary": "Low-iron clear glass lets the tie-hole concrete show through, pinned at four corners with stainless fixings, plus cool stone and hairline black steel.",
+    "summary": "Cool white boxes with hairline black frames. Groups of steps sit on clear glass, pinned at the four corners with stainless fixings.",
     "bestFor": "Engineering blueprints, cloud security architecture, minimal tech showcases",
     "swatches": [
      "Cool concrete",
@@ -578,7 +578,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "極簡"
    ],
    "inspiration": "極簡建築工作室（安藤光影 × 低鐵玻璃 × 檜木）",
-   "summary": "一次融合 P-cone 清水模牆、斜射晨光、磨砂玻璃分區與檜木細紋核心方塊，空間層次最為豐富。",
+   "summary": "清水模牆、一道斜射晨光，重點方塊有檜木的木紋。步驟有分組時，分組底下是磨砂玻璃，層次最豐富。",
    "bestFor": "旗艦系統總覽圖、對外演講主視覺、品牌技術介紹",
    "swatches": [
     {
@@ -625,7 +625,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "en": {
     "page": "en/styles/concrete-atelier.html",
     "inspiration": "A minimalist studio: Ando light × low-iron glass × hinoki",
-    "summary": "Tie-hole concrete, slanted morning light, frosted zones and a hinoki-grain core in one piece. The richest sense of space in the set.",
+    "summary": "A concrete wall, slanted morning light and a key box with hinoki grain. Groups of steps sit on frosted glass. The richest sense of space in the set.",
     "bestFor": "Flagship system overviews, keynote visuals, brand engineering stories",
     "swatches": [
      "Gallery grey",
@@ -656,7 +656,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "深色"
    ],
    "inspiration": "Peter Zumthor 瓦爾斯溫泉 × 深夜混凝土藝廊",
-   "summary": "深玄武岩清水模牆由一束斜射藝廊暖光點亮，搭配煙燻玻璃隔間、背光琥珀木核心與月青色遠端連線。",
+   "summary": "深色清水模牆，一束暖光斜斜打進來，重點方塊像背光的琥珀木。步驟有分組時，分組底下是煙燻玻璃。",
    "bestFor": "深色模式文件、暗場簡報投影、開發者儀表板",
    "swatches": [
     {
@@ -703,7 +703,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "en": {
     "page": "en/styles/concrete-shadow.html",
     "inspiration": "Zumthor's Therme Vals × a concrete gallery at night",
-    "summary": "Dark basalt concrete lit by one slanted beam of warm gallery light, with smoked glass, a back-lit amber-wood core and moonlit teal for remote links.",
+    "summary": "Dark concrete lit by one slanted beam of warm light, with a key box like back-lit amber wood. Groups of steps sit on smoked glass.",
     "bestFor": "Dark-mode docs, dim-room presentations, developer dashboards",
     "swatches": [
      "Basalt black",
@@ -732,7 +732,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "極簡"
    ],
    "inspiration": "安藤忠雄《光之教堂》斜射天光與硬邊建築陰影",
-   "summary": "兩道 35° 斜射暖晨光切過素面清水模牆，方框投下俐落 4×5px 硬邊日照陰影，頁首帶有一道光縫橫條。",
+   "summary": "兩道暖色晨光斜斜切過清水模牆，方塊投下俐落的影子，頁首有一道光縫。",
    "bestFor": "強調空間深度與立體結構的系統架構圖",
    "swatches": [
     {
@@ -779,7 +779,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "en": {
     "page": "en/styles/concrete-light.html",
     "inspiration": "Tadao Ando's Church of the Light: slanted sun, hard shadows",
-    "summary": "Two 35° beams of warm morning light cut across plain concrete, boxes drop crisp 4×5px sun shadows, and the header carries a slit of light.",
+    "summary": "Two beams of warm morning light cut across a concrete wall, boxes drop crisp shadows, and a slit of light runs through the header.",
     "bestFor": "System diagrams that need depth and structure",
     "swatches": [
      "Concrete",
@@ -806,7 +806,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "極簡"
    ],
    "inspiration": "21_21 Design Sight 銀灰混凝土與低鐵玻璃幕牆",
-   "summary": "冷銀灰清水模搭配冰青低鐵磨砂玻璃隔間、45° 斜反光紋與柔和玻璃浮雕陰影，清透冷靜。",
+   "summary": "冷銀灰的牆配冰青色重點，清透冷靜。步驟有分組時，分組底下是帶斜反光的冰青玻璃。",
    "bestFor": "雲端架構、安全邊界隔離與現代 SaaS 系統圖",
    "swatches": [
     {
@@ -853,7 +853,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "en": {
     "page": "en/styles/concrete-glass.html",
     "inspiration": "21_21 Design Sight: silver concrete and low-iron curtain wall",
-    "summary": "Cool silver concrete with icy low-iron frosted partitions, 45° reflections and a soft glass relief shadow. Clear and calm.",
+    "summary": "A cool silver wall with icy teal for the key box. Clear and calm. Groups of steps sit on icy glass with slanted reflections.",
     "bestFor": "Cloud architecture, security boundaries, modern SaaS diagrams",
     "swatches": [
      "Silver concrete",
@@ -880,7 +880,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "極簡"
    ],
    "inspiration": "隈研吾日式木格柵 × 住宅清水模",
-   "summary": "畫布左右兩側與頁首嵌入細緻日式檜木格柵，核心決策節點以淡檜木直紋與深杉木收邊條呈現溫度。",
+   "summary": "頁首是一排檜木格柵，方塊左側有木條收邊，重點方塊帶淡檜木直紋。",
    "bestFor": "人文氣息專案、日系產品簡報、親切導覽型架構圖",
    "swatches": [
     {
@@ -927,7 +927,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "en": {
     "page": "en/styles/concrete-wood.html",
     "inspiration": "Kengo Kuma's timber louvres × concrete houses",
-    "summary": "Fine hinoki louvres line both sides and the header; the core decision node warms things up with pale straight grain and a dark cedar edge.",
+    "summary": "A row of hinoki louvres along the top, a wooden edge on every box, and pale straight grain on the key box.",
     "bestFor": "Human-centred projects, Japanese-style decks, friendly guided tours",
     "swatches": [
      "Warm concrete",
@@ -956,7 +956,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "紋理"
    ],
    "inspiration": "傳統杉板紋板模清水混凝土 × 霧黑鐵件與胡桃木",
-   "summary": "水平粗鋸杉木板條直接拓印在混凝土表面的板模質感，搭配霧黑鐵件外框與深胡桃木實木收邊。",
+   "summary": "混凝土牆上留著一條條杉木板的印痕，配霧黑鐵件和深胡桃木收邊。",
    "bestFor": "重視工藝感與穩重結構的底層架構／基礎設施圖",
    "swatches": [
     {
@@ -1003,7 +1003,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "en": {
     "page": "en/styles/concrete-cedar.html",
     "inspiration": "Board-formed concrete × black steel and walnut",
-    "summary": "The grain of rough-sawn cedar boards printed straight into the concrete, framed by matte-black steel with dark walnut trim.",
+    "summary": "Concrete that still shows the cedar boards it was cast in, with matte-black steel and dark walnut edges.",
     "bestFor": "Low-level architecture and infrastructure where craft and weight matter",
     "swatches": [
      "Cedar grey",
@@ -1029,7 +1029,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "極簡"
    ],
    "inspiration": "安藤忠雄純素面清水混凝土 × 耐候鋼鏽紅",
-   "summary": "最純粹的 P-cone 模板分割清水模基準版，純直角無多餘裝飾，以耐候鋼紅鏽點出核心路徑。",
+   "summary": "最樸素的清水模牆，方塊是直角，沒有多餘裝飾，只用鐵鏽紅點出重點。",
    "bestFor": "極度克制的技術文件、作為清水模系列的風格基準",
    "swatches": [
     {
@@ -1076,7 +1076,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "en": {
     "page": "en/styles/concrete.html",
     "inspiration": "Tadao Ando's bare concrete × weathering-steel red",
-    "summary": "The plainest tie-hole concrete baseline: square corners, no ornament, and weathering-steel rust to pick out the core path.",
+    "summary": "The plainest concrete wall: square corners, no ornament, and rust red for the key box.",
     "bestFor": "Very restrained technical docs; the reference for the concrete series",
     "swatches": [
      "Concrete",
@@ -1971,7 +1971,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "襯線"
    ],
    "inspiration": "江戶木版浮世繪・藍染與朱紅落款印章",
-   "summary": "細緻纖維肌理和紙底、雙層藍染線框、明朝襯線標題，右上角蓋有朱紅「兔」字落款印章。",
+   "summary": "和紙紋理的底、藍染雙層外框、明體標題，右上角蓋一方朱紅印章，刻的是標題的第一個字。",
    "bestFor": "東方美學簡報、技術專文插圖、品牌故事化介紹",
    "swatches": [
     {
@@ -2018,7 +2018,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "en": {
     "page": "en/styles/ukiyoe.html",
     "inspiration": "Edo woodblock prints: indigo dye and a vermilion seal",
-    "summary": "Fine washi fibres, double indigo outlines and a Ming-style serif title, signed with a vermilion rabbit seal in the top-right corner.",
+    "summary": "Washi-paper texture, a double indigo frame and a serif title, signed in the top-right corner with a vermilion seal that carries the title's first letter.",
     "bestFor": "East-Asian aesthetics decks, article illustrations, brand storytelling",
     "swatches": [
      "Washi",
@@ -2127,7 +2127,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "紋理"
    ],
    "inspiration": "1969 Apollo 太空飛行系統技術手冊圖紙",
-   "summary": "四周完整 A–D / 1–3 工程座標圖框、40px 製圖格線與底部標準圖號標題欄（TITLE / DWG NO / REV），硬核航太魂。",
+   "summary": "四周是 A–D、1–3 的工程座標圖框，鋪製圖格線，底部有標題欄（TITLE / SHEET / SCALE），像從太空船手冊撕下來的一頁。",
    "bestFor": "硬核工程架構、系統規範書、硬體／嵌入式與底層系統",
    "swatches": [
     {
@@ -2174,7 +2174,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "en": {
     "page": "en/styles/apollo.html",
     "inspiration": "1969 Apollo flight-system manuals",
-    "summary": "A full A–D / 1–3 coordinate frame, a 40px drafting grid and a proper title block (TITLE / DWG NO / REV) along the bottom.",
+    "summary": "An A–D / 1–3 coordinate frame, a drafting grid and a title block (TITLE / SHEET / SCALE) along the bottom, like a page torn from a spacecraft manual.",
     "bestFor": "Hardcore engineering, specifications, hardware, embedded and systems work",
     "swatches": [
      "Archive paper",
@@ -2204,7 +2204,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "極簡"
    ],
    "inspiration": "Dieter Rams 1960s 德國百靈經典工業設計",
-   "summary": "霧面鋁灰機殼底色、頂部精密旋鈕刻度線，右上角點綴百靈標誌性橘紅／儀表綠／黑三顆圓鈕。",
+   "summary": "霧面鋁灰底、圓角方塊，右上角是百靈經典的橘紅、綠、黑三顆圓鈕。",
    "bestFor": "極度重視功能清晰與精密感之軟體架構圖",
    "swatches": [
     {
@@ -2251,7 +2251,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "en": {
     "page": "en/styles/braun.html",
     "inspiration": "Dieter Rams' 1960s Braun products",
-    "summary": "A matte aluminium body, precise dial ticks along the top, and the signature orange-red, green and black buttons in the corner.",
+    "summary": "A matte aluminium ground, rounded boxes, and Braun's orange-red, green and black buttons in the top-right corner.",
     "bestFor": "Software architecture where functional clarity and precision matter most",
     "swatches": [
      "Aluminium",
@@ -2595,7 +2595,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "架構"
    ],
    "inspiration": "互動式技術導覽文件（內建零依賴點擊檢視面板）",
-   "summary": "點擊任一元件節點即可即時展開模組說明、實際原始碼路徑與安全邊界細節，適合新人 Onboarding。",
+   "summary": "點任何一個元件，就會打開它的說明、程式碼位置和安全邊界。適合帶新人認識系統。",
    "bestFor": "團隊新人導覽、互動架構文件、線上 Demo",
    "swatches": [
     {
@@ -2641,7 +2641,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "en": {
     "page": "en/styles/explore.html",
     "inspiration": "Interactive technical tours with a built-in inspector",
-    "summary": "Click any component to open its notes, real source paths and security boundary. Good for onboarding.",
+    "summary": "Click any component to open its notes, source paths and security boundary. Good for showing newcomers a system.",
     "bestFor": "Onboarding, interactive architecture docs, live demos",
     "swatches": [
      "Pale paper",
@@ -2668,7 +2668,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "動畫"
    ],
    "inspiration": "逐步引導式動畫流程與時序圖",
-   "summary": "內建 CSS 流動虛線與漸進高亮動畫（支援減少動態偏好），一眼看懂資料流向與時序先後。",
+   "summary": "虛線會流動、步驟會依序亮起，一眼看懂資料往哪裡走。系統設定減少動態時會停下來。",
    "bestFor": "簡報現場演示、非同步時序教學、產品頁動態圖",
    "swatches": [
     {
@@ -2714,7 +2714,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "en": {
     "page": "en/styles/motion.html",
     "inspiration": "Step-by-step animated flows and sequences",
-    "summary": "Moving dashes and progressive highlights (with reduced-motion support) make data flow and ordering obvious at a glance.",
+    "summary": "Dashes flow and steps light up in turn, so you see at a glance where the data goes. It holds still when the system asks for reduced motion.",
     "bestFor": "Live presentations, teaching async sequences, animated product pages",
     "swatches": [
      "Pale paper",
@@ -2741,7 +2741,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
     "紋理"
    ],
    "inspiration": "Excalidraw / 團隊白板草圖手感",
-   "summary": "以 SVG feTurbulence 位移濾鏡為整齊幾何線條注入自然手繪抖動筆觸，親切無距離感。",
+   "summary": "線條像用白板筆畫的，微微抖動，親切沒有距離感。適合還在討論的草案。",
    "bestFor": "腦力激盪提案、早期架構討論、輕鬆教學文章",
    "swatches": [
     {
@@ -2788,7 +2788,7 @@ window.DIAGRAM_GALLERY_CATALOG = {
    "en": {
     "page": "en/styles/sketchy.html",
     "inspiration": "Excalidraw and team whiteboard sketches",
-    "summary": "An SVG feTurbulence displacement filter gives tidy geometry a natural hand-drawn wobble. Friendly and informal.",
+    "summary": "Lines wobble slightly, as if drawn with a whiteboard marker. Friendly and informal. Good for a draft that is still being discussed.",
     "bestFor": "Brainstorms, early architecture discussions, relaxed tutorials",
     "swatches": [
      "Whiteboard grey",

@@ -1,6 +1,6 @@
 # Animated Flow & Sequence Playback
 
-Moving dashes and progressive highlights (with reduced-motion support) make data flow and ordering obvious at a glance.
+Dashes flow and steps light up in turn, so you see at a glance where the data goes. It holds still when the system asks for reduced motion.
 
 When drawing from this spec, keep the user's content and apply only the look described here. Every number is measured from the official specimen.
 

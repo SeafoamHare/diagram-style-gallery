@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CLI Terminal / TUI Box Drawing flowchart style for text or Mermaid</title>
-  <meta name="description" content="A dark terminal window frame with monospace type and a single bright orange accent. A natural match for command-line tools." />
+  <meta name="description" content="Draw flowcharts in the CLI Terminal / TUI Box Drawing style from plain text or Mermaid. Download as PNG or SVG. A dark terminal window frame with monospace type and a single bright orange accent. A natural match for command-line tools." />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/terminal.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/terminal.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/terminal.html" />
@@ -12,9 +12,9 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="CLI Terminal / TUI Box Drawing flowchart style for text or Mermaid" />
-  <meta property="og:description" content="A dark terminal window frame with monospace type and a single bright orange accent. A natural match for command-line tools." />
+  <meta property="og:description" content="Draw flowcharts in the CLI Terminal / TUI Box Drawing style from plain text or Mermaid. Download as PNG or SVG. A dark terminal window frame with monospace type and a single bright orange accent. A natural match for command-line tools." />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/en/styles/terminal.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/terminal-architecture.jpg" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/terminal-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../../profiles/terminal.en.md" title="Full spec" />
   <link rel="stylesheet" href="../../assets/style-page.css" />
   <script src="../../visits.js" defer></script>
+  <script src="../../assets/page.js" defer></script>
 </head>
 <body style="--paper:#141414;--ink:#f5f5f5;--muted:#9a9a9a;--accent:#ff5a36">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>CLI Terminal / TUI Box Drawing</h1>
     <p>A dark terminal window frame with monospace type and a single bright orange accent. A natural match for command-line tools.</p>
+    <p class="from">Inspired by: Modern CLI and TUI windows</p>
     <nav>
       <a class="cta" href="../#composer/mine/terminal">Use this for my diagram</a>
+      <button class="btn" data-share>Share</button>
       <a href="../#style/terminal">Open in gallery</a>
       <a href="../../profiles/terminal.en.md">Full spec</a>
       <a href="../../styles/terminal.html" lang="zh-Hant">中文</a>
@@ -54,11 +57,11 @@
       </figure>
     <section>
       <h2>Palette</h2>
-      <ul class="palette"><li><i style="background:#141414"></i>Terminal black <code>#141414</code></li><li><i style="background:#1b1b1b"></i>Title-bar grey <code>#1b1b1b</code></li><li><i style="background:#f5f5f5"></i>Bright text <code>#f5f5f5</code></li><li><i style="background:#ff5a36"></i>Bright orange <code>#ff5a36</code></li><li><i style="background:#9a9a9a"></i>Signal grey <code>#9a9a9a</code></li></ul>
+      <ul class="palette"><li><i style="background:#141414"></i>Terminal black <button class="link" data-copy="#141414" title="Copy #141414"><code>#141414</code></button></li><li><i style="background:#1b1b1b"></i>Title-bar grey <button class="link" data-copy="#1b1b1b" title="Copy #1b1b1b"><code>#1b1b1b</code></button></li><li><i style="background:#f5f5f5"></i>Bright text <button class="link" data-copy="#f5f5f5" title="Copy #f5f5f5"><code>#f5f5f5</code></button></li><li><i style="background:#ff5a36"></i>Bright orange <button class="link" data-copy="#ff5a36" title="Copy #ff5a36"><code>#ff5a36</code></button></li><li><i style="background:#9a9a9a"></i>Signal grey <button class="link" data-copy="#9a9a9a" title="Copy #9a9a9a"><code>#9a9a9a</code></button></li></ul>
     </section>
     <section>
       <h2>Prompt for your AI</h2>
-      <pre>Draw this diagram in the “CLI Terminal / TUI Box Drawing” style. Output one self-contained SVG (or HTML with inline SVG).
+      <pre id="prompt">Draw this diagram in the “CLI Terminal / TUI Box Drawing” style. Output one self-contained SVG (or HTML with inline SVG).
 - Character: Modern CLI and TUI windows
 - Palette: Terminal black #141414 / Title-bar grey #1b1b1b / Bright text #f5f5f5 / Bright orange #ff5a36 / Signal grey #9a9a9a
 - Craft: A macOS/Linux terminal window frame, dark ink background #141414, monospace throughout and one bright orange #ff5a36 accent.
@@ -67,6 +70,13 @@
 - Type: page title in Geist Mono 700; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.
 - Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.
 - Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1.</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">Copy</button></p>
+    </section>
+    <section>
+      <h2>Mermaid theme</h2>
+      <p>Where Mermaid is shown as it is, such as GitHub and Notion, put this line before the diagram to give it the colours of this style.</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#141414&quot;,&quot;primaryColor&quot;:&quot;#1b1b1b&quot;,&quot;primaryTextColor&quot;:&quot;#f5f5f5&quot;,&quot;primaryBorderColor&quot;:&quot;#f5f5f5&quot;,&quot;secondaryColor&quot;:&quot;#2d1a15&quot;,&quot;tertiaryColor&quot;:&quot;#141414&quot;,&quot;lineColor&quot;:&quot;#c8c8c8&quot;,&quot;textColor&quot;:&quot;#f5f5f5&quot;,&quot;edgeLabelBackground&quot;:&quot;#141414&quot;,&quot;clusterBkg&quot;:&quot;#141414&quot;,&quot;clusterBorder&quot;:&quot;#ff5a36&quot;,&quot;titleColor&quot;:&quot;#f5f5f5&quot;,&quot;actorBkg&quot;:&quot;#1b1b1b&quot;,&quot;actorBorder&quot;:&quot;#f5f5f5&quot;,&quot;actorTextColor&quot;:&quot;#f5f5f5&quot;,&quot;signalColor&quot;:&quot;#c8c8c8&quot;,&quot;signalTextColor&quot;:&quot;#f5f5f5&quot;,&quot;noteBkgColor&quot;:&quot;#2d1a15&quot;,&quot;noteTextColor&quot;:&quot;#f5f5f5&quot;,&quot;noteBorderColor&quot;:&quot;#ff5a36&quot;,&quot;activationBkgColor&quot;:&quot;#141414&quot;,&quot;activationBorderColor&quot;:&quot;#ff5a36&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">Copy</button></p>
     </section>
     <section>
       <h2>Credit</h2>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Riso 螢光粉 × 森林綠流程圖風格｜貼上文字就能套用</title>
-  <meta name="description" content="只用螢光粉和森林綠兩個版，邊緣帶一點套印錯位。像剛從孔版機印出來的小誌。" />
+  <meta name="description" content="用「Riso 螢光粉 × 森林綠」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。只用螢光粉和森林綠兩個版，邊緣帶一點套印錯位。像剛從孔版機印出來的小誌。" />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/styles/riso-pink-green.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/riso-pink-green.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/riso-pink-green.html" />
@@ -12,9 +12,9 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="Riso 螢光粉 × 森林綠流程圖風格｜貼上文字就能套用" />
-  <meta property="og:description" content="只用螢光粉和森林綠兩個版，邊緣帶一點套印錯位。像剛從孔版機印出來的小誌。" />
+  <meta property="og:description" content="用「Riso 螢光粉 × 森林綠」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。只用螢光粉和森林綠兩個版，邊緣帶一點套印錯位。像剛從孔版機印出來的小誌。" />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/styles/riso-pink-green.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/riso-pink-green-architecture.png" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/riso-pink-green-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../profiles/riso-pink-green.md" title="完整規格" />
   <link rel="stylesheet" href="../assets/style-page.css" />
   <script src="../visits.js" defer></script>
+  <script src="../assets/page.js" defer></script>
 </head>
 <body style="--paper:#f6f1e4;--ink:#00594c;--muted:#1c6659;--accent:#ff62b0">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>Riso 螢光粉 × 森林綠<span lang="en">Riso Pink &amp; Forest Green</span></h1>
     <p>只用螢光粉和森林綠兩個版，邊緣帶一點套印錯位。像剛從孔版機印出來的小誌。</p>
+    <p class="from">靈感：獨立刊物常用的兩色孔版印刷</p>
     <nav>
       <a class="cta" href="../#composer/mine/riso-pink-green">用這套畫我的圖</a>
+      <button class="btn" data-share>分享</button>
       <a href="../#style/riso-pink-green">在圖鑑開啟</a>
       <a href="../profiles/riso-pink-green.md">完整規格</a>
       <a href="../en/styles/riso-pink-green.html" lang="en">English</a>
@@ -54,15 +57,22 @@
       </figure>
     <section>
       <h2>色票</h2>
-      <ul class="palette"><li><i style="background:#f6f1e4"></i>米紙 <code>#f6f1e4</code></li><li><i style="background:#fffbf0"></i>奶白 <code>#fffbf0</code></li><li><i style="background:#ff62b0"></i>螢光粉 <code>#ff62b0</code></li><li><i style="background:#00594c"></i>森林綠 <code>#00594c</code></li><li><i style="background:#e6efe4"></i>淺綠 <code>#e6efe4</code></li></ul>
+      <ul class="palette"><li><i style="background:#f6f1e4"></i>米紙 <button class="link" data-copy="#f6f1e4" title="複製 #f6f1e4"><code>#f6f1e4</code></button></li><li><i style="background:#fffbf0"></i>奶白 <button class="link" data-copy="#fffbf0" title="複製 #fffbf0"><code>#fffbf0</code></button></li><li><i style="background:#ff62b0"></i>螢光粉 <button class="link" data-copy="#ff62b0" title="複製 #ff62b0"><code>#ff62b0</code></button></li><li><i style="background:#00594c"></i>森林綠 <button class="link" data-copy="#00594c" title="複製 #00594c"><code>#00594c</code></button></li><li><i style="background:#e6efe4"></i>淺綠 <button class="link" data-copy="#e6efe4" title="複製 #e6efe4"><code>#e6efe4</code></button></li></ul>
     </section>
     <section>
-      <h2>給 AI 的 Prompt</h2>
-      <pre>請使用「Riso 螢光粉 × 森林綠（Riso Pink &amp; Forest Green）」風格繪製這張圖表：
+      <h2>給 AI 的說明</h2>
+      <pre id="prompt">請使用「Riso 螢光粉 × 森林綠（Riso Pink &amp; Forest Green）」風格繪製這張圖表：
 - 靈感與氣質：獨立刊物常用的兩色孔版印刷
 - 色票：米紙 #f6f1e4 / 奶白 #fffbf0 / 螢光粉 #ff62b0 / 森林綠 #00594c / 淺綠 #e6efe4
 - 視覺工藝：米紙底 #f6f1e4，森林綠 #00594c 印文字與線條，螢光粉 #ff62b0 印重點，兩版略為錯位，線寬 2.1px。
 - 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">複製</button></p>
+    </section>
+    <section>
+      <h2>Mermaid 主題</h2>
+      <p>GitHub、Notion 這類直接顯示 Mermaid 的地方，把這一行貼在圖的最前面，就會換成這套的顏色。</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#f6f1e4&quot;,&quot;primaryColor&quot;:&quot;#fffbf0&quot;,&quot;primaryTextColor&quot;:&quot;#00594c&quot;,&quot;primaryBorderColor&quot;:&quot;#00594c&quot;,&quot;secondaryColor&quot;:&quot;#ff62b0&quot;,&quot;tertiaryColor&quot;:&quot;#e6efe4&quot;,&quot;lineColor&quot;:&quot;#00594c&quot;,&quot;textColor&quot;:&quot;#00594c&quot;,&quot;edgeLabelBackground&quot;:&quot;#f6f1e4&quot;,&quot;clusterBkg&quot;:&quot;#e6efe4&quot;,&quot;clusterBorder&quot;:&quot;#00594c&quot;,&quot;titleColor&quot;:&quot;#00594c&quot;,&quot;actorBkg&quot;:&quot;#fffbf0&quot;,&quot;actorBorder&quot;:&quot;#00594c&quot;,&quot;actorTextColor&quot;:&quot;#00594c&quot;,&quot;signalColor&quot;:&quot;#00594c&quot;,&quot;signalTextColor&quot;:&quot;#00594c&quot;,&quot;noteBkgColor&quot;:&quot;#ff62b0&quot;,&quot;noteTextColor&quot;:&quot;#00594c&quot;,&quot;noteBorderColor&quot;:&quot;#ff62b0&quot;,&quot;activationBkgColor&quot;:&quot;#e6efe4&quot;,&quot;activationBorderColor&quot;:&quot;#ff62b0&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">複製</button></p>
     </section>
   </main>
   <footer>

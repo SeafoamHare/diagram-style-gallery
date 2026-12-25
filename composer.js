@@ -796,12 +796,28 @@
       if (localStorage.getItem(STORAGE_STAR_ASKED)) return;
       localStorage.setItem(STORAGE_STAR_ASKED, "1");
     } catch { return; } // it could not be remembered, so it would come back every time
+    // A style they changed themselves is one the gallery would like to have.
+    byId("starAskText").textContent = t(isChanged() ? "這套風格是你調出來的，要不要放進圖鑑？" : "覺得好用嗎？傳給也要畫流程圖的人。");
+    byId("btnAskSubmit").hidden = !isChanged();
+    byId("btnAskShare").hidden = isChanged();
     byId("starAsk").hidden = false;
   }
 
   // Phones hand the picture to the share sheet, where "save image" puts it in the photo album.
   const canSendPicture = () => window.GalleryApp && window.GalleryApp.isNarrow() && Boolean(navigator.canShare)
     && navigator.canShare({ files: [new File([""], "a.png", { type: "image/png" })] });
+  // Browsers inside other apps ignore downloads without a word, so there the picture is shown to be held and saved.
+  const insideAnApp = /FBAN|FBAV|Instagram|Barcelona|Threads|\bLine\/|MicroMessenger/.test(navigator.userAgent);
+  function holdPicture(blob, filename) {
+    const reader = new FileReader(); // these browsers can save a data: address, but not every one a blob:
+    reader.onload = () => {
+      byId("heldPicture").src = reader.result;
+      byId("heldPicture").alt = filename;
+      byId("pictureDialog").showModal();
+      pictureTaken("hold-image");
+    };
+    reader.readAsDataURL(blob);
+  }
   async function savePng() {
     if (blockedByError()) return;
     toast(t("正在產生圖片…"));
@@ -812,6 +828,7 @@
       if (canSendPicture()) {
         try { await navigator.share({ files }); pictureTaken("share-image"); return; } catch (err) { if (err.name === "AbortError") return; }
       }
+      if (insideAnApp) { holdPicture(blob, filename); return; }
       Share.saveBlob(filename, blob);
       toast(t("已下載 {0}", filename));
       pictureTaken("download-png");
@@ -854,9 +871,14 @@
   }
 
   /* ---- Submit to the gallery: a pre-filled GitHub issue ---- */
+  // Not a gallery style as it was.
+  function isChanged() {
+    return !cState.baseId || Boolean(cState.editingCustomId) || JSON.stringify(cState.recipe) !== JSON.stringify(cState.original);
+  }
+
   function openSubmitDialog() {
     // A gallery style as it was is not a submission.
-    if (cState.baseId && !cState.editingCustomId && JSON.stringify(cState.recipe) === JSON.stringify(cState.original)) {
+    if (!isChanged()) {
       toast(t("這套和圖鑑裡的一樣，先換個顏色或材質再投稿"));
       byId("advanced").open = true;
       return;
@@ -866,18 +888,25 @@
     byId("submitDialog").showModal();
   }
 
+  // The small caption over the sample diagrams still names the style this one started from.
+  const ownRecipe = (name) => ({ ...cState.recipe, eyebrowTag: name.toUpperCase() });
+
   function sendSubmission(e) {
     const name = byId("submitName").value.trim();
-    if (!name) {
+    const inspiration = byId("submitInspiration").value.trim();
+    if (!name || !inspiration) {
       e.preventDefault();
-      byId("submitError").textContent = t("請先取個名字");
-      byId("submitName").focus();
+      byId("submitError").textContent = t(name ? "寫一句靈感來源，會印在卡片上" : "請先取個名字");
+      byId(name ? "submitInspiration" : "submitName").focus();
       return;
     }
-    const base = window.GalleryApp.getStyle(cState.baseId);
-    const inspiration = byId("submitInspiration").value.trim() || (base && !base.isUserCustom ? t("改自 {0}", window.GalleryApp.styleName(base)) : name);
-    // The small caption over the sample diagrams still names the style this one started from.
-    window.open(Share.submissionUrl({ name, inspiration, recipe: { ...cState.recipe, eyebrowTag: name.toUpperCase() }, sample: window.FLOW_EVERYDAY[window.I18N.lang] }), "_blank", "noopener");
+    window.open(Share.submissionUrl({ name, inspiration, recipe: ownRecipe(name), sample: window.FLOW_EVERYDAY[window.I18N.lang] }), "_blank", "noopener");
+  }
+
+  // For those without a GitHub account: anyone who opens the link can draw with the style.
+  function copyOwnStyle() {
+    const name = byId("submitName").value.trim() || cState.name || t("自訂風格");
+    window.GalleryApp.copyText(Share.ownStyleUrl(name, ownRecipe(name), window.FLOW_EVERYDAY[window.I18N.lang]), t("風格連結"));
   }
 
   // For text that is not steps yet: any assistant can turn it into lines this page reads.
@@ -1593,6 +1622,9 @@
     };
     byId("btnCompSubmit").onclick = openSubmitDialog;
     byId("btnSubmitCancel").onclick = () => byId("submitDialog").close();
+    byId("btnSubmitLink").onclick = copyOwnStyle;
+    byId("btnAskSubmit").onclick = openSubmitDialog;
+    byId("btnAskShare").onclick = () => window.GalleryApp.shareLink(Share.siteBase(), document.title);
     byId("submitDialog").addEventListener("close", () => document.querySelector("#moreMenu > summary").focus({ preventScroll: true }));
     byId("submitForm").addEventListener("submit", (e) => { if (e.submitter && e.submitter.value === "send") sendSubmission(e); });
     byId("btnCompCopyPrompt").onclick = () => window.GalleryApp.copyText(promptText(), t("給 AI 的說明"));
@@ -1607,7 +1639,7 @@
     };
     byId("btnCompPng").onclick = savePng;
     byId("btnCompCopyImage").onclick = copyImage;
-    byId("btnCompCopyImage").hidden = !(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write);
+    byId("btnCompCopyImage").hidden = !(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) || canSendPicture(); // the share sheet covers it
     byId("starAskLink").onclick = () => { byId("starAsk").hidden = true; };
     byId("btnStarAskClose").onclick = () => {
       byId("starAsk").hidden = true;

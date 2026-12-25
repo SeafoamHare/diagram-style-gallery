@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Midnight Indigo &amp; Warm Amber Gold flowchart style for text or Mermaid</title>
-  <meta name="description" content="Deep midnight indigo with an amber-gold core path and clear-sky blue remote links. Elegant and technical." />
+  <meta name="description" content="Draw flowcharts in the Midnight Indigo &amp; Warm Amber Gold style from plain text or Mermaid. Download as PNG or SVG. Deep midnight indigo with an amber-gold core path and clear-sky blue remote links. Elegant and technical." />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/indigo-amber.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/indigo-amber.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/indigo-amber.html" />
@@ -12,9 +12,9 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="Midnight Indigo &amp; Warm Amber Gold flowchart style for text or Mermaid" />
-  <meta property="og:description" content="Deep midnight indigo with an amber-gold core path and clear-sky blue remote links. Elegant and technical." />
+  <meta property="og:description" content="Draw flowcharts in the Midnight Indigo &amp; Warm Amber Gold style from plain text or Mermaid. Download as PNG or SVG. Deep midnight indigo with an amber-gold core path and clear-sky blue remote links. Elegant and technical." />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/en/styles/indigo-amber.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/indigo-amber-architecture.jpg" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/indigo-amber-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../../profiles/indigo-amber.en.md" title="Full spec" />
   <link rel="stylesheet" href="../../assets/style-page.css" />
   <script src="../../visits.js" defer></script>
+  <script src="../../assets/page.js" defer></script>
 </head>
 <body style="--paper:#141b2d;--ink:#eef1f8;--muted:#b4bfd8;--accent:#e5a93c">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>Midnight Indigo &amp; Warm Amber Gold</h1>
     <p>Deep midnight indigo with an amber-gold core path and clear-sky blue remote links. Elegant and technical.</p>
+    <p class="from">Inspired by: A midnight indigo sky with amber light</p>
     <nav>
       <a class="cta" href="../#composer/mine/indigo-amber">Use this for my diagram</a>
+      <button class="btn" data-share>Share</button>
       <a href="../#style/indigo-amber">Open in gallery</a>
       <a href="../../profiles/indigo-amber.en.md">Full spec</a>
       <a href="../../styles/indigo-amber.html" lang="zh-Hant">中文</a>
@@ -54,11 +57,11 @@
       </figure>
     <section>
       <h2>Palette</h2>
-      <ul class="palette"><li><i style="background:#141b2d"></i>Midnight indigo <code>#141b2d</code></li><li><i style="background:#1c2640"></i>Indigo card <code>#1c2640</code></li><li><i style="background:#eef1f8"></i>Moon white <code>#eef1f8</code></li><li><i style="background:#e5a93c"></i>Amber gold <code>#e5a93c</code></li><li><i style="background:#7aa2e3"></i>Clear-sky blue <code>#7aa2e3</code></li></ul>
+      <ul class="palette"><li><i style="background:#141b2d"></i>Midnight indigo <button class="link" data-copy="#141b2d" title="Copy #141b2d"><code>#141b2d</code></button></li><li><i style="background:#1c2640"></i>Indigo card <button class="link" data-copy="#1c2640" title="Copy #1c2640"><code>#1c2640</code></button></li><li><i style="background:#eef1f8"></i>Moon white <button class="link" data-copy="#eef1f8" title="Copy #eef1f8"><code>#eef1f8</code></button></li><li><i style="background:#e5a93c"></i>Amber gold <button class="link" data-copy="#e5a93c" title="Copy #e5a93c"><code>#e5a93c</code></button></li><li><i style="background:#7aa2e3"></i>Clear-sky blue <button class="link" data-copy="#7aa2e3" title="Copy #7aa2e3"><code>#7aa2e3</code></button></li></ul>
     </section>
     <section>
       <h2>Prompt for your AI</h2>
-      <pre>Draw this diagram in the “Midnight Indigo &amp; Warm Amber Gold” style. Output one self-contained SVG (or HTML with inline SVG).
+      <pre id="prompt">Draw this diagram in the “Midnight Indigo &amp; Warm Amber Gold” style. Output one self-contained SVG (or HTML with inline SVG).
 - Character: A midnight indigo sky with amber light
 - Palette: Midnight indigo #141b2d / Indigo card #1c2640 / Moon white #eef1f8 / Amber gold #e5a93c / Clear-sky blue #7aa2e3
 - Craft: Midnight indigo background #141b2d, moon-white text #eef1f8, amber gold #e5a93c core path and clear-sky blue #7aa2e3 remote links.
@@ -67,6 +70,13 @@
 - Type: page title in Geist 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.
 - Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.
 - Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1.</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">Copy</button></p>
+    </section>
+    <section>
+      <h2>Mermaid theme</h2>
+      <p>Where Mermaid is shown as it is, such as GitHub and Notion, put this line before the diagram to give it the colours of this style.</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#0f1629&quot;,&quot;primaryColor&quot;:&quot;#17223d&quot;,&quot;primaryTextColor&quot;:&quot;#eef2fa&quot;,&quot;primaryBorderColor&quot;:&quot;#eef2fa&quot;,&quot;secondaryColor&quot;:&quot;#26221c&quot;,&quot;tertiaryColor&quot;:&quot;#131c33&quot;,&quot;lineColor&quot;:&quot;#67c1d6&quot;,&quot;textColor&quot;:&quot;#eef2fa&quot;,&quot;edgeLabelBackground&quot;:&quot;#0f1629&quot;,&quot;clusterBkg&quot;:&quot;#131c33&quot;,&quot;clusterBorder&quot;:&quot;#3b4c73&quot;,&quot;titleColor&quot;:&quot;#eef2fa&quot;,&quot;actorBkg&quot;:&quot;#17223d&quot;,&quot;actorBorder&quot;:&quot;#eef2fa&quot;,&quot;actorTextColor&quot;:&quot;#eef2fa&quot;,&quot;signalColor&quot;:&quot;#67c1d6&quot;,&quot;signalTextColor&quot;:&quot;#eef2fa&quot;,&quot;noteBkgColor&quot;:&quot;#26221c&quot;,&quot;noteTextColor&quot;:&quot;#eef2fa&quot;,&quot;noteBorderColor&quot;:&quot;#e8a838&quot;,&quot;activationBkgColor&quot;:&quot;#131c33&quot;,&quot;activationBorderColor&quot;:&quot;#e8a838&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">Copy</button></p>
     </section>
   </main>
   <footer>

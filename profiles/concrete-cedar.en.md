@@ -1,6 +1,6 @@
 # Board-Formed Cedar Concrete & Black Steel
 
-The grain of rough-sawn cedar boards printed straight into the concrete, framed by matte-black steel with dark walnut trim.
+Concrete that still shows the cedar boards it was cast in, with matte-black steel and dark walnut edges.
 
 When drawing from this spec, keep the user's content and apply only the look described here. Every number is measured from the official specimen.
 

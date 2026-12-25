@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Concrete Atelier · Light, Glass &amp; Timber flowchart style for text or Mermaid</title>
-  <meta name="description" content="Tie-hole concrete, slanted morning light, frosted zones and a hinoki-grain core in one piece. The richest sense of space in the set." />
+  <meta name="description" content="Draw flowcharts in the Concrete Atelier · Light, Glass &amp; Timber style from plain text or Mermaid. Download as PNG or SVG. A concrete wall, slanted morning light and a key box with hinoki grain. Groups of steps sit on frosted glass. The richest sense of space in the set." />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-atelier.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-atelier.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-atelier.html" />
@@ -12,9 +12,9 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="Concrete Atelier · Light, Glass &amp; Timber flowchart style for text or Mermaid" />
-  <meta property="og:description" content="Tie-hole concrete, slanted morning light, frosted zones and a hinoki-grain core in one piece. The richest sense of space in the set." />
+  <meta property="og:description" content="Draw flowcharts in the Concrete Atelier · Light, Glass &amp; Timber style from plain text or Mermaid. Download as PNG or SVG. A concrete wall, slanted morning light and a key box with hinoki grain. Groups of steps sit on frosted glass. The richest sense of space in the set." />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-atelier.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/concrete-atelier-architecture.jpg" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/concrete-atelier-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../../profiles/concrete-atelier.en.md" title="Full spec" />
   <link rel="stylesheet" href="../../assets/style-page.css" />
   <script src="../../visits.js" defer></script>
+  <script src="../../assets/page.js" defer></script>
 </head>
 <body style="--paper:#dad8d2;--ink:#1a1c1c;--muted:#3e4143;--accent:#804218">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>Concrete Atelier · Light, Glass &amp; Timber</h1>
-    <p>Tie-hole concrete, slanted morning light, frosted zones and a hinoki-grain core in one piece. The richest sense of space in the set.</p>
+    <p>A concrete wall, slanted morning light and a key box with hinoki grain. Groups of steps sit on frosted glass. The richest sense of space in the set.</p>
+    <p class="from">Inspired by: A minimalist studio: Ando light × low-iron glass × hinoki</p>
     <nav>
       <a class="cta" href="../#composer/mine/concrete-atelier">Use this for my diagram</a>
+      <button class="btn" data-share>Share</button>
       <a href="../#style/concrete-atelier">Open in gallery</a>
       <a href="../../profiles/concrete-atelier.en.md">Full spec</a>
       <a href="../../styles/concrete-atelier.html" lang="zh-Hant">中文</a>
@@ -54,11 +57,11 @@
       </figure>
     <section>
       <h2>Palette</h2>
-      <ul class="palette"><li><i style="background:#dad8d2"></i>Gallery grey <code>#dad8d2</code></li><li><i style="background:#f5ebd9"></i>Pale hinoki <code>#f5ebd9</code></li><li><i style="background:#804218"></i>Oak brown <code>#804218</code></li><li><i style="background:#1e545e"></i>Glass teal <code>#1e545e</code></li><li><i style="background:#1a1c1c"></i>Charcoal <code>#1a1c1c</code></li></ul>
+      <ul class="palette"><li><i style="background:#dad8d2"></i>Gallery grey <button class="link" data-copy="#dad8d2" title="Copy #dad8d2"><code>#dad8d2</code></button></li><li><i style="background:#f5ebd9"></i>Pale hinoki <button class="link" data-copy="#f5ebd9" title="Copy #f5ebd9"><code>#f5ebd9</code></button></li><li><i style="background:#804218"></i>Oak brown <button class="link" data-copy="#804218" title="Copy #804218"><code>#804218</code></button></li><li><i style="background:#1e545e"></i>Glass teal <button class="link" data-copy="#1e545e" title="Copy #1e545e"><code>#1e545e</code></button></li><li><i style="background:#1a1c1c"></i>Charcoal <button class="link" data-copy="#1a1c1c" title="Copy #1a1c1c"><code>#1a1c1c</code></button></li></ul>
     </section>
     <section>
       <h2>Prompt for your AI</h2>
-      <pre>Draw this diagram in the “Concrete Atelier · Light, Glass &amp; Timber” style. Output one self-contained SVG (or HTML with inline SVG).
+      <pre id="prompt">Draw this diagram in the “Concrete Atelier · Light, Glass &amp; Timber” style. Output one self-contained SVG (or HTML with inline SVG).
 - Character: A minimalist studio: Ando light × low-iron glass × hinoki
 - Palette: Gallery grey #dad8d2 / Pale hinoki #f5ebd9 / Oak brown #804218 / Glass teal #1e545e / Charcoal #1a1c1c
 - Craft: Concrete #dad8d2 base with a slanted morning-light gradient; zones are low-iron frosted glass with a hint of teal; the core node uses pale straight-grain hinoki with a 4.5px solid-wood left edge #8b4b1e; objects cast a 3×4px sunlight shadow.
@@ -67,6 +70,13 @@
 - Type: page title in Geist 500; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.
 - Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.
 - Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1.</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">Copy</button></p>
+    </section>
+    <section>
+      <h2>Mermaid theme</h2>
+      <p>Where Mermaid is shown as it is, such as GitHub and Notion, put this line before the diagram to give it the colours of this style.</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#dad8d2&quot;,&quot;primaryColor&quot;:&quot;#f3f2ee&quot;,&quot;primaryTextColor&quot;:&quot;#1a1c1c&quot;,&quot;primaryBorderColor&quot;:&quot;#1a1c1c&quot;,&quot;secondaryColor&quot;:&quot;#f5ebd9&quot;,&quot;tertiaryColor&quot;:&quot;#eae8e2&quot;,&quot;lineColor&quot;:&quot;#1e545e&quot;,&quot;textColor&quot;:&quot;#1a1c1c&quot;,&quot;edgeLabelBackground&quot;:&quot;#dad8d2&quot;,&quot;clusterBkg&quot;:&quot;#eae8e2&quot;,&quot;clusterBorder&quot;:&quot;#8b4b1e&quot;,&quot;titleColor&quot;:&quot;#1a1c1c&quot;,&quot;actorBkg&quot;:&quot;#f3f2ee&quot;,&quot;actorBorder&quot;:&quot;#1a1c1c&quot;,&quot;actorTextColor&quot;:&quot;#1a1c1c&quot;,&quot;signalColor&quot;:&quot;#1e545e&quot;,&quot;signalTextColor&quot;:&quot;#1a1c1c&quot;,&quot;noteBkgColor&quot;:&quot;#f5ebd9&quot;,&quot;noteTextColor&quot;:&quot;#1a1c1c&quot;,&quot;noteBorderColor&quot;:&quot;#804218&quot;,&quot;activationBkgColor&quot;:&quot;#eae8e2&quot;,&quot;activationBorderColor&quot;:&quot;#804218&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">Copy</button></p>
     </section>
   </main>
   <footer>

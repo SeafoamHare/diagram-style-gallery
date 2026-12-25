@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>工程藍圖（淺）流程圖風格｜貼上文字就能套用</title>
-  <meta name="description" content="清爽淡藍紙底與沉穩藏青線條，高辨識度、零干擾，最適合日常工程設計文件與 README。" />
+  <meta name="description" content="用「工程藍圖（淺）」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。清爽淡藍紙底與沉穩藏青線條，高辨識度、零干擾，最適合日常工程設計文件與 README。" />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/styles/blueprint.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/blueprint.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/blueprint.html" />
@@ -12,9 +12,9 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="工程藍圖（淺）流程圖風格｜貼上文字就能套用" />
-  <meta property="og:description" content="清爽淡藍紙底與沉穩藏青線條，高辨識度、零干擾，最適合日常工程設計文件與 README。" />
+  <meta property="og:description" content="用「工程藍圖（淺）」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。清爽淡藍紙底與沉穩藏青線條，高辨識度、零干擾，最適合日常工程設計文件與 README。" />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/styles/blueprint.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/blueprint-architecture.png" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/blueprint-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../profiles/blueprint.md" title="完整規格" />
   <link rel="stylesheet" href="../assets/style-page.css" />
   <script src="../visits.js" defer></script>
+  <script src="../assets/page.js" defer></script>
 </head>
 <body style="--paper:#f4f7fb;--ink:#1a2744;--muted:#3d4f72;--accent:#1b4f9c">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>工程藍圖（淺）<span lang="en">Blueprint · Light Preset</span></h1>
     <p>清爽淡藍紙底與沉穩藏青線條，高辨識度、零干擾，最適合日常工程設計文件與 README。</p>
+    <p class="from">靈感：傳統建築工程藍圖與系統白皮書</p>
     <nav>
       <a class="cta" href="../#composer/mine/blueprint">用這套畫我的圖</a>
+      <button class="btn" data-share>分享</button>
       <a href="../#style/blueprint">在圖鑑開啟</a>
       <a href="../profiles/blueprint.md">完整規格</a>
       <a href="../en/styles/blueprint.html" lang="en">English</a>
@@ -54,11 +57,11 @@
       </figure>
     <section>
       <h2>色票</h2>
-      <ul class="palette"><li><i style="background:#f4f7fb"></i>藍圖紙 <code>#f4f7fb</code></li><li><i style="background:#ffffff"></i>純白 <code>#ffffff</code></li><li><i style="background:#1a2744"></i>藏青墨 <code>#1a2744</code></li><li><i style="background:#1b4f9c"></i>藍圖藍 <code>#1b4f9c</code></li><li><i style="background:#3d4f72"></i>石青灰 <code>#3d4f72</code></li></ul>
+      <ul class="palette"><li><i style="background:#f4f7fb"></i>藍圖紙 <button class="link" data-copy="#f4f7fb" title="複製 #f4f7fb"><code>#f4f7fb</code></button></li><li><i style="background:#ffffff"></i>純白 <button class="link" data-copy="#ffffff" title="複製 #ffffff"><code>#ffffff</code></button></li><li><i style="background:#1a2744"></i>藏青墨 <button class="link" data-copy="#1a2744" title="複製 #1a2744"><code>#1a2744</code></button></li><li><i style="background:#1b4f9c"></i>藍圖藍 <button class="link" data-copy="#1b4f9c" title="複製 #1b4f9c"><code>#1b4f9c</code></button></li><li><i style="background:#3d4f72"></i>石青灰 <button class="link" data-copy="#3d4f72" title="複製 #3d4f72"><code>#3d4f72</code></button></li></ul>
     </section>
     <section>
-      <h2>給 AI 的 Prompt</h2>
-      <pre>請使用「工程藍圖（淺）（Blueprint · Light Preset）」風格繪製這張圖表：
+      <h2>給 AI 的說明</h2>
+      <pre id="prompt">請使用「工程藍圖（淺）（Blueprint · Light Preset）」風格繪製這張圖表：
 - 靈感與氣質：傳統建築工程藍圖與系統白皮書
 - 色票：藍圖紙 #f4f7fb / 純白 #ffffff / 藏青墨 #1a2744 / 藍圖藍 #1b4f9c / 石青灰 #3d4f72
 - 視覺工藝：藍圖淡藍紙底 #f4f7fb、藏青主墨 #1a2744、工程藍強調色 #1b4f9c，簡潔圓角與正交連線。
@@ -67,6 +70,13 @@
 - 字體：頁面標題 Geist 400；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。
 - 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。
 - 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">複製</button></p>
+    </section>
+    <section>
+      <h2>Mermaid 主題</h2>
+      <p>GitHub、Notion 這類直接顯示 Mermaid 的地方，把這一行貼在圖的最前面，就會換成這套的顏色。</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#f4f7fb&quot;,&quot;primaryColor&quot;:&quot;#ffffff&quot;,&quot;primaryTextColor&quot;:&quot;#1a2744&quot;,&quot;primaryBorderColor&quot;:&quot;#1a2744&quot;,&quot;secondaryColor&quot;:&quot;#e6effa&quot;,&quot;tertiaryColor&quot;:&quot;#eef3f9&quot;,&quot;lineColor&quot;:&quot;#1b4f9c&quot;,&quot;textColor&quot;:&quot;#1a2744&quot;,&quot;edgeLabelBackground&quot;:&quot;#f4f7fb&quot;,&quot;clusterBkg&quot;:&quot;#eef3f9&quot;,&quot;clusterBorder&quot;:&quot;#cbd5e1&quot;,&quot;titleColor&quot;:&quot;#1a2744&quot;,&quot;actorBkg&quot;:&quot;#ffffff&quot;,&quot;actorBorder&quot;:&quot;#1a2744&quot;,&quot;actorTextColor&quot;:&quot;#1a2744&quot;,&quot;signalColor&quot;:&quot;#1b4f9c&quot;,&quot;signalTextColor&quot;:&quot;#1a2744&quot;,&quot;noteBkgColor&quot;:&quot;#e6effa&quot;,&quot;noteTextColor&quot;:&quot;#1a2744&quot;,&quot;noteBorderColor&quot;:&quot;#1b4f9c&quot;,&quot;activationBkgColor&quot;:&quot;#eef3f9&quot;,&quot;activationBorderColor&quot;:&quot;#1b4f9c&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">複製</button></p>
     </section>
     <section>
       <h2>來源</h2>

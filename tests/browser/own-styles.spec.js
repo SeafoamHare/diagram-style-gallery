@@ -53,19 +53,25 @@ test("only a changed style with a name can be submitted", async ({ page }) => {
   await expect(dialog(page)).toBeVisible();
   await page.focus("#submitName");
   await page.keyboard.press("Enter"); // sends the form, which asks for the name first
-  await expect(page.locator("#submitError")).not.toBeEmpty();
+  await expect(page.locator("#submitError")).toHaveText("請先取個名字");
+  await page.fill("#submitName", "測試");
+  await page.keyboard.press("Enter"); // the card needs its one sentence, too
+  await expect(page.locator("#submitError")).toContainText("靈感來源");
+  await expect(page.locator("#submitInspiration")).toBeFocused();
+  const link = await copiedBy(page, () => page.click("#btnSubmitLink"));
+  expect(link).toContain("#r/");
   await page.click("#btnSubmitCancel");
   await expect(page.locator("#moreMenu > summary")).toBeFocused();
 
   await fromMenu(page, "#btnCompSubmit");
-  await page.fill("#submitName", "測試");
+  await page.fill("#submitInspiration", "外婆家的紫色窗簾");
   await page.evaluate(() => { window.open = (url) => { window.opened = url; return null; }; });
   await page.click("#submitForm [value=send]");
   await expect.poll(() => page.evaluate(() => window.opened)).toBeTruthy();
   const url = new URL(await page.evaluate(() => window.opened));
   expect(url.pathname).toMatch(/\/issues\/new$/);
   expect(url.searchParams.get("template")).toBe("submit-style.yml");
-  expect(url.searchParams.get("inspiration")).toContain("Braun");
+  expect(url.searchParams.get("inspiration")).toBe("外婆家的紫色窗簾");
   expect(JSON.parse(url.searchParams.get("recipe")).recipe.eyebrowTag).toBe("測試"); // no longer the name of the style it came from
   await page.goto(`/${new URL(url.searchParams.get("preview")).hash}`); // what the reviewer sees
   await expect(picture(page)).toContainText("包裝出貨");

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>包浩斯德紹流程圖風格｜貼上文字就能套用</title>
-  <meta name="description" content="溫潤暖紙底配紅圓藍方黃三角標誌，方框左側嵌以 5px 紅／藍／黃模組原色色條，比蒙德里安更節制耐看。" />
+  <meta name="description" content="用「包浩斯德紹」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。溫潤暖紙底配紅圓藍方黃三角標誌，方框左側嵌以 5px 紅／藍／黃模組原色色條，比蒙德里安更節制耐看。" />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/styles/bauhaus.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/bauhaus.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/bauhaus.html" />
@@ -12,9 +12,9 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="包浩斯德紹流程圖風格｜貼上文字就能套用" />
-  <meta property="og:description" content="溫潤暖紙底配紅圓藍方黃三角標誌，方框左側嵌以 5px 紅／藍／黃模組原色色條，比蒙德里安更節制耐看。" />
+  <meta property="og:description" content="用「包浩斯德紹」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。溫潤暖紙底配紅圓藍方黃三角標誌，方框左側嵌以 5px 紅／藍／黃模組原色色條，比蒙德里安更節制耐看。" />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/styles/bauhaus.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/bauhaus-architecture.png" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/bauhaus-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../profiles/bauhaus.md" title="完整規格" />
   <link rel="stylesheet" href="../assets/style-page.css" />
   <script src="../visits.js" defer></script>
+  <script src="../assets/page.js" defer></script>
 </head>
 <body style="--paper:#f4efe2;--ink:#161616;--muted:#42403b;--accent:#b82922">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>包浩斯德紹<span lang="en">Bauhaus Dessau · 1923</span></h1>
     <p>溫潤暖紙底配紅圓藍方黃三角標誌，方框左側嵌以 5px 紅／藍／黃模組原色色條，比蒙德里安更節制耐看。</p>
+    <p class="from">靈感：德國包浩斯學院（紅圓・藍方・黃三角構成主義）</p>
     <nav>
       <a class="cta" href="../#composer/mine/bauhaus">用這套畫我的圖</a>
+      <button class="btn" data-share>分享</button>
       <a href="../#style/bauhaus">在圖鑑開啟</a>
       <a href="../profiles/bauhaus.md">完整規格</a>
       <a href="../en/styles/bauhaus.html" lang="en">English</a>
@@ -54,11 +57,11 @@
       </figure>
     <section>
       <h2>色票</h2>
-      <ul class="palette"><li><i style="background:#f4efe2"></i>德紹紙 <code>#f4efe2</code></li><li><i style="background:#ffffff"></i>純白 <code>#ffffff</code></li><li><i style="background:#b82922"></i>包浩斯紅 <code>#b82922</code></li><li><i style="background:#1d4c8a"></i>包浩斯藍 <code>#1d4c8a</code></li><li><i style="background:#d9a404"></i>包浩斯黃 <code>#d9a404</code></li></ul>
+      <ul class="palette"><li><i style="background:#f4efe2"></i>德紹紙 <button class="link" data-copy="#f4efe2" title="複製 #f4efe2"><code>#f4efe2</code></button></li><li><i style="background:#ffffff"></i>純白 <button class="link" data-copy="#ffffff" title="複製 #ffffff"><code>#ffffff</code></button></li><li><i style="background:#b82922"></i>包浩斯紅 <button class="link" data-copy="#b82922" title="複製 #b82922"><code>#b82922</code></button></li><li><i style="background:#1d4c8a"></i>包浩斯藍 <button class="link" data-copy="#1d4c8a" title="複製 #1d4c8a"><code>#1d4c8a</code></button></li><li><i style="background:#d9a404"></i>包浩斯黃 <button class="link" data-copy="#d9a404" title="複製 #d9a404"><code>#d9a404</code></button></li></ul>
     </section>
     <section>
-      <h2>給 AI 的 Prompt</h2>
-      <pre>請使用「包浩斯德紹（Bauhaus Dessau · 1923）」風格繪製這張圖表：
+      <h2>給 AI 的說明</h2>
+      <pre id="prompt">請使用「包浩斯德紹（Bauhaus Dessau · 1923）」風格繪製這張圖表：
 - 靈感與氣質：德國包浩斯學院（紅圓・藍方・黃三角構成主義）
 - 色票：德紹紙 #f4efe2 / 純白 #ffffff / 包浩斯紅 #b82922 / 包浩斯藍 #1d4c8a / 包浩斯黃 #d9a404
 - 視覺工藝：暖紙底 #f4efe2、純直角白盒、節點左側嵌入 5px 紅／藍／黃模組實色條，頁首附經典三幾何徽標。
@@ -67,6 +70,13 @@
 - 字體：頁面標題 Geist 700；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。
 - 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。
 - 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">複製</button></p>
+    </section>
+    <section>
+      <h2>Mermaid 主題</h2>
+      <p>GitHub、Notion 這類直接顯示 Mermaid 的地方，把這一行貼在圖的最前面，就會換成這套的顏色。</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#f4efe2&quot;,&quot;primaryColor&quot;:&quot;#ffffff&quot;,&quot;primaryTextColor&quot;:&quot;#161616&quot;,&quot;primaryBorderColor&quot;:&quot;#161616&quot;,&quot;secondaryColor&quot;:&quot;#f7eae8&quot;,&quot;tertiaryColor&quot;:&quot;#f0eadc&quot;,&quot;lineColor&quot;:&quot;#1d4c8a&quot;,&quot;textColor&quot;:&quot;#161616&quot;,&quot;edgeLabelBackground&quot;:&quot;#f4efe2&quot;,&quot;clusterBkg&quot;:&quot;#f0eadc&quot;,&quot;clusterBorder&quot;:&quot;#d9a404&quot;,&quot;titleColor&quot;:&quot;#161616&quot;,&quot;actorBkg&quot;:&quot;#ffffff&quot;,&quot;actorBorder&quot;:&quot;#161616&quot;,&quot;actorTextColor&quot;:&quot;#161616&quot;,&quot;signalColor&quot;:&quot;#1d4c8a&quot;,&quot;signalTextColor&quot;:&quot;#161616&quot;,&quot;noteBkgColor&quot;:&quot;#f7eae8&quot;,&quot;noteTextColor&quot;:&quot;#161616&quot;,&quot;noteBorderColor&quot;:&quot;#b82922&quot;,&quot;activationBkgColor&quot;:&quot;#f0eadc&quot;,&quot;activationBorderColor&quot;:&quot;#b82922&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">複製</button></p>
     </section>
   </main>
   <footer>

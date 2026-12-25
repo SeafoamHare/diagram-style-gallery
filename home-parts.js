@@ -25,7 +25,6 @@
   // Built-in styles carry an `en` block; user and community styles have one language only.
   const field = (s, key) => (isEn() && s.en && s.en[key] ? s.en[key] : s[key]);
   const styleName = (s) => (isEn() && s.enName && !s.recipe ? s.enName : s.name);
-  const altName = (s) => (s.recipe ? s.enName : isEn() ? s.name : s.enName);
   const recipeFor = (s) => s.recipe || Draw.recipeOf(s.id, s);
 
   // Drawn by the engine on this page, as opposed to a hand-made file.
@@ -81,13 +80,13 @@
       ? `<span class="pill pill-note">${t("僅 {0}", s.diagrams.map((d) => t(SHORT_DIAGRAM[d])).join("/"))}</span>` : "";
     const byline = s.author
       ? `<a class="card-author" href="https://github.com/${s.author}" target="_blank" rel="noopener">${t("由 {0} 投稿", `@${s.author}`)}</a>`
-      : `<div class="card-en">${esc(isEn() && s.en ? s.en.inspiration : altName(s))}</div>`;
+      : `<div class="card-en">${esc(field(s, "inspiration") || "")}</div>`;
 
     return `
       <article class="card ${isCmp ? "in-compare" : ""}">
         <div class="card-stage">
           <a class="stage-link" href="#style/${s.id}/${diag}" data-open-id="${s.id}" data-open-diag="${diag}">${media(s, diag, "card", index < 3)}</a>
-          <div class="stage-badges"${s.added ? ` data-added="${s.added}"` : ""}>${badge}${only}</div>
+          <div class="stage-badges">${badge}${only}</div>
           <div class="stage-quick">
             <button class="icon-btn ${isFav ? "fav-on" : ""}" data-fav="${s.id}" aria-pressed="${isFav}" title="${t(isFav ? "取消收藏" : "加入收藏")}" aria-label="${t(isFav ? "取消收藏" : "加入收藏")}">${isFav ? "★" : "☆"}</button>
             <button class="icon-btn ${isCmp ? "cmp-on" : ""}" data-cmp="${s.id}" aria-pressed="${isCmp}" title="${t("加入並排對比（最多 4 套）")}">${t(isCmp ? "✓ 對比中" : "＋ 對比")}</button>
@@ -96,7 +95,7 @@
         <div class="card-body">
           <div class="card-title-row">
             <div>
-              <h2 class="card-title" data-open-id="${s.id}" data-open-diag="${diag}">${name}</h2>
+              <h2 class="card-title" data-open-id="${s.id}" data-open-diag="${diag}"${s.added ? ` data-added="${s.added}"` : ""}>${name}</h2>
               ${byline}
             </div>
             ${s.isUserCustom ? `<div class="card-own">
@@ -114,7 +113,7 @@
     <article class="card card-invite">
       <div class="invite-mark" aria-hidden="true">＋</div>
       <h2 class="card-title">${t("這裡留給你的風格")}</h2>
-      <p>${t("改一套成你喜歡的樣子，在「更多」裡按投稿。收錄後卡片會標上你的 GitHub 帳號。")}</p>
+      <p>${t("改一套成你喜歡的樣子，在「更多」裡按投稿。收錄後會有自己的一頁，卡片標上你的 GitHub 帳號。")}</p>
       <div class="card-actions">
         <button class="btn btn-sm" data-start-composer>${t("開始做一套")}</button>
         <a class="btn btn-sm" href="${Draw.REPO}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">${t("怎麼投稿")}</a>
@@ -123,7 +122,7 @@
 
   const Parts = globalThis.HomeParts = {
     home: globalThis.document ? document.documentElement.dataset.home || "" : "",
-    HERO_STYLES, field, styleName, altName, recipeFor, isDrawn, drawn, thumbSrc, media, interleave,
+    HERO_STYLES, field, styleName, recipeFor, isDrawn, drawn, thumbSrc, media, interleave,
     heroText, heroPic, heroStyles, heroSamples, tabs, useOptions, card, inviteCard,
   };
 })();

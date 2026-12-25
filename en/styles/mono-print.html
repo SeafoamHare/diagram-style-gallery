@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mono-Print · Light Preset flowchart style for text or Mermaid</title>
-  <meta name="description" content="Pure greyscale. Line weight, dashes and fill density do all the layering, so a black-and-white printout loses nothing." />
+  <meta name="description" content="Draw flowcharts in the Mono-Print · Light Preset style from plain text or Mermaid. Download as PNG or SVG. Pure greyscale. Line weight, dashes and fill density do all the layering, so a black-and-white printout loses nothing." />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/mono-print.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/mono-print.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/mono-print.html" />
@@ -12,9 +12,9 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="Mono-Print · Light Preset flowchart style for text or Mermaid" />
-  <meta property="og:description" content="Pure greyscale. Line weight, dashes and fill density do all the layering, so a black-and-white printout loses nothing." />
+  <meta property="og:description" content="Draw flowcharts in the Mono-Print · Light Preset style from plain text or Mermaid. Download as PNG or SVG. Pure greyscale. Line weight, dashes and fill density do all the layering, so a black-and-white printout loses nothing." />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/en/styles/mono-print.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/mono-print-architecture.jpg" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/mono-print-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../../profiles/mono-print.en.md" title="Full spec" />
   <link rel="stylesheet" href="../../assets/style-page.css" />
   <script src="../../visits.js" defer></script>
+  <script src="../../assets/page.js" defer></script>
 </head>
 <body style="--paper:#f7f7f4;--ink:#2b2b2b;--muted:#4a4a4a;--accent:#111111">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>Mono-Print · Light Preset</h1>
     <p>Pure greyscale. Line weight, dashes and fill density do all the layering, so a black-and-white printout loses nothing.</p>
+    <p class="from">Inspired by: Laser copies and textbook plates</p>
     <nav>
       <a class="cta" href="../#composer/mine/mono-print">Use this for my diagram</a>
+      <button class="btn" data-share>Share</button>
       <a href="../#style/mono-print">Open in gallery</a>
       <a href="../../profiles/mono-print.en.md">Full spec</a>
       <a href="../../styles/mono-print.html" lang="zh-Hant">中文</a>
@@ -54,11 +57,11 @@
       </figure>
     <section>
       <h2>Palette</h2>
-      <ul class="palette"><li><i style="background:#f7f7f4"></i>Print paper <code>#f7f7f4</code></li><li><i style="background:#ffffff"></i>Pure white <code>#ffffff</code></li><li><i style="background:#2b2b2b"></i>Charcoal text <code>#2b2b2b</code></li><li><i style="background:#111111"></i>Pure black <code>#111111</code></li><li><i style="background:#4a4a4a"></i>Mid grey <code>#4a4a4a</code></li></ul>
+      <ul class="palette"><li><i style="background:#f7f7f4"></i>Print paper <button class="link" data-copy="#f7f7f4" title="Copy #f7f7f4"><code>#f7f7f4</code></button></li><li><i style="background:#ffffff"></i>Pure white <button class="link" data-copy="#ffffff" title="Copy #ffffff"><code>#ffffff</code></button></li><li><i style="background:#2b2b2b"></i>Charcoal text <button class="link" data-copy="#2b2b2b" title="Copy #2b2b2b"><code>#2b2b2b</code></button></li><li><i style="background:#111111"></i>Pure black <button class="link" data-copy="#111111" title="Copy #111111"><code>#111111</code></button></li><li><i style="background:#4a4a4a"></i>Mid grey <button class="link" data-copy="#4a4a4a" title="Copy #4a4a4a"><code>#4a4a4a</code></button></li></ul>
     </section>
     <section>
       <h2>Prompt for your AI</h2>
-      <pre>Draw this diagram in the “Mono-Print · Light Preset” style. Output one self-contained SVG (or HTML with inline SVG).
+      <pre id="prompt">Draw this diagram in the “Mono-Print · Light Preset” style. Output one self-contained SVG (or HTML with inline SVG).
 - Character: Laser copies and textbook plates
 - Palette: Print paper #f7f7f4 / Pure white #ffffff / Charcoal text #2b2b2b / Pure black #111111 / Mid grey #4a4a4a
 - Craft: Fully achromatic greyscale; pure black #111111, line weight and dash patterns carry the hierarchy, so it survives black-and-white printing.
@@ -67,6 +70,13 @@
 - Type: page title in Geist 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.
 - Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.
 - Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1.</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">Copy</button></p>
+    </section>
+    <section>
+      <h2>Mermaid theme</h2>
+      <p>Where Mermaid is shown as it is, such as GitHub and Notion, put this line before the diagram to give it the colours of this style.</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#f7f7f4&quot;,&quot;primaryColor&quot;:&quot;#ffffff&quot;,&quot;primaryTextColor&quot;:&quot;#2b2b2b&quot;,&quot;primaryBorderColor&quot;:&quot;#2b2b2b&quot;,&quot;secondaryColor&quot;:&quot;#e2e2e0&quot;,&quot;tertiaryColor&quot;:&quot;#fbfbfa&quot;,&quot;lineColor&quot;:&quot;#4a4a4a&quot;,&quot;textColor&quot;:&quot;#2b2b2b&quot;,&quot;edgeLabelBackground&quot;:&quot;#f7f7f4&quot;,&quot;clusterBkg&quot;:&quot;#fbfbfa&quot;,&quot;clusterBorder&quot;:&quot;#4a4a4a&quot;,&quot;titleColor&quot;:&quot;#2b2b2b&quot;,&quot;actorBkg&quot;:&quot;#ffffff&quot;,&quot;actorBorder&quot;:&quot;#2b2b2b&quot;,&quot;actorTextColor&quot;:&quot;#2b2b2b&quot;,&quot;signalColor&quot;:&quot;#4a4a4a&quot;,&quot;signalTextColor&quot;:&quot;#2b2b2b&quot;,&quot;noteBkgColor&quot;:&quot;#e2e2e0&quot;,&quot;noteTextColor&quot;:&quot;#2b2b2b&quot;,&quot;noteBorderColor&quot;:&quot;#111111&quot;,&quot;activationBkgColor&quot;:&quot;#fbfbfa&quot;,&quot;activationBorderColor&quot;:&quot;#111111&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">Copy</button></p>
     </section>
     <section>
       <h2>Credit</h2>

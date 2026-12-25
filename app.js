@@ -260,6 +260,9 @@
     const changed = state.viewMode !== mode;
     state.viewMode = mode;
     document.body.dataset.view = mode;
+    const skip = document.querySelector(".skip-link");
+    skip.textContent = t(mode === "composer" ? "跳到文字框" : "跳到圖鑑");
+    skip.onclick = mode === "composer" ? (e) => { e.preventDefault(); byId("mineSource").focus(); } : null;
     byId("galleryView").classList.toggle("active", mode === "gallery");
     byId("composerView").classList.toggle("active", mode === "composer");
     if (mode === "composer") Composer.render();
@@ -331,7 +334,7 @@
   function markNew() {
     const since = Date.now() - 45 * 864e5;
     for (const el of byId("galleryGrid").querySelectorAll("[data-added]")) {
-      if (Date.parse(el.dataset.added) > since) el.insertAdjacentHTML("afterbegin", `<span class="pill pill-new">${t("新")}</span>`);
+      if (Date.parse(el.dataset.added) > since) el.insertAdjacentHTML("beforeend", ` <span class="pill pill-new">${t("新")}</span>`);
       el.removeAttribute("data-added");
     }
   }

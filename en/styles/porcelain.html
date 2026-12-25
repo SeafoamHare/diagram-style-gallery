@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blue-and-White Porcelain flowchart style for text or Mermaid</title>
-  <meta name="description" content="White glaze, cobalt lines, a double border and a small seal. A single blue, calm but with presence." />
+  <meta name="description" content="Draw flowcharts in the Blue-and-White Porcelain style from plain text or Mermaid. Download as PNG or SVG. White glaze, cobalt lines, a double border and a small seal. A single blue, calm but with presence." />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/porcelain.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/porcelain.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/porcelain.html" />
@@ -12,9 +12,9 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="Blue-and-White Porcelain flowchart style for text or Mermaid" />
-  <meta property="og:description" content="White glaze, cobalt lines, a double border and a small seal. A single blue, calm but with presence." />
+  <meta property="og:description" content="Draw flowcharts in the Blue-and-White Porcelain style from plain text or Mermaid. Download as PNG or SVG. White glaze, cobalt lines, a double border and a small seal. A single blue, calm but with presence." />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/en/styles/porcelain.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/porcelain-architecture.jpg" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/porcelain-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../../profiles/porcelain.en.md" title="Full spec" />
   <link rel="stylesheet" href="../../assets/style-page.css" />
   <script src="../../visits.js" defer></script>
+  <script src="../../assets/page.js" defer></script>
 </head>
 <body style="--paper:#f6f9fb;--ink:#0f2f78;--muted:#2f4f8f;--accent:#1746a2">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>Blue-and-White Porcelain</h1>
     <p>White glaze, cobalt lines, a double border and a small seal. A single blue, calm but with presence.</p>
+    <p class="from">Inspired by: Ming porcelain: cobalt painted on white glaze</p>
     <nav>
       <a class="cta" href="../#composer/mine/porcelain">Use this for my diagram</a>
+      <button class="btn" data-share>Share</button>
       <a href="../#style/porcelain">Open in gallery</a>
       <a href="../../profiles/porcelain.en.md">Full spec</a>
       <a href="../../styles/porcelain.html" lang="zh-Hant">中文</a>
@@ -54,15 +57,22 @@
       </figure>
     <section>
       <h2>Palette</h2>
-      <ul class="palette"><li><i style="background:#f6f9fb"></i>White glaze <code>#f6f9fb</code></li><li><i style="background:#ffffff"></i>White <code>#ffffff</code></li><li><i style="background:#e6eef8"></i>Pale blue <code>#e6eef8</code></li><li><i style="background:#1746a2"></i>Cobalt <code>#1746a2</code></li><li><i style="background:#0f2f78"></i>Deep blue <code>#0f2f78</code></li></ul>
+      <ul class="palette"><li><i style="background:#f6f9fb"></i>White glaze <button class="link" data-copy="#f6f9fb" title="Copy #f6f9fb"><code>#f6f9fb</code></button></li><li><i style="background:#ffffff"></i>White <button class="link" data-copy="#ffffff" title="Copy #ffffff"><code>#ffffff</code></button></li><li><i style="background:#e6eef8"></i>Pale blue <button class="link" data-copy="#e6eef8" title="Copy #e6eef8"><code>#e6eef8</code></button></li><li><i style="background:#1746a2"></i>Cobalt <button class="link" data-copy="#1746a2" title="Copy #1746a2"><code>#1746a2</code></button></li><li><i style="background:#0f2f78"></i>Deep blue <button class="link" data-copy="#0f2f78" title="Copy #0f2f78"><code>#0f2f78</code></button></li></ul>
     </section>
     <section>
       <h2>Prompt for your AI</h2>
-      <pre>Draw this diagram in the “Blue-and-White Porcelain” style. Output one self-contained SVG (or HTML with inline SVG).
+      <pre id="prompt">Draw this diagram in the “Blue-and-White Porcelain” style. Output one self-contained SVG (or HTML with inline SVG).
 - Character: Ming porcelain: cobalt painted on white glaze
 - Palette: White glaze #f6f9fb / White #ffffff / Pale blue #e6eef8 / Cobalt #1746a2 / Deep blue #0f2f78
 - Craft: White glaze #f6f9fb; cobalt #1746a2 for the double border, connectors and key box; deep blue text #0f2f78, serif title and a seal at the top right.
 - Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1.</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">Copy</button></p>
+    </section>
+    <section>
+      <h2>Mermaid theme</h2>
+      <p>Where Mermaid is shown as it is, such as GitHub and Notion, put this line before the diagram to give it the colours of this style.</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#f6f9fb&quot;,&quot;primaryColor&quot;:&quot;#ffffff&quot;,&quot;primaryTextColor&quot;:&quot;#0f2f78&quot;,&quot;primaryBorderColor&quot;:&quot;#0f2f78&quot;,&quot;secondaryColor&quot;:&quot;#1746a2&quot;,&quot;tertiaryColor&quot;:&quot;#e6eef8&quot;,&quot;lineColor&quot;:&quot;#1746a2&quot;,&quot;textColor&quot;:&quot;#0f2f78&quot;,&quot;edgeLabelBackground&quot;:&quot;#f6f9fb&quot;,&quot;clusterBkg&quot;:&quot;#e6eef8&quot;,&quot;clusterBorder&quot;:&quot;#1746a2&quot;,&quot;titleColor&quot;:&quot;#0f2f78&quot;,&quot;actorBkg&quot;:&quot;#ffffff&quot;,&quot;actorBorder&quot;:&quot;#0f2f78&quot;,&quot;actorTextColor&quot;:&quot;#0f2f78&quot;,&quot;signalColor&quot;:&quot;#1746a2&quot;,&quot;signalTextColor&quot;:&quot;#0f2f78&quot;,&quot;noteBkgColor&quot;:&quot;#1746a2&quot;,&quot;noteTextColor&quot;:&quot;#0f2f78&quot;,&quot;noteBorderColor&quot;:&quot;#1746a2&quot;,&quot;activationBkgColor&quot;:&quot;#e6eef8&quot;,&quot;activationBorderColor&quot;:&quot;#1746a2&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">Copy</button></p>
     </section>
   </main>
   <footer>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>編輯部深炭紙（深）流程圖風格｜貼上文字就能套用</title>
-  <meta name="description" content="石板藍底搭配柔白襯線標題與暖亮橘強調色，低刺眼且富有質感。" />
+  <meta name="description" content="用「編輯部深炭紙（深）」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。石板藍底搭配柔白襯線標題與暖亮橘強調色，低刺眼且富有質感。" />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/styles/default-dark.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/default-dark.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/default-dark.html" />
@@ -12,9 +12,9 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="編輯部深炭紙（深）流程圖風格｜貼上文字就能套用" />
-  <meta property="og:description" content="石板藍底搭配柔白襯線標題與暖亮橘強調色，低刺眼且富有質感。" />
+  <meta property="og:description" content="用「編輯部深炭紙（深）」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。石板藍底搭配柔白襯線標題與暖亮橘強調色，低刺眼且富有質感。" />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/styles/default-dark.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/default-dark-architecture.png" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/default-dark-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../profiles/default-dark.md" title="完整規格" />
   <link rel="stylesheet" href="../assets/style-page.css" />
   <script src="../visits.js" defer></script>
+  <script src="../assets/page.js" defer></script>
 </head>
 <body style="--paper:#2d3142;--ink:#f5f5f5;--muted:#bfc0c0;--accent:#f08a59">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>編輯部深炭紙（深）<span lang="en">Default Editorial · Dark Preset</span></h1>
     <p>石板藍底搭配柔白襯線標題與暖亮橘強調色，低刺眼且富有質感。</p>
+    <p class="from">靈感：深夜書房精裝出版風</p>
     <nav>
       <a class="cta" href="../#composer/mine/default-dark">用這套畫我的圖</a>
+      <button class="btn" data-share>分享</button>
       <a href="../#style/default-dark">在圖鑑開啟</a>
       <a href="../profiles/default-dark.md">完整規格</a>
       <a href="../en/styles/default-dark.html" lang="en">English</a>
@@ -54,11 +57,11 @@
       </figure>
     <section>
       <h2>色票</h2>
-      <ul class="palette"><li><i style="background:#2d3142"></i>石板藍 <code>#2d3142</code></li><li><i style="background:#393e53"></i>石板卡 <code>#393e53</code></li><li><i style="background:#f5f5f5"></i>淺灰白 <code>#f5f5f5</code></li><li><i style="background:#f08a59"></i>亮橘 <code>#f08a59</code></li><li><i style="background:#739fdf"></i>天藍 <code>#739fdf</code></li></ul>
+      <ul class="palette"><li><i style="background:#2d3142"></i>石板藍 <button class="link" data-copy="#2d3142" title="複製 #2d3142"><code>#2d3142</code></button></li><li><i style="background:#393e53"></i>石板卡 <button class="link" data-copy="#393e53" title="複製 #393e53"><code>#393e53</code></button></li><li><i style="background:#f5f5f5"></i>淺灰白 <button class="link" data-copy="#f5f5f5" title="複製 #f5f5f5"><code>#f5f5f5</code></button></li><li><i style="background:#f08a59"></i>亮橘 <button class="link" data-copy="#f08a59" title="複製 #f08a59"><code>#f08a59</code></button></li><li><i style="background:#739fdf"></i>天藍 <button class="link" data-copy="#739fdf" title="複製 #739fdf"><code>#739fdf</code></button></li></ul>
     </section>
     <section>
-      <h2>給 AI 的 Prompt</h2>
-      <pre>請使用「編輯部深炭紙（深）（Default Editorial · Dark Preset）」風格繪製這張圖表：
+      <h2>給 AI 的說明</h2>
+      <pre id="prompt">請使用「編輯部深炭紙（深）（Default Editorial · Dark Preset）」風格繪製這張圖表：
 - 靈感與氣質：深夜書房精裝出版風
 - 色票：石板藍 #2d3142 / 石板卡 #393e53 / 淺灰白 #f5f5f5 / 亮橘 #f08a59 / 天藍 #739fdf
 - 視覺工藝：石板藍底 #2d3142、淺灰白 #f5f5f5、亮橘強調色 #f08a59 與襯線標題。
@@ -67,6 +70,13 @@
 - 字體：頁面標題 Geist 400；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。
 - 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。
 - 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">複製</button></p>
+    </section>
+    <section>
+      <h2>Mermaid 主題</h2>
+      <p>GitHub、Notion 這類直接顯示 Mermaid 的地方，把這一行貼在圖的最前面，就會換成這套的顏色。</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#2d3142&quot;,&quot;primaryColor&quot;:&quot;#3a3d4d&quot;,&quot;primaryTextColor&quot;:&quot;#f5f5f5&quot;,&quot;primaryBorderColor&quot;:&quot;#f5f5f5&quot;,&quot;secondaryColor&quot;:&quot;#4a3e45&quot;,&quot;tertiaryColor&quot;:&quot;#333748&quot;,&quot;lineColor&quot;:&quot;#739fdf&quot;,&quot;textColor&quot;:&quot;#f5f5f5&quot;,&quot;edgeLabelBackground&quot;:&quot;#2d3142&quot;,&quot;clusterBkg&quot;:&quot;#333748&quot;,&quot;clusterBorder&quot;:&quot;#bfc0c0&quot;,&quot;titleColor&quot;:&quot;#f5f5f5&quot;,&quot;actorBkg&quot;:&quot;#3a3d4d&quot;,&quot;actorBorder&quot;:&quot;#f5f5f5&quot;,&quot;actorTextColor&quot;:&quot;#f5f5f5&quot;,&quot;signalColor&quot;:&quot;#739fdf&quot;,&quot;signalTextColor&quot;:&quot;#f5f5f5&quot;,&quot;noteBkgColor&quot;:&quot;#4a3e45&quot;,&quot;noteTextColor&quot;:&quot;#f5f5f5&quot;,&quot;noteBorderColor&quot;:&quot;#f08a59&quot;,&quot;activationBkgColor&quot;:&quot;#333748&quot;,&quot;activationBorderColor&quot;:&quot;#f08a59&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">複製</button></p>
     </section>
     <section>
       <h2>來源</h2>

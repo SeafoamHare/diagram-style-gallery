@@ -1,6 +1,6 @@
 # Pure Exposed Concrete · Baseline
 
-The plainest tie-hole concrete baseline: square corners, no ornament, and weathering-steel rust to pick out the core path.
+The plainest concrete wall: square corners, no ornament, and rust red for the key box.
 
 When drawing from this spec, keep the user's content and apply only the look described here. Every number is measured from the official specimen.
 

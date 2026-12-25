@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>七〇年代客廳流程圖風格｜貼上文字就能套用</title>
-  <meta name="description" content="焦糖底配酪梨綠、南瓜橘和蜂蜜黃，頂上一條色帶。溫暖的復古感。" />
+  <meta name="description" content="用「七〇年代客廳」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。焦糖底配酪梨綠、南瓜橘和蜂蜜黃，頂上一條色帶。溫暖的復古感。" />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/styles/seventies.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/seventies.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/seventies.html" />
@@ -12,9 +12,9 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="七〇年代客廳流程圖風格｜貼上文字就能套用" />
-  <meta property="og:description" content="焦糖底配酪梨綠、南瓜橘和蜂蜜黃，頂上一條色帶。溫暖的復古感。" />
+  <meta property="og:description" content="用「七〇年代客廳」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。焦糖底配酪梨綠、南瓜橘和蜂蜜黃，頂上一條色帶。溫暖的復古感。" />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/styles/seventies.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/seventies-architecture.png" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/seventies-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../profiles/seventies.md" title="完整規格" />
   <link rel="stylesheet" href="../assets/style-page.css" />
   <script src="../visits.js" defer></script>
+  <script src="../assets/page.js" defer></script>
 </head>
 <body style="--paper:#f6e2bd;--ink:#3b1d0e;--muted:#5e3a22;--accent:#b8431a">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>七〇年代客廳<span lang="en">Seventies Living Room</span></h1>
     <p>焦糖底配酪梨綠、南瓜橘和蜂蜜黃，頂上一條色帶。溫暖的復古感。</p>
+    <p class="from">靈感：1970 年代的壁紙、鍋具和唱片封套</p>
     <nav>
       <a class="cta" href="../#composer/mine/seventies">用這套畫我的圖</a>
+      <button class="btn" data-share>分享</button>
       <a href="../#style/seventies">在圖鑑開啟</a>
       <a href="../profiles/seventies.md">完整規格</a>
       <a href="../en/styles/seventies.html" lang="en">English</a>
@@ -54,15 +57,22 @@
       </figure>
     <section>
       <h2>色票</h2>
-      <ul class="palette"><li><i style="background:#f6e2bd"></i>焦糖米 <code>#f6e2bd</code></li><li><i style="background:#b8431a"></i>南瓜橘 <code>#b8431a</code></li><li><i style="background:#f0a51f"></i>蜂蜜黃 <code>#f0a51f</code></li><li><i style="background:#6b7a1e"></i>酪梨綠 <code>#6b7a1e</code></li><li><i style="background:#3b1d0e"></i>可可棕 <code>#3b1d0e</code></li></ul>
+      <ul class="palette"><li><i style="background:#f6e2bd"></i>焦糖米 <button class="link" data-copy="#f6e2bd" title="複製 #f6e2bd"><code>#f6e2bd</code></button></li><li><i style="background:#b8431a"></i>南瓜橘 <button class="link" data-copy="#b8431a" title="複製 #b8431a"><code>#b8431a</code></button></li><li><i style="background:#f0a51f"></i>蜂蜜黃 <button class="link" data-copy="#f0a51f" title="複製 #f0a51f"><code>#f0a51f</code></button></li><li><i style="background:#6b7a1e"></i>酪梨綠 <button class="link" data-copy="#6b7a1e" title="複製 #6b7a1e"><code>#6b7a1e</code></button></li><li><i style="background:#3b1d0e"></i>可可棕 <button class="link" data-copy="#3b1d0e" title="複製 #3b1d0e"><code>#3b1d0e</code></button></li></ul>
     </section>
     <section>
-      <h2>給 AI 的 Prompt</h2>
-      <pre>請使用「七〇年代客廳（Seventies Living Room）」風格繪製這張圖表：
+      <h2>給 AI 的說明</h2>
+      <pre id="prompt">請使用「七〇年代客廳（Seventies Living Room）」風格繪製這張圖表：
 - 靈感與氣質：1970 年代的壁紙、鍋具和唱片封套
 - 色票：焦糖米 #f6e2bd / 南瓜橘 #b8431a / 蜂蜜黃 #f0a51f / 酪梨綠 #6b7a1e / 可可棕 #3b1d0e
 - 視覺工藝：焦糖米底 #f6e2bd，圓角 14px；主角南瓜橘 #b8431a、判斷蜂蜜黃 #f0a51f、起點與連線酪梨綠 #6b7a1e，文字可可棕 #3b1d0e，頂部三色帶。
 - 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">複製</button></p>
+    </section>
+    <section>
+      <h2>Mermaid 主題</h2>
+      <p>GitHub、Notion 這類直接顯示 Mermaid 的地方，把這一行貼在圖的最前面，就會換成這套的顏色。</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#f6e2bd&quot;,&quot;primaryColor&quot;:&quot;#fff3d9&quot;,&quot;primaryTextColor&quot;:&quot;#3b1d0e&quot;,&quot;primaryBorderColor&quot;:&quot;#3b1d0e&quot;,&quot;secondaryColor&quot;:&quot;#b8431a&quot;,&quot;tertiaryColor&quot;:&quot;#edd2a0&quot;,&quot;lineColor&quot;:&quot;#6b7a1e&quot;,&quot;textColor&quot;:&quot;#3b1d0e&quot;,&quot;edgeLabelBackground&quot;:&quot;#f6e2bd&quot;,&quot;clusterBkg&quot;:&quot;#edd2a0&quot;,&quot;clusterBorder&quot;:&quot;#f0a51f&quot;,&quot;titleColor&quot;:&quot;#3b1d0e&quot;,&quot;actorBkg&quot;:&quot;#fff3d9&quot;,&quot;actorBorder&quot;:&quot;#3b1d0e&quot;,&quot;actorTextColor&quot;:&quot;#3b1d0e&quot;,&quot;signalColor&quot;:&quot;#6b7a1e&quot;,&quot;signalTextColor&quot;:&quot;#3b1d0e&quot;,&quot;noteBkgColor&quot;:&quot;#b8431a&quot;,&quot;noteTextColor&quot;:&quot;#3b1d0e&quot;,&quot;noteBorderColor&quot;:&quot;#b8431a&quot;,&quot;activationBkgColor&quot;:&quot;#edd2a0&quot;,&quot;activationBorderColor&quot;:&quot;#b8431a&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">複製</button></p>
     </section>
   </main>
   <footer>

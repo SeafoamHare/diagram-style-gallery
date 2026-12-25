@@ -7,9 +7,9 @@
      node tools/thumbs.mjs --everyday            only what the engine draws, and the link previews
      node tools/thumbs.mjs --templates           only the templates' link previews
 
-   Writes thumbs/<id>-<diagram>.webp (gallery), thumbs/en/*.webp (English gallery) and, for the first
-   specimen of each style, a .png and an English .jpg (link previews, which not every site can show as WebP).
-   thumbs/<id>-everyday.webp is drawn by the engine; assets/og*.png are the home pages' link previews.
+   Writes thumbs/<id>-<diagram>.webp (gallery) and thumbs/en/*.webp (English gallery). thumbs/<id>-everyday.webp
+   is drawn by the engine, and the .jpg next to it is the link preview of the style's page, as not every site can
+   show WebP (styles that cannot draw use their first specimen). assets/og*.png are the home pages' link previews.
    thumbs/templates/<id>.png and thumbs/en/templates/<id>.png are the link previews of the templates,
    <id>-picture.png next to them is what their pages offer to download.
    For a style in community/ it writes thumbs/<id>-everyday.png, the preview of links to its page. */
@@ -107,6 +107,7 @@ for (const dir of ["thumbs/templates", "thumbs/en/templates"]) mkdirSync(join(RO
 const picked = catalog.styles.filter((s) => !only.length || only.includes(s.id));
 const drawings = templatesOnly ? [] : picked.filter((s) => !NOT_FOR_PICTURES.includes(s.id)).flatMap((s) => ["zh", "en"].map((lang) => ({
   out: `thumbs/${lang === "en" ? "en/" : ""}${s.id}-everyday.webp`,
+  preview: `thumbs/${lang === "en" ? "en/" : ""}${s.id}-everyday.jpg`,
   html: sheet("body{width:1120px;height:860px;overflow:hidden}", everyday(s.id, lang)),
 })));
 // Accepted submissions are drawn live on the site; only their link preview needs a file.
@@ -119,7 +120,7 @@ if (!only.length) for (const lang of ["zh", "en"]) for (const x of globalThis.FL
   drawings.push({ out: `${out}-picture.png`, ...templatePicture(x, lang) });
 }
 if (!only.length && !templatesOnly) for (const lang of ["zh", "en"]) drawings.push({ out: `assets/og${lang === "en" ? "-en" : ""}.png`, html: preview(lang), size: { width: 1200, height: 630 } });
-const jobs = (everydayOnly ? [] : picked).flatMap((s) => s.diagrams.map((d, i) => ({ file: join(ROOT, s.files[d]), name: `${s.id}-${d}`, preview: i === 0 })));
+const jobs = (everydayOnly ? [] : picked).flatMap((s) => s.diagrams.map((d, i) => ({ file: join(ROOT, s.files[d]), name: `${s.id}-${d}`, preview: i === 0 && NOT_FOR_PICTURES.includes(s.id) })));
 const count = jobs.length + drawings.length;
 
 async function worker() {
@@ -135,6 +136,7 @@ async function worker() {
     await page.setViewportSize({ width, height });
     await page.setContent(d.html, { waitUntil: "networkidle" });
     const png = await capture();
+    if (d.preview) writeFileSync(join(ROOT, d.preview), await shrink(canvas, png, "image/jpeg", 0.86));
     writeFileSync(join(ROOT, d.out), d.size ? await shrink(canvas, png, "image/png", undefined, d.size) : await shrink(canvas, png, "image/webp", 0.86));
   }
   await page.setViewportSize(VIEW);
@@ -143,7 +145,7 @@ async function worker() {
     if (!englishOnly) {
       await page.goto(pathToFileURL(file).href, { waitUntil: "load" });
       const png = await capture();
-      if (preview) writeFileSync(join(ROOT, `thumbs/${name}.png`), await shrink(canvas, png, "image/png"));
+      if (preview) writeFileSync(join(ROOT, `thumbs/${name}.jpg`), await shrink(canvas, png, "image/jpeg", 0.86));
       writeFileSync(join(ROOT, `thumbs/${name}.webp`), await shrink(canvas, png, "image/webp", 0.86));
     }
     await page.setContent(translateDiagram(readFileSync(file, "utf8")), { waitUntil: "load" });
