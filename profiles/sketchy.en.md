@@ -1,6 +1,6 @@
 # Hand-Drawn Whiteboard Filter
 
-An SVG feTurbulence displacement filter gives tidy geometry a natural hand-drawn wobble. Friendly and informal.
+Lines wobble slightly, as if drawn with a whiteboard marker. Friendly and informal. Good for a draft that is still being discussed.
 
 When drawing from this spec, keep the user's content and apply only the look described here. Every number is measured from the official specimen.
 

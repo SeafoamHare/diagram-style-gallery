@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>原版純清水模流程圖風格｜貼上文字就能套用</title>
-  <meta name="description" content="最純粹的 P-cone 模板分割清水模基準版，純直角無多餘裝飾，以耐候鋼紅鏽點出核心路徑。" />
+  <meta name="description" content="用「原版純清水模」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。最樸素的清水模牆，方塊是直角，沒有多餘裝飾，只用鐵鏽紅點出重點。" />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/styles/concrete.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/concrete.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete.html" />
+  <link rel="alternate" hreflang="x-default" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="原版純清水模流程圖風格｜貼上文字就能套用" />
-  <meta property="og:description" content="最純粹的 P-cone 模板分割清水模基準版，純直角無多餘裝飾，以耐候鋼紅鏽點出核心路徑。" />
+  <meta property="og:description" content="用「原版純清水模」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。最樸素的清水模牆，方塊是直角，沒有多餘裝飾，只用鐵鏽紅點出重點。" />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/styles/concrete.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/concrete-architecture.png" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/concrete-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -21,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../profiles/concrete.md" title="完整規格" />
   <link rel="stylesheet" href="../assets/style-page.css" />
   <script src="../visits.js" defer></script>
+  <script src="../assets/page.js" defer></script>
 </head>
 <body style="--paper:#dfdeda;--ink:#1c1d1f;--muted:#44464a;--accent:#9e3b20">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>原版純清水模<span lang="en">Pure Exposed Concrete · Baseline</span></h1>
-    <p>最純粹的 P-cone 模板分割清水模基準版，純直角無多餘裝飾，以耐候鋼紅鏽點出核心路徑。</p>
+    <p>最樸素的清水模牆，方塊是直角，沒有多餘裝飾，只用鐵鏽紅點出重點。</p>
+    <p class="from">靈感：安藤忠雄純素面清水混凝土 × 耐候鋼鏽紅</p>
     <nav>
       <a class="cta" href="../#composer/mine/concrete">用這套畫我的圖</a>
+      <button class="btn" data-share>分享</button>
       <a href="../#style/concrete">在圖鑑開啟</a>
       <a href="../profiles/concrete.md">完整規格</a>
       <a href="../en/styles/concrete.html" lang="en">English</a>
@@ -53,11 +57,11 @@
       </figure>
     <section>
       <h2>色票</h2>
-      <ul class="palette"><li><i style="background:#dfdeda"></i>清水模 <code>#dfdeda</code></li><li><i style="background:#eae9e5"></i>灰白石 <code>#eae9e5</code></li><li><i style="background:#9e3b20"></i>耐候鏽 <code>#9e3b20</code></li><li><i style="background:#2a435c"></i>冷鋼藍 <code>#2a435c</code></li><li><i style="background:#1c1d1f"></i>深炭 <code>#1c1d1f</code></li></ul>
+      <ul class="palette"><li><i style="background:#dfdeda"></i>清水模 <button class="link" data-copy="#dfdeda" title="複製 #dfdeda"><code>#dfdeda</code></button></li><li><i style="background:#eae9e5"></i>灰白石 <button class="link" data-copy="#eae9e5" title="複製 #eae9e5"><code>#eae9e5</code></button></li><li><i style="background:#9e3b20"></i>耐候鏽 <button class="link" data-copy="#9e3b20" title="複製 #9e3b20"><code>#9e3b20</code></button></li><li><i style="background:#2a435c"></i>冷鋼藍 <button class="link" data-copy="#2a435c" title="複製 #2a435c"><code>#2a435c</code></button></li><li><i style="background:#1c1d1f"></i>深炭 <button class="link" data-copy="#1c1d1f" title="複製 #1c1d1f"><code>#1c1d1f</code></button></li></ul>
     </section>
     <section>
-      <h2>給 AI 的 Prompt</h2>
-      <pre>請使用「原版純清水模（Pure Exposed Concrete · Baseline）」風格繪製這張圖表：
+      <h2>給 AI 的說明</h2>
+      <pre id="prompt">請使用「原版純清水模（Pure Exposed Concrete · Baseline）」風格繪製這張圖表：
 - 靈感與氣質：安藤忠雄純素面清水混凝土 × 耐候鋼鏽紅
 - 色票：清水模 #dfdeda / 灰白石 #eae9e5 / 耐候鏽 #9e3b20 / 冷鋼藍 #2a435c / 深炭 #1c1d1f
 - 視覺工藝：素面清水模 #dfdeda 搭配 192×120 模板分割縫與六孔 P-cone，純直角 rx=0，耐候鋼紅鏽 #9e3b20 與冷鋼藍 #2a435c 區分核心與遠端 API。
@@ -66,6 +70,13 @@
 - 字體：頁面標題 Geist 500；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。
 - 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。
 - 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">複製</button></p>
+    </section>
+    <section>
+      <h2>Mermaid 主題</h2>
+      <p>GitHub、Notion 這類直接顯示 Mermaid 的地方，把這一行貼在圖的最前面，就會換成這套的顏色。</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#dfdeda&quot;,&quot;primaryColor&quot;:&quot;#eae9e5&quot;,&quot;primaryTextColor&quot;:&quot;#1c1d1f&quot;,&quot;primaryBorderColor&quot;:&quot;#1c1d1f&quot;,&quot;secondaryColor&quot;:&quot;#e6dcd6&quot;,&quot;tertiaryColor&quot;:&quot;#e3e2de&quot;,&quot;lineColor&quot;:&quot;#2a435c&quot;,&quot;textColor&quot;:&quot;#1c1d1f&quot;,&quot;edgeLabelBackground&quot;:&quot;#dfdeda&quot;,&quot;clusterBkg&quot;:&quot;#e3e2de&quot;,&quot;clusterBorder&quot;:&quot;#888a8e&quot;,&quot;titleColor&quot;:&quot;#1c1d1f&quot;,&quot;actorBkg&quot;:&quot;#eae9e5&quot;,&quot;actorBorder&quot;:&quot;#1c1d1f&quot;,&quot;actorTextColor&quot;:&quot;#1c1d1f&quot;,&quot;signalColor&quot;:&quot;#2a435c&quot;,&quot;signalTextColor&quot;:&quot;#1c1d1f&quot;,&quot;noteBkgColor&quot;:&quot;#e6dcd6&quot;,&quot;noteTextColor&quot;:&quot;#1c1d1f&quot;,&quot;noteBorderColor&quot;:&quot;#9e3b20&quot;,&quot;activationBkgColor&quot;:&quot;#e3e2de&quot;,&quot;activationBorderColor&quot;:&quot;#9e3b20&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">複製</button></p>
     </section>
   </main>
   <footer>

@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>蘇式建構主義流程圖風格｜貼上文字就能套用</title>
-  <meta name="description" content="黑底紅邊重磅標題橫幅、四角幾何紅黑斜切三角，搭配實心深紅與純黑反白塊面，戲劇張力十足。" />
+  <meta name="description" content="用「蘇式建構主義」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。黑底紅邊重磅標題橫幅、四角幾何紅黑斜切三角，搭配實心深紅與純黑反白塊面，戲劇張力十足。" />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/styles/constructivism.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/constructivism.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/constructivism.html" />
+  <link rel="alternate" hreflang="x-default" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/constructivism.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="蘇式建構主義流程圖風格｜貼上文字就能套用" />
-  <meta property="og:description" content="黑底紅邊重磅標題橫幅、四角幾何紅黑斜切三角，搭配實心深紅與純黑反白塊面，戲劇張力十足。" />
+  <meta property="og:description" content="用「蘇式建構主義」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。黑底紅邊重磅標題橫幅、四角幾何紅黑斜切三角，搭配實心深紅與純黑反白塊面，戲劇張力十足。" />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/styles/constructivism.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/constructivism-architecture.png" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/constructivism-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -21,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../profiles/constructivism.md" title="完整規格" />
   <link rel="stylesheet" href="../assets/style-page.css" />
   <script src="../visits.js" defer></script>
+  <script src="../assets/page.js" defer></script>
 </head>
 <body style="--paper:#efe5cf;--ink:#141414;--muted:#3f3a32;--accent:#b21b16">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>蘇式建構主義<span lang="en">Soviet Constructivism · 1925</span></h1>
     <p>黑底紅邊重磅標題橫幅、四角幾何紅黑斜切三角，搭配實心深紅與純黑反白塊面，戲劇張力十足。</p>
+    <p class="from">靈感：1925 蘇聯構成主義宣傳海報（Rodchenko / El Lissitzky）</p>
     <nav>
       <a class="cta" href="../#composer/mine/constructivism">用這套畫我的圖</a>
+      <button class="btn" data-share>分享</button>
       <a href="../#style/constructivism">在圖鑑開啟</a>
       <a href="../profiles/constructivism.md">完整規格</a>
       <a href="../en/styles/constructivism.html" lang="en">English</a>
@@ -53,11 +57,11 @@
       </figure>
     <section>
       <h2>色票</h2>
-      <ul class="palette"><li><i style="background:#efe5cf"></i>舊報米 <code>#efe5cf</code></li><li><i style="background:#b21b16"></i>構成紅 <code>#b21b16</code></li><li><i style="background:#141414"></i>炭黑 <code>#141414</code></li><li><i style="background:#f7f1e1"></i>奶白字 <code>#f7f1e1</code></li><li><i style="background:#3f3a32"></i>深褐灰 <code>#3f3a32</code></li></ul>
+      <ul class="palette"><li><i style="background:#efe5cf"></i>舊報米 <button class="link" data-copy="#efe5cf" title="複製 #efe5cf"><code>#efe5cf</code></button></li><li><i style="background:#b21b16"></i>構成紅 <button class="link" data-copy="#b21b16" title="複製 #b21b16"><code>#b21b16</code></button></li><li><i style="background:#141414"></i>炭黑 <button class="link" data-copy="#141414" title="複製 #141414"><code>#141414</code></button></li><li><i style="background:#f7f1e1"></i>奶白字 <button class="link" data-copy="#f7f1e1" title="複製 #f7f1e1"><code>#f7f1e1</code></button></li><li><i style="background:#3f3a32"></i>深褐灰 <button class="link" data-copy="#3f3a32" title="複製 #3f3a32"><code>#3f3a32</code></button></li></ul>
     </section>
     <section>
-      <h2>給 AI 的 Prompt</h2>
-      <pre>請使用「蘇式建構主義（Soviet Constructivism · 1925）」風格繪製這張圖表：
+      <h2>給 AI 的說明</h2>
+      <pre id="prompt">請使用「蘇式建構主義（Soviet Constructivism · 1925）」風格繪製這張圖表：
 - 靈感與氣質：1925 蘇聯構成主義宣傳海報（Rodchenko / El Lissitzky）
 - 色票：舊報米 #efe5cf / 構成紅 #b21b16 / 炭黑 #141414 / 奶白字 #f7f1e1 / 深褐灰 #3f3a32
 - 視覺工藝：泛黃海報紙 #efe5cf、黑底紅邊頂部橫幅、四角斜切幾何三角，核心與閘道採實心構成紅 #b21b16 與炭黑 #141414 反白呈現。
@@ -66,6 +70,13 @@
 - 字體：頁面標題 Geist 700；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。
 - 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。
 - 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">複製</button></p>
+    </section>
+    <section>
+      <h2>Mermaid 主題</h2>
+      <p>GitHub、Notion 這類直接顯示 Mermaid 的地方，把這一行貼在圖的最前面，就會換成這套的顏色。</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#efe5cf&quot;,&quot;primaryColor&quot;:&quot;#f5eedd&quot;,&quot;primaryTextColor&quot;:&quot;#141414&quot;,&quot;primaryBorderColor&quot;:&quot;#141414&quot;,&quot;secondaryColor&quot;:&quot;#b21b16&quot;,&quot;tertiaryColor&quot;:&quot;#e2d8c2&quot;,&quot;lineColor&quot;:&quot;#141414&quot;,&quot;textColor&quot;:&quot;#141414&quot;,&quot;edgeLabelBackground&quot;:&quot;#efe5cf&quot;,&quot;clusterBkg&quot;:&quot;#e2d8c2&quot;,&quot;clusterBorder&quot;:&quot;#141414&quot;,&quot;titleColor&quot;:&quot;#141414&quot;,&quot;actorBkg&quot;:&quot;#f5eedd&quot;,&quot;actorBorder&quot;:&quot;#141414&quot;,&quot;actorTextColor&quot;:&quot;#141414&quot;,&quot;signalColor&quot;:&quot;#141414&quot;,&quot;signalTextColor&quot;:&quot;#141414&quot;,&quot;noteBkgColor&quot;:&quot;#b21b16&quot;,&quot;noteTextColor&quot;:&quot;#141414&quot;,&quot;noteBorderColor&quot;:&quot;#b21b16&quot;,&quot;activationBkgColor&quot;:&quot;#e2d8c2&quot;,&quot;activationBorderColor&quot;:&quot;#b21b16&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">複製</button></p>
     </section>
   </main>
   <footer>

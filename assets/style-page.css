@@ -11,6 +11,9 @@ h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.2; margin: 1.5rem 0 0
 h1 span { display: block; font-size: 0.55em; font-weight: 500; color: var(--muted); margin-top: 0.3rem; }
 h2 { font-size: 1.1rem; margin: 2rem 0 0.6rem; }
 header p { max-width: 68ch; }
+.from { margin-top: 0.4rem; color: var(--muted); }
+pre + .after { margin-top: 0.7rem; }
+section > p + pre { margin-top: 0.6rem; }
 nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; margin-top: 1.2rem; }
 .cta { padding: 0.65rem 1.2rem; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; }
 .cta:hover { background: transparent; color: var(--ink); }
@@ -44,6 +47,28 @@ footer { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.
 .templates code { font: 0.88em ui-monospace, monospace; padding: 0.1em 0.35em; border-radius: 4px; background: #fff; }
 .templates .cards { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.6rem 1.1rem; margin: 0.8rem 0; }
 .templates .cards img { display: block; width: 100%; height: auto; margin-bottom: 0.4rem; border-radius: 6px; box-shadow: 0 1px 8px rgba(20, 22, 26, 0.12); }
-@media (max-width: 640px) { .templates .picture svg { width: max(100%, 640px); max-height: none; } }
+@media (max-width: 640px) { .templates .picture svg { width: 100%; max-height: none; } .templates .picture:not(.tall) svg { width: max(100%, 640px); } }
 
 .drawn svg { display: block; width: 100%; height: auto; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+
+/* Buttons on the static pages. */
+.btn { font: inherit; font-size: 0.95rem; color: inherit; text-decoration: none; padding: 0.55rem 1rem; border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent); border-radius: 6px; background: transparent; cursor: pointer; }
+.btn:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.link { font: inherit; color: inherit; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.note { position: fixed; left: 50%; bottom: 1.5rem; translate: -50% 0; padding: 0.6rem 1.1rem; border-radius: 999px; background: #17181a; color: #fff; font-size: 0.9rem; opacity: 0; visibility: hidden; transition: opacity 0.2s; }
+.note.on { opacity: 1; visibility: visible; }
+.groups { display: grid; gap: 0.5rem; }
+.groups p { max-width: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+.groups b { min-width: 3.6rem; }
+
+/* guides/<id>.html */
+.guide main { padding-top: 0.5rem; }
+.paste { display: grid; gap: 0.6rem; justify-items: start; margin-bottom: 1.8rem; }
+.paste label { font-weight: 600; }
+.paste textarea { width: 100%; font: 16px/1.6 ui-monospace, monospace; padding: 0.8rem 1rem; border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent); border-radius: 6px; background: #fff; color: var(--ink); resize: vertical; }
+.paste .cta { font: inherit; font-weight: 600; cursor: pointer; }
+.templates .themes { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.6rem 1.4rem; }
+.themes li > a { font-weight: 600; text-decoration: none; }
+.themes p { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-size: 0.9rem; color: var(--muted); }
+.themes summary { font-size: 0.85rem; color: var(--muted); cursor: pointer; }
+.themes pre { font-size: 0.72rem; margin-top: 0.4rem; }

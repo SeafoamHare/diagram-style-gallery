@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ukiyo-e · Washi Woodblock Print flowchart style for text or Mermaid</title>
-  <meta name="description" content="Fine washi fibres, double indigo outlines and a Ming-style serif title, signed with a vermilion rabbit seal in the top-right corner." />
+  <meta name="description" content="Draw flowcharts in the Ukiyo-e · Washi Woodblock Print style from plain text or Mermaid. Download as PNG or SVG. Washi-paper texture, a double indigo frame and a serif title, signed in the top-right corner with a vermilion seal that carries the title's first letter." />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/ukiyoe.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/ukiyoe.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/ukiyoe.html" />
+  <link rel="alternate" hreflang="x-default" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/ukiyoe.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="Ukiyo-e · Washi Woodblock Print flowchart style for text or Mermaid" />
-  <meta property="og:description" content="Fine washi fibres, double indigo outlines and a Ming-style serif title, signed with a vermilion rabbit seal in the top-right corner." />
+  <meta property="og:description" content="Draw flowcharts in the Ukiyo-e · Washi Woodblock Print style from plain text or Mermaid. Download as PNG or SVG. Washi-paper texture, a double indigo frame and a serif title, signed in the top-right corner with a vermilion seal that carries the title's first letter." />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/en/styles/ukiyoe.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/ukiyoe-architecture.jpg" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/ukiyoe-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -21,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../../profiles/ukiyoe.en.md" title="Full spec" />
   <link rel="stylesheet" href="../../assets/style-page.css" />
   <script src="../../visits.js" defer></script>
+  <script src="../../assets/page.js" defer></script>
 </head>
 <body style="--paper:#f4ebd9;--ink:#1b2a41;--muted:#3b4d63;--accent:#ae3120">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>Ukiyo-e · Washi Woodblock Print</h1>
-    <p>Fine washi fibres, double indigo outlines and a Ming-style serif title, signed with a vermilion rabbit seal in the top-right corner.</p>
+    <p>Washi-paper texture, a double indigo frame and a serif title, signed in the top-right corner with a vermilion seal that carries the title's first letter.</p>
+    <p class="from">Inspired by: Edo woodblock prints: indigo dye and a vermilion seal</p>
     <nav>
       <a class="cta" href="../#composer/mine/ukiyoe">Use this for my diagram</a>
+      <button class="btn" data-share>Share</button>
       <a href="../#style/ukiyoe">Open in gallery</a>
       <a href="../../profiles/ukiyoe.en.md">Full spec</a>
       <a href="../../styles/ukiyoe.html" lang="zh-Hant">中文</a>
@@ -53,11 +57,11 @@
       </figure>
     <section>
       <h2>Palette</h2>
-      <ul class="palette"><li><i style="background:#f4ebd9"></i>Washi <code>#f4ebd9</code></li><li><i style="background:#fbf5e8"></i>Light washi <code>#fbf5e8</code></li><li><i style="background:#1b2a41"></i>Edo indigo <code>#1b2a41</code></li><li><i style="background:#ae3120"></i>Vermilion seal <code>#ae3120</code></li><li><i style="background:#1f4875"></i>Ultramarine <code>#1f4875</code></li></ul>
+      <ul class="palette"><li><i style="background:#f4ebd9"></i>Washi <button class="link" data-copy="#f4ebd9" title="Copy #f4ebd9"><code>#f4ebd9</code></button></li><li><i style="background:#fbf5e8"></i>Light washi <button class="link" data-copy="#fbf5e8" title="Copy #fbf5e8"><code>#fbf5e8</code></button></li><li><i style="background:#1b2a41"></i>Edo indigo <button class="link" data-copy="#1b2a41" title="Copy #1b2a41"><code>#1b2a41</code></button></li><li><i style="background:#ae3120"></i>Vermilion seal <button class="link" data-copy="#ae3120" title="Copy #ae3120"><code>#ae3120</code></button></li><li><i style="background:#1f4875"></i>Ultramarine <button class="link" data-copy="#1f4875" title="Copy #1f4875"><code>#1f4875</code></button></li></ul>
     </section>
     <section>
       <h2>Prompt for your AI</h2>
-      <pre>Draw this diagram in the “Ukiyo-e · Washi Woodblock Print” style. Output one self-contained SVG (or HTML with inline SVG).
+      <pre id="prompt">Draw this diagram in the “Ukiyo-e · Washi Woodblock Print” style. Output one self-contained SVG (or HTML with inline SVG).
 - Character: Edo woodblock prints: indigo dye and a vermilion seal
 - Palette: Washi #f4ebd9 / Light washi #fbf5e8 / Edo indigo #1b2a41 / Vermilion seal #ae3120 / Ultramarine #1f4875
 - Craft: Fibrous washi paper #f4ebd9 with double Edo-indigo outlines #1b2a41, a large Ming-style serif title, vermilion #ae3120 focus and a square signature seal.
@@ -66,6 +70,13 @@
 - Type: page title in Instrument Serif 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.
 - Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.
 - Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1.</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">Copy</button></p>
+    </section>
+    <section>
+      <h2>Mermaid theme</h2>
+      <p>Where Mermaid is shown as it is, such as GitHub and Notion, put this line before the diagram to give it the colours of this style.</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#f4ebd9&quot;,&quot;primaryColor&quot;:&quot;#fbf5e8&quot;,&quot;primaryTextColor&quot;:&quot;#1b2a41&quot;,&quot;primaryBorderColor&quot;:&quot;#1b2a41&quot;,&quot;secondaryColor&quot;:&quot;#f7e2d6&quot;,&quot;tertiaryColor&quot;:&quot;#efe4cd&quot;,&quot;lineColor&quot;:&quot;#1f4875&quot;,&quot;textColor&quot;:&quot;#1b2a41&quot;,&quot;edgeLabelBackground&quot;:&quot;#f4ebd9&quot;,&quot;clusterBkg&quot;:&quot;#efe4cd&quot;,&quot;clusterBorder&quot;:&quot;#ae3120&quot;,&quot;titleColor&quot;:&quot;#1b2a41&quot;,&quot;actorBkg&quot;:&quot;#fbf5e8&quot;,&quot;actorBorder&quot;:&quot;#1b2a41&quot;,&quot;actorTextColor&quot;:&quot;#1b2a41&quot;,&quot;signalColor&quot;:&quot;#1f4875&quot;,&quot;signalTextColor&quot;:&quot;#1b2a41&quot;,&quot;noteBkgColor&quot;:&quot;#f7e2d6&quot;,&quot;noteTextColor&quot;:&quot;#1b2a41&quot;,&quot;noteBorderColor&quot;:&quot;#ae3120&quot;,&quot;activationBkgColor&quot;:&quot;#efe4cd&quot;,&quot;activationBorderColor&quot;:&quot;#ae3120&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">Copy</button></p>
     </section>
   </main>
   <footer>

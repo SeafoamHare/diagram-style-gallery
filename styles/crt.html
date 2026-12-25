@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CRT 螢光示波器流程圖風格｜貼上文字就能套用</title>
-  <meta name="description" content="圓角螢幕邊框、48px 刻度格線與細掃描線，全面等寬字體搭配亮綠磷光與琥珀色觸發告警。" />
+  <meta name="description" content="用「CRT 螢光示波器」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。圓角螢幕邊框、48px 刻度格線與細掃描線，全面等寬字體搭配亮綠磷光與琥珀色觸發告警。" />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/styles/crt.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/crt.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/crt.html" />
+  <link rel="alternate" hreflang="x-default" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/crt.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="CRT 螢光示波器流程圖風格｜貼上文字就能套用" />
-  <meta property="og:description" content="圓角螢幕邊框、48px 刻度格線與細掃描線，全面等寬字體搭配亮綠磷光與琥珀色觸發告警。" />
+  <meta property="og:description" content="用「CRT 螢光示波器」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。圓角螢幕邊框、48px 刻度格線與細掃描線，全面等寬字體搭配亮綠磷光與琥珀色觸發告警。" />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/styles/crt.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/crt-architecture.png" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/crt-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -21,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../profiles/crt.md" title="完整規格" />
   <link rel="stylesheet" href="../assets/style-page.css" />
   <script src="../visits.js" defer></script>
+  <script src="../assets/page.js" defer></script>
 </head>
 <body style="--paper:#0a130e;--ink:#86f5ac;--muted:#52cf82;--accent:#f2b83e">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>CRT 螢光示波器<span lang="en">Oscilloscope · P31 Phosphor Glass</span></h1>
     <p>圓角螢幕邊框、48px 刻度格線與細掃描線，全面等寬字體搭配亮綠磷光與琥珀色觸發告警。</p>
+    <p class="from">靈感：實驗室 P31 綠磷光體陰極射線示波器</p>
     <nav>
       <a class="cta" href="../#composer/mine/crt">用這套畫我的圖</a>
+      <button class="btn" data-share>分享</button>
       <a href="../#style/crt">在圖鑑開啟</a>
       <a href="../profiles/crt.md">完整規格</a>
       <a href="../en/styles/crt.html" lang="en">English</a>
@@ -53,11 +57,11 @@
       </figure>
     <section>
       <h2>色票</h2>
-      <ul class="palette"><li><i style="background:#0a130e"></i>磷光黑 <code>#0a130e</code></li><li><i style="background:#102018"></i>深綠屏 <code>#102018</code></li><li><i style="background:#86f5ac"></i>P31綠 <code>#86f5ac</code></li><li><i style="background:#f2b83e"></i>觸發琥珀 <code>#f2b83e</code></li><li><i style="background:#5ce0cf"></i>青綠線 <code>#5ce0cf</code></li></ul>
+      <ul class="palette"><li><i style="background:#0a130e"></i>磷光黑 <button class="link" data-copy="#0a130e" title="複製 #0a130e"><code>#0a130e</code></button></li><li><i style="background:#102018"></i>深綠屏 <button class="link" data-copy="#102018" title="複製 #102018"><code>#102018</code></button></li><li><i style="background:#86f5ac"></i>P31綠 <button class="link" data-copy="#86f5ac" title="複製 #86f5ac"><code>#86f5ac</code></button></li><li><i style="background:#f2b83e"></i>觸發琥珀 <button class="link" data-copy="#f2b83e" title="複製 #f2b83e"><code>#f2b83e</code></button></li><li><i style="background:#5ce0cf"></i>青綠線 <button class="link" data-copy="#5ce0cf" title="複製 #5ce0cf"><code>#5ce0cf</code></button></li></ul>
     </section>
     <section>
-      <h2>給 AI 的 Prompt</h2>
-      <pre>請使用「CRT 螢光示波器（Oscilloscope · P31 Phosphor Glass）」風格繪製這張圖表：
+      <h2>給 AI 的說明</h2>
+      <pre id="prompt">請使用「CRT 螢光示波器（Oscilloscope · P31 Phosphor Glass）」風格繪製這張圖表：
 - 靈感與氣質：實驗室 P31 綠磷光體陰極射線示波器
 - 色票：磷光黑 #0a130e / 深綠屏 #102018 / P31綠 #86f5ac / 觸發琥珀 #f2b83e / 青綠線 #5ce0cf
 - 視覺工藝：深綠螢幕 #0a130e 疊加 48px 刻度格線與水平掃描線，全面等寬字體，P31 磷光綠 #86f5ac 配琥珀金 #f2b83e 焦點。
@@ -66,6 +70,13 @@
 - 字體：頁面標題 Geist Mono 600；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。
 - 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。
 - 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">複製</button></p>
+    </section>
+    <section>
+      <h2>Mermaid 主題</h2>
+      <p>GitHub、Notion 這類直接顯示 Mermaid 的地方，把這一行貼在圖的最前面，就會換成這套的顏色。</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#0a130e&quot;,&quot;primaryColor&quot;:&quot;#102018&quot;,&quot;primaryTextColor&quot;:&quot;#86f5ac&quot;,&quot;primaryBorderColor&quot;:&quot;#86f5ac&quot;,&quot;secondaryColor&quot;:&quot;#1e1b10&quot;,&quot;tertiaryColor&quot;:&quot;#0d1a13&quot;,&quot;lineColor&quot;:&quot;#5ce0cf&quot;,&quot;textColor&quot;:&quot;#86f5ac&quot;,&quot;edgeLabelBackground&quot;:&quot;#0a130e&quot;,&quot;clusterBkg&quot;:&quot;#0d1a13&quot;,&quot;clusterBorder&quot;:&quot;#52cf82&quot;,&quot;titleColor&quot;:&quot;#86f5ac&quot;,&quot;actorBkg&quot;:&quot;#102018&quot;,&quot;actorBorder&quot;:&quot;#86f5ac&quot;,&quot;actorTextColor&quot;:&quot;#86f5ac&quot;,&quot;signalColor&quot;:&quot;#5ce0cf&quot;,&quot;signalTextColor&quot;:&quot;#86f5ac&quot;,&quot;noteBkgColor&quot;:&quot;#1e1b10&quot;,&quot;noteTextColor&quot;:&quot;#86f5ac&quot;,&quot;noteBorderColor&quot;:&quot;#f2b83e&quot;,&quot;activationBkgColor&quot;:&quot;#0d1a13&quot;,&quot;activationBorderColor&quot;:&quot;#f2b83e&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">複製</button></p>
     </section>
   </main>
   <footer>

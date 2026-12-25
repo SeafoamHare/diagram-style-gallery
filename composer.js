@@ -8,9 +8,11 @@
   const Flow = window.FlowLayout;
   const Share = window.ShareKit;
   const Draw = window.DrawKit;
+  const Edit = window.TextEdit;
   const { t, localize } = window.I18N;
   const STORAGE_CUSTOM = "dsg_custom_styles_v1";
   const STORAGE_MINE = "dsg_my_diagram_v1";
+  let savedMine = ""; // the diagram as this tab last read or wrote it; here, because the text is read while the page starts
   const STORAGE_MINE_KEPT = "dsg_my_diagram_kept_v1";
   const STORAGE_DRAFT = "dsg_draft_style_v1"; // the style being worked on, so closing the page loses nothing
   const STORAGE_STAR_ASKED = "dsg_star_asked_v1";
@@ -38,6 +40,12 @@
     { name: "泛黃海報", hex: "#efe5cf" },
     { name: "玄武黑模", hex: "#1b1d1f" },
     { name: "深夜靛藍", hex: "#0f1629" },
+    { name: "櫻花粉", hex: "#ffd9e8" },
+    { name: "檸檬奶", hex: "#fdf0b5" },
+    { name: "薄荷", hex: "#d5f0e2" },
+    { name: "晴空藍", hex: "#cfe4fb" },
+    { name: "群青藍", hex: "#0a2fa8" },
+    { name: "夜紫", hex: "#1a0b2e" },
   ];
 
   const LIGHT_MODES = [
@@ -136,6 +144,7 @@
     original: { ...BASE_RECIPE }, // that style untouched, to reset the main colour and to spot unchanged submissions
     mainColor: "", // the visitor's own colour, kept while they try other styles
     borrowed: false, // true while showing a shared link, which must not replace the visitor's draft
+    linkedText: false, // the text came with a link, written by someone else or by an assistant
     locks: { wall: false, light: false, glass: false, nodes: false, colors: false },
     openLayers: { wall: false, light: false, glass: false, nodes: false, colors: false },
     activeLayer: "",
@@ -154,21 +163,33 @@
   };
   // focus: the id of the box picked as the focal point, "" for none, undefined to let the parser decide.
   // dir: "LR" or "TD" once the visitor turned a diagram whose text names no direction.
+  // paper: the shape of the page it has to fill, one of Draw.PAPERS.
   function readKept(m) {
     return {
       source: m.source,
       title: String(m.title || ""),
       focus: typeof m.focus === "string" ? m.focus : undefined,
       dir: /^(?:LR|TD)$/.test(m.dir) ? m.dir : undefined,
+      paper: Object.hasOwn(Draw.PAPERS, m.paper) ? m.paper : undefined,
     };
   }
 
   function loadMine() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_MINE));
-      if (saved && typeof saved.source === "string") return { ...readKept(saved), own: true, plan: null, stats: null, error: null };
+      if (saved && typeof saved.source === "string") {
+        savedMine = JSON.stringify(readKept(saved));
+        return { ...readKept(saved), own: true, plan: null, stats: null, error: null };
+      }
     } catch {}
     return null;
+  }
+  // Written only when it changed here, so a second tab never puts older text back.
+  function storeMine(mine = cState.mine) {
+    const text = JSON.stringify(readKept(mine));
+    if (text === savedMine) return;
+    savedMine = text;
+    try { localStorage.setItem(STORAGE_MINE, text); } catch {}
   }
 
   function loadKept() {
@@ -184,7 +205,7 @@
     const { recipe, name, editingCustomId, baseId, original, mainColor } = cState;
     return JSON.stringify({ recipe, name, editingCustomId, baseId, original, mainColor });
   };
-  // Written only when it changed here, so a second tab never puts an older style back.
+  // The same goes for the style.
   function storeDraft() {
     const text = draftText();
     if (cState.borrowed || text === savedDraft) return;
@@ -194,9 +215,15 @@
 
   // The visitor changed something: from here on it is their own work and no longer the shared link.
   function claim() {
-    if (!cState.borrowed) return;
-    cState.borrowed = false;
-    if (Share.IS_SHARED.test(location.hash)) window.GalleryApp.syncUrl("replace");
+    const { mine } = cState;
+    if (cState.borrowed) {
+      cState.borrowed = false;
+      if (cState.diagram === "mine" && mine && !mine.own && !mine.sample) { // a shared picture in a new style must survive a reload
+        mine.own = true;
+        storeMine(mine);
+      }
+    }
+    if (document.body.dataset.view === "composer" && /^#(?:r|draw|template)\//.test(location.hash)) window.GalleryApp.syncUrl("replace");
   }
 
   function restoreDraft() {
@@ -221,16 +248,24 @@
     try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
   }
 
+  // The template on screen, as long as nothing in it was changed.
+  const templateOf = (m) => (m && !m.title && m.focus === undefined && !m.dir && !m.paper ? window.FLOW_SAMPLES.find((x) => [x.zh.text, x.en.text].includes(m.source)) : undefined);
+  const openTemplate = () => {
+    const found = cState.diagram === "mine" && !cState.borrowed && !(cState.mine && cState.mine.own) && templateOf(cState.mine);
+    return found ? found.id : "";
+  };
+
   // Shared diagrams, examples and pasted ones never overwrite what the visitor wrote; it stays a click away.
   function setAside() {
     const { mine, mineKept } = cState;
-    if (!mine || !mine.own || !mine.source.trim()) return;
+    if (!mine || !mine.own || !mine.source.trim() || templateOf(mine)) return;
     cState.mineKept = [...mineKept.filter((m) => m.source !== mine.source), readKept(mine)].slice(-10);
     store(STORAGE_MINE_KEPT, cState.mineKept);
   }
 
   function showBorrowed(input) {
     setAside();
+    cState.mine = null; // a text that cannot be drawn must not show the visitor's own picture instead
     setMine({ ...input, own: false });
   }
 
@@ -240,8 +275,7 @@
     if (!sample) return false;
     showBorrowed({ source: sample[window.I18N.lang].text });
     count(`template-${id}`);
-    cState.diagram = "mine";
-    claim();
+    Object.assign(cState, { diagram: "mine", borrowed: false, linkedText: false });
     renderComposer();
     return true;
   }
@@ -250,11 +284,14 @@
   const otherKept = () => cState.mineKept.filter((m) => m.source !== cState.mine.source);
   function restoreKept() {
     const { mine } = cState;
+    if (cState.borrowed) restoreDraft(); // the picture comes back in the style it had
+    Object.assign(cState, { borrowed: false, linkedText: false });
     const rest = otherKept();
     const next = rest.pop();
     cState.mineKept = mine.own && mine.source.trim() ? [readKept(mine), ...rest] : rest;
     store(STORAGE_MINE_KEPT, cState.mineKept);
     setMine({ ...next, own: true });
+    claim();
     renderComposer();
   }
 
@@ -262,12 +299,12 @@
   const uprightPhone = window.matchMedia("(max-width: 640px) and (orientation: portrait)");
 
   // `own` marks text the visitor wrote. Without any text, a sample shows what will happen.
-  function drawMine({ source, title = "", focus, dir, own = false }) {
+  function drawMine({ source, title = "", focus, dir, paper, own = false }) {
     const sample = !source.trim();
     const phone = uprightPhone.matches;
-    const res = Draw.planOf(sample ? PLACEHOLDER[window.I18N.lang] : source, { focus, dir, prefer: phone ? "TD" : "", page: phone ? 380 : undefined });
+    const res = Draw.planOf(sample ? PLACEHOLDER[window.I18N.lang] : source, { focus, dir, paper, prefer: phone ? "TD" : "", page: phone ? 380 : undefined });
     const prev = cState.mine;
-    cState.mine = { source, title, focus, dir, own, sample, plan: (prev && !prev.sample && prev.plan) || null, stats: null, error: null };
+    cState.mine = { source, title, focus, dir, paper, own, sample, plan: (prev && !prev.sample && prev.plan) || null, stats: null, error: null };
     if (!res.ok) { cState.mine.error = res.error; return; } // the last diagram that worked stays on screen
     cState.mine.stats = res.graph;
     cState.mine.plan = res.plan;
@@ -276,7 +313,7 @@
   // The visitor's own text is kept; shared diagrams and examples are not.
   function setMine(input) {
     drawMine(input);
-    if (cState.mine.own) store(STORAGE_MINE, readKept(cState.mine));
+    if (cState.mine.own) storeMine();
   }
 
   // Text the visitor typed or pasted just became a picture. Once per page load is enough to know.
@@ -304,9 +341,10 @@
     const lines = (s) => new Set(s.split("\n").map((l) => l.trim()).filter(Boolean));
     const [old, now] = [lines(cState.mine.source), lines(text)];
     const kept = [...now].filter((l) => old.has(l)).length * 2 > Math.max(old.size, now.size) ? cState.mine : {};
-    setMine({ title: kept.title, focus: kept.focus, dir: kept.dir, source: text, own: true });
+    setMine({ title: kept.title, focus: kept.focus, dir: kept.dir, paper: cState.mine.paper, source: text, own: true });
     countDrawn();
     cState.diagram = "mine";
+    cState.linkedText = false;
     claim();
     renderComposer();
   }
@@ -334,8 +372,7 @@
       };
       list.innerHTML = option("", t(kept.length ? "我的舊圖與範本…" : "從範本開始…"))
         + (kept.length ? `<optgroup label="${t("我的舊圖")}">${kept.map((m, i) => option(`kept:${i}`, nameOf(m))).reverse().join("")}${option("forget", t("（刪除全部舊圖）"))}</optgroup>` : "")
-        + `<optgroup label="${t("範本")}">${window.FLOW_SAMPLES.filter((x) => !x.kind).map(sample).join("")}</optgroup>`
-        + `<optgroup label="Mermaid">${window.FLOW_SAMPLES.filter((x) => x.kind).map(sample).join("")}</optgroup>`;
+        + window.FLOW_GROUPS.map(([group, zh, en]) => `<optgroup label="${window.I18N.lang === "en" ? en : zh}">${window.FLOW_SAMPLES.filter((x) => x.group === group).map(sample).join("")}</optgroup>`).join("");
     }
     list.value = "";
   }
@@ -344,6 +381,7 @@
     const kept = value.match(/^kept:(\d+)$/);
     if (kept) {
       const chosen = otherKept()[Number(kept[1])];
+      cState.linkedText = false;
       setAside();
       cState.mineKept = cState.mineKept.filter((m) => m.source !== chosen.source);
       store(STORAGE_MINE_KEPT, cState.mineKept);
@@ -361,17 +399,48 @@
     }
   }
 
+  function selectLine(line) {
+    const box = byId("mineSource");
+    const before = box.value.split("\n").slice(0, line - 1).join("\n").length;
+    const start = before + (line > 1 ? 1 : 0);
+    box.focus();
+    box.setSelectionRange(start, start + box.value.slice(start).split("\n")[0].length);
+    box.scrollTop = (line - 3) * parseFloat(getComputedStyle(box).lineHeight);
+  }
+
+  // A change made on the picture. From here on the diagram is the visitor's own.
+  function changePicture(patch) {
+    setMine({ ...cState.mine, ...patch, own: true });
+    countDrawn();
+    claim();
+    renderStage();
+    renderMinePanel(true);
+  }
+
+  // Points the words would have on the real page. Under 7 on paper or 12 on a slide nobody can read them.
+  function tooSmall() {
+    const { paper, plan, error } = cState.mine;
+    const width = { a4: 595, "a4-wide": 842, "16:9": 960 }[paper];
+    if (!width || error) return "";
+    const points = Math.round((Flow.FONT.title * width) / Math.max(plan.width, plan.height * plan.ratio, plan.page));
+    if (points >= (paper === "16:9" ? 12 : 7)) return "";
+    return t(paper === "16:9" ? "放到投影片上字只有 {0} 級，建議拆成兩張" : "印在 A4 上字只有 {0} 級，建議拆成兩張", points);
+  }
+
+  const isFromLink = () => cState.linkedText && cState.mine.error && cState.mine.error.code !== "empty";
   function renderMinePanel(resetText) {
     const panel = byId("minePanel");
     panel.hidden = cState.diagram !== "mine";
+    byId("minePaper").hidden = panel.hidden;
     byId("btnMineFlip").hidden = panel.hidden || cState.mine.sample || Boolean(cState.mine.stats && cState.mine.stats.kind === "sequence");
     if (panel.hidden) return;
     const m = cState.mine;
+    byId("minePaper").value = m.paper || "";
     byId("btnMineClear").hidden = !m.source.trim();
     byId("btnMineRestore").hidden = !otherKept().length;
     const ask = byId("btnMineAsk");
-    ask.hidden = !m.error || !["unsupported", "wish", "boxart"].includes(m.error.code);
-    ask.textContent = ask.hidden ? "" : t(m.error.code === "unsupported" ? "複製給 AI 畫" : "請 AI 整理成步驟");
+    ask.hidden = !m.error || !(isFromLink() || ["unsupported", "wish", "boxart", "compare"].includes(m.error.code));
+    ask.textContent = ask.hidden ? "" : t(isFromLink() ? "把錯誤複製給 AI" : m.error.code === "unsupported" ? "複製給 AI 畫" : "請 AI 整理成步驟");
     renderMineList();
     byId("mineSource").placeholder = `${t("貼上 Mermaid，或直接打步驟：")}\n\n${PLACEHOLDER[window.I18N.lang]}`;
     if (resetText) {
@@ -385,17 +454,23 @@
       if (m.error.code === "empty") { status.textContent = why; return; }
       status.innerHTML = '<button type="button" class="as-text"></button>';
       status.firstChild.textContent = t("第 {0} 行：{1}", m.error.line, why);
-      status.firstChild.onclick = () => {
-        const box = byId("mineSource");
-        const before = box.value.split("\n").slice(0, m.error.line - 1).join("\n").length;
-        const start = before + (m.error.line > 1 ? 1 : 0);
-        box.focus();
-        box.setSelectionRange(start, start + box.value.slice(start).split("\n")[0].length);
-        box.scrollTop = (m.error.line - 3) * parseFloat(getComputedStyle(box).lineHeight);
+      status.firstChild.onclick = () => selectLine(m.error.line);
+      return;
+    }
+    const [slip] = (!m.sample && m.stats.renamed) || [];
+    if (slip) { // one step under two names: say so, and mend it with one click
+      status.innerHTML = '<span></span> <button type="button" class="as-text"></button>';
+      status.firstChild.textContent = t("「{0}」前面沒有線連過來，是不是「{1}」？", slip.lost, slip.like);
+      status.lastChild.textContent = t("改成同一個");
+      status.lastChild.onclick = () => {
+        const mended = Edit.rename(m.source, slip.lost, slip.like);
+        if (mended) changePicture({ source: mended.source });
+        else selectLine(m.source.split("\n").findIndex((l) => l.includes(slip.lost)) + 1);
       };
       return;
     }
     status.textContent = m.sample ? t("現在是範例，貼上或打字就會換成你的。") : [
+      tooSmall(),
       t(m.stats.kind === "sequence" ? "{0} 個角色 · {1} 則訊息" : "{0} 個方塊 · {1} 條線", m.stats.nodes.length, m.stats.edges.length),
       m.stats.others ? t("文字裡還有 {0} 張圖，這裡只畫第一張", m.stats.others) : "",
       m.stats.skipped ? t("略過 {0} 行不像步驟的文字", m.stats.skipped) : "",
@@ -545,7 +620,7 @@
         if (!cState.locks.nodes) r.nodeHeroFill = pair.hero;
       }
       r.titleFont = pick(["sans", "sans", "serif", "mono"]);
-      r.headerBar = { fluted: "fluted", bronze: "bronze", clear: "clear" }[r.glassType] || (r.nodeStyle === "wood-core" ? "wood" : "rule");
+      r.headerBar = { fluted: "fluted", bronze: "bronze", clear: "clear" }[r.glassType] || (r.nodeStyle === "wood-core" ? "wood" : pick(["rule", "rule", "none", "shapes", "primaries", "seal"]));
     }
     cState.recipe = E.autoFixContrast(cState.recipe);
     syncEyebrow(before);
@@ -732,12 +807,28 @@
       if (localStorage.getItem(STORAGE_STAR_ASKED)) return;
       localStorage.setItem(STORAGE_STAR_ASKED, "1");
     } catch { return; } // it could not be remembered, so it would come back every time
+    // A style they changed themselves is one the gallery would like to have.
+    byId("starAskText").textContent = t(isChanged() ? "這套風格是你調出來的，要不要放進圖鑑？" : "覺得好用嗎？傳給也要畫流程圖的人。");
+    byId("btnAskSubmit").hidden = !isChanged();
+    byId("btnAskShare").hidden = isChanged();
     byId("starAsk").hidden = false;
   }
 
   // Phones hand the picture to the share sheet, where "save image" puts it in the photo album.
   const canSendPicture = () => window.GalleryApp && window.GalleryApp.isNarrow() && Boolean(navigator.canShare)
     && navigator.canShare({ files: [new File([""], "a.png", { type: "image/png" })] });
+  // Browsers inside other apps ignore downloads without a word, so there the picture is shown to be held and saved.
+  const insideAnApp = /FBAN|FBAV|Instagram|Barcelona|Threads|\bLine\/|MicroMessenger/.test(navigator.userAgent);
+  function holdPicture(blob, filename) {
+    const reader = new FileReader(); // these browsers can save a data: address, but not every one a blob:
+    reader.onload = () => {
+      byId("heldPicture").src = reader.result;
+      byId("heldPicture").alt = filename;
+      byId("pictureDialog").showModal();
+      pictureTaken("hold-image");
+    };
+    reader.readAsDataURL(blob);
+  }
   async function savePng() {
     if (blockedByError()) return;
     toast(t("正在產生圖片…"));
@@ -748,6 +839,7 @@
       if (canSendPicture()) {
         try { await navigator.share({ files }); pictureTaken("share-image"); return; } catch (err) { if (err.name === "AbortError") return; }
       }
+      if (insideAnApp) { holdPicture(blob, filename); return; }
       Share.saveBlob(filename, blob);
       toast(t("已下載 {0}", filename));
       pictureTaken("download-png");
@@ -790,9 +882,14 @@
   }
 
   /* ---- Submit to the gallery: a pre-filled GitHub issue ---- */
+  // Not a gallery style as it was.
+  function isChanged() {
+    return !cState.baseId || Boolean(cState.editingCustomId) || JSON.stringify(cState.recipe) !== JSON.stringify(cState.original);
+  }
+
   function openSubmitDialog() {
     // A gallery style as it was is not a submission.
-    if (cState.baseId && !cState.editingCustomId && JSON.stringify(cState.recipe) === JSON.stringify(cState.original)) {
+    if (!isChanged()) {
       toast(t("這套和圖鑑裡的一樣，先換個顏色或材質再投稿"));
       byId("advanced").open = true;
       return;
@@ -802,18 +899,25 @@
     byId("submitDialog").showModal();
   }
 
+  // The small caption over the sample diagrams still names the style this one started from.
+  const ownRecipe = (name) => ({ ...cState.recipe, eyebrowTag: name.toUpperCase() });
+
   function sendSubmission(e) {
     const name = byId("submitName").value.trim();
-    if (!name) {
+    const inspiration = byId("submitInspiration").value.trim();
+    if (!name || !inspiration) {
       e.preventDefault();
-      byId("submitError").textContent = t("請先取個名字");
-      byId("submitName").focus();
+      byId("submitError").textContent = t(name ? "寫一句靈感來源，會印在卡片上" : "請先取個名字");
+      byId(name ? "submitInspiration" : "submitName").focus();
       return;
     }
-    const base = window.GalleryApp.getStyle(cState.baseId);
-    const inspiration = byId("submitInspiration").value.trim() || (base && !base.isUserCustom ? t("改自 {0}", window.GalleryApp.styleName(base)) : name);
-    // The small caption over the sample diagrams still names the style this one started from.
-    window.open(Share.submissionUrl({ name, inspiration, recipe: { ...cState.recipe, eyebrowTag: name.toUpperCase() }, sample: window.FLOW_EVERYDAY[window.I18N.lang] }), "_blank", "noopener");
+    window.open(Share.submissionUrl({ name, inspiration, recipe: ownRecipe(name), sample: window.FLOW_EVERYDAY[window.I18N.lang] }), "_blank", "noopener");
+  }
+
+  // For those without a GitHub account: anyone who opens the link can draw with the style.
+  function copyOwnStyle() {
+    const name = byId("submitName").value.trim() || cState.name || t("自訂風格");
+    window.GalleryApp.copyText(Share.ownStyleUrl(name, ownRecipe(name), window.FLOW_EVERYDAY[window.I18N.lang]), t("風格連結"));
   }
 
   // For text that is not steps yet: any assistant can turn it into lines this page reads.
@@ -826,6 +930,14 @@
     const ask = window.I18N.lang === "en" ? en : zh;
     return `${ask}\n\n${sample ? t("（把你的內容貼在這裡）") : source.trim()}`;
   };
+  // An assistant wrote the link, so it is the one to mend it.
+  function linkErrorPrompt() {
+    const { source, error } = cState.mine;
+    const why = t(Draw.PARSE_ERRORS[error.code], error.detail);
+    return window.I18N.lang === "en"
+      ? `The diagram link you gave me cannot be drawn. Line ${error.line}: ${why}\n\nThe text in it was:\n\n${source.trim()}\n\nPlease correct it and give me a new link: ${Share.SITE}#draw/${cState.baseId || Draw.DEFAULT_STYLE}/<text>, with the text encoded as encodeURIComponent does.`
+      : `你給我的流程圖連結畫不出來。第 ${error.line} 行：${why}\n\n連結裡的文字是：\n\n${source.trim()}\n\n請修正後給我新的連結：${Share.SITE}#draw/${cState.baseId || Draw.DEFAULT_STYLE}/<文字>，文字要用 encodeURIComponent 編碼。`;
+  }
   const copyRewrite = () => window.GalleryApp.copyText(rewritePrompt(), t("給 AI 的說明"));
 
   const promptText = () => {
@@ -837,6 +949,7 @@
       style && window.GalleryApp.getStyle(style).profilePath ? window.GalleryApp.specUrl(style) : "",
       mine && !mine.sample && diagram === "mine" ? mine.source : "",
       style,
+      mine && mine.error && mine.error.code === "unsupported" ? mine.error.detail : "",
     );
   };
 
@@ -888,6 +1001,7 @@
         b.setAttribute("aria-label", b.dataset.node.length > 40 || !cState.mine.stats.steps ? b.textContent.trim().replace(/\s+/g, " ") : b.dataset.node);
       }
     }
+    if (editing) markBox();
 
     const wcag = E.evaluateRecipeContrast(r);
     byId("wcagBadge").hidden = wcag.ok;
@@ -959,6 +1073,7 @@
   }
 
   function renderComposer() {
+    closeBox();
     renderStage();
     renderMinePanel(true);
     renderPicker();
@@ -1226,6 +1341,147 @@
     el.scrollTop = scrollTop;
   }
 
+  /* ---- Changing a box on the picture ----
+     Every letter is applied to the text as it was when the box was opened, so nothing half-typed stays behind. */
+  let editing = null; // { id, start: { source, focus, own… }, startId }
+  const boxNode = (id) => cState.mine.stats && cState.mine.stats.nodes.find((n) => n.id === id);
+  const boxOnStage = (id) => [...byId("composerStage").querySelectorAll("[data-node]")].find((b) => b.dataset.node === id);
+
+  function openBox(id, { typing = false, selectAll = true } = {}) {
+    closeBox();
+    const node = boxNode(id);
+    if (!node) return;
+    const { mine } = cState;
+    editing = { id, startId: id, start: { ...readKept(mine), source: mine.sample ? PLACEHOLDER[window.I18N.lang] : mine.source, own: mine.own, sample: mine.sample } };
+    const name = (node.lines[0] || "").trim();
+    const field = byId("boxName");
+    field.value = name;
+    field.hidden = !name; // the start and end dots of a state diagram
+    byId("boxEdit").hidden = false;
+    byId("btnBoxNext").hidden = Boolean(cState.mine.stats.kind);
+    renderBoxEditor();
+    placeBoxEditor();
+    if (typing && name) {
+      field.focus({ preventScroll: true });
+      if (selectAll) field.select();
+    } else if (typing) byId("btnBoxFocus").focus({ preventScroll: true });
+  }
+
+  function closeBox() {
+    if (!editing) return;
+    editing = null;
+    byId("boxEdit").hidden = true;
+    byId("boxNote").textContent = "";
+    markBox();
+  }
+
+  function markBox() {
+    for (const b of byId("composerStage").querySelectorAll("[data-node]")) b.classList.toggle("is-edited", Boolean(editing) && b.dataset.node === editing.id);
+  }
+
+  function renderBoxEditor() {
+    const node = boxNode(editing.id);
+    if (!node) { closeBox(); return; }
+    const on = node.role === "core";
+    byId("btnBoxFocus").setAttribute("aria-pressed", on);
+    byId("btnBoxFocus").classList.toggle("active", on);
+    markBox();
+  }
+
+  // Under the box, or above it where the window ends; never outside the picture's width.
+  function placeBoxEditor() {
+    const pop = byId("boxEdit");
+    const box = boxOnStage(editing.id);
+    if (!box) return;
+    const [at, stage, frame] = [box, byId("composerStage"), pop.offsetParent || document.body].map((el) => el.getBoundingClientRect());
+    const below = at.bottom + 10 + pop.offsetHeight < window.innerHeight || at.top < pop.offsetHeight + 20;
+    const left = Math.min(Math.max(at.left + at.width / 2 - pop.offsetWidth / 2, stage.left + 6), stage.right - pop.offsetWidth - 6);
+    pop.style.left = `${left - frame.left}px`;
+    pop.style.top = `${(below ? at.bottom + 10 : at.top - 10 - pop.offsetHeight) - frame.top}px`;
+  }
+
+  function renameBox() {
+    const wanted = byId("boxName").value.trim();
+    const { start, startId } = editing;
+    const note = byId("boxNote");
+    note.textContent = "";
+    if (!wanted) return;
+    const res = Edit.rename(start.source, startId, wanted);
+    if (!res) {
+      note.innerHTML = '<span></span> <button type="button" class="as-text"></button>';
+      note.firstChild.textContent = t("這個字要在文字裡改。");
+      note.lastChild.textContent = t("帶我去");
+      note.lastChild.onclick = () => {
+        const line = start.source.split("\n").findIndex((l) => l.includes(startId)) + 1;
+        closeBox();
+        selectLine(Math.max(1, line));
+      };
+      return;
+    }
+    if (res.source === cState.mine.source && res.id === editing.id) return;
+    editing.id = res.id;
+    changePicture({ source: res.source, focus: start.focus === startId ? res.id : start.focus });
+    if (editing) renderBoxEditor();
+  }
+
+  function bindBoxEditor(focusBox) {
+    let wait = null;
+    const settle = () => { clearTimeout(wait); if (editing) renameBox(); };
+    const field = byId("boxName");
+    field.addEventListener("input", () => { clearTimeout(wait); wait = setTimeout(() => { if (editing) renameBox(); }, 140); });
+    const finish = () => {
+      settle();
+      if (!editing) return;
+      if (byId("boxNote").textContent) return; // it could not be done: the note says where to do it
+      const { id } = editing;
+      closeBox();
+      focusBox(id);
+    };
+    byId("boxEdit").addEventListener("submit", (e) => { e.preventDefault(); finish(); });
+    byId("boxEdit").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && e.isComposing) return; // choosing a character, not finishing
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      e.stopPropagation();
+      clearTimeout(wait);
+      const { start, startId } = editing;
+      if (cState.mine.source !== start.source && !(start.sample && !cState.mine.own)) {
+        setMine(start.sample ? { source: "" } : { ...cState.mine, ...start });
+        if (start.own || start.sample) storeMine();
+        renderStage();
+        renderMinePanel(true);
+      }
+      closeBox();
+      focusBox(startId);
+    });
+    byId("btnBoxFocus").onclick = () => {
+      settle();
+      if (!editing) return;
+      const { id } = editing;
+      const node = boxNode(id);
+      const focus = node && node.role === "core" ? "" : id;
+      Object.assign(editing.start, { focus: focus === id ? editing.startId : focus });
+      changePicture({ source: cState.mine.sample ? editing.start.source : cState.mine.source, focus });
+      if (editing) renderBoxEditor();
+    };
+    byId("btnBoxNext").onclick = () => {
+      settle();
+      if (!editing) return;
+      const source = cState.mine.sample ? editing.start.source : cState.mine.source;
+      const res = Edit.addAfter(source, editing.id, t("新步驟"));
+      if (!res) { byId("boxNote").textContent = t("這張圖要在文字裡加步驟。"); return; }
+      closeBox();
+      changePicture({ source: res.source });
+      openBox(res.id, { typing: true });
+    };
+    document.addEventListener("pointerdown", (e) => {
+      if (!editing || e.target.closest("#boxEdit")) return;
+      settle();
+      closeBox();
+    });
+    window.addEventListener("resize", () => { if (editing && !window.matchMedia("(pointer: coarse)").matches) placeBoxEditor(); }); // a phone's keyboard resizes the window too
+  }
+
   /* ---- Bind All Composer Events ---- */
   function initComposer() {
     if (!restoreDraft()) {
@@ -1298,7 +1554,7 @@
         byId("mineTitle").value = "";
       }
       Object.assign(cState.mine, { source, title: byId("mineTitle").value.trim(), own: true });
-      store(STORAGE_MINE, readKept(cState.mine)); // kept even if the page closes right now
+      storeMine(); // kept even if the page closes right now
       claim();
       clearTimeout(typing);
       typing = setTimeout(readMine, 160);
@@ -1318,7 +1574,8 @@
       toast(t("已換成新貼的圖，舊的可以按「換回」"));
     });
     byId("btnMineAsk").onclick = () => {
-      if (cState.mine.error && cState.mine.error.code !== "unsupported") copyRewrite();
+      if (isFromLink()) window.GalleryApp.copyText(linkErrorPrompt(), t("給 AI 的說明"));
+      else if (cState.mine.error && cState.mine.error.code !== "unsupported") copyRewrite();
       else window.GalleryApp.copyText(promptText(), t("給 AI 的說明"));
     };
     byId("btnMineRewrite").onclick = copyRewrite;
@@ -1326,12 +1583,15 @@
       const { mine } = cState;
       const flip = { LR: "TD", RL: "TD", TD: "LR", TB: "LR", BT: "LR" };
       if (!mine.stats) return;
-      if (mine.stats.auto) mine.dir = flip[mine.stats.direction];
-      else mine.source = mine.source.replace(/^(\s*(?:flowchart|graph))\b(?:([ \t]+)(LR|RL|TD|TB|BT)\b)?/m, (m, head, gap, dir) => `${head} ${flip[dir] || "LR"}`);
-      claim();
-      setMine(mine);
-      renderStage();
-      renderMinePanel(true);
+      changePicture(mine.stats.auto ? { dir: flip[mine.stats.direction] }
+        : { source: mine.source.replace(/^(\s*(?:flowchart|graph))\b(?:([ \t]+)(LR|RL|TD|TB|BT)\b)?/m, (m, head, gap, dir) => `${head} ${flip[dir] || "LR"}`) });
+    };
+    byId("minePaper").onchange = (e) => {
+      const { mine } = cState;
+      const paper = e.target.value || undefined;
+      count(`paper-${paper || "auto"}`);
+      if (mine.sample) { drawMine({ ...mine, paper }); renderStage(); } // the page shape is kept for the text to come
+      else changePicture({ paper });
     };
     byId("mineSample").onchange = (e) => {
       chooseFromList(e.target.value);
@@ -1366,18 +1626,32 @@
       if (blockedByError()) return;
       if (cState.diagram === "mine" && cState.mine.source.length > Share.MAX_SOURCE) toast(t("圖太大，連結放不下，請改傳圖片"));
       else {
-        window.GalleryApp.shareLink(shareUrl(), cState.name || t("自訂風格"));
+        const { stats } = cState.mine;
+        const title = cState.diagram === "mine" && (mineTitle() || (stats && stats.nodes[0].lines[0]));
+        window.GalleryApp.shareLink(shareUrl(), title || cState.name || t("自訂風格"));
         count("share-link");
       }
     };
     byId("btnCompSubmit").onclick = openSubmitDialog;
     byId("btnSubmitCancel").onclick = () => byId("submitDialog").close();
+    byId("btnSubmitLink").onclick = copyOwnStyle;
+    byId("btnAskSubmit").onclick = openSubmitDialog;
+    byId("btnAskShare").onclick = () => window.GalleryApp.shareLink(Share.siteBase(), document.title);
     byId("submitDialog").addEventListener("close", () => document.querySelector("#moreMenu > summary").focus({ preventScroll: true }));
     byId("submitForm").addEventListener("submit", (e) => { if (e.submitter && e.submitter.value === "send") sendSubmission(e); });
     byId("btnCompCopyPrompt").onclick = () => window.GalleryApp.copyText(promptText(), t("給 AI 的說明"));
+    byId("btnCompTheme").onclick = () => {
+      const { mine } = cState;
+      const own = cState.diagram === "mine" && mine.stats && !mine.stats.steps ? mine.source.trim() : "";
+      const theme = Draw.mermaidTheme(cState.recipe);
+      // The line belongs after the front matter, which has to come first.
+      const text = !own ? theme : own.startsWith("---") ? own.replace(/^(---\n[\s\S]*?\n---\n)/, (front) => `${front}${theme}\n`) : `${theme}\n${own}`;
+      window.GalleryApp.copyText(text, t("Mermaid 主題，貼在圖的第一行"));
+      count("copy-theme");
+    };
     byId("btnCompPng").onclick = savePng;
     byId("btnCompCopyImage").onclick = copyImage;
-    byId("btnCompCopyImage").hidden = !(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write);
+    byId("btnCompCopyImage").hidden = !(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) || canSendPicture(); // the share sheet covers it
     byId("starAskLink").onclick = () => { byId("starAsk").hidden = true; };
     byId("btnStarAskClose").onclick = () => {
       byId("starAsk").hidden = true;
@@ -1425,17 +1699,14 @@
       e.preventDefault();
     });
 
-    // Click a box of your own diagram to make it the focal point, or the current one to clear it.
+    bindBoxEditor(focusBox);
+
+    // Click a box of your own diagram to change it.
     // With the advanced settings open, a click elsewhere jumps to that material.
     byId("composerStage").addEventListener("click", (e) => {
       const box = e.target.closest("[data-node]");
       if (box && cState.diagram === "mine" && !cState.mine.error) {
-        const id = box.dataset.node;
-        const isFocus = cState.mine.stats.nodes.some((n) => n.id === id && n.role === "core");
-        claim();
-        setMine({ ...cState.mine, focus: isFocus ? "" : id });
-        renderStage();
-        if (e.detail === 0) focusBox(id); // came from the keyboard
+        openBox(box.dataset.node, { typing: e.detail === 0 || !window.matchMedia("(pointer: coarse)").matches }); // detail 0: from the keyboard
         return;
       }
       if (!byId("advanced").open) return;
@@ -1568,7 +1839,10 @@
 
   // Opens a decoded share link: recipe, name, diagram and optionally the sender's own diagram.
   function openShared({ name, diagram, recipe, mine, baseId }) {
-    if (mine) showBorrowed(mine);
+    if (mine) {
+      showBorrowed(mine);
+      cState.linkedText = true;
+    }
     cState.diagram = diagram;
     loadRecipe(recipe, { name, keepColor: false, borrowed: true, baseId });
   }
@@ -1612,6 +1886,9 @@
     render: renderComposer,
     diagram: () => cState.diagram,
     isBorrowed: () => cState.borrowed,
+    openTemplate,
+    // On narrow screens the picture comes before the text for someone who followed a link to it.
+    pictureFirst: (on) => byId("maker").classList.toggle("picture-first", on),
     setDiagram: (d) => { cState.diagram = d; renderComposer(); },
   };
 })();

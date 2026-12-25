@@ -1,16 +1,17 @@
 # Diagram Style Gallery
 
-> Turns Mermaid (flowchart, sequence and state diagrams) or plain steps into good-looking SVG and PNG in 33 visual styles. In the browser or from the command line. Free, no sign-up. Each style also has a full spec in Markdown.
+> Turns Mermaid (flowchart, sequence and state diagrams) or plain steps into good-looking SVG and PNG in 43 visual styles. In the browser or from the command line. Free, no sign-up. Each style also has a full spec in Markdown.
 
 ## Write the diagram
 
-Write Mermaid: `flowchart`, `sequenceDiagram` or `stateDiagram-v2`. Class, ER, Gantt and other kinds are not supported.
+Write Mermaid: `flowchart`, `sequenceDiagram` or `stateDiagram-v2`. Class, ER, Gantt and other kinds are not supported. Rewrite them as a flowchart: one box per table or class, such as `[(ORDER<br/>id, status)]`, and "1 to many" on the line.
 
 - Put a title in front matter: `---`, `title: Order system`, `---` before the first line. It is drawn into the picture.
 - Mark the one box that matters most with `:::core`. `:::user`, `:::external`, `:::db`, `:::optional` and `:::sandbox` give boxes the look of their role.
 - A second line in a box (`[Order service<br/>order-svc]`) becomes its subtitle.
 - Leave out `style`, `classDef` and colours: the style decides the look.
-- Up to 80 boxes and 160 links. About 12 boxes read best.
+- Up to 80 boxes and 160 links. About 12 boxes read best. For a longer process, make two pictures, or group the steps with `subgraph` and give the picture a page shape (below).
+- Keep a box under about 8 words, or 12 Chinese characters.
 
 ## Draw it with a command (Node 20 or later, nothing to install)
 
@@ -20,6 +21,8 @@ Write Mermaid: `flowchart`, `sequenceDiagram` or `stateDiagram-v2`. Class, ER, G
 - "edit" is a link where your user can change the diagram and download a PNG. It contains the diagram's text.
 - `--dark <style id>` also writes diagram-dark.svg and prints a `<picture>` element for a README.
 - `--color 00857c` uses the user's main colour.
+- `--page 16:9` fills a page of that shape and folds long diagrams into columns: 16:9, a4, a4-wide, 1:1, 9:16.
+- For a README, `README.md --write` puts the pictures in place and folds the Mermaid away under them.
 - `README.md` instead of a .mmd file draws every Mermaid block in it. A folder draws every .mmd in it. `-` reads standard input.
 
 ## Or give your user a link
@@ -30,7 +33,9 @@ Write Mermaid: `flowchart`, `sequenceDiagram` or `stateDiagram-v2`. Class, ER, G
 
     https://seafoamhare.github.io/diagram-style-gallery/#draw/blueprint/flowchart%20TD%0A%20%20start%28%5BOrder%20arrives%5D%29%20--%3E%20stock%7BIn%20stock%3F%7D%0A%20%20stock%20--%3E%7Cyes%7C%20ship%5BPack%20and%20ship%5D%3A%3A%3Acore%0A%20%20stock%20--%3E%7Cno%7C%20wait%5BTell%20the%20customer%5D
 
-Inside a Markdown link, encode parentheses too: %28 and %29.
+Inside a Markdown link, encode parentheses too: %28 and %29. Leave a space after the link. Chinese and other letters may stay as they are; %, # and line breaks may not.
+
+Add a page shape after the style for slides and paper: `#draw/blueprint@16:9/<text>`, `#draw/blueprint@a4/<text>`.
 
 Text after # stays in the browser and is not sent to the server.
 
@@ -38,19 +43,56 @@ Text after # stays in the browser and is not sent to the server.
 
 Only when the diagram needs a layout of its own, read the style's spec at https://seafoamhare.github.io/diagram-style-gallery/profiles/<style id>.en.md. It has colours, sizes, type, line weights, paste-ready SVG <defs> and reference excerpts.
 
+## Pick by mood
+
+- 可愛 活潑 年輕 有趣 cute playful fun kawaii: `macaron`, `memphis`, `sketchy`, `risograph`, `matcha`, `bauhaus`
+- 商務 專業 正式 公司 企業 business professional corporate formal: `blueprint`, `graphite`, `braun`, `swiss`, `default`, `mono-print`, `concrete-frosted`, `klein-blue`
+- 簡單 乾淨 簡潔 minimal simple clean plain: `blueprint`, `default`, `mono-print`, `braun`, `swiss`, `graphite`, `concrete`, `concrete-frosted`, `klein-blue`
+- 日式 日本 和風 日系 無印 japanese japan zen muji: `ukiyoe`, `concrete-wood`, `matcha`, `concrete-frosted`, `concrete-cedar`
+- 霓虹 科技 科幻 駭客 賽博龐克 neon tech cyberpunk sci-fi hacker futuristic: `synthwave`, `crt`, `terminal`, `indigo-amber`, `blueprint-dark`, `concrete-shadow`
+- 粉彩 柔和 溫柔 溫暖 pastel soft gentle cozy: `macaron`, `matcha`, `risograph`, `ukiyoe`, `default`, `concrete-wood`, `concrete-bronze`
+- 復古 懷舊 經典 vintage retro classic nostalgic: `seventies`, `memphis`, `deco-gold`, `crt`, `apollo`, `risograph`, `constructivism`, `ukiyoe`, `bauhaus`, `mondrian`
+- 手寫 塗鴉 草稿 白板 doodle handdrawn hand-drawn sketch whiteboard draft: `sketchy`, `full-dotted`, `homework-grid`
+- 彩色 鮮豔 繽紛 大膽 colorful colourful vivid bright bold: `memphis`, `seventies`, `riso-pink-green`, `macaron`, `klein-blue`, `swiss-red-poster`, `synthwave`, `mondrian`, `bauhaus`, `constructivism`, `risograph`
+- 灰階 單色 grayscale greyscale monochrome black and white: `mono-print`, `mono-print-dark`, `concrete`
+- 高級 質感 奢華 建築 elegant luxury premium architecture: `deco-gold`, `porcelain`, `concrete-atelier`, `concrete-shadow`, `concrete-fluted`, `concrete-bronze`, `concrete-clear`, `indigo-amber`, `graphite-dark`
+- 粉紅 粉色 pink: `memphis`, `riso-pink-green`, `macaron`, `synthwave`
+- 紅色 紅 red: `swiss-red-poster`, `constructivism`, `mondrian`, `memphis`
+- 藍色 藍 blue: `klein-blue`, `porcelain`, `blueprint`, `blueprint-dark`, `indigo-amber`
+- 綠色 綠 green: `matcha`, `homework-grid`, `riso-pink-green`, `crt`
+- 黃色 橘色 橙色 yellow orange: `seventies`, `mondrian`, `indigo-amber`
+- 紫色 紫 purple violet: `synthwave`, `macaron`
+- 金色 黑金 gold golden: `deco-gold`, `indigo-amber`
+- 中國風 中式 東方 古風 chinese east asian china: `porcelain`, `ukiyoe`
+- 台灣 台式 小學 taiwan taiwanese: `homework-grid`, `concrete-fluted`
+- 七〇年代 70年代 70s 1970s seventies: `seventies`
+- 八〇年代 80年代 80s 1980s eighties: `memphis`, `synthwave`, `crt`
+- 裝飾藝術 婚禮 典禮 art deco wedding gatsby: `deco-gold`, `porcelain`
+- 聖誕 過年 新年 節慶 christmas new year festive holiday: `swiss-red-poster`, `deco-gold`
+
+## Pick by where it goes
+
+- Slides: `matcha`, `swiss`, `bauhaus`, `braun`, `graphite`, `indigo-amber`, `default-dark`, `blueprint-dark`, `mondrian`, `concrete-atelier`, `concrete-bronze`, `full-dotted`, `klein-blue`, `porcelain`, `synthwave`, `deco-gold`
+- Reports & papers: `default`, `mono-print`, `blueprint`, `swiss`, `braun`, `graphite`, `concrete`, `concrete-clear`, `concrete-frosted`
+- Handbooks & notices: `matcha`, `blueprint`, `default`, `bauhaus`, `braun`, `swiss`, `sketchy`, `ukiyoe`, `concrete-wood`, `apollo`, `porcelain`, `homework-grid`
+- Technical docs: `blueprint`, `blueprint-dark`, `graphite`, `graphite-dark`, `terminal`, `default`, `mono-print`, `mono-print-dark`, `apollo`, `crt`
+- Teaching: `homework-grid`, `macaron`, `riso-pink-green`, `sketchy`, `bauhaus`, `risograph`, `matcha`, `mondrian`, `blueprint`, `full-dotted`
+- Posts & posters: `memphis`, `swiss-red-poster`, `riso-pink-green`, `macaron`, `klein-blue`, `seventies`, `synthwave`, `deco-gold`, `mondrian`, `constructivism`, `bauhaus`, `risograph`, `ukiyoe`, `crt`, `indigo-amber`, `sketchy`, `concrete-shadow`
+- Printing: `mono-print`, `default`, `blueprint`, `apollo`, `braun`, `swiss`, `sketchy`, `concrete`, `riso-pink-green`
+
 ## Styles
 
-- [Fluted Glass & Gallery Frames](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete-fluted.en.md): id `concrete-fluted`, light. Form-tie concrete wall with 7px vertical fluted glass and matte-black rails. Every box hangs off the wall like a gallery piece; the core node gets a double-line mat. Best for: Architecture design docs, design-system showcases, polished technical decks.
-- [Bronze Tea Glass & Oak Furniture](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete-bronze.en.md): id `concrete-bronze`, light. Plain concrete with warm smoked-tea glass partitions. Nodes are warm plaster on a 1.8px solid-oak edge: calm, warm and clearly layered. Best for: Product architecture proposals, comfortable long reads, portfolios.
-- [Acid-Etched Frosted Glass & Matte Objects](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete-frosted.en.md): id `concrete-frosted`, light. Milky etched glass softens the concrete behind it, with matte white and pale grey objects and a low-saturation brick focal colour. Best for: Clean modern technical docs, minimal product explainers, white papers.
-- [Ultra-Clear Low-Iron Glass & Black Steel](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete-clear.en.md): id `concrete-clear`, light. Low-iron clear glass lets the tie-hole concrete show through, pinned at four corners with stainless fixings, plus cool stone and hairline black steel. Best for: Engineering blueprints, cloud security architecture, minimal tech showcases.
-- [Concrete Atelier · Light, Glass & Timber](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete-atelier.en.md): id `concrete-atelier`, light. Tie-hole concrete, slanted morning light, frosted zones and a hinoki-grain core in one piece. The richest sense of space in the set. Best for: Flagship system overviews, keynote visuals, brand engineering stories.
-- [Nocturnal Concrete · Gallery Skylight](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete-shadow.en.md): id `concrete-shadow`, dark. Dark basalt concrete lit by one slanted beam of warm gallery light, with smoked glass, a back-lit amber-wood core and moonlit teal for remote links. Best for: Dark-mode docs, dim-room presentations, developer dashboards.
-- [Concrete · Skylight & Hard Shadow](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete-light.en.md): id `concrete-light`, light. Two 35° beams of warm morning light cut across plain concrete, boxes drop crisp 4×5px sun shadows, and the header carries a slit of light. Best for: System diagrams that need depth and structure.
-- [Concrete · Low-Iron Frosted Curtain](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete-glass.en.md): id `concrete-glass`, light. Cool silver concrete with icy low-iron frosted partitions, 45° reflections and a soft glass relief shadow. Clear and calm. Best for: Cloud architecture, security boundaries, modern SaaS diagrams.
-- [Concrete · Hinoki Timber & Louvers](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete-wood.en.md): id `concrete-wood`, light. Fine hinoki louvres line both sides and the header; the core decision node warms things up with pale straight grain and a dark cedar edge. Best for: Human-centred projects, Japanese-style decks, friendly guided tours.
-- [Board-Formed Cedar Concrete & Black Steel](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete-cedar.en.md): id `concrete-cedar`, light. The grain of rough-sawn cedar boards printed straight into the concrete, framed by matte-black steel with dark walnut trim. Best for: Low-level architecture and infrastructure where craft and weight matter.
-- [Pure Exposed Concrete · Baseline](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete.en.md): id `concrete`, light. The plainest tie-hole concrete baseline: square corners, no ornament, and weathering-steel rust to pick out the core path. Best for: Very restrained technical docs; the reference for the concrete series.
+- [Fluted Glass & Gallery Frames](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete-fluted.en.md): id `concrete-fluted`, light. A concrete wall with fine matte-black frames, and a picture mat around the key box, as if hung in a gallery. Groups of steps sit on ribbed, fluted glass. Best for: Architecture design docs, design-system showcases, polished technical decks.
+- [Bronze Tea Glass & Oak Furniture](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete-bronze.en.md): id `concrete-bronze`, light. A concrete wall with warm white boxes, each on a strip of oak. Calm and warm. Groups of steps sit on smoked tea glass. Best for: Product architecture proposals, comfortable long reads, portfolios.
+- [Acid-Etched Frosted Glass & Matte Objects](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete-frosted.en.md): id `concrete-frosted`, light. A concrete wall and matte white boxes, with a muted brick red for the key box only. Groups of steps sit on milky etched glass. Best for: Clean modern technical docs, minimal product explainers, white papers.
+- [Ultra-Clear Low-Iron Glass & Black Steel](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete-clear.en.md): id `concrete-clear`, light. Cool white boxes with hairline black frames. Groups of steps sit on clear glass, pinned at the four corners with stainless fixings. Best for: Engineering blueprints, cloud security architecture, minimal tech showcases.
+- [Concrete Atelier · Light, Glass & Timber](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete-atelier.en.md): id `concrete-atelier`, light. A concrete wall, slanted morning light and a key box with hinoki grain. Groups of steps sit on frosted glass. The richest sense of space in the set. Best for: Flagship system overviews, keynote visuals, brand engineering stories.
+- [Nocturnal Concrete · Gallery Skylight](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete-shadow.en.md): id `concrete-shadow`, dark. Dark concrete lit by one slanted beam of warm light, with a key box like back-lit amber wood. Groups of steps sit on smoked glass. Best for: Dark-mode docs, dim-room presentations, developer dashboards.
+- [Concrete · Skylight & Hard Shadow](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete-light.en.md): id `concrete-light`, light. Two beams of warm morning light cut across a concrete wall, boxes drop crisp shadows, and a slit of light runs through the header. Best for: System diagrams that need depth and structure.
+- [Concrete · Low-Iron Frosted Curtain](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete-glass.en.md): id `concrete-glass`, light. A cool silver wall with icy teal for the key box. Clear and calm. Groups of steps sit on icy glass with slanted reflections. Best for: Cloud architecture, security boundaries, modern SaaS diagrams.
+- [Concrete · Hinoki Timber & Louvers](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete-wood.en.md): id `concrete-wood`, light. A row of hinoki louvres along the top, a wooden edge on every box, and pale straight grain on the key box. Best for: Human-centred projects, Japanese-style decks, friendly guided tours.
+- [Board-Formed Cedar Concrete & Black Steel](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete-cedar.en.md): id `concrete-cedar`, light. Concrete that still shows the cedar boards it was cast in, with matte-black steel and dark walnut edges. Best for: Low-level architecture and infrastructure where craft and weight matter.
+- [Pure Exposed Concrete · Baseline](https://seafoamhare.github.io/diagram-style-gallery/profiles/concrete.en.md): id `concrete`, light. The plainest concrete wall: square corners, no ornament, and rust red for the key box. Best for: Very restrained technical docs; the reference for the concrete series.
 - [Blueprint · Light Preset](https://seafoamhare.github.io/diagram-style-gallery/profiles/blueprint.en.md): id `blueprint`, light. Pale blue paper and steady navy lines. Highly legible, zero distraction, and the best everyday choice for design docs and READMEs. Best for: System design docs, RFCs, engineering blogs, team collaboration.
 - [Blueprint · Dark Preset](https://seafoamhare.github.io/diagram-style-gallery/profiles/blueprint-dark.en.md): id `blueprint-dark`, dark. Deep navy canvas with bright sky-blue core lines. Easy on the eyes for long sessions, dark-theme docs and slides. Best for: Dark-mode docs, evening presentations, monitoring runbooks.
 - [Default Editorial · Light Preset](https://seafoamhare.github.io/diagram-style-gallery/profiles/default.en.md): id `default`, light. Pale grey paper with an elegant serif title and a touch of brick orange: the calm of a well-made journal. Best for: Long technical articles, white papers, architecture retrospectives.
@@ -62,24 +104,38 @@ Only when the diagram needs a layout of its own, read the style's spec at https:
 - [De Stijl · Neo-Plasticism](https://seafoamhare.github.io/diagram-style-gallery/profiles/mondrian.en.md): id `mondrian`, light. A 2px heavy black orthogonal grid locks in solid red, yellow and blue blocks, with a three-primary bar in the header. Maximum impact. Best for: Creative talks, highly recognisable architecture posters.
 - [Soviet Constructivism · 1925](https://seafoamhare.github.io/diagram-style-gallery/profiles/constructivism.en.md): id `constructivism`, light. A heavy black banner with a red edge, red and black triangles cutting the corners, and solid red and black blocks with reversed text. Best for: Technical manifestos, launch covers, diagrams people remember.
 - [Bauhaus Dessau · 1923](https://seafoamhare.github.io/diagram-style-gallery/profiles/bauhaus.en.md): id `bauhaus`, light. Warm paper with the red-circle, blue-square, yellow-triangle mark, and a 5px red, blue or yellow module bar on each box. Calmer than Mondrian. Best for: Modern design systems, teaching diagrams, design-engineering teams.
-- [Ukiyo-e · Washi Woodblock Print](https://seafoamhare.github.io/diagram-style-gallery/profiles/ukiyoe.en.md): id `ukiyoe`, light. Fine washi fibres, double indigo outlines and a Ming-style serif title, signed with a vermilion rabbit seal in the top-right corner. Best for: East-Asian aesthetics decks, article illustrations, brand storytelling.
+- [Ukiyo-e · Washi Woodblock Print](https://seafoamhare.github.io/diagram-style-gallery/profiles/ukiyoe.en.md): id `ukiyoe`, light. Washi-paper texture, a double indigo frame and a serif title, signed in the top-right corner with a vermilion seal that carries the title's first letter. Best for: East-Asian aesthetics decks, article illustrations, brand storytelling.
 - [Risograph · 2-Ink Cobalt & Coral](https://seafoamhare.github.io/diagram-style-gallery/profiles/risograph.en.md): id `risograph`, light. Dotted recycled paper printed with only cobalt and coral. Every node carries a 4px misregistered red plate. Best for: Creative side projects, tech newsletters, lively architecture diagrams.
-- [Apollo Flight Manual Schematic](https://seafoamhare.github.io/diagram-style-gallery/profiles/apollo.en.md): id `apollo`, light. A full A–D / 1–3 coordinate frame, a 40px drafting grid and a proper title block (TITLE / DWG NO / REV) along the bottom. Best for: Hardcore engineering, specifications, hardware, embedded and systems work.
-- [Braun · Dieter Rams Functionalism](https://seafoamhare.github.io/diagram-style-gallery/profiles/braun.en.md): id `braun`, light. A matte aluminium body, precise dial ticks along the top, and the signature orange-red, green and black buttons in the corner. Best for: Software architecture where functional clarity and precision matter most.
+- [Apollo Flight Manual Schematic](https://seafoamhare.github.io/diagram-style-gallery/profiles/apollo.en.md): id `apollo`, light. An A–D / 1–3 coordinate frame, a drafting grid and a title block (TITLE / SHEET / SCALE) along the bottom, like a page torn from a spacecraft manual. Best for: Hardcore engineering, specifications, hardware, embedded and systems work.
+- [Braun · Dieter Rams Functionalism](https://seafoamhare.github.io/diagram-style-gallery/profiles/braun.en.md): id `braun`, light. A matte aluminium ground, rounded boxes, and Braun's orange-red, green and black buttons in the top-right corner. Best for: Software architecture where functional clarity and precision matter most.
 - [Swiss International · Transit System](https://seafoamhare.github.io/diagram-style-gallery/profiles/swiss.en.md): id `swiss`, light. A heavy 5px top bar, bold track lines, and reversed black and red station pills. Fast to scan and strictly ordered. Best for: Multi-node data flows, microservice topologies, operations overviews.
 - [Oscilloscope · P31 Phosphor Glass](https://seafoamhare.github.io/diagram-style-gallery/profiles/crt.en.md): id `crt`, dark. A rounded screen bezel, a 48px graticule and fine scan lines, all in monospace, with bright phosphor green and amber triggers. Best for: Security, monitoring, low-level systems, retro developer talks.
 - [Matcha Green & Warm Cream Paper](https://seafoamhare.github.io/diagram-style-gallery/profiles/matcha.en.md): id `matcha`, light. Soft cream paper with deep matcha and pine-green connectors: a warm, natural style that stays easy to read. Best for: Knowledge bases, personal notes, relaxed technical reads.
 - [Midnight Indigo & Warm Amber Gold](https://seafoamhare.github.io/diagram-style-gallery/profiles/indigo-amber.en.md): id `indigo-amber`, dark. Deep midnight indigo with an amber-gold core path and clear-sky blue remote links. Elegant and technical. Best for: AI product sites, keynotes, dark technical docs.
-- [Interactive Click-to-Inspect Architecture](https://seafoamhare.github.io/diagram-style-gallery/profiles/explore.en.md): id `explore`, light. Click any component to open its notes, real source paths and security boundary. Good for onboarding. Best for: Onboarding, interactive architecture docs, live demos. An interactive page, spec only: the command and links cannot draw it.
-- [Animated Flow & Sequence Playback](https://seafoamhare.github.io/diagram-style-gallery/profiles/motion.en.md): id `motion`, light. Moving dashes and progressive highlights (with reduced-motion support) make data flow and ordering obvious at a glance. Best for: Live presentations, teaching async sequences, animated product pages. An interactive page, spec only: the command and links cannot draw it.
-- [Hand-Drawn Whiteboard Filter](https://seafoamhare.github.io/diagram-style-gallery/profiles/sketchy.en.md): id `sketchy`, light. An SVG feTurbulence displacement filter gives tidy geometry a natural hand-drawn wobble. Friendly and informal. Best for: Brainstorms, early architecture discussions, relaxed tutorials.
+- [Interactive Click-to-Inspect Architecture](https://seafoamhare.github.io/diagram-style-gallery/profiles/explore.en.md): id `explore`, light. Click any component to open its notes, source paths and security boundary. Good for showing newcomers a system. Best for: Onboarding, interactive architecture docs, live demos. An interactive page, spec only: the command and links cannot draw it.
+- [Animated Flow & Sequence Playback](https://seafoamhare.github.io/diagram-style-gallery/profiles/motion.en.md): id `motion`, light. Dashes flow and steps light up in turn, so you see at a glance where the data goes. It holds still when the system asks for reduced motion. Best for: Live presentations, teaching async sequences, animated product pages. An interactive page, spec only: the command and links cannot draw it.
+- [Hand-Drawn Whiteboard Filter](https://seafoamhare.github.io/diagram-style-gallery/profiles/sketchy.en.md): id `sketchy`, light. Lines wobble slightly, as if drawn with a whiteboard marker. Friendly and informal. Good for a draft that is still being discussed. Best for: Brainstorms, early architecture discussions, relaxed tutorials.
 - [CLI Terminal / TUI Box Drawing](https://seafoamhare.github.io/diagram-style-gallery/profiles/terminal.en.md): id `terminal`, dark. A dark terminal window frame with monospace type and a single bright orange accent. A natural match for command-line tools. Best for: CLI tool READMEs, posts for terminal people.
 - [Full-Bleed Dot-Grid Notebook](https://seafoamhare.github.io/diagram-style-gallery/profiles/full-dotted.en.md): id `full-dotted`, light. A dot grid fills the viewport behind a centred, thinly framed diagram card. Works well in full-width pages. Best for: Full-screen slides, standalone project pages, workshop notes.
+- [Memphis 1981](https://seafoamhare.github.io/diagram-style-gallery/profiles/memphis.en.md): id `memphis`, light. Dotted pink wall, yellow diamonds, red blocks and teal lines, with three little shapes in the corner. Loud, funny and hard to forget. Best for: Event posters, social posts, creative classes.
+- [Blue-and-White Porcelain](https://seafoamhare.github.io/diagram-style-gallery/profiles/porcelain.en.md): id `porcelain`, light. White glaze, cobalt lines, a double border and a small seal. A single blue, calm but with presence. Best for: Cultural events, tea houses and restaurants, formal slides.
+- [Synthwave Night](https://seafoamhare.github.io/diagram-style-gallery/profiles/synthwave.en.md): id `synthwave`, dark. A deep violet night with a slant of pink light, electric-blue connectors and hot-pink highlights. Made for dark rooms. Best for: Game and music projects, streams, dark slides.
+- [Riso Pink & Forest Green](https://seafoamhare.github.io/diagram-style-gallery/profiles/riso-pink-green.en.md): id `riso-pink-green`, light. Only two inks, fluorescent pink and forest green, slightly out of register, like a zine fresh off the press. Best for: Zines, market flyers, course handouts.
+- [Macaron Planner](https://seafoamhare.github.io/diagram-style-gallery/profiles/macaron.en.md): id `macaron`, light. Cream background and round boxes in strawberry pink, lemon and mint. Soft and cute, and still easy to read. Best for: Class notices, planners and clubs, family events.
+- [Klein Blue](https://seafoamhare.github.io/diagram-style-gallery/profiles/klein-blue.en.md): id `klein-blue`, dark. One sheet of pure ultramarine with white lines and words, and gold only where it matters. Very striking on a projector. Best for: Opening slides, exhibition notices, brand pitches.
+- [Seventies Living Room](https://seafoamhare.github.io/diagram-style-gallery/profiles/seventies.en.md): id `seventies`, light. Caramel cream with avocado green, burnt orange and honey yellow under a striped band. Warm and retro. Best for: Restaurants and shops, brand stories, retro events.
+- [Homework Notebook](https://seafoamhare.github.io/diagram-style-gallery/profiles/homework-grid.en.md): id `homework-grid`, light. Pale green grid paper with pencil-like lines, and the teacher's red pen around what matters. Every child in Taiwan knows it. Best for: Lesson handouts, class notices, nostalgic themes.
+- [Swiss Poster Red](https://seafoamhare.github.io/diagram-style-gallery/profiles/swiss-red-poster.en.md): id `swiss-red-poster`, dark. Solid red, white lines and a white key box, no ornament at all. Readable from across the corridor. Best for: Posters, emergency procedures, bold announcements.
+- [Art Deco Black & Gold](https://seafoamhare.github.io/diagram-style-gallery/profiles/deco-gold.en.md): id `deco-gold`, dark. Gold lines on black inside a double frame, like a grand hotel menu or a film title. Formal without fuss. Best for: Ceremony run-downs, bars and hotels, year-end galas.
 
 ## Optional
 
 - [Gallery](https://seafoamhare.github.io/diagram-style-gallery/en/): browse the styles
 - [Templates](https://seafoamhare.github.io/diagram-style-gallery/en/templates.html): everyday processes with their text
+- [Turn Mermaid into a picture](https://seafoamhare.github.io/diagram-style-gallery/en/guides/mermaid-to-image.html)
+- [Mermaid themes compared](https://seafoamhare.github.io/diagram-style-gallery/en/guides/mermaid-themes.html)
+- [Let your AI draw the flowchart](https://seafoamhare.github.io/diagram-style-gallery/en/guides/draw-with-ai.html)
+- [Better pictures for the Mermaid in your README](https://seafoamhare.github.io/diagram-style-gallery/en/guides/mermaid-in-readme.html)
 - [Skill](https://seafoamhare.github.io/diagram-style-gallery/skills/styled-diagrams/SKILL.md): this guide as a skill file for coding agents
 - [Source](https://github.com/SeafoamHare/diagram-style-gallery): MIT licensed
 - [diagram-design](https://github.com/cathrynlavery/diagram-design) by Cathryn Lavery: 13 styles are adapted from it, under the [MIT licence](https://seafoamhare.github.io/diagram-style-gallery/LICENSES/diagram-design-MIT.txt)

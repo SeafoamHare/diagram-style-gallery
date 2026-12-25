@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Concrete · Low-Iron Frosted Curtain flowchart style for text or Mermaid</title>
-  <meta name="description" content="Cool silver concrete with icy low-iron frosted partitions, 45° reflections and a soft glass relief shadow. Clear and calm." />
+  <meta name="description" content="Draw flowcharts in the Concrete · Low-Iron Frosted Curtain style from plain text or Mermaid. Download as PNG or SVG. A cool silver wall with icy teal for the key box. Clear and calm. Groups of steps sit on icy glass with slanted reflections." />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-glass.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-glass.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-glass.html" />
+  <link rel="alternate" hreflang="x-default" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-glass.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="Concrete · Low-Iron Frosted Curtain flowchart style for text or Mermaid" />
-  <meta property="og:description" content="Cool silver concrete with icy low-iron frosted partitions, 45° reflections and a soft glass relief shadow. Clear and calm." />
+  <meta property="og:description" content="Draw flowcharts in the Concrete · Low-Iron Frosted Curtain style from plain text or Mermaid. Download as PNG or SVG. A cool silver wall with icy teal for the key box. Clear and calm. Groups of steps sit on icy glass with slanted reflections." />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-glass.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/concrete-glass-architecture.jpg" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/concrete-glass-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -21,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../../profiles/concrete-glass.en.md" title="Full spec" />
   <link rel="stylesheet" href="../../assets/style-page.css" />
   <script src="../../visits.js" defer></script>
+  <script src="../../assets/page.js" defer></script>
 </head>
 <body style="--paper:#d6dbdc;--ink:#172226;--muted:#3a4b52;--accent:#175961">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>Concrete · Low-Iron Frosted Curtain</h1>
-    <p>Cool silver concrete with icy low-iron frosted partitions, 45° reflections and a soft glass relief shadow. Clear and calm.</p>
+    <p>A cool silver wall with icy teal for the key box. Clear and calm. Groups of steps sit on icy glass with slanted reflections.</p>
+    <p class="from">Inspired by: 21_21 Design Sight: silver concrete and low-iron curtain wall</p>
     <nav>
       <a class="cta" href="../#composer/mine/concrete-glass">Use this for my diagram</a>
+      <button class="btn" data-share>Share</button>
       <a href="../#style/concrete-glass">Open in gallery</a>
       <a href="../../profiles/concrete-glass.en.md">Full spec</a>
       <a href="../../styles/concrete-glass.html" lang="zh-Hant">中文</a>
@@ -53,11 +57,11 @@
       </figure>
     <section>
       <h2>Palette</h2>
-      <ul class="palette"><li><i style="background:#d6dbdc"></i>Silver concrete <code>#d6dbdc</code></li><li><i style="background:#f2f8f8"></i>Ice glass <code>#f2f8f8</code></li><li><i style="background:#175961"></i>Glass teal <code>#175961</code></li><li><i style="background:#21486b"></i>Cold steel blue <code>#21486b</code></li><li><i style="background:#172226"></i>Ink teal <code>#172226</code></li></ul>
+      <ul class="palette"><li><i style="background:#d6dbdc"></i>Silver concrete <button class="link" data-copy="#d6dbdc" title="Copy #d6dbdc"><code>#d6dbdc</code></button></li><li><i style="background:#f2f8f8"></i>Ice glass <button class="link" data-copy="#f2f8f8" title="Copy #f2f8f8"><code>#f2f8f8</code></button></li><li><i style="background:#175961"></i>Glass teal <button class="link" data-copy="#175961" title="Copy #175961"><code>#175961</code></button></li><li><i style="background:#21486b"></i>Cold steel blue <button class="link" data-copy="#21486b" title="Copy #21486b"><code>#21486b</code></button></li><li><i style="background:#172226"></i>Ink teal <button class="link" data-copy="#172226" title="Copy #172226"><code>#172226</code></button></li></ul>
     </section>
     <section>
       <h2>Prompt for your AI</h2>
-      <pre>Draw this diagram in the “Concrete · Low-Iron Frosted Curtain” style. Output one self-contained SVG (or HTML with inline SVG).
+      <pre id="prompt">Draw this diagram in the “Concrete · Low-Iron Frosted Curtain” style. Output one self-contained SVG (or HTML with inline SVG).
 - Character: 21_21 Design Sight: silver concrete and low-iron curtain wall
 - Palette: Silver concrete #d6dbdc / Ice glass #f2f8f8 / Glass teal #175961 / Cold steel blue #21486b / Ink teal #172226
 - Craft: Cool silver concrete #d6dbdc with faintly teal low-iron frosted zones, 45° reflection stripes and a 1px white highlight along the top edge; core paths use glass teal #175961.
@@ -66,6 +70,13 @@
 - Type: page title in Geist 500; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.
 - Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.
 - Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1.</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">Copy</button></p>
+    </section>
+    <section>
+      <h2>Mermaid theme</h2>
+      <p>Where Mermaid is shown as it is, such as GitHub and Notion, put this line before the diagram to give it the colours of this style.</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#d6dbdc&quot;,&quot;primaryColor&quot;:&quot;#ffffff&quot;,&quot;primaryTextColor&quot;:&quot;#172226&quot;,&quot;primaryBorderColor&quot;:&quot;#172226&quot;,&quot;secondaryColor&quot;:&quot;#c5cfd1&quot;,&quot;tertiaryColor&quot;:&quot;#ebedee&quot;,&quot;lineColor&quot;:&quot;#172226&quot;,&quot;textColor&quot;:&quot;#172226&quot;,&quot;edgeLabelBackground&quot;:&quot;#d6dbdc&quot;,&quot;clusterBkg&quot;:&quot;#ebedee&quot;,&quot;clusterBorder&quot;:&quot;#8d9698&quot;,&quot;titleColor&quot;:&quot;#172226&quot;,&quot;actorBkg&quot;:&quot;#ffffff&quot;,&quot;actorBorder&quot;:&quot;#172226&quot;,&quot;actorTextColor&quot;:&quot;#172226&quot;,&quot;signalColor&quot;:&quot;#172226&quot;,&quot;signalTextColor&quot;:&quot;#172226&quot;,&quot;noteBkgColor&quot;:&quot;#c5cfd1&quot;,&quot;noteTextColor&quot;:&quot;#172226&quot;,&quot;noteBorderColor&quot;:&quot;#175961&quot;,&quot;activationBkgColor&quot;:&quot;#ebedee&quot;,&quot;activationBorderColor&quot;:&quot;#175961&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">Copy</button></p>
     </section>
   </main>
   <footer>

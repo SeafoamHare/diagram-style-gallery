@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Braun · Dieter Rams Functionalism flowchart style for text or Mermaid</title>
-  <meta name="description" content="A matte aluminium body, precise dial ticks along the top, and the signature orange-red, green and black buttons in the corner." />
+  <meta name="description" content="Draw flowcharts in the Braun · Dieter Rams Functionalism style from plain text or Mermaid. Download as PNG or SVG. A matte aluminium ground, rounded boxes, and Braun's orange-red, green and black buttons in the top-right corner." />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/braun.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/braun.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/braun.html" />
+  <link rel="alternate" hreflang="x-default" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/braun.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="Braun · Dieter Rams Functionalism flowchart style for text or Mermaid" />
-  <meta property="og:description" content="A matte aluminium body, precise dial ticks along the top, and the signature orange-red, green and black buttons in the corner." />
+  <meta property="og:description" content="Draw flowcharts in the Braun · Dieter Rams Functionalism style from plain text or Mermaid. Download as PNG or SVG. A matte aluminium ground, rounded boxes, and Braun's orange-red, green and black buttons in the top-right corner." />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/en/styles/braun.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/braun-architecture.jpg" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/braun-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -21,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../../profiles/braun.en.md" title="Full spec" />
   <link rel="stylesheet" href="../../assets/style-page.css" />
   <script src="../../visits.js" defer></script>
+  <script src="../../assets/page.js" defer></script>
 </head>
 <body style="--paper:#e8e7e2;--ink:#1f2022;--muted:#45474a;--accent:#b83614">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>Braun · Dieter Rams Functionalism</h1>
-    <p>A matte aluminium body, precise dial ticks along the top, and the signature orange-red, green and black buttons in the corner.</p>
+    <p>A matte aluminium ground, rounded boxes, and Braun's orange-red, green and black buttons in the top-right corner.</p>
+    <p class="from">Inspired by: Dieter Rams' 1960s Braun products</p>
     <nav>
       <a class="cta" href="../#composer/mine/braun">Use this for my diagram</a>
+      <button class="btn" data-share>Share</button>
       <a href="../#style/braun">Open in gallery</a>
       <a href="../../profiles/braun.en.md">Full spec</a>
       <a href="../../styles/braun.html" lang="zh-Hant">中文</a>
@@ -53,11 +57,11 @@
       </figure>
     <section>
       <h2>Palette</h2>
-      <ul class="palette"><li><i style="background:#e8e7e2"></i>Aluminium <code>#e8e7e2</code></li><li><i style="background:#f6f6f3"></i>Matte white <code>#f6f6f3</code></li><li><i style="background:#1f2022"></i>Braun black <code>#1f2022</code></li><li><i style="background:#b83614"></i>Button orange <code>#b83614</code></li><li><i style="background:#205c40"></i>Instrument green <code>#205c40</code></li></ul>
+      <ul class="palette"><li><i style="background:#e8e7e2"></i>Aluminium <button class="link" data-copy="#e8e7e2" title="Copy #e8e7e2"><code>#e8e7e2</code></button></li><li><i style="background:#f6f6f3"></i>Matte white <button class="link" data-copy="#f6f6f3" title="Copy #f6f6f3"><code>#f6f6f3</code></button></li><li><i style="background:#1f2022"></i>Braun black <button class="link" data-copy="#1f2022" title="Copy #1f2022"><code>#1f2022</code></button></li><li><i style="background:#b83614"></i>Button orange <button class="link" data-copy="#b83614" title="Copy #b83614"><code>#b83614</code></button></li><li><i style="background:#205c40"></i>Instrument green <button class="link" data-copy="#205c40" title="Copy #205c40"><code>#205c40</code></button></li></ul>
     </section>
     <section>
       <h2>Prompt for your AI</h2>
-      <pre>Draw this diagram in the “Braun · Dieter Rams Functionalism” style. Output one self-contained SVG (or HTML with inline SVG).
+      <pre id="prompt">Draw this diagram in the “Braun · Dieter Rams Functionalism” style. Output one self-contained SVG (or HTML with inline SVG).
 - Character: Dieter Rams' 1960s Braun products
 - Palette: Aluminium #e8e7e2 / Matte white #f6f6f3 / Braun black #1f2022 / Button orange #b83614 / Instrument green #205c40
 - Craft: Anodised aluminium grey #e8e7e2 with precise tick marks along the top and a red, green and black three-button mark; button orange #b83614 marks the focus and instrument green #205c40 marks remote links.
@@ -66,6 +70,13 @@
 - Type: page title in Geist 500; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.
 - Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.
 - Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1.</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">Copy</button></p>
+    </section>
+    <section>
+      <h2>Mermaid theme</h2>
+      <p>Where Mermaid is shown as it is, such as GitHub and Notion, put this line before the diagram to give it the colours of this style.</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#e8e7e2&quot;,&quot;primaryColor&quot;:&quot;#f6f6f3&quot;,&quot;primaryTextColor&quot;:&quot;#1f2022&quot;,&quot;primaryBorderColor&quot;:&quot;#1f2022&quot;,&quot;secondaryColor&quot;:&quot;#e4d7cf&quot;,&quot;tertiaryColor&quot;:&quot;#dddcd6&quot;,&quot;lineColor&quot;:&quot;#205c40&quot;,&quot;textColor&quot;:&quot;#1f2022&quot;,&quot;edgeLabelBackground&quot;:&quot;#e8e7e2&quot;,&quot;clusterBkg&quot;:&quot;#dddcd6&quot;,&quot;clusterBorder&quot;:&quot;#45474a&quot;,&quot;titleColor&quot;:&quot;#1f2022&quot;,&quot;actorBkg&quot;:&quot;#f6f6f3&quot;,&quot;actorBorder&quot;:&quot;#1f2022&quot;,&quot;actorTextColor&quot;:&quot;#1f2022&quot;,&quot;signalColor&quot;:&quot;#205c40&quot;,&quot;signalTextColor&quot;:&quot;#1f2022&quot;,&quot;noteBkgColor&quot;:&quot;#e4d7cf&quot;,&quot;noteTextColor&quot;:&quot;#1f2022&quot;,&quot;noteBorderColor&quot;:&quot;#b83614&quot;,&quot;activationBkgColor&quot;:&quot;#dddcd6&quot;,&quot;activationBorderColor&quot;:&quot;#b83614&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">Copy</button></p>
     </section>
   </main>
   <footer>

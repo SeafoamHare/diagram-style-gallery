@@ -6,8 +6,7 @@
 
   const E = window.DiagramEngine;
   const Draw = window.DrawKit;
-  const { SITE } = Draw;
-  const REPO = "https://github.com/SeafoamHare/diagram-style-gallery";
+  const { SITE, REPO } = Draw;
   const DIAGRAMS = ["architecture", "flowchart", "sequence", "mine"];
   const MAX_SOURCE = 20000; // characters of diagram text a link may carry
   const GITHUB_HANDLE = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
@@ -32,28 +31,62 @@
     return new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
   }
 
-  // `mine` ({ source, title, focus, dir }) travels along only when that diagram is on screen and is not the sample.
+  // `mine` ({ source, title, focus, dir, paper }) travels along only when that diagram is on screen and is not the sample.
   function encodeRecipe({ name, diagram, recipe, mine }) {
     const data = [1, name || "", DIAGRAMS.indexOf(diagram), LINK_KEYS.map((k) => recipe[k])];
     if (diagram === "mine" && mine && mine.source.trim()) {
       // `dir` only applies to text that does not say its direction itself.
-      data.push(mine.source, mine.title, mine.focus === undefined ? null : mine.focus, mine.dir || "");
+      data.push(mine.source, mine.title, mine.focus === undefined ? null : mine.focus, mine.dir || "", ...(mine.paper ? [mine.paper] : []));
     }
     return toBase64Url(JSON.stringify(data));
   }
 
-  /* ---- Links anyone can write by hand: #draw/<style id>/<percent-encoded text> ---- */
+  /* ---- Links anyone can write by hand: #draw/<style id>[@<page shape>]/<percent-encoded text> ---- */
   const IS_SHARED = /^#(?:r|draw)\//;
   const drawUrl = (styleId, source) => `${siteBase()}#draw/${styleId}/${encodeURIComponent(source)}`;
+  /* Assistants get the encoding slightly wrong all the time: a bare %, + for a space, everything encoded
+     twice, \\n or &gt; as they stood in their answer, or a link cut off in the middle. All of that can be read. */
+  const decodeRuns = (text) => text.replace(/(?:%[\da-f]{2})+/gi, (run) => // a character cut in half is left out
+    new TextDecoder().decode(Uint8Array.from(run.match(/[\da-f]{2}/gi), (byte) => parseInt(byte, 16))).replace(/\ufffd/g, ""));
+  function readDrawText(text) {
+    let s;
+    try { s = decodeURIComponent(text); } catch { s = decodeRuns(/%[\da-f]{2}/i.test(text) ? text.replace(/%[\da-f]?$/i, "") : text); }
+    if (!/\s/.test(s) && /%(?:20|0a|3e|e[3-9]%)/i.test(s)) s = decodeRuns(s);
+    if (!/ /.test(s) && /\+[-=.]*>|>\+|(?:^|\n)(?:flowchart|graph|title:)\+/.test(s)) s = s.replace(/\+/g, " ");
+    if (!/\n/.test(s)) s = s.replace(/\\n/g, "\n");
+    return s.replace(/&(gt|lt|amp|quot);/g, (m, name) => ({ gt: ">", lt: "<", amp: "&", quot: '"' })[name]).slice(0, MAX_SOURCE);
+  }
+  // A link without a style has its text right after #draw/.
   function decodeDraw(hash) {
-    const [, styleId, text = ""] = hash.match(/^#draw\/([^/]*)\/?([\s\S]*)$/) || [];
-    try { return { styleId, source: decodeURIComponent(text).slice(0, MAX_SOURCE) }; } catch { return null; }
+    const [, first, text] = hash.match(/^#draw\/([^/]*)(?:\/([\s\S]*))?$/) || [, ""];
+    const head = readDrawText(first).trim();
+    if (/\n|[-=]>|→/.test(head)) return { styleId: "", source: readDrawText(hash.slice(6)) };
+    const [styleId, page = ""] = head.split("@");
+    const paper = page.toLowerCase().replace(/x/, ":"); // blueprint@16:9, or @16x9 where a colon is trouble
+    return { styleId, source: readDrawText(text || ""), ...(Object.hasOwn(Draw.PAPERS, paper) && { paper }) };
+  }
+
+  // A style by its id, or by what someone remembered of it: "Blueprint", "blue-print", "ukiyo-e", "japanese".
+  function findStyleId(asked) {
+    const { styles, community = [], moods = {} } = window.DIAGRAM_GALLERY_CATALOG;
+    const all = [...styles.filter((s) => !Draw.NOT_FOR_PICTURES.includes(s.id)), ...community];
+    const bare = (text) => text.toLowerCase().replace(/[\s_-]+/g, "");
+    const wanted = bare(asked);
+    if (!wanted) return "";
+    const words = asked.toLowerCase().split(/[\s_-]+/).filter(Boolean);
+    const hay = (s) => [s.id, s.name, s.enName || "", s.searchWords || "", ...(s.tags || [])].join(" ").toLowerCase();
+    const mood = Object.entries(moods).find(([names]) => names.split(" ").some((name) => words.includes(name)));
+    const found = all.find((s) => bare(s.id) === wanted)
+      || all.find((s) => bare(s.id).includes(wanted) || wanted.includes(bare(s.id)))
+      || (mood && all.find((s) => s.id === mood[1][0]))
+      || all.find((s) => words.every((w) => hay(s).includes(w)));
+    return found ? found.id : "";
   }
 
   // Links come from strangers: every field is validated, and null means "do not use any of it".
   function decodeRecipe(code, base) {
     try {
-      const [version, name, diagram, values, source, title, focus, dir] = JSON.parse(fromBase64Url(code));
+      const [version, name, diagram, values, source, title, focus, dir, paper] = JSON.parse(fromBase64Url(code));
       if (version !== 1 || !Array.isArray(values)) return null;
       const raw = {};
       LINK_KEYS.forEach((k, i) => { if (values[i] !== undefined && values[i] !== null) raw[k] = values[i]; });
@@ -64,7 +97,7 @@
         name: String(name || "").slice(0, 60),
         diagram: DIAGRAMS[diagram] || "architecture",
         recipe,
-        mine: hasMine ? { source: source.slice(0, MAX_SOURCE), title: String(title || "").slice(0, 120), ...(typeof focus === "string" && { focus: focus.slice(0, 200) }), ...(/^(?:LR|TD)$/.test(dir) && { dir }) } : null,
+        mine: hasMine ? { source: source.slice(0, MAX_SOURCE), title: String(title || "").slice(0, 120), ...(typeof focus === "string" && { focus: focus.slice(0, 200) }), ...(/^(?:LR|TD)$/.test(dir) && { dir }), ...(Object.hasOwn(Draw.PAPERS, paper) && { paper }) } : null,
       };
     } catch { return null; }
   }
@@ -85,8 +118,10 @@
   }
 
   // The preview link lets whoever reviews the style see it, drawn around `sample`, with one click.
+  // Opens a style of the visitor's own, on a sample diagram instead of theirs.
+  const ownStyleUrl = (name, recipe, sample = "") => `${SITE}#r/${encodeRecipe({ name, diagram: "mine", recipe, mine: { source: sample, title: "" } })}`;
+
   function submissionUrl({ name, inspiration, author, recipe, sample = "" }) {
-    const mine = { source: sample, title: "" };
     const entry = { name, inspiration, ...(author && { author }), recipe };
     const q = new URLSearchParams({
       template: "submit-style.yml",
@@ -94,7 +129,7 @@
       style: name,
       inspiration,
       ...(author && { author }),
-      preview: `${SITE}#r/${encodeRecipe({ name, diagram: "mine", recipe, mine })}`,
+      preview: ownStyleUrl(name, recipe, sample),
       recipe: JSON.stringify(entry, null, 1),
     });
     return `${REPO}/issues/new?${q}`;
@@ -229,7 +264,7 @@
 
   window.ShareKit = {
     SITE, REPO, GITHUB_HANDLE, MAX_SOURCE, LINK_KEYS, IS_SHARED,
-    encodeRecipe, decodeRecipe, drawUrl, decodeDraw, asset, siteBase, styleUrl, submissionUrl,
+    encodeRecipe, decodeRecipe, drawUrl, decodeDraw, findStyleId, asset, siteBase, styleUrl, ownStyleUrl, submissionUrl,
     download, pngBlob, saveBlob, fetchSpecimen, specimenSVG,
   };
 })();

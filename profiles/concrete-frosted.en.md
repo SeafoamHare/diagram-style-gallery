@@ -1,6 +1,6 @@
 # Acid-Etched Frosted Glass & Matte Objects
 
-Milky etched glass softens the concrete behind it, with matte white and pale grey objects and a low-saturation brick focal colour.
+A concrete wall and matte white boxes, with a muted brick red for the key box only. Groups of steps sit on milky etched glass.
 
 When drawing from this spec, keep the user's content and apply only the look described here. Every number is measured from the official specimen.
 

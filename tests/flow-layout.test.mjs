@@ -4,7 +4,7 @@ import "../flow-layout.js";
 import "../other-diagrams.js";
 import "../samples.js";
 
-const { parse, layout } = globalThis.FlowLayout;
+const { parse, layout, arrange, fit } = globalThis.FlowLayout;
 
 const ok = (src) => {
   const res = parse(src);
@@ -165,9 +165,7 @@ const overlap = (a, b, slack = 0) =>
   a.x < b.x + b.w - slack && b.x < a.x + a.w - slack && a.y < b.y + b.h - slack && b.y < a.y + a.h - slack;
 const inside = (a, b) => a.x >= b.x - 0.01 && a.y >= b.y - 0.01 && a.x + a.w <= b.x + b.w + 0.01 && a.y + a.h <= b.y + b.h + 0.01;
 
-function assertClean(src, what = src) {
-  const g = ok(src);
-  const L = layout(g);
+function assertClean(src, what = src, g = ok(src), L = layout(g)) {
   const page = { x: 0, y: 0, w: L.width, h: L.height };
   const byId = new Map(L.nodes.map((n) => [n.id, n]));
   const within = (c, outer) => c !== null && (c === outer || within(g.clusters.find((k) => k.index === c).parent, outer));
@@ -278,6 +276,53 @@ test("random graphs with clusters, cycles and labels stay clean", () => {
     }
     assertClean(lines.join("\n"), `round ${round}\n${lines.join("\n")}\n`);
   }
+});
+
+const sharedStretches = (L) => {
+  const runs = L.edges.flatMap((e, i) => e.points.slice(1).map(([x2, y2], k) => ({ i, x1: e.points[k][0], y1: e.points[k][1], x2, y2 })));
+  const common = (a, b, p, q) => Math.min(Math.max(a[p], a[q]), Math.max(b[p], b[q])) - Math.max(Math.min(a[p], a[q]), Math.min(b[p], b[q]));
+  const together = (a, b) => (a.x1 === a.x2 && b.x1 === b.x2 && Math.abs(a.x1 - b.x1) < 3 && common(a, b, "y1", "y2") > 6)
+    || (a.y1 === a.y2 && b.y1 === b.y2 && Math.abs(a.y1 - b.y1) < 3 && common(a, b, "x1", "x2") > 6);
+  return runs.flatMap((a) => runs.filter((b) => a.i < b.i && together(a, b)).map((b) => `${a.i}/${b.i}`));
+};
+
+test("folded into columns or rows, a diagram stays clean and its lines never share a stretch", () => {
+  let seed = 7;
+  const rnd = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor((seed / 2147483648) * n); };
+  let folded = 0;
+  for (let round = 0; round < 120; round++) {
+    const count = 5 + rnd(14);
+    const lines = [`flowchart ${["LR", "TD"][round % 2]}`];
+    for (let i = 1; i < count; i++) lines.push(`n${rnd(4) ? i - 1 : rnd(i)} ${["-->", "-->|標籤|", "-.->"][rnd(3)]} n${i}[${["步驟", "很長很長的中文節點名稱需要自動換行", "Gateway"][rnd(3)]} ${i}]`);
+    for (let k = rnd(4); k > 0; k--) lines.push(`n${rnd(count)} --> n${rnd(count)}`);
+    if (rnd(2)) lines.push("subgraph g [群組]", "n1", "n2", "end");
+    const src = lines.join("\n");
+    const g = ok(src);
+    const made = arrange(g);
+    const cuts = made.cuttable.filter(() => rnd(3) === 0);
+    folded += cuts.length ? 1 : 0;
+    const L = made.emit(cuts);
+    assert.deepEqual([L.width, L.height], Object.values(made.size(cuts)));
+    assertClean(src, `round ${round}, cut after ${cuts}\n${src}\n`, g, L);
+    if (!cuts.length) continue;
+    // Folding must not add any stretch that two lines share.
+    const already = sharedStretches(made.emit());
+    assert.deepEqual(sharedStretches(L).filter((pair) => !already.includes(pair)), [], `round ${round}, cut after ${cuts}\n${src}`);
+  }
+  assert.ok(folded > 60);
+});
+
+test("a page shape decides how a diagram runs and where it is folded", () => {
+  const steps = Array.from({ length: 14 }, (_, i) => `${i + 1}. 第 ${i + 1} 件事情`).join("\n");
+  const pages = [[16 / 9, 960], [210 / 297, 600], [1, 600], [9 / 16, 420]];
+  for (const [ratio, least] of pages) {
+    const g = ok(steps);
+    const plain = Math.max(...["LR", "TD"].map((direction) => { const L = layout({ ...g, direction }); return Math.min(ratio / L.width, 1 / L.height); }));
+    const L = fit(g, { ratio, least, directions: ["LR", "TD"] });
+    assert.ok(L.folds > 0 && Math.min(ratio / L.width, 1 / L.height) > plain * 1.3, `${ratio}: ${L.width}×${L.height}`);
+  }
+  const short = fit(ok("甲 -> 乙 -> 丙"), { ratio: 16 / 9, least: 960, directions: ["LR", "TD"] });
+  assert.deepEqual([short.folds, short.direction], [0, "LR"]);
 });
 
 /* Writes a graph as "a -label-> b" pairs. "?" marks decisions, "/" a second line in the box. */
@@ -470,4 +515,60 @@ test("what cannot be read is refused instead of drawn wrong", () => {
   assert.equal(code("幫我畫一個請假流程圖"), "wish");
   assert.equal(code("flowchart TD\nA[Start --> B[End]\nB --> C"), "unclosed");
   assert.equal(ok("# Doc\n```mermaid\ngraph TD\nA-->B\n```\n```mermaid\ngraph TD\nC-->D\n```").others, 1);
+});
+
+/* ---- Found by walking through the site as an office worker, a teacher, a student and a developer ---- */
+const told = (src) => ok(src).edges.map((e) => `${e.from}>${e.to}${e.label ? `:${e.label}` : ""}`).join(" ");
+
+test("SOP tables are read whatever their columns are called", () => {
+  assert.equal(told("項次\t作業內容\t權責單位\n1\t提出請購\t需求單位\n2\t審核\t主管"), "提出請購>審核");
+  assert.equal(told("步驟\t承辦人\t辦理期限\n填單\t王小明\t1 天\n審核\t李經理\t2 天"), "填單>審核");
+  assert.equal(told("作業流程\t權責\t相關表單\n填單\t申請人\t請購單\n審核\t主管\t請購單"), "填單>審核");
+});
+
+test("a list of remarks after the steps is not part of the process", () => {
+  const g = ok("卡紙處理\n1. 關閉電源\n2. 取出卡紙\n\n注意事項：\n1. 不可用力拉扯\n2. 請聯絡廠商");
+  assert.equal(g.nodes.length, 2);
+  assert.equal(g.skipped, 3);
+});
+
+test("going back or on to a step works however the steps are numbered", () => {
+  assert.equal(told("1. 填單\n2. 審核\n 同意：進行步驟 3\n 不同意：退回步驟 1\n3. 登錄"), "填單>審核 審核>登錄:同意 審核>填單:不同意");
+  assert.equal(told("一、加溶液\n二、變色了嗎？\n  是：記錄\n  否：回到步驟一\n三、取平均"), "加溶液>變色了嗎？ 變色了嗎？>記錄:是 記錄>取平均 變色了嗎？>加溶液:否");
+  assert.equal(told("(一) 收件\n(二) 審核\n 通過：到(三)\n 不通過：回到(一)\n(三) 歸檔"), "收件>審核 審核>歸檔:通過 審核>收件:不通過");
+  assert.equal(told("蒸發 -> 凝結 -> 降水\n降水 -> 回到蒸發"), "蒸發>凝結 凝結>降水 降水>蒸發");
+  // A place that does not exist keeps its way instead of vanishing.
+  assert.match(told("1. 填單\n2. 可以嗎？\n 可以：到步驟 3\n 不可以：回到步驟 9\n3. 結案"), /可以嗎？>回到步驟 9:不可以/);
+});
+
+test("a way back may follow what is done first", () => {
+  assert.equal(told("1. 下訂單\n2. 驗收合格？\n   不合格 → 退貨，回到下訂單\n   合格 → 入庫\n3. 入庫"), "下訂單>驗收合格？ 驗收合格？>退貨，回到下訂單:不合格 驗收合格？>入庫:合格 退貨，回到下訂單>下訂單");
+});
+
+test("one step is one box however its spaces and marks are typed", () => {
+  assert.equal(ok("填單 -> 超過 3 天？\n超過3天? -> 簽核：是\n超過 3 天？ -> 登記：否").nodes.length, 4);
+});
+
+test("a step renamed in one place only is pointed out", () => {
+  const g = ok("填單 -> 超過 3 天？\n超過 3 天？ -> 總經理簽核：是\n超過 3 天？ -> 人資登記：否\n經理簽核 -> 人資登記");
+  assert.deepEqual(g.renamed, [{ lost: "經理簽核", like: "總經理簽核" }]);
+  assert.deepEqual(ok("填單 -> 審核\n審核 -> 歸檔").renamed, []);
+});
+
+test("an arrow inside one item does not break a numbered list, and a step never leads to itself", () => {
+  assert.equal(told("1. 分組\n2. 選主題 → 老師同意？\n3. 找資料"), "分組>選主題 選主題>老師同意？ 老師同意？>找資料");
+  assert.equal(told("1. 來信\n2. 超過三萬嗎？\n   有 → 開會\n   沒有 → 婉拒\n3. 開會\n4. 報價"), "來信>超過三萬嗎？ 超過三萬嗎？>開會:有 超過三萬嗎？>婉拒:沒有 開會>報價");
+});
+
+test("answers followed by a space, outlines and comparison tables", () => {
+  assert.equal(told("會買嗎？\n會 購買\n不會 再觀望"), "會買嗎？>購買:會 會買嗎？>再觀望:不會");
+  assert.equal(told("行銷\n市場\n  品牌\n  通路\n消費者\n  意識\n  價格"), "行銷>市場 行銷>消費者 市場>品牌 市場>通路 消費者>意識 消費者>價格");
+  assert.equal(parse("\t植物\t動物\n細胞壁\t有\t沒有\n葉綠體\t有\t沒有").error.code, "compare");
+});
+
+test("the words of a link that stops at a frame stay on the part that is drawn", () => {
+  const plan = layout(ok("flowchart TD\n subgraph W[Work]\n A --> B\n B --> C\n C --> D\n end\n B --> R{retry?}\n R -->|attempts under 3| W\n R -->|else| X"));
+  const [frame] = plan.clusters;
+  const { label } = plan.edges.find((e) => e.label && e.label.text === "attempts under 3");
+  assert.ok(label.x + label.w / 2 < frame.x || label.x + label.w / 2 > frame.x + frame.w);
 });

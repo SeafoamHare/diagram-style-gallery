@@ -1,6 +1,6 @@
 # Nocturnal Concrete · Gallery Skylight
 
-Dark basalt concrete lit by one slanted beam of warm gallery light, with smoked glass, a back-lit amber-wood core and moonlit teal for remote links.
+Dark concrete lit by one slanted beam of warm light, with a key box like back-lit amber wood. Groups of steps sit on smoked glass.
 
 When drawing from this spec, keep the user's content and apply only the look described here. Every number is measured from the official specimen.
 

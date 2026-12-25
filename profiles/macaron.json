@@ -1,0 +1,44 @@
+{
+  "id": "macaron",
+  "name": "馬卡龍手帳",
+  "enName": "Macaron Planner",
+  "category": "color",
+  "mode": "light",
+  "inspiration": "甜點櫥窗與手帳貼紙",
+  "summary": "奶油底、圓圓的方塊，配草莓粉、檸檬黃和薄荷綠。柔軟、可愛，字還是看得清楚。",
+  "tags": [
+    "彩色",
+    "可愛",
+    "粉彩"
+  ],
+  "swatches": [
+    {
+      "name": "奶油",
+      "hex": "#fff7ef"
+    },
+    {
+      "name": "草莓粉",
+      "hex": "#ffb3cb"
+    },
+    {
+      "name": "檸檬黃",
+      "hex": "#ffe08a"
+    },
+    {
+      "name": "薄荷綠",
+      "hex": "#3c9c80"
+    },
+    {
+      "name": "葡萄紫",
+      "hex": "#53365c"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#fff7ef",
+    "--color-ink": "#53365c",
+    "--color-muted": "#6e4f76",
+    "--color-accent": "#ffb3cb"
+  },
+  "spec": "奶油底 #fff7ef 加淡點陣，圓角 22px；主角草莓粉 #ffc2d4、判斷檸檬黃 #ffe08a、起點與連線薄荷綠 #3c9c80，文字葡萄紫 #53365c。",
+  "prompt": "請使用「馬卡龍手帳（Macaron Planner）」風格繪製這張圖表：\n- 靈感與氣質：甜點櫥窗與手帳貼紙\n- 色票：奶油 #fff7ef / 草莓粉 #ffb3cb / 檸檬黃 #ffe08a / 薄荷綠 #3c9c80 / 葡萄紫 #53365c\n- 視覺工藝：奶油底 #fff7ef 加淡點陣，圓角 22px；主角草莓粉 #ffc2d4、判斷檸檬黃 #ffe08a、起點與連線薄荷綠 #3c9c80，文字葡萄紫 #53365c。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

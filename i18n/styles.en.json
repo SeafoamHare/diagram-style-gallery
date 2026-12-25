@@ -1,7 +1,7 @@
 {
   "concrete-fluted": {
     "inspiration": "Minimalist concrete homes × frameless museum hanging",
-    "summary": "Form-tie concrete wall with 7px vertical fluted glass and matte-black rails. Every box hangs off the wall like a gallery piece; the core node gets a double-line mat.",
+    "summary": "A concrete wall with fine matte-black frames, and a picture mat around the key box, as if hung in a gallery. Groups of steps sit on ribbed, fluted glass.",
     "bestFor": "Architecture design docs, design-system showcases, polished technical decks",
     "spec": "Base wall is plain concrete #dad9d4 with 192×120 formwork joints and six tie holes per panel; zones are vertically fluted glass between black aluminium top and bottom rails; nodes are opaque off-white or pale stone with a 1.8px bottom edge and a soft wall-lift shadow; the focal node has a walnut #85421a border with a 4px inset double-line mat.",
     "swatches": [
@@ -14,7 +14,7 @@
   },
   "concrete-bronze": {
     "inspiration": "Kyoto design inns × smoked tea glass and oak shelving",
-    "summary": "Plain concrete with warm smoked-tea glass partitions. Nodes are warm plaster on a 1.8px solid-oak edge: calm, warm and clearly layered.",
+    "summary": "A concrete wall with warm white boxes, each on a strip of oak. Calm and warm. Groups of steps sit on smoked tea glass.",
     "bestFor": "Product architecture proposals, comfortable long reads, portfolios",
     "spec": "Plain concrete #dbd9d4 wall with warm smoked-bronze glass zones and a diagonal warm sheen; nodes are opaque warm plaster #f9f7f2, the core is pale oak #f6ecdc, each with a 1.8px solid-wood bottom edge #9c6d42 and a soft wall-lift shadow.",
     "swatches": [
@@ -27,7 +27,7 @@
   },
   "concrete-frosted": {
     "inspiration": "Quiet Japanese minimalism × acid-etched screens",
-    "summary": "Milky etched glass softens the concrete behind it, with matte white and pale grey objects and a low-saturation brick focal colour.",
+    "summary": "A concrete wall and matte white boxes, with a muted brick red for the key box only. Groups of steps sit on milky etched glass.",
     "bestFor": "Clean modern technical docs, minimal product explainers, white papers",
     "spec": "Plain concrete #d9d8d4 wall with soft milky etched-glass zones and a bright top edge; nodes are opaque matte white #ffffff or pale grey with a soft relief shadow; the focal node uses a muted terracotta #8d3c1f double-line frame.",
     "swatches": [
@@ -40,7 +40,7 @@
   },
   "concrete-clear": {
     "inspiration": "Point-fixed glass façades × blackened steel and stone",
-    "summary": "Low-iron clear glass lets the tie-hole concrete show through, pinned at four corners with stainless fixings, plus cool stone and hairline black steel.",
+    "summary": "Cool white boxes with hairline black frames. Groups of steps sit on clear glass, pinned at the four corners with stainless fixings.",
     "bestFor": "Engineering blueprints, cloud security architecture, minimal tech showcases",
     "spec": "Cool grey concrete #dadbd9 wall with highly transparent low-iron glass pinned by round stainless fixings at each corner; nodes are mineral white #f9fafa with thin matte-black steel lines; the focal node uses an oxide-teal #185861 double-line frame.",
     "swatches": [
@@ -53,7 +53,7 @@
   },
   "concrete-atelier": {
     "inspiration": "A minimalist studio: Ando light × low-iron glass × hinoki",
-    "summary": "Tie-hole concrete, slanted morning light, frosted zones and a hinoki-grain core in one piece. The richest sense of space in the set.",
+    "summary": "A concrete wall, slanted morning light and a key box with hinoki grain. Groups of steps sit on frosted glass. The richest sense of space in the set.",
     "bestFor": "Flagship system overviews, keynote visuals, brand engineering stories",
     "spec": "Concrete #dad8d2 base with a slanted morning-light gradient; zones are low-iron frosted glass with a hint of teal; the core node uses pale straight-grain hinoki with a 4.5px solid-wood left edge #8b4b1e; objects cast a 3×4px sunlight shadow.",
     "swatches": [
@@ -66,7 +66,7 @@
   },
   "concrete-shadow": {
     "inspiration": "Zumthor's Therme Vals × a concrete gallery at night",
-    "summary": "Dark basalt concrete lit by one slanted beam of warm gallery light, with smoked glass, a back-lit amber-wood core and moonlit teal for remote links.",
+    "summary": "Dark concrete lit by one slanted beam of warm light, with a key box like back-lit amber wood. Groups of steps sit on smoked glass.",
     "bestFor": "Dark-mode docs, dim-room presentations, developer dashboards",
     "spec": "Dark basalt concrete #1b1d1f with recessed tie holes; one slanted warm gallery beam crosses the wall; zones are smoked glass with a faint lit top edge; the core is back-lit amber wood #e2a45c with a solid-wood light strip on its left; remote APIs use moonlight teal #7ac0cc.",
     "swatches": [
@@ -79,7 +79,7 @@
   },
   "concrete-light": {
     "inspiration": "Tadao Ando's Church of the Light: slanted sun, hard shadows",
-    "summary": "Two 35° beams of warm morning light cut across plain concrete, boxes drop crisp 4×5px sun shadows, and the header carries a slit of light.",
+    "summary": "Two beams of warm morning light cut across a concrete wall, boxes drop crisp shadows, and a slit of light runs through the header.",
     "bestFor": "System diagrams that need depth and structure",
     "spec": "Plain concrete #d9d8d3 with two slanted warm light shafts and a faint lower-right shade; nodes cast a hard 4×5px sunlight shadow; bronze #7c3c0a marks the core and shadow-rock blue #24435e marks remote paths.",
     "swatches": [
@@ -92,7 +92,7 @@
   },
   "concrete-glass": {
     "inspiration": "21_21 Design Sight: silver concrete and low-iron curtain wall",
-    "summary": "Cool silver concrete with icy low-iron frosted partitions, 45° reflections and a soft glass relief shadow. Clear and calm.",
+    "summary": "A cool silver wall with icy teal for the key box. Clear and calm. Groups of steps sit on icy glass with slanted reflections.",
     "bestFor": "Cloud architecture, security boundaries, modern SaaS diagrams",
     "spec": "Cool silver concrete #d6dbdc with faintly teal low-iron frosted zones, 45° reflection stripes and a 1px white highlight along the top edge; core paths use glass teal #175961.",
     "swatches": [
@@ -105,7 +105,7 @@
   },
   "concrete-wood": {
     "inspiration": "Kengo Kuma's timber louvres × concrete houses",
-    "summary": "Fine hinoki louvres line both sides and the header; the core decision node warms things up with pale straight grain and a dark cedar edge.",
+    "summary": "A row of hinoki louvres along the top, a wooden edge on every box, and pale straight grain on the key box.",
     "bestFor": "Human-centred projects, Japanese-style decks, friendly guided tours",
     "spec": "Warm grey concrete #ddd9d0 with vertical timber louvres on both edges and in the header; the core node uses pale straight-grain hinoki #f4e8d4 with a 4.5px solid cedar strip #8b4b1e on its left.",
     "swatches": [
@@ -118,7 +118,7 @@
   },
   "concrete-cedar": {
     "inspiration": "Board-formed concrete × black steel and walnut",
-    "summary": "The grain of rough-sawn cedar boards printed straight into the concrete, framed by matte-black steel with dark walnut trim.",
+    "summary": "Concrete that still shows the cedar boards it was cast in, with matte-black steel and dark walnut edges.",
     "bestFor": "Low-level architecture and infrastructure where craft and weight matter",
     "spec": "Wall #dbd8d1 with alternating 36px horizontal grey bands of board-formed cedar grain; 1.2px matte-black steel outlines, dark walnut #6d3a1c trim and a crisp 2×3px shadow.",
     "swatches": [
@@ -131,7 +131,7 @@
   },
   "concrete": {
     "inspiration": "Tadao Ando's bare concrete × weathering-steel red",
-    "summary": "The plainest tie-hole concrete baseline: square corners, no ornament, and weathering-steel rust to pick out the core path.",
+    "summary": "The plainest concrete wall: square corners, no ornament, and rust red for the key box.",
     "bestFor": "Very restrained technical docs; the reference for the concrete series",
     "spec": "Plain concrete #dfdeda with 192×120 formwork joints and six tie holes, square corners (rx=0); weathering-steel rust #9e3b20 for the core and cold steel blue #2a435c for remote APIs.",
     "swatches": [
@@ -287,7 +287,7 @@
   },
   "ukiyoe": {
     "inspiration": "Edo woodblock prints: indigo dye and a vermilion seal",
-    "summary": "Fine washi fibres, double indigo outlines and a Ming-style serif title, signed with a vermilion rabbit seal in the top-right corner.",
+    "summary": "Washi-paper texture, a double indigo frame and a serif title, signed in the top-right corner with a vermilion seal that carries the title's first letter.",
     "bestFor": "East-Asian aesthetics decks, article illustrations, brand storytelling",
     "spec": "Fibrous washi paper #f4ebd9 with double Edo-indigo outlines #1b2a41, a large Ming-style serif title, vermilion #ae3120 focus and a square signature seal.",
     "swatches": [
@@ -313,7 +313,7 @@
   },
   "apollo": {
     "inspiration": "1969 Apollo flight-system manuals",
-    "summary": "A full A–D / 1–3 coordinate frame, a 40px drafting grid and a proper title block (TITLE / DWG NO / REV) along the bottom.",
+    "summary": "An A–D / 1–3 coordinate frame, a drafting grid and a title block (TITLE / SHEET / SCALE) along the bottom, like a page torn from a spacecraft manual.",
     "bestFor": "Hardcore engineering, specifications, hardware, embedded and systems work",
     "spec": "Archive paper #f2efe4 inside an A–D / 1–3 coordinate frame, a fine 40px drafting grid and an engineering title block at the bottom; NASA orange #b83f0b and flight blue #1b4d78 mark key channels.",
     "swatches": [
@@ -326,7 +326,7 @@
   },
   "braun": {
     "inspiration": "Dieter Rams' 1960s Braun products",
-    "summary": "A matte aluminium body, precise dial ticks along the top, and the signature orange-red, green and black buttons in the corner.",
+    "summary": "A matte aluminium ground, rounded boxes, and Braun's orange-red, green and black buttons in the top-right corner.",
     "bestFor": "Software architecture where functional clarity and precision matter most",
     "spec": "Anodised aluminium grey #e8e7e2 with precise tick marks along the top and a red, green and black three-button mark; button orange #b83614 marks the focus and instrument green #205c40 marks remote links.",
     "swatches": [
@@ -391,7 +391,7 @@
   },
   "explore": {
     "inspiration": "Interactive technical tours with a built-in inspector",
-    "summary": "Click any component to open its notes, real source paths and security boundary. Good for onboarding.",
+    "summary": "Click any component to open its notes, source paths and security boundary. Good for showing newcomers a system.",
     "bestFor": "Onboarding, interactive architecture docs, live demos",
     "spec": "A static SVG with a small vanilla-JS click inspector: select a node to expand its description and highlight the paths connected to it.",
     "swatches": [
@@ -404,7 +404,7 @@
   },
   "motion": {
     "inspiration": "Step-by-step animated flows and sequences",
-    "summary": "Moving dashes and progressive highlights (with reduced-motion support) make data flow and ordering obvious at a glance.",
+    "summary": "Dashes flow and steps light up in turn, so you see at a glance where the data goes. It holds still when the system asks for reduced motion.",
     "bestFor": "Live presentations, teaching async sequences, animated product pages",
     "spec": "Pure-CSS path flow and staged reveal animation, with play and pause and a prefers-reduced-motion fallback.",
     "swatches": [
@@ -417,7 +417,7 @@
   },
   "sketchy": {
     "inspiration": "Excalidraw and team whiteboard sketches",
-    "summary": "An SVG feTurbulence displacement filter gives tidy geometry a natural hand-drawn wobble. Friendly and informal.",
+    "summary": "Lines wobble slightly, as if drawn with a whiteboard marker. Friendly and informal. Good for a draft that is still being discussed.",
     "bestFor": "Brainstorms, early architecture discussions, relaxed tutorials",
     "spec": "Hand-drawn strokes from SVG feTurbulence plus feDisplacementMap, applied to shapes only so text stays sharp.",
     "swatches": [
@@ -452,6 +452,134 @@
       "Slate ink",
       "Brick orange",
       "Link blue"
+    ]
+  },
+  "memphis": {
+    "inspiration": "The Memphis Group, Milan 1981",
+    "summary": "Dotted pink wall, yellow diamonds, red blocks and teal lines, with three little shapes in the corner. Loud, funny and hard to forget.",
+    "bestFor": "Event posters, social posts, creative classes",
+    "spec": "Pink canvas #ffd9e8 with a dot pattern, heavy 2.1px black outlines and hard shadows; tomato red #d3203f for the key box, lemon yellow #ffd400 for decisions, teal #0b7f80 connectors.",
+    "swatches": [
+      "Pink wall",
+      "Tomato red",
+      "Lemon yellow",
+      "Teal",
+      "Ink black"
+    ]
+  },
+  "porcelain": {
+    "inspiration": "Ming porcelain: cobalt painted on white glaze",
+    "summary": "White glaze, cobalt lines, a double border and a small seal. A single blue, calm but with presence.",
+    "bestFor": "Cultural events, tea houses and restaurants, formal slides",
+    "spec": "White glaze #f6f9fb; cobalt #1746a2 for the double border, connectors and key box; deep blue text #0f2f78, serif title and a seal at the top right.",
+    "swatches": [
+      "White glaze",
+      "White",
+      "Pale blue",
+      "Cobalt",
+      "Deep blue"
+    ]
+  },
+  "synthwave": {
+    "inspiration": "1980s synthesiser album covers and neon signs",
+    "summary": "A deep violet night with a slant of pink light, electric-blue connectors and hot-pink highlights. Made for dark rooms.",
+    "bestFor": "Game and music projects, streams, dark slides",
+    "spec": "Night violet #1a0b2e with a fine grid and a pink beam; violet panels #2a1450, electric-blue connectors #3fe0ff, hot-pink #ff5fae highlights, monospaced title.",
+    "swatches": [
+      "Night violet",
+      "Violet panel",
+      "Hot pink",
+      "Electric blue",
+      "Moon white"
+    ]
+  },
+  "riso-pink-green": {
+    "inspiration": "Two-colour risograph printing, as in independent zines",
+    "summary": "Only two inks, fluorescent pink and forest green, slightly out of register, like a zine fresh off the press.",
+    "bestFor": "Zines, market flyers, course handouts",
+    "spec": "Cream paper #f6f1e4; forest green #00594c for text and lines, fluorescent pink #ff62b0 for highlights, the two plates slightly misregistered, 2.1px strokes.",
+    "swatches": [
+      "Cream paper",
+      "Milk white",
+      "Fluorescent pink",
+      "Forest green",
+      "Pale green"
+    ]
+  },
+  "macaron": {
+    "inspiration": "Pastry windows and planner stickers",
+    "summary": "Cream background and round boxes in strawberry pink, lemon and mint. Soft and cute, and still easy to read.",
+    "bestFor": "Class notices, planners and clubs, family events",
+    "spec": "Cream #fff7ef with faint dots and 22px corners; strawberry pink #ffc2d4 for the key box, lemon #ffe08a for decisions, mint #3c9c80 for the start and connectors, grape text #53365c.",
+    "swatches": [
+      "Cream",
+      "Strawberry pink",
+      "Lemon",
+      "Mint green",
+      "Grape purple"
+    ]
+  },
+  "klein-blue": {
+    "inspiration": "Yves Klein's blue monochromes",
+    "summary": "One sheet of pure ultramarine with white lines and words, and gold only where it matters. Very striking on a projector.",
+    "bestFor": "Opening slides, exhibition notices, brand pitches",
+    "spec": "Full ultramarine #0a2fa8; boxes in the same blue with 1.6px white outlines, the key box in gold #f2c230, white text #ffffff and a serif title.",
+    "swatches": [
+      "Ultramarine",
+      "Gold",
+      "White",
+      "Mist white"
+    ]
+  },
+  "seventies": {
+    "inspiration": "1970s wallpaper, enamel pots and record sleeves",
+    "summary": "Caramel cream with avocado green, burnt orange and honey yellow under a striped band. Warm and retro.",
+    "bestFor": "Restaurants and shops, brand stories, retro events",
+    "spec": "Caramel cream #f6e2bd with 14px corners; burnt orange #b8431a for the key box, honey yellow #f0a51f for decisions, avocado green #6b7a1e for the start and connectors, cocoa text #3b1d0e, colour band on top.",
+    "swatches": [
+      "Caramel cream",
+      "Burnt orange",
+      "Honey yellow",
+      "Avocado green",
+      "Cocoa brown"
+    ]
+  },
+  "homework-grid": {
+    "inspiration": "The green-grid notebooks of Taiwanese schools, and the teacher's red pen",
+    "summary": "Pale green grid paper with pencil-like lines, and the teacher's red pen around what matters. Every child in Taiwan knows it.",
+    "bestFor": "Lesson handouts, class notices, nostalgic themes",
+    "spec": "Pale green grid paper #eef6e6; hand-drawn lines in notebook green #2c7a4b, the key box hatched in red pen #d02a1e, dark green text #1d4a30.",
+    "swatches": [
+      "Grid paper",
+      "Paper white",
+      "Notebook green",
+      "Red pen",
+      "Dark green"
+    ]
+  },
+  "swiss-red-poster": {
+    "inspiration": "Zurich grid posters of the 1950s and 60s",
+    "summary": "Solid red, white lines and a white key box, no ornament at all. Readable from across the corridor.",
+    "bestFor": "Posters, emergency procedures, bold announcements",
+    "spec": "Full signal red #c8102e; plain boxes in deep red #b00d27 with 2.1px white outlines, a solid white key box, white text #ffffff, square corners and no shadow.",
+    "swatches": [
+      "Signal red",
+      "Deep red",
+      "White",
+      "Pale pink"
+    ]
+  },
+  "deco-gold": {
+    "inspiration": "The 1925 Paris exposition and New York's Chrysler Building",
+    "summary": "Gold lines on black inside a double frame, like a grand hotel menu or a film title. Formal without fuss.",
+    "bestFor": "Ceremony run-downs, bars and hotels, year-end galas",
+    "spec": "Lacquer black #12110f with thin gold #d8b24a lines and a double frame; the key box in solid gold, champagne text #f0dca6, serif title, square corners.",
+    "swatches": [
+      "Lacquer black",
+      "Dark panel",
+      "Gold",
+      "Champagne",
+      "Old gold"
     ]
   }
 }

@@ -122,6 +122,96 @@
       inkColor: "#e8eef8", mutedColor: "#94a9cc", accentColor: "#6ba4ff", linkColor: "#7ec8e3",
       strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "ENGINEERING BLUEPRINT · DARK", headerBar: "none", frame: "none",
     },
+    "memphis": {
+      wallTexture: "dots", wallColor: "#ffd9e8", wallIntensity: 0.3,
+      lightMode: "none", lightColor: "#ffffff", lightOpacity: 0.15,
+      shadowMode: "hard", shadowStrength: 0.4,
+      glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#111111", glassHardware: "none",
+      nodeStyle: "color-block", nodeSurface: "#ffffff", nodeSecondary: "#fff3b8", nodeHeroFill: "#d3203f", nodeRadius: 6, trimColor: "#ffd400",
+      inkColor: "#161616", mutedColor: "#3b2a3c", accentColor: "#d3203f", linkColor: "#0b7f80",
+      strokeWeight: 2.1, titleFont: "sans", eyebrowTag: "MEMPHIS · MILAN 1981", headerBar: "shapes", frame: "heavy",
+    },
+    "porcelain": {
+      wallTexture: "none", wallColor: "#f6f9fb", wallIntensity: 0.12,
+      lightMode: "none", lightColor: "#ffffff", lightOpacity: 0.15,
+      shadowMode: "none", shadowStrength: 0.12,
+      glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#111111", glassHardware: "none",
+      nodeStyle: "solid-hero", nodeSurface: "#ffffff", nodeSecondary: "#e6eef8", nodeHeroFill: "#1746a2", nodeRadius: 2, trimColor: "#1746a2",
+      inkColor: "#0f2f78", mutedColor: "#2f4f8f", accentColor: "#1746a2", linkColor: "#1746a2",
+      strokeWeight: 1.4, titleFont: "serif", eyebrowTag: "BLUE AND WHITE PORCELAIN", headerBar: "seal", frame: "double",
+    },
+    "synthwave": {
+      wallTexture: "grid", wallColor: "#1a0b2e", wallIntensity: 0.3,
+      lightMode: "gallery-cone", lightColor: "#ff4fa3", lightOpacity: 0.2,
+      shadowMode: "none", shadowStrength: 0.12,
+      glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#111111", glassHardware: "none",
+      nodeStyle: "flat", nodeSurface: "#2a1450", nodeSecondary: "#22103f", nodeHeroFill: "#4a1450", nodeRadius: 10, trimColor: "#7b5cff",
+      inkColor: "#f7ecff", mutedColor: "#c9b0ee", accentColor: "#ff5fae", linkColor: "#3fe0ff",
+      strokeWeight: 1.6, titleFont: "mono", eyebrowTag: "SYNTHWAVE · 1985", headerBar: "none", frame: "bezel",
+    },
+    "riso-pink-green": {
+      wallTexture: "dots", wallColor: "#f6f1e4", wallIntensity: 0.2,
+      lightMode: "none", lightColor: "#ffffff", lightOpacity: 0.15,
+      shadowMode: "riso", shadowStrength: 0.22,
+      glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#111111", glassHardware: "none",
+      nodeStyle: "solid-hero", nodeSurface: "#fffbf0", nodeSecondary: "#e6efe4", nodeHeroFill: "#ff62b0", nodeRadius: 6, trimColor: "#00594c",
+      inkColor: "#00594c", mutedColor: "#1c6659", accentColor: "#ff62b0", linkColor: "#00594c",
+      strokeWeight: 2.1, titleFont: "sans", eyebrowTag: "RISO · FLUO PINK + FOREST GREEN", headerBar: "none", frame: "none",
+    },
+    "macaron": {
+      wallTexture: "dots", wallColor: "#fff7ef", wallIntensity: 0.12,
+      lightMode: "none", lightColor: "#ffffff", lightOpacity: 0.15,
+      shadowMode: "soft", shadowStrength: 0.12,
+      glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#111111", glassHardware: "none",
+      nodeStyle: "color-block", nodeSurface: "#ffffff", nodeSecondary: "#fdeaf1", nodeHeroFill: "#ffc2d4", nodeRadius: 22, trimColor: "#ffe08a",
+      inkColor: "#53365c", mutedColor: "#6e4f76", accentColor: "#ffb3cb", linkColor: "#3c9c80",
+      strokeWeight: 1.8, titleFont: "sans", eyebrowTag: "MACARON PLANNER", headerBar: "none", frame: "none",
+    },
+    "klein-blue": {
+      wallTexture: "none", wallColor: "#0a2fa8", wallIntensity: 0.12,
+      lightMode: "none", lightColor: "#ffffff", lightOpacity: 0.15,
+      shadowMode: "none", shadowStrength: 0.12,
+      glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#111111", glassHardware: "none",
+      nodeStyle: "solid-hero", nodeSurface: "#0a2fa8", nodeSecondary: "#0a2fa8", nodeHeroFill: "#f2c230", nodeRadius: 0, trimColor: "#ffffff",
+      inkColor: "#ffffff", mutedColor: "#dfe6ff", accentColor: "#f2c230", linkColor: "#ffffff",
+      strokeWeight: 1.6, titleFont: "serif", eyebrowTag: "INTERNATIONAL BLUE", headerBar: "none", frame: "none",
+    },
+    "seventies": {
+      wallTexture: "none", wallColor: "#f6e2bd", wallIntensity: 0.12,
+      lightMode: "none", lightColor: "#ffffff", lightOpacity: 0.15,
+      shadowMode: "none", shadowStrength: 0.12,
+      glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#111111", glassHardware: "none",
+      nodeStyle: "color-block", nodeSurface: "#fff3d9", nodeSecondary: "#edd2a0", nodeHeroFill: "#b8431a", nodeRadius: 14, trimColor: "#f0a51f",
+      inkColor: "#3b1d0e", mutedColor: "#5e3a22", accentColor: "#b8431a", linkColor: "#6b7a1e",
+      strokeWeight: 2.1, titleFont: "sans", eyebrowTag: "LIVING ROOM · 1974", headerBar: "primaries", frame: "none",
+    },
+    "homework-grid": {
+      wallTexture: "grid", wallColor: "#eef6e6", wallIntensity: 0.22,
+      lightMode: "none", lightColor: "#ffffff", lightOpacity: 0.15,
+      shadowMode: "none", shadowStrength: 0.12,
+      glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#111111", glassHardware: "none",
+      nodeStyle: "sketchy", nodeSurface: "#fbfef7", nodeSecondary: "#e2f0d6", nodeHeroFill: "#fde9e6", nodeRadius: 4, trimColor: "#2c7a4b",
+      inkColor: "#1d4a30", mutedColor: "#2c6242", accentColor: "#d02a1e", linkColor: "#2c7a4b",
+      strokeWeight: 1.6, titleFont: "sans", eyebrowTag: "HOMEWORK NOTEBOOK", headerBar: "none", frame: "line",
+    },
+    "swiss-red-poster": {
+      wallTexture: "none", wallColor: "#c8102e", wallIntensity: 0.12,
+      lightMode: "none", lightColor: "#ffffff", lightOpacity: 0.15,
+      shadowMode: "none", shadowStrength: 0.12,
+      glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#111111", glassHardware: "none",
+      nodeStyle: "solid-hero", nodeSurface: "#b00d27", nodeSecondary: "#b00d27", nodeHeroFill: "#ffffff", nodeRadius: 0, trimColor: "#ffffff",
+      inkColor: "#ffffff", mutedColor: "#ffe9ec", accentColor: "#ffffff", linkColor: "#ffffff",
+      strokeWeight: 2.1, titleFont: "sans", eyebrowTag: "SWISS POSTER · ZÜRICH", headerBar: "rule", frame: "none",
+    },
+    "deco-gold": {
+      wallTexture: "none", wallColor: "#12110f", wallIntensity: 0.12,
+      lightMode: "gallery-cone", lightColor: "#f0cf7a", lightOpacity: 0.1,
+      shadowMode: "none", shadowStrength: 0.12,
+      glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#111111", glassHardware: "none",
+      nodeStyle: "solid-hero", nodeSurface: "#1d1b17", nodeSecondary: "#191713", nodeHeroFill: "#d8b24a", nodeRadius: 0, trimColor: "#d8b24a",
+      inkColor: "#f0dca6", mutedColor: "#c9b37c", accentColor: "#d8b24a", linkColor: "#d8b24a",
+      strokeWeight: 1.2, titleFont: "serif", eyebrowTag: "ART DECO · 1925", headerBar: "light-slit", frame: "double",
+    },
     "matcha": {
       wallTexture: "washi", wallColor: "#f7f5ee", wallIntensity: 0.12,
       lightMode: "none", lightColor: "#fffdf5", lightOpacity: 0.2,
@@ -277,6 +367,7 @@
     inside: "不能連到包住自己的 subgraph「{0}」",
     toobig: "圖太大（{0}），請拆成幾張",
     wish: "這裡不會自己想內容，請選一個範本來改，或請 AI 列出步驟再貼上",
+    compare: "這看起來是比較表，不是有先後的流程，畫成流程圖會讓人誤會",
     boxart: "這是用符號拼出來的圖，方塊並排時讀不出誰連到誰，可以請 AI 改寫成步驟",
     picture: "這是 SVG 圖檔的內容，請貼上原本的步驟或 Mermaid",
   };
@@ -290,12 +381,24 @@
   }
 
   /* focus: id of the highlighted box, "" for none, undefined to let the parser decide.
-     dir: "LR" or "TD" for text that names no direction. prefer: the same, as a mere suggestion. */
-  function planOf(source, { focus, dir, prefer, page = 640 } = {}) {
+     dir: "LR" or "TD" for text that names no direction. prefer: the same, as a mere suggestion.
+     paper: one of PAPERS, to fill a page of that shape. */
+  const PAPERS = {
+    "16:9": { ratio: 16 / 9, least: 880 }, "a4": { ratio: 210 / 297, least: 600 }, "a4-wide": { ratio: 297 / 210, least: 840 },
+    "1:1": { ratio: 1, least: 600 }, "9:16": { ratio: 9 / 16, least: 420 },
+  };
+  function planOf(source, { focus, dir, prefer, page = 640, paper } = {}) {
     const res = Flow.parse(source);
     if (!res.ok) return res;
     const { graph } = res;
     applyFocus(graph, focus);
+    if (paper && Object.hasOwn(PAPERS, paper)) {
+      const { ratio, least } = PAPERS[paper];
+      if (graph.auto && dir) graph.direction = dir;
+      const plan = Flow.fit(graph, { ratio, least, top: 56, directions: graph.auto && !dir ? ["LR", "TD"] : [graph.direction] });
+      graph.direction = plan.direction || graph.direction;
+      return { ok: true, graph, plan: { ...plan, page: least, ratio, alt: graph.alt } };
+    }
     if (graph.auto) graph.direction = dir || prefer || graph.direction;
     let plan = Flow.layout(graph);
     if (graph.auto && !dir && graph.direction === "LR" && plan.width > 1500) { // a strip too long to read
@@ -311,6 +414,20 @@
     let h = 0;
     for (const ch of name + JSON.stringify(recipe)) h = (Math.imul(h, 31) + ch.codePointAt(0)) >>> 0;
     return `dsg-${h.toString(36)}`;
+  }
+
+  /* The colours of a style as a Mermaid theme, for places that only show Mermaid's own drawing (GitHub, Notion,
+     Obsidian). Frames, materials and layout cannot come along. */
+  function mermaidTheme(recipe) {
+    const r = recipe;
+    const themeVariables = {
+      background: r.wallColor, primaryColor: r.nodeSurface, primaryTextColor: r.inkColor, primaryBorderColor: r.inkColor,
+      secondaryColor: r.nodeHeroFill, tertiaryColor: r.nodeSecondary, lineColor: r.linkColor, textColor: r.inkColor,
+      edgeLabelBackground: r.wallColor, clusterBkg: r.nodeSecondary, clusterBorder: r.trimColor, titleColor: r.inkColor,
+      actorBkg: r.nodeSurface, actorBorder: r.inkColor, actorTextColor: r.inkColor, signalColor: r.linkColor, signalTextColor: r.inkColor,
+      noteBkgColor: r.nodeHeroFill, noteTextColor: r.inkColor, noteBorderColor: r.accentColor, activationBkgColor: r.nodeSecondary, activationBorderColor: r.accentColor,
+    };
+    return `%%{init: ${JSON.stringify({ theme: "base", themeVariables })}}%%`;
   }
 
   // An SVG that stands on its own: a real size, and none of the marks the page uses for clicking.
@@ -336,8 +453,13 @@
   /* ---- What an AI assistant needs to know to get a picture without placing boxes by hand ----
      Used by the prompts the site copies, by every style spec, llms.txt and the skill. */
   const SITE = "https://seafoamhare.github.io/diagram-style-gallery/";
+  const REPO = "https://github.com/SeafoamHare/diagram-style-gallery";
   const COMMAND = "npx --yes github:SeafoamHare/diagram-style-gallery";
-  function agentShortcut(styleId, lang) {
+  // "kind" is a sort of Mermaid diagram the gallery cannot lay out: drawing that again would only bring the user back.
+  function agentShortcut(styleId, lang, kind = "") {
+    if (kind) return lang === "en"
+      ? `The gallery cannot draw ${kind}. Rewrite it as a Mermaid flowchart first (an ER or class diagram becomes one box per table or class, such as [(ORDER<br/>id, status)], with "1 to many" on the lines), then give your user the link ${SITE}#draw/${styleId}/<text>, where <text> is the Mermaid text percent-encoded as encodeURIComponent does. If a flowchart cannot show it, draw the SVG yourself from the description above.`
+      : `圖鑑畫不了 ${kind}。請先改寫成 Mermaid flowchart（ER 圖或類別圖就一張表或一個類別一格，像 [(ORDER<br/>id, status)]，線上寫「1 對多」），再把這個連結給使用者 ${SITE}#draw/${styleId}/<文字>，<文字> 是用 encodeURIComponent 編碼後的 Mermaid。流程圖表達不了的話，就照上面的說明自己畫 SVG。`;
     return lang === "en" ? [
       `Fastest way: write the diagram as Mermaid (flowchart, sequenceDiagram or stateDiagram) and let the gallery lay it out in this style.`,
       `- If you can run commands (Node 20 or later): save it as diagram.mmd and run \`${COMMAND} diagram.mmd --style ${styleId}\`. It writes diagram.svg.`,
@@ -352,7 +474,7 @@
   }
 
   globalThis.DrawKit = {
-    DEFAULT_STYLE, NOT_FOR_PICTURES, PRESET_RECIPES, PARSE_ERRORS,
-    recipeOf, styleById, withMainColor, planOf, idPrefix, standaloneSVG, agentShortcut, SITE, COMMAND,
+    DEFAULT_STYLE, NOT_FOR_PICTURES, PAPERS, PRESET_RECIPES, PARSE_ERRORS,
+    recipeOf, styleById, withMainColor, planOf, idPrefix, standaloneSVG, mermaidTheme, agentShortcut, SITE, REPO, COMMAND,
   };
 })();

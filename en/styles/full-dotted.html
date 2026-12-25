@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Full-Bleed Dot-Grid Notebook flowchart style for text or Mermaid</title>
-  <meta name="description" content="A dot grid fills the viewport behind a centred, thinly framed diagram card. Works well in full-width pages." />
+  <meta name="description" content="Draw flowcharts in the Full-Bleed Dot-Grid Notebook style from plain text or Mermaid. Download as PNG or SVG. A dot grid fills the viewport behind a centred, thinly framed diagram card. Works well in full-width pages." />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/full-dotted.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/full-dotted.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/full-dotted.html" />
+  <link rel="alternate" hreflang="x-default" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/full-dotted.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="Full-Bleed Dot-Grid Notebook flowchart style for text or Mermaid" />
-  <meta property="og:description" content="A dot grid fills the viewport behind a centred, thinly framed diagram card. Works well in full-width pages." />
+  <meta property="og:description" content="Draw flowcharts in the Full-Bleed Dot-Grid Notebook style from plain text or Mermaid. Download as PNG or SVG. A dot grid fills the viewport behind a centred, thinly framed diagram card. Works well in full-width pages." />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/en/styles/full-dotted.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/full-dotted-architecture.jpg" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/full-dotted-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -21,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../../profiles/full-dotted.en.md" title="Full spec" />
   <link rel="stylesheet" href="../../assets/style-page.css" />
   <script src="../../visits.js" defer></script>
+  <script src="../../assets/page.js" defer></script>
 </head>
 <body style="--paper:#f5f5f5;--ink:#2d3142;--muted:#4f5d75;--accent:#bf4520">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>Full-Bleed Dot-Grid Notebook</h1>
     <p>A dot grid fills the viewport behind a centred, thinly framed diagram card. Works well in full-width pages.</p>
+    <p class="from">Inspired by: A full-bleed dot-grid engineering notebook</p>
     <nav>
       <a class="cta" href="../#composer/mine/full-dotted">Use this for my diagram</a>
+      <button class="btn" data-share>Share</button>
       <a href="../#style/full-dotted">Open in gallery</a>
       <a href="../../profiles/full-dotted.en.md">Full spec</a>
       <a href="../../styles/full-dotted.html" lang="zh-Hant">中文</a>
@@ -53,11 +57,11 @@
       </figure>
     <section>
       <h2>Palette</h2>
-      <ul class="palette"><li><i style="background:#f5f5f5"></i>Dot-grid ground <code>#f5f5f5</code></li><li><i style="background:#ffffff"></i>Card white <code>#ffffff</code></li><li><i style="background:#2d3142"></i>Slate ink <code>#2d3142</code></li><li><i style="background:#bf4520"></i>Brick orange <code>#bf4520</code></li><li><i style="background:#2e5aa8"></i>Link blue <code>#2e5aa8</code></li></ul>
+      <ul class="palette"><li><i style="background:#f5f5f5"></i>Dot-grid ground <button class="link" data-copy="#f5f5f5" title="Copy #f5f5f5"><code>#f5f5f5</code></button></li><li><i style="background:#ffffff"></i>Card white <button class="link" data-copy="#ffffff" title="Copy #ffffff"><code>#ffffff</code></button></li><li><i style="background:#2d3142"></i>Slate ink <button class="link" data-copy="#2d3142" title="Copy #2d3142"><code>#2d3142</code></button></li><li><i style="background:#bf4520"></i>Brick orange <button class="link" data-copy="#bf4520" title="Copy #bf4520"><code>#bf4520</code></button></li><li><i style="background:#2e5aa8"></i>Link blue <button class="link" data-copy="#2e5aa8" title="Copy #2e5aa8"><code>#2e5aa8</code></button></li></ul>
     </section>
     <section>
       <h2>Prompt for your AI</h2>
-      <pre>Draw this diagram in the “Full-Bleed Dot-Grid Notebook” style. Output one self-contained SVG (or HTML with inline SVG).
+      <pre id="prompt">Draw this diagram in the “Full-Bleed Dot-Grid Notebook” style. Output one self-contained SVG (or HTML with inline SVG).
 - Character: A full-bleed dot-grid engineering notebook
 - Palette: Dot-grid ground #f5f5f5 / Card white #ffffff / Slate ink #2d3142 / Brick orange #bf4520 / Link blue #2e5aa8
 - Craft: A full-bleed CSS dot grid carries a floating white-framed diagram card, keeping generous margins and print compatibility.
@@ -66,6 +70,13 @@
 - Type: page title in Geist 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.
 - Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.
 - Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1.</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">Copy</button></p>
+    </section>
+    <section>
+      <h2>Mermaid theme</h2>
+      <p>Where Mermaid is shown as it is, such as GitHub and Notion, put this line before the diagram to give it the colours of this style.</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#f5f5f5&quot;,&quot;primaryColor&quot;:&quot;#ffffff&quot;,&quot;primaryTextColor&quot;:&quot;#2d3142&quot;,&quot;primaryBorderColor&quot;:&quot;#2d3142&quot;,&quot;secondaryColor&quot;:&quot;#f0e5e2&quot;,&quot;tertiaryColor&quot;:&quot;#fafafa&quot;,&quot;lineColor&quot;:&quot;#2e5aa8&quot;,&quot;textColor&quot;:&quot;#2d3142&quot;,&quot;edgeLabelBackground&quot;:&quot;#f5f5f5&quot;,&quot;clusterBkg&quot;:&quot;#fafafa&quot;,&quot;clusterBorder&quot;:&quot;#4f5d75&quot;,&quot;titleColor&quot;:&quot;#2d3142&quot;,&quot;actorBkg&quot;:&quot;#ffffff&quot;,&quot;actorBorder&quot;:&quot;#2d3142&quot;,&quot;actorTextColor&quot;:&quot;#2d3142&quot;,&quot;signalColor&quot;:&quot;#2e5aa8&quot;,&quot;signalTextColor&quot;:&quot;#2d3142&quot;,&quot;noteBkgColor&quot;:&quot;#f0e5e2&quot;,&quot;noteTextColor&quot;:&quot;#2d3142&quot;,&quot;noteBorderColor&quot;:&quot;#bf4520&quot;,&quot;activationBkgColor&quot;:&quot;#fafafa&quot;,&quot;activationBorderColor&quot;:&quot;#bf4520&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">Copy</button></p>
     </section>
     <section>
       <h2>Credit</h2>
@@ -75,7 +86,7 @@
   <footer>
     <a href="terminal.html">← CLI Terminal / TUI Box Drawing</a>
     <a href="https://github.com/SeafoamHare/diagram-style-gallery">GitHub</a>
-    <a href="concrete-fluted.html">Fluted Glass &amp; Gallery Frames →</a>
+    <a href="memphis.html">Memphis 1981 →</a>
   </footer>
 </body>
 </html>

@@ -90,7 +90,7 @@ test("styles come from an id, a recipe file or a share link, with an own main co
   assert.match(svg, /#00857c/);
   assert.equal(draw("--style", edit).out, svg);
   const styles = p.run(["--list", "--json"]).json();
-  assert.equal(styles.length, 33);
+  assert.equal(styles.length, 43);
   for (const { id } of styles) assert.doesNotMatch(draw("--style", id).out, /undefined|NaN/, id);
   assert.match(draw("--style", "swiss", "--color", "fff8e0").err, /hard to see/);
   const recipe = { wallColor: "#101820", inkColor: "#ffffff" };
@@ -131,4 +131,32 @@ test("it refuses to overwrite work that is not its own, or to guess", () => {
     assert.ok(bad.err && !/\n\s+at /.test(bad.err), `${args.join(" ")}: a message, not a stack trace`);
   }
   assert.ok(!p.has("o/b.svg"));
+});
+
+test("--write puts pictures into a document and keeps their names when blocks move", () => {
+  const order = "```mermaid\n---\ntitle: Order system\n---\nflowchart LR\n  A[Order (new)] --> B[Ship]\n```";
+  const login = "```mermaid\nflowchart LR\n  C --> D\n```";
+  const p = project({ "README.md": `# Hi\n\n${order}\n\n1. Then\n\n${login.replace(/^/gm, "   ")}\n\nThe end.\n` });
+  assert.equal(p.run(["README.md", "--write", "--out", "docs"]).code, 0);
+  assert.deepEqual(p.list("docs"), ["README-2.svg", "README-order-system.svg"]);
+  const written = p.read("README.md");
+  assert.match(written, /\[!\[Order system\]\(docs\/README-order-system\.svg\)\]\(https:\/\/seafoamhare\.github\.io\/diagram-style-gallery\/#draw\/blueprint\/[^\s()]+\)/);
+  assert.ok(written.includes(order) && written.includes(login.replace(/^/gm, "   ")), "the source is still there");
+  assert.match(written, /\nThe end\.\n$/);
+
+  // Nothing to do the second time, and a changed source is noticed.
+  assert.equal(p.run(["README.md", "--write", "--out", "docs", "--check"]).code, 0);
+  assert.equal(p.read("README.md"), written);
+  p.put("README.md", `${login}\n\n${written.replace("B[Ship]", "B[Send]")}`);
+  assert.equal(p.run(["README.md", "--write", "--out", "docs", "--check"]).code, 1);
+  assert.equal(p.run(["README.md", "--write", "--out", "docs", "--dark", "blueprint-dark"]).code, 0);
+  assert.match(p.read("docs/README-order-system.svg"), /Send/);
+  assert.ok(p.has("docs/README-1.svg") && p.has("docs/README-order-system-dark.svg"));
+  assert.equal(p.read("README.md").match(/<!-- diagram /g).length, 3);
+
+  assert.equal(p.run(["docs", "--write"]).code, 2);
+  p.run(["README.md", "--write", "--out", "docs", "--page", "16:9"]);
+  assert.match(p.read("docs/README-order-system.svg"), /viewBox="0 0 880 495"/);
+  assert.match(p.read("README.md"), /#draw\/blueprint@16:9\//);
+  assert.equal(p.run(["README.md", "--page", "letter"]).code, 2);
 });

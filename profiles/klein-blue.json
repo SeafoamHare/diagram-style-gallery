@@ -1,0 +1,40 @@
+{
+  "id": "klein-blue",
+  "name": "克萊因藍",
+  "enName": "Klein Blue",
+  "category": "color",
+  "mode": "dark",
+  "inspiration": "Yves Klein 的單色藍畫",
+  "summary": "整張純粹的群青藍，白線白字，只有重點是一塊金黃。投影出來非常搶眼。",
+  "tags": [
+    "彩色",
+    "深色",
+    "極簡"
+  ],
+  "swatches": [
+    {
+      "name": "群青藍",
+      "hex": "#0a2fa8"
+    },
+    {
+      "name": "金黃",
+      "hex": "#f2c230"
+    },
+    {
+      "name": "純白",
+      "hex": "#ffffff"
+    },
+    {
+      "name": "霧白",
+      "hex": "#dfe6ff"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#0a2fa8",
+    "--color-ink": "#ffffff",
+    "--color-muted": "#dfe6ff",
+    "--color-accent": "#f2c230"
+  },
+  "spec": "滿版群青藍 #0a2fa8，方塊同色只留白線 1.6px，主角方塊金黃 #f2c230，文字純白 #ffffff，標題用襯線體。",
+  "prompt": "請使用「克萊因藍（Klein Blue）」風格繪製這張圖表：\n- 靈感與氣質：Yves Klein 的單色藍畫\n- 色票：群青藍 #0a2fa8 / 金黃 #f2c230 / 純白 #ffffff / 霧白 #dfe6ff\n- 視覺工藝：滿版群青藍 #0a2fa8，方塊同色只留白線 1.6px，主角方塊金黃 #f2c230，文字純白 #ffffff，標題用襯線體。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

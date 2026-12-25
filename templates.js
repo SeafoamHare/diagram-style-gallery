@@ -84,10 +84,13 @@
   const legible = (color, bg) => adjustForContrast(color, bg, 5.6);
 
   // Fully saturated faces: the role's own colour with reversed text. Null means a normal material face.
+  const SOLID_FACES = {
+    "solid-hero": { hero: "accentColor", input: "inkColor" },
+    "color-block": { hero: "accentColor", input: "linkColor", sandbox: "trimColor" },
+  };
   function solidFace(r, kind) {
-    if (r.nodeStyle === "solid-hero") return { hero: r.accentColor, input: r.inkColor }[kind] || null;
-    if (r.nodeStyle === "color-block") return { hero: r.accentColor, input: r.linkColor, sandbox: r.trimColor }[kind] || null;
-    return null;
+    const field = (SOLID_FACES[r.nodeStyle] || {})[kind];
+    return field ? r[field] : null;
   }
   function onSolid(fill) {
     return contrastRatio("#f9f8f4", fill) >= contrastRatio("#141517", fill)
@@ -136,8 +139,10 @@
     const glassBlend = r.glassType === "none" ? r.wallColor : blendHex(r.wallColor, r.glassColor, r.glassOpacity * 0.85);
     r.mutedColor = adjustForContrast(r.mutedColor, r.wallColor, 4.7);
     r.mutedColor = adjustForContrast(r.mutedColor, glassBlend, 4.7);
-    if (r.nodeStyle === "color-block" && contrastRatio(onSolid(r.trimColor).sub, r.trimColor) < 4.5) {
-      r.trimColor = adjustForContrast(r.trimColor, onSolid(r.trimColor).sub, 4.7);
+    // A bright face that suits neither white nor black letters gives way a little, keeping its hue.
+    for (const field of Object.values(SOLID_FACES[r.nodeStyle] || {})) {
+      const { sub } = onSolid(r[field]);
+      if (contrastRatio(sub, r[field]) < 4.5) r[field] = adjustForContrast(r[field], sub, 4.7);
     }
     if (!solidFace(r, "hero")) {
       if (contrastRatio(r.inkColor, r.nodeHeroFill) < 6.0) {
@@ -1110,7 +1115,7 @@
   }
 
   // `ratio` (width ÷ height) adds wall around the drawing until the picture has that shape.
-  function renderUserDiagram(r, p, { plan, title, ratio }) {
+  function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio }) {
     const alt = plan.alt || {};
     const sw = Number(r.strokeWeight) || 1.1;
     const rxSmall = Math.min(r.nodeRadius, 2);
@@ -1192,11 +1197,11 @@
     const groups = plan.groups.map((g) => `${renderGlassPane(r, p, g.x, g.y, g.w, g.h)}${g.title ? zoneName(r, g.x, g.y, g.w, g.title) : ""}`).join("");
     const lifelines = plan.lifelines.map((l) => `<path d="M${l.x} ${l.y1}V${l.y2}" stroke="rgba(${ink},0.34)" stroke-width="1" stroke-dasharray="3,3"/>`
       + (l.cut ? `<path d="M${l.x - 6} ${l.y2 - 6}l12 12m0-12l-12 12" stroke="${r.inkColor}" stroke-width="1.4"/>` : "")).join("");
-    const blocks = plan.blocks.map((b) => {
-      const pane = renderGlassPane(r, p, b.x, b.y, b.w, b.h);
-      if (b.kind === "rect") return pane;
+    const blocks = plan.blocks.map((b) => renderGlassPane(r, p, b.x, b.y, b.w, b.h)).join("");
+    // The names go on top of the activation bars, which would hide letters otherwise.
+    const names = plan.blocks.filter((b) => b.kind !== "rect").map((b) => {
       const plate = (x, y, text) => (text ? `<rect x="${x - 4}" y="${y - 12}" width="${+(window.FlowLayout.kit.textWidth(text, FONT.label, 0.6) + 8).toFixed(1)}" height="16" fill="${glass}"/>${words([text], x, y, r.inkColor, "start", ' font-weight="500"')}` : "");
-      return `${pane}<rect x="${b.x}" y="${b.y}" width="${+b.tab.toFixed(1)}" height="18" rx="${rx}" fill="${r.nodeSurface}" stroke="rgba(${ink},0.45)" stroke-width="1"/>
+      return `<rect x="${b.x}" y="${b.y}" width="${+b.tab.toFixed(1)}" height="18" rx="${rx}" fill="${r.nodeSurface}" stroke="rgba(${ink},0.45)" stroke-width="1"/>
         <text x="${+(b.x + b.tab / 2).toFixed(1)}" y="${b.y + 12.5}" fill="${r.mutedColor}" font-size="9" font-weight="600" font-family="${FONT_MONO}" text-anchor="middle" letter-spacing="0.1em">${b.kind.toUpperCase()}</text>
         ${plate(+(b.x + b.tab + 10).toFixed(1), b.y + 13, b.label)}
         ${b.parts.map((q) => `<path d="M${b.x + 6} ${q.y}H${+(b.x + b.w - 6).toFixed(1)}" stroke="rgba(${ink},0.34)" stroke-width="1" stroke-dasharray="5,4"/>${plate(b.x + 14, q.y + 16, q.label)}`).join("")}`;
@@ -1219,6 +1224,7 @@
         ${blocks}
         ${lifelines}
         ${bars}
+        ${names}
         ${labels}
         <g data-layer="connectors" style="cursor:pointer">
           ${plan.messages.map(drawLink).join("\n          ")}

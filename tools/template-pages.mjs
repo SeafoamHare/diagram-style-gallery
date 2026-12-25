@@ -529,4 +529,310 @@ stateDiagram-v2
   Refunded --> [*]` },
     },
   },
+  overtime: {
+    zh: {
+      title: "加班申請流程圖範本：事前同意、補休還是加班費",
+      heading: "加班申請流程圖",
+      lead: "誰要先同意、加班後選補休或加班費、最後由誰登記，一張圖講清楚，月底算薪水時不用再回頭問。",
+      decide: [
+        "臨時加班怎麼辦。範例是先同意再加班，來不及申請的情況可以用下面的版本。",
+        "補休要由員工自己選，也要公司同意，計算方式請依《勞動基準法》的最新規定。",
+        "補休的使用期限，以及到期沒休完怎麼處理。",
+        "由誰核對打卡時數。寫出一個人或一個部門，才不會兩邊各算一次。",
+      ],
+      variant: { name: "臨時加班：先做，隔天補單", why: "客戶臨時出狀況時來不及填單，先傳訊息留下紀錄，隔天補上。", text: `臨時加班流程：
+臨時需要加班 -> 傳訊息告知主管 -> 主管回覆同意？
+主管回覆同意？ -> 處理完再打卡：同意
+主管回覆同意？ -> 明天再處理：不同意
+處理完再打卡 -> 隔天補加班單 -> 主管核對時數 -> 人資登記` },
+    },
+    en: {
+      title: "Overtime request flowchart template: approval first, then time off or pay",
+      heading: "Overtime request flowchart",
+      lead: "Who agrees first, whether the hours become time off or pay, and who records them. Nobody has to ask again on payday.",
+      decide: [
+        "What happens when there was no time to ask. The version below covers it.",
+        "The rules on pay and time off where you are. Check the labour law before you print this.",
+        "How long saved hours can be used, and what happens to those left over.",
+        "Who compares the hours with the clock. Name one person or one team.",
+      ],
+      variant: { name: "Urgent overtime: message now, form tomorrow", why: "When a customer has an emergency there is no time for a form. A message leaves a record, and the form follows.", text: `Urgent overtime:
+Something urgent comes up -> Message the manager -> Manager agrees?
+Manager agrees? -> Finish and clock out: yes
+Manager agrees? -> Leave it for tomorrow: no
+Finish and clock out -> File the form next day -> Manager checks the hours -> HR records it` },
+    },
+  },
+  "travel-expenses": {
+    zh: {
+      title: "出差報帳流程圖範本：單據缺了怎麼辦、幾天內要報",
+      heading: "出差報帳流程圖",
+      lead: "從出差單到撥款入帳，把期限、單據和缺件時的做法寫清楚，會計不用一件一件退。",
+      decide: [
+        "報帳期限。範例是回來後 7 天內，換成你們公司的規定。",
+        "哪些費用一定要單據，哪些可以用說明代替。",
+        "住宿和交通的上限。可以寫進步驟的說明，例如「出差並留單據：住宿每晚上限」。",
+        "撥款日。寫出每月幾號，大家就不會一直問。",
+      ],
+      variant: { name: "先借款再出差：預支的版本", why: "需要先拿錢的出差，回來後多退少補。", text: `出差預支流程：
+提出差單並申請預支 -> 主管核准 -> 會計撥預支款 -> 出差並留單據 -> 結算實際花費 -> 花費比預支多？
+花費比預支多？ -> 補差額給員工：多
+花費比預支多？ -> 退回剩餘款項：少
+補差額給員工 -> 結案
+退回剩餘款項 -> 結案` },
+    },
+    en: {
+      title: "Travel expense flowchart template: deadlines and missing receipts",
+      heading: "Travel expense flowchart",
+      lead: "From the request to the refund, with the deadline and what to do when a receipt is gone. Finance sends fewer claims back.",
+      decide: [
+        "The deadline. The example says 7 days after the trip.",
+        "Which costs need a receipt, and which can be explained in a note.",
+        "Limits for hotels and transport. They fit in the second line of a step.",
+        "The day money is paid out. Write it down and people stop asking.",
+      ],
+      variant: { name: "With an advance: settle up afterwards", why: "When someone needs money before the trip, the difference is settled on return.", text: `Travel advance:
+Request the trip and an advance -> Manager approves -> Finance pays the advance -> Travel and keep receipts -> Add up the real cost -> Cost more than the advance?
+Cost more than the advance? -> Pay the difference: yes
+Cost more than the advance? -> Return what is left: no
+Pay the difference -> Close the claim
+Return what is left -> Close the claim` },
+    },
+  },
+  "org-chart": {
+    zh: {
+      title: "組織圖範本：打字就能排好公司或社團的組織圖",
+      heading: "組織圖",
+      lead: "一行寫一組「主管 -> 部門」，圖會自動排成樹狀。人事異動時改字就好，不用重拉線。",
+      decide: [
+        "寫部門還是寫人名。人名常常換，對外的版本寫部門就好。",
+        "最多畫幾層。三層最清楚，再細的部門各自畫一張。",
+        "虛線主管要不要畫。兩邊都要報告的人，用另一條線接上去。",
+        "更新日期。寫在標題裡，大家才知道是不是最新版。",
+      ],
+      variant: { name: "社團或班級幹部", why: "學校社團、班級、志工隊也能用同樣的寫法。", text: `社團幹部：
+社長 -> 副社長
+副社長 -> 活動組
+副社長 -> 公關組
+副社長 -> 總務組
+活動組 -> 企劃
+活動組 -> 場地
+公關組 -> 文宣
+公關組 -> 社群
+總務組 -> 財務
+總務組 -> 器材` },
+    },
+    en: {
+      title: "Org chart template: type the names, get the tree",
+      heading: "Org chart",
+      lead: "Write one line for each “manager -> team”. The tree is laid out for you, and a change of staff is a change of words.",
+      decide: [
+        "Teams or people. Names change often, so a public chart is better off with teams.",
+        "How many levels. Three read best. Draw a separate chart for the details.",
+        "Whether to show a second manager. Add another line for people who report to two.",
+        "The date. Put it in the title so everyone knows which version is current.",
+      ],
+      variant: { name: "A club or a class", why: "The same few lines work for a school club, a class or volunteers.", text: `Club officers:
+President -> Vice president
+Vice president -> Events
+Vice president -> Outreach
+Vice president -> Logistics
+Events -> Planning
+Events -> Venue
+Outreach -> Posters
+Outreach -> Social media
+Logistics -> Money
+Logistics -> Equipment` },
+    },
+  },
+  restaurant: {
+    zh: {
+      title: "餐廳外場流程圖範本：帶位、點餐、過敏註記到結帳",
+      heading: "餐廳外場流程圖",
+      lead: "新進外場第一天就看得懂的服務順序，特別把過敏和忌口拉出來問，貼在出餐口旁邊最好用。",
+      decide: [
+        "過敏要怎麼傳到廚房。只寫在單上，還是要口頭再說一次。",
+        "客滿時怎麼候位。可以在最前面加一個「有空位？」。",
+        "先結帳還是後結帳，照店裡的做法改。",
+        "外帶和外送另外畫一張，不要混在內用裡。",
+      ],
+      variant: { name: "客人說餐點有問題時", why: "第一線最怕遇到這個情況，先寫好就不慌。", text: `餐點有問題時：
+客人反映餐點有問題 -> 先道歉並問清楚 -> 要重做還是換一道？
+要重做還是換一道？ -> 請廚房優先重做：重做
+要重做還是換一道？ -> 換一道並改單：換
+要重做還是換一道？ -> 取消該品項費用：都不要
+請廚房優先重做 -> 告訴店長並記錄
+換一道並改單 -> 告訴店長並記錄
+取消該品項費用 -> 告訴店長並記錄` },
+    },
+    en: {
+      title: "Restaurant service flowchart template: seating, orders and allergies",
+      heading: "Restaurant service flowchart",
+      lead: "The order of service on one page, with the allergy question where nobody can miss it. It works best next to the pass.",
+      decide: [
+        "How an allergy reaches the kitchen: on the ticket only, or said out loud as well.",
+        "What happens when you are full. Add “Table free?” at the start.",
+        "Whether guests pay before or after they eat.",
+        "Takeaway and delivery. Give them a chart of their own.",
+      ],
+      variant: { name: "When something is wrong with a dish", why: "New staff worry about this most. It is easier with a plan.", text: `Something is wrong with a dish:
+Guest reports a problem -> Apologise and ask what happened -> Remake or replace?
+Remake or replace? -> Kitchen remakes it first: remake
+Remake or replace? -> Change the order: replace
+Remake or replace? -> Take it off the bill: neither
+Kitchen remakes it first -> Tell the manager and note it
+Change the order -> Tell the manager and note it
+Take it off the bill -> Tell the manager and note it` },
+    },
+  },
+  thesis: {
+    zh: {
+      title: "論文研究流程圖範例：從研究主題到結論，可直接改",
+      heading: "論文研究流程圖",
+      lead: "放在論文第三章或計畫書裡的研究流程圖，預試沒過就回去改問卷。改幾個字就是你的，黑白列印也清楚。",
+      decide: [
+        "步驟名稱和章節標題要一致，口委會對照著看。",
+        "量化寫出假設和檢定方法，質性改用下面的版本。",
+        "預試的標準寫成數字，例如 Cronbach's α 要多少以上。",
+        "圖的比例。按「版面」選 A4 直式，太長會自動折成兩欄。",
+      ],
+      variant: { name: "實驗設計：有實驗組和對照組", why: "做實驗或教學介入時，兩組分開做，最後再放在一起比較。", text: `實驗研究流程：
+招募參與者 -> 簽署同意書 -> 前測 -> 隨機分組
+隨機分組 -> 實驗組：新教學法
+隨機分組 -> 對照組：原本教學
+實驗組 -> 後測
+對照組 -> 後測
+後測 -> 比較兩組差異 -> 結論與建議` },
+    },
+    en: {
+      title: "Thesis research flowchart: from topic to conclusions, ready to edit",
+      heading: "Thesis research flowchart",
+      lead: "A research design figure for a thesis or a proposal. If the pilot fails, it goes back to the survey. It stays clear in black and white.",
+      decide: [
+        "Step names that match your chapter titles. Examiners compare them.",
+        "The hypotheses and the tests by name. For interviews, use the survey template's second version.",
+        "A number for the pilot, such as the lowest Cronbach's α you accept.",
+        "The shape of the page. Choose A4 portrait under “Page”, and a long chart folds into two columns.",
+      ],
+      variant: { name: "An experiment with two groups", why: "In an experiment or a teaching study, the two groups split and meet again for the comparison.", text: `Experimental design:
+Recruit participants -> Get consent -> Pre-test -> Assign at random
+Assign at random -> Treatment group: new method
+Assign at random -> Control group: usual method
+Treatment group -> Post-test
+Control group -> Post-test
+Post-test -> Compare the groups -> Conclusions` },
+    },
+  },
+  experiment: {
+    zh: {
+      title: "實驗步驟流程圖範本：自然課、科展的實驗單",
+      heading: "實驗步驟流程圖",
+      lead: "用種子發芽當例子，把提問、預測、操作變因到結論排成一條線。結果和預測不同也沒關係，圖上寫了回到哪一步。",
+      decide: [
+        "只改變一件事。範例只有光線不同，水量和土都一樣。",
+        "怎麼量、量幾次。寫出單位，大家的紀錄才能比較。",
+        "安全事項放在最前面，例如戴護目鏡、請大人點火。",
+        "年紀小的班級把字改短，一格不超過六個字。",
+      ],
+      variant: { name: "科展：從題目到發表", why: "科展時間長，多了討論題目和重複實驗。", text: `科展流程：
+觀察生活找題目 -> 和老師討論 -> 題目做得到？
+題目做得到？ -> 設計實驗：可以
+題目做得到？ -> 縮小題目：太難
+縮小題目 -> 和老師討論
+設計實驗 -> 重複做三次 -> 整理圖表 -> 寫報告 -> 做海報並練習解說` },
+    },
+    en: {
+      title: "Science experiment flowchart template for a lab sheet or a science fair",
+      heading: "Science experiment flowchart",
+      lead: "A seed experiment from question to conclusion. A wrong guess is fine: the chart shows which step to go back to.",
+      decide: [
+        "Change one thing only. Here it is the light. Water and soil stay the same.",
+        "What you measure and how often. Write the unit so results can be compared.",
+        "Safety first: goggles on, an adult lights the burner.",
+        "Short words for young classes, at most three in a box.",
+      ],
+      variant: { name: "Science fair: from idea to display", why: "A fair project takes weeks and adds a talk with the teacher and repeated trials.", text: `Science fair:
+Notice something odd -> Talk to the teacher -> Can we test it?
+Can we test it? -> Plan the experiment: yes
+Can we test it? -> Make the question smaller: too hard
+Make the question smaller -> Talk to the teacher
+Plan the experiment -> Repeat it three times -> Draw the charts -> Write the report -> Make the poster and practise` },
+    },
+  },
+  "water-cycle": {
+    zh: {
+      title: "水循環流程圖範本：蒸發、凝結、降水到回到海洋",
+      heading: "水循環流程圖",
+      lead: "自然課常用的循環圖，最後一步會接回第一步。改幾個字就能換成碳循環、食物鏈或蝴蝶的一生。",
+      decide: [
+        "要不要寫專有名詞。低年級寫「變成水氣」，高年級寫「蒸發」。",
+        "植物的蒸散作用要不要加。加一行「植物蒸散 -> 上升變冷」就好。",
+        "留幾格空白。把字刪掉改成「？」，就是一張學習單。",
+        "顏色。選淺色風格，影印後還看得清楚。",
+      ],
+      variant: { name: "蝴蝶的一生", why: "同樣的寫法換成生命週期，也是繞一圈回到起點。", text: `蝴蝶的一生：
+卵 -> 幼蟲 -> 蛹 -> 成蟲 -> 產卵
+產卵 -> 卵` },
+    },
+    en: {
+      title: "Water cycle diagram template: evaporation, clouds, rain and back",
+      heading: "Water cycle diagram",
+      lead: "A cycle for a science lesson, with the last step leading back to the first. Change a few words and it is the carbon cycle or a food chain.",
+      decide: [
+        "Technical words or plain ones: “evaporates” or “turns into vapour”.",
+        "Whether to add plants. One line does it: Plants give off water -> Air rises and cools.",
+        "Blanks for a worksheet. Replace some words with “?”.",
+        "A light style, so photocopies stay readable.",
+      ],
+      variant: { name: "The life of a butterfly", why: "A life cycle is written the same way and also ends where it began.", text: `Life of a butterfly:
+Egg -> Caterpillar -> Chrysalis -> Butterfly -> Lays eggs
+Lays eggs -> Egg` },
+    },
+  },
+  "pull-request": {
+    zh: {
+      title: "PR 審查流程圖：用 Mermaid 寫，可放進 CONTRIBUTING",
+      heading: "PR 審查流程圖",
+      lead: "從發 PR 到部署，檢查沒過和要改的時候都回到同一格。文字就是 Mermaid，可以直接放進 repo。",
+      decide: [
+        "需要幾個人核准，寫在審查那一格的第二行：`D[同事審查<br/>兩人核准]`。",
+        "哪些檢查一定要過，例如測試、型別、格式。",
+        "誰可以按合併，是作者還是維護者。",
+        "想讓 README 的圖跟著文字更新，用 `node tools/draw.mjs README.md --write`。",
+      ],
+      variant: { name: "緊急修正：先上線再補審查", why: "正式環境壞掉時走的路，事後一定要補上審查。", text: `---
+title: 緊急修正
+---
+flowchart LR
+  A([正式環境出錯]) --> B[開 hotfix 分支]
+  B --> C[修正並加測試]
+  C --> D{一位同事看過？}
+  D -->|是| E[部署]:::core
+  D -->|找不到人| E
+  E --> F[24 小時內補審查]
+  F --> G[寫下原因]` },
+    },
+    en: {
+      title: "Pull request flowchart in Mermaid, ready for CONTRIBUTING.md",
+      heading: "Pull request flowchart",
+      lead: "From opening a pull request to the deploy. Failed checks and requested changes lead back to the same box. The text is Mermaid, so it can live in your repository.",
+      decide: [
+        "How many approvals you need. It fits in a second line: `D[Review<br/>two approvals]`.",
+        "Which checks must pass: tests, types, formatting.",
+        "Who presses merge, the author or a maintainer.",
+        "To redraw the picture when the text changes, use `node tools/draw.mjs README.md --write`.",
+      ],
+      variant: { name: "Hotfix: ship first, review after", why: "For when production is down. The review still happens, only later.", text: `---
+title: Hotfix
+---
+flowchart LR
+  A([Production breaks]) --> B[Hotfix branch]
+  B --> C[Fix it and add a test]
+  C --> D{Someone looked at it?}
+  D -->|yes| E[Deploy]:::core
+  D -->|nobody around| E
+  E --> F[Review within 24 hours]
+  F --> G[Write down the cause]` },
+    },
+  },
 };

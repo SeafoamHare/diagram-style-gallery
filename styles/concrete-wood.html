@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>清水模 × 檜木格柵流程圖風格｜貼上文字就能套用</title>
-  <meta name="description" content="畫布左右兩側與頁首嵌入細緻日式檜木格柵，核心決策節點以淡檜木直紋與深杉木收邊條呈現溫度。" />
+  <meta name="description" content="用「清水模 × 檜木格柵」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。頁首是一排檜木格柵，方塊左側有木條收邊，重點方塊帶淡檜木直紋。" />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-wood.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-wood.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-wood.html" />
+  <link rel="alternate" hreflang="x-default" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-wood.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="清水模 × 檜木格柵流程圖風格｜貼上文字就能套用" />
-  <meta property="og:description" content="畫布左右兩側與頁首嵌入細緻日式檜木格柵，核心決策節點以淡檜木直紋與深杉木收邊條呈現溫度。" />
+  <meta property="og:description" content="用「清水模 × 檜木格柵」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。頁首是一排檜木格柵，方塊左側有木條收邊，重點方塊帶淡檜木直紋。" />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-wood.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/concrete-wood-architecture.png" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/concrete-wood-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -21,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../profiles/concrete-wood.md" title="完整規格" />
   <link rel="stylesheet" href="../assets/style-page.css" />
   <script src="../visits.js" defer></script>
+  <script src="../assets/page.js" defer></script>
 </head>
 <body style="--paper:#ddd9d0;--ink:#201d19;--muted:#46413a;--accent:#7e4016">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>清水模 × 檜木格柵<span lang="en">Concrete · Hinoki Timber &amp; Louvers</span></h1>
-    <p>畫布左右兩側與頁首嵌入細緻日式檜木格柵，核心決策節點以淡檜木直紋與深杉木收邊條呈現溫度。</p>
+    <p>頁首是一排檜木格柵，方塊左側有木條收邊，重點方塊帶淡檜木直紋。</p>
+    <p class="from">靈感：隈研吾日式木格柵 × 住宅清水模</p>
     <nav>
       <a class="cta" href="../#composer/mine/concrete-wood">用這套畫我的圖</a>
+      <button class="btn" data-share>分享</button>
       <a href="../#style/concrete-wood">在圖鑑開啟</a>
       <a href="../profiles/concrete-wood.md">完整規格</a>
       <a href="../en/styles/concrete-wood.html" lang="en">English</a>
@@ -53,11 +57,11 @@
       </figure>
     <section>
       <h2>色票</h2>
-      <ul class="palette"><li><i style="background:#ddd9d0"></i>暖灰模 <code>#ddd9d0</code></li><li><i style="background:#f4e8d4"></i>淡檜木 <code>#f4e8d4</code></li><li><i style="background:#7e4016"></i>杉木褐 <code>#7e4016</code></li><li><i style="background:#2b4b41"></i>苔岩綠 <code>#2b4b41</code></li><li><i style="background:#201d19"></i>墨炭 <code>#201d19</code></li></ul>
+      <ul class="palette"><li><i style="background:#ddd9d0"></i>暖灰模 <button class="link" data-copy="#ddd9d0" title="複製 #ddd9d0"><code>#ddd9d0</code></button></li><li><i style="background:#f4e8d4"></i>淡檜木 <button class="link" data-copy="#f4e8d4" title="複製 #f4e8d4"><code>#f4e8d4</code></button></li><li><i style="background:#7e4016"></i>杉木褐 <button class="link" data-copy="#7e4016" title="複製 #7e4016"><code>#7e4016</code></button></li><li><i style="background:#2b4b41"></i>苔岩綠 <button class="link" data-copy="#2b4b41" title="複製 #2b4b41"><code>#2b4b41</code></button></li><li><i style="background:#201d19"></i>墨炭 <button class="link" data-copy="#201d19" title="複製 #201d19"><code>#201d19</code></button></li></ul>
     </section>
     <section>
-      <h2>給 AI 的 Prompt</h2>
-      <pre>請使用「清水模 × 檜木格柵（Concrete · Hinoki Timber &amp; Louvers）」風格繪製這張圖表：
+      <h2>給 AI 的說明</h2>
+      <pre id="prompt">請使用「清水模 × 檜木格柵（Concrete · Hinoki Timber &amp; Louvers）」風格繪製這張圖表：
 - 靈感與氣質：隈研吾日式木格柵 × 住宅清水模
 - 色票：暖灰模 #ddd9d0 / 淡檜木 #f4e8d4 / 杉木褐 #7e4016 / 苔岩綠 #2b4b41 / 墨炭 #201d19
 - 視覺工藝：暖灰清水模 #ddd9d0 搭配左右邊緣垂直木格柵與頁首格柵條；核心節點使用淡檜木直紋 #f4e8d4 與左側 4.5px 杉木實木條 #8b4b1e。
@@ -66,6 +70,13 @@
 - 字體：頁面標題 Geist 500；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。
 - 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。
 - 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">複製</button></p>
+    </section>
+    <section>
+      <h2>Mermaid 主題</h2>
+      <p>GitHub、Notion 這類直接顯示 Mermaid 的地方，把這一行貼在圖的最前面，就會換成這套的顏色。</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#ddd9d0&quot;,&quot;primaryColor&quot;:&quot;#f2efe8&quot;,&quot;primaryTextColor&quot;:&quot;#201d19&quot;,&quot;primaryBorderColor&quot;:&quot;#201d19&quot;,&quot;secondaryColor&quot;:&quot;#f4e8d4&quot;,&quot;tertiaryColor&quot;:&quot;#e8e4db&quot;,&quot;lineColor&quot;:&quot;#2b4b41&quot;,&quot;textColor&quot;:&quot;#201d19&quot;,&quot;edgeLabelBackground&quot;:&quot;#ddd9d0&quot;,&quot;clusterBkg&quot;:&quot;#e8e4db&quot;,&quot;clusterBorder&quot;:&quot;#8b4b1e&quot;,&quot;titleColor&quot;:&quot;#201d19&quot;,&quot;actorBkg&quot;:&quot;#f2efe8&quot;,&quot;actorBorder&quot;:&quot;#201d19&quot;,&quot;actorTextColor&quot;:&quot;#201d19&quot;,&quot;signalColor&quot;:&quot;#2b4b41&quot;,&quot;signalTextColor&quot;:&quot;#201d19&quot;,&quot;noteBkgColor&quot;:&quot;#f4e8d4&quot;,&quot;noteTextColor&quot;:&quot;#201d19&quot;,&quot;noteBorderColor&quot;:&quot;#7e4016&quot;,&quot;activationBkgColor&quot;:&quot;#e8e4db&quot;,&quot;activationBorderColor&quot;:&quot;#7e4016&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">複製</button></p>
     </section>
   </main>
   <footer>

@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>清水模 × 晨光切面流程圖風格｜貼上文字就能套用</title>
-  <meta name="description" content="兩道 35° 斜射暖晨光切過素面清水模牆，方框投下俐落 4×5px 硬邊日照陰影，頁首帶有一道光縫橫條。" />
+  <meta name="description" content="用「清水模 × 晨光切面」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。兩道暖色晨光斜斜切過清水模牆，方塊投下俐落的影子，頁首有一道光縫。" />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-light.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-light.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-light.html" />
+  <link rel="alternate" hreflang="x-default" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-light.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="清水模 × 晨光切面流程圖風格｜貼上文字就能套用" />
-  <meta property="og:description" content="兩道 35° 斜射暖晨光切過素面清水模牆，方框投下俐落 4×5px 硬邊日照陰影，頁首帶有一道光縫橫條。" />
+  <meta property="og:description" content="用「清水模 × 晨光切面」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。兩道暖色晨光斜斜切過清水模牆，方塊投下俐落的影子，頁首有一道光縫。" />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-light.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/concrete-light-architecture.png" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/concrete-light-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -21,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../profiles/concrete-light.md" title="完整規格" />
   <link rel="stylesheet" href="../assets/style-page.css" />
   <script src="../visits.js" defer></script>
+  <script src="../assets/page.js" defer></script>
 </head>
 <body style="--paper:#d9d8d3;--ink:#18191b;--muted:#3d4045;--accent:#7c3c0a">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>清水模 × 晨光切面<span lang="en">Concrete · Skylight &amp; Hard Shadow</span></h1>
-    <p>兩道 35° 斜射暖晨光切過素面清水模牆，方框投下俐落 4×5px 硬邊日照陰影，頁首帶有一道光縫橫條。</p>
+    <p>兩道暖色晨光斜斜切過清水模牆，方塊投下俐落的影子，頁首有一道光縫。</p>
+    <p class="from">靈感：安藤忠雄《光之教堂》斜射天光與硬邊建築陰影</p>
     <nav>
       <a class="cta" href="../#composer/mine/concrete-light">用這套畫我的圖</a>
+      <button class="btn" data-share>分享</button>
       <a href="../#style/concrete-light">在圖鑑開啟</a>
       <a href="../profiles/concrete-light.md">完整規格</a>
       <a href="../en/styles/concrete-light.html" lang="en">English</a>
@@ -53,11 +57,11 @@
       </figure>
     <section>
       <h2>色票</h2>
-      <ul class="palette"><li><i style="background:#d9d8d3"></i>清水模 <code>#d9d8d3</code></li><li><i style="background:#f0efeb"></i>受光面 <code>#f0efeb</code></li><li><i style="background:#fff9e8"></i>暖天光 <code>#fff9e8</code></li><li><i style="background:#7c3c0a"></i>古銅褐 <code>#7c3c0a</code></li><li><i style="background:#24435e"></i>影岩藍 <code>#24435e</code></li></ul>
+      <ul class="palette"><li><i style="background:#d9d8d3"></i>清水模 <button class="link" data-copy="#d9d8d3" title="複製 #d9d8d3"><code>#d9d8d3</code></button></li><li><i style="background:#f0efeb"></i>受光面 <button class="link" data-copy="#f0efeb" title="複製 #f0efeb"><code>#f0efeb</code></button></li><li><i style="background:#fff9e8"></i>暖天光 <button class="link" data-copy="#fff9e8" title="複製 #fff9e8"><code>#fff9e8</code></button></li><li><i style="background:#7c3c0a"></i>古銅褐 <button class="link" data-copy="#7c3c0a" title="複製 #7c3c0a"><code>#7c3c0a</code></button></li><li><i style="background:#24435e"></i>影岩藍 <button class="link" data-copy="#24435e" title="複製 #24435e"><code>#24435e</code></button></li></ul>
     </section>
     <section>
-      <h2>給 AI 的 Prompt</h2>
-      <pre>請使用「清水模 × 晨光切面（Concrete · Skylight &amp; Hard Shadow）」風格繪製這張圖表：
+      <h2>給 AI 的說明</h2>
+      <pre id="prompt">請使用「清水模 × 晨光切面（Concrete · Skylight &amp; Hard Shadow）」風格繪製這張圖表：
 - 靈感與氣質：安藤忠雄《光之教堂》斜射天光與硬邊建築陰影
 - 色票：清水模 #d9d8d3 / 受光面 #f0efeb / 暖天光 #fff9e8 / 古銅褐 #7c3c0a / 影岩藍 #24435e
 - 視覺工藝：素面清水模 #d9d8d3 搭配兩道斜射暖天光柱與右下微陰影；節點投射 4×5px 硬邊日照陰影；古銅褐 #7c3c0a 與影岩藍 #24435e 強調核心與遠端路徑。
@@ -66,6 +70,13 @@
 - 字體：頁面標題 Geist 500；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。
 - 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。
 - 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">複製</button></p>
+    </section>
+    <section>
+      <h2>Mermaid 主題</h2>
+      <p>GitHub、Notion 這類直接顯示 Mermaid 的地方，把這一行貼在圖的最前面，就會換成這套的顏色。</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#d9d8d3&quot;,&quot;primaryColor&quot;:&quot;#f0efeb&quot;,&quot;primaryTextColor&quot;:&quot;#18191b&quot;,&quot;primaryBorderColor&quot;:&quot;#18191b&quot;,&quot;secondaryColor&quot;:&quot;#ebe3d9&quot;,&quot;tertiaryColor&quot;:&quot;#e6e5e0&quot;,&quot;lineColor&quot;:&quot;#24435e&quot;,&quot;textColor&quot;:&quot;#18191b&quot;,&quot;edgeLabelBackground&quot;:&quot;#d9d8d3&quot;,&quot;clusterBkg&quot;:&quot;#e6e5e0&quot;,&quot;clusterBorder&quot;:&quot;#9c9a94&quot;,&quot;titleColor&quot;:&quot;#18191b&quot;,&quot;actorBkg&quot;:&quot;#f0efeb&quot;,&quot;actorBorder&quot;:&quot;#18191b&quot;,&quot;actorTextColor&quot;:&quot;#18191b&quot;,&quot;signalColor&quot;:&quot;#24435e&quot;,&quot;signalTextColor&quot;:&quot;#18191b&quot;,&quot;noteBkgColor&quot;:&quot;#ebe3d9&quot;,&quot;noteTextColor&quot;:&quot;#18191b&quot;,&quot;noteBorderColor&quot;:&quot;#7c3c0a&quot;,&quot;activationBkgColor&quot;:&quot;#e6e5e0&quot;,&quot;activationBorderColor&quot;:&quot;#7c3c0a&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">複製</button></p>
     </section>
   </main>
   <footer>

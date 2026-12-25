@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- tools/build.mjs writes the English version of this page to en/index.html -->
-  <title>免費流程圖產生器｜打字就能畫，33 套風格，免登入</title>
-  <meta name="description" content="打幾行步驟或貼上 Mermaid，自動排成流程圖，套用藍圖、蒙德里安、清水模等 33 套風格，下載 PNG 或 SVG。免費、免登入。" />
+  <title>免費流程圖產生器｜打字就能畫，43 套風格，免登入</title>
+  <meta name="description" content="打幾行步驟或貼上 Mermaid，自動排成流程圖，套用藍圖、蒙德里安、清水模等 43 套風格，下載 PNG 或 SVG。免費、免登入。" />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/" />
-  <link rel="alternate" hreflang="x-default" href="https://seafoamhare.github.io/diagram-style-gallery/" />
+  <link rel="alternate" hreflang="x-default" href="https://seafoamhare.github.io/diagram-style-gallery/en/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="幾行字，變成好看的流程圖" />
-  <meta property="og:description" content="打幾行步驟或貼上 Mermaid，從 33 套風格挑一套，下載 PNG 或 SVG。免費、免登入、無浮水印。" />
+  <meta property="og:description" content="打幾行步驟或貼上 Mermaid，從 43 套風格挑一套，下載 PNG 或 SVG。免費、免登入、無浮水印。" />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/" />
   <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/assets/og.png" />
   <meta property="og:image:width" content="1200" />
@@ -24,6 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="styles.css" />
+  <script>if (/^#(composer|draw|r|template)\b/.test(location.hash)) document.documentElement.classList.add("to-maker"); // a link to a diagram does not show the gallery first</script>
 </head>
 <body data-view="gallery">
   <a class="skip-link" href="#galleryGrid">跳到圖鑑</a>
@@ -34,8 +35,8 @@
       <button class="btn" id="btnModeGallery">← 所有風格</button>
       <button class="btn" id="btnFavOnly" hidden></button>
       <a class="btn" id="headerGithub" data-visit="github-header" href="https://github.com/SeafoamHare/diagram-style-gallery" target="_blank" rel="noopener" title="在 GitHub 給星" aria-label="在 GitHub 給星"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub</span></a>
-      <button class="btn" id="btnTheme"></button>
-      <button class="btn" id="btnLang" aria-label="切換語言"></button>
+      <button class="btn" id="btnTheme">☾</button>
+      <a class="btn" id="btnLang" href="en/" hreflang="en" lang="en" data-raw>English</a>
     </div>
   </header>
 
@@ -44,29 +45,37 @@
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-copy">
         <h1 id="heroTitle">幾行字，變成好看的流程圖</h1>
-        <p>打幾行步驟或貼上 Mermaid，從 33 套風格挑一套，下載 PNG 或 SVG。免費、免登入、無浮水印。</p>
+        <p>打幾行步驟或貼上 Mermaid，從 43 套風格挑一套，下載 PNG 或 SVG。免費、免登入、無浮水印。</p>
         <button class="btn btn-accent btn-lg" id="btnModeComposer">✎ 畫我的圖</button>
         <p class="hero-or">或從範本開始改</p>
-        <div class="chips" id="heroSamples"></div>
+        <div class="chips" id="heroSamples"><!-- build:hero-samples --><a class="chip" href="templates/leave-request.html" data-sample="leave-request">請假</a><a class="chip" href="templates/returns.html" data-sample="returns">退貨退款</a><a class="chip" href="templates/onboarding.html" data-sample="onboarding">新人報到</a><a class="chip" href="templates/research.html" data-sample="research">問卷研究</a><a class="chip" href="templates/experiment.html" data-sample="experiment">實驗步驟</a><a class="chip" href="templates/order-system.html" data-sample="order-system">系統架構</a><a class="chip" href="templates.html">全部範本 →</a><!-- /build:hero-samples --></div>
+        <p class="hero-also"><a href="guides/draw-with-ai.html">讓 AI 幫你畫</a> <a href="guides/mermaid-in-readme.html">用指令放進 README</a></p>
       </div>
       <figure class="hero-demo">
         <figcaption>你打的字</figcaption>
-        <pre class="hero-text" id="heroText" data-raw></pre>
+        <pre class="hero-text" id="heroText" data-raw><!-- build:hero-text -->訂單出貨：
+客戶下單 -&gt; 哪裡有貨？
+哪裡有貨？ -&gt; 撿貨：倉庫
+哪裡有貨？ -&gt; 調貨：門市
+哪裡有貨？ -&gt; 補貨：都沒有
+撿貨 -&gt; 包裝出貨
+調貨 -&gt; 包裝出貨
+補貨 -&gt; 包裝出貨<!-- /build:hero-text --></pre>
         <span class="hero-arrow" aria-hidden="true">→</span>
-        <button class="hero-pic" id="heroPic" aria-label="看這套風格"></button>
-        <div class="hero-styles" id="heroStyles" role="group" aria-label="換一套風格看看"></div>
+        <button class="hero-pic" id="heroPic" aria-label="看這套風格"><!-- build:hero-pic --><img src="thumbs/porcelain-everyday.webp" width="960" height="737" alt="青花瓷, 日常流程圖" fetchpriority="high" decoding="async" /><!-- /build:hero-pic --></button>
+        <div class="hero-styles" id="heroStyles" role="group" aria-label="換一套風格看看"><!-- build:hero-styles --><button data-hero="porcelain" aria-pressed="true" class="active"><i style="background:linear-gradient(135deg, #f6f9fb 50%, #1746a2 50%)"></i>青花瓷</button><button data-hero="blueprint" aria-pressed="false" class=""><i style="background:linear-gradient(135deg, #f4f7fb 50%, #1b4f9c 50%)"></i>工程藍圖</button><button data-hero="memphis" aria-pressed="false" class=""><i style="background:linear-gradient(135deg, #ffd9e8 50%, #d3203f 50%)"></i>孟菲斯 1981</button><button data-hero="sketchy" aria-pressed="false" class=""><i style="background:linear-gradient(135deg, #f5f5f5 50%, #bf4520 50%)"></i>手繪白板風</button><button data-hero="synthwave" aria-pressed="false" class=""><i style="background:linear-gradient(135deg, #1a0b2e 50%, #ff5fae 50%)"></i>合成波夜色</button><!-- /build:hero-styles --></div>
       </figure>
     </section>
     <section class="controls-wrap" aria-label="篩選與切換控制列">
       <div class="controls-inner">
         <div class="controls-row">
-          <div class="category-tabs" id="categoryTabs"></div>
+          <div class="category-tabs" id="categoryTabs"><!-- build:tabs --><button class="cat-tab active" aria-pressed="true" data-cat="all">全部風格<span class="n">45</span></button><button class="cat-tab " aria-pressed="false" data-cat="color">彩色與生活<span class="n">10</span></button><button class="cat-tab " aria-pressed="false" data-cat="concrete">清水模建築專題<span class="n">11</span></button><button class="cat-tab " aria-pressed="false" data-cat="presets">經典技術預設<span class="n">8</span></button><button class="cat-tab " aria-pressed="false" data-cat="art">藝術與平面史<span class="n">5</span></button><button class="cat-tab " aria-pressed="false" data-cat="industrial">工業與儀器<span class="n">4</span></button><button class="cat-tab " aria-pressed="false" data-cat="interactive">特殊技法與互動<span class="n">5</span></button><button class="cat-tab " aria-pressed="false" data-cat="custom">客製氛圍配色<span class="n">2</span></button><!-- /build:tabs --></div>
           <div class="filter-row">
             <div class="search-box">
               <span class="icon" aria-hidden="true">⌕</span>
               <input type="search" id="searchInput" aria-label="搜尋風格" placeholder="搜尋風格" autocomplete="off" />
             </div>
-            <select class="comp-select" id="useSelect" aria-label="用途"></select>
+            <select class="comp-select" id="useSelect" aria-label="用途"><!-- build:uses --><option value="all">用途不限</option><option value="slides">簡報</option><option value="report">報告與論文</option><option value="handbook">手冊與公告</option><option value="docs">技術文件</option><option value="teaching">教學</option><option value="social">貼文與海報</option><option value="print">列印</option><!-- /build:uses --></select>
             <select class="comp-select" id="modeSelect" aria-label="明暗">
               <option value="all">深淺不限</option>
               <option value="light">淺色</option>
@@ -85,8 +94,938 @@
     </section>
 
     <main class="gallery-main">
-      <div class="gallery-grid" id="galleryGrid" tabindex="-1"></div>
+      <div class="gallery-grid" id="galleryGrid" tabindex="-1"><!-- build:gallery -->
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/memphis/everyday" data-open-id="memphis" data-open-diag="everyday"><img src="thumbs/memphis-everyday.webp" width="960" height="737" alt="孟菲斯 1981, 日常流程圖" fetchpriority="high" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="memphis" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="memphis" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="memphis" data-open-diag="everyday" data-added="2026-12-25">孟菲斯 1981</h2>
+<div class="card-en">孟菲斯設計團體，米蘭 1981</div>
+</div>
+</div>
+<p class="card-summary">粉紅點點牆配黃色菱形、紅色方塊和土耳其綠線條，右上角三個幾何小圖。熱鬧、好笑，一眼就記得。</p>
+<button class="btn card-use" data-use="memphis">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/mondrian/everyday" data-open-id="mondrian" data-open-diag="everyday"><img src="thumbs/mondrian-everyday.webp" width="960" height="737" alt="蒙德里安風格派, 日常流程圖" fetchpriority="high" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="mondrian" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="mondrian" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="mondrian" data-open-diag="everyday">蒙德里安風格派</h2>
+<div class="card-en">荷蘭風格派 De Stijl（蒙德里安三原色正交構成）</div>
+</div>
+</div>
+<p class="card-summary">2px 粗黑正交網格框線鎖定純實心紅／黃／藍原色方塊，頁首附三原色比例條，視覺衝擊極強。</p>
+<button class="btn card-use" data-use="mondrian">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/porcelain/everyday" data-open-id="porcelain" data-open-diag="everyday"><img src="thumbs/porcelain-everyday.webp" width="960" height="737" alt="青花瓷, 日常流程圖" fetchpriority="high" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="porcelain" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="porcelain" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="porcelain" data-open-diag="everyday" data-added="2026-12-25">青花瓷</h2>
+<div class="card-en">明代青花瓷，鈷藍畫在白釉上</div>
+</div>
+</div>
+<p class="card-summary">白釉底、鈷藍線條和雙線外框，右上角一方小印。只用一種藍，安靜又有份量。</p>
+<button class="btn card-use" data-use="porcelain">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/concrete-fluted/everyday" data-open-id="concrete-fluted" data-open-diag="everyday"><img src="thumbs/concrete-fluted-everyday.webp" width="960" height="737" alt="長虹玻璃 × 藝廊掛畫, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="concrete-fluted" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="concrete-fluted" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="concrete-fluted" data-open-diag="everyday">長虹玻璃 × 藝廊掛畫</h2>
+<div class="card-en">台日極簡清水模住宅 × 美術館無框掛畫</div>
+</div>
+</div>
+<p class="card-summary">清水模牆配霧黑細框，重點方塊多一圈畫框內襯，像掛在藝廊裡。步驟有分組時，分組底下是直紋的長虹玻璃。</p>
+<button class="btn card-use" data-use="concrete-fluted">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/synthwave/everyday" data-open-id="synthwave" data-open-diag="everyday"><img src="thumbs/synthwave-everyday.webp" width="960" height="737" alt="合成波夜色, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="synthwave" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="synthwave" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="synthwave" data-open-diag="everyday" data-added="2026-12-25">合成波夜色</h2>
+<div class="card-en">80 年代合成器唱片封面與霓虹招牌</div>
+</div>
+</div>
+<p class="card-summary">深紫夜空打上粉紅斜光，配電光藍連線和螢光粉重點。適合晚上看的圖。</p>
+<button class="btn card-use" data-use="synthwave">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/apollo/everyday" data-open-id="apollo" data-open-diag="everyday"><img src="thumbs/apollo-everyday.webp" width="960" height="737" alt="NASA 阿波羅技術手冊, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="apollo" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="apollo" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="apollo" data-open-diag="everyday">NASA 阿波羅技術手冊</h2>
+<div class="card-en">1969 Apollo 太空飛行系統技術手冊圖紙</div>
+</div>
+</div>
+<p class="card-summary">四周是 A–D、1–3 的工程座標圖框，鋪製圖格線，底部有標題欄（TITLE / SHEET / SCALE），像從太空船手冊撕下來的一頁。</p>
+<button class="btn card-use" data-use="apollo">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/matcha/everyday" data-open-id="matcha" data-open-diag="everyday"><img src="thumbs/matcha-everyday.webp" width="960" height="737" alt="抹茶綠 × 米白紙, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="matcha" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="matcha" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="matcha" data-open-diag="everyday">抹茶綠 × 米白紙</h2>
+<div class="card-en">京都抹茶茶室 × 溫暖手工棉紙</div>
+</div>
+</div>
+<p class="card-summary">柔和米白紙底配深抹茶綠與青松綠連線，閱讀久了最不疲勞的溫潤自然風格。</p>
+<button class="btn card-use" data-use="matcha">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/riso-pink-green/everyday" data-open-id="riso-pink-green" data-open-diag="everyday"><img src="thumbs/riso-pink-green-everyday.webp" width="960" height="737" alt="Riso 螢光粉 × 森林綠, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="riso-pink-green" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="riso-pink-green" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="riso-pink-green" data-open-diag="everyday" data-added="2026-12-25">Riso 螢光粉 × 森林綠</h2>
+<div class="card-en">獨立刊物常用的兩色孔版印刷</div>
+</div>
+</div>
+<p class="card-summary">只用螢光粉和森林綠兩個版，邊緣帶一點套印錯位。像剛從孔版機印出來的小誌。</p>
+<button class="btn card-use" data-use="riso-pink-green">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/blueprint/everyday" data-open-id="blueprint" data-open-diag="everyday"><img src="thumbs/blueprint-everyday.webp" width="960" height="737" alt="工程藍圖（淺）, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="blueprint" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="blueprint" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="blueprint" data-open-diag="everyday">工程藍圖（淺）</h2>
+<div class="card-en">傳統建築工程藍圖與系統白皮書</div>
+</div>
+</div>
+<p class="card-summary">清爽淡藍紙底與沉穩藏青線條，高辨識度、零干擾，最適合日常工程設計文件與 README。</p>
+<button class="btn card-use" data-use="blueprint">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/sketchy/everyday" data-open-id="sketchy" data-open-diag="everyday"><img src="thumbs/sketchy-everyday.webp" width="960" height="737" alt="手繪白板風（Sketchy）, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="sketchy" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="sketchy" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="sketchy" data-open-diag="everyday">手繪白板風（Sketchy）</h2>
+<div class="card-en">Excalidraw / 團隊白板草圖手感</div>
+</div>
+</div>
+<p class="card-summary">線條像用白板筆畫的，微微抖動，親切沒有距離感。適合還在討論的草案。</p>
+<button class="btn card-use" data-use="sketchy">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/macaron/everyday" data-open-id="macaron" data-open-diag="everyday"><img src="thumbs/macaron-everyday.webp" width="960" height="737" alt="馬卡龍手帳, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="macaron" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="macaron" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="macaron" data-open-diag="everyday" data-added="2026-12-25">馬卡龍手帳</h2>
+<div class="card-en">甜點櫥窗與手帳貼紙</div>
+</div>
+</div>
+<p class="card-summary">奶油底、圓圓的方塊，配草莓粉、檸檬黃和薄荷綠。柔軟、可愛，字還是看得清楚。</p>
+<button class="btn card-use" data-use="macaron">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/constructivism/everyday" data-open-id="constructivism" data-open-diag="everyday"><img src="thumbs/constructivism-everyday.webp" width="960" height="737" alt="蘇式建構主義, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="constructivism" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="constructivism" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="constructivism" data-open-diag="everyday">蘇式建構主義</h2>
+<div class="card-en">1925 蘇聯構成主義宣傳海報（Rodchenko / El Lissitzky）</div>
+</div>
+</div>
+<p class="card-summary">黑底紅邊重磅標題橫幅、四角幾何紅黑斜切三角，搭配實心深紅與純黑反白塊面，戲劇張力十足。</p>
+<button class="btn card-use" data-use="constructivism">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/klein-blue/everyday" data-open-id="klein-blue" data-open-diag="everyday"><img src="thumbs/klein-blue-everyday.webp" width="960" height="737" alt="克萊因藍, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="klein-blue" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="klein-blue" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="klein-blue" data-open-diag="everyday" data-added="2026-12-25">克萊因藍</h2>
+<div class="card-en">Yves Klein 的單色藍畫</div>
+</div>
+</div>
+<p class="card-summary">整張純粹的群青藍，白線白字，只有重點是一塊金黃。投影出來非常搶眼。</p>
+<button class="btn card-use" data-use="klein-blue">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/concrete-bronze/everyday" data-open-id="concrete-bronze" data-open-diag="everyday"><img src="thumbs/concrete-bronze-everyday.webp" width="960" height="737" alt="茶色玻璃 × 暖橡木家具, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="concrete-bronze" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="concrete-bronze" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="concrete-bronze" data-open-diag="everyday">茶色玻璃 × 暖橡木家具</h2>
+<div class="card-en">京都建築旅宿 × 煙燻茶玻與實木層板</div>
+</div>
+</div>
+<p class="card-summary">清水模牆配暖白方塊，每個方塊底下一條橡木收邊，沉靜溫潤。步驟有分組時，分組底下是煙燻茶色玻璃。</p>
+<button class="btn card-use" data-use="concrete-bronze">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/seventies/everyday" data-open-id="seventies" data-open-diag="everyday"><img src="thumbs/seventies-everyday.webp" width="960" height="737" alt="七〇年代客廳, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="seventies" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="seventies" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="seventies" data-open-diag="everyday" data-added="2026-12-25">七〇年代客廳</h2>
+<div class="card-en">1970 年代的壁紙、鍋具和唱片封套</div>
+</div>
+</div>
+<p class="card-summary">焦糖底配酪梨綠、南瓜橘和蜂蜜黃，頂上一條色帶。溫暖的復古感。</p>
+<button class="btn card-use" data-use="seventies">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/braun/everyday" data-open-id="braun" data-open-diag="everyday"><img src="thumbs/braun-everyday.webp" width="960" height="737" alt="Braun 德國功能主義, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="braun" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="braun" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="braun" data-open-diag="everyday">Braun 德國功能主義</h2>
+<div class="card-en">Dieter Rams 1960s 德國百靈經典工業設計</div>
+</div>
+</div>
+<p class="card-summary">霧面鋁灰底、圓角方塊，右上角是百靈經典的橘紅、綠、黑三顆圓鈕。</p>
+<button class="btn card-use" data-use="braun">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/indigo-amber/everyday" data-open-id="indigo-amber" data-open-diag="everyday"><img src="thumbs/indigo-amber-everyday.webp" width="960" height="737" alt="深夜靛藍 × 琥珀金, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="indigo-amber" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="indigo-amber" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="indigo-amber" data-open-diag="everyday">深夜靛藍 × 琥珀金</h2>
+<div class="card-en">深夜靛藍夜空 × 溫潤琥珀金微光</div>
+</div>
+</div>
+<p class="card-summary">沉邃午夜靛藍畫布配琥珀金核心路徑與晴空藍遠端連線，高雅且科技感十足。</p>
+<button class="btn card-use" data-use="indigo-amber">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/homework-grid/everyday" data-open-id="homework-grid" data-open-diag="everyday"><img src="thumbs/homework-grid-everyday.webp" width="960" height="737" alt="國語作業簿, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="homework-grid" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="homework-grid" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="homework-grid" data-open-diag="everyday" data-added="2026-12-25">國語作業簿</h2>
+<div class="card-en">台灣小學的綠格作業簿與老師的紅筆</div>
+</div>
+</div>
+<p class="card-summary">淺綠格子紙、鉛筆感的綠線，重點用老師的紅筆圈起來。在台灣讀過小學的人都認得。</p>
+<button class="btn card-use" data-use="homework-grid">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/blueprint-dark/everyday" data-open-id="blueprint-dark" data-open-diag="everyday"><img src="thumbs/blueprint-dark-everyday.webp" width="960" height="737" alt="工程藍圖（深）, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="blueprint-dark" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="blueprint-dark" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="blueprint-dark" data-open-diag="everyday">工程藍圖（深）</h2>
+<div class="card-en">深海藍圖夜覽模式</div>
+</div>
+</div>
+<p class="card-summary">深海軍藍畫布搭配明亮天藍核心線條，長時間閱讀護眼，適合深色主題文件與簡報。</p>
+<button class="btn card-use" data-use="blueprint-dark">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/terminal/everyday" data-open-id="terminal" data-open-diag="everyday"><img src="thumbs/terminal-everyday.webp" width="960" height="737" alt="終端機 ASCII 面板, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="terminal" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="terminal" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="terminal" data-open-diag="everyday">終端機 ASCII 面板</h2>
+<div class="card-en">現代 CLI / TUI 終端機視窗介面</div>
+</div>
+</div>
+<p class="card-summary">深墨終端機視窗框架搭配等寬字體與單一亮橘強調色，與 CLI 開發工具氣質天然契合。</p>
+<button class="btn card-use" data-use="terminal">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/swiss-red-poster/everyday" data-open-id="swiss-red-poster" data-open-diag="everyday"><img src="thumbs/swiss-red-poster-everyday.webp" width="960" height="737" alt="瑞士海報・滿版紅, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="swiss-red-poster" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="swiss-red-poster" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="swiss-red-poster" data-open-diag="everyday" data-added="2026-12-25">瑞士海報・滿版紅</h2>
+<div class="card-en">蘇黎世 1950–60 年代的網格海報</div>
+</div>
+</div>
+<p class="card-summary">滿版正紅、白線、白色主角方塊，沒有任何裝飾。貼在牆上隔著走廊也看得到。</p>
+<button class="btn card-use" data-use="swiss-red-poster">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/bauhaus/everyday" data-open-id="bauhaus" data-open-diag="everyday"><img src="thumbs/bauhaus-everyday.webp" width="960" height="737" alt="包浩斯德紹, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="bauhaus" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="bauhaus" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="bauhaus" data-open-diag="everyday">包浩斯德紹</h2>
+<div class="card-en">德國包浩斯學院（紅圓・藍方・黃三角構成主義）</div>
+</div>
+</div>
+<p class="card-summary">溫潤暖紙底配紅圓藍方黃三角標誌，方框左側嵌以 5px 紅／藍／黃模組原色色條，比蒙德里安更節制耐看。</p>
+<button class="btn card-use" data-use="bauhaus">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/deco-gold/everyday" data-open-id="deco-gold" data-open-diag="everyday"><img src="thumbs/deco-gold-everyday.webp" width="960" height="737" alt="裝飾藝術・黑金, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="deco-gold" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="deco-gold" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="deco-gold" data-open-diag="everyday" data-added="2026-12-25">裝飾藝術・黑金</h2>
+<div class="card-en">1925 巴黎博覽會與紐約克萊斯勒大樓</div>
+</div>
+</div>
+<p class="card-summary">黑底金線加雙層外框，像老飯店的菜單和電影片頭。隆重但不花俏。</p>
+<button class="btn card-use" data-use="deco-gold">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/concrete-frosted/everyday" data-open-id="concrete-frosted" data-open-diag="everyday"><img src="thumbs/concrete-frosted-everyday.webp" width="960" height="737" alt="霧面玉砂玻璃 × 無印白灰, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="concrete-frosted" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="concrete-frosted" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="concrete-frosted" data-open-diag="everyday">霧面玉砂玻璃 × 無印白灰</h2>
+<div class="card-en">無印極簡建築 × 柔霧玉砂玻璃隔屏</div>
+</div>
+</div>
+<p class="card-summary">清水模牆、霧白方塊，只有重點用一點低飽和的紅磚色。步驟有分組時，分組底下是乳白的霧面玻璃。</p>
+<button class="btn card-use" data-use="concrete-frosted">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/swiss/everyday" data-open-id="swiss" data-open-diag="everyday"><img src="thumbs/swiss-everyday.webp" width="960" height="737" alt="瑞士國際主義地鐵圖, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="swiss" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="swiss" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="swiss" data-open-diag="everyday">瑞士國際主義地鐵圖</h2>
+<div class="card-en">Massimo Vignelli 紐約地鐵圖與瑞士國際排印風格</div>
+</div>
+</div>
+<p class="card-summary">頂部 5px 重黑橫條、加粗軌道連線、黑底與紅底反白車站膠囊標籤，掃描效率與視覺秩序滿分。</p>
+<button class="btn card-use" data-use="swiss">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/default/everyday" data-open-id="default" data-open-diag="everyday"><img src="thumbs/default-everyday.webp" width="960" height="737" alt="編輯部象牙紙（淺）, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="default" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="default" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="default" data-open-diag="everyday">編輯部象牙紙（淺）</h2>
+<div class="card-en">經典學術論文與設計評論雜誌</div>
+</div>
+</div>
+<p class="card-summary">淺灰紙底搭配優雅襯線標題與磚橘點綴，呈現沉穩的人文出版質感。</p>
+<button class="btn card-use" data-use="default">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/full-dotted/everyday" data-open-id="full-dotted" data-open-diag="everyday"><img src="thumbs/full-dotted-everyday.webp" width="960" height="737" alt="滿版點陣工作紙, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="full-dotted" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="full-dotted" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="full-dotted" data-open-diag="everyday">滿版點陣工作紙</h2>
+<div class="card-en">滿版點陣工程筆記本 × 懸浮卡片排版</div>
+</div>
+</div>
+<p class="card-summary">全視窗點陣方格背景搭配居中的細框圖表卡片，適合嵌入全寬網頁展示頁。</p>
+<button class="btn card-use" data-use="full-dotted">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/ukiyoe/everyday" data-open-id="ukiyoe" data-open-diag="everyday"><img src="thumbs/ukiyoe-everyday.webp" width="960" height="737" alt="浮世繪和紙版畫, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="ukiyoe" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="ukiyoe" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="ukiyoe" data-open-diag="everyday">浮世繪和紙版畫</h2>
+<div class="card-en">江戶木版浮世繪・藍染與朱紅落款印章</div>
+</div>
+</div>
+<p class="card-summary">和紙紋理的底、藍染雙層外框、明體標題，右上角蓋一方朱紅印章，刻的是標題的第一個字。</p>
+<button class="btn card-use" data-use="ukiyoe">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/concrete-clear/everyday" data-open-id="concrete-clear" data-open-diag="everyday"><img src="thumbs/concrete-clear-everyday.webp" width="960" height="737" alt="超白清玻璃 × 黑鐵石材, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="concrete-clear" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="concrete-clear" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="concrete-clear" data-open-diag="everyday">超白清玻璃 × 黑鐵石材</h2>
+<div class="card-en">極簡點支式玻璃幕牆 × 黑鐵礦物石材量體</div>
+</div>
+</div>
+<p class="card-summary">冷白方塊配極細的黑鐵框，清爽俐落。步驟有分組時，分組底下是透明玻璃，四個角用不鏽鋼釘固定。</p>
+<button class="btn card-use" data-use="concrete-clear">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/crt/everyday" data-open-id="crt" data-open-diag="everyday"><img src="thumbs/crt-everyday.webp" width="960" height="737" alt="CRT 螢光示波器, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="crt" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="crt" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="crt" data-open-diag="everyday">CRT 螢光示波器</h2>
+<div class="card-en">實驗室 P31 綠磷光體陰極射線示波器</div>
+</div>
+</div>
+<p class="card-summary">圓角螢幕邊框、48px 刻度格線與細掃描線，全面等寬字體搭配亮綠磷光與琥珀色觸發告警。</p>
+<button class="btn card-use" data-use="crt">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/default-dark/everyday" data-open-id="default-dark" data-open-diag="everyday"><img src="thumbs/default-dark-everyday.webp" width="960" height="737" alt="編輯部深炭紙（深）, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="default-dark" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="default-dark" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="default-dark" data-open-diag="everyday">編輯部深炭紙（深）</h2>
+<div class="card-en">深夜書房精裝出版風</div>
+</div>
+</div>
+<p class="card-summary">石板藍底搭配柔白襯線標題與暖亮橘強調色，低刺眼且富有質感。</p>
+<button class="btn card-use" data-use="default-dark">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/risograph/everyday" data-open-id="risograph" data-open-diag="everyday"><img src="thumbs/risograph-everyday.webp" width="960" height="737" alt="Risograph 雙色油印, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="risograph" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="risograph" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="risograph" data-open-diag="everyday">Risograph 雙色油印</h2>
+<div class="card-en">獨立出版孔版雙色油印（鈷藍＋珊瑚紅錯版套印）</div>
+</div>
+</div>
+<p class="card-summary">再生米紙網點肌理，僅用鈷藍與珊瑚紅兩色油墨印製，每個節點皆帶 4px 錯版紅墨位移套印效果。</p>
+<button class="btn card-use" data-use="risograph">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/concrete-atelier/everyday" data-open-id="concrete-atelier" data-open-diag="everyday"><img src="thumbs/concrete-atelier-everyday.webp" width="960" height="737" alt="清水模 × 光・玻・木極簡總合, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="concrete-atelier" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="concrete-atelier" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="concrete-atelier" data-open-diag="everyday">清水模 × 光・玻・木極簡總合</h2>
+<div class="card-en">極簡建築工作室（安藤光影 × 低鐵玻璃 × 檜木）</div>
+</div>
+</div>
+<p class="card-summary">清水模牆、一道斜射晨光，重點方塊有檜木的木紋。步驟有分組時，分組底下是磨砂玻璃，層次最豐富。</p>
+<button class="btn card-use" data-use="concrete-atelier">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/graphite/everyday" data-open-id="graphite" data-open-diag="everyday"><img src="thumbs/graphite-everyday.webp" width="960" height="737" alt="石墨銅色（淺）, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="graphite" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="graphite" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="graphite" data-open-diag="everyday">石墨銅色（淺）</h2>
+<div class="card-en">精密製圖石墨筆芯與氧化紅銅</div>
+</div>
+</div>
+<p class="card-summary">暖石墨灰紙底搭配沉穩紅銅色與深銅連線，俐落克制的現代工程美學。</p>
+<button class="btn card-use" data-use="graphite">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/concrete-shadow/everyday" data-open-id="concrete-shadow" data-open-diag="everyday"><img src="thumbs/concrete-shadow-everyday.webp" width="960" height="737" alt="暗室天光清水模, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="concrete-shadow" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="concrete-shadow" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="concrete-shadow" data-open-diag="everyday">暗室天光清水模</h2>
+<div class="card-en">Peter Zumthor 瓦爾斯溫泉 × 深夜混凝土藝廊</div>
+</div>
+</div>
+<p class="card-summary">深色清水模牆，一束暖光斜斜打進來，重點方塊像背光的琥珀木。步驟有分組時，分組底下是煙燻玻璃。</p>
+<button class="btn card-use" data-use="concrete-shadow">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/graphite-dark/everyday" data-open-id="graphite-dark" data-open-diag="everyday"><img src="thumbs/graphite-dark-everyday.webp" width="960" height="737" alt="石墨銅色（深）, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="graphite-dark" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="graphite-dark" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="graphite-dark" data-open-diag="everyday">石墨銅色（深）</h2>
+<div class="card-en">陽極氧化深灰鋁與亮銅光澤</div>
+</div>
+</div>
+<p class="card-summary">高質感深石墨底搭配溫潤亮銅強調線，兼具科技感與精緻度。</p>
+<button class="btn card-use" data-use="graphite-dark">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/concrete-light/everyday" data-open-id="concrete-light" data-open-diag="everyday"><img src="thumbs/concrete-light-everyday.webp" width="960" height="737" alt="清水模 × 晨光切面, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="concrete-light" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="concrete-light" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="concrete-light" data-open-diag="everyday">清水模 × 晨光切面</h2>
+<div class="card-en">安藤忠雄《光之教堂》斜射天光與硬邊建築陰影</div>
+</div>
+</div>
+<p class="card-summary">兩道暖色晨光斜斜切過清水模牆，方塊投下俐落的影子，頁首有一道光縫。</p>
+<button class="btn card-use" data-use="concrete-light">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/mono-print/everyday" data-open-id="mono-print" data-open-diag="everyday"><img src="thumbs/mono-print-everyday.webp" width="960" height="737" alt="黑白印刷（淺）, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="mono-print" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="mono-print" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="mono-print" data-open-diag="everyday">黑白印刷（淺）</h2>
+<div class="card-en">黑白雷射影印與經典教科書圖版</div>
+</div>
+</div>
+<p class="card-summary">純粹黑白灰階，僅靠線寬、虛實與填充密度分層，黑白列印也 100% 不失真。</p>
+<button class="btn card-use" data-use="mono-print">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/concrete-glass/everyday" data-open-id="concrete-glass" data-open-diag="everyday"><img src="thumbs/concrete-glass-everyday.webp" width="960" height="737" alt="清水模 × 清玻璃幕牆, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="concrete-glass" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="concrete-glass" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="concrete-glass" data-open-diag="everyday">清水模 × 清玻璃幕牆</h2>
+<div class="card-en">21_21 Design Sight 銀灰混凝土與低鐵玻璃幕牆</div>
+</div>
+</div>
+<p class="card-summary">冷銀灰的牆配冰青色重點，清透冷靜。步驟有分組時，分組底下是帶斜反光的冰青玻璃。</p>
+<button class="btn card-use" data-use="concrete-glass">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/mono-print-dark/everyday" data-open-id="mono-print-dark" data-open-diag="everyday"><img src="thumbs/mono-print-dark-everyday.webp" width="960" height="737" alt="黑白印刷（深）, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="mono-print-dark" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="mono-print-dark" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="mono-print-dark" data-open-diag="everyday">黑白印刷（深）</h2>
+<div class="card-en">反相底片與高對比黑白版畫</div>
+</div>
+</div>
+<p class="card-summary">純粹深黑底搭配俐落純白線條與灰階區塊，極致俐落的無彩色深色版本。</p>
+<button class="btn card-use" data-use="mono-print-dark">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/concrete-wood/everyday" data-open-id="concrete-wood" data-open-diag="everyday"><img src="thumbs/concrete-wood-everyday.webp" width="960" height="737" alt="清水模 × 檜木格柵, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="concrete-wood" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="concrete-wood" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="concrete-wood" data-open-diag="everyday">清水模 × 檜木格柵</h2>
+<div class="card-en">隈研吾日式木格柵 × 住宅清水模</div>
+</div>
+</div>
+<p class="card-summary">頁首是一排檜木格柵，方塊左側有木條收邊，重點方塊帶淡檜木直紋。</p>
+<button class="btn card-use" data-use="concrete-wood">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/concrete-cedar/everyday" data-open-id="concrete-cedar" data-open-diag="everyday"><img src="thumbs/concrete-cedar-everyday.webp" width="960" height="737" alt="杉板紋板模清水模, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="concrete-cedar" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="concrete-cedar" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="concrete-cedar" data-open-diag="everyday">杉板紋板模清水模</h2>
+<div class="card-en">傳統杉板紋板模清水混凝土 × 霧黑鐵件與胡桃木</div>
+</div>
+</div>
+<p class="card-summary">混凝土牆上留著一條條杉木板的印痕，配霧黑鐵件和深胡桃木收邊。</p>
+<button class="btn card-use" data-use="concrete-cedar">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/concrete/everyday" data-open-id="concrete" data-open-diag="everyday"><img src="thumbs/concrete-everyday.webp" width="960" height="737" alt="原版純清水模, 日常流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="concrete" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="concrete" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="concrete" data-open-diag="everyday">原版純清水模</h2>
+<div class="card-en">安藤忠雄純素面清水混凝土 × 耐候鋼鏽紅</div>
+</div>
+</div>
+<p class="card-summary">最樸素的清水模牆，方塊是直角，沒有多餘裝飾，只用鐵鏽紅點出重點。</p>
+<button class="btn card-use" data-use="concrete">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/explore/architecture" data-open-id="explore" data-open-diag="architecture"><img src="thumbs/explore-architecture.webp" width="960" height="737" alt="互動點擊展開（Explore）, 系統架構圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"><span class="pill pill-note">僅 架構</span></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="explore" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="explore" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="explore" data-open-diag="architecture">互動點擊展開（Explore）</h2>
+<div class="card-en">互動式技術導覽文件（內建零依賴點擊檢視面板）</div>
+</div>
+</div>
+<p class="card-summary">點任何一個元件，就會打開它的說明、程式碼位置和安全邊界。適合帶新人認識系統。</p>
+<button class="btn card-use" data-use="explore">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card ">
+<div class="card-stage">
+<a class="stage-link" href="#style/motion/flowchart" data-open-id="motion" data-open-diag="flowchart"><img src="thumbs/motion-flowchart.webp" width="960" height="737" alt="動態流動演示（Motion）, Agent 流程圖" loading="lazy" decoding="async" /></a>
+<div class="stage-badges"><span class="pill pill-note">僅 流程/時序</span></div>
+<div class="stage-quick">
+<button class="icon-btn " data-fav="motion" aria-pressed="false" title="加入收藏" aria-label="加入收藏">☆</button>
+<button class="icon-btn " data-cmp="motion" aria-pressed="false" title="加入並排對比（最多 4 套）">＋ 對比</button>
+</div>
+</div>
+<div class="card-body">
+<div class="card-title-row">
+<div>
+<h2 class="card-title" data-open-id="motion" data-open-diag="flowchart">動態流動演示（Motion）</h2>
+<div class="card-en">逐步引導式動畫流程與時序圖</div>
+</div>
+</div>
+<p class="card-summary">虛線會流動、步驟會依序亮起，一眼看懂資料往哪裡走。系統設定減少動態時會停下來。</p>
+<button class="btn card-use" data-use="motion">用這套畫我的圖</button>
+</div>
+</article>
+<article class="card card-invite">
+<div class="invite-mark" aria-hidden="true">＋</div>
+<h2 class="card-title">這裡留給你的風格</h2>
+<p>改一套成你喜歡的樣子，在「更多」裡按投稿。收錄後會有自己的一頁，卡片標上你的 GitHub 帳號。</p>
+<div class="card-actions">
+<button class="btn btn-sm" data-start-composer>開始做一套</button>
+<a class="btn btn-sm" href="https://github.com/SeafoamHare/diagram-style-gallery/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">怎麼投稿</a>
+</div>
+</article><!-- /build:gallery --></div>
     </main>
+
+    <section class="doors" aria-label="其他用法">
+      <div class="door">
+        <h2>交給你的 AI</h2>
+        <p>把這句話和你的流程貼給 ChatGPT、Claude 或 Gemini，它會給你一個連結，打開就是畫好的圖。</p>
+        <pre id="aiLine">請讀 https://seafoamhare.github.io/diagram-style-gallery/llms.txt ，挑一套適合的風格，幫我把這個流程畫成圖：</pre>
+        <div class="card-actions">
+          <button class="btn btn-sm" data-copy-from="aiLine">複製這句話</button>
+          <a href="guides/draw-with-ai.html">怎麼說，結果會更好</a>
+        </div>
+      </div>
+      <div class="door">
+        <h2>放進 README 和 CI</h2>
+        <p>一行指令把 Mermaid 換成淺色和深色兩版 SVG，原始碼收在圖下面。不用安裝 Chromium。</p>
+        <pre data-raw id="readmeLine">npx --yes github:SeafoamHare/diagram-style-gallery README.md --dark blueprint-dark --write</pre>
+        <div class="card-actions">
+          <button class="btn btn-sm" data-copy-from="readmeLine">複製指令</button>
+          <a href="guides/mermaid-in-readme.html">用 GitHub Action 自動更新</a>
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- ==================== COMPOSER STUDIO MODE ==================== -->
@@ -115,6 +1054,14 @@
         <div class="preview-bar">
           <button class="btn btn-sm" id="btnZoom">⤢ 放大</button>
           <button class="btn btn-sm" id="btnMineFlip">⇄ 換方向</button>
+          <select class="comp-select" id="minePaper" aria-label="版面">
+            <option value="">版面自動</option>
+            <option value="16:9">簡報 16:9</option>
+            <option value="a4">A4 直式</option>
+            <option value="a4-wide">A4 橫式</option>
+            <option value="1:1">方形貼文</option>
+            <option value="9:16">限動 9:16</option>
+          </select>
           <div class="preview-actions">
             <button class="btn" id="btnCompShare">分享連結</button>
             <button class="btn" id="btnCompCopyImage">複製圖片</button>
@@ -125,6 +1072,7 @@
                 <button id="btnCompSvg">下載 SVG</button>
                 <button id="btnCompHtml">下載 HTML</button>
                 <button id="btnCompCopyPrompt">複製給 AI</button>
+                <button id="btnCompTheme" title="給只能顯示 Mermaid 原本樣子的地方，例如 GitHub 和 Notion">複製成 Mermaid 主題</button>
                 <button id="btnCompSave">存成我的風格</button>
                 <button id="btnCompSaveNew" hidden>另存成新的風格</button>
                 <button id="btnCompSubmit">投稿到圖鑑</button>
@@ -133,13 +1081,24 @@
           </div>
         </div>
         <div class="composer-stage" id="composerStage"></div>
+        <form class="box-edit" id="boxEdit" role="dialog" aria-label="改這個方塊" autocomplete="off" hidden>
+          <input type="text" id="boxName" maxlength="120" aria-label="方塊上的字" enterkeyhint="done" />
+          <div class="box-edit-actions">
+            <button type="button" class="btn btn-sm" id="btnBoxFocus" aria-pressed="false">標成重點</button>
+            <button type="button" class="btn btn-sm" id="btnBoxNext">＋ 下一步</button>
+            <button class="btn btn-sm btn-accent">完成</button>
+          </div>
+          <p class="box-edit-note" id="boxNote" role="status"></p>
+        </form>
         <div class="preview-foot">
-          <span id="previewHint">點圖中的方塊，可以標成重點。</span>
+          <span id="previewHint">點圖中的方塊，可以直接改字、標重點、加下一步。</span>
           <button class="wcag-pill warn" id="wcagBadge" hidden></button>
         </div>
         <div class="star-ask" role="status">
           <p id="starAsk" hidden>
-            <span>覺得好用嗎？給顆星，讓更多人找得到它。</span>
+            <span id="starAskText"></span>
+            <button class="btn btn-sm" id="btnAskSubmit" hidden>投稿到圖鑑</button>
+            <button class="btn btn-sm" id="btnAskShare" hidden>分享這個網站</button>
             <a class="btn btn-sm" id="starAskLink" data-visit="github-after-download" href="https://github.com/SeafoamHare/diagram-style-gallery" target="_blank" rel="noopener">★ 在 GitHub 給星</a>
             <button class="btn btn-sm" id="btnStarAskClose">不用了</button>
           </p>
@@ -189,11 +1148,13 @@
       <a href="https://github.com/SeafoamHare/diagram-style-gallery/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">投稿風格</a>
       <a href="https://github.com/SeafoamHare/diagram-style-gallery/issues/new/choose" target="_blank" rel="noopener">回報問題</a>
       <a href="templates.html">流程圖範本</a>
+      <a href="guides/mermaid-to-image.html">把 Mermaid 變成圖片</a>
+      <a href="guides/mermaid-themes.html">Mermaid 主題比較</a>
       <a href="llms.txt">給 AI agent 的索引</a>
     </nav>
     <details class="footer-styles">
       <summary>所有風格頁面</summary>
-      <!-- build:style-links --><ul><li><a href="styles/concrete-fluted.html">長虹玻璃 × 藝廊掛畫 · Fluted Glass &amp; Gallery Frames</a></li><li><a href="styles/concrete-bronze.html">茶色玻璃 × 暖橡木家具 · Bronze Tea Glass &amp; Oak Furniture</a></li><li><a href="styles/concrete-frosted.html">霧面玉砂玻璃 × 無印白灰 · Acid-Etched Frosted Glass &amp; Matte Objects</a></li><li><a href="styles/concrete-clear.html">超白清玻璃 × 黑鐵石材 · Ultra-Clear Low-Iron Glass &amp; Black Steel</a></li><li><a href="styles/concrete-atelier.html">清水模 × 光・玻・木極簡總合 · Concrete Atelier · Light, Glass &amp; Timber</a></li><li><a href="styles/concrete-shadow.html">暗室天光清水模 · Nocturnal Concrete · Gallery Skylight</a></li><li><a href="styles/concrete-light.html">清水模 × 晨光切面 · Concrete · Skylight &amp; Hard Shadow</a></li><li><a href="styles/concrete-glass.html">清水模 × 清玻璃幕牆 · Concrete · Low-Iron Frosted Curtain</a></li><li><a href="styles/concrete-wood.html">清水模 × 檜木格柵 · Concrete · Hinoki Timber &amp; Louvers</a></li><li><a href="styles/concrete-cedar.html">杉板紋板模清水模 · Board-Formed Cedar Concrete &amp; Black Steel</a></li><li><a href="styles/concrete.html">原版純清水模 · Pure Exposed Concrete · Baseline</a></li><li><a href="styles/blueprint.html">工程藍圖（淺） · Blueprint · Light Preset</a></li><li><a href="styles/blueprint-dark.html">工程藍圖（深） · Blueprint · Dark Preset</a></li><li><a href="styles/default.html">編輯部象牙紙（淺） · Default Editorial · Light Preset</a></li><li><a href="styles/default-dark.html">編輯部深炭紙（深） · Default Editorial · Dark Preset</a></li><li><a href="styles/graphite.html">石墨銅色（淺） · Graphite Copper · Light Preset</a></li><li><a href="styles/graphite-dark.html">石墨銅色（深） · Graphite Copper · Dark Preset</a></li><li><a href="styles/mono-print.html">黑白印刷（淺） · Mono-Print · Light Preset</a></li><li><a href="styles/mono-print-dark.html">黑白印刷（深） · Mono-Print · Dark Preset</a></li><li><a href="styles/mondrian.html">蒙德里安風格派 · De Stijl · Neo-Plasticism</a></li><li><a href="styles/constructivism.html">蘇式建構主義 · Soviet Constructivism · 1925</a></li><li><a href="styles/bauhaus.html">包浩斯德紹 · Bauhaus Dessau · 1923</a></li><li><a href="styles/ukiyoe.html">浮世繪和紙版畫 · Ukiyo-e · Washi Woodblock Print</a></li><li><a href="styles/risograph.html">Risograph 雙色油印 · Risograph · 2-Ink Cobalt &amp; Coral</a></li><li><a href="styles/apollo.html">NASA 阿波羅技術手冊 · Apollo Flight Manual Schematic</a></li><li><a href="styles/braun.html">Braun 德國功能主義 · Braun · Dieter Rams Functionalism</a></li><li><a href="styles/swiss.html">瑞士國際主義地鐵圖 · Swiss International · Transit System</a></li><li><a href="styles/crt.html">CRT 螢光示波器 · Oscilloscope · P31 Phosphor Glass</a></li><li><a href="styles/matcha.html">抹茶綠 × 米白紙 · Matcha Green &amp; Warm Cream Paper</a></li><li><a href="styles/indigo-amber.html">深夜靛藍 × 琥珀金 · Midnight Indigo &amp; Warm Amber Gold</a></li><li><a href="styles/explore.html">互動點擊展開（Explore） · Interactive Click-to-Inspect Architecture</a></li><li><a href="styles/motion.html">動態流動演示（Motion） · Animated Flow &amp; Sequence Playback</a></li><li><a href="styles/sketchy.html">手繪白板風（Sketchy） · Hand-Drawn Whiteboard Filter</a></li><li><a href="styles/terminal.html">終端機 ASCII 面板 · CLI Terminal / TUI Box Drawing</a></li><li><a href="styles/full-dotted.html">滿版點陣工作紙 · Full-Bleed Dot-Grid Notebook</a></li></ul><!-- /build:style-links -->
+      <!-- build:style-links --><ul><li><a href="styles/concrete-fluted.html">長虹玻璃 × 藝廊掛畫 · Fluted Glass &amp; Gallery Frames</a></li><li><a href="styles/concrete-bronze.html">茶色玻璃 × 暖橡木家具 · Bronze Tea Glass &amp; Oak Furniture</a></li><li><a href="styles/concrete-frosted.html">霧面玉砂玻璃 × 無印白灰 · Acid-Etched Frosted Glass &amp; Matte Objects</a></li><li><a href="styles/concrete-clear.html">超白清玻璃 × 黑鐵石材 · Ultra-Clear Low-Iron Glass &amp; Black Steel</a></li><li><a href="styles/concrete-atelier.html">清水模 × 光・玻・木極簡總合 · Concrete Atelier · Light, Glass &amp; Timber</a></li><li><a href="styles/concrete-shadow.html">暗室天光清水模 · Nocturnal Concrete · Gallery Skylight</a></li><li><a href="styles/concrete-light.html">清水模 × 晨光切面 · Concrete · Skylight &amp; Hard Shadow</a></li><li><a href="styles/concrete-glass.html">清水模 × 清玻璃幕牆 · Concrete · Low-Iron Frosted Curtain</a></li><li><a href="styles/concrete-wood.html">清水模 × 檜木格柵 · Concrete · Hinoki Timber &amp; Louvers</a></li><li><a href="styles/concrete-cedar.html">杉板紋板模清水模 · Board-Formed Cedar Concrete &amp; Black Steel</a></li><li><a href="styles/concrete.html">原版純清水模 · Pure Exposed Concrete · Baseline</a></li><li><a href="styles/blueprint.html">工程藍圖（淺） · Blueprint · Light Preset</a></li><li><a href="styles/blueprint-dark.html">工程藍圖（深） · Blueprint · Dark Preset</a></li><li><a href="styles/default.html">編輯部象牙紙（淺） · Default Editorial · Light Preset</a></li><li><a href="styles/default-dark.html">編輯部深炭紙（深） · Default Editorial · Dark Preset</a></li><li><a href="styles/graphite.html">石墨銅色（淺） · Graphite Copper · Light Preset</a></li><li><a href="styles/graphite-dark.html">石墨銅色（深） · Graphite Copper · Dark Preset</a></li><li><a href="styles/mono-print.html">黑白印刷（淺） · Mono-Print · Light Preset</a></li><li><a href="styles/mono-print-dark.html">黑白印刷（深） · Mono-Print · Dark Preset</a></li><li><a href="styles/mondrian.html">蒙德里安風格派 · De Stijl · Neo-Plasticism</a></li><li><a href="styles/constructivism.html">蘇式建構主義 · Soviet Constructivism · 1925</a></li><li><a href="styles/bauhaus.html">包浩斯德紹 · Bauhaus Dessau · 1923</a></li><li><a href="styles/ukiyoe.html">浮世繪和紙版畫 · Ukiyo-e · Washi Woodblock Print</a></li><li><a href="styles/risograph.html">Risograph 雙色油印 · Risograph · 2-Ink Cobalt &amp; Coral</a></li><li><a href="styles/apollo.html">NASA 阿波羅技術手冊 · Apollo Flight Manual Schematic</a></li><li><a href="styles/braun.html">Braun 德國功能主義 · Braun · Dieter Rams Functionalism</a></li><li><a href="styles/swiss.html">瑞士國際主義地鐵圖 · Swiss International · Transit System</a></li><li><a href="styles/crt.html">CRT 螢光示波器 · Oscilloscope · P31 Phosphor Glass</a></li><li><a href="styles/matcha.html">抹茶綠 × 米白紙 · Matcha Green &amp; Warm Cream Paper</a></li><li><a href="styles/indigo-amber.html">深夜靛藍 × 琥珀金 · Midnight Indigo &amp; Warm Amber Gold</a></li><li><a href="styles/explore.html">互動點擊展開（Explore） · Interactive Click-to-Inspect Architecture</a></li><li><a href="styles/motion.html">動態流動演示（Motion） · Animated Flow &amp; Sequence Playback</a></li><li><a href="styles/sketchy.html">手繪白板風（Sketchy） · Hand-Drawn Whiteboard Filter</a></li><li><a href="styles/terminal.html">終端機 ASCII 面板 · CLI Terminal / TUI Box Drawing</a></li><li><a href="styles/full-dotted.html">滿版點陣工作紙 · Full-Bleed Dot-Grid Notebook</a></li><li><a href="styles/memphis.html">孟菲斯 1981 · Memphis 1981</a></li><li><a href="styles/porcelain.html">青花瓷 · Blue-and-White Porcelain</a></li><li><a href="styles/synthwave.html">合成波夜色 · Synthwave Night</a></li><li><a href="styles/riso-pink-green.html">Riso 螢光粉 × 森林綠 · Riso Pink &amp; Forest Green</a></li><li><a href="styles/macaron.html">馬卡龍手帳 · Macaron Planner</a></li><li><a href="styles/klein-blue.html">克萊因藍 · Klein Blue</a></li><li><a href="styles/seventies.html">七〇年代客廳 · Seventies Living Room</a></li><li><a href="styles/homework-grid.html">國語作業簿 · Homework Notebook</a></li><li><a href="styles/swiss-red-poster.html">瑞士海報・滿版紅 · Swiss Poster Red</a></li><li><a href="styles/deco-gold.html">裝飾藝術・黑金 · Art Deco Black &amp; Gold</a></li></ul><!-- /build:style-links -->
     </details>
     <p>MIT 授權。所有風格與程式碼都可自由使用。</p>
     <p>網站只匿名統計人次和按鈕的使用次數，不用 cookie，也不含你的圖和文字。</p>
@@ -259,14 +1220,25 @@
   <dialog class="form-dialog" id="submitDialog" aria-labelledby="submitHeading">
     <form method="dialog" id="submitForm">
       <h2 id="submitHeading">投稿到圖鑑</h2>
-      <p>取個名字就好，其他會自動填進 GitHub 投稿單，到那邊按送出。需要 GitHub 帳號。</p>
+      <p>收錄後它會有自己的一頁，卡片標上你的 GitHub 帳號，每個人都能用它畫圖。配方會自動填進 GitHub 投稿單，到那邊按送出就好。</p>
       <label><span>風格名稱</span><input type="text" id="submitName" maxlength="40" /></label>
-      <label><span>靈感來源（可不填）</span><input type="text" id="submitInspiration" maxlength="120" placeholder="例如：孟菲斯設計團體 1981" /></label>
+      <label><span>靈感來源，一句話</span><input type="text" id="submitInspiration" maxlength="120" placeholder="例如：夜市招牌的黃底紅字" /></label>
       <p class="form-error" id="submitError" role="alert"></p>
+      <p class="form-aside">沒有 GitHub 帳號？<button type="button" class="btn btn-sm" id="btnSubmitLink">複製風格連結</button> 傳給朋友，他們打開就能用你的風格畫圖。</p>
       <div class="form-actions">
         <button type="button" class="btn" id="btnSubmitCancel">取消</button>
         <button class="btn btn-primary" value="send">前往 GitHub 送出</button>
       </div>
+    </form>
+  </dialog>
+
+  <!-- For the browsers inside other apps, which ignore downloads -->
+  <dialog class="form-dialog" id="pictureDialog" aria-labelledby="pictureHeading">
+    <form method="dialog">
+      <h2 id="pictureHeading">長按圖片儲存</h2>
+      <p>你是在別的 App 裡開啟這個網頁，它不能直接下載。長按下面的圖選「儲存」，或從右上角的選單改用瀏覽器開啟。</p>
+      <img class="held-picture" id="heldPicture" alt="" />
+      <div class="form-actions"><button class="btn btn-primary">完成</button></div>
     </form>
   </dialog>
 
@@ -288,10 +1260,12 @@
   <script src="catalog.js"></script>
   <script src="flow-layout.js"></script>
   <script src="other-diagrams.js"></script>
+  <script src="text-edit.js"></script>
   <script src="samples.js"></script>
   <script src="templates.js"></script>
   <script src="draw.js"></script>
   <script src="share.js"></script>
+  <script src="home-parts.js"></script>
   <script src="composer.js"></script>
   <script src="app.js"></script>
 </body>

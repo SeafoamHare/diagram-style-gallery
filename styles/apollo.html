@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NASA 阿波羅技術手冊流程圖風格｜貼上文字就能套用</title>
-  <meta name="description" content="四周完整 A–D / 1–3 工程座標圖框、40px 製圖格線與底部標準圖號標題欄（TITLE / DWG NO / REV），硬核航太魂。" />
+  <meta name="description" content="用「NASA 阿波羅技術手冊」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。四周是 A–D、1–3 的工程座標圖框，鋪製圖格線，底部有標題欄（TITLE / SHEET / SCALE），像從太空船手冊撕下來的一頁。" />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/styles/apollo.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/apollo.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/apollo.html" />
+  <link rel="alternate" hreflang="x-default" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/apollo.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="NASA 阿波羅技術手冊流程圖風格｜貼上文字就能套用" />
-  <meta property="og:description" content="四周完整 A–D / 1–3 工程座標圖框、40px 製圖格線與底部標準圖號標題欄（TITLE / DWG NO / REV），硬核航太魂。" />
+  <meta property="og:description" content="用「NASA 阿波羅技術手冊」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。四周是 A–D、1–3 的工程座標圖框，鋪製圖格線，底部有標題欄（TITLE / SHEET / SCALE），像從太空船手冊撕下來的一頁。" />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/styles/apollo.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/apollo-architecture.png" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/apollo-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -21,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../profiles/apollo.md" title="完整規格" />
   <link rel="stylesheet" href="../assets/style-page.css" />
   <script src="../visits.js" defer></script>
+  <script src="../assets/page.js" defer></script>
 </head>
 <body style="--paper:#f2efe4;--ink:#16191d;--muted:#3f444c;--accent:#b83f0b">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>NASA 阿波羅技術手冊<span lang="en">Apollo Flight Manual Schematic</span></h1>
-    <p>四周完整 A–D / 1–3 工程座標圖框、40px 製圖格線與底部標準圖號標題欄（TITLE / DWG NO / REV），硬核航太魂。</p>
+    <p>四周是 A–D、1–3 的工程座標圖框，鋪製圖格線，底部有標題欄（TITLE / SHEET / SCALE），像從太空船手冊撕下來的一頁。</p>
+    <p class="from">靈感：1969 Apollo 太空飛行系統技術手冊圖紙</p>
     <nav>
       <a class="cta" href="../#composer/mine/apollo">用這套畫我的圖</a>
+      <button class="btn" data-share>分享</button>
       <a href="../#style/apollo">在圖鑑開啟</a>
       <a href="../profiles/apollo.md">完整規格</a>
       <a href="../en/styles/apollo.html" lang="en">English</a>
@@ -53,11 +57,11 @@
       </figure>
     <section>
       <h2>色票</h2>
-      <ul class="palette"><li><i style="background:#f2efe4"></i>檔案紙 <code>#f2efe4</code></li><li><i style="background:#faf8f1"></i>圖紙白 <code>#faf8f1</code></li><li><i style="background:#16191d"></i>墨黑 <code>#16191d</code></li><li><i style="background:#b83f0b"></i>航太橘 <code>#b83f0b</code></li><li><i style="background:#1b4d78"></i>飛行藍 <code>#1b4d78</code></li></ul>
+      <ul class="palette"><li><i style="background:#f2efe4"></i>檔案紙 <button class="link" data-copy="#f2efe4" title="複製 #f2efe4"><code>#f2efe4</code></button></li><li><i style="background:#faf8f1"></i>圖紙白 <button class="link" data-copy="#faf8f1" title="複製 #faf8f1"><code>#faf8f1</code></button></li><li><i style="background:#16191d"></i>墨黑 <button class="link" data-copy="#16191d" title="複製 #16191d"><code>#16191d</code></button></li><li><i style="background:#b83f0b"></i>航太橘 <button class="link" data-copy="#b83f0b" title="複製 #b83f0b"><code>#b83f0b</code></button></li><li><i style="background:#1b4d78"></i>飛行藍 <button class="link" data-copy="#1b4d78" title="複製 #1b4d78"><code>#1b4d78</code></button></li></ul>
     </section>
     <section>
-      <h2>給 AI 的 Prompt</h2>
-      <pre>請使用「NASA 阿波羅技術手冊（Apollo Flight Manual Schematic）」風格繪製這張圖表：
+      <h2>給 AI 的說明</h2>
+      <pre id="prompt">請使用「NASA 阿波羅技術手冊（Apollo Flight Manual Schematic）」風格繪製這張圖表：
 - 靈感與氣質：1969 Apollo 太空飛行系統技術手冊圖紙
 - 色票：檔案紙 #f2efe4 / 圖紙白 #faf8f1 / 墨黑 #16191d / 航太橘 #b83f0b / 飛行藍 #1b4d78
 - 視覺工藝：舊檔案米紙 #f2efe4 搭配四周 A-D/1-3 座標工程外框、40px 製圖細格與底部工程標題欄，航太橘 #b83f0b 與飛行藍 #1b4d78 標記關鍵通道。
@@ -66,6 +70,13 @@
 - 字體：頁面標題 Geist 600；節點主字 12px／600；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 960×600 畫布為準。圖會縮小顯示時，全部字級等比放大。
 - 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。
 - 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">複製</button></p>
+    </section>
+    <section>
+      <h2>Mermaid 主題</h2>
+      <p>GitHub、Notion 這類直接顯示 Mermaid 的地方，把這一行貼在圖的最前面，就會換成這套的顏色。</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#f2efe4&quot;,&quot;primaryColor&quot;:&quot;#faf8f1&quot;,&quot;primaryTextColor&quot;:&quot;#16191d&quot;,&quot;primaryBorderColor&quot;:&quot;#16191d&quot;,&quot;secondaryColor&quot;:&quot;#eddfd0&quot;,&quot;tertiaryColor&quot;:&quot;#ebe7d9&quot;,&quot;lineColor&quot;:&quot;#1b4d78&quot;,&quot;textColor&quot;:&quot;#16191d&quot;,&quot;edgeLabelBackground&quot;:&quot;#f2efe4&quot;,&quot;clusterBkg&quot;:&quot;#ebe7d9&quot;,&quot;clusterBorder&quot;:&quot;#3f444c&quot;,&quot;titleColor&quot;:&quot;#16191d&quot;,&quot;actorBkg&quot;:&quot;#faf8f1&quot;,&quot;actorBorder&quot;:&quot;#16191d&quot;,&quot;actorTextColor&quot;:&quot;#16191d&quot;,&quot;signalColor&quot;:&quot;#1b4d78&quot;,&quot;signalTextColor&quot;:&quot;#16191d&quot;,&quot;noteBkgColor&quot;:&quot;#eddfd0&quot;,&quot;noteTextColor&quot;:&quot;#16191d&quot;,&quot;noteBorderColor&quot;:&quot;#b83f0b&quot;,&quot;activationBkgColor&quot;:&quot;#ebe7d9&quot;,&quot;activationBorderColor&quot;:&quot;#b83f0b&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">複製</button></p>
     </section>
   </main>
   <footer>

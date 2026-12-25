@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>hare_code 系統架構：決策與執行分離</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #eef6e6;
+      --color-ink: #1d4a30;
+      --color-muted: #2c6242;
+      --color-accent: #d02a1e;
+      --font-sans: 'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.45rem;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    h1 + svg { border: 1px solid rgba(24,26,28,0.16); }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">ARCHITECTURE · HOMEWORK NOTEBOOK</p>
+    <div class="diagram-container">
+      <h1><svg viewBox="0 0 960 68" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="hare_code 系統架構：決策與執行分離"><text x="0" y="52" fill="#1d4a30" font-size="24" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">hare_code 系統架構：決策與執行分離</text></svg></h1>
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="custom-architecture-title custom-architecture-desc">
+        <title id="custom-architecture-title">hare_code 系統架構：決策與執行分離</title>
+        <desc id="custom-architecture-desc">系統架構圖展示 hare chat 與 tui 透過本機 TCP 或遠端 Envoy Gateway 連入 hare-core，由核心引擎持有金鑰與權限決策，並將不可信指令隔離至沙箱 Pod 執行。</desc>
+        <defs>
+          <marker id="custom-architecture-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+            <polygon points="0 0, 8 3, 0 6" fill="#2c6242"/>
+          </marker>
+          <marker id="custom-architecture-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+            <polygon points="0 0, 8 3, 0 6" fill="#d02a1e"/>
+          </marker>
+          <marker id="custom-architecture-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+            <polygon points="0 0, 8 3, 0 6" fill="#2c7a4b"/>
+          </marker>
+          <marker id="custom-architecture-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+            <polyline points="0 0, 8 3, 0 6" fill="none" stroke="#2c6242" stroke-width="1.2"/>
+          </marker>
+          <pattern id="custom-architecture-wall-tex" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(24,26,28,0.158)" stroke-width="0.65"/>
+          </pattern>
+          <pattern id="custom-architecture-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-48)">
+            <line x1="0" y1="3.5" x2="7" y2="3.5" stroke="#d02a1e" stroke-width="1.1" stroke-opacity="0.3"/>
+          </pattern>
+        </defs>
+        
+        <rect width="100%" height="100%" fill="#eef6e6"/>
+        <rect width="100%" height="100%" fill="url(#custom-architecture-wall-tex)"/>
+        
+        <rect x="40" y="92" width="176" height="332" rx="4" fill="rgba(26,28,32,0.025)" stroke="rgba(26,28,32,0.14)" stroke-width="0.9"/>
+        <rect x="80" y="96" width="96" height="12" rx="2" fill="#eef6e6"/>
+        <text x="128" y="105" fill="#2c6242" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">CLIENT &amp; INGRESS</text>
+
+        <rect x="320" y="92" width="224" height="332" rx="4" fill="rgba(26,28,32,0.025)" stroke="rgba(26,28,32,0.14)" stroke-width="0.9"/>
+        <rect x="384" y="96" width="96" height="12" rx="2" fill="#eef6e6"/>
+        <text x="432" y="105" fill="#2c6242" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">HARE-CORE POD</text>
+        
+        <g>
+          <line x1="128" y1="204" x2="128" y2="324" stroke="#2c7a4b" stroke-width="1.6" marker-end="url(#custom-architecture-arrow-link)"/>
+          <line x1="204" y1="156" x2="332" y2="156" stroke="#2c6242" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#custom-architecture-arrow)"/>
+          <path d="M 204,360 H 236 Q 244,360 244,352 V 188 Q 244,180 252,180 H 332" fill="none" stroke="#2c7a4b" stroke-width="1.6" marker-end="url(#custom-architecture-arrow-link)"/>
+          <line x1="432" y1="204" x2="432" y2="268" stroke="#d02a1e" stroke-width="1.9" marker-end="url(#custom-architecture-arrow-accent)"/>
+          <path d="M 532,280 H 568 Q 576,280 576,272 V 96 Q 576,88 584,88 H 704" fill="none" stroke="#2c7a4b" stroke-width="1.6" marker-end="url(#custom-architecture-arrow-link)"/>
+          <path d="M 532,300 H 592 Q 600,300 600,292 V 204 Q 600,196 608,196 H 704" fill="none" stroke="#2c6242" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#custom-architecture-arrow)"/>
+          <line x1="532" y1="320" x2="704" y2="320" stroke="#d02a1e" stroke-width="1.9" marker-end="url(#custom-architecture-arrow-accent)"/>
+          <path d="M 532,344 H 580 Q 588,344 588,352 V 436 Q 588,444 596,444 H 704" fill="none" stroke="#2c6242" stroke-width="1.6" marker-end="url(#custom-architecture-arrow)"/>
+          <line x1="812" y1="360" x2="812" y2="412" stroke="#2c6242" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#custom-architecture-arrow)"/>
+        </g>
+        <rect x="136" y="256" width="56" height="12" rx="2" fill="#eef6e6"/><text x="164" y="265" fill="#286b43" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WSS :443</text>
+        <rect x="236" y="136" width="64" height="12" rx="2" fill="#eef6e6"/><text x="268" y="145" fill="#2c6242" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">TCP :7437</text>
+        <rect x="252" y="260" width="56" height="12" rx="2" fill="#eef6e6"/><text x="280" y="269" fill="#286b43" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WS :7438</text>
+        <rect x="440" y="228" width="60" height="12" rx="2" fill="#eef6e6"/><text x="470" y="237" fill="#b4271d" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">JSON-RPC</text>
+        <rect x="604" y="68" width="76" height="12" rx="2" fill="#eef6e6"/><text x="642" y="77" fill="#286b43" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTPS / NIM</text>
+        <rect x="628" y="176" width="48" height="12" rx="2" fill="#eef6e6"/><text x="652" y="185" fill="#2c6242" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">STDIO</text>
+        <rect x="616" y="300" width="64" height="12" rx="2" fill="#eef6e6"/><text x="648" y="309" fill="#b4271d" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WS :7439</text>
+        <rect x="608" y="424" width="76" height="12" rx="2" fill="#eef6e6"/><text x="646" y="433" fill="#2c6242" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">JSONL / GIT</text>
+        <rect x="820" y="380" width="76" height="12" rx="2" fill="#eef6e6"/><text x="858" y="389" fill="#2c6242" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SUBPATH PVC</text>
+        
+        <g>
+          <rect x="52" y="132" width="152" height="72" rx="4" fill="#eef6e6"/>
+          <rect x="52" y="132" width="152" height="72" rx="4" fill="#e2f0d6"/><path d="M50.5 133.4C101.6 131.6 154.2 133.6 204.5 131.2M202.7 131.2C203.2 153.9 204.7 182.1 204.9 205.2M203.3 204.9C152.2 204.1 99.2 204.7 53.1 205.3M50.7 205.4C53.5 180.1 50 157.1 51.4 133.2M53.3 132C104.6 132.3 152.8 132.8 205 133.1M203.5 132.1C204.9 154.6 204.8 179.8 202.8 203.2M203.4 205.4C155.3 203.2 99.7 202 52 204.7M51.1 203.5C51.4 182.9 54 152.9 52.4 133" fill="none" stroke="#2c6242" stroke-width="1.5" stroke-linecap="round"/>
+          
+          <rect x="60" y="140" width="60.4" height="12" rx="2" fill="transparent" stroke="rgba(29,74,48,0.28)" stroke-width="0.8"/><text x="90.2" y="149" fill="#2c6242" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CLI / TUI</text><text x="128" y="172" fill="#1d4a30" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">hare chat / tui</text><text x="128" y="188" fill="#2c6242" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">cli/ · tui/ · rpc</text>
+        </g>
+        <g>
+          <rect x="52" y="324" width="152" height="72" rx="4" fill="#eef6e6"/>
+          <rect x="52" y="324" width="152" height="72" rx="4" fill="#edf6e5"/><path d="M50.7 323C101.5 326.6 154.3 322.1 202.5 324.6M203.4 322.6C206 350 206 372.3 203.1 394.8M203.5 396C156.2 393.9 102.8 393 50.4 396.9M51.4 397.4C54.2 369.5 52.7 348.5 51 325.1M53 324.5C104.6 326.2 153.4 321.7 203.8 324.1M204.4 323.9C202 346.3 204.7 371.9 205.6 394.8M203.8 396.8C152.7 392.9 101.4 397.5 53 396.9M52.3 396.5C54.7 373.8 50.3 345.8 50.8 324.3" fill="none" stroke="rgba(29,74,48,0.42)" stroke-width="1.5" stroke-linecap="round"/>
+          
+          <rect x="60" y="332" width="49.199999999999996" height="12" rx="2" fill="transparent" stroke="rgba(29,74,48,0.28)" stroke-width="0.8"/><text x="84.6" y="341" fill="#2c6242" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">INGRESS</text><text x="128" y="364" fill="#1d4a30" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Envoy Gateway</text><text x="128" y="380" fill="#2c6242" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">TLS :443 · IP list</text>
+        </g>
+        <g>
+          <rect x="332" y="132" width="200" height="72" rx="4" fill="#eef6e6"/>
+          <rect x="332" y="132" width="200" height="72" rx="4" fill="#fbfef7"/><path d="M330.7 132.4C395.2 128.8 468.1 132.2 530.5 131.5M531.7 132.1C534 156 533.6 180.7 533.4 205.1M531.9 202.8C466.8 201.3 396.6 205.1 333.2 204.9M330.7 204.2C332.6 178.2 332.3 153.2 331.6 132.3M331.9 132.6C400.8 132.1 470.1 131.4 533.3 131.6M533.4 132.8C533.5 154.9 533.2 178.6 532.3 203.4M532.3 203.9C464.8 206 393.3 202.8 332.2 203.7M331.6 205.1C333.8 182.5 334.2 154.5 332.7 130.8" fill="none" stroke="#1d4a30" stroke-width="1.5" stroke-linecap="round"/>
+          
+          <rect x="340" y="140" width="49.199999999999996" height="12" rx="2" fill="transparent" stroke="rgba(29,74,48,0.28)" stroke-width="0.8"/><text x="364.6" y="149" fill="#2c6242" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">GATEWAY</text><text x="432" y="172" fill="#1d4a30" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">RPC 與驗證閘道</text><text x="432" y="188" fill="#2c6242" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">core/ · protocol/ · WsGate</text>
+        </g>
+        <g>
+          <rect x="332" y="268" width="200" height="96" rx="4" fill="#eef6e6"/>
+          <rect x="332" y="268" width="200" height="96" rx="4" fill="#fde9e6"/><rect x="332" y="268" width="200" height="96" rx="4" fill="url(#custom-architecture-hatch)"/><path d="M330.8 269.4C396.4 267.2 470.3 270.6 532 266.5M531.1 266.6C530 298.4 529.9 335 531.9 364.1M531.6 363.8C466.4 361.1 398.4 366.8 331 363.3M330.4 364.1C334 329.4 334.3 301.9 332.4 268.6M333 266.4C395.1 270.3 466.2 269.2 531.3 269.3M532 269.6C533.8 297.7 530.4 333.1 531.3 364M533.4 362.9C467.7 363.5 395.3 362.3 332.5 364.9M331.2 363.1C333.5 331.1 329.6 297 332.7 266.8" fill="none" stroke="#d02a1e" stroke-width="1.75" stroke-linecap="round"/>
+          
+          <rect x="340" y="276" width="32.4" height="12" rx="2" fill="transparent" stroke="rgba(208,42,30,0.50)" stroke-width="0.8"/><text x="356.2" y="285" fill="#aa261d" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text><text x="432" y="316" fill="#1d4a30" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Agent 與權限引擎</text><text x="432" y="336" fill="#2c6242" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">agent/ · policy · sandbox/mgr</text>
+        </g>
+        <g>
+          <rect x="704" y="56" width="216" height="64" rx="4" fill="#eef6e6"/>
+          <rect x="704" y="56" width="216" height="64" rx="4" fill="#edf6e5"/><path d="M702.8 54.5C777.5 58.2 852.3 53.3 919.1 56.1M919.2 54.6C920.4 75.3 920.9 100.6 920 120.8M918.8 119C846.7 117.6 774.5 117.9 703.9 118.4M705.5 119.7C705.4 99.5 701.6 75.5 703.5 56.5M705.4 56.8C778.1 58 850.7 58.9 919.2 56.5M921.1 55.3C920.7 78.4 919.5 101.9 919.6 119.5M921.4 120.1C845.5 122.3 774.1 118.1 703.3 118.5M704.1 120.3C704.4 98.7 703.6 75.5 704.1 55.2" fill="none" stroke="rgba(29,74,48,0.42)" stroke-width="1.5" stroke-linecap="round"/>
+          
+          <rect x="712" y="64" width="28" height="12" rx="2" fill="transparent" stroke="rgba(29,74,48,0.28)" stroke-width="0.8"/><text x="726" y="73" fill="#2c6242" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">EXT</text><text x="812" y="96" fill="#1d4a30" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">LLM 模型 API</text><text x="812" y="112" fill="#2c6242" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NVIDIA NIM · EchoLLM</text>
+        </g>
+        <g>
+          <rect x="704" y="164" width="216" height="64" rx="4" fill="#eef6e6"/>
+          <rect x="704" y="164" width="216" height="64" rx="4" fill="#e2f0d6"/><path d="M702.9 163.7C773 165.1 852.4 163.4 919.2 163.5M919.6 165.4C919 187.2 918.1 206.8 920.1 227.1M921.3 227.3C850.5 226.3 775.3 227 703.5 229M704.8 227.6C701.7 205.6 702.7 182.6 705 165M702.4 164.5C772.9 165.1 847.9 161.5 921.6 162.8M920.2 163C919.6 182.8 921 205.4 918.4 228.7M921.3 226.9C851.2 227.8 773.1 226.8 703.3 226.7M704.6 226.5C704.8 207.7 704.5 184.3 703.2 163.6" fill="none" stroke="rgba(29,74,48,0.36)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4,3"/>
+          
+          <rect x="712" y="172" width="28" height="12" rx="2" fill="transparent" stroke="rgba(29,74,48,0.28)" stroke-width="0.8"/><text x="726" y="181" fill="#2c6242" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">OPT</text><text x="812" y="204" fill="#1d4a30" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">MCP Server</text><text x="812" y="220" fill="#2c6242" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">McpHub · stdio tools</text>
+        </g>
+        <g>
+          <rect x="704" y="280" width="216" height="80" rx="4" fill="#eef6e6"/>
+          <rect x="704" y="280" width="216" height="80" rx="4" fill="#f8f1ea"/><path d="M703 280.5C778.4 278.2 850.3 279.7 921 280.1M921.1 278.9C919 309.4 917.7 332.4 918.9 361.2M921.2 361.2C851.3 362.5 775.5 362.1 705 360.1M703.2 359.6C703.5 331.1 705.5 305.7 704.5 278.7M702.9 278.8C774.9 281.1 849.3 282.4 919.5 279.4M920.6 278.5C920.2 304.4 918.3 334.5 918.6 358.5M918.7 361.5C848.8 362.8 773 361.1 702.9 360.9M703.8 359.4C702.6 330.9 705.9 306.5 704.4 279.4" fill="none" stroke="rgba(208,42,30,0.62)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4,4"/>
+          
+          <rect x="712" y="288" width="49.199999999999996" height="12" rx="2" fill="transparent" stroke="rgba(208,42,30,0.50)" stroke-width="0.8"/><text x="736.6" y="297" fill="#b4271d" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SANDBOX</text><text x="812" y="320" fill="#1d4a30" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">沙箱 Pod（無核心金鑰）</text><text x="812" y="336" fill="#2c6242" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">sandbox/runner · K8s Pod</text>
+        </g>
+        <g>
+          <rect x="704" y="412" width="216" height="64" rx="4" fill="#eef6e6"/>
+          <rect x="704" y="412" width="216" height="64" rx="4" fill="#e5f2da"/><path d="M703.1 412.2C777.9 410.2 850.4 414.9 920.1 412.1M921.6 410.5C922.5 433.7 918.7 455 921.2 477.5M919 475.8C846.1 476.6 774.4 478.8 703.5 474.7M703.3 475.6C701.9 454.4 706 430.3 703.3 412.4M703.9 412.6C778.4 414.8 852.9 414.2 921.3 413.6M920.2 412.9C919.3 431.1 918.3 456.6 918.5 475.3M921 474.6C849.4 473.5 774.6 475.8 705 477.1M704 475.2C706.1 456.7 701.7 434.7 703.3 413.3" fill="none" stroke="#2c6242" stroke-width="1.5" stroke-linecap="round"/>
+          
+          <rect x="712" y="420" width="38" height="12" rx="2" fill="transparent" stroke="rgba(29,74,48,0.28)" stroke-width="0.8"/><text x="731" y="429" fill="#2c6242" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STORE</text><text x="812" y="452" fill="#1d4a30" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Session 與工作區儲存</text><text x="812" y="468" fill="#2c6242" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">JSONL · tasks · git PVC</text>
+        </g>
+        
+        <line x1="40" y1="524" x2="920" y2="524" stroke="rgba(29,74,48,0.14)" stroke-width="0.8"/>
+        <text x="40" y="540" fill="#2c6242" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+        <rect x="40" y="556" width="16" height="12" rx="2" fill="#fde9e6" stroke="#d02a1e" stroke-width="1"/>
+        <text x="64" y="566" fill="#2c6242" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">核心決策</text>
+        <rect x="128" y="556" width="16" height="12" rx="2" fill="#f8f1ea" stroke="rgba(208,42,30,0.6)" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="152" y="566" fill="#2c6242" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">隔離沙箱</text>
+        <rect x="216" y="556" width="16" height="12" rx="2" fill="#fbfef7" stroke="#1d4a30" stroke-width="1"/>
+        <text x="240" y="566" fill="#2c6242" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">內部服務</text>
+        <rect x="304" y="556" width="16" height="12" rx="2" fill="#e5f2da" stroke="#2c6242" stroke-width="1"/>
+        <text x="328" y="566" fill="#2c6242" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">儲存</text>
+        <rect x="368" y="556" width="16" height="12" rx="2" fill="#edf6e5" stroke="rgba(29,74,48,0.42)" stroke-width="1"/>
+        <text x="392" y="566" fill="#2c6242" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">外部系統</text>
+        <line x1="456" y1="562" x2="484" y2="562" stroke="#d02a1e" stroke-width="1.9" marker-end="url(#custom-architecture-arrow-accent)"/>
+        <text x="492" y="566" fill="#2c6242" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">核心路徑</text>
+        <line x1="560" y1="562" x2="588" y2="562" stroke="#2c7a4b" stroke-width="1.6" marker-end="url(#custom-architecture-arrow-link)"/>
+        <text x="596" y="566" fill="#2c6242" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">遠端 API</text>
+        <line x1="668" y1="562" x2="696" y2="562" stroke="#2c6242" stroke-width="1.6" marker-end="url(#custom-architecture-arrow)"/>
+        <text x="704" y="566" fill="#2c6242" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">內部寫入</text>
+        <line x1="772" y1="562" x2="800" y2="562" stroke="#2c6242" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#custom-architecture-arrow)"/>
+        <text x="808" y="566" fill="#2c6242" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">本機／選用</text>
+        
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

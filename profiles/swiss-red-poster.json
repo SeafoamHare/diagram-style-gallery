@@ -1,0 +1,40 @@
+{
+  "id": "swiss-red-poster",
+  "name": "瑞士海報・滿版紅",
+  "enName": "Swiss Poster Red",
+  "category": "color",
+  "mode": "dark",
+  "inspiration": "蘇黎世 1950–60 年代的網格海報",
+  "summary": "滿版正紅、白線、白色主角方塊，沒有任何裝飾。貼在牆上隔著走廊也看得到。",
+  "tags": [
+    "彩色",
+    "海報",
+    "極簡"
+  ],
+  "swatches": [
+    {
+      "name": "正紅",
+      "hex": "#c8102e"
+    },
+    {
+      "name": "深紅",
+      "hex": "#b00d27"
+    },
+    {
+      "name": "純白",
+      "hex": "#ffffff"
+    },
+    {
+      "name": "淡粉",
+      "hex": "#ffe9ec"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#c8102e",
+    "--color-ink": "#ffffff",
+    "--color-muted": "#ffe9ec",
+    "--color-accent": "#ffffff"
+  },
+  "spec": "滿版正紅 #c8102e，一般方塊深紅 #b00d27 配 2.1px 白線，主角方塊全白，文字純白 #ffffff，直角無陰影。",
+  "prompt": "請使用「瑞士海報・滿版紅（Swiss Poster Red）」風格繪製這張圖表：\n- 靈感與氣質：蘇黎世 1950–60 年代的網格海報\n- 色票：正紅 #c8102e / 深紅 #b00d27 / 純白 #ffffff / 淡粉 #ffe9ec\n- 視覺工藝：滿版正紅 #c8102e，一般方塊深紅 #b00d27 配 2.1px 白線，主角方塊全白，文字純白 #ffffff，直角無陰影。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

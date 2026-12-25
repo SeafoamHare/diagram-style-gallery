@@ -12,6 +12,9 @@
   const EN = {
     /* Header & navigation */
     "跳到圖鑑": "Skip to gallery",
+    "跳到文字框": "Skip to the text box",
+    "長按圖片儲存": "Hold the picture to save it",
+    "你是在別的 App 裡開啟這個網頁，它不能直接下載。長按下面的圖選「儲存」，或從右上角的選單改用瀏覽器開啟。": "You opened this page inside another app, which cannot download files. Hold the picture below and choose Save, or open the page in your browser from the menu in the corner.",
     "✎ 畫我的圖": "✎ Make my diagram",
     "★ 收藏 ({0})": "★ Saved ({0})",
     "切換語言": "Switch language",
@@ -29,6 +32,7 @@
     "深色": "Dark",
     "顯示 {0} / {1} 套風格": "{0} of {1} styles",
     "全部風格": "All styles",
+    "彩色與生活": "Colourful",
     "清水模建築專題": "Concrete",
     "經典技術預設": "Core presets",
     "藝術與平面史": "Art & print",
@@ -55,10 +59,27 @@
     "極簡": "Minimal", "海報": "Poster", "清玻": "Clear glass", "紋理": "Texture", "終端": "Terminal",
     "編輯部": "Editorial", "自然": "Natural", "茶玻": "Tea glass", "襯線": "Serif", "長虹玻璃": "Fluted glass",
     "霧玻": "Frosted glass",
+    "典雅": "Elegant", "可愛": "Cute", "台灣": "Taiwan", "彩色": "Colourful", "復古": "Retro", "東方": "East Asian", "活潑": "Playful",
+    "溫暖": "Warm", "獨立刊物": "Zine", "粉彩": "Pastel", "霓虹": "Neon",
 
     /* Cards */
     "自訂": "Custom",
     "社群": "Community",
+    "新": "New",
+    "把 Mermaid 變成圖片": "Turn Mermaid into a picture",
+    "其他用法": "Other ways to use it",
+    "交給你的 AI": "Hand it to your AI",
+    "把這句話和你的流程貼給 ChatGPT、Claude 或 Gemini，它會給你一個連結，打開就是畫好的圖。": "Send this sentence and your process to ChatGPT, Claude or Gemini. It answers with a link that opens the finished picture.",
+    "請讀 https://seafoamhare.github.io/diagram-style-gallery/llms.txt ，挑一套適合的風格，幫我把這個流程畫成圖：": "Read https://seafoamhare.github.io/diagram-style-gallery/llms.txt , pick a style that fits, and draw this process for me:",
+    "複製這句話": "Copy the sentence",
+    "怎麼說，結果會更好": "What to say for a better picture",
+    "放進 README 和 CI": "For your README and CI",
+    "一行指令把 Mermaid 換成淺色和深色兩版 SVG，原始碼收在圖下面。不用安裝 Chromium。": "One command turns Mermaid into SVG for light and dark mode and folds the source away under it. No Chromium to install.",
+    "複製指令": "Copy the command",
+    "用 GitHub Action 自動更新": "Update it with a GitHub Action",
+    "讓 AI 幫你畫": "Let your AI draw it",
+    "用指令放進 README": "Use it in a README",
+    "Mermaid 主題比較": "Mermaid themes compared",
     "僅 {0}": "{0} only",
     "加入收藏": "Save",
     "取消收藏": "Remove from saved",
@@ -81,7 +102,6 @@
     "並排對比最多可選 4 套風格": "You can compare up to 4 styles",
     "找不到連結中的風格": "The style in this link was not found",
     "連結中的配方無法讀取": "The recipe in this link could not be read",
-    "連結中的文字無法讀取": "The text in this link could not be read",
     "已開啟連結裡的圖，你改的是自己的一份": "Opened the diagram in this link. Your changes stay with you",
     "已套用連結裡的風格": "This link's style is in use",
     "主色色碼": "Main colour code",
@@ -184,7 +204,7 @@
     /* Submit dialog */
     "投稿到圖鑑": "Submit to the gallery",
     "風格名稱": "Style name",
-    "例如：孟菲斯設計團體 1981": "e.g. Memphis Group, 1981",
+    "例如：夜市招牌的黃底紅字": "e.g. Night-market signs, red on yellow",
     "前往 GitHub 送出": "Continue on GitHub",
     "取消": "Cancel",
 
@@ -214,6 +234,7 @@
     "胡桃 × 板岩藍": "Walnut × slate blue", "玻璃青 × 鋼鐵藍": "Glass teal × steel blue", "耐候鏽 × 冷鋼藍": "Rust × cold steel",
     "抹茶綠 × 焙茶棕": "Matcha × hojicha", "琥珀金 × 月光青": "Amber × moonlight", "風格紅 × 鈷藍": "De Stijl red × cobalt",
     "純清水模": "Plain concrete", "暖灰泥": "Warm plaster", "冷銀灰": "Cool silver", "象牙紙": "Ivory paper", "藍圖淡藍": "Blueprint pale", "泛黃海報": "Aged poster", "玄武黑模": "Basalt", "深夜靛藍": "Midnight indigo",
+    "櫻花粉": "Cherry pink", "檸檬奶": "Lemon cream", "薄荷": "Mint", "晴空藍": "Sky blue", "群青藍": "Ultramarine", "夜紫": "Night violet",
     "暖晨光": "Warm morning", "純白光": "Pure white", "藝廊琥珀": "Gallery amber", "冷月光": "Cool moonlight",
     "低鐵冰青": "Low-iron ice", "暖煙茶玻": "Smoked tea", "乳白玉砂": "Milky frost", "冷霧灰玻": "Cool fog", "琥珀暖玻": "Amber glass", "煙燻青黑": "Smoked teal",
     "藝廊純白": "Gallery white", "暖灰泥白": "Plaster white", "淺石灰": "Pale limestone", "礦物冷白": "Mineral white", "暗石面": "Dark stone", "深夜靛面": "Indigo face",
@@ -236,7 +257,7 @@
     /* Writing, picking and downloading */
     "改名": "Rename",
     "用這套畫我的圖": "Use this for my diagram",
-    "改一套成你喜歡的樣子，在「更多」裡按投稿。收錄後卡片會標上你的 GitHub 帳號。": "Change a style until you like it, then choose Submit under More. Your GitHub name appears on the card once it is accepted.",
+    "改一套成你喜歡的樣子，在「更多」裡按投稿。收錄後會有自己的一頁，卡片標上你的 GitHub 帳號。": "Change a style until you like it, then choose Submit under More. Once accepted it gets a page of its own, and the card carries your GitHub name.",
     "試試別的關鍵字，或清除篩選。": "Try another word, or clear the filters.",
     "完整規格在 {0} ，能開網頁的話請先讀完再畫。": "The full spec is at {0} . If you can open web pages, read it before drawing.",
     "我的圖：": "My diagram:",
@@ -276,13 +297,19 @@
     "我的風格": "My style",
     "正在產生圖片…": "Making the picture…",
     "已複製圖片，可以直接貼到簡報": "Picture copied. Paste it into your slides.",
-    "覺得好用嗎？給顆星，讓更多人找得到它。": "Was this useful? A star helps other people find it.",
+    "覺得好用嗎？傳給也要畫流程圖的人。": "Was this useful? Pass it on to someone who draws flowcharts too.",
+    "這套風格是你調出來的，要不要放進圖鑑？": "You made this style. Would you like it in the gallery?",
+    "分享這個網站": "Share this site",
     "★ 在 GitHub 給星": "★ Star on GitHub",
     "不用了": "No thanks",
     "這個瀏覽器不能複製圖片，請改用下載 PNG": "This browser can't copy pictures. Use Download PNG instead.",
     "這套和圖鑑裡的一樣，先換個顏色或材質再投稿": "This is identical to a gallery style. Change a color or material before submitting.",
     "請先取個名字": "Please give it a name",
-    "改自 {0}": "Based on {0}",
+    "寫一句靈感來源，會印在卡片上": "Say in one sentence what inspired it. It is printed on the card.",
+    "風格連結": "Style link",
+    "沒有 GitHub 帳號？": "No GitHub account?",
+    "複製風格連結": "Copy a link to the style",
+    "傳給朋友，他們打開就能用你的風格畫圖。": "and send it to friends. They can draw with your style right away.",
     "自訂風格": "Custom style",
     "這是上一版的圖": "This is the previous version",
     "範例": "Sample",
@@ -302,10 +329,10 @@
     "更新這套風格": "Update this style",
     "存成我的風格": "Save as my style",
     "另存成新的風格": "Save as a new style",
-    "免費流程圖產生器｜打字就能畫，33 套風格，免登入": "Free flowchart maker with 33 Mermaid styles, no sign-up",
-    "打幾行步驟或貼上 Mermaid，自動排成流程圖，套用藍圖、蒙德里安、清水模等 33 套風格，下載 PNG 或 SVG。免費、免登入。": "Turn plain steps or Mermaid flowcharts into styled diagrams: blueprint, Bauhaus, risograph and 30 more. Download PNG or SVG. Free, no account.",
+    "免費流程圖產生器｜打字就能畫，43 套風格，免登入": "Free flowchart maker with 43 Mermaid styles, no sign-up",
+    "打幾行步驟或貼上 Mermaid，自動排成流程圖，套用藍圖、蒙德里安、清水模等 43 套風格，下載 PNG 或 SVG。免費、免登入。": "Turn plain steps or Mermaid flowcharts into styled diagrams: blueprint, Bauhaus, risograph and 30 more. Download PNG or SVG. Free, no account.",
     "幾行字，變成好看的流程圖": "Turn a few lines of text into a polished flowchart",
-    "打幾行步驟或貼上 Mermaid，從 33 套風格挑一套，下載 PNG 或 SVG。免費、免登入、無浮水印。": "Type steps or paste Mermaid, pick one of 33 styles, download PNG or SVG. Free, no sign-up, no watermark.",
+    "打幾行步驟或貼上 Mermaid，從 43 套風格挑一套，下載 PNG 或 SVG。免費、免登入、無浮水印。": "Type steps or paste Mermaid, pick one of 43 styles, download PNG or SVG. Free, no sign-up, no watermark.",
     "或從範本開始改": "Or start from a template",
     "全部範本": "All templates",
     "流程圖範本": "Flowchart templates",
@@ -330,7 +357,33 @@
     "⇄ 換方向": "⇄ Flip",
     "複製圖片": "Copy image",
     "更多": "More",
-    "點圖中的方塊，可以標成重點。": "Click a box to highlight it.",
+    "點圖中的方塊，可以直接改字、標重點、加下一步。": "Click a box to rename it, highlight it or add a step.",
+    "複製成 Mermaid 主題": "Copy as Mermaid theme",
+    "給只能顯示 Mermaid 原本樣子的地方，例如 GitHub 和 Notion": "For places that only show Mermaid's own drawing, such as GitHub and Notion",
+    "Mermaid 主題，貼在圖的第一行": "the Mermaid theme. Paste it as the first line of the diagram",
+    "改這個方塊": "Change this box",
+    "版面": "Page shape",
+    "版面自動": "Page: auto",
+    "簡報 16:9": "Slide 16:9",
+    "A4 直式": "A4 portrait",
+    "A4 橫式": "A4 landscape",
+    "方形貼文": "Square post",
+    "限動 9:16": "Story 9:16",
+    "放到投影片上字只有 {0} 級，建議拆成兩張": "On a slide the words are only {0} pt. Better split it in two",
+    "印在 A4 上字只有 {0} 級，建議拆成兩張": "Printed on A4 the words are only {0} pt. Better split it in two",
+    "方塊上的字": "Words in the box",
+    "標成重點": "Highlight",
+    "＋ 下一步": "+ Next step",
+    "完成": "Done",
+    "新步驟": "New step",
+    "這個字要在文字裡改。": "This one has to be changed in the text.",
+    "帶我去": "Take me there",
+    "這張圖要在文字裡加步驟。": "Add steps to this one in the text.",
+    "「{0}」前面沒有線連過來，是不是「{1}」？": "Nothing leads to “{0}”. Is it “{1}”?",
+    "改成同一個": "Make them one",
+    "把錯誤複製給 AI": "Copy the error for your AI",
+    "連結裡沒有圖的文字，請對方重新傳一次完整的連結": "This link has no diagram in it. Ask for the complete link",
+    "這看起來是比較表，不是有先後的流程，畫成流程圖會讓人誤會": "This looks like a comparison table, not steps in order. A flowchart of it would mislead",
     "風格": "Style",
     "隨便換一套": "Surprise me",
     "主色": "Main color",
@@ -343,8 +396,8 @@
     "分享": "Share",
     "並排": "Side by side",
     "疊圖": "Overlay",
-    "取個名字就好，其他會自動填進 GitHub 投稿單，到那邊按送出。需要 GitHub 帳號。": "Just give it a name. The rest is filled into a GitHub form, where you press submit. Needs a GitHub account.",
-    "靈感來源（可不填）": "Inspiration (optional)",
+    "收錄後它會有自己的一頁，卡片標上你的 GitHub 帳號，每個人都能用它畫圖。配方會自動填進 GitHub 投稿單，到那邊按送出就好。": "Once accepted it gets a page of its own, the card carries your GitHub name, and everyone can draw with it. The recipe is filled into a GitHub form for you, where you press submit.",
+    "靈感來源，一句話": "Inspiration, in one sentence",
     "明暗": "Light or dark",
     "示範圖": "Sample diagram",
     "你的內容": "Your content",
@@ -357,6 +410,7 @@
   // en/index.html is the English home page: it never turns Chinese in place.
   const ROOT = globalThis.document ? document.documentElement.dataset : {}; // tools/build.mjs has no page
 
+  let unsure = false; // the reader's browser prefers another language than the page
   function detect() {
     if (ROOT.home) return "en";
     const asked = new URLSearchParams(location.search).get("lang");
@@ -365,7 +419,12 @@
       const saved = localStorage.getItem(STORAGE_LANG);
       if (saved === "en" || saved === "zh") return saved;
     } catch {}
-    return /^zh\b/i.test(navigator.language || "") ? "zh" : "en";
+    if (/^zh\b/i.test(navigator.language || "")) return "zh";
+    // Someone who was sent a link to a diagram or a style gets it in their language. The home page itself stays what its
+    // address says, Chinese here and English at en/, so that search engines never index one as the other.
+    if (location.hash.length > 1 || !globalThis.document) return "en";
+    unsure = true;
+    return "zh";
   }
 
   let lang = detect();
@@ -408,6 +467,7 @@
 
   function setLang(next) {
     lang = next;
+    unsure = false;
     try { localStorage.setItem(STORAGE_LANG, next); } catch {}
     if (ROOT.home && next !== "en") { location.href = `${ROOT.home}${location.hash}`; return; }
     apply();
@@ -427,6 +487,7 @@
     setLang,
     onChange: (fn) => listeners.push(fn),
     get lang() { return lang; },
+    get unsure() { return unsure; },
     EN,
   };
 })();

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { boxes, expect, open, picture, source, styleInUse, test } from "./helpers.js";
+import { boxes, copiedBy, expect, open, picture, source, styleInUse, test } from "./helpers.js";
 
 // A few at a time: the test server drops connections when hundreds arrive at once.
 async function inTurn(items, visit) {
@@ -13,12 +13,12 @@ test("the home page shows the text and the picture it becomes, in several styles
   await expect(page).toHaveTitle(/流程圖產生器/);
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator("#heroText")).toContainText("客戶下單 -> 哪裡有貨？");
-  await expect(page.locator("#heroPic img")).toHaveAttribute("src", /ukiyoe-everyday/);
-  await page.click('[data-hero="terminal"]');
-  await expect(page.locator("#heroPic img")).toHaveAttribute("src", /terminal-everyday/);
-  await expect(page.locator('[data-hero="terminal"]')).toBeFocused();
+  await expect(page.locator("#heroPic img")).toHaveAttribute("src", /porcelain-everyday/);
+  await page.click('[data-hero="synthwave"]');
+  await expect(page.locator("#heroPic img")).toHaveAttribute("src", /synthwave-everyday/);
+  await expect(page.locator('[data-hero="synthwave"]')).toBeFocused();
   await page.click("#heroPic");
-  await expect(page).toHaveURL(/#style\/terminal\/everyday$/);
+  await expect(page).toHaveURL(/#style\/synthwave\/everyday$/);
   await expect(page.locator("#inspectorStageWrap svg")).toContainText("包裝出貨");
 });
 
@@ -28,7 +28,7 @@ test("a template can be changed at once and never costs the visitor their own te
   await expect(picture(page)).toContainText("我的第二步");
   await page.click("#btnModeGallery");
   await page.click('[data-sample="returns"]');
-  await expect(page).toHaveURL(/#composer$/);
+  await expect(page).toHaveURL(/#template\/returns$/);
   await expect(source(page)).toHaveValue(/客人提出退貨/);
   await expect(boxes(page)).toHaveCount(7);
   await page.selectOption("#mineSample", "login"); // the list in the drawing view, a sequence diagram
@@ -41,7 +41,7 @@ test("the English home page is English before any script runs, and all of it wor
   const html = await (await request.get("/en/")).text();
   expect(html).toContain("<title>Free flowchart maker");
   expect(html).toContain('hreflang="zh-Hant"');
-  expect(html.replace(/<button[^>]*id="btnLang".*?<\/button>/, "").match(/[\u4e00-\u9fff]+/g)).toBeNull();
+  expect(html.replace(/<a[^>]*id="btnLang".*?<\/a>/, "").match(/[\u4e00-\u9fff]+/g)).toBeNull();
 
   await page.goto("/en/"); // a Chinese browser that followed an English link still gets English
   await expect(page.locator("h1")).toHaveText(/polished flowchart/);
@@ -51,8 +51,61 @@ test("the English home page is English before any script runs, and all of it wor
   await page.goto("/en/#template/returns");
   await expect(picture(page)).toContainText("Full refund");
   await page.click("#btnLang");
-  await expect(page).toHaveURL(`${baseURL}#composer`);
+  await expect(page).toHaveURL(`${baseURL}#template/returns`);
   await expect(page.locator("#btnCompPng")).toHaveText("下載 PNG");
+});
+
+test("a guide draws what is pasted into it, and copies a theme", async ({ page }) => {
+  await page.goto("/guides/mermaid-to-image.html");
+  await page.fill("#pasted", "Sure! Here it is:\n```mermaid\nflowchart TD\n  A[寫好 100%] --> B[貼上]\n```");
+  await page.click(".paste .cta");
+  await expect(page).toHaveURL(/#draw\/blueprint\//);
+  await expect(boxes(page)).toHaveCount(2);
+  await page.goto("/en/guides/mermaid-themes.html");
+  await expect(page.locator(".themes li")).toHaveCount(43);
+  expect(await copiedBy(page, () => page.locator("#memphis [data-copy]").click())).toContain('"theme":"base"');
+  await expect(page.locator(".note")).toHaveText("Copied");
+});
+
+test("the home page can be read before any script has run", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto("/");
+  await expect(page.locator(".card")).toHaveCount(46); // every style and the invitation
+  await expect(page.locator("#heroText")).toContainText("客戶下單");
+  await page.click("#heroSamples a");
+  await expect(page.locator("h1")).toHaveText("請假流程圖");
+  await page.goto("/");
+  await page.click("#btnLang");
+  await expect(page.locator("h1")).toHaveText(/polished flowchart/);
+  await context.close();
+});
+
+test("a style's page copies a colour, the description for an AI and the Mermaid theme, and says what inspired it", async ({ page }) => {
+  await page.goto("/styles/porcelain.html");
+  await expect(page.locator(".from")).toContainText("明代青花瓷");
+  expect(await copiedBy(page, () => page.locator(".palette [data-copy]").first().click())).toMatch(/^#[0-9a-f]{6}$/i);
+  expect(await copiedBy(page, () => page.click('[aria-controls="prompt"]'))).toContain("青花瓷");
+  expect(await copiedBy(page, () => page.click('[aria-controls="theme"]'))).toMatch(/^%%\{init:/);
+  expect(await copiedBy(page, () => page.click("[data-share]"))).toBe("https://seafoamhare.github.io/diagram-style-gallery/styles/porcelain.html");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /porcelain-everyday\.jpg$/);
+});
+
+test("the sentence for an AI and the README command can be copied, in the language of the page", async ({ page }) => {
+  await page.goto("/");
+  expect(await copiedBy(page, () => page.click('[data-copy-from="aiLine"]'))).toMatch(/^請讀 https:\S+llms\.txt /);
+  await page.goto("/en/");
+  expect(await copiedBy(page, () => page.click('[data-copy-from="aiLine"]'))).toMatch(/^Read https:\S+llms\.txt /);
+  expect(await copiedBy(page, () => page.click('[data-copy-from="readmeLine"]'))).toMatch(/^npx .*--write$/);
+  await page.click(".door a[href*=readme]");
+  await expect(page.locator("h1")).toContainText("README");
+});
+
+test("a kind that cannot be drawn is not sent round in circles", async ({ page }) => {
+  await page.goto(`/#draw/blueprint/${encodeURIComponent("erDiagram\n  CUSTOMER ||--o{ ORDER : places")}`);
+  const text = await copiedBy(page, async () => { await page.click("#moreMenu > summary"); await page.click("#btnCompCopyPrompt"); });
+  expect(text).toContain("改寫成 Mermaid flowchart");
+  expect(text).not.toContain("最快的做法");
 });
 
 test("every template on the templates page opens as the picture shown there", async ({ page }) => {
@@ -87,10 +140,10 @@ test("a template's own page leads to both of its pictures, in its style", async 
 test("every address in the sitemap exists, and so does every link on the template and style pages", async ({ request }) => {
   const site = "https://seafoamhare.github.io/diagram-style-gallery/";
   const pages = [...readFileSync(join(__dirname, "../../sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)/g)].map(([, url]) => url.replace(site, "/"));
-  expect(pages.filter((p) => p.includes("templates/"))).toHaveLength(26);
+  expect(pages.filter((p) => p.includes("templates/"))).toHaveLength(42);
   const targets = new Set(pages);
-  expect(pages.filter((p) => p.startsWith("/en/styles/"))).toHaveLength(35);
-  await inTurn(pages.filter((p) => /templates|styles/.test(p)), async (path) => {
+  expect(pages.filter((p) => p.startsWith("/en/styles/"))).toHaveLength(45);
+  await inTurn(pages.filter((p) => /templates|styles|guides/.test(p)), async (path) => {
     const html = await (await request.get(path)).text();
     for (const [, link] of html.matchAll(/ (?:href|src)="(?!https?:|#)([^"#]+)/g)) targets.add(new URL(link, `http://x${path}`).pathname);
     for (const [, link] of html.matchAll(/(?:href|content)="https:\/\/seafoamhare\.github\.io\/diagram-style-gallery\/([^"#]*)/g)) targets.add(`/${link}`);

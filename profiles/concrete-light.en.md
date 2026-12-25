@@ -1,6 +1,6 @@
 # Concrete · Skylight & Hard Shadow
 
-Two 35° beams of warm morning light cut across plain concrete, boxes drop crisp 4×5px sun shadows, and the header carries a slit of light.
+Two beams of warm morning light cut across a concrete wall, boxes drop crisp shadows, and a slit of light runs through the header.
 
 When drawing from this spec, keep the user's content and apply only the look described here. Every number is measured from the official specimen.
 

@@ -1,13 +1,18 @@
 {
   "title": "Diagram Style Gallery",
-  "subtitle": "35 套跨領域視覺風格 × 102 份互動式系統架構・流程・時序標本館",
-  "totalStyles": 35,
-  "totalDiagrams": 102,
+  "subtitle": "45 套跨領域視覺風格 × 132 份互動式系統架構・流程・時序標本館",
+  "totalStyles": 45,
+  "totalDiagrams": 132,
   "categories": [
     {
       "id": "all",
       "label": "全部風格",
       "en": "All"
+    },
+    {
+      "id": "color",
+      "label": "彩色與生活",
+      "en": "Colour & Everyday"
     },
     {
       "id": "concrete",
@@ -70,7 +75,7 @@
         "極簡"
       ],
       "inspiration": "台日極簡清水模住宅 × 美術館無框掛畫",
-      "summary": "純 P-cone 清水模牆搭配垂直 7px 長虹壓花玻璃與霧黑鋁框，所有方框如離牆懸掛的藝廊畫作，主核心含雙線畫框內襯。",
+      "summary": "清水模牆配霧黑細框，重點方塊多一圈畫框內襯，像掛在藝廊裡。步驟有分組時，分組底下是直紋的長虹玻璃。",
       "bestFor": "架構設計書、設計系統展示、高質感技術簡報",
       "swatches": [
         {
@@ -129,7 +134,7 @@
         "極簡"
       ],
       "inspiration": "京都建築旅宿 × 煙燻茶玻與實木層板",
-      "summary": "純清水模牆疊加暖煙燻茶玻隔間，節點採暖白灰泥面搭配底部 1.8px 實木橡木收邊，沉靜溫潤且立體分明。",
+      "summary": "清水模牆配暖白方塊，每個方塊底下一條橡木收邊，沉靜溫潤。步驟有分組時，分組底下是煙燻茶色玻璃。",
       "bestFor": "產品架構提案、溫潤閱讀體驗文件、作品集",
       "swatches": [
         {
@@ -187,7 +192,7 @@
         "極簡"
       ],
       "inspiration": "無印極簡建築 × 柔霧玉砂玻璃隔屏",
-      "summary": "乳白細噴砂玉砂玻璃柔化後方清水模孔洞，搭配純霧白與淺灰白極簡物件與低飽和紅磚焦點。",
+      "summary": "清水模牆、霧白方塊，只有重點用一點低飽和的紅磚色。步驟有分組時，分組底下是乳白的霧面玻璃。",
       "bestFor": "清爽現代技術文件、極簡產品說明、白皮書",
       "swatches": [
         {
@@ -245,7 +250,7 @@
         "極簡"
       ],
       "inspiration": "極簡點支式玻璃幕牆 × 黑鐵礦物石材量體",
-      "summary": "高透超白低鐵清玻完整透出後方 P-cone 清水模，四角綴以極簡點支式不鏽鋼五金角釘，搭配冷白石材與極細黑鐵框。",
+      "summary": "冷白方塊配極細的黑鐵框，清爽俐落。步驟有分組時，分組底下是透明玻璃，四個角用不鏽鋼釘固定。",
       "bestFor": "工程系統藍圖、雲端安全架構、極簡現代科技展示",
       "swatches": [
         {
@@ -303,7 +308,7 @@
         "極簡"
       ],
       "inspiration": "極簡建築工作室（安藤光影 × 低鐵玻璃 × 檜木）",
-      "summary": "一次融合 P-cone 清水模牆、斜射晨光、磨砂玻璃分區與檜木細紋核心方塊，空間層次最為豐富。",
+      "summary": "清水模牆、一道斜射晨光，重點方塊有檜木的木紋。步驟有分組時，分組底下是磨砂玻璃，層次最豐富。",
       "bestFor": "旗艦系統總覽圖、對外演講主視覺、品牌技術介紹",
       "swatches": [
         {
@@ -361,7 +366,7 @@
         "深色"
       ],
       "inspiration": "Peter Zumthor 瓦爾斯溫泉 × 深夜混凝土藝廊",
-      "summary": "深玄武岩清水模牆由一束斜射藝廊暖光點亮，搭配煙燻玻璃隔間、背光琥珀木核心與月青色遠端連線。",
+      "summary": "深色清水模牆，一束暖光斜斜打進來，重點方塊像背光的琥珀木。步驟有分組時，分組底下是煙燻玻璃。",
       "bestFor": "深色模式文件、暗場簡報投影、開發者儀表板",
       "swatches": [
         {
@@ -417,7 +422,7 @@
         "極簡"
       ],
       "inspiration": "安藤忠雄《光之教堂》斜射天光與硬邊建築陰影",
-      "summary": "兩道 35° 斜射暖晨光切過素面清水模牆，方框投下俐落 4×5px 硬邊日照陰影，頁首帶有一道光縫橫條。",
+      "summary": "兩道暖色晨光斜斜切過清水模牆，方塊投下俐落的影子，頁首有一道光縫。",
       "bestFor": "強調空間深度與立體結構的系統架構圖",
       "swatches": [
         {
@@ -473,7 +478,7 @@
         "極簡"
       ],
       "inspiration": "21_21 Design Sight 銀灰混凝土與低鐵玻璃幕牆",
-      "summary": "冷銀灰清水模搭配冰青低鐵磨砂玻璃隔間、45° 斜反光紋與柔和玻璃浮雕陰影，清透冷靜。",
+      "summary": "冷銀灰的牆配冰青色重點，清透冷靜。步驟有分組時，分組底下是帶斜反光的冰青玻璃。",
       "bestFor": "雲端架構、安全邊界隔離與現代 SaaS 系統圖",
       "swatches": [
         {
@@ -529,7 +534,7 @@
         "極簡"
       ],
       "inspiration": "隈研吾日式木格柵 × 住宅清水模",
-      "summary": "畫布左右兩側與頁首嵌入細緻日式檜木格柵，核心決策節點以淡檜木直紋與深杉木收邊條呈現溫度。",
+      "summary": "頁首是一排檜木格柵，方塊左側有木條收邊，重點方塊帶淡檜木直紋。",
       "bestFor": "人文氣息專案、日系產品簡報、親切導覽型架構圖",
       "swatches": [
         {
@@ -585,7 +590,7 @@
         "紋理"
       ],
       "inspiration": "傳統杉板紋板模清水混凝土 × 霧黑鐵件與胡桃木",
-      "summary": "水平粗鋸杉木板條直接拓印在混凝土表面的板模質感，搭配霧黑鐵件外框與深胡桃木實木收邊。",
+      "summary": "混凝土牆上留著一條條杉木板的印痕，配霧黑鐵件和深胡桃木收邊。",
       "bestFor": "重視工藝感與穩重結構的底層架構／基礎設施圖",
       "swatches": [
         {
@@ -640,7 +645,7 @@
         "極簡"
       ],
       "inspiration": "安藤忠雄純素面清水混凝土 × 耐候鋼鏽紅",
-      "summary": "最純粹的 P-cone 模板分割清水模基準版，純直角無多餘裝飾，以耐候鋼紅鏽點出核心路徑。",
+      "summary": "最樸素的清水模牆，方塊是直角，沒有多餘裝飾，只用鐵鏽紅點出重點。",
       "bestFor": "極度克制的技術文件、作為清水模系列的風格基準",
       "swatches": [
         {
@@ -1324,7 +1329,7 @@
         "襯線"
       ],
       "inspiration": "江戶木版浮世繪・藍染與朱紅落款印章",
-      "summary": "細緻纖維肌理和紙底、雙層藍染線框、明朝襯線標題，右上角蓋有朱紅「兔」字落款印章。",
+      "summary": "和紙紋理的底、藍染雙層外框、明體標題，右上角蓋一方朱紅印章，刻的是標題的第一個字。",
       "bestFor": "東方美學簡報、技術專文插圖、品牌故事化介紹",
       "swatches": [
         {
@@ -1438,7 +1443,7 @@
         "紋理"
       ],
       "inspiration": "1969 Apollo 太空飛行系統技術手冊圖紙",
-      "summary": "四周完整 A–D / 1–3 工程座標圖框、40px 製圖格線與底部標準圖號標題欄（TITLE / DWG NO / REV），硬核航太魂。",
+      "summary": "四周是 A–D、1–3 的工程座標圖框，鋪製圖格線，底部有標題欄（TITLE / SHEET / SCALE），像從太空船手冊撕下來的一頁。",
       "bestFor": "硬核工程架構、系統規範書、硬體／嵌入式與底層系統",
       "swatches": [
         {
@@ -1493,7 +1498,7 @@
         "極簡"
       ],
       "inspiration": "Dieter Rams 1960s 德國百靈經典工業設計",
-      "summary": "霧面鋁灰機殼底色、頂部精密旋鈕刻度線，右上角點綴百靈標誌性橘紅／儀表綠／黑三顆圓鈕。",
+      "summary": "霧面鋁灰底、圓角方塊，右上角是百靈經典的橘紅、綠、黑三顆圓鈕。",
       "bestFor": "極度重視功能清晰與精密感之軟體架構圖",
       "swatches": [
         {
@@ -1774,7 +1779,7 @@
         "架構"
       ],
       "inspiration": "互動式技術導覽文件（內建零依賴點擊檢視面板）",
-      "summary": "點擊任一元件節點即可即時展開模組說明、實際原始碼路徑與安全邊界細節，適合新人 Onboarding。",
+      "summary": "點任何一個元件，就會打開它的說明、程式碼位置和安全邊界。適合帶新人認識系統。",
       "bestFor": "團隊新人導覽、互動架構文件、線上 Demo",
       "swatches": [
         {
@@ -1830,7 +1835,7 @@
         "動畫"
       ],
       "inspiration": "逐步引導式動畫流程與時序圖",
-      "summary": "內建 CSS 流動虛線與漸進高亮動畫（支援減少動態偏好），一眼看懂資料流向與時序先後。",
+      "summary": "虛線會流動、步驟會依序亮起，一眼看懂資料往哪裡走。系統設定減少動態時會停下來。",
       "bestFor": "簡報現場演示、非同步時序教學、產品頁動態圖",
       "swatches": [
         {
@@ -1886,7 +1891,7 @@
         "紋理"
       ],
       "inspiration": "Excalidraw / 團隊白板草圖手感",
-      "summary": "以 SVG feTurbulence 位移濾鏡為整齊幾何線條注入自然手繪抖動筆觸，親切無距離感。",
+      "summary": "線條像用白板筆畫的，微微抖動，親切沒有距離感。適合還在討論的草案。",
       "bestFor": "腦力激盪提案、早期架構討論、輕鬆教學文章",
       "swatches": [
         {
@@ -2050,6 +2055,568 @@
       },
       "profilePath": "profiles/full-dotted.json",
       "prompt": "請使用「滿版點陣工作紙（Full-Bleed Dot-Grid Notebook）」風格繪製這張圖表：\n- 靈感與氣質：滿版點陣工程筆記本 × 懸浮卡片排版\n- 色票：點陣底 #f5f5f5 / 卡片白 #ffffff / 石板墨 #2d3142 / 磚橘 #bf4520 / 連線藍 #2e5aa8\n- 視覺工藝：滿版 CSS 點陣格線背景承載懸浮白框圖表卡片，保留清晰留白與列印相容性。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+    },
+    {
+      "id": "memphis",
+      "name": "孟菲斯 1981",
+      "enName": "Memphis 1981",
+      "category": "color",
+      "mode": "light",
+      "featured": true,
+      "added": "2026-12-25",
+      "tags": [
+        "彩色",
+        "活潑",
+        "復古"
+      ],
+      "inspiration": "孟菲斯設計團體，米蘭 1981",
+      "summary": "粉紅點點牆配黃色菱形、紅色方塊和土耳其綠線條，右上角三個幾何小圖。熱鬧、好笑，一眼就記得。",
+      "bestFor": "活動海報、社群貼文、創意課程",
+      "swatches": [
+        {
+          "name": "粉紅牆",
+          "hex": "#ffd9e8"
+        },
+        {
+          "name": "番茄紅",
+          "hex": "#d3203f"
+        },
+        {
+          "name": "檸檬黃",
+          "hex": "#ffd400"
+        },
+        {
+          "name": "土耳其綠",
+          "hex": "#0b7f80"
+        },
+        {
+          "name": "墨黑",
+          "hex": "#161616"
+        }
+      ],
+      "cssVars": {
+        "--color-paper": "#ffd9e8",
+        "--color-ink": "#161616",
+        "--color-muted": "#3b2a3c",
+        "--color-accent": "#d3203f"
+      },
+      "diagrams": [
+        "architecture",
+        "flowchart",
+        "sequence"
+      ],
+      "files": {
+        "architecture": "specimens/memphis/architecture.html",
+        "flowchart": "specimens/memphis/flowchart.html",
+        "sequence": "specimens/memphis/sequence.html"
+      },
+      "profilePath": "profiles/memphis.json",
+      "prompt": "請使用「孟菲斯 1981（Memphis 1981）」風格繪製這張圖表：\n- 靈感與氣質：孟菲斯設計團體，米蘭 1981\n- 色票：粉紅牆 #ffd9e8 / 番茄紅 #d3203f / 檸檬黃 #ffd400 / 土耳其綠 #0b7f80 / 墨黑 #161616\n- 視覺工藝：粉紅底 #ffd9e8 加點陣、黑色粗框線 2.1px 與硬陰影；主角方塊番茄紅 #d3203f、判斷檸檬黃 #ffd400、連線土耳其綠 #0b7f80。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+    },
+    {
+      "id": "porcelain",
+      "name": "青花瓷",
+      "enName": "Blue-and-White Porcelain",
+      "category": "color",
+      "mode": "light",
+      "featured": true,
+      "added": "2026-12-25",
+      "tags": [
+        "彩色",
+        "東方",
+        "典雅"
+      ],
+      "inspiration": "明代青花瓷，鈷藍畫在白釉上",
+      "summary": "白釉底、鈷藍線條和雙線外框，右上角一方小印。只用一種藍，安靜又有份量。",
+      "bestFor": "文化活動、茶館與餐飲、正式簡報",
+      "swatches": [
+        {
+          "name": "白釉",
+          "hex": "#f6f9fb"
+        },
+        {
+          "name": "純白",
+          "hex": "#ffffff"
+        },
+        {
+          "name": "淡青",
+          "hex": "#e6eef8"
+        },
+        {
+          "name": "鈷藍",
+          "hex": "#1746a2"
+        },
+        {
+          "name": "深青",
+          "hex": "#0f2f78"
+        }
+      ],
+      "cssVars": {
+        "--color-paper": "#f6f9fb",
+        "--color-ink": "#0f2f78",
+        "--color-muted": "#2f4f8f",
+        "--color-accent": "#1746a2"
+      },
+      "diagrams": [
+        "architecture",
+        "flowchart",
+        "sequence"
+      ],
+      "files": {
+        "architecture": "specimens/porcelain/architecture.html",
+        "flowchart": "specimens/porcelain/flowchart.html",
+        "sequence": "specimens/porcelain/sequence.html"
+      },
+      "profilePath": "profiles/porcelain.json",
+      "prompt": "請使用「青花瓷（Blue-and-White Porcelain）」風格繪製這張圖表：\n- 靈感與氣質：明代青花瓷，鈷藍畫在白釉上\n- 色票：白釉 #f6f9fb / 純白 #ffffff / 淡青 #e6eef8 / 鈷藍 #1746a2 / 深青 #0f2f78\n- 視覺工藝：白釉底 #f6f9fb、鈷藍 #1746a2 的雙線外框、連線與主角方塊，深青文字 #0f2f78，標題用襯線體，右上角印章。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+    },
+    {
+      "id": "synthwave",
+      "name": "合成波夜色",
+      "enName": "Synthwave Night",
+      "category": "color",
+      "mode": "dark",
+      "featured": true,
+      "added": "2026-12-25",
+      "tags": [
+        "彩色",
+        "深色",
+        "霓虹"
+      ],
+      "inspiration": "80 年代合成器唱片封面與霓虹招牌",
+      "summary": "深紫夜空打上粉紅斜光，配電光藍連線和螢光粉重點。適合晚上看的圖。",
+      "bestFor": "遊戲與音樂企劃、直播畫面、深色簡報",
+      "swatches": [
+        {
+          "name": "夜紫",
+          "hex": "#1a0b2e"
+        },
+        {
+          "name": "暗紫面",
+          "hex": "#2a1450"
+        },
+        {
+          "name": "螢光粉",
+          "hex": "#ff5fae"
+        },
+        {
+          "name": "電光藍",
+          "hex": "#3fe0ff"
+        },
+        {
+          "name": "月白",
+          "hex": "#f7ecff"
+        }
+      ],
+      "cssVars": {
+        "--color-paper": "#1a0b2e",
+        "--color-ink": "#f7ecff",
+        "--color-muted": "#c9b0ee",
+        "--color-accent": "#ff5fae"
+      },
+      "diagrams": [
+        "architecture",
+        "flowchart",
+        "sequence"
+      ],
+      "files": {
+        "architecture": "specimens/synthwave/architecture.html",
+        "flowchart": "specimens/synthwave/flowchart.html",
+        "sequence": "specimens/synthwave/sequence.html"
+      },
+      "profilePath": "profiles/synthwave.json",
+      "prompt": "請使用「合成波夜色（Synthwave Night）」風格繪製這張圖表：\n- 靈感與氣質：80 年代合成器唱片封面與霓虹招牌\n- 色票：夜紫 #1a0b2e / 暗紫面 #2a1450 / 螢光粉 #ff5fae / 電光藍 #3fe0ff / 月白 #f7ecff\n- 視覺工藝：夜紫底 #1a0b2e 加細網格與粉紅斜光，方塊暗紫 #2a1450，連線電光藍 #3fe0ff，重點螢光粉 #ff5fae，標題用等寬字。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+    },
+    {
+      "id": "riso-pink-green",
+      "name": "Riso 螢光粉 × 森林綠",
+      "enName": "Riso Pink & Forest Green",
+      "category": "color",
+      "mode": "light",
+      "featured": true,
+      "added": "2026-12-25",
+      "tags": [
+        "彩色",
+        "印刷",
+        "獨立刊物"
+      ],
+      "inspiration": "獨立刊物常用的兩色孔版印刷",
+      "summary": "只用螢光粉和森林綠兩個版，邊緣帶一點套印錯位。像剛從孔版機印出來的小誌。",
+      "bestFor": "小誌、市集文宣、課程講義",
+      "swatches": [
+        {
+          "name": "米紙",
+          "hex": "#f6f1e4"
+        },
+        {
+          "name": "奶白",
+          "hex": "#fffbf0"
+        },
+        {
+          "name": "螢光粉",
+          "hex": "#ff62b0"
+        },
+        {
+          "name": "森林綠",
+          "hex": "#00594c"
+        },
+        {
+          "name": "淺綠",
+          "hex": "#e6efe4"
+        }
+      ],
+      "cssVars": {
+        "--color-paper": "#f6f1e4",
+        "--color-ink": "#00594c",
+        "--color-muted": "#1c6659",
+        "--color-accent": "#ff62b0"
+      },
+      "diagrams": [
+        "architecture",
+        "flowchart",
+        "sequence"
+      ],
+      "files": {
+        "architecture": "specimens/riso-pink-green/architecture.html",
+        "flowchart": "specimens/riso-pink-green/flowchart.html",
+        "sequence": "specimens/riso-pink-green/sequence.html"
+      },
+      "profilePath": "profiles/riso-pink-green.json",
+      "prompt": "請使用「Riso 螢光粉 × 森林綠（Riso Pink & Forest Green）」風格繪製這張圖表：\n- 靈感與氣質：獨立刊物常用的兩色孔版印刷\n- 色票：米紙 #f6f1e4 / 奶白 #fffbf0 / 螢光粉 #ff62b0 / 森林綠 #00594c / 淺綠 #e6efe4\n- 視覺工藝：米紙底 #f6f1e4，森林綠 #00594c 印文字與線條，螢光粉 #ff62b0 印重點，兩版略為錯位，線寬 2.1px。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+    },
+    {
+      "id": "macaron",
+      "name": "馬卡龍手帳",
+      "enName": "Macaron Planner",
+      "category": "color",
+      "mode": "light",
+      "featured": false,
+      "added": "2026-12-25",
+      "tags": [
+        "彩色",
+        "可愛",
+        "粉彩"
+      ],
+      "inspiration": "甜點櫥窗與手帳貼紙",
+      "summary": "奶油底、圓圓的方塊，配草莓粉、檸檬黃和薄荷綠。柔軟、可愛，字還是看得清楚。",
+      "bestFor": "班級公告、手帳與社團、親子活動",
+      "swatches": [
+        {
+          "name": "奶油",
+          "hex": "#fff7ef"
+        },
+        {
+          "name": "草莓粉",
+          "hex": "#ffb3cb"
+        },
+        {
+          "name": "檸檬黃",
+          "hex": "#ffe08a"
+        },
+        {
+          "name": "薄荷綠",
+          "hex": "#3c9c80"
+        },
+        {
+          "name": "葡萄紫",
+          "hex": "#53365c"
+        }
+      ],
+      "cssVars": {
+        "--color-paper": "#fff7ef",
+        "--color-ink": "#53365c",
+        "--color-muted": "#6e4f76",
+        "--color-accent": "#ffb3cb"
+      },
+      "diagrams": [
+        "architecture",
+        "flowchart",
+        "sequence"
+      ],
+      "files": {
+        "architecture": "specimens/macaron/architecture.html",
+        "flowchart": "specimens/macaron/flowchart.html",
+        "sequence": "specimens/macaron/sequence.html"
+      },
+      "profilePath": "profiles/macaron.json",
+      "prompt": "請使用「馬卡龍手帳（Macaron Planner）」風格繪製這張圖表：\n- 靈感與氣質：甜點櫥窗與手帳貼紙\n- 色票：奶油 #fff7ef / 草莓粉 #ffb3cb / 檸檬黃 #ffe08a / 薄荷綠 #3c9c80 / 葡萄紫 #53365c\n- 視覺工藝：奶油底 #fff7ef 加淡點陣，圓角 22px；主角草莓粉 #ffc2d4、判斷檸檬黃 #ffe08a、起點與連線薄荷綠 #3c9c80，文字葡萄紫 #53365c。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+    },
+    {
+      "id": "klein-blue",
+      "name": "克萊因藍",
+      "enName": "Klein Blue",
+      "category": "color",
+      "mode": "dark",
+      "featured": false,
+      "added": "2026-12-25",
+      "tags": [
+        "彩色",
+        "深色",
+        "極簡"
+      ],
+      "inspiration": "Yves Klein 的單色藍畫",
+      "summary": "整張純粹的群青藍，白線白字，只有重點是一塊金黃。投影出來非常搶眼。",
+      "bestFor": "開場頁、展覽文宣、品牌提案",
+      "swatches": [
+        {
+          "name": "群青藍",
+          "hex": "#0a2fa8"
+        },
+        {
+          "name": "金黃",
+          "hex": "#f2c230"
+        },
+        {
+          "name": "純白",
+          "hex": "#ffffff"
+        },
+        {
+          "name": "霧白",
+          "hex": "#dfe6ff"
+        }
+      ],
+      "cssVars": {
+        "--color-paper": "#0a2fa8",
+        "--color-ink": "#ffffff",
+        "--color-muted": "#dfe6ff",
+        "--color-accent": "#f2c230"
+      },
+      "diagrams": [
+        "architecture",
+        "flowchart",
+        "sequence"
+      ],
+      "files": {
+        "architecture": "specimens/klein-blue/architecture.html",
+        "flowchart": "specimens/klein-blue/flowchart.html",
+        "sequence": "specimens/klein-blue/sequence.html"
+      },
+      "profilePath": "profiles/klein-blue.json",
+      "prompt": "請使用「克萊因藍（Klein Blue）」風格繪製這張圖表：\n- 靈感與氣質：Yves Klein 的單色藍畫\n- 色票：群青藍 #0a2fa8 / 金黃 #f2c230 / 純白 #ffffff / 霧白 #dfe6ff\n- 視覺工藝：滿版群青藍 #0a2fa8，方塊同色只留白線 1.6px，主角方塊金黃 #f2c230，文字純白 #ffffff，標題用襯線體。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+    },
+    {
+      "id": "seventies",
+      "name": "七〇年代客廳",
+      "enName": "Seventies Living Room",
+      "category": "color",
+      "mode": "light",
+      "featured": false,
+      "added": "2026-12-25",
+      "tags": [
+        "彩色",
+        "復古",
+        "溫暖"
+      ],
+      "inspiration": "1970 年代的壁紙、鍋具和唱片封套",
+      "summary": "焦糖底配酪梨綠、南瓜橘和蜂蜜黃，頂上一條色帶。溫暖的復古感。",
+      "bestFor": "餐廳與選物店、品牌故事、懷舊活動",
+      "swatches": [
+        {
+          "name": "焦糖米",
+          "hex": "#f6e2bd"
+        },
+        {
+          "name": "南瓜橘",
+          "hex": "#b8431a"
+        },
+        {
+          "name": "蜂蜜黃",
+          "hex": "#f0a51f"
+        },
+        {
+          "name": "酪梨綠",
+          "hex": "#6b7a1e"
+        },
+        {
+          "name": "可可棕",
+          "hex": "#3b1d0e"
+        }
+      ],
+      "cssVars": {
+        "--color-paper": "#f6e2bd",
+        "--color-ink": "#3b1d0e",
+        "--color-muted": "#5e3a22",
+        "--color-accent": "#b8431a"
+      },
+      "diagrams": [
+        "architecture",
+        "flowchart",
+        "sequence"
+      ],
+      "files": {
+        "architecture": "specimens/seventies/architecture.html",
+        "flowchart": "specimens/seventies/flowchart.html",
+        "sequence": "specimens/seventies/sequence.html"
+      },
+      "profilePath": "profiles/seventies.json",
+      "prompt": "請使用「七〇年代客廳（Seventies Living Room）」風格繪製這張圖表：\n- 靈感與氣質：1970 年代的壁紙、鍋具和唱片封套\n- 色票：焦糖米 #f6e2bd / 南瓜橘 #b8431a / 蜂蜜黃 #f0a51f / 酪梨綠 #6b7a1e / 可可棕 #3b1d0e\n- 視覺工藝：焦糖米底 #f6e2bd，圓角 14px；主角南瓜橘 #b8431a、判斷蜂蜜黃 #f0a51f、起點與連線酪梨綠 #6b7a1e，文字可可棕 #3b1d0e，頂部三色帶。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+    },
+    {
+      "id": "homework-grid",
+      "name": "國語作業簿",
+      "enName": "Homework Notebook",
+      "category": "color",
+      "mode": "light",
+      "featured": false,
+      "added": "2026-12-25",
+      "tags": [
+        "彩色",
+        "台灣",
+        "手繪"
+      ],
+      "inspiration": "台灣小學的綠格作業簿與老師的紅筆",
+      "summary": "淺綠格子紙、鉛筆感的綠線，重點用老師的紅筆圈起來。在台灣讀過小學的人都認得。",
+      "bestFor": "教學講義、班級公告、懷舊主題",
+      "swatches": [
+        {
+          "name": "格子紙",
+          "hex": "#eef6e6"
+        },
+        {
+          "name": "紙白",
+          "hex": "#fbfef7"
+        },
+        {
+          "name": "作業綠",
+          "hex": "#2c7a4b"
+        },
+        {
+          "name": "紅筆",
+          "hex": "#d02a1e"
+        },
+        {
+          "name": "墨綠",
+          "hex": "#1d4a30"
+        }
+      ],
+      "cssVars": {
+        "--color-paper": "#eef6e6",
+        "--color-ink": "#1d4a30",
+        "--color-muted": "#2c6242",
+        "--color-accent": "#d02a1e"
+      },
+      "diagrams": [
+        "architecture",
+        "flowchart",
+        "sequence"
+      ],
+      "files": {
+        "architecture": "specimens/homework-grid/architecture.html",
+        "flowchart": "specimens/homework-grid/flowchart.html",
+        "sequence": "specimens/homework-grid/sequence.html"
+      },
+      "profilePath": "profiles/homework-grid.json",
+      "prompt": "請使用「國語作業簿（Homework Notebook）」風格繪製這張圖表：\n- 靈感與氣質：台灣小學的綠格作業簿與老師的紅筆\n- 色票：格子紙 #eef6e6 / 紙白 #fbfef7 / 作業綠 #2c7a4b / 紅筆 #d02a1e / 墨綠 #1d4a30\n- 視覺工藝：淺綠格子紙 #eef6e6，手繪線條用作業綠 #2c7a4b，主角方塊以紅筆 #d02a1e 斜線標出，文字墨綠 #1d4a30。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+    },
+    {
+      "id": "swiss-red-poster",
+      "name": "瑞士海報・滿版紅",
+      "enName": "Swiss Poster Red",
+      "category": "color",
+      "mode": "dark",
+      "featured": false,
+      "added": "2026-12-25",
+      "tags": [
+        "彩色",
+        "海報",
+        "極簡"
+      ],
+      "inspiration": "蘇黎世 1950–60 年代的網格海報",
+      "summary": "滿版正紅、白線、白色主角方塊，沒有任何裝飾。貼在牆上隔著走廊也看得到。",
+      "bestFor": "公告海報、緊急流程、重點宣傳",
+      "swatches": [
+        {
+          "name": "正紅",
+          "hex": "#c8102e"
+        },
+        {
+          "name": "深紅",
+          "hex": "#b00d27"
+        },
+        {
+          "name": "純白",
+          "hex": "#ffffff"
+        },
+        {
+          "name": "淡粉",
+          "hex": "#ffe9ec"
+        }
+      ],
+      "cssVars": {
+        "--color-paper": "#c8102e",
+        "--color-ink": "#ffffff",
+        "--color-muted": "#ffe9ec",
+        "--color-accent": "#ffffff"
+      },
+      "diagrams": [
+        "architecture",
+        "flowchart",
+        "sequence"
+      ],
+      "files": {
+        "architecture": "specimens/swiss-red-poster/architecture.html",
+        "flowchart": "specimens/swiss-red-poster/flowchart.html",
+        "sequence": "specimens/swiss-red-poster/sequence.html"
+      },
+      "profilePath": "profiles/swiss-red-poster.json",
+      "prompt": "請使用「瑞士海報・滿版紅（Swiss Poster Red）」風格繪製這張圖表：\n- 靈感與氣質：蘇黎世 1950–60 年代的網格海報\n- 色票：正紅 #c8102e / 深紅 #b00d27 / 純白 #ffffff / 淡粉 #ffe9ec\n- 視覺工藝：滿版正紅 #c8102e，一般方塊深紅 #b00d27 配 2.1px 白線，主角方塊全白，文字純白 #ffffff，直角無陰影。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+    },
+    {
+      "id": "deco-gold",
+      "name": "裝飾藝術・黑金",
+      "enName": "Art Deco Black & Gold",
+      "category": "color",
+      "mode": "dark",
+      "featured": false,
+      "added": "2026-12-25",
+      "tags": [
+        "彩色",
+        "深色",
+        "奢華"
+      ],
+      "inspiration": "1925 巴黎博覽會與紐約克萊斯勒大樓",
+      "summary": "黑底金線加雙層外框，像老飯店的菜單和電影片頭。隆重但不花俏。",
+      "bestFor": "典禮流程、餐酒館與飯店、年終晚會",
+      "swatches": [
+        {
+          "name": "漆黑",
+          "hex": "#12110f"
+        },
+        {
+          "name": "暗面",
+          "hex": "#1d1b17"
+        },
+        {
+          "name": "金",
+          "hex": "#d8b24a"
+        },
+        {
+          "name": "香檳金",
+          "hex": "#f0dca6"
+        },
+        {
+          "name": "舊金",
+          "hex": "#c9b37c"
+        }
+      ],
+      "cssVars": {
+        "--color-paper": "#12110f",
+        "--color-ink": "#f0dca6",
+        "--color-muted": "#c9b37c",
+        "--color-accent": "#d8b24a"
+      },
+      "diagrams": [
+        "architecture",
+        "flowchart",
+        "sequence"
+      ],
+      "files": {
+        "architecture": "specimens/deco-gold/architecture.html",
+        "flowchart": "specimens/deco-gold/flowchart.html",
+        "sequence": "specimens/deco-gold/sequence.html"
+      },
+      "profilePath": "profiles/deco-gold.json",
+      "prompt": "請使用「裝飾藝術・黑金（Art Deco Black & Gold）」風格繪製這張圖表：\n- 靈感與氣質：1925 巴黎博覽會與紐約克萊斯勒大樓\n- 色票：漆黑 #12110f / 暗面 #1d1b17 / 金 #d8b24a / 香檳金 #f0dca6 / 舊金 #c9b37c\n- 視覺工藝：漆黑底 #12110f、金色 #d8b24a 細線與雙層外框，主角方塊實心金，文字香檳金 #f0dca6，標題用襯線體，直角。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
     }
   ]
 }

@@ -28,9 +28,12 @@ const HELP = say(`用法：node tools/draw.mjs <檔案或資料夾…> [選項]
   -s, --style <風格>   風格代號（預設 ${Draw.DEFAULT_STYLE}）、網站複製出來的配方檔 .json，或網站的分享連結
   -d, --dark <風格>    另外用這套深色風格畫一份 <檔名>-dark.svg，並列出隨讀者明暗模式切換的 HTML
   -c, --color <色碼>   換成你的主色，例如 00857c
+  -p, --page <版面>    排成一頁的形狀，太長會自動折成幾欄：${Object.keys(Draw.PAPERS).join("、")}
   -o, --out <資料夾>   SVG 改放到這個資料夾
       --link           一併列出可在網站上手動調整的連結（圖的內容就在連結裡）
-      --check          不寫檔，只檢查 SVG 是不是最新的
+      --write          只用在 .md：把每段 \`\`\`mermaid 換成畫好的圖，原始碼收在圖的下面，點圖可以打開來改。
+                       之後改了原始碼，再執行一次就會更新，圖的檔名不會變
+      --check          不寫檔，只檢查 SVG 是不是最新的（加上 --write 時也檢查 .md）
       --json           用 JSON 回報結果
       --list           列出所有風格
   -h, --help           顯示這份說明
@@ -46,9 +49,14 @@ const HELP = say(`用法：node tools/draw.mjs <檔案或資料夾…> [選項]
   -d, --dark <style>   also draw <name>-dark.svg in this style, and print the HTML that shows
                        each reader the one for their light or dark mode
   -c, --color <hex>    your main colour, such as 00857c
+  -p, --page <shape>   fill a page of this shape, folding long diagrams into columns:
+                       ${Object.keys(Draw.PAPERS).join(", ")}
   -o, --out <folder>   put the SVG files in this folder instead
       --link           also print links for changing each diagram by hand (the link contains the diagram)
-      --check          write nothing, only check that the SVG files are up to date
+      --write          for .md files: put each picture where its \`\`\`mermaid block is and fold the source away
+                       under it. The picture links to a copy the reader can change. Run it again after
+                       changing a source; file names stay the same
+      --check          write nothing, only check that the SVG files are up to date (with --write, the .md too)
       --json           report as JSON
       --list           list all styles
   -h, --help           show this text
@@ -87,12 +95,31 @@ function readStyle(value) {
 /* ---- Files ---- */
 const MERMAID = /\.(?:mmd|mermaid)$/i;
 const MARKDOWN = /\.(?:md|markdown)$/i;
-// `line`: how many lines of the document come before the block, so messages can name the right one.
+/* `line`: how many lines of the document come before the block, so messages can name the right one.
+   `name`: what --write called it, so its picture keeps its file when blocks are added, moved or removed.
+   `from`, `to`: the part of the document that --write replaces. */
 function mermaidBlocks(text) {
+  const written = [...text.matchAll(/^[ \t]*<!-- diagram ([^\s>]+) -->\r?\n[\s\S]*?^[ \t]*<!-- \/diagram -->/gm)].map((m) => ({ name: m[1], from: m.index, to: m.index + m[0].length }));
   return [...text.matchAll(/^([ \t]*)(`{3,}|~{3,})[ \t]*mermaid\b.*\r?\n([\s\S]*?)^[ \t]*\2[ \t]*$/gm)].map((m) => ({
     source: m[3].replace(new RegExp(`^${m[1]}`, "gm"), ""),
     line: text.slice(0, m.index).split("\n").length,
+    fence: m[0],
+    indent: m[1],
+    ...(written.find((w) => m.index > w.from && m.index < w.to) || { name: "", from: m.index, to: m.index + m[0].length }),
   }));
+}
+// Named after its title, or numbered. Names already in use are left alone.
+function nameBlocks(blocks) {
+  const taken = new Set(blocks.map((b) => b.name).filter(Boolean));
+  blocks.forEach((b, i) => {
+    if (b.name) return;
+    const res = Draw.planOf(b.source);
+    const title = ((res.ok && res.graph.title) || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+    let name = title || String(i + 1);
+    for (let k = 2; taken.has(name); k++) name = title ? `${title}-${k}` : String(i + k);
+    taken.add(name);
+    b.name = name;
+  });
 }
 function findSources(folder) {
   return readdirSync(folder, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1)).flatMap((entry) => {
@@ -102,7 +129,7 @@ function findSources(folder) {
   });
 }
 
-function collect(args, out) {
+function collect(args, { out, write }) {
   const jobs = [];
   for (const arg of args) {
     if (!existsSync(arg)) wrong(`找不到 ${arg}`, `${arg} does not exist`);
@@ -116,8 +143,9 @@ function collect(args, out) {
       const text = readFileSync(file, "utf8").replace(/^\ufeff/, "");
       if (!MARKDOWN.test(file)) { jobs.push({ file, target, source: text, line: 0, lenient: folder, mermaid: MERMAID.test(file) }); continue; }
       const blocks = mermaidBlocks(text);
+      if (write) nameBlocks(blocks);
       if (!blocks.length) wrong(`${file} 裡沒有 \`\`\`mermaid 區塊`, `There are no \`\`\`mermaid blocks in ${file}`);
-      blocks.forEach((b, i) => jobs.push({ file, target: `${target}-${i + 1}`, ...b, lenient: true, mermaid: true, embed: true }));
+      blocks.forEach((b, i) => jobs.push({ file, target: `${target}-${b.name || i + 1}`, ...b, lenient: true, mermaid: true, embed: true }));
     }
   }
   return jobs.filter((job, i) => jobs.findIndex((o) => o.file === job.file && o.target === job.target) === i);
@@ -134,9 +162,9 @@ function pictures(jobs, styles) {
 }
 
 /* ---- Drawing ---- */
-function draw(source, name, style, mermaidOnly) {
+function draw(source, name, style, mermaidOnly, paper) {
   const fail = ({ line, code, detail }) => ({ error: { line, code, message: t(Draw.PARSE_ERRORS[code], detail) } });
-  const res = Draw.planOf(source);
+  const res = Draw.planOf(source, { paper });
   if (!res.ok) return fail(res.error);
   const { graph, plan } = res;
   if (mermaidOnly && !globalThis.FlowLayout.isWholeDiagram(source)) {
@@ -147,19 +175,19 @@ function draw(source, name, style, mermaidOnly) {
   return { svg: text, title: graph.title || "", boxes: graph.nodes.length, links: graph.edges.length, width: w, height: h, ignoredLines: graph.ignored || 0, skippedLines: graph.skipped || 0 };
 }
 
-function editLink(source, style) {
+function editLink(source, style, paper) {
   if (source.length > Share.MAX_SOURCE) return null;
-  return `${Share.SITE}#r/${Share.encodeRecipe({ name: style.name, diagram: "mine", recipe: style.recipe, mine: { source, title: "" } })}`;
+  return `${Share.SITE}#r/${Share.encodeRecipe({ name: style.name, diagram: "mine", recipe: style.recipe, mine: { source, title: "", paper } })}`;
 }
 
 function run({ file, target, source, line, lenient, mermaid, style }, options) {
-  const { svg, error, ...facts } = draw(source, basename(target, ".svg"), style, mermaid);
+  const { svg, error, ...facts } = draw(source, basename(target, ".svg"), style, mermaid, options.page);
   if (error) {
     if (error.line) error.line += line;
     // A folder or document may well hold class diagrams and others for a different tool.
     return { source: file, status: lenient && error.code === "unsupported" ? "skipped" : "error", error };
   }
-  const result = { source: file, output: target, status: "", ...facts, ...(options.link && { edit: editLink(source, style) }) };
+  const result = { source: file, output: target, status: "", ...facts, ...(options.link && { edit: editLink(source, style, options.page) }) };
   const old = existsSync(target) ? readFileSync(target, "utf8").replace(/\r\n/g, "\n") : null;
   if (old !== null && !old.includes('id="dsg-')) {
     const message = say(`${target} 已存在，而且不是這個工具產生的。請先移走，或用 --out 換個資料夾`, `${target} exists and was not made by this tool. Move it away first, or use --out`);
@@ -170,6 +198,33 @@ function run({ file, target, source, line, lenient, mermaid, style }, options) {
   mkdirSync(dirname(target), { recursive: true });
   writeFileSync(target, svg);
   return { ...result, status: "written" };
+}
+
+/* ---- Pictures inside a document ---- */
+// Short where the style has a name; a changed style travels as a recipe. Brackets would end a Markdown link.
+function readerLink(source, style, paper) {
+  const plain = style.baseId && !style.recoloured ? `${Share.SITE}#draw/${style.baseId}${paper ? `@${paper}` : ""}/${encodeURIComponent(source.trim())}` : editLink(source, style, paper);
+  return plain && plain.length < 8000 ? plain.replace(/\(/g, "%28").replace(/\)/g, "%29") : "";
+}
+// The document with every block replaced by its picture and the folded source.
+function withPictures(text, parts, paper) {
+  let out = "";
+  let from = 0;
+  for (const { job, light, dark } of parts) {
+    const link = readerLink(job.source, job.style, paper);
+    const picture = embedHTML(light, dark);
+    const summary = /[\u4e00-\u9fff]/.test(job.source) ? "圖的文字" : "Diagram source";
+    const block = [
+      `<!-- diagram ${job.name} -->`,
+      !link ? picture : dark ? `<a href="${link}">\n${picture}\n</a>` : `[${picture}](${link})`,
+      "", "<details>", `<summary>${summary}</summary>`, "",
+      job.fence.replace(/\r\n/g, "\n").replace(new RegExp(`^${job.indent}`, "gm"), ""),
+      "", "</details>", "<!-- /diagram -->",
+    ].join("\n").replace(/^(?=.)/gm, job.indent);
+    out += text.slice(from, job.from) + (text.includes("\r\n") ? block.replace(/\n/g, "\r\n") : block);
+    from = job.to;
+  }
+  return out + text.slice(from);
 }
 
 // What to paste into a README: the picture, or the pair that follows the reader's light or dark mode.
@@ -185,6 +240,7 @@ function report(r) {
   if (r.status === "error") return console.error(`✗ ${at}: ${r.error.message}`);
   if (r.status === "skipped") return console.log(`– ${at}: ${say("略過，", "skipped, ")}${r.error.message}`);
   const state = { written: "", unchanged: say("（沒有變動）", " (unchanged)"), stale: say("（不是最新）", " (out of date)") }[r.status];
+  if (r.pictures !== undefined) return console.log(`${r.status === "stale" ? "✗" : "✓"} ${r.output}${state}  ${say(`${r.pictures} 張圖`, `${r.pictures} pictures`)}`);
   console.log(`${r.status === "stale" ? "✗" : "✓"} ${r.output}${state}  ${say(`${r.boxes} 個方塊、${r.links} 條線`, `${r.boxes} boxes, ${r.links} links`)}, ${r.width}×${r.height}`);
   if (r.ignoredLines) console.log(say(`    略過 ${r.ignoredLines} 行樣式設定，外觀由風格決定`, `    styling lines ignored: ${r.ignoredLines} (the style decides the look)`));
   if (r.skippedLines) console.log(say(`    略過 ${r.skippedLines} 行不像步驟的文字`, `    lines left out because they are not steps: ${r.skippedLines}`));
@@ -199,8 +255,8 @@ function main() {
     args = parseArgs({
       allowPositionals: true,
       options: {
-        style: { type: "string", short: "s", default: Draw.DEFAULT_STYLE }, dark: { type: "string", short: "d" }, color: { type: "string", short: "c" }, out: { type: "string", short: "o" },
-        link: { type: "boolean" }, check: { type: "boolean" }, json: { type: "boolean" }, list: { type: "boolean" }, help: { type: "boolean", short: "h" },
+        style: { type: "string", short: "s", default: Draw.DEFAULT_STYLE }, dark: { type: "string", short: "d" }, color: { type: "string", short: "c" }, out: { type: "string", short: "o" }, page: { type: "string", short: "p" },
+        link: { type: "boolean" }, write: { type: "boolean" }, check: { type: "boolean" }, json: { type: "boolean" }, list: { type: "boolean" }, help: { type: "boolean", short: "h" },
       },
     });
   } catch (err) { throw new UsageError(err.message); }
@@ -212,12 +268,14 @@ function main() {
   }
   if (!inputs.length) throw new UsageError(HELP);
 
+  if (options.page !== undefined && !Object.hasOwn(Draw.PAPERS, options.page)) wrong(`沒有「${options.page}」這種版面，可以用 ${Object.keys(Draw.PAPERS).join("、")}`, `There is no page shape "${options.page}". Use ${Object.keys(Draw.PAPERS).join(", ")}`);
   const style = readStyle(options.style);
   const styles = [{ style, suffix: "" }, ...(options.dark !== undefined ? [{ style: readStyle(options.dark), suffix: "-dark" }] : [])];
   if (options.color !== undefined) {
     if (!/^#?[\da-f]{6}$/i.test(options.color)) wrong(`色碼要像 00857c 這樣的六位數，收到的是「${options.color}」`, `A colour is six digits such as 00857c, not "${options.color}"`);
     const hex = `#${options.color.replace("#", "").toLowerCase()}`;
     for (const { style: s } of styles) {
+      s.recoloured = true;
       s.recipe = Draw.withMainColor(s.recipe, hex);
       const used = s.recipe.accentColor.toLowerCase();
       if (used !== hex) console.error(say(`注意：${hex} 在 ${s.name || "這套風格"} 的底色上看不清楚，改用 ${used}`, `Note: ${hex} is hard to see on the background of ${s.name || "this style"}, so ${used} is used`));
@@ -225,26 +283,39 @@ function main() {
   }
 
   if (inputs.includes("-")) {
-    if (inputs.length > 1 || options.out !== undefined || options.check || styles.length > 1) wrong("- 只能單獨使用，不能搭配其他檔案、--out、--dark 或 --check", "- cannot be combined with other files, --out, --dark or --check");
+    if (inputs.length > 1 || options.out !== undefined || options.check || options.write || styles.length > 1) wrong("- 只能單獨使用，不能搭配其他檔案、--out、--dark、--write 或 --check", "- cannot be combined with other files, --out, --dark, --write or --check");
     const source = readFileSync(0, "utf8");
-    const { svg, error, ...facts } = draw(source, "stdin", style, false);
+    const { svg, error, ...facts } = draw(source, "stdin", style, false, options.page);
     if (error) process.exitCode = 1;
-    if (options.json) console.log(JSON.stringify(error ? { ok: false, error } : { ok: true, ...facts, ...(options.link && { edit: editLink(source, style) }), svg }, null, 2));
+    if (options.json) console.log(JSON.stringify(error ? { ok: false, error } : { ok: true, ...facts, ...(options.link && { edit: editLink(source, style, options.page) }), svg }, null, 2));
     else if (error) report({ source: "-", status: "error", error });
     else {
       process.stdout.write(svg);
-      if (options.link) console.error(editLink(source, style) || say("圖太大，連結放不下", "too large for a link"));
+      if (options.link) console.error(editLink(source, style, options.page) || say("圖太大，連結放不下", "too large for a link"));
     }
     return;
   }
 
-  const jobs = pictures(collect(inputs, options.out), styles);
+  if (options.write && !inputs.some((f) => MARKDOWN.test(f))) wrong("--write 只能用在 .md 檔", "--write needs a .md file");
+  const jobs = pictures(collect(inputs, options), styles);
   const all = jobs.map((job) => run(job, options));
   jobs.forEach((job, i) => {
     if (options.check || job.suffix || !all[i].output || !(job.embed || styles.length > 1)) return;
     const last = i + styles.length - 1; // the dark version comes right after the light one
-    all[last].embed = embedHTML(all[i], last > i ? all[last] : null);
+    if (!options.write || !job.embed) all[last].embed = embedHTML(all[i], last > i ? all[last] : null);
   });
+  if (options.write) {
+    for (const file of new Set(jobs.filter((job) => job.embed).map((job) => job.file))) {
+      const text = readFileSync(file, "utf8");
+      const parts = jobs.flatMap((job, i) => (job.file === file && !job.suffix && all[i].output && all[i].status !== "error" ? [{ job, light: all[i], dark: styles.length > 1 ? all[i + 1] : null }] : []));
+      const bom = text.startsWith("\ufeff") ? "\ufeff" : "";
+      const next = bom + withPictures(text.slice(bom.length), parts, options.page);
+      const status = next === text ? "unchanged" : options.check ? "stale" : "written";
+      if (status === "written") writeFileSync(file, next);
+      all.push({ source: file, output: file, status, pictures: parts.length });
+      jobs.push({});
+    }
+  }
   const results = all.filter((r, i) => r.output || !jobs[i].suffix); // what cannot be read is said once, not once per style
   const bad = results.filter((r) => r.status === "error" || r.status === "stale");
   if (bad.length) process.exitCode = 1;

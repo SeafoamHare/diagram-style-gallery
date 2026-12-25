@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blueprint · Light Preset flowchart style for text or Mermaid</title>
-  <meta name="description" content="Pale blue paper and steady navy lines. Highly legible, zero distraction, and the best everyday choice for design docs and READMEs." />
+  <meta name="description" content="Draw flowcharts in the Blueprint · Light Preset style from plain text or Mermaid. Download as PNG or SVG. Pale blue paper and steady navy lines. Highly legible, zero distraction, and the best everyday choice for design docs and READMEs." />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/blueprint.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/blueprint.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/blueprint.html" />
+  <link rel="alternate" hreflang="x-default" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/blueprint.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="Blueprint · Light Preset flowchart style for text or Mermaid" />
-  <meta property="og:description" content="Pale blue paper and steady navy lines. Highly legible, zero distraction, and the best everyday choice for design docs and READMEs." />
+  <meta property="og:description" content="Draw flowcharts in the Blueprint · Light Preset style from plain text or Mermaid. Download as PNG or SVG. Pale blue paper and steady navy lines. Highly legible, zero distraction, and the best everyday choice for design docs and READMEs." />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/en/styles/blueprint.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/blueprint-architecture.jpg" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/blueprint-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -21,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../../profiles/blueprint.en.md" title="Full spec" />
   <link rel="stylesheet" href="../../assets/style-page.css" />
   <script src="../../visits.js" defer></script>
+  <script src="../../assets/page.js" defer></script>
 </head>
 <body style="--paper:#f4f7fb;--ink:#1a2744;--muted:#3d4f72;--accent:#1b4f9c">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>Blueprint · Light Preset</h1>
     <p>Pale blue paper and steady navy lines. Highly legible, zero distraction, and the best everyday choice for design docs and READMEs.</p>
+    <p class="from">Inspired by: Classic engineering blueprints and system white papers</p>
     <nav>
       <a class="cta" href="../#composer/mine/blueprint">Use this for my diagram</a>
+      <button class="btn" data-share>Share</button>
       <a href="../#style/blueprint">Open in gallery</a>
       <a href="../../profiles/blueprint.en.md">Full spec</a>
       <a href="../../styles/blueprint.html" lang="zh-Hant">中文</a>
@@ -53,11 +57,11 @@
       </figure>
     <section>
       <h2>Palette</h2>
-      <ul class="palette"><li><i style="background:#f4f7fb"></i>Blueprint paper <code>#f4f7fb</code></li><li><i style="background:#ffffff"></i>Pure white <code>#ffffff</code></li><li><i style="background:#1a2744"></i>Navy ink <code>#1a2744</code></li><li><i style="background:#1b4f9c"></i>Blueprint blue <code>#1b4f9c</code></li><li><i style="background:#3d4f72"></i>Azurite grey <code>#3d4f72</code></li></ul>
+      <ul class="palette"><li><i style="background:#f4f7fb"></i>Blueprint paper <button class="link" data-copy="#f4f7fb" title="Copy #f4f7fb"><code>#f4f7fb</code></button></li><li><i style="background:#ffffff"></i>Pure white <button class="link" data-copy="#ffffff" title="Copy #ffffff"><code>#ffffff</code></button></li><li><i style="background:#1a2744"></i>Navy ink <button class="link" data-copy="#1a2744" title="Copy #1a2744"><code>#1a2744</code></button></li><li><i style="background:#1b4f9c"></i>Blueprint blue <button class="link" data-copy="#1b4f9c" title="Copy #1b4f9c"><code>#1b4f9c</code></button></li><li><i style="background:#3d4f72"></i>Azurite grey <button class="link" data-copy="#3d4f72" title="Copy #3d4f72"><code>#3d4f72</code></button></li></ul>
     </section>
     <section>
       <h2>Prompt for your AI</h2>
-      <pre>Draw this diagram in the “Blueprint · Light Preset” style. Output one self-contained SVG (or HTML with inline SVG).
+      <pre id="prompt">Draw this diagram in the “Blueprint · Light Preset” style. Output one self-contained SVG (or HTML with inline SVG).
 - Character: Classic engineering blueprints and system white papers
 - Palette: Blueprint paper #f4f7fb / Pure white #ffffff / Navy ink #1a2744 / Blueprint blue #1b4f9c / Azurite grey #3d4f72
 - Craft: Pale blueprint paper #f4f7fb, navy ink #1a2744 and engineering-blue accent #1b4f9c, with modest rounded corners and orthogonal connectors.
@@ -66,6 +70,13 @@
 - Type: page title in Geist 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.
 - Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.
 - Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1.</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">Copy</button></p>
+    </section>
+    <section>
+      <h2>Mermaid theme</h2>
+      <p>Where Mermaid is shown as it is, such as GitHub and Notion, put this line before the diagram to give it the colours of this style.</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#f4f7fb&quot;,&quot;primaryColor&quot;:&quot;#ffffff&quot;,&quot;primaryTextColor&quot;:&quot;#1a2744&quot;,&quot;primaryBorderColor&quot;:&quot;#1a2744&quot;,&quot;secondaryColor&quot;:&quot;#e6effa&quot;,&quot;tertiaryColor&quot;:&quot;#eef3f9&quot;,&quot;lineColor&quot;:&quot;#1b4f9c&quot;,&quot;textColor&quot;:&quot;#1a2744&quot;,&quot;edgeLabelBackground&quot;:&quot;#f4f7fb&quot;,&quot;clusterBkg&quot;:&quot;#eef3f9&quot;,&quot;clusterBorder&quot;:&quot;#cbd5e1&quot;,&quot;titleColor&quot;:&quot;#1a2744&quot;,&quot;actorBkg&quot;:&quot;#ffffff&quot;,&quot;actorBorder&quot;:&quot;#1a2744&quot;,&quot;actorTextColor&quot;:&quot;#1a2744&quot;,&quot;signalColor&quot;:&quot;#1b4f9c&quot;,&quot;signalTextColor&quot;:&quot;#1a2744&quot;,&quot;noteBkgColor&quot;:&quot;#e6effa&quot;,&quot;noteTextColor&quot;:&quot;#1a2744&quot;,&quot;noteBorderColor&quot;:&quot;#1b4f9c&quot;,&quot;activationBkgColor&quot;:&quot;#eef3f9&quot;,&quot;activationBorderColor&quot;:&quot;#1b4f9c&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">Copy</button></p>
     </section>
     <section>
       <h2>Credit</h2>

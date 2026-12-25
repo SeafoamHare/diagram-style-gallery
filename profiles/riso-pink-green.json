@@ -1,0 +1,44 @@
+{
+  "id": "riso-pink-green",
+  "name": "Riso 螢光粉 × 森林綠",
+  "enName": "Riso Pink & Forest Green",
+  "category": "color",
+  "mode": "light",
+  "inspiration": "獨立刊物常用的兩色孔版印刷",
+  "summary": "只用螢光粉和森林綠兩個版，邊緣帶一點套印錯位。像剛從孔版機印出來的小誌。",
+  "tags": [
+    "彩色",
+    "印刷",
+    "獨立刊物"
+  ],
+  "swatches": [
+    {
+      "name": "米紙",
+      "hex": "#f6f1e4"
+    },
+    {
+      "name": "奶白",
+      "hex": "#fffbf0"
+    },
+    {
+      "name": "螢光粉",
+      "hex": "#ff62b0"
+    },
+    {
+      "name": "森林綠",
+      "hex": "#00594c"
+    },
+    {
+      "name": "淺綠",
+      "hex": "#e6efe4"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#f6f1e4",
+    "--color-ink": "#00594c",
+    "--color-muted": "#1c6659",
+    "--color-accent": "#ff62b0"
+  },
+  "spec": "米紙底 #f6f1e4，森林綠 #00594c 印文字與線條，螢光粉 #ff62b0 印重點，兩版略為錯位，線寬 2.1px。",
+  "prompt": "請使用「Riso 螢光粉 × 森林綠（Riso Pink & Forest Green）」風格繪製這張圖表：\n- 靈感與氣質：獨立刊物常用的兩色孔版印刷\n- 色票：米紙 #f6f1e4 / 奶白 #fffbf0 / 螢光粉 #ff62b0 / 森林綠 #00594c / 淺綠 #e6efe4\n- 視覺工藝：米紙底 #f6f1e4，森林綠 #00594c 印文字與線條，螢光粉 #ff62b0 印重點，兩版略為錯位，線寬 2.1px。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

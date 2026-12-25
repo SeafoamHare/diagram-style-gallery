@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oscilloscope · P31 Phosphor Glass flowchart style for text or Mermaid</title>
-  <meta name="description" content="A rounded screen bezel, a 48px graticule and fine scan lines, all in monospace, with bright phosphor green and amber triggers." />
+  <meta name="description" content="Draw flowcharts in the Oscilloscope · P31 Phosphor Glass style from plain text or Mermaid. Download as PNG or SVG. A rounded screen bezel, a 48px graticule and fine scan lines, all in monospace, with bright phosphor green and amber triggers." />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/crt.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/crt.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/crt.html" />
+  <link rel="alternate" hreflang="x-default" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/crt.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="Oscilloscope · P31 Phosphor Glass flowchart style for text or Mermaid" />
-  <meta property="og:description" content="A rounded screen bezel, a 48px graticule and fine scan lines, all in monospace, with bright phosphor green and amber triggers." />
+  <meta property="og:description" content="Draw flowcharts in the Oscilloscope · P31 Phosphor Glass style from plain text or Mermaid. Download as PNG or SVG. A rounded screen bezel, a 48px graticule and fine scan lines, all in monospace, with bright phosphor green and amber triggers." />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/en/styles/crt.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/crt-architecture.jpg" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/crt-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -21,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../../profiles/crt.en.md" title="Full spec" />
   <link rel="stylesheet" href="../../assets/style-page.css" />
   <script src="../../visits.js" defer></script>
+  <script src="../../assets/page.js" defer></script>
 </head>
 <body style="--paper:#0a130e;--ink:#86f5ac;--muted:#52cf82;--accent:#f2b83e">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>Oscilloscope · P31 Phosphor Glass</h1>
     <p>A rounded screen bezel, a 48px graticule and fine scan lines, all in monospace, with bright phosphor green and amber triggers.</p>
+    <p class="from">Inspired by: A lab oscilloscope with a P31 green phosphor tube</p>
     <nav>
       <a class="cta" href="../#composer/mine/crt">Use this for my diagram</a>
+      <button class="btn" data-share>Share</button>
       <a href="../#style/crt">Open in gallery</a>
       <a href="../../profiles/crt.en.md">Full spec</a>
       <a href="../../styles/crt.html" lang="zh-Hant">中文</a>
@@ -53,11 +57,11 @@
       </figure>
     <section>
       <h2>Palette</h2>
-      <ul class="palette"><li><i style="background:#0a130e"></i>Phosphor black <code>#0a130e</code></li><li><i style="background:#102018"></i>Deep green screen <code>#102018</code></li><li><i style="background:#86f5ac"></i>P31 green <code>#86f5ac</code></li><li><i style="background:#f2b83e"></i>Trigger amber <code>#f2b83e</code></li><li><i style="background:#5ce0cf"></i>Cyan line <code>#5ce0cf</code></li></ul>
+      <ul class="palette"><li><i style="background:#0a130e"></i>Phosphor black <button class="link" data-copy="#0a130e" title="Copy #0a130e"><code>#0a130e</code></button></li><li><i style="background:#102018"></i>Deep green screen <button class="link" data-copy="#102018" title="Copy #102018"><code>#102018</code></button></li><li><i style="background:#86f5ac"></i>P31 green <button class="link" data-copy="#86f5ac" title="Copy #86f5ac"><code>#86f5ac</code></button></li><li><i style="background:#f2b83e"></i>Trigger amber <button class="link" data-copy="#f2b83e" title="Copy #f2b83e"><code>#f2b83e</code></button></li><li><i style="background:#5ce0cf"></i>Cyan line <button class="link" data-copy="#5ce0cf" title="Copy #5ce0cf"><code>#5ce0cf</code></button></li></ul>
     </section>
     <section>
       <h2>Prompt for your AI</h2>
-      <pre>Draw this diagram in the “Oscilloscope · P31 Phosphor Glass” style. Output one self-contained SVG (or HTML with inline SVG).
+      <pre id="prompt">Draw this diagram in the “Oscilloscope · P31 Phosphor Glass” style. Output one self-contained SVG (or HTML with inline SVG).
 - Character: A lab oscilloscope with a P31 green phosphor tube
 - Palette: Phosphor black #0a130e / Deep green screen #102018 / P31 green #86f5ac / Trigger amber #f2b83e / Cyan line #5ce0cf
 - Craft: Dark green screen #0a130e with a 48px graticule and horizontal scan lines; monospace throughout; P31 phosphor green #86f5ac with amber #f2b83e focus.
@@ -66,6 +70,13 @@
 - Type: page title in Geist Mono 600; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.
 - Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.
 - Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1.</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">Copy</button></p>
+    </section>
+    <section>
+      <h2>Mermaid theme</h2>
+      <p>Where Mermaid is shown as it is, such as GitHub and Notion, put this line before the diagram to give it the colours of this style.</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#0a130e&quot;,&quot;primaryColor&quot;:&quot;#102018&quot;,&quot;primaryTextColor&quot;:&quot;#86f5ac&quot;,&quot;primaryBorderColor&quot;:&quot;#86f5ac&quot;,&quot;secondaryColor&quot;:&quot;#1e1b10&quot;,&quot;tertiaryColor&quot;:&quot;#0d1a13&quot;,&quot;lineColor&quot;:&quot;#5ce0cf&quot;,&quot;textColor&quot;:&quot;#86f5ac&quot;,&quot;edgeLabelBackground&quot;:&quot;#0a130e&quot;,&quot;clusterBkg&quot;:&quot;#0d1a13&quot;,&quot;clusterBorder&quot;:&quot;#52cf82&quot;,&quot;titleColor&quot;:&quot;#86f5ac&quot;,&quot;actorBkg&quot;:&quot;#102018&quot;,&quot;actorBorder&quot;:&quot;#86f5ac&quot;,&quot;actorTextColor&quot;:&quot;#86f5ac&quot;,&quot;signalColor&quot;:&quot;#5ce0cf&quot;,&quot;signalTextColor&quot;:&quot;#86f5ac&quot;,&quot;noteBkgColor&quot;:&quot;#1e1b10&quot;,&quot;noteTextColor&quot;:&quot;#86f5ac&quot;,&quot;noteBorderColor&quot;:&quot;#f2b83e&quot;,&quot;activationBkgColor&quot;:&quot;#0d1a13&quot;,&quot;activationBorderColor&quot;:&quot;#f2b83e&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">Copy</button></p>
     </section>
   </main>
   <footer>

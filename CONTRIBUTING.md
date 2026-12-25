@@ -6,7 +6,7 @@
 
 1. 在[畫我的圖](https://seafoamhare.github.io/diagram-style-gallery/#composer)挑一套風格來改。材質在「進階設定」裡。
 2. 圖下方若出現「有些字看不清楚」，按一下就會修正。
-3. 按「更多」裡的「投稿到圖鑑」，取個名字，再到 GitHub 按送出。
+3. 按「更多」裡的「投稿到圖鑑」，取個名字、寫一句靈感來源，再到 GitHub 按送出。沒有 GitHub 帳號的話，同一個視窗可以複製風格連結，傳給別人直接用。
 
 收錄標準：和現有風格看得出差別、靈感說得出來源、所有文字對比度至少 4.5:1。投稿以 MIT 授權收錄。
 
@@ -35,7 +35,9 @@ https://seafoamhare.github.io/diagram-style-gallery/styles/<代號>.html
 
 - 網站不用打包，也沒有執行期依賴，直接開啟 `index.html` 必須能用。
 - 介面文字以中文寫在程式裡，英文加在 `i18n.js`。
-- `draw.js`、`flow-layout.js`、`other-diagrams.js`、`templates.js` 由網頁和 `tools/draw.mjs` 共用，不能用到 DOM。
+- `draw.js`、`flow-layout.js`、`other-diagrams.js`、`templates.js` 由網頁和 `tools/draw.mjs` 共用，`home-parts.js`、`samples.js` 由網頁和 `tools/build.mjs` 共用，都不能用到 DOM。
+- `index.html` 裡 `<!-- build:… -->` 之間的內容是產生的，請改 `home-parts.js`。
+- 說明頁寫在 `tools/guide-pages.mjs`，中英文都要有。
 - 範本寫在 `samples.js`，它的獨立頁寫在 `tools/template-pages.mjs`，中英文都要有。新增範本，或改了範本的文字或頁面標題，先執行 `node tools/thumbs.mjs --templates` 重拍預覽圖（需要 Playwright）。
 - 搜尋用詞和用途寫在 `i18n/search.json`。以上改完都要執行 `node tools/build.mjs`。
 - `share.js` 的 `LINK_KEYS` 只能在最後面加新欄位，改順序會讓舊的分享連結失效。
@@ -71,7 +73,7 @@ npx playwright test -c tests/browser
 
 1. Open [Make my diagram](https://seafoamhare.github.io/diagram-style-gallery/en/#composer) and change a style. Materials are under "Advanced settings".
 2. If "Some text is hard to read" appears below the picture, press it to fix the contrast.
-3. Choose "Submit to gallery" under "More", give it a name, then submit the issue on GitHub.
+3. Choose "Submit to gallery" under "More", give it a name and one sentence about what inspired it, then submit the issue on GitHub. Without a GitHub account, the same window copies a link to your style that anyone can use.
 
 We accept styles that look clearly different from the existing ones, name their inspiration, and keep all text at a contrast of 4.5:1 or more. Submissions are released under the MIT licence.
 
@@ -83,7 +85,9 @@ Maintainers: save the JSON from the issue as `community/<id>.json`, add `"author
 
 - The site has no build step at runtime and no dependencies. Opening `index.html` directly must keep working.
 - Interface text is written in Chinese in the code. Add the English to `i18n.js`.
-- The page and `tools/draw.mjs` share `draw.js`, `flow-layout.js`, `other-diagrams.js` and `templates.js`, so these must not touch the DOM.
+- The page and `tools/draw.mjs` share `draw.js`, `flow-layout.js`, `other-diagrams.js` and `templates.js`; the page and `tools/build.mjs` share `home-parts.js` and `samples.js`. None of these may touch the DOM.
+- What stands between `<!-- build:… -->` marks in `index.html` is generated. Change `home-parts.js` instead.
+- The guides are written in `tools/guide-pages.mjs`, in two languages.
 - Templates live in `samples.js` and their own pages in `tools/template-pages.mjs`, both in two languages. After adding one, or changing its text or heading, run `node tools/thumbs.mjs --templates` to redraw the link previews (needs Playwright).
 - Search words and uses live in `i18n/search.json`. Run `node tools/build.mjs` after any of these.
 - `LINK_KEYS` in `share.js` is append-only. Reordering it breaks links people have already shared.

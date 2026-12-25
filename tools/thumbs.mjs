@@ -7,10 +7,11 @@
      node tools/thumbs.mjs --everyday            only what the engine draws, and the link previews
      node tools/thumbs.mjs --templates           only the templates' link previews
 
-   Writes thumbs/<id>-<diagram>.webp (gallery), thumbs/en/*.webp (English gallery) and, for the first
-   specimen of each style, a .png and an English .jpg (link previews, which not every site can show as WebP).
-   thumbs/<id>-everyday.webp is drawn by the engine; assets/og*.png are the home pages' link previews.
-   thumbs/templates/<id>.png and thumbs/en/templates/<id>.png are the link previews of the templates.
+   Writes thumbs/<id>-<diagram>.webp (gallery) and thumbs/en/*.webp (English gallery). thumbs/<id>-everyday.webp
+   is drawn by the engine, and the .jpg next to it is the link preview of the style's page, as not every site can
+   show WebP (styles that cannot draw use their first specimen). assets/og*.png are the home pages' link previews.
+   thumbs/templates/<id>.png and thumbs/en/templates/<id>.png are the link previews of the templates,
+   <id>-picture.png next to them is what their pages offer to download.
    For a style in community/ it writes thumbs/<id>-everyday.png, the preview of links to its page. */
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -70,14 +71,23 @@ const sheet = (css, body) => `<!DOCTYPE html><link rel="stylesheet" href="${FONT
 
 /* The home page's link preview: the promise, and the same flow in four styles. */
 const PROMISE = {
-  zh: ["幾行字，<br>變成好看的流程圖", "打字或貼上 Mermaid，33 套風格<br>免費、免登入、無浮水印"],
-  en: ["A few lines of text,<br>a polished flowchart", "Type steps or paste Mermaid. 33 styles.<br>Free, no sign-up, no watermark."],
+  zh: ["幾行字，<br>變成好看的流程圖", "打字或貼上 Mermaid，43 套風格<br>免費、免登入、無浮水印"],
+  en: ["A few lines of text,<br>a polished flowchart", "Type steps or paste Mermaid. 43 styles.<br>Free, no sign-up, no watermark."],
 };
 const preview = (lang) => sheet(`
   body{width:1200px;height:630px;overflow:hidden;background:#f4f3ef;color:#17181a;font-family:Geist,'Noto Sans TC',sans-serif;padding:0 0 0 56px;display:grid;grid-template-columns:430px 1fr;gap:44px;align-items:center}
   h1{font-size:${lang === "zh" ? 50 : 45}px;line-height:1.25;letter-spacing:-.02em;font-weight:700}p{margin-top:24px;font-size:23px;line-height:1.6;color:#4b4e54}small{display:block;margin-top:34px;font-size:20px;color:#1d4d57;font-weight:600}
   div{display:grid;grid-template-columns:392px 392px;gap:18px}b{display:block;font-weight:400;height:301px;border-radius:10px;overflow:hidden;box-shadow:0 6px 22px rgba(20,22,26,.16)}`,
-  `<section><h1>${PROMISE[lang][0]}</h1><p>${PROMISE[lang][1]}</p><small>Diagram Style Gallery</small></section><div>${["ukiyoe", "mondrian", "terminal", "blueprint"].map((id) => `<b>${everyday(id, lang)}</b>`).join("")}</div>`);
+  `<section><h1>${PROMISE[lang][0]}</h1><p>${PROMISE[lang][1]}</p><small>Diagram Style Gallery</small></section><div>${["memphis", "porcelain", "synthwave", "seventies"].map((id) => `<b>${everyday(id, lang)}</b>`).join("")}</div>`);
+
+/* The picture itself, for the download button on the template's page. */
+function templatePicture(x, lang) {
+  const res = planOf(x[lang].text);
+  const { text, w, h } = standaloneSVG(renderDiagramSVG("mine", recipeOf(x.style, catalog.styles.find((s) => s.id === x.style)), `dl-${x.id}`, { plan: res.plan, title: res.graph.title }));
+  const view = { width: Math.round(w), height: Math.round(h) };
+  const scale = Math.min(2, 2000 / Math.max(w, h));
+  return { html: sheet(`body{width:${view.width}px;height:${view.height}px;overflow:hidden}svg{display:block;width:100%;height:100%}`, text), view, size: { width: Math.round(w * scale), height: Math.round(h * scale) } };
+}
 
 /* A template's link preview: its name and its picture. Wide pictures go below the name, others beside it. */
 function templatePreview(x, lang) {
@@ -97,6 +107,7 @@ for (const dir of ["thumbs/templates", "thumbs/en/templates"]) mkdirSync(join(RO
 const picked = catalog.styles.filter((s) => !only.length || only.includes(s.id));
 const drawings = templatesOnly ? [] : picked.filter((s) => !NOT_FOR_PICTURES.includes(s.id)).flatMap((s) => ["zh", "en"].map((lang) => ({
   out: `thumbs/${lang === "en" ? "en/" : ""}${s.id}-everyday.webp`,
+  preview: `thumbs/${lang === "en" ? "en/" : ""}${s.id}-everyday.jpg`,
   html: sheet("body{width:1120px;height:860px;overflow:hidden}", everyday(s.id, lang)),
 })));
 // Accepted submissions are drawn live on the site; only their link preview needs a file.
@@ -104,10 +115,12 @@ for (const { id } of templatesOnly ? [] : community.filter((s) => !only.length |
   drawings.push({ out: `thumbs/${id}-everyday.png`, html: sheet("body{width:1120px;height:860px;overflow:hidden}", everyday(id, "zh")), view: VIEW, size: OUT });
 }
 if (!only.length) for (const lang of ["zh", "en"]) for (const x of globalThis.FLOW_SAMPLES) {
-  drawings.push({ out: `thumbs/${lang === "en" ? "en/" : ""}templates/${x.id}.png`, html: templatePreview(x, lang), size: { width: 1200, height: 630 } });
+  const out = `thumbs/${lang === "en" ? "en/" : ""}templates/${x.id}`;
+  drawings.push({ out: `${out}.png`, html: templatePreview(x, lang), size: { width: 1200, height: 630 } });
+  drawings.push({ out: `${out}-picture.png`, ...templatePicture(x, lang) });
 }
 if (!only.length && !templatesOnly) for (const lang of ["zh", "en"]) drawings.push({ out: `assets/og${lang === "en" ? "-en" : ""}.png`, html: preview(lang), size: { width: 1200, height: 630 } });
-const jobs = (everydayOnly ? [] : picked).flatMap((s) => s.diagrams.map((d, i) => ({ file: join(ROOT, s.files[d]), name: `${s.id}-${d}`, preview: i === 0 })));
+const jobs = (everydayOnly ? [] : picked).flatMap((s) => s.diagrams.map((d, i) => ({ file: join(ROOT, s.files[d]), name: `${s.id}-${d}`, preview: i === 0 && NOT_FOR_PICTURES.includes(s.id) })));
 const count = jobs.length + drawings.length;
 
 async function worker() {
@@ -123,6 +136,7 @@ async function worker() {
     await page.setViewportSize({ width, height });
     await page.setContent(d.html, { waitUntil: "networkidle" });
     const png = await capture();
+    if (d.preview) writeFileSync(join(ROOT, d.preview), await shrink(canvas, png, "image/jpeg", 0.86));
     writeFileSync(join(ROOT, d.out), d.size ? await shrink(canvas, png, "image/png", undefined, d.size) : await shrink(canvas, png, "image/webp", 0.86));
   }
   await page.setViewportSize(VIEW);
@@ -131,7 +145,7 @@ async function worker() {
     if (!englishOnly) {
       await page.goto(pathToFileURL(file).href, { waitUntil: "load" });
       const png = await capture();
-      if (preview) writeFileSync(join(ROOT, `thumbs/${name}.png`), await shrink(canvas, png, "image/png"));
+      if (preview) writeFileSync(join(ROOT, `thumbs/${name}.jpg`), await shrink(canvas, png, "image/jpeg", 0.86));
       writeFileSync(join(ROOT, `thumbs/${name}.webp`), await shrink(canvas, png, "image/webp", 0.86));
     }
     await page.setContent(translateDiagram(readFileSync(file, "utf8")), { waitUntil: "load" });

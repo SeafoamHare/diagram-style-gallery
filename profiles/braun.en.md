@@ -1,6 +1,6 @@
 # Braun · Dieter Rams Functionalism
 
-A matte aluminium body, precise dial ticks along the top, and the signature orange-red, green and black buttons in the corner.
+A matte aluminium ground, rounded boxes, and Braun's orange-red, green and black buttons in the top-right corner.
 
 When drawing from this spec, keep the user's content and apply only the look described here. Every number is measured from the official specimen.
 

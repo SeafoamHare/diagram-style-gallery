@@ -1,6 +1,6 @@
 # Interactive Click-to-Inspect Architecture
 
-Click any component to open its notes, real source paths and security boundary. Good for onboarding.
+Click any component to open its notes, source paths and security boundary. Good for showing newcomers a system.
 
 When drawing from this spec, keep the user's content and apply only the look described here. Every number is measured from the official specimen.
 

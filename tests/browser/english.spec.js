@@ -9,7 +9,7 @@ const chineseLeft = (page) => page.evaluate(() => {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const { data, parentElement: el } = walker.currentNode;
-    if (chinese.test(data) && !el.closest("script, style, .card-en, .footer-styles, #btnLang") && el.getClientRects().length) found.add(data.trim());
+    if (chinese.test(data) && !el.closest("script, style, .footer-styles, #btnLang") && el.getClientRects().length) found.add(data.trim());
   }
   for (const el of document.querySelectorAll("[title], [aria-label], [placeholder], [alt]")) {
     for (const name of ["title", "aria-label", "placeholder", "alt"]) {
@@ -22,6 +22,8 @@ const allEnglish = (page) => expect.poll(() => chineseLeft(page)).toEqual([]);
 
 test("the gallery and a style", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator("h1")).toHaveText("幾行字，變成好看的流程圖"); // the address says Chinese; search engines rely on it
+  await page.locator("#btnLang", { hasText: "View in English" }).click();
   await expect(page.locator(".card").first()).toBeVisible();
   await allEnglish(page);
   await page.goto("/#style/explore");

@@ -1,0 +1,44 @@
+{
+  "id": "homework-grid",
+  "name": "國語作業簿",
+  "enName": "Homework Notebook",
+  "category": "color",
+  "mode": "light",
+  "inspiration": "台灣小學的綠格作業簿與老師的紅筆",
+  "summary": "淺綠格子紙、鉛筆感的綠線，重點用老師的紅筆圈起來。在台灣讀過小學的人都認得。",
+  "tags": [
+    "彩色",
+    "台灣",
+    "手繪"
+  ],
+  "swatches": [
+    {
+      "name": "格子紙",
+      "hex": "#eef6e6"
+    },
+    {
+      "name": "紙白",
+      "hex": "#fbfef7"
+    },
+    {
+      "name": "作業綠",
+      "hex": "#2c7a4b"
+    },
+    {
+      "name": "紅筆",
+      "hex": "#d02a1e"
+    },
+    {
+      "name": "墨綠",
+      "hex": "#1d4a30"
+    }
+  ],
+  "cssVars": {
+    "--color-paper": "#eef6e6",
+    "--color-ink": "#1d4a30",
+    "--color-muted": "#2c6242",
+    "--color-accent": "#d02a1e"
+  },
+  "spec": "淺綠格子紙 #eef6e6，手繪線條用作業綠 #2c7a4b，主角方塊以紅筆 #d02a1e 斜線標出，文字墨綠 #1d4a30。",
+  "prompt": "請使用「國語作業簿（Homework Notebook）」風格繪製這張圖表：\n- 靈感與氣質：台灣小學的綠格作業簿與老師的紅筆\n- 色票：格子紙 #eef6e6 / 紙白 #fbfef7 / 作業綠 #2c7a4b / 紅筆 #d02a1e / 墨綠 #1d4a30\n- 視覺工藝：淺綠格子紙 #eef6e6，手繪線條用作業綠 #2c7a4b，主角方塊以紅筆 #d02a1e 斜線標出，文字墨綠 #1d4a30。\n- 規範：正交折線、4px 網格對齊、繁體中文最低 12px、全文字通過 WCAG ≥ 4.5:1 對比。"
+}

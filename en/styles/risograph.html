@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Risograph · 2-Ink Cobalt &amp; Coral flowchart style for text or Mermaid</title>
-  <meta name="description" content="Dotted recycled paper printed with only cobalt and coral. Every node carries a 4px misregistered red plate." />
+  <meta name="description" content="Draw flowcharts in the Risograph · 2-Ink Cobalt &amp; Coral style from plain text or Mermaid. Download as PNG or SVG. Dotted recycled paper printed with only cobalt and coral. Every node carries a 4px misregistered red plate." />
   <link rel="canonical" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/risograph.html" />
   <link rel="alternate" hreflang="zh-Hant" href="https://seafoamhare.github.io/diagram-style-gallery/styles/risograph.html" />
   <link rel="alternate" hreflang="en" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/risograph.html" />
+  <link rel="alternate" hreflang="x-default" href="https://seafoamhare.github.io/diagram-style-gallery/en/styles/risograph.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Diagram Style Gallery" />
   <meta property="og:title" content="Risograph · 2-Ink Cobalt &amp; Coral flowchart style for text or Mermaid" />
-  <meta property="og:description" content="Dotted recycled paper printed with only cobalt and coral. Every node carries a 4px misregistered red plate." />
+  <meta property="og:description" content="Draw flowcharts in the Risograph · 2-Ink Cobalt &amp; Coral style from plain text or Mermaid. Download as PNG or SVG. Dotted recycled paper printed with only cobalt and coral. Every node carries a 4px misregistered red plate." />
   <meta property="og:url" content="https://seafoamhare.github.io/diagram-style-gallery/en/styles/risograph.html" />
-  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/risograph-architecture.jpg" />
+  <meta property="og:image" content="https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/risograph-everyday.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="737" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -21,14 +22,17 @@
   <link rel="alternate" type="text/markdown" href="../../profiles/risograph.en.md" title="Full spec" />
   <link rel="stylesheet" href="../../assets/style-page.css" />
   <script src="../../visits.js" defer></script>
+  <script src="../../assets/page.js" defer></script>
 </head>
 <body style="--paper:#f7f2e7;--ink:#1d4499;--muted:#2b4f9e;--accent:#c43326">
   <header>
     <a href="../">← Diagram Style Gallery</a>
     <h1>Risograph · 2-Ink Cobalt &amp; Coral</h1>
     <p>Dotted recycled paper printed with only cobalt and coral. Every node carries a 4px misregistered red plate.</p>
+    <p class="from">Inspired by: Indie two-ink risograph printing, slightly out of register</p>
     <nav>
       <a class="cta" href="../#composer/mine/risograph">Use this for my diagram</a>
+      <button class="btn" data-share>Share</button>
       <a href="../#style/risograph">Open in gallery</a>
       <a href="../../profiles/risograph.en.md">Full spec</a>
       <a href="../../styles/risograph.html" lang="zh-Hant">中文</a>
@@ -53,11 +57,11 @@
       </figure>
     <section>
       <h2>Palette</h2>
-      <ul class="palette"><li><i style="background:#f7f2e7"></i>Recycled paper <code>#f7f2e7</code></li><li><i style="background:#fcf9f2"></i>Pale cream <code>#fcf9f2</code></li><li><i style="background:#1d4499"></i>Cobalt ink <code>#1d4499</code></li><li><i style="background:#c43326"></i>Coral ink <code>#c43326</code></li><li><i style="background:#2b4f9e"></i>Blue-grey ink <code>#2b4f9e</code></li></ul>
+      <ul class="palette"><li><i style="background:#f7f2e7"></i>Recycled paper <button class="link" data-copy="#f7f2e7" title="Copy #f7f2e7"><code>#f7f2e7</code></button></li><li><i style="background:#fcf9f2"></i>Pale cream <button class="link" data-copy="#fcf9f2" title="Copy #fcf9f2"><code>#fcf9f2</code></button></li><li><i style="background:#1d4499"></i>Cobalt ink <button class="link" data-copy="#1d4499" title="Copy #1d4499"><code>#1d4499</code></button></li><li><i style="background:#c43326"></i>Coral ink <button class="link" data-copy="#c43326" title="Copy #c43326"><code>#c43326</code></button></li><li><i style="background:#2b4f9e"></i>Blue-grey ink <button class="link" data-copy="#2b4f9e" title="Copy #2b4f9e"><code>#2b4f9e</code></button></li></ul>
     </section>
     <section>
       <h2>Prompt for your AI</h2>
-      <pre>Draw this diagram in the “Risograph · 2-Ink Cobalt &amp; Coral” style. Output one self-contained SVG (or HTML with inline SVG).
+      <pre id="prompt">Draw this diagram in the “Risograph · 2-Ink Cobalt &amp; Coral” style. Output one self-contained SVG (or HTML with inline SVG).
 - Character: Indie two-ink risograph printing, slightly out of register
 - Palette: Recycled paper #f7f2e7 / Pale cream #fcf9f2 / Cobalt ink #1d4499 / Coral ink #c43326 / Blue-grey ink #2b4f9e
 - Craft: Recycled paper #f7f2e7 with a fine two-colour dot grain; only cobalt #1d4499 and coral #c43326 inks are used; nodes have a 4px misregistration filter in translucent red.
@@ -66,6 +70,13 @@
 - Type: page title in Instrument Serif 400; node titles 12px/600; subtitles, tags and link labels in Geist Mono 7–9px on a 960×600 canvas. Scale all type up together if the drawing will be shown small.
 - Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.
 - Rules: orthogonal connectors, 4px grid, all text at WCAG contrast ≥ 4.5:1.</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="prompt">Copy</button></p>
+    </section>
+    <section>
+      <h2>Mermaid theme</h2>
+      <p>Where Mermaid is shown as it is, such as GitHub and Notion, put this line before the diagram to give it the colours of this style.</p>
+      <pre id="theme">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;background&quot;:&quot;#f7f2e7&quot;,&quot;primaryColor&quot;:&quot;#fcf9f2&quot;,&quot;primaryTextColor&quot;:&quot;#1d4499&quot;,&quot;primaryBorderColor&quot;:&quot;#1d4499&quot;,&quot;secondaryColor&quot;:&quot;#faeae6&quot;,&quot;tertiaryColor&quot;:&quot;#f4efe2&quot;,&quot;lineColor&quot;:&quot;#1d4499&quot;,&quot;textColor&quot;:&quot;#1d4499&quot;,&quot;edgeLabelBackground&quot;:&quot;#f7f2e7&quot;,&quot;clusterBkg&quot;:&quot;#f4efe2&quot;,&quot;clusterBorder&quot;:&quot;#c43326&quot;,&quot;titleColor&quot;:&quot;#1d4499&quot;,&quot;actorBkg&quot;:&quot;#fcf9f2&quot;,&quot;actorBorder&quot;:&quot;#1d4499&quot;,&quot;actorTextColor&quot;:&quot;#1d4499&quot;,&quot;signalColor&quot;:&quot;#1d4499&quot;,&quot;signalTextColor&quot;:&quot;#1d4499&quot;,&quot;noteBkgColor&quot;:&quot;#faeae6&quot;,&quot;noteTextColor&quot;:&quot;#1d4499&quot;,&quot;noteBorderColor&quot;:&quot;#c43326&quot;,&quot;activationBkgColor&quot;:&quot;#f4efe2&quot;,&quot;activationBorderColor&quot;:&quot;#c43326&quot;}}}%%</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">Copy</button></p>
     </section>
   </main>
   <footer>

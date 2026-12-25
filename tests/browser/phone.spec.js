@@ -79,6 +79,17 @@ test("the picture goes to the phone's share sheet", async ({ page }) => {
   expect(await fitsWidth(page)).toBe(true);
 });
 
+test("inside another app, where downloads do nothing, the picture is shown to be held", async ({ visitor }) => {
+  const phone = asPhone(devices["Pixel 7"]);
+  const page = await visitor({ ...phone, userAgent: `${phone.userAgent} Barcelona 400.0.0` });
+  await open(page, "/#composer");
+  await page.tap("#btnCompPng");
+  await expect(page.locator("#pictureDialog")).toBeVisible();
+  await expect(page.locator("#heldPicture")).toHaveAttribute("src", /^data:image\/png;base64,.{5000}/);
+  await expect.poll(() => page.locator("#heldPicture").evaluate((img) => img.naturalWidth)).toBeGreaterThan(500);
+  expect(await fitsWidth(page)).toBe(true);
+});
+
 test("the header is one row on small phones, with the link to GitHub in it", async ({ visitor }) => {
   for (const locale of ["en-US", "zh-TW"]) {
     const page = await visitor({ ...asPhone(devices["iPhone SE"]), locale });
