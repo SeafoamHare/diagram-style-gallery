@@ -13,8 +13,10 @@
   const STORAGE_MINE = "dsg_my_diagram_v1";
   const STORAGE_MINE_KEPT = "dsg_my_diagram_kept_v1";
   const STORAGE_DRAFT = "dsg_draft_style_v1"; // the style being worked on, so closing the page loses nothing
+  const STORAGE_STAR_ASKED = "dsg_star_asked_v1";
   const byId = (id) => document.getElementById(id);
   const toast = (msg) => window.GalleryApp && window.GalleryApp.showToast(msg);
+  const count = (event) => window.VisitKit && window.VisitKit.count(event); // blockers may remove visits.js
 
   /* ---- Choices in the advanced settings ---- */
   const WALL_TEXTURES = [
@@ -237,6 +239,7 @@
     const sample = window.FLOW_SAMPLES.find((x) => x.id === id);
     if (!sample) return false;
     showBorrowed({ source: sample[window.I18N.lang].text });
+    count(`template-${id}`);
     cState.diagram = "mine";
     claim();
     renderComposer();
@@ -276,6 +279,15 @@
     if (cState.mine.own) store(STORAGE_MINE, readKept(cState.mine));
   }
 
+  // Text the visitor typed or pasted just became a picture. Once per page load is enough to know.
+  let drawn = false;
+  function countDrawn() {
+    const { own, sample, error } = cState.mine;
+    if (drawn || !own || sample || error) return;
+    drawn = true;
+    count("draw");
+  }
+
   // The title field wins over a title written in the Mermaid text.
   const mineTitle = () => cState.mine.title || (cState.mine.stats && cState.mine.stats.title) || "";
 
@@ -293,6 +305,7 @@
     const [old, now] = [lines(cState.mine.source), lines(text)];
     const kept = [...now].filter((l) => old.has(l)).length * 2 > Math.max(old.size, now.size) ? cState.mine : {};
     setMine({ title: kept.title, focus: kept.focus, dir: kept.dir, source: text, own: true });
+    countDrawn();
     cState.diagram = "mine";
     claim();
     renderComposer();
@@ -712,6 +725,16 @@
   // What leaves the page: the visitor's title is drawn into the picture.
   const pictureOf = (prefix) => E.renderDiagramSVG(cState.diagram, cState.recipe, prefix, cState.mine && { ...cState.mine, title: mineTitle() });
 
+  // Someone has their picture: count it, and ask for a star the first time only.
+  function pictureTaken(event) {
+    count(event);
+    try {
+      if (localStorage.getItem(STORAGE_STAR_ASKED)) return;
+      localStorage.setItem(STORAGE_STAR_ASKED, "1");
+    } catch { return; } // it could not be remembered, so it would come back every time
+    byId("starAsk").hidden = false;
+  }
+
   // Phones hand the picture to the share sheet, where "save image" puts it in the photo album.
   const canSendPicture = () => window.GalleryApp && window.GalleryApp.isNarrow() && Boolean(navigator.canShare)
     && navigator.canShare({ files: [new File([""], "a.png", { type: "image/png" })] });
@@ -723,10 +746,11 @@
       const filename = `${exportBasename()}.png`;
       const files = [new File([blob], filename, { type: "image/png" })];
       if (canSendPicture()) {
-        try { await navigator.share({ files }); return; } catch (err) { if (err.name === "AbortError") return; }
+        try { await navigator.share({ files }); pictureTaken("share-image"); return; } catch (err) { if (err.name === "AbortError") return; }
       }
       Share.saveBlob(filename, blob);
       toast(t("已下載 {0}", filename));
+      pictureTaken("download-png");
     } catch { toast(t("匯出失敗，請改用線上版網站再試")); }
   }
 
@@ -737,6 +761,7 @@
       // The promise goes in directly: Safari only allows the copy while the click is being handled.
       await navigator.clipboard.write([new ClipboardItem({ "image/png": Share.pngBlob(pictureOf(exportPrefix())) })]);
       toast(t("已複製圖片，可以直接貼到簡報"));
+      pictureTaken("copy-image");
     } catch { toast(t("這個瀏覽器不能複製圖片，請改用下載 PNG")); }
   }
 
@@ -747,6 +772,7 @@
       : pictureOf(exportPrefix());
     try {
       toast(t("已下載 {0}", await Share.download(kind, exportBasename(), content)));
+      pictureTaken(`download-${kind}`);
     } catch {
       toast(t("匯出失敗，請改用線上版網站再試"));
     }
@@ -1258,6 +1284,7 @@
     const readMine = () => {
       clearTimeout(typing);
       setMine(cState.mine);
+      countDrawn();
       renderStage();
       renderMinePanel(false);
     };
@@ -1338,7 +1365,10 @@
     byId("btnCompShare").onclick = () => {
       if (blockedByError()) return;
       if (cState.diagram === "mine" && cState.mine.source.length > Share.MAX_SOURCE) toast(t("圖太大，連結放不下，請改傳圖片"));
-      else window.GalleryApp.shareLink(shareUrl(), cState.name || t("自訂風格"));
+      else {
+        window.GalleryApp.shareLink(shareUrl(), cState.name || t("自訂風格"));
+        count("share-link");
+      }
     };
     byId("btnCompSubmit").onclick = openSubmitDialog;
     byId("btnSubmitCancel").onclick = () => byId("submitDialog").close();
@@ -1348,6 +1378,11 @@
     byId("btnCompPng").onclick = savePng;
     byId("btnCompCopyImage").onclick = copyImage;
     byId("btnCompCopyImage").hidden = !(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write);
+    byId("starAskLink").onclick = () => { byId("starAsk").hidden = true; };
+    byId("btnStarAskClose").onclick = () => {
+      byId("starAsk").hidden = true;
+      byId("btnCompPng").focus({ preventScroll: true });
+    };
     byId("btnCompSvg").onclick = () => downloadCurrent("svg");
     byId("btnCompHtml").onclick = () => downloadCurrent("html");
     byId("btnZoom").onclick = () => {

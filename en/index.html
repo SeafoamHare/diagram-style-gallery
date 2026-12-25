@@ -136,6 +136,13 @@
           <span id="previewHint">Click a box to highlight it.</span>
           <button class="wcag-pill warn" id="wcagBadge" hidden></button>
         </div>
+        <div class="star-ask" role="status">
+          <p id="starAsk" hidden>
+            <span>Was this useful? A star helps other people find it.</span>
+            <a class="btn btn-sm" id="starAskLink" data-visit="github-after-download" href="https://github.com/SeafoamHare/diagram-style-gallery" target="_blank" rel="noopener">★ Star on GitHub</a>
+            <button class="btn btn-sm" id="btnStarAskClose">No thanks</button>
+          </p>
+        </div>
       </section>
 
       <section class="maker-look" aria-label="Look">
@@ -188,6 +195,7 @@
       <!-- build:style-links --><ul><li><a href="../styles/concrete-fluted.html">Fluted Glass &amp; Gallery Frames</a></li><li><a href="../styles/concrete-bronze.html">Bronze Tea Glass &amp; Oak Furniture</a></li><li><a href="../styles/concrete-frosted.html">Acid-Etched Frosted Glass &amp; Matte Objects</a></li><li><a href="../styles/concrete-clear.html">Ultra-Clear Low-Iron Glass &amp; Black Steel</a></li><li><a href="../styles/concrete-atelier.html">Concrete Atelier · Light, Glass &amp; Timber</a></li><li><a href="../styles/concrete-shadow.html">Nocturnal Concrete · Gallery Skylight</a></li><li><a href="../styles/concrete-light.html">Concrete · Skylight &amp; Hard Shadow</a></li><li><a href="../styles/concrete-glass.html">Concrete · Low-Iron Frosted Curtain</a></li><li><a href="../styles/concrete-wood.html">Concrete · Hinoki Timber &amp; Louvers</a></li><li><a href="../styles/concrete-cedar.html">Board-Formed Cedar Concrete &amp; Black Steel</a></li><li><a href="../styles/concrete.html">Pure Exposed Concrete · Baseline</a></li><li><a href="../styles/blueprint.html">Blueprint · Light Preset</a></li><li><a href="../styles/blueprint-dark.html">Blueprint · Dark Preset</a></li><li><a href="../styles/default.html">Default Editorial · Light Preset</a></li><li><a href="../styles/default-dark.html">Default Editorial · Dark Preset</a></li><li><a href="../styles/graphite.html">Graphite Copper · Light Preset</a></li><li><a href="../styles/graphite-dark.html">Graphite Copper · Dark Preset</a></li><li><a href="../styles/mono-print.html">Mono-Print · Light Preset</a></li><li><a href="../styles/mono-print-dark.html">Mono-Print · Dark Preset</a></li><li><a href="../styles/mondrian.html">De Stijl · Neo-Plasticism</a></li><li><a href="../styles/constructivism.html">Soviet Constructivism · 1925</a></li><li><a href="../styles/bauhaus.html">Bauhaus Dessau · 1923</a></li><li><a href="../styles/ukiyoe.html">Ukiyo-e · Washi Woodblock Print</a></li><li><a href="../styles/risograph.html">Risograph · 2-Ink Cobalt &amp; Coral</a></li><li><a href="../styles/apollo.html">Apollo Flight Manual Schematic</a></li><li><a href="../styles/braun.html">Braun · Dieter Rams Functionalism</a></li><li><a href="../styles/swiss.html">Swiss International · Transit System</a></li><li><a href="../styles/crt.html">Oscilloscope · P31 Phosphor Glass</a></li><li><a href="../styles/matcha.html">Matcha Green &amp; Warm Cream Paper</a></li><li><a href="../styles/indigo-amber.html">Midnight Indigo &amp; Warm Amber Gold</a></li><li><a href="../styles/explore.html">Interactive Click-to-Inspect Architecture</a></li><li><a href="../styles/motion.html">Animated Flow &amp; Sequence Playback</a></li><li><a href="../styles/sketchy.html">Hand-Drawn Whiteboard Filter</a></li><li><a href="../styles/terminal.html">CLI Terminal / TUI Box Drawing</a></li><li><a href="../styles/full-dotted.html">Full-Bleed Dot-Grid Notebook</a></li></ul><!-- /build:style-links -->
     </details>
     <p>MIT licensed. Use every style and all the code freely.</p>
+    <p>The site only counts visits and button uses, anonymously and without cookies. Your diagrams and text are not part of it.</p>
   </footer>
 
   <!-- Floating Compare Dock -->
@@ -274,6 +282,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="../visits.js"></script>
   <script src="../i18n.js"></script>
   <script src="../catalog.js"></script>
   <script src="../flow-layout.js"></script>

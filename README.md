@@ -101,6 +101,10 @@ jobs:
 - 「互動點擊展開」與「動態流動演示」是示範頁，不能套到你的圖上，所以可用的風格是 33 套。
 - 匯出的 SVG 不內嵌字型，檢視端沒有安裝 Geist 時會改用系統字型。PNG 會內嵌。
 
+## 網站統計
+
+官方網站用 [GoatCounter](https://www.goatcounter.com) 匿名統計頁面人次、來源網站，以及「畫圖、用範本、下載、複製、分享、點 GitHub」的次數。不用 cookie，也不會送出你的圖、文字，或網址 `#` 後面的內容。全部寫在 [`visits.js`](visits.js)，自己架設的版本和指令都不會送出任何統計。
+
 ## 在本機執行
 
 直接開啟 `index.html` 就能用。英文標本、複製完整規格與下載標本需要透過網址讀檔，請開一個靜態伺服器：
@@ -114,6 +118,7 @@ python3 -m http.server 8080
 ```text
 index.html  styles.css  app.js     圖鑑、檢視窗、對比、網址路由
 composer.js                        「畫我的圖」頁：文字、風格、主色、進階設定
+visits.js                          匿名統計人次與按鈕使用次數
 samples.js                         範本與示範圖的文字（來源）
 flow-layout.js                     步驟文字與 Mermaid flowchart 的解析、自動排版
 other-diagrams.js                  Mermaid 時序圖與狀態圖的解析、排版
@@ -124,11 +129,12 @@ i18n.js  i18n/                     介面、風格與圖中文字的英文版，
 catalog.json  profiles/*.json      風格資料（來源）
 community/*.json                   社群投稿的風格（來源）
 specimens/  thumbs/                標本與縮圖
-styles/  templates.html  en/       每套風格的頁面、範本頁、英文首頁（產生的檔案）
+styles/  templates.html  templates/  en/   每套風格與每份範本的頁面、英文首頁（產生的檔案）
 skills/                            給 AI agent 的 skill（產生的檔案）
 LICENSES/                          改作來源的授權條款
 tools/draw.mjs                     出圖指令
 tools/build.mjs  tools/spec.mjs    產生 catalog.js、styles/、en/、profiles/*.md、llms.txt 等
+tools/template-pages.mjs           每份範本獨立頁的說明與變化版（來源）
 tools/thumbs.mjs                   重拍縮圖
 tests/  tests/browser/             單元測試與瀏覽器測試
 ```

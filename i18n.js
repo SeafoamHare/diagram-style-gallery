@@ -231,6 +231,7 @@
     "給 AI agent 的索引": "Index for AI agents",
     "所有風格頁面": "All style pages",
     "MIT 授權。所有風格與程式碼都可自由使用。": "MIT licensed. Use every style and all the code freely.",
+    "網站只匿名統計人次和按鈕的使用次數，不用 cookie，也不含你的圖和文字。": "The site only counts visits and button uses, anonymously and without cookies. Your diagrams and text are not part of it.",
 
     /* Writing, picking and downloading */
     "改名": "Rename",
@@ -275,6 +276,9 @@
     "我的風格": "My style",
     "正在產生圖片…": "Making the picture…",
     "已複製圖片，可以直接貼到簡報": "Picture copied. Paste it into your slides.",
+    "覺得好用嗎？給顆星，讓更多人找得到它。": "Was this useful? A star helps other people find it.",
+    "★ 在 GitHub 給星": "★ Star on GitHub",
+    "不用了": "No thanks",
     "這個瀏覽器不能複製圖片，請改用下載 PNG": "This browser can't copy pictures. Use Download PNG instead.",
     "這套和圖鑑裡的一樣，先換個顏色或材質再投稿": "This is identical to a gallery style. Change a color or material before submitting.",
     "請先取個名字": "Please give it a name",

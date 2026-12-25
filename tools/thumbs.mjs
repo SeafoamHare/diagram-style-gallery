@@ -5,15 +5,18 @@
      npm install --no-save playwright && npx playwright install chromium
      node tools/thumbs.mjs [style-id ...]        all styles when no id is given
      node tools/thumbs.mjs --everyday            only what the engine draws, and the link previews
+     node tools/thumbs.mjs --templates           only the templates' link previews
 
    Writes thumbs/<id>-<diagram>.webp (gallery), thumbs/en/*.webp (English gallery) and, for the first
    specimen of each style, a .png (link previews, which not every site can show as WebP).
    thumbs/<id>-everyday.webp is drawn by the engine; assets/og*.png are the home pages' link previews.
+   thumbs/templates/<id>.png and thumbs/en/templates/<id>.png are the link previews of the templates.
    For a style in community/ it writes thumbs/<id>-everyday.png, the preview of links to its page. */
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { TEMPLATE_PAGES } from "./template-pages.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -21,7 +24,8 @@ const catalog = JSON.parse(readFileSync(join(ROOT, "catalog.json"), "utf8"));
 const english = JSON.parse(readFileSync(join(ROOT, "i18n/diagram-text.en.json"), "utf8"));
 const only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const englishOnly = process.argv.includes("--en"); // keep the existing Chinese captures
-const everydayOnly = process.argv.includes("--everyday");
+const templatesOnly = process.argv.includes("--templates");
+const everydayOnly = process.argv.includes("--everyday") || templatesOnly;
 
 globalThis.window = globalThis;
 await import("../flow-layout.js");
@@ -32,7 +36,7 @@ await import("../draw.js");
 globalThis.DIAGRAM_TEXT_EN = english;
 globalThis.I18N = { lang: "en" };
 const { translateDiagram, renderDiagramSVG, sanitizeRecipe } = globalThis.DiagramEngine;
-const { recipeOf, NOT_FOR_PICTURES } = globalThis.DrawKit;
+const { recipeOf, planOf, standaloneSVG, NOT_FOR_PICTURES } = globalThis.DrawKit;
 const FONTS = readFileSync(join(ROOT, "index.html"), "utf8").match(/https:\/\/fonts\.googleapis\.com\/css2[^"]+/)[0];
 
 const VIEW = { width: 1120, height: 860 };
@@ -75,17 +79,34 @@ const preview = (lang) => sheet(`
   div{display:grid;grid-template-columns:392px 392px;gap:18px}b{display:block;font-weight:400;height:301px;border-radius:10px;overflow:hidden;box-shadow:0 6px 22px rgba(20,22,26,.16)}`,
   `<section><h1>${PROMISE[lang][0]}</h1><p>${PROMISE[lang][1]}</p><small>Diagram Style Gallery</small></section><div>${["ukiyoe", "mondrian", "terminal", "blueprint"].map((id) => `<b>${everyday(id, lang)}</b>`).join("")}</div>`);
 
-mkdirSync(join(ROOT, "thumbs/en"), { recursive: true });
+/* A template's link preview: its name and its picture. Wide pictures go below the name, others beside it. */
+function templatePreview(x, lang) {
+  const res = planOf(x[lang].text);
+  const { text, w, h } = standaloneSVG(renderDiagramSVG("mine", recipeOf(x.style, catalog.styles.find((s) => s.id === x.style)), `og-${x.id}`, { plan: res.plan, title: res.graph.title }));
+  const wide = w / h > 1.6;
+  const scale = wide ? Math.min(1088 / w, 390 / h) : Math.min(640 / w, 542 / h);
+  const tag = lang === "en" ? "Free template. Edit it as text." : "免費範本，打字就能改";
+  return sheet(`
+    body{width:1200px;height:630px;overflow:hidden;background:#f4f3ef;color:#17181a;font-family:Geist,'Noto Sans TC',sans-serif;padding:44px 56px;display:flex;gap:${wide ? 30 : 48}px;${wide ? "flex-direction:column" : "align-items:center;justify-content:space-between"}}
+    h1{font-size:${wide ? 46 : 50}px;line-height:1.25;letter-spacing:-.02em;font-weight:700}p{margin-top:${wide ? 6 : 20}px;font-size:23px;color:#4b4e54}
+    div{flex:none;width:${Math.round(w * scale)}px;height:${Math.round(h * scale)}px;border-radius:10px;overflow:hidden;box-shadow:0 6px 22px rgba(20,22,26,.16);${wide ? "margin:auto" : ""}}`,
+    `<section><h1>${TEMPLATE_PAGES[x.id][lang].heading}</h1><p>${tag}</p></section><div>${text}</div>`);
+}
+
+for (const dir of ["thumbs/templates", "thumbs/en/templates"]) mkdirSync(join(ROOT, dir), { recursive: true });
 const picked = catalog.styles.filter((s) => !only.length || only.includes(s.id));
-const drawings = picked.filter((s) => !NOT_FOR_PICTURES.includes(s.id)).flatMap((s) => ["zh", "en"].map((lang) => ({
+const drawings = templatesOnly ? [] : picked.filter((s) => !NOT_FOR_PICTURES.includes(s.id)).flatMap((s) => ["zh", "en"].map((lang) => ({
   out: `thumbs/${lang === "en" ? "en/" : ""}${s.id}-everyday.webp`,
   html: sheet("body{width:1120px;height:860px;overflow:hidden}", everyday(s.id, lang)),
 })));
 // Accepted submissions are drawn live on the site; only their link preview needs a file.
-for (const { id } of community.filter((s) => !only.length || only.includes(s.id))) {
+for (const { id } of templatesOnly ? [] : community.filter((s) => !only.length || only.includes(s.id))) {
   drawings.push({ out: `thumbs/${id}-everyday.png`, html: sheet("body{width:1120px;height:860px;overflow:hidden}", everyday(id, "zh")), view: VIEW, size: OUT });
 }
-if (!only.length) for (const lang of ["zh", "en"]) drawings.push({ out: `assets/og${lang === "en" ? "-en" : ""}.png`, html: preview(lang), size: { width: 1200, height: 630 } });
+if (!only.length) for (const lang of ["zh", "en"]) for (const x of globalThis.FLOW_SAMPLES) {
+  drawings.push({ out: `thumbs/${lang === "en" ? "en/" : ""}templates/${x.id}.png`, html: templatePreview(x, lang), size: { width: 1200, height: 630 } });
+}
+if (!only.length && !templatesOnly) for (const lang of ["zh", "en"]) drawings.push({ out: `assets/og${lang === "en" ? "-en" : ""}.png`, html: preview(lang), size: { width: 1200, height: 630 } });
 const jobs = (everydayOnly ? [] : picked).flatMap((s) => s.diagrams.map((d, i) => ({ file: join(ROOT, s.files[d]), name: `${s.id}-${d}`, preview: i === 0 })));
 const count = jobs.length + drawings.length;
 
