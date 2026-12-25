@@ -766,9 +766,13 @@
     const placeOf = (no) => numbers.get(no) || (numbers.size ? null : order[no - 1]);
     for (const { from, label, no, line, text } of jumps) link(from, placeOf(Number(no) || hanNumber(no)) || touch(text), label, "solid", line);
     for (const n of [...nodes.values()]) {
-      const [, name] = n.lines.length === 1 ? n.lines[0].match(BACK_TO) || [] : [];
-      const back = name && names.get(sameName(name));
-      if (!back || back === n.id || edges.some((e) => e.from === n.id) || !edges.some((e) => e.to === n.id)) continue;
+      if (n.lines.length > 1 || edges.some((e) => e.from === n.id) || !edges.some((e) => e.to === n.id)) continue;
+      const target = (text) => { const [, name] = text.match(BACK_TO) || []; return name && names.get(sameName(name)); };
+      const [, first, then] = n.lines[0].match(/^(.{2,}?)(?:[，,；;]|\s+and\s+(?:then\s+)?)\s*(.+)$/i) || []; // "return the goods, back to ordering"
+      const onward = first && !names.has(sameName(first)) && target(then);
+      if (onward && onward !== n.id) { n.lines[0] = first; link(n.id, onward, "", "solid"); continue; }
+      const back = target(n.lines[0]);
+      if (!back || back === n.id) continue;
       for (const e of edges) if (e.to === n.id) e.to = back;
       nodes.delete(n.id);
     }
@@ -1101,6 +1105,8 @@
   const TRACK = 13;        // distance between parallel edge runs
   const ARROW = 20;        // straight run kept free in front of a node
   const MARGIN = 36;
+  const tidy = (v) => Math.round(v * 100) / 100;
+  const GUTTER = 30;       // between a folded column and the lines beside it
   const CYL_RY = 6;        // half height of a cylinder's lid
   const HOME = [1, 5];     // how much more a link inside a frame pulls than one that leaves it; both are tried
   const HEX_INSET = 16;    // how far a hexagon's side points stick out
@@ -1238,8 +1244,11 @@
     return best ? best.at : label;
   }
 
-  function layout(graph) {
-    if (graph.kind === "sequence") return kinds.sequenceDiagram.layout(graph);
+  const layout = (graph) => (graph.kind === "sequence" ? kinds.sequenceDiagram.layout(graph) : arrange(graph).emit());
+
+  /* Places everything, then hands back ways to draw it: emit() in one piece, or emit(cuts) as columns
+     (rows when it runs sideways) with a new one after each layer named in `cuts`. */
+  function arrange(graph) {
     const horizontal = graph.direction === "LR" || graph.direction === "RL";
     const mirrored = graph.direction === "RL" || graph.direction === "BT";
     const index = new Map(graph.nodes.map((n, i) => [n.id, i]));
@@ -1573,21 +1582,60 @@
     }
     const startPad = (l) => Math.max(0, ...clusterBlocks.filter((b) => b.lo === l).map((b) => b.padLo));
     const endPad = (l) => Math.max(0, ...clusterBlocks.filter((b) => b.hi === l).map((b) => b.padHi));
-    const layerStart = [];
-    const trackBase = [];
-    const labelZone = [];
-    let main = startPad(0);
-    for (let l = 0; l < layerCount; l++) {
-      layerStart[l] = main;
-      main += thick[l];
-      if (l === layerCount - 1) break;
-      const labels = segments.filter((s) => s.last && s.to.layer === l + 1 && s.e.labelW);
-      labelZone[l + 1] = labels.length ? (horizontal ? Math.max(...labels.map((s) => s.e.labelW)) + 6 : 20) : 0;
-      main += endPad(l) + 14;
-      trackBase[l] = main;
-      main += Math.max(0, trackCount[l] - 1) * TRACK + 12 + labelZone[l + 1] + startPad(l + 1) + ARROW;
-    }
-    const mainSize = main + endPad(layerCount - 1);
+    const labelZone = Array.from({ length: layerCount }, (_, l) => {
+      const labels = segments.filter((s) => s.last && s.to.layer === l && s.e.labelW);
+      return labels.length ? (horizontal ? Math.max(...labels.map((s) => s.e.labelW)) + 6 : 20) : 0;
+    });
+    const pads = thick.map((_, l) => ({ start: startPad(l), end: endPad(l) }));
+    // Lines that go on from layer l to the next one.
+    const across = thick.map((_, l) => segments.filter((s) => s.from.layer === l && s.e.src.kind !== "hidden").sort((p, q) => p.fromPort - q.fromPort || p.e.id - q.e.id));
+    const run = (l) => Math.max(0, across[l].length - 1) * TRACK;
+    // What each layer takes up beside the direction of reading, frames included.
+    const reach = thick.map((_, l) => {
+      const here = [...items.filter((it) => it.layer === l), ...clusterBlocks.filter((b) => b.lo <= l && l <= b.hi)];
+      return [Math.min(...here.map((it) => it.pos - it.before)), Math.max(...here.map((it) => it.pos + it.after))];
+    });
+
+    /* Where everything goes with these cuts. A line that is cut leaves its column at the far end, goes back
+       through the space between the two columns and enters the next one from the near end. */
+    const sheet = (cuts) => {
+      const layerStart = [];
+      const trackBase = [];
+      const bands = [{ from: 0 }];
+      let main = pads[0].start;
+      for (let l = 0; l < layerCount; l++) {
+        const band = bands.at(-1);
+        layerStart[l] = main;
+        main += thick[l];
+        if (l === layerCount - 1) { Object.assign(band, { to: l, end: main + pads[l].end }); break; }
+        main += pads[l].end + 14;
+        trackBase[l] = main;
+        const ahead = labelZone[l + 1] + pads[l + 1].start + ARROW;
+        if (cuts.includes(l)) {
+          Object.assign(band, { to: l, end: main + run(l) + 2 });
+          bands.push({ from: l + 1 });
+          main = 2 + run(l) + 12 + ahead;
+        } else main += Math.max(0, trackCount[l] - 1) * TRACK + 12 + ahead;
+      }
+      let at = 0;
+      for (const band of bands) {
+        const layers = reach.slice(band.from, band.to + 1);
+        const lo = Math.min(...layers.map((r) => r[0]));
+        band.shift = at - lo;
+        band.edge = at + Math.max(...layers.map((r) => r[1])) - lo;
+        at = band.edge + (band.to < layerCount - 1 ? GUTTER * 2 + run(band.to) : 0);
+      }
+      return { layerStart, trackBase, bands, mainSize: Math.max(...bands.map((b) => b.end)), crossSize: at };
+    };
+    const outer = ({ mainSize, crossSize }) => ({
+      width: Math.ceil((horizontal ? mainSize : crossSize) + MARGIN * 2),
+      height: Math.ceil((horizontal ? crossSize : mainSize) + MARGIN * 2),
+    });
+
+    const emit = (cuts = []) => {
+    const { layerStart, trackBase, bands, mainSize, crossSize } = sheet(cuts);
+    const bandOf = (l) => bands.find((b) => l <= b.to);
+    const beside = (l, c) => c + bandOf(l).shift;
 
     /* ---- Emit geometry on abstract axes ---- */
     const centerMain = (it) => layerStart[it.layer] + thick[it.layer] / 2;
@@ -1610,24 +1658,22 @@
       return half;
     };
 
-    const crossLo = Math.min(...blocks.map((b) => b.pos - b.before));
-    const crossHi = Math.max(...blocks.map((b) => b.pos + b.after));
-    const crossSize = crossHi - crossLo;
     const point = (m, c) => {
       const mm = (mirrored ? mainSize - m : m) + MARGIN;
-      const cc = c - crossLo + MARGIN;
-      return horizontal ? [mm, cc] : [cc, mm];
+      const cc = c + MARGIN;
+      return horizontal ? [tidy(mm), tidy(cc)] : [tidy(cc), tidy(mm)];
     };
     const rect = (m0, m1, c0, c1) => {
       const [x0, y0] = point(m0, c0);
       const [x1, y1] = point(m1, c1);
-      return { x: Math.min(x0, x1), y: Math.min(y0, y1), w: Math.abs(x1 - x0), h: Math.abs(y1 - y0) };
+      return { x: Math.min(x0, x1), y: Math.min(y0, y1), w: tidy(Math.abs(x1 - x0)), h: tidy(Math.abs(y1 - y0)) };
     };
 
     const outNodes = items.filter((it) => !it.dummy).map((it) => {
       const m = centerMain(it);
+      const c = beside(it.layer, it.pos);
       return {
-        ...rect(m - it.main / 2, m + it.main / 2, it.pos - it.half, it.pos + it.half),
+        ...rect(m - it.main / 2, m + it.main / 2, c - it.half, c + it.half),
         id: it.node.id, shape: it.node.shape, role: it.node.role,
         titleLines: it.size.titleLines, subLines: it.size.subLines,
       };
@@ -1636,7 +1682,7 @@
       ...rect(
         layerStart[b.lo] - b.padLo,
         layerStart[b.hi] + thick[b.hi] + b.padHi,
-        b.pos - b.before, b.pos + b.after,
+        beside(b.lo, b.pos - b.before), beside(b.lo, b.pos + b.after),
       ),
       title: b.cluster.title,
     }));
@@ -1658,19 +1704,25 @@
       const segs = segments.filter((s) => s.e === e);
       const pts = [];
       for (const s of segs) {
-        if (!s.from.dummy) pts.push([centerMain(s.from) + outline(s.from, s.fromPort), s.fromPort]);
-        if (s.track !== undefined) {
-          const t = trackBase[s.from.layer] + s.track * TRACK;
-          pts.push([t, s.fromPort], [t, s.toPort]);
+        const l = s.from.layer;
+        const [from, to] = [beside(l, s.fromPort), beside(l + 1, s.toPort)];
+        if (!s.from.dummy) pts.push([centerMain(s.from) + outline(s.from, s.fromPort), from]);
+        if (cuts.includes(l)) { // the line furthest from the next column takes the outermost way round, so none cross
+          const lane = (across[l].length - 1 - across[l].indexOf(s)) * TRACK;
+          const aside = bandOf(l).edge + GUTTER + lane;
+          pts.push([trackBase[l] + lane, from], [trackBase[l] + lane, aside], [2 + lane, aside], [2 + lane, to]);
+        } else if (s.track !== undefined) {
+          const t = trackBase[l] + s.track * TRACK;
+          pts.push([t, from], [t, to]);
         }
-        if (!s.to.dummy) pts.push([centerMain(s.to) - outline(s.to, s.toPort), s.toPort]);
+        if (!s.to.dummy) pts.push([centerMain(s.to) - outline(s.to, s.toPort), to]);
       }
       let label = null;
       if (e.labelW) {
         const lastSeg = segs[segs.length - 1];
         const l = lastSeg.to.layer;
         const zoneEnd = layerStart[l] - ARROW - startPad(l);
-        const [cx, cy] = point(zoneEnd - labelZone[l] / 2, lastSeg.toPort);
+        const [cx, cy] = point(zoneEnd - labelZone[l] / 2, beside(l, lastSeg.toPort));
         label = { text: e.src.label, x: cx - e.labelW / 2, y: cy - 9, w: e.labelW, h: 18 };
       }
       let points = pts.map(([m, c]) => point(m, c));
@@ -1686,25 +1738,46 @@
       const it = items[e.a];
       const m = centerMain(it);
       const reach = Math.min(16, it.main / 4);
-      const edge = it.pos + it.half;
+      const edge = beside(it.layer, it.pos + it.half);
       outEdges.push({
         points: [[m - reach, edge], [m - reach, edge + 20], [m + reach, edge + 20], [m + reach, edge]].map(([a, b]) => point(a, b)),
         kind: e.src.kind, head: e.src.head, tail: e.src.tail, label: null, from: e.src.from, to: e.src.to,
       });
     }
 
-    return {
-      width: Math.ceil((horizontal ? mainSize : crossSize) + MARGIN * 2),
-      height: Math.ceil((horizontal ? crossSize : mainSize) + MARGIN * 2),
-      horizontal,
-      nodes: outNodes,
-      clusters: outClusters,
-      edges: outEdges,
+    return { ...outer({ mainSize, crossSize }), horizontal, nodes: outNodes, clusters: outClusters, edges: outEdges };
     };
+
+    // Never through a frame, and not where a whole bundle of lines would have to go round.
+    const cuttable = mirrored ? [] : thick.slice(1).map((_, l) => l).filter((l) => across[l].length <= 4 && !clusterBlocks.some((b) => b.lo <= l && l < b.hi));
+    return { emit, size: (cuts) => outer(sheet(cuts)), lines: (l) => across[l].length, cuttable };
+  }
+
+  /* The arrangement that shows the diagram largest on a page of this shape: which way it runs, and into how
+     many columns or rows it is folded. `least`: the width below which nothing needs to grow any more.
+     `top`: height taken by the heading. */
+  function fit(graph, { ratio, least = 0, top = 0, directions = [graph.direction] }) {
+    if (graph.kind === "sequence") return layout(graph);
+    let best = null;
+    for (const direction of directions) {
+      const made = arrange({ ...graph, direction });
+      const most = made.cuttable.length > 24 ? 2 : made.cuttable.length > 14 ? 3 : 4;
+      const consider = (cuts, from) => {
+        const { width, height } = made.size(cuts);
+        const [wide, tall] = [ratio / width, 1 / (height + top)];
+        const seen = Math.min(wide, tall, least ? ratio / least : Infinity);
+        const even = least && seen === ratio / least ? 1 : 1 + 0.03 * Math.min(2, Math.max(wide, tall) / seen); // of two equally large ones, columns of about the same length
+        const score = seen * even * 0.94 ** cuts.length * 0.97 ** cuts.reduce((sum, l) => sum + made.lines(l), 0); // going round costs the reader something
+        if (!best || score > best.score * 1.0001) best = { score, made, cuts, direction };
+        if (cuts.length < most) for (let i = from; i < made.cuttable.length; i++) consider([...cuts, made.cuttable[i]], i + 1);
+      };
+      consider([], 0);
+    }
+    return { ...best.made.emit(best.cuts), direction: best.direction, folds: best.cuts.length };
   }
 
   globalThis.FlowLayout = {
-    parse, layout, isWholeDiagram, wrapText, FONT, LINE, ROLES, CYL_RY, HEX_INSET,
+    parse, layout, arrange, fit, isWholeDiagram, wrapText, FONT, LINE, ROLES, CYL_RY, HEX_INSET,
     kinds, kit: { ParseError, cleanLabel, textWidth, CJK },
   };
 })();

@@ -1115,7 +1115,7 @@
   }
 
   // `ratio` (width ÷ height) adds wall around the drawing until the picture has that shape.
-  function renderUserDiagram(r, p, { plan, title, ratio }) {
+  function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio }) {
     const alt = plan.alt || {};
     const sw = Number(r.strokeWeight) || 1.1;
     const rxSmall = Math.min(r.nodeRadius, 2);

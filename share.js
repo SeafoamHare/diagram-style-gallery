@@ -32,17 +32,17 @@
     return new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
   }
 
-  // `mine` ({ source, title, focus, dir }) travels along only when that diagram is on screen and is not the sample.
+  // `mine` ({ source, title, focus, dir, paper }) travels along only when that diagram is on screen and is not the sample.
   function encodeRecipe({ name, diagram, recipe, mine }) {
     const data = [1, name || "", DIAGRAMS.indexOf(diagram), LINK_KEYS.map((k) => recipe[k])];
     if (diagram === "mine" && mine && mine.source.trim()) {
       // `dir` only applies to text that does not say its direction itself.
-      data.push(mine.source, mine.title, mine.focus === undefined ? null : mine.focus, mine.dir || "");
+      data.push(mine.source, mine.title, mine.focus === undefined ? null : mine.focus, mine.dir || "", ...(mine.paper ? [mine.paper] : []));
     }
     return toBase64Url(JSON.stringify(data));
   }
 
-  /* ---- Links anyone can write by hand: #draw/<style id>/<percent-encoded text> ---- */
+  /* ---- Links anyone can write by hand: #draw/<style id>[@<page shape>]/<percent-encoded text> ---- */
   const IS_SHARED = /^#(?:r|draw)\//;
   const drawUrl = (styleId, source) => `${siteBase()}#draw/${styleId}/${encodeURIComponent(source)}`;
   /* Assistants get the encoding slightly wrong all the time: a bare %, + for a space, everything encoded
@@ -51,7 +51,7 @@
     new TextDecoder().decode(Uint8Array.from(run.match(/[\da-f]{2}/gi), (byte) => parseInt(byte, 16))).replace(/\ufffd/g, ""));
   function readDrawText(text) {
     let s;
-    try { s = decodeURIComponent(text); } catch { s = decodeRuns(text.replace(/%[\da-f]?$/i, "")); }
+    try { s = decodeURIComponent(text); } catch { s = decodeRuns(/%[\da-f]{2}/i.test(text) ? text.replace(/%[\da-f]?$/i, "") : text); }
     if (!/\s/.test(s) && /%(?:20|0a|3e|e[3-9]%)/i.test(s)) s = decodeRuns(s);
     if (!/ /.test(s) && /\+[-=.]*>|>\+|(?:^|\n)(?:flowchart|graph|title:)\+/.test(s)) s = s.replace(/\+/g, " ");
     if (!/\n/.test(s)) s = s.replace(/\\n/g, "\n");
@@ -60,9 +60,11 @@
   // A link without a style has its text right after #draw/.
   function decodeDraw(hash) {
     const [, first, text] = hash.match(/^#draw\/([^/]*)(?:\/([\s\S]*))?$/) || [, ""];
-    const styleId = readDrawText(first).trim();
-    if (/\n|[-=]>|→/.test(styleId)) return { styleId: "", source: readDrawText(hash.slice(6)) };
-    return { styleId, source: readDrawText(text || "") };
+    const head = readDrawText(first).trim();
+    if (/\n|[-=]>|→/.test(head)) return { styleId: "", source: readDrawText(hash.slice(6)) };
+    const [styleId, page = ""] = head.split("@");
+    const paper = page.toLowerCase().replace(/x/, ":"); // blueprint@16:9, or @16x9 where a colon is trouble
+    return { styleId, source: readDrawText(text || ""), ...(Object.hasOwn(Draw.PAPERS, paper) && { paper }) };
   }
 
   // A style by its id, or by what someone remembered of it: "Blueprint", "blue-print", "ukiyo-e", "japanese".
@@ -85,7 +87,7 @@
   // Links come from strangers: every field is validated, and null means "do not use any of it".
   function decodeRecipe(code, base) {
     try {
-      const [version, name, diagram, values, source, title, focus, dir] = JSON.parse(fromBase64Url(code));
+      const [version, name, diagram, values, source, title, focus, dir, paper] = JSON.parse(fromBase64Url(code));
       if (version !== 1 || !Array.isArray(values)) return null;
       const raw = {};
       LINK_KEYS.forEach((k, i) => { if (values[i] !== undefined && values[i] !== null) raw[k] = values[i]; });
@@ -96,7 +98,7 @@
         name: String(name || "").slice(0, 60),
         diagram: DIAGRAMS[diagram] || "architecture",
         recipe,
-        mine: hasMine ? { source: source.slice(0, MAX_SOURCE), title: String(title || "").slice(0, 120), ...(typeof focus === "string" && { focus: focus.slice(0, 200) }), ...(/^(?:LR|TD)$/.test(dir) && { dir }) } : null,
+        mine: hasMine ? { source: source.slice(0, MAX_SOURCE), title: String(title || "").slice(0, 120), ...(typeof focus === "string" && { focus: focus.slice(0, 200) }), ...(/^(?:LR|TD)$/.test(dir) && { dir }), ...(Object.hasOwn(Draw.PAPERS, paper) && { paper }) } : null,
       };
     } catch { return null; }
   }

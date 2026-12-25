@@ -291,12 +291,24 @@
   }
 
   /* focus: id of the highlighted box, "" for none, undefined to let the parser decide.
-     dir: "LR" or "TD" for text that names no direction. prefer: the same, as a mere suggestion. */
-  function planOf(source, { focus, dir, prefer, page = 640 } = {}) {
+     dir: "LR" or "TD" for text that names no direction. prefer: the same, as a mere suggestion.
+     paper: one of PAPERS, to fill a page of that shape. */
+  const PAPERS = {
+    "16:9": { ratio: 16 / 9, least: 880 }, "a4": { ratio: 210 / 297, least: 600 }, "a4-wide": { ratio: 297 / 210, least: 840 },
+    "1:1": { ratio: 1, least: 600 }, "9:16": { ratio: 9 / 16, least: 420 },
+  };
+  function planOf(source, { focus, dir, prefer, page = 640, paper } = {}) {
     const res = Flow.parse(source);
     if (!res.ok) return res;
     const { graph } = res;
     applyFocus(graph, focus);
+    if (paper && Object.hasOwn(PAPERS, paper)) {
+      const { ratio, least } = PAPERS[paper];
+      if (graph.auto && dir) graph.direction = dir;
+      const plan = Flow.fit(graph, { ratio, least, top: 56, directions: graph.auto && !dir ? ["LR", "TD"] : [graph.direction] });
+      graph.direction = plan.direction || graph.direction;
+      return { ok: true, graph, plan: { ...plan, page: least, ratio, alt: graph.alt } };
+    }
     if (graph.auto) graph.direction = dir || prefer || graph.direction;
     let plan = Flow.layout(graph);
     if (graph.auto && !dir && graph.direction === "LR" && plan.width > 1500) { // a strip too long to read
@@ -367,7 +379,7 @@
   }
 
   globalThis.DrawKit = {
-    DEFAULT_STYLE, NOT_FOR_PICTURES, PRESET_RECIPES, PARSE_ERRORS,
+    DEFAULT_STYLE, NOT_FOR_PICTURES, PAPERS, PRESET_RECIPES, PARSE_ERRORS,
     recipeOf, styleById, withMainColor, planOf, idPrefix, standaloneSVG, mermaidTheme, agentShortcut, SITE, COMMAND,
   };
 })();

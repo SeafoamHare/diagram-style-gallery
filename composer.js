@@ -156,12 +156,14 @@
   };
   // focus: the id of the box picked as the focal point, "" for none, undefined to let the parser decide.
   // dir: "LR" or "TD" once the visitor turned a diagram whose text names no direction.
+  // paper: the shape of the page it has to fill, one of Draw.PAPERS.
   function readKept(m) {
     return {
       source: m.source,
       title: String(m.title || ""),
       focus: typeof m.focus === "string" ? m.focus : undefined,
       dir: /^(?:LR|TD)$/.test(m.dir) ? m.dir : undefined,
+      paper: Object.hasOwn(Draw.PAPERS, m.paper) ? m.paper : undefined,
     };
   }
 
@@ -230,7 +232,7 @@
   }
 
   // The template on screen, as long as nothing in it was changed.
-  const templateOf = (m) => (m && !m.title && m.focus === undefined && !m.dir ? window.FLOW_SAMPLES.find((x) => [x.zh.text, x.en.text].includes(m.source)) : undefined);
+  const templateOf = (m) => (m && !m.title && m.focus === undefined && !m.dir && !m.paper ? window.FLOW_SAMPLES.find((x) => [x.zh.text, x.en.text].includes(m.source)) : undefined);
   const openTemplate = () => {
     const found = cState.diagram === "mine" && !cState.borrowed && !(cState.mine && cState.mine.own) && templateOf(cState.mine);
     return found ? found.id : "";
@@ -280,12 +282,12 @@
   const uprightPhone = window.matchMedia("(max-width: 640px) and (orientation: portrait)");
 
   // `own` marks text the visitor wrote. Without any text, a sample shows what will happen.
-  function drawMine({ source, title = "", focus, dir, own = false }) {
+  function drawMine({ source, title = "", focus, dir, paper, own = false }) {
     const sample = !source.trim();
     const phone = uprightPhone.matches;
-    const res = Draw.planOf(sample ? PLACEHOLDER[window.I18N.lang] : source, { focus, dir, prefer: phone ? "TD" : "", page: phone ? 380 : undefined });
+    const res = Draw.planOf(sample ? PLACEHOLDER[window.I18N.lang] : source, { focus, dir, paper, prefer: phone ? "TD" : "", page: phone ? 380 : undefined });
     const prev = cState.mine;
-    cState.mine = { source, title, focus, dir, own, sample, plan: (prev && !prev.sample && prev.plan) || null, stats: null, error: null };
+    cState.mine = { source, title, focus, dir, paper, own, sample, plan: (prev && !prev.sample && prev.plan) || null, stats: null, error: null };
     if (!res.ok) { cState.mine.error = res.error; return; } // the last diagram that worked stays on screen
     cState.mine.stats = res.graph;
     cState.mine.plan = res.plan;
@@ -322,7 +324,7 @@
     const lines = (s) => new Set(s.split("\n").map((l) => l.trim()).filter(Boolean));
     const [old, now] = [lines(cState.mine.source), lines(text)];
     const kept = [...now].filter((l) => old.has(l)).length * 2 > Math.max(old.size, now.size) ? cState.mine : {};
-    setMine({ title: kept.title, focus: kept.focus, dir: kept.dir, source: text, own: true });
+    setMine({ title: kept.title, focus: kept.focus, dir: kept.dir, paper: cState.mine.paper, source: text, own: true });
     countDrawn();
     cState.diagram = "mine";
     cState.linkedText = false;
@@ -399,13 +401,25 @@
     renderMinePanel(true);
   }
 
+  // Points the words would have on the real page. Under 7 on paper or 12 on a slide nobody can read them.
+  function tooSmall() {
+    const { paper, plan, error } = cState.mine;
+    const width = { a4: 595, "a4-wide": 842, "16:9": 960 }[paper];
+    if (!width || error) return "";
+    const points = Math.round((Flow.FONT.title * width) / Math.max(plan.width, plan.height * plan.ratio, plan.page));
+    if (points >= (paper === "16:9" ? 12 : 7)) return "";
+    return t(paper === "16:9" ? "放到投影片上字只有 {0} 級，建議拆成兩張" : "印在 A4 上字只有 {0} 級，建議拆成兩張", points);
+  }
+
   const isFromLink = () => cState.linkedText && cState.mine.error && cState.mine.error.code !== "empty";
   function renderMinePanel(resetText) {
     const panel = byId("minePanel");
     panel.hidden = cState.diagram !== "mine";
+    byId("minePaper").hidden = panel.hidden;
     byId("btnMineFlip").hidden = panel.hidden || cState.mine.sample || Boolean(cState.mine.stats && cState.mine.stats.kind === "sequence");
     if (panel.hidden) return;
     const m = cState.mine;
+    byId("minePaper").value = m.paper || "";
     byId("btnMineClear").hidden = !m.source.trim();
     byId("btnMineRestore").hidden = !otherKept().length;
     const ask = byId("btnMineAsk");
@@ -440,6 +454,7 @@
       return;
     }
     status.textContent = m.sample ? t("現在是範例，貼上或打字就會換成你的。") : [
+      tooSmall(),
       t(m.stats.kind === "sequence" ? "{0} 個角色 · {1} 則訊息" : "{0} 個方塊 · {1} 條線", m.stats.nodes.length, m.stats.edges.length),
       m.stats.others ? t("文字裡還有 {0} 張圖，這裡只畫第一張", m.stats.others) : "",
       m.stats.skipped ? t("略過 {0} 行不像步驟的文字", m.stats.skipped) : "",
@@ -1524,6 +1539,13 @@
       if (!mine.stats) return;
       changePicture(mine.stats.auto ? { dir: flip[mine.stats.direction] }
         : { source: mine.source.replace(/^(\s*(?:flowchart|graph))\b(?:([ \t]+)(LR|RL|TD|TB|BT)\b)?/m, (m, head, gap, dir) => `${head} ${flip[dir] || "LR"}`) });
+    };
+    byId("minePaper").onchange = (e) => {
+      const { mine } = cState;
+      const paper = e.target.value || undefined;
+      count(`paper-${paper || "auto"}`);
+      if (mine.sample) { drawMine({ ...mine, paper }); renderStage(); } // the page shape is kept for the text to come
+      else changePicture({ paper });
     };
     byId("mineSample").onchange = (e) => {
       chooseFromList(e.target.value);

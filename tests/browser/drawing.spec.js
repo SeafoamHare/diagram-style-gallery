@@ -313,6 +313,28 @@ test.describe("style, colour and highlight", () => {
     await expect(source(page)).toHaveValue(/^學生報名/);
   });
 
+  test("a page shape folds a long process, and stays with the diagram, its link and its file", async ({ page, visitor }) => {
+    await page.goto("/#composer");
+    await source(page).fill(Array.from({ length: 14 }, (_, i) => `${i + 1}. 第 ${i + 1} 步`).join("\n"));
+    await expect(boxes(page)).toHaveCount(14);
+    await page.selectOption("#minePaper", "16:9");
+    const shape = () => picture(page).evaluate((svg) => svg.viewBox.baseVal.width / svg.viewBox.baseVal.height);
+    await expect.poll(shape).toBeCloseTo(16 / 9, 1);
+    const file = await downloadedBy(page, () => page.click("#btnCompPng"));
+    expect(file.bytes.readUInt32BE(16) / file.bytes.readUInt32BE(20)).toBeCloseTo(16 / 9, 1);
+    const sent = await markup(page);
+    const friend = await visitor();
+    await friend.goto(await copiedBy(page, () => page.click("#btnCompShare")));
+    await expect(friend.locator("#minePaper")).toHaveValue("16:9");
+    expect(await markup(friend)).toBe(sent);
+    await page.reload();
+    await expect(page.locator("#minePaper")).toHaveValue("16:9");
+    await page.selectOption("#minePaper", "");
+    await expect.poll(shape).not.toBeCloseTo(16 / 9, 1);
+    await open(page, "/#draw/crt@9:16/A -> B");
+    await expect.poll(shape).toBeCloseTo(9 / 16, 1);
+  });
+
   test("a step written under two names is pointed out and mended with one click", async ({ page }) => {
     await page.goto("/#composer");
     await source(page).fill("員工填單 -> 經理簽核\n總經理簽核 -> 存檔");

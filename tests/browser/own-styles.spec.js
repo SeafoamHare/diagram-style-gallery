@@ -35,7 +35,7 @@ test("the menu works by keyboard and gives the focus back", async ({ page }) => 
   await page.goto("/#composer");
   await page.focus("#moreMenu > summary");
   await page.keyboard.press("Enter");
-  for (let i = 0; i < 4; i++) await page.keyboard.press("Tab");
+  for (let i = 0; i < 5; i++) await page.keyboard.press("Tab");
   await expect(page.locator("#btnCompSave")).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(toast(page)).toContainText("已存成");

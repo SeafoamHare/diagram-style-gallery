@@ -13,6 +13,9 @@ inputs:
   dark:
     description: Also draw a version in this style for readers in dark mode.
     default: ""
+  page:
+    description: Fill a page of this shape (16:9, a4, a4-wide, 1:1 or 9:16), folding long diagrams into columns.
+    default: ""
   out:
     description: Put the SVG files in this folder instead of next to their sources.
     default: ""
@@ -30,6 +33,7 @@ runs:
         FILES: ${{ inputs.files }}
         STYLE: ${{ inputs.style }}
         DARK: ${{ inputs.dark }}
+        PAGE: ${{ inputs.page }}
         OUT: ${{ inputs.out }}
         WRITE: ${{ inputs.write }}
         CHECK: ${{ inputs.check }}
@@ -37,6 +41,7 @@ runs:
         read -r -a files <<< "$FILES"
         options=(--style "$STYLE")
         if [ -n "$DARK" ]; then options+=(--dark "$DARK"); fi
+        if [ -n "$PAGE" ]; then options+=(--page "$PAGE"); fi
         if [ -n "$OUT" ]; then options+=(--out "$OUT"); fi
         if [ "$WRITE" = true ]; then options+=(--write); fi
         if [ "$CHECK" = true ]; then options+=(--check); fi

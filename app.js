@@ -242,9 +242,9 @@
     }
     if (head === "draw") {
       setViewMode("composer");
-      const { styleId, source } = Share.decodeDraw(location.hash);
+      const { styleId, source, paper } = Share.decodeDraw(location.hash);
       const known = Share.findStyleId(styleId);
-      if (source.trim()) Composer.openShared({ ...Composer.preset(known || window.DrawKit.DEFAULT_STYLE), diagram: "mine", mine: { source } });
+      if (source.trim()) Composer.openShared({ ...Composer.preset(known || window.DrawKit.DEFAULT_STYLE), diagram: "mine", mine: { source, paper } });
       else {
         if (known) Composer.pickStyle(known);
         Composer.setDiagram("mine");

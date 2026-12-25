@@ -1159,6 +1159,8 @@ a { color: inherit; text-decoration: none; }
 .maker.no-text { grid-template-areas: "look preview" "look preview"; }
 .preview-bar { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
 .preview-actions { margin-left: auto; display: flex; gap: 0.45rem; }
+#minePaper { padding-top: 0.3rem; padding-bottom: 0.3rem; font-size: 0.8rem; }
+#minePaper[hidden] { display: none; }
 .preview-actions .btn { min-height: 40px; }
 .preview-foot { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; font-size: 0.82rem; color: var(--muted); min-height: 1.6rem; }
 .wcag-pill[hidden] { display: none; }
@@ -1410,7 +1412,7 @@ a { color: inherit; text-decoration: none; }
   .maker:has(#advanced[open]) :is(.mine-panel, .composer-stage, .preview-actions) { order: -1; }
   .maker:has(#advanced[open]) .composer-stage { flex: none; }
   .maker:has(#advanced[open]) .preview-actions { position: static; flex: none; }
-  .maker:has(#advanced[open]) :is(#btnZoom, #btnMineFlip, .preview-foot, .star-ask) { display: none; }
+  .maker:has(#advanced[open]) :is(#btnZoom, #btnMineFlip, #minePaper, .preview-foot, .star-ask) { display: none; }
   .menu-list button { min-height: 44px; }
 }
 
@@ -1450,4 +1452,12 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
   html { scroll-behavior: auto; }
+}
+
+/* Printing the page prints the picture and nothing else. */
+@media print {
+  body[data-view="composer"] > :not(#composerView), .mine-panel, .maker-look, .preview-bar, .preview-actions, .preview-foot, .star-ask, .box-edit { display: none !important; }
+  .maker { display: block; padding: 0; }
+  .composer-stage { border: 0; box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .comp-svg-box.is-mine svg { max-height: 96vh; }
 }

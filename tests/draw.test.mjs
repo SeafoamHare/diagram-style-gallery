@@ -155,4 +155,8 @@ test("--write puts pictures into a document and keeps their names when blocks mo
   assert.equal(p.read("README.md").match(/<!-- diagram /g).length, 3);
 
   assert.equal(p.run(["docs", "--write"]).code, 2);
+  p.run(["README.md", "--write", "--out", "docs", "--page", "16:9"]);
+  assert.match(p.read("docs/README-order-system.svg"), /viewBox="0 0 880 495"/);
+  assert.match(p.read("README.md"), /#draw\/blueprint@16:9\//);
+  assert.equal(p.run(["README.md", "--page", "letter"]).code, 2);
 });

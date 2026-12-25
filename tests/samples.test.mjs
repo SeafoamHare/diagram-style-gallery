@@ -59,5 +59,5 @@ test("the link shown to AI assistants opens a diagram", async () => {
     assert.deepEqual([styleId, graph.nodes.length, graph.edges.length], ["blueprint", 4, 3]);
   }
   assert.deepEqual(decodeDraw("#draw/crt/GET /a -> 200%0A"), { styleId: "crt", source: "GET /a -> 200\n" }, "slashes need no encoding");
-  assert.equal(decodeDraw("#draw/crt/100%"), null);
+  assert.equal(decodeDraw("#draw/crt/100%").source, "100%");
 });

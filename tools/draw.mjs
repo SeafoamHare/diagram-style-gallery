@@ -28,6 +28,7 @@ const HELP = say(`用法：node tools/draw.mjs <檔案或資料夾…> [選項]
   -s, --style <風格>   風格代號（預設 ${Draw.DEFAULT_STYLE}）、網站複製出來的配方檔 .json，或網站的分享連結
   -d, --dark <風格>    另外用這套深色風格畫一份 <檔名>-dark.svg，並列出隨讀者明暗模式切換的 HTML
   -c, --color <色碼>   換成你的主色，例如 00857c
+  -p, --page <版面>    排成一頁的形狀，太長會自動折成幾欄：${Object.keys(Draw.PAPERS).join("、")}
   -o, --out <資料夾>   SVG 改放到這個資料夾
       --link           一併列出可在網站上手動調整的連結（圖的內容就在連結裡）
       --write          只用在 .md：把每段 \`\`\`mermaid 換成畫好的圖，原始碼收在圖的下面，點圖可以打開來改。
@@ -48,6 +49,8 @@ const HELP = say(`用法：node tools/draw.mjs <檔案或資料夾…> [選項]
   -d, --dark <style>   also draw <name>-dark.svg in this style, and print the HTML that shows
                        each reader the one for their light or dark mode
   -c, --color <hex>    your main colour, such as 00857c
+  -p, --page <shape>   fill a page of this shape, folding long diagrams into columns:
+                       ${Object.keys(Draw.PAPERS).join(", ")}
   -o, --out <folder>   put the SVG files in this folder instead
       --link           also print links for changing each diagram by hand (the link contains the diagram)
       --write          for .md files: put each picture where its \`\`\`mermaid block is and fold the source away
@@ -159,9 +162,9 @@ function pictures(jobs, styles) {
 }
 
 /* ---- Drawing ---- */
-function draw(source, name, style, mermaidOnly) {
+function draw(source, name, style, mermaidOnly, paper) {
   const fail = ({ line, code, detail }) => ({ error: { line, code, message: t(Draw.PARSE_ERRORS[code], detail) } });
-  const res = Draw.planOf(source);
+  const res = Draw.planOf(source, { paper });
   if (!res.ok) return fail(res.error);
   const { graph, plan } = res;
   if (mermaidOnly && !globalThis.FlowLayout.isWholeDiagram(source)) {
@@ -172,19 +175,19 @@ function draw(source, name, style, mermaidOnly) {
   return { svg: text, title: graph.title || "", boxes: graph.nodes.length, links: graph.edges.length, width: w, height: h, ignoredLines: graph.ignored || 0, skippedLines: graph.skipped || 0 };
 }
 
-function editLink(source, style) {
+function editLink(source, style, paper) {
   if (source.length > Share.MAX_SOURCE) return null;
-  return `${Share.SITE}#r/${Share.encodeRecipe({ name: style.name, diagram: "mine", recipe: style.recipe, mine: { source, title: "" } })}`;
+  return `${Share.SITE}#r/${Share.encodeRecipe({ name: style.name, diagram: "mine", recipe: style.recipe, mine: { source, title: "", paper } })}`;
 }
 
 function run({ file, target, source, line, lenient, mermaid, style }, options) {
-  const { svg, error, ...facts } = draw(source, basename(target, ".svg"), style, mermaid);
+  const { svg, error, ...facts } = draw(source, basename(target, ".svg"), style, mermaid, options.page);
   if (error) {
     if (error.line) error.line += line;
     // A folder or document may well hold class diagrams and others for a different tool.
     return { source: file, status: lenient && error.code === "unsupported" ? "skipped" : "error", error };
   }
-  const result = { source: file, output: target, status: "", ...facts, ...(options.link && { edit: editLink(source, style) }) };
+  const result = { source: file, output: target, status: "", ...facts, ...(options.link && { edit: editLink(source, style, options.page) }) };
   const old = existsSync(target) ? readFileSync(target, "utf8").replace(/\r\n/g, "\n") : null;
   if (old !== null && !old.includes('id="dsg-')) {
     const message = say(`${target} 已存在，而且不是這個工具產生的。請先移走，或用 --out 換個資料夾`, `${target} exists and was not made by this tool. Move it away first, or use --out`);
@@ -199,16 +202,16 @@ function run({ file, target, source, line, lenient, mermaid, style }, options) {
 
 /* ---- Pictures inside a document ---- */
 // Short where the style has a name; a changed style travels as a recipe. Brackets would end a Markdown link.
-function readerLink(source, style) {
-  const plain = style.baseId && !style.recoloured ? `${Share.SITE}#draw/${style.baseId}/${encodeURIComponent(source.trim())}` : editLink(source, style);
+function readerLink(source, style, paper) {
+  const plain = style.baseId && !style.recoloured ? `${Share.SITE}#draw/${style.baseId}${paper ? `@${paper}` : ""}/${encodeURIComponent(source.trim())}` : editLink(source, style, paper);
   return plain && plain.length < 8000 ? plain.replace(/\(/g, "%28").replace(/\)/g, "%29") : "";
 }
 // The document with every block replaced by its picture and the folded source.
-function withPictures(text, parts) {
+function withPictures(text, parts, paper) {
   let out = "";
   let from = 0;
   for (const { job, light, dark } of parts) {
-    const link = readerLink(job.source, job.style);
+    const link = readerLink(job.source, job.style, paper);
     const picture = embedHTML(light, dark);
     const summary = /[\u4e00-\u9fff]/.test(job.source) ? "圖的文字" : "Diagram source";
     const block = [
@@ -252,7 +255,7 @@ function main() {
     args = parseArgs({
       allowPositionals: true,
       options: {
-        style: { type: "string", short: "s", default: Draw.DEFAULT_STYLE }, dark: { type: "string", short: "d" }, color: { type: "string", short: "c" }, out: { type: "string", short: "o" },
+        style: { type: "string", short: "s", default: Draw.DEFAULT_STYLE }, dark: { type: "string", short: "d" }, color: { type: "string", short: "c" }, out: { type: "string", short: "o" }, page: { type: "string", short: "p" },
         link: { type: "boolean" }, write: { type: "boolean" }, check: { type: "boolean" }, json: { type: "boolean" }, list: { type: "boolean" }, help: { type: "boolean", short: "h" },
       },
     });
@@ -265,6 +268,7 @@ function main() {
   }
   if (!inputs.length) throw new UsageError(HELP);
 
+  if (options.page !== undefined && !Object.hasOwn(Draw.PAPERS, options.page)) wrong(`沒有「${options.page}」這種版面，可以用 ${Object.keys(Draw.PAPERS).join("、")}`, `There is no page shape "${options.page}". Use ${Object.keys(Draw.PAPERS).join(", ")}`);
   const style = readStyle(options.style);
   const styles = [{ style, suffix: "" }, ...(options.dark !== undefined ? [{ style: readStyle(options.dark), suffix: "-dark" }] : [])];
   if (options.color !== undefined) {
@@ -281,13 +285,13 @@ function main() {
   if (inputs.includes("-")) {
     if (inputs.length > 1 || options.out !== undefined || options.check || options.write || styles.length > 1) wrong("- 只能單獨使用，不能搭配其他檔案、--out、--dark、--write 或 --check", "- cannot be combined with other files, --out, --dark, --write or --check");
     const source = readFileSync(0, "utf8");
-    const { svg, error, ...facts } = draw(source, "stdin", style, false);
+    const { svg, error, ...facts } = draw(source, "stdin", style, false, options.page);
     if (error) process.exitCode = 1;
-    if (options.json) console.log(JSON.stringify(error ? { ok: false, error } : { ok: true, ...facts, ...(options.link && { edit: editLink(source, style) }), svg }, null, 2));
+    if (options.json) console.log(JSON.stringify(error ? { ok: false, error } : { ok: true, ...facts, ...(options.link && { edit: editLink(source, style, options.page) }), svg }, null, 2));
     else if (error) report({ source: "-", status: "error", error });
     else {
       process.stdout.write(svg);
-      if (options.link) console.error(editLink(source, style) || say("圖太大，連結放不下", "too large for a link"));
+      if (options.link) console.error(editLink(source, style, options.page) || say("圖太大，連結放不下", "too large for a link"));
     }
     return;
   }
@@ -305,7 +309,7 @@ function main() {
       const text = readFileSync(file, "utf8");
       const parts = jobs.flatMap((job, i) => (job.file === file && !job.suffix && all[i].output && all[i].status !== "error" ? [{ job, light: all[i], dark: styles.length > 1 ? all[i + 1] : null }] : []));
       const bom = text.startsWith("\ufeff") ? "\ufeff" : "";
-      const next = bom + withPictures(text.slice(bom.length), parts);
+      const next = bom + withPictures(text.slice(bom.length), parts, options.page);
       const status = next === text ? "unchanged" : options.check ? "stale" : "written";
       if (status === "written") writeFileSync(file, next);
       all.push({ source: file, output: file, status, pictures: parts.length });
