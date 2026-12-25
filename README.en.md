@@ -26,6 +26,57 @@ A step ending in "?" becomes a decision, and words after ":" are written on the 
 - **Share**: each style has its own URL. Your changes and your diagram travel inside the link.
 - **Hand it to AI**: each style has a full spec with sizes, type, line weights and paste-ready SVG definitions.
 
+## Draw from the command line
+
+No web page needed, which suits a whole folder of diagrams. It needs Node 20 or later and installs nothing else:
+
+```bash
+npx --yes github:SeafoamHare/diagram-style-gallery docs --style blueprint
+```
+
+This finds every `.mmd` file in `docs` and puts an SVG next to each, the same as the site would draw. Save plain steps as `.txt` and name the file.
+
+| Option | What it does |
+|---|---|
+| `--style` | a style id (see `--list`), a recipe `.json` copied from the site, or a share link |
+| `--color 00857c` | uses your company colour |
+| `--out folder` | puts the SVG files somewhere else |
+| `--link` | prints a link for changing each diagram by hand on the site, where you can also get a PNG |
+| `--check` | writes nothing, only checks that the SVG files are up to date |
+| `--json` | reports as JSON, for scripts and AI agents |
+
+A diagram that cannot be drawn is reported with its file and line, and the exit code is 1. Sequence diagrams and other kinds in a folder are skipped.
+
+To update the pictures whenever a source changes, add this file to your GitHub project:
+
+```yaml
+# .github/workflows/diagrams.yml
+name: diagrams
+on:
+  push:
+    branches: ["**"]
+    paths: ["docs/**.mmd"]
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx --yes github:SeafoamHare/diagram-style-gallery docs --style blueprint
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || git commit -m "Update diagrams"
+          git push
+```
+
+To keep the look fixed while the gallery changes, add a version to the package name, such as `github:SeafoamHare/diagram-style-gallery#<commit>`.
+
 ## For AI agents
 
 Paste this to your agent. Style ids are listed in [llms.txt](https://seafoamhare.github.io/diagram-style-gallery/llms.txt).

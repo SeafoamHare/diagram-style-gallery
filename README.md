@@ -26,6 +26,57 @@
 - **分享**：每套風格有自己的網址，你改過的風格與你的圖會編進連結，對方打開就是同一套。
 - **交給 AI**：每套風格都有完整規格，含尺寸、字級、線寬與可貼用的 SVG 定義。
 
+## 用指令出圖
+
+不開網頁也能畫，適合一次處理很多張圖。需要 Node 20 以上，不會安裝其他套件：
+
+```bash
+npx --yes github:SeafoamHare/diagram-style-gallery docs --style blueprint
+```
+
+這會找出 `docs` 裡所有的 `.mmd`，在旁邊各產生一個 SVG，和網站畫的一樣。純文字步驟請存成 `.txt` 並直接指定檔名。
+
+| 選項 | 作用 |
+|---|---|
+| `--style` | 風格代號（用 `--list` 查），或網站複製出來的配方 `.json`、網站的分享連結 |
+| `--color 00857c` | 換成公司的主色 |
+| `--out 資料夾` | SVG 改放別處 |
+| `--link` | 列出每張圖在網站上手動調整的連結，也可以從那裡下載 PNG |
+| `--check` | 不寫檔，只檢查 SVG 是不是最新的 |
+| `--json` | 用 JSON 回報，給程式或 AI agent 讀 |
+
+有圖畫不出來時會指出檔名和行號，結束代碼為 1。資料夾裡的時序圖等其他圖種會略過。
+
+想在原始檔改動後自動更新，把這個檔案放進你的 GitHub 專案：
+
+```yaml
+# .github/workflows/diagrams.yml
+name: diagrams
+on:
+  push:
+    branches: ["**"]
+    paths: ["docs/**.mmd"]
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx --yes github:SeafoamHare/diagram-style-gallery docs --style blueprint
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || git commit -m "Update diagrams"
+          git push
+```
+
+想固定外觀、不隨圖鑑更新而變，在套件名稱後面加上版本，例如 `github:SeafoamHare/diagram-style-gallery#<commit>`。
+
 ## 給 AI agent
 
 把這句話貼給你的 agent，風格代號可在 [llms.txt](https://seafoamhare.github.io/diagram-style-gallery/llms.txt) 查到：
@@ -60,11 +111,13 @@ index.html  styles.css  app.js     圖鑑、檢視窗、對比、網址路由
 composer.js                        「畫我的圖」頁：文字、風格、主色、進階設定
 flow-layout.js                     步驟文字與 Mermaid flowchart 的解析、自動排版
 templates.js                       由配方產生 SVG、HTML 與 Prompt
+draw.js                            風格配方、從文字到成品的流程，網頁與指令共用
 share.js                           分享連結、投稿連結、SVG／PNG 匯出
 i18n.js  i18n/                     介面、風格與圖中文字的英文版
 catalog.json  profiles/*.json      風格資料（來源）
 community/*.json                   社群投稿的風格（來源）
 specimens/  thumbs/                標本與縮圖
+tools/draw.mjs                     出圖指令
 tools/build.mjs                    產生 catalog.js、styles/、profiles/*.md、llms.txt、sitemap.xml
 ```
 

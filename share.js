@@ -5,6 +5,7 @@
   "use strict";
 
   const E = window.DiagramEngine;
+  const Draw = window.DrawKit;
   const SITE = "https://seafoamhare.github.io/diagram-style-gallery/";
   const REPO = "https://github.com/SeafoamHare/diagram-style-gallery";
   const DIAGRAMS = ["architecture", "flowchart", "sequence", "mine"];
@@ -91,16 +92,8 @@
   }
 
   function standaloneSVG(markup) {
-    const svg = parseSVG(markup);
-    const [, , w, h] = svg.getAttribute("viewBox").split(/[\s,]+/).map(Number);
-    svg.setAttribute("width", w);
-    svg.setAttribute("height", h);
-    for (const el of svg.querySelectorAll("[data-layer]")) {
-      el.removeAttribute("data-layer");
-      el.removeAttribute("data-node");
-      el.removeAttribute("style");
-    }
-    return { text: `${new XMLSerializer().serializeToString(svg)}\n`, w, h };
+    parseSVG(markup); // refuses anything that is not valid
+    return Draw.standaloneSVG(markup);
   }
 
   /* An SVG drawn as an image cannot reach the page's web fonts, so a PNG would fall back to system

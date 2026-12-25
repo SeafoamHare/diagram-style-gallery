@@ -26,6 +26,7 @@ node tools/build.mjs
 
 - 網站不用打包，也沒有執行期依賴，直接開啟 `index.html` 必須能用。
 - 介面文字以中文寫在程式裡，英文加在 `i18n.js`。
+- `draw.js`、`flow-layout.js`、`templates.js` 由網頁和 `tools/draw.mjs` 共用，不能用到 DOM。
 - `share.js` 的 `LINK_KEYS` 只能在最後面加新欄位，改順序會讓舊的分享連結失效。
 - 送出前執行：
 
@@ -59,6 +60,7 @@ Maintainers: save the JSON from the issue as `community/<id>.json`, add `"author
 
 - The site has no build step at runtime and no dependencies. Opening `index.html` directly must keep working.
 - Interface text is written in Chinese in the code. Add the English to `i18n.js`.
+- The page and `tools/draw.mjs` share `draw.js`, `flow-layout.js` and `templates.js`, so these must not touch the DOM.
 - `LINK_KEYS` in `share.js` is append-only. Reordering it breaks links people have already shared.
 - Before you send a PR, run `node --test "tests/*.test.mjs"` and `node tools/build.mjs --check`.
 - After changing `specimens/`, retake thumbnails with `node tools/thumbs.mjs <id>` (needs Playwright; see the top of the file).

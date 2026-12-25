@@ -1,0 +1,309 @@
+/* ==========================================================================
+   Diagram Style Gallery — from text and a style to a finished picture
+   Shared by the page (composer.js) and the command line (tools/draw.mjs), so both draw
+   the same thing. No DOM in here.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  const E = globalThis.DiagramEngine;
+  const Flow = globalThis.FlowLayout;
+  const DEFAULT_STYLE = "blueprint";
+  // Their point is clicking and motion, which a picture cannot carry.
+  const NOT_FOR_PICTURES = ["explore", "motion"];
+
+  /* ---- Recipes of the gallery styles ---- */
+  const PRESET_RECIPES = {
+    "concrete-fluted": {
+      wallTexture: "pcone", wallColor: "#dad9d4", wallIntensity: 0.13,
+      lightMode: "none", lightColor: "#fff9e8", lightOpacity: 0.24,
+      shadowMode: "soft", shadowStrength: 0.13,
+      glassType: "fluted", glassColor: "#e4eceb", glassOpacity: 0.54, glassBorderColor: "#2d3033", glassHardware: "rail",
+      nodeStyle: "gallery", nodeSurface: "#faf9f5", nodeSecondary: "#f1f0eb", nodeHeroFill: "#faf4ea", nodeRadius: 0, trimColor: "#cfc9be",
+      inkColor: "#1c1d1f", mutedColor: "#404347", accentColor: "#85421a", linkColor: "#27475e",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE · FLUTED GLASS & GALLERY FRAMES", headerBar: "fluted",
+    },
+    "concrete-bronze": {
+      wallTexture: "pcone", wallColor: "#dbd9d4", wallIntensity: 0.13,
+      lightMode: "none", lightColor: "#fff9e8", lightOpacity: 0.24,
+      shadowMode: "soft", shadowStrength: 0.13,
+      glassType: "bronze", glassColor: "#7a5b3e", glassOpacity: 0.34, glassBorderColor: "#684a2e", glassHardware: "none",
+      nodeStyle: "shelf", nodeSurface: "#f9f7f2", nodeSecondary: "#f1eee7", nodeHeroFill: "#f6ecdc", nodeRadius: 0, trimColor: "#9c6d42",
+      inkColor: "#1e1c1a", mutedColor: "#423e39", accentColor: "#7b3d16", linkColor: "#2c4c48",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE · BRONZE GLASS & OAK FURNITURE", headerBar: "bronze",
+    },
+    "concrete-frosted": {
+      wallTexture: "pcone", wallColor: "#d9d8d4", wallIntensity: 0.12,
+      lightMode: "none", lightColor: "#ffffff", lightOpacity: 0.22,
+      shadowMode: "soft", shadowStrength: 0.12,
+      glassType: "frosted", glassColor: "#f8f8f5", glassOpacity: 0.62, glassBorderColor: "#606468", glassHardware: "none",
+      nodeStyle: "gallery", nodeSurface: "#ffffff", nodeSecondary: "#f3f2ee", nodeHeroFill: "#f9f5f0", nodeRadius: 0, trimColor: "#c9c8c2",
+      inkColor: "#1b1c1e", mutedColor: "#424448", accentColor: "#8d3c1f", linkColor: "#24495e",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE · FROSTED GLASS & MATTE OBJECTS", headerBar: "rule",
+    },
+    "concrete-clear": {
+      wallTexture: "pcone", wallColor: "#dadbd9", wallIntensity: 0.13,
+      lightMode: "none", lightColor: "#f4fbfb", lightOpacity: 0.22,
+      shadowMode: "soft", shadowStrength: 0.12,
+      glassType: "clear", glassColor: "#d6ecec", glassOpacity: 0.50, glassBorderColor: "#185861", glassHardware: "pins",
+      nodeStyle: "gallery", nodeSurface: "#f9fafa", nodeSecondary: "#eff2f1", nodeHeroFill: "#f1f7f7", nodeRadius: 0, trimColor: "#8d9698",
+      inkColor: "#181b1d", mutedColor: "#3d4448", accentColor: "#185861", linkColor: "#224668",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE · ULTRA-CLEAR GLASS & BLACK STEEL", headerBar: "clear",
+    },
+    "concrete-atelier": {
+      wallTexture: "pcone", wallColor: "#dad8d2", wallIntensity: 0.13,
+      lightMode: "skylight", lightColor: "#fffaf0", lightOpacity: 0.28,
+      shadowMode: "soft", shadowStrength: 0.12,
+      glassType: "frosted", glassColor: "#e4f2f0", glassOpacity: 0.56, glassBorderColor: "#1e545e", glassHardware: "none",
+      nodeStyle: "wood-core", nodeSurface: "#f3f2ee", nodeSecondary: "#eae8e2", nodeHeroFill: "#f5ebd9", nodeRadius: 0, trimColor: "#8b4b1e",
+      inkColor: "#1a1c1c", mutedColor: "#3e4143", accentColor: "#804218", linkColor: "#1e545e",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE ATELIER · LIGHT · GLASS · TIMBER", headerBar: "triad",
+    },
+    "concrete-shadow": {
+      wallTexture: "pcone", wallColor: "#1b1d1f", wallIntensity: 0.14,
+      lightMode: "gallery-cone", lightColor: "#f6d5a0", lightOpacity: 0.13,
+      shadowMode: "soft", shadowStrength: 0.35,
+      glassType: "smoked", glassColor: "#cde6eb", glassOpacity: 0.12, glassBorderColor: "#b8d4da", glassHardware: "none",
+      nodeStyle: "stripe", nodeSurface: "#24272a", nodeSecondary: "#1f2225", nodeHeroFill: "#2f271e", nodeRadius: 0, trimColor: "#636870",
+      inkColor: "#eeede9", mutedColor: "#b6b9be", accentColor: "#e2a45c", linkColor: "#7ac0cc",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "NOCTURNAL CONCRETE · SKYLIGHT & SMOKED GLASS", headerBar: "light-slit",
+    },
+    "concrete-light": {
+      wallTexture: "pcone", wallColor: "#d9d8d3", wallIntensity: 0.14,
+      lightMode: "dual-beam", lightColor: "#fff9e8", lightOpacity: 0.32,
+      shadowMode: "hard", shadowStrength: 0.15,
+      glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#3d4045", glassHardware: "none",
+      nodeStyle: "flat", nodeSurface: "#f0efeb", nodeSecondary: "#e6e5e0", nodeHeroFill: "#ebe3d9", nodeRadius: 0, trimColor: "#9c9a94",
+      inkColor: "#18191b", mutedColor: "#3d4045", accentColor: "#7c3c0a", linkColor: "#24435e",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE · SKYLIGHT & HARD SHADOW", headerBar: "light-slit",
+    },
+    "concrete-wood": {
+      wallTexture: "pcone", wallColor: "#ddd9d0", wallIntensity: 0.13,
+      lightMode: "none", lightColor: "#fff9e8", lightOpacity: 0.22,
+      shadowMode: "soft", shadowStrength: 0.10,
+      glassType: "none", glassColor: "#f4e8d4", glassOpacity: 0.35, glassBorderColor: "#7e4016", glassHardware: "none",
+      nodeStyle: "wood-core", nodeSurface: "#f2efe8", nodeSecondary: "#e8e4db", nodeHeroFill: "#f4e8d4", nodeRadius: 0, trimColor: "#8b4b1e",
+      inkColor: "#201d19", mutedColor: "#46413a", accentColor: "#7e4016", linkColor: "#2b4b41",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "CONCRETE · HINOKI TIMBER & LOUVERS", headerBar: "wood",
+    },
+    "concrete-cedar": {
+      wallTexture: "cedar", wallColor: "#dbd8d1", wallIntensity: 0.14,
+      lightMode: "none", lightColor: "#fff9e8", lightOpacity: 0.22,
+      shadowMode: "hard", shadowStrength: 0.11,
+      glassType: "none", glassColor: "#ece9e2", glassOpacity: 0.35, glassBorderColor: "#1d1c1a", glassHardware: "none",
+      nodeStyle: "stripe", nodeSurface: "#f2f0ea", nodeSecondary: "#e8e5de", nodeHeroFill: "#ece3d9", nodeRadius: 0, trimColor: "#43403b",
+      inkColor: "#1d1c1a", mutedColor: "#43403b", accentColor: "#6d3a1c", linkColor: "#284b63",
+      strokeWeight: 1.2, titleFont: "sans", eyebrowTag: "BOARD-FORMED CEDAR CONCRETE", headerBar: "bronze",
+    },
+    "concrete": {
+      wallTexture: "pcone", wallColor: "#dfdeda", wallIntensity: 0.13,
+      lightMode: "none", lightColor: "#fff9e8", lightOpacity: 0.22,
+      shadowMode: "none", shadowStrength: 0.12,
+      glassType: "none", glassColor: "#eae9e5", glassOpacity: 0.35, glassBorderColor: "#44464a", glassHardware: "none",
+      nodeStyle: "flat", nodeSurface: "#eae9e5", nodeSecondary: "#e3e2de", nodeHeroFill: "#e6dcd6", nodeRadius: 0, trimColor: "#888a8e",
+      inkColor: "#1c1d1f", mutedColor: "#44464a", accentColor: "#9e3b20", linkColor: "#2a435c",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "PURE EXPOSED CONCRETE · BASELINE", headerBar: "rule",
+    },
+    "blueprint": {
+      wallTexture: "none", wallColor: "#f4f7fb", wallIntensity: 0.10,
+      lightMode: "none", lightColor: "#ffffff", lightOpacity: 0.2,
+      shadowMode: "none", shadowStrength: 0.10,
+      glassType: "none", glassColor: "#e6eef8", glassOpacity: 0.35, glassBorderColor: "#3d4f72", glassHardware: "none",
+      nodeStyle: "flat", nodeSurface: "#ffffff", nodeSecondary: "#eef3f9", nodeHeroFill: "#e6effa", nodeRadius: 6, trimColor: "#cbd5e1",
+      inkColor: "#1a2744", mutedColor: "#3d4f72", accentColor: "#1b4f9c", linkColor: "#1b4f9c",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "ENGINEERING BLUEPRINT", headerBar: "none",
+    },
+    "blueprint-dark": {
+      wallTexture: "grid", wallColor: "#0d1526", wallIntensity: 0.10,
+      lightMode: "none", lightColor: "#6ba4ff", lightOpacity: 0.1,
+      shadowMode: "none", shadowStrength: 0.25,
+      glassType: "smoked", glassColor: "#7ba9eb", glassOpacity: 0.10, glassBorderColor: "#5878ad", glassHardware: "none",
+      nodeStyle: "flat", nodeSurface: "#132038", nodeSecondary: "#101b30", nodeHeroFill: "#182c4e", nodeRadius: 6, trimColor: "#365282",
+      inkColor: "#e8eef8", mutedColor: "#94a9cc", accentColor: "#6ba4ff", linkColor: "#7ec8e3",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "ENGINEERING BLUEPRINT · DARK", headerBar: "none",
+    },
+    "matcha": {
+      wallTexture: "washi", wallColor: "#f7f5ee", wallIntensity: 0.12,
+      lightMode: "none", lightColor: "#fffdf5", lightOpacity: 0.2,
+      shadowMode: "soft", shadowStrength: 0.08,
+      glassType: "frosted", glassColor: "#fbfaf5", glassOpacity: 0.55, glassBorderColor: "#56705d", glassHardware: "none",
+      nodeStyle: "shelf", nodeSurface: "#fdfcf8", nodeSecondary: "#f2efe4", nodeHeroFill: "#ebf2ec", nodeRadius: 4, trimColor: "#88a48e",
+      inkColor: "#1f2e24", mutedColor: "#46594c", accentColor: "#2f6b47", linkColor: "#7a5230",
+      strokeWeight: 1.1, titleFont: "serif", eyebrowTag: "MATCHA GREEN & CREAM PAPER", headerBar: "rule",
+    },
+    "indigo-amber": {
+      wallTexture: "dots", wallColor: "#0f1629", wallIntensity: 0.14,
+      lightMode: "gallery-cone", lightColor: "#e8a838", lightOpacity: 0.10,
+      shadowMode: "soft", shadowStrength: 0.32,
+      glassType: "smoked", glassColor: "#67c1d6", glassOpacity: 0.10, glassBorderColor: "#4a6596", glassHardware: "none",
+      nodeStyle: "gallery", nodeSurface: "#17223d", nodeSecondary: "#131c33", nodeHeroFill: "#26221c", nodeRadius: 4, trimColor: "#3b4c73",
+      inkColor: "#eef2fa", mutedColor: "#a2b0cc", accentColor: "#e8a838", linkColor: "#67c1d6",
+      strokeWeight: 1.1, titleFont: "sans", eyebrowTag: "MIDNIGHT INDIGO & AMBER GOLD", headerBar: "light-slit",
+    },
+    "mondrian": {
+      wallTexture: "none", wallColor: "#f6f4ec", wallIntensity: 0.08,
+      lightMode: "none", lightColor: "#ffffff", lightOpacity: 0.15,
+      shadowMode: "none", shadowStrength: 0.12,
+      glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#111111", glassHardware: "none",
+      nodeStyle: "color-block", nodeSurface: "#ffffff", nodeSecondary: "#edebe3", nodeHeroFill: "#c21e26", nodeRadius: 0, trimColor: "#f2c900",
+      inkColor: "#111111", mutedColor: "#383838", accentColor: "#c21e26", linkColor: "#184799",
+      strokeWeight: 1.9, titleFont: "sans", eyebrowTag: "DE STIJL · NEO-PLASTICISM", headerBar: "primaries",
+    },
+    "constructivism": {
+      wallTexture: "none", wallColor: "#efe5cf", wallIntensity: 0.08,
+      lightMode: "none", lightColor: "#ffffff", lightOpacity: 0.15,
+      shadowMode: "none", shadowStrength: 0.12,
+      glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#141414", glassHardware: "none",
+      nodeStyle: "solid-hero", nodeSurface: "#f5eedd", nodeSecondary: "#e2d8c2", nodeHeroFill: "#b21b16", nodeRadius: 0, trimColor: "#141414",
+      inkColor: "#141414", mutedColor: "#3f3a32", accentColor: "#b21b16", linkColor: "#141414",
+      strokeWeight: 2, titleFont: "sans", eyebrowTag: "SOVIET CONSTRUCTIVISM · 1925", headerBar: "poster",
+    },
+    "risograph": {
+      wallTexture: "dots", wallColor: "#f7f2e7", wallIntensity: 0.14,
+      lightMode: "none", lightColor: "#ffffff", lightOpacity: 0.15,
+      shadowMode: "riso", shadowStrength: 0.16,
+      glassType: "none", glassColor: "#fcf9f2", glassOpacity: 0.35, glassBorderColor: "#1d4499", glassHardware: "none",
+      nodeStyle: "flat", nodeSurface: "#fcf9f2", nodeSecondary: "#f4efe2", nodeHeroFill: "#faeae6", nodeRadius: 6, trimColor: "#c43326",
+      inkColor: "#1d4499", mutedColor: "#2b4f9e", accentColor: "#c43326", linkColor: "#1d4499",
+      strokeWeight: 1.1, titleFont: "serif", eyebrowTag: "RISOGRAPH · 2-INK COBALT & CORAL", headerBar: "none",
+    },
+    "bauhaus": {
+      wallTexture: "none", wallColor: "#f4efe2", wallIntensity: 0.08,
+      lightMode: "none", lightColor: "#ffffff", lightOpacity: 0.15,
+      shadowMode: "none", shadowStrength: 0.1,
+      glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#161616", glassHardware: "none",
+      nodeStyle: "stripe", nodeSurface: "#ffffff", nodeSecondary: "#f0eadc", nodeHeroFill: "#f7eae8", nodeRadius: 0, trimColor: "#d9a404",
+      inkColor: "#161616", mutedColor: "#42403b", accentColor: "#b82922", linkColor: "#1d4c8a",
+      strokeWeight: 1.4, titleFont: "sans", eyebrowTag: "BAUHAUS DESSAU · 1923", headerBar: "rule",
+    },
+    "swiss": {
+      wallTexture: "none", wallColor: "#f5f5f3", wallIntensity: 0.08,
+      lightMode: "none", lightColor: "#ffffff", lightOpacity: 0.15,
+      shadowMode: "none", shadowStrength: 0.1,
+      glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#111111", glassHardware: "none",
+      nodeStyle: "flat", nodeSurface: "#ffffff", nodeSecondary: "#ecece8", nodeHeroFill: "#f7e8e8", nodeRadius: 2, trimColor: "#111111",
+      inkColor: "#111111", mutedColor: "#454545", accentColor: "#c22020", linkColor: "#184f94",
+      strokeWeight: 2.1, titleFont: "sans", eyebrowTag: "SWISS INTERNATIONAL TRANSIT", headerBar: "rule",
+    },
+    "crt": {
+      wallTexture: "crt", wallColor: "#0a130e", wallIntensity: 0.16,
+      lightMode: "none", lightColor: "#86f5ac", lightOpacity: 0.08,
+      shadowMode: "none", shadowStrength: 0.25,
+      glassType: "smoked", glassColor: "#86f5ac", glassOpacity: 0.08, glassBorderColor: "#4bb875", glassHardware: "none",
+      nodeStyle: "flat", nodeSurface: "#102018", nodeSecondary: "#0d1a13", nodeHeroFill: "#1e1b10", nodeRadius: 4, trimColor: "#52cf82",
+      inkColor: "#86f5ac", mutedColor: "#52cf82", accentColor: "#f2b83e", linkColor: "#5ce0cf",
+      strokeWeight: 1.1, titleFont: "mono", eyebrowTag: "OSC-CH1 · P31 PHOSPHOR", headerBar: "none",
+    },
+    "sketchy": {
+      wallTexture: "dots", wallColor: "#faf9f5", wallIntensity: 0.10,
+      lightMode: "none", lightColor: "#ffffff", lightOpacity: 0.15,
+      shadowMode: "none", shadowStrength: 0.1,
+      glassType: "none", glassColor: "#ffffff", glassOpacity: 0.3, glassBorderColor: "#4a4a4a", glassHardware: "none",
+      nodeStyle: "sketchy", nodeSurface: "#ffffff", nodeSecondary: "#f3f1ea", nodeHeroFill: "#fbece9", nodeRadius: 6, trimColor: "#4a4a4a",
+      inkColor: "#232323", mutedColor: "#505050", accentColor: "#b8352a", linkColor: "#1e56a0",
+      strokeWeight: 1.2, titleFont: "sans", eyebrowTag: "SKETCHY WHITEBOARD", headerBar: "none",
+    },
+  };
+
+  /* ---- Style to recipe ----
+     Most gallery styles have a recipe of their own. The others are derived from their colours. */
+  function recipeOf(id, meta) {
+    if (Object.hasOwn(PRESET_RECIPES, id)) return PRESET_RECIPES[id];
+    if (!meta) return null;
+    if (meta.recipe) return meta.recipe;
+    const dark = meta.mode === "dark";
+    const sw = meta.swatches;
+    const css = meta.cssVars || {};
+    const wall = css["--color-paper"] || sw[0].hex;
+    const ink = css["--color-ink"] || (dark ? "#eeede9" : "#1c1d1f");
+    const muted = css["--color-muted"] || (dark ? "#b0b4bc" : "#45484e");
+    const accent = css["--color-accent"] || sw[3]?.hex || "#1b4f9c";
+    return {
+      wallTexture: meta.tags.includes("清水模") ? "pcone" : meta.tags.includes("紋理") ? "dots" : "none",
+      wallColor: wall, wallIntensity: 0.12,
+      lightMode: "none", lightColor: "#fff9e8", lightOpacity: 0.22,
+      shadowMode: "none", shadowStrength: 0.12,
+      glassType: "none", glassColor: "#e4eceb", glassOpacity: 0.45, glassBorderColor: muted, glassHardware: "none",
+      nodeStyle: "flat",
+      nodeSurface: dark ? E.blendHex(wall, "#ffffff", 0.06) : "#ffffff",
+      nodeSecondary: dark ? E.blendHex(wall, "#ffffff", 0.03) : E.blendHex(wall, "#ffffff", 0.5),
+      nodeHeroFill: E.blendHex(wall, accent, dark ? 0.15 : 0.09),
+      nodeRadius: 4, trimColor: muted,
+      inkColor: ink, mutedColor: muted, accentColor: accent, linkColor: sw[4]?.hex || accent,
+      strokeWeight: 1.1, titleFont: meta.tags.includes("襯線") ? "serif" : meta.tags.includes("終端") ? "mono" : "sans",
+      eyebrowTag: `${meta.enName.toUpperCase()}`, headerBar: "rule",
+    };
+  }
+
+  /* One colour for everything that carries emphasis. It is used exactly as given unless it would
+     vanish against the background. Colour-block styles keep their other blocks. */
+  function withMainColor(recipe, hex) {
+    const seen = E.adjustForContrast(hex, recipe.wallColor, E.isDarkHex(recipe.wallColor) ? 3.5 : 2.4);
+    return {
+      ...recipe,
+      accentColor: seen,
+      linkColor: recipe.nodeStyle === "color-block" ? recipe.linkColor : seen,
+      nodeHeroFill: E.blendHex(recipe.nodeSurface, seen, E.isDarkHex(recipe.nodeSurface) ? 0.2 : 0.11),
+    };
+  }
+
+  /* ---- Text to layout ---- */
+  const PARSE_ERRORS = {
+    empty: "還沒有內容",
+    unsupported: "這裡只能畫流程圖，畫不了 {0}",
+    syntax: "看不懂「{0}」",
+    unclosed: "括號或引號沒有收尾：「{0}」",
+    dangling: "連線後面缺少節點：「{0}」",
+    end: "多了一個 end",
+    noend: "subgraph「{0}」缺少 end",
+    inside: "不能連到包住自己的 subgraph「{0}」",
+    toobig: "圖太大（{0}），請拆成幾張",
+  };
+
+  function applyFocus(graph, focus) {
+    if (focus === undefined || (focus && !graph.nodes.some((n) => n.id === focus))) return;
+    for (const n of graph.nodes) {
+      if (n.id === focus) n.role = "core";
+      else if (n.role === "core") n.role = "service";
+    }
+  }
+
+  /* focus: id of the highlighted box, "" for none, undefined to let the parser decide.
+     dir: "LR" or "TD" for text that names no direction. prefer: the same, as a mere suggestion. */
+  function planOf(source, { focus, dir, prefer, page = 640 } = {}) {
+    const res = Flow.parse(source);
+    if (!res.ok) return res;
+    const { graph } = res;
+    applyFocus(graph, focus);
+    if (graph.auto) graph.direction = dir || prefer || graph.direction;
+    let plan = Flow.layout(graph);
+    if (graph.auto && !dir && graph.direction === "LR" && plan.width > 1500) { // a strip too long to read
+      graph.direction = "TD";
+      plan = Flow.layout(graph);
+    }
+    return { ok: true, graph, plan: { ...plan, page, alt: graph.alt } };
+  }
+
+  /* ---- Layout to file ---- */
+  // Several pictures can end up in one web page, so the ids inside each start with a mark of its own.
+  function idPrefix(name, recipe) {
+    let h = 0;
+    for (const ch of name + JSON.stringify(recipe)) h = (Math.imul(h, 31) + ch.codePointAt(0)) >>> 0;
+    return `dsg-${h.toString(36)}`;
+  }
+
+  // An SVG that stands on its own: a real size, and none of the marks the page uses for clicking.
+  function standaloneSVG(markup) {
+    const svg = markup.trim();
+    const [, w, h] = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).map(Number);
+    const text = svg
+      .replace(/^<svg\b[^>]*>/, (tag) => tag.replace(/ (?:width|height)="[^"]*"/g, "").replace(/^<svg/, `<svg width="${w}" height="${h}"`))
+      .replace(/<[a-z]+\b[^>]*\sdata-layer="[^>]*>/gi, (tag) => tag.replace(/ (?:data-layer|data-node|style)="[^"]*"/g, ""));
+    return { text: `${text}\n`, w, h };
+  }
+
+  globalThis.DrawKit = {
+    DEFAULT_STYLE, NOT_FOR_PICTURES, PRESET_RECIPES, PARSE_ERRORS,
+    recipeOf, withMainColor, planOf, idPrefix, standaloneSVG,
+  };
+})();
