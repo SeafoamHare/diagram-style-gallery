@@ -258,6 +258,9 @@
     noend: "subgraph「{0}」缺少 end",
     inside: "不能連到包住自己的 subgraph「{0}」",
     toobig: "圖太大（{0}），請拆成幾張",
+    wish: "這裡不會自己想內容，請選一個範本來改，或請 AI 列出步驟再貼上",
+    boxart: "這是用符號拼出來的圖，方塊並排時讀不出誰連到誰",
+    picture: "這是 SVG 圖檔的內容，請貼上原本的步驟或 Mermaid",
   };
 
   function applyFocus(graph, focus) {
