@@ -8,6 +8,7 @@
 - 適合: 團隊新人導覽、互動架構文件、線上 Demo
 - 明暗: light
 - 官方標本: https://seafoamhare.github.io/diagram-style-gallery/specimens/explore/architecture.html
+- 來源: 改作自 [diagram-design](https://github.com/cathrynlavery/diagram-design), Copyright (c) 2025 Cathryn Lavery, [MIT](https://seafoamhare.github.io/diagram-style-gallery/LICENSES/diagram-design-MIT.txt)
 
 ## 視覺工藝
 

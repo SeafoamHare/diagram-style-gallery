@@ -8,6 +8,7 @@
 - 適合: 全螢幕簡報、獨立作品頁、設計工作坊筆記
 - 明暗: light
 - 官方標本: https://seafoamhare.github.io/diagram-style-gallery/specimens/full-dotted/architecture.html · https://seafoamhare.github.io/diagram-style-gallery/specimens/full-dotted/flowchart.html · https://seafoamhare.github.io/diagram-style-gallery/specimens/full-dotted/sequence.html
+- 來源: 改作自 [diagram-design](https://github.com/cathrynlavery/diagram-design), Copyright (c) 2025 Cathryn Lavery, [MIT](https://seafoamhare.github.io/diagram-style-gallery/LICENSES/diagram-design-MIT.txt)
 
 ## 最快的做法：讓圖鑑排版
 

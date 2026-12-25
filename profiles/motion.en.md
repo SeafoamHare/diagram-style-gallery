@@ -8,6 +8,7 @@ When drawing from this spec, keep the user's content and apply only the look des
 - Best for: Live presentations, teaching async sequences, animated product pages
 - Tone: light
 - Specimens: https://seafoamhare.github.io/diagram-style-gallery/specimens/motion/flowchart.html · https://seafoamhare.github.io/diagram-style-gallery/specimens/motion/sequence.html
+- Credit: adapted from [diagram-design](https://github.com/cathrynlavery/diagram-design), Copyright (c) 2025 Cathryn Lavery, [MIT](https://seafoamhare.github.io/diagram-style-gallery/LICENSES/diagram-design-MIT.txt)
 
 ## Craft
 

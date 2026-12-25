@@ -8,6 +8,7 @@
 - 適合: 系統設計文件、RFC、技術部落格與團隊協作
 - 明暗: light
 - 官方標本: https://seafoamhare.github.io/diagram-style-gallery/specimens/blueprint/architecture.html · https://seafoamhare.github.io/diagram-style-gallery/specimens/blueprint/flowchart.html · https://seafoamhare.github.io/diagram-style-gallery/specimens/blueprint/sequence.html
+- 來源: 改作自 [diagram-design](https://github.com/cathrynlavery/diagram-design), Copyright (c) 2025 Cathryn Lavery, [MIT](https://seafoamhare.github.io/diagram-style-gallery/LICENSES/diagram-design-MIT.txt)
 
 ## 最快的做法：讓圖鑑排版
 

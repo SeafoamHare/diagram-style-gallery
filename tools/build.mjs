@@ -62,6 +62,10 @@ const styles = catalog.styles.map((s) => {
   for (const key of ["name", "enName", "mode", "inspiration", "summary", "tags", "swatches", "cssVars", "prompt"]) {
     if (JSON.stringify(profile[key]) !== JSON.stringify(s[key])) problems.push(`${s.profilePath}: "${key}" differs from catalog.json`);
   }
+  const source = catalog.sources[s.basedOn];
+  if (s.basedOn && !source) problems.push(`catalog.json: "${s.id}" is based on "${s.basedOn}", which is not in "sources"`);
+  // The licence asks for its notice in every copy, and specimens are downloaded one at a time.
+  if (source) for (const f of Object.values(s.files)) if (!read(f).includes(source.copyright)) problems.push(`${f}: the "${source.copyright}" notice is missing`);
   const html = read(s.files[s.diagrams[0]]);
   const specimen = { zh: readSpecimen(html), en: readSpecimen(Engine.translateDiagram(html)) };
   const enPrompt = [
@@ -78,6 +82,7 @@ const styles = catalog.styles.map((s) => {
     ...s,
     prompt: zhPrompt,
     page: `styles/${s.id}.html`,
+    source: source && { name: s.basedOn, ...source },
     en: { inspiration: en.inspiration, summary: en.summary, bestFor: en.bestFor, swatches: en.swatches, prompt: enPrompt },
     specimen,
     spec: { zh: profile.spec, en: en.spec },
@@ -132,9 +137,10 @@ const forBrowser = {
   totalDiagrams,
   categories: catalog.categories,
   diagramLabels: catalog.diagramLabels,
+  sources: catalog.sources,
   uses: search.uses.map(({ id, label }) => ({ id, label })),
   // Styles the engine can draw in are shown with the everyday diagram first.
-  styles: styles.map(({ specimen, spec, ...s }) => ({
+  styles: styles.map(({ specimen, spec, source, ...s }) => ({
     ...s,
     diagrams: [...(canDraw(s.id) ? ["everyday"] : []), ...s.diagrams],
     uses: search.uses.filter((u) => u.styles.includes(s.id)).map((u) => u.id),
@@ -213,7 +219,12 @@ function stylePage(s, i) {
       <pre>${esc(s.prompt)}</pre>
       <h2 lang="en">Prompt (English)</h2>
       <pre lang="en">${esc(s.en.prompt)}</pre>
-    </section>
+    </section>${s.source ? `
+    <section>
+      <h2>來源 Credit</h2>
+      <p>改作自 ${s.source.holder} 的 <a href="${s.source.url}">${s.source.name}</a>，依 <a href="../${s.source.license}">MIT 授權</a>使用。</p>
+      <p lang="en">Adapted from <a href="${s.source.url}">${s.source.name}</a> by ${s.source.holder}, used under the <a href="../${s.source.license}">MIT licence</a>.</p>
+    </section>` : ""}
   </main>
   <footer>
     <a href="${prev.id}.html">← ${esc(prev.name)}</a>
@@ -432,6 +443,7 @@ ${styles.map((s) => `- [${s.enName}](${SITE}profiles/${s.id}.en.md): id \`${s.id
 - [Templates](${SITE}en/templates.html): everyday processes with their text
 - [Skill](${SITE}skills/styled-diagrams/SKILL.md): this guide as a skill file for coding agents
 - [Source](https://github.com/SeafoamHare/diagram-style-gallery): MIT licensed
+${Object.entries(catalog.sources).map(([name, src]) => `- [${name}](${src.url}) by ${src.holder}: ${styles.filter((s) => s.basedOn === name).length} styles are adapted from it, under the [MIT licence](${SITE}${src.license})`).join("\n")}
 `);
 
 outputs.set("skills/styled-diagrams/SKILL.md", `---
