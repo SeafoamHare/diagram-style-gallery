@@ -1,0 +1,124 @@
+import { autoFixContrast } from "../../../../core/style/contrast.js";
+import { materialEyebrow } from "../../../../core/style/labels.js";
+import { withMainColor } from "../../../../core/style/recipe.js";
+import type { Recipe } from "../../../../core/types";
+import { drawableStyle } from "../../styles";
+import { language, t } from "../language";
+import { allStyles, ownStyles, publicRecipe, saveOwnStyle, styleById } from "../own-styles";
+import { inShownOrder } from "../shown-styles";
+import { toast } from "../toast";
+import { claim } from "./diagram";
+import { readDraft } from "./saved";
+import { type Look, changed, state } from "./state";
+
+export const DEFAULT_STYLE = "blueprint";
+const PLAIN_STYLE = "default";
+const MOST_STEPS = 40;
+
+const past: Look[] = [];
+let future: Look[] = [];
+const lookNow = (): Look => structuredClone({
+  recipe: state.recipe, original: state.original, name: state.name, baseId: state.baseId, mainColor: state.mainColor, editingId: state.editingId,
+});
+export const canUndo = () => past.length > 0;
+export const canRedo = () => future.length > 0;
+export function remember() {
+  past.push(lookNow());
+  if (past.length > MOST_STEPS) past.shift();
+  future = [];
+}
+function move(from: Look[], to: Look[]) {
+  const look = from.pop();
+  if (!look) return;
+  to.push(lookNow());
+  claim();
+  Object.assign(state, look);
+  changed();
+}
+export const undo = () => move(past, future);
+export const redo = () => move(future, past);
+
+export function replaceRecipe(recipe: Recipe) {
+  remember();
+  const before = state.recipe;
+  const isOtherMaterial = (["wallTexture", "glassType", "nodeStyle"] as const).some((field) => before[field] !== recipe[field]);
+  state.recipe = { ...recipe, ...(isOtherMaterial && { eyebrowTag: materialEyebrow(recipe) }) };
+  changed();
+}
+export function changeRecipe(patch: Partial<Recipe>) {
+  claim();
+  replaceRecipe({ ...state.recipe, ...patch });
+}
+export const makeReadable = () => replaceRecipe(autoFixContrast(state.recipe));
+
+function colourWith(hex: string) {
+  const { accentColor, linkColor, nodeHeroFill } = state.original;
+  state.mainColor = hex;
+  state.recipe = hex ? withMainColor(state.recipe, hex) : { ...state.recipe, accentColor, linkColor, nodeHeroFill };
+}
+export function setMainColour(hex: string) {
+  claim();
+  colourWith(hex);
+}
+
+interface Loaded { recipe: Recipe; name?: string; baseId?: string; editingId?: string | null; keepsColour?: boolean; isBorrowed?: boolean }
+export function loadStyle({ recipe, name = "", baseId = "", editingId = null, keepsColour = false, isBorrowed = false }: Loaded) {
+  remember();
+  if (isBorrowed) state.isBorrowed = true;
+  else claim();
+  Object.assign(state, { recipe: { ...recipe }, original: { ...recipe }, name, baseId, editingId });
+  colourWith(keepsColour ? state.mainColor : "");
+  changed();
+}
+
+export function styleToDraw(id: string) {
+  const style = styleById(id);
+  if (style?.recipe) return { recipe: style.recipe, origin: style.origin, baseId: id, name: style.name[language()] };
+  const { recipe, name } = drawableStyle(PLAIN_STYLE);
+  return { recipe, origin: "built-in", baseId: PLAIN_STYLE, name: name[language()] };
+}
+export function pickStyle(id: string) {
+  const { recipe, name, baseId, origin } = styleToDraw(id);
+  loadStyle({ recipe, name, baseId, editingId: origin === "own" ? id : null, keepsColour: origin === "built-in" });
+}
+export const pickerStyles = () => inShownOrder(allStyles().filter((s) => s.recipe));
+export function pickAnyStyle() {
+  const others = pickerStyles().filter((s) => s.id !== state.baseId);
+  pickStyle(others[Math.floor(Math.random() * others.length)].id);
+}
+
+export const isChanged = () => !state.baseId || Boolean(state.editingId) || JSON.stringify(state.recipe) !== JSON.stringify(state.original);
+export const isPublicAsIs = () => Boolean(publicRecipe(state.baseId)) && JSON.stringify(state.recipe) === JSON.stringify(state.original);
+
+export function saveAsOwn(isNew: boolean) {
+  const editing = isNew ? undefined : ownStyles().find((s) => s.id === state.editingId);
+  const stem = state.name && !state.editingId ? t("我的 {0}", state.name) : state.name || t("我的風格");
+  let name = editing?.name.zh ?? stem;
+  for (let n = 2; !editing && ownStyles().some((s) => s.name.zh === name); n++) name = `${stem} ${n}`;
+  const id = editing?.id ?? `custom-${Date.now().toString(36)}`;
+  if (!saveOwnStyle(id, name, { ...state.recipe })) {
+    toast(t("儲存失敗：瀏覽器空間不足或已停用儲存，請先用「複製 JSON」備份"));
+    return;
+  }
+  Object.assign(state, { editingId: id, name, baseId: id, original: { ...state.recipe }, mainColor: "", isBorrowed: false });
+  changed();
+  toast(t(editing ? "已更新「{0}」✓" : "已存成「{0}」，在所有風格的最前面", name));
+}
+
+export function followOwnStyles() {
+  if (!state.editingId) return;
+  const style = ownStyles().find((s) => s.id === state.editingId);
+  if (style) state.name = style.name.zh;
+  else state.editingId = null;
+}
+export function restoreStyle() {
+  const draft = readDraft();
+  if (!draft) return false;
+  Object.assign(state, draft);
+  return true;
+}
+export function loadStartStyle() {
+  if (restoreStyle()) return;
+  const { recipe, name, baseId } = styleToDraw(DEFAULT_STYLE);
+  Object.assign(state, { recipe: { ...recipe }, original: { ...recipe }, name, baseId });
+}

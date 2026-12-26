@@ -1,0 +1,45 @@
+import { decodeDraw, decodeRecipe } from "../../../../core/link.js";
+import { findStyleId } from "../../../../core/style/find.js";
+import type { Shared } from "../../../../core/types";
+import { moodStyles } from "../../styles";
+import { t } from "../language";
+import { BASE_RECIPE } from "../own-styles";
+import { updateAddress } from "../router";
+import { publicStyles } from "../shown-styles";
+import { toast } from "../toast";
+import { showBorrowed } from "./diagram";
+import { changed, state } from "./state";
+import { DEFAULT_STYLE, loadStyle, pickStyle, styleToDraw } from "./style";
+
+function openShared({ name, diagram, recipe, mine }: Shared, baseId = "") {
+  if (mine) {
+    showBorrowed(mine);
+    state.isTextFromLink = true;
+  }
+  state.kind = diagram;
+  loadStyle({ recipe, name, baseId, isBorrowed: true });
+}
+
+export function openRecipeLink(code: string) {
+  const shared = decodeRecipe(code, BASE_RECIPE);
+  if (shared) openShared(shared);
+  else updateAddress("replace");
+  toast(t(!shared ? "連結中的配方無法讀取" : shared.mine ? "已開啟連結裡的圖，你改的是自己的一份" : "已套用連結裡的風格"));
+}
+
+const drawable = publicStyles.filter((s) => s.recipe).map(({ id, words, name }) => ({ id, words: words || name.zh }));
+export function openDrawLink(hash: string) {
+  const { styleId: asked, source, paper } = decodeDraw(hash);
+  const styleId = findStyleId(asked, drawable, moodStyles);
+  if (source.trim()) {
+    const { recipe, name, baseId } = styleToDraw(styleId || DEFAULT_STYLE);
+    openShared({ name, recipe, diagram: "mine", mine: { source, title: "", paper } }, baseId);
+    if (asked && !styleId) toast(t("找不到連結中的風格"));
+    return;
+  }
+  if (styleId) pickStyle(styleId);
+  state.kind = "mine";
+  changed();
+  updateAddress("replace");
+  toast(t("連結裡沒有圖的文字，請對方重新傳一次完整的連結"), 6000);
+}
