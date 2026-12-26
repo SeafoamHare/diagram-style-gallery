@@ -30,7 +30,25 @@ jobs:
         with:
           node-version: 20
       - run: npm test
-      - run: node --test tests/contract/core.test.js
+      - run: node --test tests/contract/core.test.js tests/contract/commands.test.js
+  command:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: printf '# Test\n\n```mermaid\nflowchart LR\n  A --> B\n```\n' > test.md
+      - uses: ./
+        with:
+          files: test.md
+          dark: blueprint-dark
+          write: true
+      - uses: ./
+        with:
+          files: test.md
+          dark: blueprint-dark
+          write: true
+          check: true
+      - run: test -s test-1.svg && test -s test-1-dark.svg && grep -q '<picture>' test.md
+      - run: npx --yes "./$(npm pack --silent)" test.md --out packed && cmp test-1.svg packed/test-1.svg
   content:
     runs-on: ubuntu-latest
     steps:

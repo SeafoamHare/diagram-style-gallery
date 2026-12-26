@@ -16,6 +16,12 @@ npm ci --prefix site
 npm run dev --prefix site
 ```
 
+指令不用安裝任何東西：
+
+```bash
+node cli/index.js --help
+```
+
 ## 東西放哪裡
 
 | 資料夾 | 放什麼 | 可以引用 |

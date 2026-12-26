@@ -16,6 +16,12 @@ npm ci --prefix site
 npm run dev --prefix site
 ```
 
+The command needs no install:
+
+```bash
+node cli/index.js --help
+```
+
 ## Where things go
 
 | Folder | What belongs there | May import |

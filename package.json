@@ -8,7 +8,8 @@
   "homepage": "https://seafoamhare.github.io/diagram-style-gallery/",
   "repository": "github:SeafoamHare/diagram-style-gallery",
   "engines": { "node": ">=20" },
-  "files": ["core", "cli", "content", "LICENSES"],
+  "bin": "cli/index.js",
+  "files": ["core", "cli", "content/gallery.json", "content/styles/*/style.json", "content/community", "content/i18n/interface.en.json", "LICENSES"],
   "scripts": {
     "test": "node --test tests/unit/*.test.js",
     "test:contract": "node --test tests/contract/*.test.js"
