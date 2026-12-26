@@ -1,6 +1,6 @@
 import { cpSync, existsSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { CONTENT, DIAGRAMS, LANGS, cssFrom, folderFrom, promptFrom, readJson, readText, withOldCommand, withoutGitOption } from "./shared.js";
+import { CONTENT, DIAGRAMS, LANGS, cssFrom, folderFrom, promptFrom, readJson, readText, withOldCommand } from "./shared.js";
 
 const OLD = folderFrom(process.argv[2], "node scripts/old-site/restore.js <copy of the old site, whose data is replaced>");
 if (existsSync(join(OLD, "core"))) { console.error("✗ this is not the old site"); process.exit(2); }
@@ -66,7 +66,7 @@ const guide = (id) => {
     return { ...page, ...(page.placeholder && { placeholder: text(page.placeholder) }), ...(page.text && { text: text(page.text) }), sections: page.sections.map((s) => ({ ...s, ...(s.code && { code: text(s.code) }) })) };
   }) };
 };
-write("tools/guide-pages.mjs", `export const GUIDES = ${code(Object.fromEntries(gallery.guides.map((id) => [id, withoutGitOption(guide(id))])))};\nexport const WORKFLOW = ${code(readText(CONTENT, "guides/workflow.yml"))};\n`);
+write("tools/guide-pages.mjs", `export const GUIDES = ${code(Object.fromEntries(gallery.guides.map((id) => [id, guide(id)])))};\nexport const WORKFLOW = ${code(readText(CONTENT, "guides/workflow.yml"))};\n`);
 
 for (const name of readdirSync(join(OLD, "community"))) rmSync(join(OLD, "community", name));
 cpSync(join(CONTENT, "community"), join(OLD, "community"), { recursive: true });

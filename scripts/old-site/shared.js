@@ -46,5 +46,4 @@ const OLD_COMMAND = "node tools/draw.mjs";
 const renamed = (from, to) => (value) => JSON.parse(JSON.stringify(value).replaceAll(from, to));
 export const withOldCommand = renamed(COMMAND, OLD_COMMAND);
 export const withNewCommand = renamed(OLD_COMMAND, COMMAND);
-export const withoutGitOption = renamed(" --allow-git=root", "");
 export const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
