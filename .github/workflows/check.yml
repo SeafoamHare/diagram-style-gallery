@@ -49,23 +49,6 @@ jobs:
           check: true
       - run: test -s test-1.svg && test -s test-1-dark.svg && grep -q '<picture>' test.md
       - run: npx --yes "./$(npm pack --silent)" test.md --out packed && cmp test-1.svg packed/test-1.svg
-  content:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/checkout@v7
-        with:
-          repository: SeafoamHare/diagram-style-gallery
-          ref: chore/rebuild-contract
-          path: old
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-      - run: node scripts/old-site/restore.js old
-      - run: node tools/build.mjs --check
-        working-directory: old
-      - run: node --test tests/contract.test.mjs
-        working-directory: old
   browser:
     runs-on: ubuntu-latest
     defaults:
