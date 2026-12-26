@@ -38,7 +38,7 @@ node cli/index.js --help
 - 根目錄的 `package.json` 不能有相依套件、`workspaces`，也不能有 `build`、`prepare` 或安裝類的 script。只要有其中一項，每個從 GitHub 執行指令的人都會先裝完整個網站的套件。
 - 每個頁面都用 `site/src/layouts/Page.astro`，只有這裡會寫 `<head>`。
 - 不要寫任何註解。用命名表達意思，為什麼這樣改寫在 commit 內文。授權聲明和 JSDoc 型別這類程式會讀取的標記不算註解。
-- 建置出來的檔案不提交，由 GitHub 建置。
+- 建置出來的檔案不提交，由 GitHub 建置。唯一的例外是 `skills/styled-diagrams/SKILL.md`，因為 AI 工具會直接從 repo 安裝它。內容有變時，建置後從 `site/dist/` 複製過來。`npm run test:contract` 會提醒你。
 
 ## 發 PR 之前
 

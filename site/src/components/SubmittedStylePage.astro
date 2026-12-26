@@ -1,0 +1,66 @@
+---
+import { existsSync } from "node:fs";
+import { publicDir } from "astro:config/server";
+import { REPO, SITE } from "../../../core/project.js";
+import { LANGS, address, local, stylePath } from "../addresses";
+import type { SubmittedStyle } from "../gallery";
+import Article from "../layouts/Article.astro";
+import { drawExample } from "../pictures";
+import { NAME } from "../texts";
+
+interface Props {
+  style: SubmittedStyle;
+}
+
+const { style } = Astro.props;
+const { id, name, inspiration, author, recipe } = style;
+const path = stylePath(id);
+const title = author ? `${name} · @${author}` : name;
+const ownPreview = `thumbs/${id}-everyday.png`;
+const preview = existsSync(new URL(ownPreview, publicDir)) ? { path: ownPreview, width: 960, height: 737 } : undefined;
+const colours = [
+  ["底牆", "Wall", recipe.wallColor],
+  ["方塊", "Boxes", recipe.nodeSurface],
+  ["文字", "Text", recipe.inkColor],
+  ["主色", "Accent", recipe.accentColor],
+  ["連線", "Links", recipe.linkColor],
+];
+---
+<Article
+  lang="zh"
+  path={path}
+  title={`${title} · ${NAME}`}
+  description={inspiration}
+  card={{ title, description: inspiration }}
+  preview={preview}
+  isTranslated={false}
+  bodyStyle={{ "--paper": recipe.wallColor, "--ink": recipe.inkColor, "--muted": recipe.mutedColor, "--accent": recipe.accentColor }}
+>
+  <Fragment slot="header">
+    <a href={local("")}>← {NAME}</a>
+    <h1>{name}</h1>
+    <p>{inspiration}</p>
+    {author && <p>由 <a href={`https://github.com/${author}`}>@{author}</a> 投稿 <span lang="en">Made by <a href={`https://github.com/${author}`}>@{author}</a></span></p>}
+    <nav>
+      <a class="cta" href={local(`#composer/mine/${id}`)}>用這套畫我的圖 <span lang="en">Use this for my diagram</span></a>
+      <button class="btn" data-share>分享 <span lang="en">Share</span></button>
+      <a href={local(`#style/${id}`)}>在圖鑑開啟 <span lang="en">Open in gallery</span></a>
+    </nav>
+  </Fragment>
+  {LANGS.map((lang) => <figure class="drawn" set:html={drawExample(style, lang)} />)}
+  <section>
+    <h2>色票 Palette</h2>
+    <ul class="palette">
+      {colours.map(([zh, en, hex]) => <li><i style={{ background: hex }}></i>{zh} <span lang="en">{en}</span> <code>{hex}</code></li>)}
+    </ul>
+  </section>
+  <section>
+    <h2>徽章 Badge</h2>
+    <p><img src={local("assets/badge.svg")} alt="In the Diagram Style Gallery" width="196" height="24" /></p>
+    <pre>{`[![In the Diagram Style Gallery](${SITE}assets/badge.svg)](${address("zh", path)})`}</pre>
+  </section>
+  <Fragment slot="footer">
+    <a href={local("")}>{NAME}</a>
+    <a href={`${REPO}/blob/main/CONTRIBUTING.md`}>投稿你的風格 Submit yours</a>
+  </Fragment>
+</Article>

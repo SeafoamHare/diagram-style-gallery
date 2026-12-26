@@ -1,0 +1,19 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import { HOMES } from "../../../addresses";
+import StylePage from "../../../components/StylePage.astro";
+import SubmittedStylePage from "../../../components/SubmittedStylePage.astro";
+import { styles, submittedStyles } from "../../../gallery";
+
+export function getStaticPaths() {
+  const builtIn = HOMES.flatMap(({ home, lang }) => styles.map((style, i) => ({
+    params: { home, id: style.id },
+    props: { lang, style, previous: styles.at(i - 1)!, next: styles[(i + 1) % styles.length] },
+  })));
+  return [...builtIn, ...submittedStyles.map((submitted) => ({ params: { home: undefined, id: submitted.id }, props: { submitted } }))];
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { props } = Astro;
+---
+{"submitted" in props ? <SubmittedStylePage style={props.submitted} /> : <StylePage {...props} />}

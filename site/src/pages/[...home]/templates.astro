@@ -1,0 +1,42 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import { REPO } from "../../../../core/project.js";
+import { HOMES, OTHER, localIn, stylePath, templatePath } from "../../addresses";
+import Picture from "../../components/Picture.astro";
+import { drawableStyle, templateGroups, templates, textOf } from "../../gallery";
+import Article from "../../layouts/Article.astro";
+import { LANGUAGE_NAME, NAME, TEXTS, fill } from "../../texts";
+
+export const getStaticPaths = () => HOMES.map(({ home, lang }) => ({ params: { home }, props: { lang } }));
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { lang } = Astro.props;
+const text = TEXTS[lang].templates;
+const lead = fill(text.lead, templates.length);
+---
+<Article lang={lang} path="templates.html" type="website" title={fill(text.title, templates.length)} description={lead} bodyClass="templates">
+  <Fragment slot="header">
+    <a href={localIn(lang, "")}>← {NAME}</a>
+    <h1>{text.heading}</h1>
+    <p>{lead}</p>
+    <nav class="groups">
+      {templateGroups.map((group) => (
+        <p><b>{group[lang]}</b> {templates.filter((x) => x.group === group.id).map((x) => <a href={`#${x.id}`}>{x[lang].name}</a>)}</p>
+      ))}
+    </nav>
+  </Fragment>
+  {templates.map((x) => (
+    <section id={x.id}>
+      <h2><a href={localIn(lang, templatePath(x.id))}>{x.kind ? x[lang].name : fill(text.kind, x[lang].name)}</a></h2>
+      <p>{x[lang].use}</p>
+      <Picture id={x.id} text={textOf(x[lang].text)} style={x.style} />
+      <p class="after"><a class="cta" href={localIn(lang, `#template/${x.id}/${x.style}`)}>{text.use}</a> <a href={localIn(lang, templatePath(x.id))}>{text.more}</a> <span>{text.style}<a href={localIn(lang, stylePath(x.style))}>{drawableStyle(x.style).name[lang]}</a></span></p>
+      <pre>{textOf(x[lang].text)}</pre>
+    </section>
+  ))}
+  <Fragment slot="footer">
+    <a href={localIn(lang, "")}>{NAME}</a>
+    <a href={localIn(OTHER[lang], "templates.html")}>{LANGUAGE_NAME[OTHER[lang]]}</a>
+    <a href={REPO}>GitHub</a>
+  </Fragment>
+</Article>

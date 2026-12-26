@@ -1,0 +1,91 @@
+---
+import { REPO } from "../../../core/project.js";
+import { mermaidTheme } from "../../../core/style/prompt.js";
+import { HTML_LANG, type Lang, OTHER, local, localIn, specPath, stylePath, thumbPath } from "../addresses";
+import { stylePrompt } from "../documents/prompt";
+import { type Style, shownDiagrams } from "../gallery";
+import Article from "../layouts/Article.astro";
+import { LANGUAGE_NAME, NAME, TEXTS, fill } from "../texts";
+
+interface Props {
+  style: Style;
+  previous: Style;
+  next: Style;
+  lang: Lang;
+}
+
+const { style, previous, next, lang } = Astro.props;
+const { copy, share, style: text, diagrams } = TEXTS[lang];
+const { id, recipe, source, colours } = style;
+const name = style.name[lang];
+const shown = shownDiagrams(style);
+const inGallery = (diagram: string) => localIn(lang, `#style/${id}/${diagram}`);
+const larger = (diagram: string) => {
+  const specimen = lang === "zh" && style.specimens.find((s) => s.diagram === diagram);
+  return specimen ? local(specimen.path) : inGallery(diagram);
+};
+---
+<Article
+  lang={lang}
+  path={stylePath(id)}
+  title={recipe ? fill(text.title, name) : `${name} · ${NAME}`}
+  description={`${recipe ? fill(text.described, name) : ""}${style.summary[lang]}`}
+  preview={{ path: thumbPath(lang, `${id}-${shown[0]}.jpg`), width: 960, height: 737 }}
+  hasWebFonts={false}
+  bodyStyle={{ "--paper": colours["--color-paper"], "--ink": colours["--color-ink"], "--muted": colours["--color-muted"], "--accent": colours["--color-accent"] }}
+>
+  <link slot="head" rel="alternate" type="text/markdown" href={local(specPath(id, lang))} title={text.spec} />
+  <Fragment slot="header">
+    <a href={localIn(lang, "")}>← {NAME}</a>
+    <h1>{name}{lang === "zh" && <span lang="en">{style.name.en}</span>}</h1>
+    <p>{style.summary[lang]}</p>
+    <p class="from">{text.from}{style.inspiration[lang]}</p>
+    <nav>
+      {recipe && <a class="cta" href={localIn(lang, `#composer/mine/${id}`)}>{text.draw}</a>}
+      <button class="btn" data-share>{share}</button>
+      <a class={recipe ? undefined : "cta"} href={localIn(lang, `#style/${id}`)}>{text.open}</a>
+      <a href={local(specPath(id, lang))}>{text.spec}</a>
+      <a href={localIn(OTHER[lang], stylePath(id))} lang={HTML_LANG[OTHER[lang]]}>{LANGUAGE_NAME[OTHER[lang]]}</a>
+    </nav>
+  </Fragment>
+  {shown.map((diagram, i) => (
+    <figure>
+      <a href={larger(diagram)}><img src={local(thumbPath(lang, `${id}-${diagram}.webp`))} width="960" height="737" alt={fill(text.picture, name, diagrams[diagram])} {...(i === 0 ? { fetchpriority: "high" } : { loading: "lazy" })} /></a>
+      <figcaption>{diagrams[diagram]}</figcaption>
+    </figure>
+  ))}
+  <section>
+    <h2>{text.palette}</h2>
+    <ul class="palette">
+      {style.swatches.map(({ hex, [lang]: colour }) => (
+        <li><i style={{ background: hex }}></i>{colour} <button class="link" data-copy={hex} title={fill(text.copyHex, hex)}><code>{hex}</code></button></li>
+      ))}
+    </ul>
+  </section>
+  <section>
+    <h2>{text.prompt}</h2>
+    <pre id="prompt">{stylePrompt(style, lang)}</pre>
+    <p class="after"><button class="btn" data-copy aria-controls="prompt">{copy}</button></p>
+  </section>
+  {recipe && (
+    <section>
+      <h2>{text.theme}</h2>
+      <p>{text.themeText}</p>
+      <pre id="theme">{mermaidTheme(recipe)}</pre>
+      <p class="after"><button class="btn" data-copy aria-controls="theme">{copy}</button></p>
+    </section>
+  )}
+  {source && (
+    <section>
+      <h2>{text.credit}</h2>
+      {lang === "zh"
+        ? <p>改作自 {source.holder} 的 <a href={source.url}>{source.name}</a>，依 <a href={local(source.license)}>MIT 授權</a>使用。</p>
+        : <p>Adapted from <a href={source.url}>{source.name}</a> by {source.holder}, used under the <a href={local(source.license)}>MIT licence</a>.</p>}
+    </section>
+  )}
+  <Fragment slot="footer">
+    <a href={localIn(lang, stylePath(previous.id))}>← {previous.name[lang]}</a>
+    <a href={REPO}>GitHub</a>
+    <a href={localIn(lang, stylePath(next.id))}>{next.name[lang]} →</a>
+  </Fragment>
+</Article>

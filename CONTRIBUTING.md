@@ -38,7 +38,7 @@ node cli/index.js --help
 - The root `package.json` has no dependencies, no `workspaces` and no `build`, `prepare` or install scripts. With any of them, everyone who runs the command from GitHub would install the site's packages first.
 - Every page uses `site/src/layouts/Page.astro`, which is the only place that writes a `<head>`.
 - Do not write any comments. Let names carry the meaning, and say why in the commit message. Licence notices and marks that a program reads, such as JSDoc types, are not comments.
-- What is built is not committed. GitHub builds it.
+- What is built is not committed. GitHub builds it. The one exception is `skills/styled-diagrams/SKILL.md`, because AI tools install it from the repository. When its text changes, copy it from `site/dist/` after the build. `npm run test:contract` tells you when.
 
 ## Before you send a PR
 

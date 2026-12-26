@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { SITE } from "../../core/project.js";
 
 export const hash = (text) => createHash("sha256").update(text).digest("base64url").slice(0, 10);
 
@@ -9,12 +10,11 @@ const plain = (html) => html.replace(/&(amp|lt|gt|quot|#39|#34|#38);/g, (m, name
 
 function facts(path, html) {
   const attributes = (tag) => Object.fromEntries([...tag.matchAll(/ ([\w:-]+)="([^"]*)"/g)].map(([, name, value]) => [name, plain(value)]));
-  const tags = (name) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, "g"))].map(([tag]) => attributes(tag));
+  const tags = (name) => [...html.matchAll(new RegExp(`<${name}\\b(?:"[^"]*"|[^">])*>`, "g"))].map(([tag]) => attributes(tag));
   const meta = Object.fromEntries(tags("meta").map((m) => [m.name || m.property, m.content]));
   const links = tags("link");
-  const here = new URL(path, "https://site.example/");
-  const leads = tags("a").map((a) => a.href && new URL(a.href, here).href.replace("https://site.example/", "")).filter(Boolean);
-  const words = plain(html.replace(/<(script|style|svg|head)\b[\s\S]*?<\/\1>/g, "").replace(/<[^>]+>/g, ""));
+  const leads = tags("a").map((a) => a.href && new URL(a.href, `${SITE}${path}`).href.replace(SITE, "")).filter(Boolean);
+  const words = plain(html.replace(/<(script|style|svg|head)\b[\s\S]*?<\/\1>/g, "").replace(/<(?:"[^"]*"|[^">])+>/g, ""));
   return {
     lang: html.match(/<html[^>]* lang="([^"]+)"/)?.[1],
     title: plain(html.match(/<title>([^<]*)/)?.[1] || ""),

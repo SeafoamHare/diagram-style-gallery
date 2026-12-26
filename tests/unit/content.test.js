@@ -3,6 +3,9 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { GITHUB_HANDLE } from "../../core/link.js";
+import { evaluateRecipeContrast } from "../../core/style/contrast.js";
+import { RECIPE_FIELDS, sanitizeRecipe } from "../../core/style/recipe.js";
 
 const CONTENT = fileURLToPath(new URL("../../content", import.meta.url));
 const read = (...path) => readFileSync(join(CONTENT, ...path), "utf8");
@@ -13,6 +16,7 @@ const sorted = (list) => [...list].sort();
 const gallery = json("gallery.json");
 const styles = Object.fromEntries(readdirSync(join(CONTENT, "styles")).map((id) => [id, json("styles", id, "style.json")]));
 const drawable = Object.keys(styles).filter((id) => styles[id].recipe);
+const RECIPE_KEYS = Object.keys(RECIPE_FIELDS);
 const HEX = /^#[\da-f]{6}$/i;
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -88,11 +92,45 @@ test("no translation is empty", () => {
   for (const name of jsonIn("i18n")) for (const [zh, en] of Object.entries(json("i18n", `${name}.json`))) assert.ok(isText(en), `${name}: ${zh}`);
 });
 
-test("submitted styles have ids of their own", () => {
+function mistakesIn({ name, inspiration, author, recipe }) {
+  const short = (value, longest) => isText(value) && value.length <= longest;
+  const mistakes = [
+    !short(name, 40) && '"name" must be 1–40 characters',
+    !short(inspiration, 120) && '"inspiration" must be 1–120 characters',
+    author && !GITHUB_HANDLE.test(author) && '"author" is not a GitHub handle',
+  ].filter(Boolean);
+  if (!recipe || typeof recipe !== "object") return [...mistakes, '"recipe" is missing'];
+  const missing = RECIPE_KEYS.filter((key) => key !== "frame" && !Object.hasOwn(recipe, key));
+  const unknown = Object.keys(recipe).filter((key) => !RECIPE_KEYS.includes(key));
+  const { recipe: clean, invalid } = sanitizeRecipe(recipe, { frame: "none" });
+  if (missing.length) mistakes.push(`the recipe is missing ${missing.join(", ")}`);
+  if (unknown.length) mistakes.push(`the recipe has unknown fields ${unknown.join(", ")}`);
+  if (invalid.length) mistakes.push(`the recipe has invalid values in ${invalid.join(", ")}`);
+  if (missing.length || invalid.length) return mistakes;
+  const { ok, minRatio, worst } = evaluateRecipeContrast(clean);
+  if (!ok) mistakes.push(`contrast ${minRatio.toFixed(1)}:1 is below 4.5:1 (${worst.fg} on ${worst.bg}); press "Some text is hard to read" on the site to fix it`);
+  return mistakes;
+}
+
+test("submitted styles are complete and can be read", () => {
   for (const id of jsonIn("community")) {
     assert.match(id, ID);
     assert.ok(!styles[id], `"${id}" is already a built-in style`);
-    const { name, inspiration, recipe } = json("community", `${id}.json`);
-    assert.ok(isText(name) && isText(inspiration) && recipe, id);
+    assert.deepEqual(mistakesIn(json("community", `${id}.json`)), [], id);
   }
+});
+
+test("a submission with a mistake is refused with a reason", () => {
+  const good = { name: "夜市 <1981>", inspiration: "夜市招牌", author: "octocat", recipe: { ...styles.matcha.recipe, wallColor: "#fff7f0" } };
+  assert.deepEqual(mistakesIn(good), []);
+  for (const [change, reason] of [
+    [{ name: "" }, /"name"/],
+    [{ inspiration: "x".repeat(121) }, /"inspiration"/],
+    [{ author: "not a handle" }, /GitHub handle/],
+    [{ recipe: undefined }, /"recipe" is missing/],
+    [{ recipe: { ...good.recipe, inkColor: "#fff7f0" } }, /contrast 1/],
+    [{ recipe: { ...good.recipe, wallColor: "red" } }, /invalid values in wallColor/],
+    [{ recipe: { ...good.recipe, sparkle: 1 } }, /unknown fields sparkle/],
+    [{ recipe: { wallColor: "#ffffff" } }, /missing wallTexture/],
+  ]) assert.match(mistakesIn({ ...good, ...change }).join("\n"), reason);
 });

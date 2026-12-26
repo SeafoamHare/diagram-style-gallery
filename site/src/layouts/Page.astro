@@ -10,9 +10,12 @@ interface Props {
   type?: "website" | "article";
   card?: { title: string; description: string };
   preview?: { path: string; width: number; height: number };
+  isTranslated?: boolean;
+  bodyClass?: string;
+  bodyStyle?: Record<string, string>;
 }
 
-const { lang, path, title, description, type = "website" } = Astro.props;
+const { lang, path, title, description, type = "website", isTranslated = true, bodyClass, bodyStyle } = Astro.props;
 const { card = { title, description } } = Astro.props;
 const { preview = { path: lang === "en" ? "assets/og-en.png" : "assets/og.png", width: 1200, height: 630 } } = Astro.props;
 const url = address(lang, path);
@@ -25,9 +28,11 @@ const url = address(lang, path);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
-    <link rel="alternate" hreflang="zh-Hant" href={address("zh", path)} />
-    <link rel="alternate" hreflang="en" href={address("en", path)} />
-    <link rel="alternate" hreflang="x-default" href={address("en", path)} />
+    {isTranslated && (
+      <link rel="alternate" hreflang="zh-Hant" href={address("zh", path)} />
+      <link rel="alternate" hreflang="en" href={address("en", path)} />
+      <link rel="alternate" hreflang="x-default" href={address("en", path)} />
+    )}
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="Diagram Style Gallery" />
     <meta property="og:title" content={card.title} />
@@ -40,7 +45,11 @@ const url = address(lang, path);
     <link rel="icon" href={local("assets/favicon.svg")} type="image/svg+xml" />
     <slot name="head" />
   </head>
-  <body>
+  <body class={bodyClass} style={bodyStyle}>
     <slot />
+    <script>
+      import { countVisits } from "../client/visits";
+      countVisits();
+    </script>
   </body>
 </html>

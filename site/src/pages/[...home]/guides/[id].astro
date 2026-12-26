@@ -1,0 +1,71 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import { REPO, SITE } from "../../../../../core/project.js";
+import { mermaidTheme } from "../../../../../core/style/prompt.js";
+import { HOMES, OTHER, guidePath, local, localIn, stylePath, thumbPath } from "../../../addresses";
+import Marked from "../../../components/Marked.astro";
+import Picture from "../../../components/Picture.astro";
+import { drawableStyles, guideWorkflow, guides, interleave, templates, textOf } from "../../../gallery";
+import Article from "../../../layouts/Article.astro";
+import { LANGUAGE_NAME, NAME, TEXTS, fill } from "../../../texts";
+
+export const getStaticPaths = () => HOMES.flatMap(({ home, lang }) => guides.map((guide) => ({ params: { home, id: guide.id }, props: { lang, guide } })));
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { lang, guide } = Astro.props;
+const { id, style, themes, [lang]: page } = guide;
+const { guides: text, templates: templateText } = TEXTS[lang];
+const complete = (words: string) => words.replaceAll("{n}", String(drawableStyles.length)).replaceAll("{site}", SITE).replaceAll("{workflow}", guideWorkflow);
+const lead = complete(page.lead);
+---
+<Article lang={lang} path={guidePath(id)} title={complete(page.title)} description={lead} bodyClass="templates template guide">
+  <Fragment slot="header">
+    <a href={localIn(lang, "")}>← {NAME}</a>
+    <h1>{page.heading}</h1>
+    <p>{lead}</p>
+  </Fragment>
+  {page.box && (
+    <form class="paste" action={localIn(lang, "")} data-style={style}>
+      <label for="pasted">{page.box}</label>
+      <textarea id="pasted" rows="7" spellcheck="false" placeholder={textOf(page.placeholder ?? "")}></textarea>
+      <button class="cta" type="submit">{page.go}</button>
+    </form>
+  )}
+  {page.text && <Picture id={id} text={textOf(page.text)} style={style} />}
+  {themes && (
+    <section>
+      <h2>{complete(page.all ?? "")}</h2>
+      <ul class="cards themes">
+        {interleave(drawableStyles).map((s, i) => (
+          <li id={s.id}>
+            <a href={localIn(lang, stylePath(s.id))}><img src={local(thumbPath(lang, `${s.id}-everyday.webp`))} width="960" height="737" alt={fill(text.themed, s.name[lang])} loading={i < 3 ? undefined : "lazy"} />{s.name[lang]}</a>
+            <p><a href={localIn(lang, `#composer/mine/${s.id}`)}>{page.use}</a> <button class="link" data-copy aria-controls={`theme-${s.id}`}>{page.copy}</button></p>
+            <details><summary>{page.see}</summary><pre id={`theme-${s.id}`}>{mermaidTheme(s.recipe)}</pre></details>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+  {page.sections.map((section, i) => (
+    <section>
+      <h2>{section.h}</h2>
+      {section.p && <p><Marked text={section.p} /></p>}
+      {section.list && <ul>{section.list.map((item) => <li><Marked text={item} /></li>)}</ul>}
+      {section.code && (
+        <pre id={`code-${i}`}>{complete(textOf(section.code))}</pre>
+        <p class="after"><button class="btn" data-copy aria-controls={`code-${i}`}>{templateText.copy}</button></p>
+      )}
+    </section>
+  ))}
+  <section>
+    <ul>
+      {guides.filter((other) => other !== guide).map((other) => <li><a href={localIn(lang, guidePath(other.id))}>{other[lang].heading}</a></li>)}
+      <li><a href={localIn(lang, "templates.html")}>{fill(templateText.all, templates.length)}</a></li>
+    </ul>
+  </section>
+  <Fragment slot="footer">
+    <a href={localIn(lang, "")}>{NAME}</a>
+    <a href={localIn(OTHER[lang], guidePath(id))}>{LANGUAGE_NAME[OTHER[lang]]}</a>
+    <a href={REPO}>GitHub</a>
+  </Fragment>
+</Article>

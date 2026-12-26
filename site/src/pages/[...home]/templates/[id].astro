@@ -1,0 +1,68 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import { REPO } from "../../../../../core/project.js";
+import { HOMES, OTHER, local, localIn, stylePath, templatePath, thumbPath } from "../../../addresses";
+import Marked from "../../../components/Marked.astro";
+import Picture from "../../../components/Picture.astro";
+import { drawableStyle, templates, textOf } from "../../../gallery";
+import Article from "../../../layouts/Article.astro";
+import { LANGUAGE_NAME, NAME, TEXTS, fill } from "../../../texts";
+
+export const getStaticPaths = () => HOMES.flatMap(({ home, lang }) => templates.map((template, i) => {
+  const following = [...templates.slice(i + 1), ...templates.slice(0, i)];
+  const isRelated = (x: typeof template) => x.group === template.group;
+  const others = [...following.filter(isRelated), ...following.filter((x) => !isRelated(x))].slice(0, 4);
+  return { params: { home, id: template.id }, props: { lang, template, others } };
+}));
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { lang, template, others } = Astro.props;
+const { share, templates: text } = TEXTS[lang];
+const { id, style, [lang]: { page, variant, ...own } } = template;
+const source = textOf(own.text);
+const variantSource = textOf(variant.text);
+const preview = (name: string) => thumbPath(lang, templatePath(name).replace(/html$/, "png"));
+---
+<Article
+  lang={lang}
+  path={templatePath(id)}
+  title={page.title}
+  description={page.lead}
+  preview={{ path: preview(id), width: 1200, height: 630 }}
+  bodyClass="templates template"
+>
+  <Fragment slot="header">
+    <a href={localIn(lang, "templates.html")}>← {text.heading}</a>
+    <h1>{page.heading}</h1>
+    <p>{page.lead}</p>
+  </Fragment>
+  <div>
+    <Picture id={id} text={source} style={style} />
+    <p class="after"><a class="cta" href={localIn(lang, `#template/${id}/${style}`)}>{text.use}</a> <a class="btn" href={local(preview(`${id}-picture`))} download={`${page.heading}.png`} data-visit="template-png">{text.download}</a> <button class="btn" data-share>{share}</button> <span>{text.style}<a href={localIn(lang, stylePath(style))}>{drawableStyle(style).name[lang]}</a></span></p>
+    <pre id="source">{source}</pre>
+    <p class="after"><button class="btn" data-copy aria-controls="source">{text.copy}</button></p>
+  </div>
+  <section>
+    <h2>{text.decide}</h2>
+    <ul>{page.decide.map((question) => <li><Marked text={question} /></li>)}</ul>
+  </section>
+  <section id="variant">
+    <h2>{variant.name}</h2>
+    <p>{variant.why}</p>
+    <Picture id={`${id}-2`} text={variantSource} style={style} />
+    <p class="after"><a class="cta" href={localIn(lang, `#draw/${style}/${encodeURIComponent(variantSource)}`)}>{text.use}</a></p>
+    <pre>{variantSource}</pre>
+  </section>
+  <section>
+    <h2>{text.others}</h2>
+    <ul class="cards">
+      {others.map((x) => <li><a href={localIn(lang, templatePath(x.id))}><img src={local(preview(x.id))} width="1200" height="630" alt="" loading="lazy" />{x[lang].page.heading}</a></li>)}
+    </ul>
+    <p><a href={localIn(lang, "templates.html")}>{fill(text.all, templates.length)}</a></p>
+  </section>
+  <Fragment slot="footer">
+    <a href={localIn(lang, "")}>{NAME}</a>
+    <a href={localIn(OTHER[lang], templatePath(id))}>{LANGUAGE_NAME[OTHER[lang]]}</a>
+    <a href={REPO}>GitHub</a>
+  </Fragment>
+</Article>

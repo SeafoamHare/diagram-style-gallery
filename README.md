@@ -13,6 +13,7 @@ core/       turns text and a style into a picture. No dependencies, no browser, 
 cli/        the command, on top of core/
 content/    styles, templates, guides, submitted styles and translations
 site/       the website, built with Astro. The only folder with dependencies
+skills/     the skill that AI tools install, made from the site
 tests/      unit/ for the code and the content, contract/ for what must stay as it was
 scripts/    tools for the maintainer
 ```
