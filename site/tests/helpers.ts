@@ -1,31 +1,85 @@
-import { type Page, expect, test as base } from "playwright/test";
+import { readFileSync } from "node:fs";
+import { type BrowserContext, type BrowserContextOptions, type Page, expect, test as base } from "playwright/test";
 import { SITE } from "../../core/project.js";
 
 export { expect, SITE };
 
 declare global {
-  interface Window { copied: string }
+  interface Window { copied: string; opened?: string; sharedFile?: [string, number]; told?: string }
 }
 
-export const test = base.extend<{ problems: string[] }>({
-  problems: [async ({ context }, use) => {
+async function prepare(context: BrowserContext, problems: string[]) {
+  context.on("weberror", (e) => problems.push(e.error().message));
+  context.on("console", (m) => { if (m.type() === "error") problems.push(m.text()); });
+  await context.route((url) => /^https?:$/.test(url.protocol) && url.hostname !== "127.0.0.1", (route) => route.abort());
+  await context.route("https://fonts.googleapis.com/**", (route) => route.fulfill({
+    contentType: "text/css", headers: { "access-control-allow-origin": "*" }, body: "",
+  }));
+  await context.addInitScript(() => {
+    window.alert = () => console.error("a script inside the visitor's text was run");
+    window.copied = "";
+    if (navigator.clipboard) navigator.clipboard.writeText = async (text) => { window.copied = text; };
+  });
+}
+
+type Visitor = (options?: BrowserContextOptions) => Promise<Page>;
+export const test = base.extend<{ problems: string[]; visitor: Visitor }>({
+  problems: async ({}, use) => {
     const problems: string[] = [];
-    context.on("weberror", (e) => problems.push(e.error().message));
-    context.on("console", (m) => { if (m.type() === "error") problems.push(m.text()); });
-    await context.route((url) => url.hostname !== "127.0.0.1", (route) => route.abort());
-    await context.route("https://fonts.googleapis.com/**", (route) => route.fulfill({ contentType: "text/css", body: "" }));
-    await context.addInitScript(() => {
-      window.copied = "";
-      if (navigator.clipboard) navigator.clipboard.writeText = async (text) => { window.copied = text; };
-    });
     await use(problems);
     expect(problems, "errors on the page").toEqual([]);
-  }, { auto: true }],
+  },
+  context: async ({ context, problems }, use) => {
+    await prepare(context, problems);
+    await use(context);
+  },
+  visitor: async ({ browser, problems, baseURL }, use) => {
+    const contexts: BrowserContext[] = [];
+    await use(async (options) => {
+      const context = await browser.newContext({ baseURL, ...options });
+      contexts.push(context);
+      await prepare(context, problems);
+      return context.newPage();
+    });
+    await Promise.all(contexts.map((c) => c.close()));
+  },
 });
+
+export const picture = (page: Page) => page.locator("#composerStage .comp-svg-box svg");
+export const boxes = (page: Page) => page.locator("#composerStage [data-node]");
+export const source = (page: Page) => page.locator("#mineSource");
+export const styleInUse = (page: Page) => page.locator("#stylePicker .pick.active");
+export const markup = (page: Page) => picture(page).evaluate((svg) => svg.outerHTML);
+export const runsDown = (page: Page) => boxes(page).evaluateAll((all) => {
+  const [a, b] = [all[0], all[all.length - 1]].map((box) => box.getBoundingClientRect());
+  return b.top - a.top > b.left - a.left;
+});
+export const stored = (page: Page, key: string) => page.evaluate((k) => localStorage.getItem(k) || "", key);
+
+export async function open(page: Page, url: string) {
+  await page.goto("about:blank");
+  await page.goto(url);
+}
+
+export async function paste(page: Page, text: string) {
+  await page.evaluate((t) => navigator.clipboard.write([new ClipboardItem({ "text/plain": new Blob([t], { type: "text/plain" }) })]), text);
+  await page.keyboard.press("ControlOrMeta+V");
+}
+
+export async function fromMenu(page: Page, item: string) {
+  await page.click("#moreMenu > summary");
+  await page.click(item);
+}
 
 export async function copiedBy(page: Page, act: () => Promise<void>) {
   await page.evaluate(() => { window.copied = ""; });
   await act();
   await expect.poll(() => page.evaluate(() => window.copied)).not.toBe("");
   return page.evaluate(() => window.copied);
+}
+
+export async function downloadedBy(page: Page, act: () => Promise<void>) {
+  const [file] = await Promise.all([page.waitForEvent("download"), act()]);
+  const path = await file.path();
+  return { name: file.suggestedFilename(), path, bytes: readFileSync(path), text: readFileSync(path, "utf8") };
 }

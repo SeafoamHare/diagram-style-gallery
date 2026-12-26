@@ -36,6 +36,7 @@ node cli/index.js --help
 - `core/` and `cli/` are JavaScript that runs as it is, on Node 20 or later. Node does not run TypeScript from `node_modules`, which is where `npx` puts them. Types are written as JSDoc. `site/` is TypeScript.
 - `core/` uses neither the DOM nor Node. Language and style are passed in, never read from a global.
 - The root `package.json` has no dependencies, no `workspaces` and no `build`, `prepare` or install scripts. With any of them, everyone who runs the command from GitHub would install the site's packages first.
+- `site/src/scripts/` is what runs in the visitor's browser. `gallery/` and `maker/` in it do not import each other, and the files next to them import neither: `router.ts` says what it needs from the two, and the home page hands them over. Nothing there may lead to `site/src/gallery.ts`, which holds 2.7 MB of specimens. `structure.test.js` checks this too.
 - Every page uses `site/src/layouts/Page.astro`, which is the only place that writes a `<head>`.
 - Do not write any comments. Let names carry the meaning, and say why in the commit message. Licence notices and marks that a program reads, such as JSDoc types, are not comments.
 - What is built is not committed. GitHub builds it. The one exception is `skills/styled-diagrams/SKILL.md`, because AI tools install it from the repository. When its text changes, copy it from `site/dist/` after the build. `npm run test:contract` tells you when.

@@ -1,0 +1,403 @@
+import type { Page } from "playwright/test";
+import { boxes, copiedBy, downloadedBy, expect, fromMenu, markup, open, paste, picture, runsDown, source, stored, styleInUse, test } from "./helpers";
+
+const note = (page: Page) => page.locator("#composerStage");
+const status = (page: Page) => page.locator("#mineStatus");
+const title = (page: Page) => page.locator("#mineTitle");
+
+test.describe("text becomes a picture", () => {
+  test("an AI answer pasted on the gallery is one click away from a PNG", async ({ page }) => {
+    await page.goto("./");
+    await expect(page.locator(".card").first()).toBeVisible();
+    await paste(page, "好的，這是你的流程圖：\n```mermaid\nflowchart TD\n A[下單] --> B{有貨?}\n B -->|有| C[出貨]\n B -->|沒有| D[通知]\n```\n希望有幫助！");
+    await expect(page).toHaveURL(/#composer$/);
+    await expect(picture(page)).toContainText("下單");
+    await expect(boxes(page)).toHaveCount(4);
+    await expect(page.locator("#composerStage [data-layer=heading]")).toHaveCount(0);
+    const png = await downloadedBy(page, () => page.click("#btnCompPng"));
+    expect(png.name).toBe("下單.png");
+    expect(png.bytes.subarray(1, 4).toString()).toBe("PNG");
+    expect(png.bytes.length).toBeGreaterThan(5000);
+  });
+
+  test("a sample shows until there is text", async ({ page }) => {
+    await page.goto("./#composer");
+    await expect(note(page)).toHaveAttribute("data-note", "範例");
+    await source(page).fill("1. 報名\n2. 付款\n3. 出席(線上)");
+    await expect(picture(page)).toContainText("出席(線上)");
+    await expect(note(page)).toHaveAttribute("data-note", "");
+    await page.click("#btnMineClear");
+    await expect(source(page)).toBeFocused();
+    await expect(source(page)).toHaveValue("");
+    await expect(note(page)).toHaveAttribute("data-note", "範例");
+    await expect(page.locator("#btnMineRestore")).toBeVisible();
+  });
+
+  test("a diagram can be turned without touching its text", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("報名\n付款\n出席");
+    await expect(boxes(page)).toHaveCount(3);
+    expect(await runsDown(page)).toBe(false);
+    await page.click("#btnMineFlip");
+    await expect.poll(() => runsDown(page)).toBe(true);
+    await expect(source(page)).toHaveValue("報名\n付款\n出席");
+    await page.click("#btnMineFlip");
+    await expect.poll(() => runsDown(page)).toBe(false);
+  });
+
+  test("long steps do not become a thin strip", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill(["一", "二", "三", "四", "五", "六"].map((n) => `這是一個名稱很長很長的第${n}個步驟`).join("\n"));
+    await expect(boxes(page)).toHaveCount(6);
+    expect(await picture(page).evaluate(({ viewBox: { baseVal: v } }) => v.width / v.height)).toBeLessThan(5);
+  });
+
+  test("a mistake keeps the last picture and leads to its line", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("flowchart LR\nA-->B");
+    await expect(boxes(page)).toHaveCount(2);
+    await source(page).fill("flowchart LR\nA-->B\nB[壞-->C\nC-->D");
+    await expect(status(page)).toContainText("第 3 行");
+    await expect(note(page)).toHaveClass(/is-stale/);
+    await expect(boxes(page)).toHaveCount(2);
+    await status(page).getByRole("button").click();
+    expect(await source(page).evaluate((e) => e.value.slice(e.selectionStart, e.selectionEnd))).toBe("B[壞-->C");
+  });
+
+  test("other kinds of diagram are handed to an AI", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("erDiagram\n A ||--o{ B : has");
+    expect(await copiedBy(page, () => page.click("#btnMineAsk"))).toContain("A ||--o{ B : has");
+    await source(page).fill("幫我畫一張請假流程圖");
+    await expect(page.locator("#btnMineAsk")).toHaveText("請 AI 整理成步驟");
+    const ask = await copiedBy(page, () => page.click("#btnMineAsk"));
+    expect(ask).toContain("步驟A -> 步驟B");
+    expect(ask).toContain("幫我畫一張請假流程圖");
+  });
+
+  test("sequence and state diagrams are drawn too", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("sequenceDiagram\n actor 顧客\n 顧客->>+店家: 下單\n 店家-->>-顧客: 出貨");
+    await expect(boxes(page)).toHaveCount(2);
+    await expect(status(page)).toHaveText("2 個角色 · 2 則訊息");
+    await expect(page.locator("#btnMineFlip")).toBeHidden();
+    await boxes(page).filter({ hasText: "店家" }).click();
+    await expect(picture(page)).toContainText("出貨");
+    await source(page).fill("stateDiagram-v2\n [*] --> 待付款\n 待付款 --> 已付款 : 收到款項");
+    await expect(boxes(page)).toHaveCount(3);
+    expect(await runsDown(page)).toBe(true);
+    await page.click("#btnMineFlip");
+    expect(await runsDown(page)).toBe(false);
+  });
+
+  test("hostile text stays text, also in the exported page", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill('flowchart LR\n a["<img src=x onerror=alert(1)>"] -->|"<b>x</b>"| b[顧客]:::core');
+    await title(page).fill("<script>alert(2)</script>");
+    await expect(picture(page)).toContainText("顧客");
+    await expect(page.locator("#composerStage img, #composerStage script")).toHaveCount(0);
+    const html = await downloadedBy(page, () => fromMenu(page, "#btnCompHtml"));
+    expect(html.text).not.toMatch(/data-node|data-layer/);
+    await page.setContent(html.text);
+    await expect(page.locator("svg")).toContainText("顧客");
+    await expect(page.locator("img, body script")).toHaveCount(0);
+  });
+});
+
+test.describe("an older diagram is never lost", () => {
+  test("typing over a whole diagram keeps it in the list, by name", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("請款：\n填單 -> 主管簽核\n主管簽核 -> 會計付款");
+    await expect(boxes(page)).toHaveCount(3);
+    await source(page).press("ControlOrMeta+a");
+    await source(page).pressSequentially("甲 -> 乙");
+    await expect(boxes(page)).toHaveCount(2);
+    const list = page.locator("#mineSample");
+    await expect(list.locator("optgroup").first().locator("option")).toHaveText(["請款", "（刪除全部舊圖）"]);
+    await list.selectOption({ label: "請款" });
+    await expect(source(page)).toHaveValue(/會計付款/);
+    await expect(list.locator("optgroup").first().locator("option").first()).toHaveText("甲");
+    page.once("dialog", (d) => d.accept());
+    await list.selectOption("forget");
+    await expect(page.locator("#btnMineRestore")).toBeHidden();
+    await expect(source(page)).toHaveValue(/會計付款/);
+    await page.reload();
+    await expect(source(page)).toHaveValue(/會計付款/);
+  });
+
+  test("pasting a whole diagram replaces the old one, which stays a click away", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("甲\n乙\n丙");
+    await title(page).fill("舊標題");
+    await expect(boxes(page)).toHaveCount(3);
+    await source(page).focus();
+    await paste(page, "flowchart LR\n x[新的] --> y[圖]");
+    await expect(source(page)).toHaveValue("flowchart LR\n x[新的] --> y[圖]");
+    await expect(title(page)).toHaveValue("");
+    await expect(boxes(page)).toHaveCount(2);
+    await page.click("#btnMineRestore");
+    await expect(source(page)).toHaveValue("甲\n乙\n丙");
+    await expect(title(page)).toHaveValue("舊標題");
+  });
+
+  test("plain steps replace what is left from the last visit, but not what is being typed", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("甲\n乙\n丙");
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain("丙");
+    await page.reload();
+    await source(page).click();
+    await paste(page, "買菜\n煮飯\n吃飯");
+    await expect(source(page)).toHaveValue("買菜\n煮飯\n吃飯");
+    await source(page).press("End");
+    await source(page).pressSequentially("丁");
+    await paste(page, "X\nY");
+    await expect(source(page)).toHaveValue(/買菜[^]*丁X\nY/);
+  });
+
+  test("an edited copy keeps its title, an emptied box does not", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("flowchart LR\nA[甲]\nB[乙]\nC[丙]\nA-->B\nB-->C");
+    await title(page).fill("同一張");
+    await expect(boxes(page)).toHaveCount(3);
+    await source(page).selectText();
+    await paste(page, "flowchart LR\nA[甲]\nB[乙改]\nC[丙]\nA-->B\nB-->C\nC-->D");
+    await expect(boxes(page)).toHaveCount(4);
+    await expect(title(page)).toHaveValue("同一張");
+
+    await source(page).fill("");
+    await expect(title(page)).toHaveValue("");
+    await expect(page.locator("#btnMineRestore")).toBeVisible();
+    await title(page).fill("先打標題");
+    await source(page).pressSequentially("甲 -> 乙");
+    await expect(boxes(page)).toHaveCount(2);
+    await expect(title(page)).toHaveValue("先打標題");
+  });
+
+  test("a title written in the text follows the text", async ({ page }) => {
+    await page.goto("./#composer");
+    const heading = page.locator("#composerStage [data-layer=heading]");
+    await source(page).fill("---\ntitle: 第一\n---\nflowchart LR\n a-->b");
+    await expect(heading).toHaveText("第一");
+    await page.reload();
+    await expect(heading).toHaveText("第一");
+    await source(page).fill("---\ntitle: 第二\n---\nflowchart LR\n a-->b");
+    await expect(heading).toHaveText("第二");
+    await expect(title(page)).toHaveValue("");
+  });
+});
+
+test.describe("style, colour and highlight", () => {
+  test("everything needed is in view without scrolling", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("甲 -> 乙\n乙 -> 丙\n乙 -> 丁");
+    await expect(picture(page)).toContainText("丁");
+    for (const part of ["#mineSource", "#btnCompPng", "#stylePicker", "#mainColor"]) await expect(page.locator(part)).toBeInViewport({ ratio: 1 });
+    await expect(picture(page)).toBeInViewport({ ratio: 1 });
+  });
+
+  test("the visitor's colour is used exactly and follows to the next style", async ({ page }) => {
+    await page.goto("./#composer/mine/editorial-light");
+    await page.fill("#mainColorInput", "#0a7d5a");
+    await expect.poll(() => markup(page)).toContain("#0a7d5a");
+    await expect(page.locator("#wcagBadge")).toBeHidden();
+    await page.click('[data-pick="braun"]');
+    await expect(styleInUse(page)).toHaveAttribute("data-pick", "braun");
+    await expect.poll(() => markup(page)).toContain("#0a7d5a");
+    await page.click('#mainColor [data-main=""]');
+    await expect.poll(() => markup(page)).not.toContain("#0a7d5a");
+  });
+
+  test("a brand colour can be typed, and the page says when it has to be changed", async ({ page }) => {
+    await page.goto("./#composer/mine/swiss");
+    const note = page.locator("#colorNote");
+    await page.fill("#mainHex", "0a7d5a");
+    await page.press("#mainHex", "Enter");
+    await expect.poll(() => markup(page)).toContain("#0a7d5a");
+    await expect(note).toBeHidden();
+    await page.fill("#mainHex", "teal");
+    await page.press("#mainHex", "Tab");
+    await expect(note).toContainText("#1b4f9c");
+    await expect.poll(() => markup(page)).toContain("#0a7d5a");
+    await page.fill("#mainHex", "#FE0");
+    await page.press("#mainHex", "Enter");
+    await expect(note).toContainText("#ffee00");
+    const used = (await note.textContent()).match(/#[\da-f]{6}/g)[1];
+    await expect.poll(() => markup(page)).toContain(used);
+    await page.fill("#mainHex", "");
+    await page.press("#mainHex", "Enter");
+    await expect(note).toBeHidden();
+    await expect.poll(() => markup(page)).not.toContain(used);
+  });
+
+  test("the visitor's colour survives a dark wall", async ({ page }) => {
+    await page.goto("./#composer/mine/concrete-fluted");
+    await page.fill("#mainColorInput", "#00857c");
+    await page.click("#advanced > summary");
+    await page.click('[data-toggle-layer="wall"]');
+    await page.click('[data-swatch-field="wallColor"][data-swatch-val="#1b1d1f"]');
+    await expect.poll(() => markup(page)).toContain('fill="#1b1d1f"');
+    expect(await markup(page)).toContain("#00857c");
+  });
+
+  test("a random style is always another one, and shuffled materials stay readable", async ({ page }) => {
+    await page.goto("./#composer/mine/mondrian");
+    await page.click("#btnLucky");
+    await expect(styleInUse(page)).not.toHaveAttribute("data-pick", "mondrian");
+    await page.click("#advanced > summary");
+    for (let i = 0; i < 12; i++) {
+      await page.click("#btnCompShuffle");
+      await expect(page.locator("#wcagBadge")).toBeHidden();
+    }
+  });
+
+  test("a box is renamed, highlighted and followed by another one on the picture itself", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("一 -> 二\n二 -> 三");
+    await expect(boxes(page)).toHaveCount(3);
+    const plain = await markup(page);
+    await boxes(page).last().click();
+    await page.click("#btnBoxFocus");
+    await expect.poll(() => markup(page)).not.toBe(plain);
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":"三"');
+    await page.fill("#boxName", "收尾");
+    await page.click("#btnBoxNext");
+    await expect(page.locator("#boxName")).toBeFocused();
+    await page.keyboard.type("開香檳");
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#boxEdit")).toBeHidden();
+    await expect(source(page)).toHaveValue("一 -> 二\n二 -> 收尾\n收尾 -> 開香檳");
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":"收尾"');
+  });
+
+  test("a box is changed with the keyboard alone, and Escape takes it back", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("一 -> 二\n二 -> 三");
+    await expect(boxes(page)).toHaveCount(3);
+    await page.focus('#composerStage [data-node][tabindex="0"]');
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#boxName")).toBeFocused();
+    await page.keyboard.type("兩");
+    await expect(picture(page)).toContainText("兩");
+    await page.keyboard.press("Escape");
+    await expect(source(page)).toHaveValue("一 -> 二\n二 -> 三");
+    await expect(page.locator('#composerStage [data-node="二"]')).toBeFocused();
+    await page.keyboard.press("Enter");
+    await page.keyboard.type("兩");
+    await page.keyboard.press("Enter");
+    await expect(source(page)).toHaveValue("一 -> 兩\n兩 -> 三");
+    await expect(page.locator('#composerStage [data-node="兩"]')).toBeFocused();
+  });
+
+  test("the example can be changed on the picture too", async ({ page }) => {
+    await page.goto("./#composer");
+    await boxes(page).first().click();
+    await page.fill("#boxName", "學生報名");
+    await page.keyboard.press("Enter");
+    await expect(source(page)).toHaveValue(/^學生報名 -> 有庫存？/);
+    await page.reload();
+    await expect(source(page)).toHaveValue(/^學生報名/);
+  });
+
+  test("a page shape folds a long process, and stays with the diagram, its link and its file", async ({ page, visitor }) => {
+    await page.goto("./#composer");
+    await source(page).fill(Array.from({ length: 14 }, (_, i) => `${i + 1}. 第 ${i + 1} 步`).join("\n"));
+    await expect(boxes(page)).toHaveCount(14);
+    await page.selectOption("#minePaper", "16:9");
+    const shape = () => picture(page).evaluate((svg) => svg.viewBox.baseVal.width / svg.viewBox.baseVal.height);
+    await expect.poll(shape).toBeCloseTo(16 / 9, 1);
+    const file = await downloadedBy(page, () => page.click("#btnCompPng"));
+    expect(file.bytes.readUInt32BE(16) / file.bytes.readUInt32BE(20)).toBeCloseTo(16 / 9, 1);
+    const sent = await markup(page);
+    const friend = await visitor();
+    await friend.goto(await copiedBy(page, () => page.click("#btnCompShare")));
+    await expect(friend.locator("#minePaper")).toHaveValue("16:9");
+    expect(await markup(friend)).toBe(sent);
+    await page.reload();
+    await expect(page.locator("#minePaper")).toHaveValue("16:9");
+    await page.selectOption("#minePaper", "");
+    await expect.poll(shape).not.toBeCloseTo(16 / 9, 1);
+    await open(page, "./#draw/crt@9:16/A -> B");
+    await expect.poll(shape).toBeCloseTo(9 / 16, 1);
+  });
+
+  test("a step written under two names is pointed out and mended with one click", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("員工填單 -> 經理簽核\n總經理簽核 -> 存檔");
+    await expect(page.locator("#mineStatus")).toContainText("是不是「經理簽核」");
+    await page.locator("#mineStatus").getByRole("button").click();
+    await expect(source(page)).toHaveValue("員工填單 -> 經理簽核\n經理簽核 -> 存檔");
+    await expect(boxes(page)).toHaveCount(3);
+  });
+
+  test("undo and redo keep the keyboard focus", async ({ page }) => {
+    await page.goto("./#composer");
+    await page.click('[data-pick="mondrian"]');
+    await page.click('[data-pick="braun"]');
+    await page.click("#btnCompUndo");
+    await expect(styleInUse(page)).toHaveAttribute("data-pick", "mondrian");
+    await expect(page.locator("#btnCompUndo")).toBeFocused();
+    await page.click("#btnCompUndo");
+    await expect(page.locator("#btnCompUndo")).toBeHidden();
+    await expect(page.locator("#btnCompRedo")).toBeFocused();
+    await page.click("#btnCompRedo");
+    await expect(styleInUse(page)).toHaveAttribute("data-pick", "mondrian");
+  });
+});
+
+test.describe("taking the picture along", () => {
+  test("SVG files are clean, named after the diagram and safe to combine in one page", async ({ page }) => {
+    await page.goto("./#composer/mine/swiss");
+    const save = () => downloadedBy(page, () => fromMenu(page, "#btnCompSvg"));
+    await source(page).fill("flowchart LR\nA[甲]-->B[乙]");
+    await title(page).fill("我的圖");
+    await expect(picture(page)).toContainText("乙");
+    const first = await save();
+    expect(first.name).toBe("我的圖.svg");
+    expect(first.text).not.toMatch(/data-node|data-layer/);
+    await expect(page.locator("#moreMenu")).toHaveJSProperty("open", false);
+
+    await title(page).fill("");
+    await source(page).fill("flowchart LR\nA[新一]-->C[新二]");
+    await expect(picture(page)).toContainText("新二");
+    const second = await save();
+    expect(second.name).toBe("新一.svg");
+    expect((await save()).text).toBe(second.text);
+    const ids = (svg) => [...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+    expect(ids(first.text).length).toBeGreaterThan(0);
+    expect(ids(first.text).filter((id) => ids(second.text).includes(id))).toEqual([]);
+  });
+
+  test("the picture can be copied", async ({ page }) => {
+    await page.goto("./#composer");
+    await page.click("#btnCompCopyImage");
+    await expect(page.locator("#toast")).toContainText("已複製圖片");
+    expect(await page.evaluate(async () => (await navigator.clipboard.read())[0].types)).toContain("image/png");
+  });
+
+  test("a big picture opens whole, and a click reads that spot", async ({ page }) => {
+    const groups = Array.from({ length: 8 }, (_, g) => `subgraph g${g}[群組 ${g}]\n${Array.from({ length: 8 }, (_, i) => `n${g}_${i}[服務 ${g}-${i}]`).join("\n")}\nn${g}_0-->n${g}_1-->n${g}_2-->n${g}_3\nn${g}_4-->n${g}_5-->n${g}_6-->n${g}_7\nend`);
+    const links = Array.from({ length: 7 }, (_, g) => `n${g}_3-->n${g + 1}_0`);
+    await open(page, "./#composer");
+    await source(page).fill(["flowchart LR", ...groups, ...links].join("\n"));
+    await expect(boxes(page)).toHaveCount(64);
+    await page.click("#btnZoom");
+    const zoomed = page.locator("#zoomBody [data-node]");
+    const inside = () => page.evaluate(() => {
+      const b = document.querySelector("#zoomBody").getBoundingClientRect();
+      return [...document.querySelectorAll("#zoomBody [data-node]")].map((n) => n.getBoundingClientRect())
+        .filter((r) => r.left >= b.left && r.right <= b.right && r.top >= b.top && r.bottom <= b.bottom).length;
+    });
+    await expect.poll(inside).toBe(64);
+    const at = await zoomed.nth(40).boundingBox();
+    await page.mouse.click(at.x + at.width / 2, at.y + at.height / 2);
+    await expect(page.locator("#zoomLevel")).toHaveText("100%");
+    await expect(zoomed.nth(40)).toBeInViewport({ ratio: 1 });
+    await page.keyboard.down("Control");
+    await page.mouse.wheel(0, 200);
+    await page.keyboard.up("Control");
+    await expect(page.locator("#zoomLevel")).not.toHaveText("100%");
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#zoomDialog")).toBeHidden();
+  });
+});

@@ -1,0 +1,127 @@
+import type { Page } from "playwright/test";
+import { copiedBy, downloadedBy, expect, open, styleInUse, test } from "./helpers";
+
+const cards = (page: Page) => page.locator(".card:not(.card-invite)");
+const detail = (page: Page) => page.locator("#inspectorModal.open");
+
+test("the address follows the open style, and Back and Forward work", async ({ page }) => {
+  await page.goto("./");
+  const link = page.locator(".stage-link").nth(2);
+  const id = await link.getAttribute("data-open-id");
+  await link.click();
+  await expect(page).toHaveURL(new RegExp(`#style/${id}`));
+  await expect(page.locator("#galleryView")).toHaveJSProperty("inert", true);
+  await expect(page.locator("#inspectorModal :focus")).toHaveCount(1);
+
+  await page.keyboard.press("ArrowRight");
+  await expect(page).not.toHaveURL(new RegExp(`#style/${id}(/|$)`));
+  await page.goBack();
+  await expect(page).toHaveURL("./");
+  await expect(detail(page)).toHaveCount(0);
+  await page.goForward();
+  await expect(detail(page)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(detail(page)).toHaveCount(0);
+  await expect(page.locator("#galleryView")).toHaveJSProperty("inert", false);
+});
+
+test("search, filters and the sample diagram", async ({ page }) => {
+  await page.goto("./");
+  await page.fill("#searchInput", "no such style");
+  await expect(page.locator(".empty-state")).toBeVisible();
+  await page.click("#btnResetFilters");
+  await expect(cards(page)).toHaveCount(45);
+  await page.fill("#searchInput", "oscilloscope");
+  await expect(cards(page)).toHaveCount(1);
+  await page.fill("#searchInput", "");
+
+  for (const [word, id] of [["可愛", "sketchy"], ["商務", "blueprint"], ["japanese", "ukiyoe"], ["neon", "synthwave"], ["粉紅", "memphis"], ["台灣", "homework-grid"], ["70s", "seventies"], ["報告", "default"]]) {
+    await page.fill("#searchInput", word);
+    await expect(page.locator(`[data-use="${id}"]`)).toBeVisible();
+  }
+  await page.fill("#searchInput", "");
+  await page.selectOption("#useSelect", "print");
+  await expect(page.locator('[data-use="mono-print"]')).toBeVisible();
+  await expect(page.locator('[data-use="crt"]')).toHaveCount(0);
+  await page.selectOption("#useSelect", "all");
+
+  await page.selectOption("#modeSelect", "dark");
+  await expect(cards(page)).not.toHaveCount(45);
+  expect(await cards(page).count()).toBeGreaterThan(3);
+  await page.selectOption("#modeSelect", "all");
+  await page.selectOption("#diagramSelect", "sequence");
+  await expect(page.locator(".card img").first()).toHaveAttribute("src", /sequence/);
+});
+
+test("the favourites button appears with the first favourite", async ({ page }) => {
+  await page.goto("./");
+  await expect(cards(page)).toHaveCount(45);
+  await expect(page.locator("#btnFavOnly")).toBeHidden();
+  await page.hover(".card");
+  await page.click(".card [data-fav]");
+  await expect(page.locator("#btnFavOnly")).toBeVisible();
+});
+
+for (const value of ["5", "{}", "null", "not json"]) {
+  test(`damaged stored favourites do no harm: ${value}`, async ({ page }) => {
+    await page.addInitScript((v) => localStorage.setItem("dsg_favorites_v1", v), value);
+    await page.goto("./");
+    await expect(cards(page)).toHaveCount(45);
+  });
+}
+
+test("a style's page shares, copies, downloads and leads to drawing", async ({ page, context, baseURL }) => {
+  await page.goto("./#style/braun/flowchart");
+  await expect(page.locator("#inspectorTitle")).toHaveText("Braun 德國功能主義");
+  expect(await copiedBy(page, () => page.click("#btnInspShare"))).toBe(`${baseURL}styles/braun.html`);
+
+  const brief = await copiedBy(page, () => page.click("#btnSideCopyPrompt"));
+  expect(brief).toContain("profiles/braun.md");
+  expect(brief).toContain("--style braun");
+  expect(brief).toContain("#draw/braun/");
+  expect(brief).toContain("我的圖");
+  await page.click("#sideMore summary");
+  const spec = await copiedBy(page, () => page.click("#btnSideSpec"));
+  expect(spec).toMatch(/^# Braun/);
+  expect(spec).toContain("```svg");
+
+  for (const [button, name] of [["#btnSideSvg", "braun-flowchart.svg"], ["#btnSidePng", "braun-flowchart.png"]]) {
+    const file = await downloadedBy(page, () => page.click(button));
+    expect(file.name).toBe(name);
+    expect(file.bytes.length).toBeGreaterThan(5000);
+  }
+  const [raw] = await Promise.all([context.waitForEvent("page"), page.click("#btnSideRaw")]);
+  await expect(raw).toHaveURL(/braun/);
+  await raw.close();
+
+  await page.click("#btnSideMine");
+  await expect(page).toHaveURL(/#composer$/);
+  await expect(styleInUse(page)).toHaveAttribute("data-pick", "braun");
+  await page.goBack();
+  await expect(page).toHaveURL(/#style\/braun/);
+  await expect(detail(page)).toBeVisible();
+});
+
+test("the two halves of the site lead back to each other", async ({ page }) => {
+  await page.goto("./#composer");
+  await page.click("#btnModeGallery");
+  await expect(page.locator("#btnModeComposer")).toBeFocused();
+  await expect(cards(page)).toHaveCount(45);
+  await page.goBack();
+  await expect(page.locator("#composerView")).toHaveClass(/active/);
+});
+
+test("two styles can be compared, overlaid and shared", async ({ page, baseURL }) => {
+  await page.goto("./#compare/braun,crt/sequence");
+  await page.click("#btnCmpSplit");
+  await page.focus("#splitHandle");
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.locator("#splitHandle")).toHaveAttribute("aria-valuenow", "46");
+  expect(await copiedBy(page, () => page.click("#btnCmpShare"))).toBe(`${baseURL}#compare/braun,crt/sequence`);
+  await page.keyboard.press("Escape");
+  await expect(page).toHaveURL("./");
+
+  await open(page, "./#compare/braun,crt");
+  await page.locator("#compareBody [data-use]").nth(1).click();
+  await expect(styleInUse(page)).toHaveAttribute("data-pick", "crt");
+});

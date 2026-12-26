@@ -30,7 +30,8 @@ function kindOf(file, name) {
 const MAY_USE = {
   core: ["core"],
   cli: ["cli", "core", "content", "node"],
-  site: ["site", "core", "content", "node", "package"],
+  site: ["site", "core", "content", "tests", "node", "package"],
+  "site/src": ["site", "core", "content", "node", "package"],
 };
 
 for (const [folder, allowed] of Object.entries(MAY_USE)) {
@@ -40,6 +41,34 @@ for (const [folder, allowed] of Object.entries(MAY_USE)) {
     assert.deepEqual(wrong, []);
   });
 }
+
+const SCRIPTS = "site/src/scripts";
+const importedBy = (file) => importsOf(readFileSync(join(ROOT, file), "utf8")).filter((name) => name.startsWith(".")).map((name) => join(dirname(file), name));
+const scriptsIn = (folder) => codeIn(`${SCRIPTS}/${folder}`);
+
+test("the gallery and the maker do not know each other, and what they share knows neither", () => {
+  const enters = (file, folder) => importedBy(file).some((path) => `${path}/`.startsWith(`${SCRIPTS}/${folder}/`));
+  const shared = readdirSync(join(ROOT, SCRIPTS)).filter((name) => CODE.test(name)).map((name) => `${SCRIPTS}/${name}`);
+  assert.ok(shared.length && scriptsIn("gallery").length && scriptsIn("maker").length);
+  assert.deepEqual([
+    ...scriptsIn("gallery").filter((file) => enters(file, "maker")),
+    ...scriptsIn("maker").filter((file) => enters(file, "gallery")),
+    ...shared.filter((file) => enters(file, "gallery") || enters(file, "maker")),
+  ], []);
+});
+
+test("nothing a browser loads leads to the specimens", () => {
+  const code = new Set(codeIn("site/src").concat(codeIn("core")));
+  const reached = new Map();
+  const follow = (file, from) => {
+    if (reached.has(file)) return;
+    reached.set(file, from);
+    for (const path of importedBy(file)) for (const end of ["", ".ts", "/index.ts"]) if (code.has(path + end)) follow(path + end, file);
+  };
+  for (const file of codeIn(SCRIPTS)) follow(file, "");
+  assert.ok(reached.has("site/src/styles.ts"));
+  assert.equal(reached.get("site/src/gallery.ts"), undefined, "imports gallery.ts, which holds every specimen");
+});
 
 test("every way of importing is seen", () => {
   assert.deepEqual(importsOf(`import a from "./a.js";\nimport "./b.js";\nexport * from './c.js';\nconst d = await import("./d.js");\nimport {\n  e,\n} from "e";\nconst sides = ["from", "to"];`), ["./a.js", "./b.js", "./c.js", "./d.js", "e"]);

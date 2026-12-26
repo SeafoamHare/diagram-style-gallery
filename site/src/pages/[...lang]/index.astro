@@ -1,0 +1,82 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import { GOOGLE_FONTS_LINK } from "../../../../core/draw/fonts.js";
+import { REPO } from "../../../../core/project.js";
+import { HTML_LANG, OTHER, ROUTES, local, localIn, stylePath } from "../../addresses";
+import GalleryView from "../../components/GalleryView.astro";
+import MakerView from "../../components/MakerView.astro";
+import Windows from "../../components/Windows.astro";
+import { say } from "../../interface";
+import Page from "../../layouts/Page.astro";
+import { submitGuide } from "../../scripts/project-links";
+import { publicStyles } from "../../scripts/shown-styles";
+import { KEYS } from "../../scripts/storage";
+import { LANGUAGE_NAME, NAME, TEXTS } from "../../texts";
+import "../../css/home/index.css";
+
+export const getStaticPaths = () => ROUTES.map(({ prefix, lang }) => ({ params: { lang: prefix }, props: { lang } }));
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { lang } = Astro.props;
+const { title, description, card } = TEXTS[lang].home;
+const t = (zh: string) => say(lang, zh);
+---
+<Page lang={lang} path="" title={title} description={description} card={card} view="gallery">
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href={GOOGLE_FONTS_LINK} rel="stylesheet" media="print" onload="this.media='all'" />
+    <script is:inline define:vars={{ themeKey: KEYS.theme }}>
+      const page = document.documentElement;
+      if (/^#(composer|draw|r|template)\b/.test(location.hash)) page.classList.add("to-maker");
+      let theme = null;
+      try { theme = localStorage.getItem(themeKey); } catch {}
+      page.dataset.theme = (theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark" ? "dark" : "light";
+    </script>
+  </Fragment>
+  <a class="skip-link" href="#galleryGrid">{t("跳到圖鑑")}</a>
+
+  <header class="site-header" data-bg>
+    <p class="brand-title"><a href={localIn(lang, "")} id="brandHome">{NAME}</a></p>
+    <div class="header-actions">
+      <button class="btn" id="btnModeGallery">{t("← 所有風格")}</button>
+      <button class="btn" id="btnFavOnly" hidden></button>
+      <a class="btn" id="headerGithub" data-visit="github-header" href={REPO} target="_blank" rel="noopener" title={t("在 GitHub 給星")} aria-label={t("在 GitHub 給星")}><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub</span></a>
+      <button class="btn" id="btnTheme">☾</button>
+      <a class="btn" id="btnLang" href={localIn(OTHER[lang], "")} hreflang={HTML_LANG[OTHER[lang]]} lang={HTML_LANG[OTHER[lang]]} data-raw>{LANGUAGE_NAME[OTHER[lang]]}</a>
+    </div>
+  </header>
+
+  <GalleryView lang={lang} />
+  <MakerView lang={lang} />
+
+  <footer class="site-footer" data-bg>
+    <nav class="footer-links">
+      <a href={REPO} target="_blank" rel="noopener">{t("在 GitHub 給星")}</a>
+      <a id="submitGuide" href={submitGuide(lang)} target="_blank" rel="noopener">{t("投稿風格")}</a>
+      <a href={`${REPO}/issues/new/choose`} target="_blank" rel="noopener">{t("回報問題")}</a>
+      <a href={localIn(lang, "templates.html")}>{t("流程圖範本")}</a>
+      <a href={localIn(lang, "guides/mermaid-to-image.html")}>{t("把 Mermaid 變成圖片")}</a>
+      <a href={localIn(lang, "guides/mermaid-themes.html")}>{t("Mermaid 主題比較")}</a>
+      <a href={local("llms.txt")}>{t("給 AI agent 的索引")}</a>
+    </nav>
+    <details class="footer-styles">
+      <summary>{t("所有風格頁面")}</summary>
+      <ul>{publicStyles.map((s) => <li><a href={localIn(s.origin === "submitted" ? "zh" : lang, stylePath(s.id))}>{lang === "zh" && s.origin === "built-in" ? `${s.name.zh} · ${s.name.en}` : s.name[lang]}</a></li>)}</ul>
+    </details>
+    <p>{t("MIT 授權。所有風格與程式碼都可自由使用。")}</p>
+    <p>{t("網站只匿名統計人次和按鈕的使用次數，不用 cookie，也不含你的圖和文字。")}</p>
+  </footer>
+
+  <Windows lang={lang} />
+  <script>
+    import { startGallery } from "../../scripts/gallery";
+    import { startHeader } from "../../scripts/header";
+    import { startMaker } from "../../scripts/maker";
+    import { start } from "../../scripts/router";
+    import { startZoom } from "../../scripts/zoom";
+    startHeader();
+    startZoom();
+    start({ maker: startMaker(), gallery: startGallery() });
+  </script>
+</Page>

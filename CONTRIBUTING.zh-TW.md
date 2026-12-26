@@ -36,6 +36,7 @@ node cli/index.js --help
 - `core/` 和 `cli/` 用 JavaScript 寫，不經建置直接在 Node 20 以上執行。`npx` 會把它們放進 `node_modules`，而 Node 不會執行那裡的 TypeScript。型別寫成 JSDoc。`site/` 用 TypeScript。
 - `core/` 不用 DOM，也不用 Node 的功能。語言和風格一律當參數傳入，不從全域變數讀取。
 - 根目錄的 `package.json` 不能有相依套件、`workspaces`，也不能有 `build`、`prepare` 或安裝類的 script。只要有其中一項，每個從 GitHub 執行指令的人都會先裝完整個網站的套件。
+- `site/src/scripts/` 是在訪客瀏覽器裡執行的程式。其中 `gallery/`（圖鑑）和 `maker/`（畫我的圖）不互相引用，旁邊的檔案也不引用這兩個資料夾：`router.ts` 寫明它需要兩邊提供什麼，由首頁交給它。這裡的程式不能連到 `site/src/gallery.ts`，因為裡面有 2.7 MB 的範例圖。這些也由 `structure.test.js` 檢查。
 - 每個頁面都用 `site/src/layouts/Page.astro`，只有這裡會寫 `<head>`。
 - 不要寫任何註解。用命名表達意思，為什麼這樣改寫在 commit 內文。授權聲明和 JSDoc 型別這類程式會讀取的標記不算註解。
 - 建置出來的檔案不提交，由 GitHub 建置。唯一的例外是 `skills/styled-diagrams/SKILL.md`，因為 AI 工具會直接從 repo 安裝它。內容有變時，建置後從 `site/dist/` 複製過來。`npm run test:contract` 會提醒你。
