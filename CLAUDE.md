@@ -1,0 +1,55 @@
+# CLAUDE.md
+
+Before you start, read [`CONTRIBUTING.md`](CONTRIBUTING.md#where-things-go) from "Where things go" to the end. Those rules are for everyone. This file adds what only the maintainer and AI assistants need.
+
+## Rebuild
+
+`chore/rebuild` started empty and shares no history with `main`, which keeps serving the site until stage 7. The old code and the full comparison with it are on `chore/rebuild-contract`. Do not read the commit history of `main`.
+
+| Stage | What | Done when |
+|---|---|---|
+| 0 ✓ | Record what the old site does | the old code passes `tests/contract` |
+| 1 ✓ | Scaffold | the empty site builds in CI |
+| 2 | Move the data to `content/`, with a converter that can be run again | the old `catalog.js` can be made from it |
+| 3 | Move the logic to `core/`, unchanged first, then split the large files | `drawings.json` and `links.json` match |
+| 4 | The command and the GitHub Action | `commands.json` matches |
+| 5 | Style, template and guide pages, `llms.txt`, sitemap, `SKILL.md` | all of `addresses.json` matches |
+| 6 | The gallery, then "Make my diagram" | `opened.json`, `saved-data.json` and the old browser tests pass |
+| 7 | Switch over | old links open on the live site |
+| 8 | Remove what is left of the old site | |
+
+- `tests/contract/pages.test.js` compares the pages that exist so far. The recorders for the other files are in `tests/contract/` on `chore/rebuild-contract`; bring each over in its stage.
+- GitHub does not open a PR between branches without shared history. For stage 7, start a branch from `main`, replace all of its files with these, and open the PR from there. The old history stays, so commits that people named in their workflows keep working.
+- The issue forms, the PR template and the rules for accepting styles come back in stage 7, because GitHub reads them from `main`.
+
+## Ask the maintainer first
+
+- Pushing any commit. Say what changed and which branch it goes to.
+- Removing or renaming an option of the command.
+- Adding any dependency.
+- Changing the version number, creating a release or publishing to npm.
+- Retaking every thumbnail.
+- Changing GitHub settings or protection rules, or deleting a branch.
+
+Tell the maintainer about other problems you come across. Do not fix them in the same change.
+
+## Branches
+
+- Name a branch `<type>/<topic>`, in lower case with hyphens, such as `feat/er-diagram`. The types are `feat/`, `fix/`, `gallery/` (adding or changing a style), `docs/` and `chore/` (CI, tools, settings). Do not use `style/`, which would be mistaken for a visual style. Names that a tool made up, such as `claude/…`, may stay.
+- Before you push, make sure the branch's PR has not been merged. If it has, start a new branch and a new PR.
+
+## PRs
+
+- Open one only when the maintainer asks, and write the description in English.
+- Do not merge it yourself or turn on auto-merge. Merging means the review is done, so the maintainer does it.
+- Keep `Co-Authored-By` on commits that an AI helped with.
+- GitHub lets a PR into `main` only when the jobs named `check` and `browser` pass, so keep those names.
+
+## Languages
+
+- English: branch names, PR titles, commits and this file.
+- Both English and Chinese, updated in the same PR: interface text, pages, `README`, `CONTRIBUTING`, issue forms and the PR template.
+
+## Pictures
+
+Pictures are WebP. Only link previews and pictures offered for download are PNG or JPG. No new file is larger than 500 KB. They stay in the git history for good, so retake only those that changed.

@@ -1,0 +1,16 @@
+{
+  "name": "diagram-style-gallery",
+  "version": "1.0.0",
+  "description": "Draws Mermaid flowcharts, sequence and state diagrams and plain steps in a visual style of your choice, without a browser",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://seafoamhare.github.io/diagram-style-gallery/",
+  "repository": "github:SeafoamHare/diagram-style-gallery",
+  "engines": { "node": ">=20" },
+  "files": ["core", "cli", "content", "LICENSES"],
+  "scripts": {
+    "test": "node --test tests/unit/*.test.js",
+    "test:contract": "node --test tests/contract/*.test.js"
+  }
+}

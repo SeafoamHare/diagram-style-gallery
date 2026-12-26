@@ -1,0 +1,383 @@
+{
+ "": {
+  "address": "/",
+  "view": "gallery"
+ },
+ "#compare/blueprint,crt": {
+  "address": "/#compare/blueprint,crt",
+  "compared": [
+   "blueprint",
+   "crt"
+  ],
+  "diagram": "everyday"
+ },
+ "#compare/blueprint,crt,mondrian/flowchart": {
+  "address": "/#compare/blueprint,crt,mondrian/flowchart",
+  "compared": [
+   "blueprint",
+   "crt",
+   "mondrian"
+  ],
+  "diagram": "flowchart"
+ },
+ "#composer": {
+  "address": "/#composer",
+  "view": "maker",
+  "text": "",
+  "style": "blueprint",
+  "boxes": 4,
+  "picture": "82EMeDE2n2"
+ },
+ "#composer/architecture": {
+  "address": "/#composer/architecture",
+  "view": "maker",
+  "text": null,
+  "style": "blueprint",
+  "boxes": 0,
+  "picture": "0TLi4MtKPq"
+ },
+ "#composer/flowchart/matcha": {
+  "address": "/#composer/flowchart",
+  "view": "maker",
+  "text": null,
+  "style": "matcha",
+  "boxes": 0,
+  "picture": "PiyMQik1P0"
+ },
+ "#composer/mine/crt": {
+  "address": "/#composer",
+  "view": "maker",
+  "text": "",
+  "style": "crt",
+  "boxes": 4,
+  "picture": "XZagMfiNqN"
+ },
+ "#draw/%E7%94%B2%20-%3E%20%E4%B9%99": {
+  "address": "/#draw/%E7%94%B2%20-%3E%20%E4%B9%99",
+  "view": "maker",
+  "text": "甲 -> 乙",
+  "style": "blueprint",
+  "boxes": 2,
+  "picture": "iWsul1mTWT"
+ },
+ "#draw/Blue-Print/%E7%94%B2%20-%3E%20%E4%B9%99%0A%E4%B9%99%20-%3E%20%E4%B8%99": {
+  "address": "/#draw/Blue-Print/%E7%94%B2%20-%3E%20%E4%B9%99%0A%E4%B9%99%20-%3E%20%E4%B8%99",
+  "view": "maker",
+  "text": "甲 -> 乙\n乙 -> 丙",
+  "style": "blueprint",
+  "boxes": 3,
+  "picture": "fe1bMIBUnE"
+ },
+ "#draw/blueprint-dark@a4/flowchart%20TD%0A%20%20start(%5B%E9%96%8B%E5%A7%8B%5D)%20--%3E%20a%7B%E6%9C%89%E5%BA%AB%E5%AD%98%EF%BC%9F%7D%0A%20%20a%20--%3E%7C%E6%9C%89%7C%20b%5B%E5%87%BA%E8%B2%A8%5D%3A%3A%3Acore%0A%20%20a%20--%3E%7C%E6%B2%92%E6%9C%89%7C%20c%5B%E9%80%9A%E7%9F%A5%E5%AE%A2%E6%88%B6%5D": {
+  "address": "/#draw/blueprint-dark@a4/flowchart%20TD%0A%20%20start(%5B%E9%96%8B%E5%A7%8B%5D)%20--%3E%20a%7B%E6%9C%89%E5%BA%AB%E5%AD%98%EF%BC%9F%7D%0A%20%20a%20--%3E%7C%E6%9C%89%7C%20b%5B%E5%87%BA%E8%B2%A8%5D%3A%3A%3Acore%0A%20%20a%20--%3E%7C%E6%B2%92%E6%9C%89%7C%20c%5B%E9%80%9A%E7%9F%A5%E5%AE%A2%E6%88%B6%5D",
+  "view": "maker",
+  "text": "flowchart TD\n  start([開始]) --> a{有庫存？}\n  a -->|有| b[出貨]:::core\n  a -->|沒有| c[通知客戶]",
+  "style": "blueprint-dark",
+  "boxes": 4,
+  "picture": "-oOQluGNsZ"
+ },
+ "#draw/blueprint/%E7%94%B2%20-%3E%20%E4%B9%99%0A%E4%B9%99%20-%3E%20%E4%B8%99": {
+  "address": "/#draw/blueprint/%E7%94%B2%20-%3E%20%E4%B9%99%0A%E4%B9%99%20-%3E%20%E4%B8%99",
+  "view": "maker",
+  "text": "甲 -> 乙\n乙 -> 丙",
+  "style": "blueprint",
+  "boxes": 3,
+  "picture": "fe1bMIBUnE"
+ },
+ "#draw/blueprint/flowchart%20TD%0A%20%20start(%5B%E9%96%8B%E5%A7%8B%5D)%20--%3E%20a%7B%E6%9C%89%E5%BA%AB%E5%AD%98%EF%BC%9F%7D%0A%20%20a%20--%3E%7C%E6%9C%89%7C%20b%5B%E5%87%BA%E8%B2%A8%5D%3A%3A%3Acore%0A%20%20a%20--%3E%7C%E6%B2%92%E6%9C%89%7C%20c%5B%E9%80%9A%E7%9F%A5%E5%AE%A2%E6%88%B6%5D": {
+  "address": "/#draw/blueprint/flowchart%20TD%0A%20%20start(%5B%E9%96%8B%E5%A7%8B%5D)%20--%3E%20a%7B%E6%9C%89%E5%BA%AB%E5%AD%98%EF%BC%9F%7D%0A%20%20a%20--%3E%7C%E6%9C%89%7C%20b%5B%E5%87%BA%E8%B2%A8%5D%3A%3A%3Acore%0A%20%20a%20--%3E%7C%E6%B2%92%E6%9C%89%7C%20c%5B%E9%80%9A%E7%9F%A5%E5%AE%A2%E6%88%B6%5D",
+  "view": "maker",
+  "text": "flowchart TD\n  start([開始]) --> a{有庫存？}\n  a -->|有| b[出貨]:::core\n  a -->|沒有| c[通知客戶]",
+  "style": "blueprint",
+  "boxes": 4,
+  "picture": "FOc6wcrs2m"
+ },
+ "#draw/crt/": {
+  "address": "/#composer",
+  "view": "maker",
+  "text": "",
+  "style": "crt",
+  "boxes": 4,
+  "picture": "XZagMfiNqN"
+ },
+ "#draw/crt/%25E7%2594%25B2%2520-%253E%2520%25E4%25B9%2599": {
+  "address": "/#draw/crt/%25E7%2594%25B2%2520-%253E%2520%25E4%25B9%2599",
+  "view": "maker",
+  "text": "甲 -> 乙",
+  "style": "crt",
+  "boxes": 2,
+  "picture": "kUIGPE8jj6"
+ },
+ "#draw/crt/---%5Cntitle%3A%20%E9%80%80%E8%B2%A8%20%26%20%3C%E6%B5%81%E7%A8%8B%3E%5Cn---%5Cnflowchart%20LR%5Cn%20%20a%5B%E9%A1%A7%E5%AE%A2%20%F0%9F%98%80%5D%20--%3E%20b%7B%E6%94%B6%E5%88%B0%E4%BA%86%EF%BC%9F%7D%5Cn%20%20b%20--%3E%7C%E6%98%AF%7C%20c%5B%E9%80%80%E6%AC%BE%5D": {
+  "address": "/#draw/crt/---%5Cntitle%3A%20%E9%80%80%E8%B2%A8%20%26%20%3C%E6%B5%81%E7%A8%8B%3E%5Cn---%5Cnflowchart%20LR%5Cn%20%20a%5B%E9%A1%A7%E5%AE%A2%20%F0%9F%98%80%5D%20--%3E%20b%7B%E6%94%B6%E5%88%B0%E4%BA%86%EF%BC%9F%7D%5Cn%20%20b%20--%3E%7C%E6%98%AF%7C%20c%5B%E9%80%80%E6%AC%BE%5D",
+  "view": "maker",
+  "text": "---\ntitle: 退貨 & <流程>\n---\nflowchart LR\n  a[顧客 😀] --> b{收到了？}\n  b -->|是| c[退款]",
+  "style": "crt",
+  "boxes": 3,
+  "picture": "GEfIhTHEQT"
+ },
+ "#draw/crt/A%20--%26gt%3B%20B": {
+  "address": "/#draw/crt/A%20--%26gt%3B%20B",
+  "view": "maker",
+  "text": "A --> B",
+  "style": "crt",
+  "boxes": 2,
+  "picture": "n04CUpjgpq"
+ },
+ "#draw/crt/A+--%3E+B": {
+  "address": "/#draw/crt/A+--%3E+B",
+  "view": "maker",
+  "text": "A --> B",
+  "style": "crt",
+  "boxes": 2,
+  "picture": "n04CUpjgpq"
+ },
+ "#draw/crt/折扣 50% -> 結帳%0A結帳 -> C++ 課": {
+  "address": "/#draw/crt/%E6%8A%98%E6%89%A3%2050%%20-%3E%20%E7%B5%90%E5%B8%B3%0A%E7%B5%90%E5%B8%B3%20-%3E%20C++%20%E8%AA%B2",
+  "view": "maker",
+  "text": "折扣 50% -> 結帳\n結帳 -> C++ 課",
+  "style": "crt",
+  "boxes": 3,
+  "picture": "i7u-vuiBY4"
+ },
+ "#draw/crt@16:9/%E7%94%B2%20-%3E%20%E4%B9%99%0A%E4%B9%99%20-%3E%20%E4%B8%99": {
+  "address": "/#draw/crt@16:9/%E7%94%B2%20-%3E%20%E4%B9%99%0A%E4%B9%99%20-%3E%20%E4%B8%99",
+  "view": "maker",
+  "text": "甲 -> 乙\n乙 -> 丙",
+  "style": "crt",
+  "boxes": 3,
+  "picture": "jCsVU1tyOa"
+ },
+ "#draw/crt@9x16/%E7%94%B2%20-%3E%20%E4%B9%99%0A%E4%B9%99%20-%3E%20%E4%B8%99": {
+  "address": "/#draw/crt@9x16/%E7%94%B2%20-%3E%20%E4%B9%99%0A%E4%B9%99%20-%3E%20%E4%B8%99",
+  "view": "maker",
+  "text": "甲 -> 乙\n乙 -> 丙",
+  "style": "crt",
+  "boxes": 3,
+  "picture": "aeBOmKRrAm"
+ },
+ "#draw/crt@a5/%E7%94%B2%20-%3E%20%E4%B9%99%0A%E4%B9%99%20-%3E%20%E4%B8%99": {
+  "address": "/#draw/crt@a5/%E7%94%B2%20-%3E%20%E4%B9%99%0A%E4%B9%99%20-%3E%20%E4%B8%99",
+  "view": "maker",
+  "text": "甲 -> 乙\n乙 -> 丙",
+  "style": "crt",
+  "boxes": 3,
+  "picture": "YV-Q3n3ZbA"
+ },
+ "#draw/japanese/%E7%94%B2%20-%3E%20%E4%B9%99%0A%E4%B9%99%20-%3E%20%E4%B8%99": {
+  "address": "/#draw/japanese/%E7%94%B2%20-%3E%20%E4%B9%99%0A%E4%B9%99%20-%3E%20%E4%B8%99",
+  "view": "maker",
+  "text": "甲 -> 乙\n乙 -> 丙",
+  "style": "ukiyoe",
+  "boxes": 3,
+  "picture": "HG5GLWzyou"
+ },
+ "#draw/matcha@A4-wide/%E7%94%B2%20-%3E%20%E4%B9%99%0A%E4%B9%99%20-%3E%20%E4%B8%99": {
+  "address": "/#draw/matcha@A4-wide/%E7%94%B2%20-%3E%20%E4%B9%99%0A%E4%B9%99%20-%3E%20%E4%B8%99",
+  "view": "maker",
+  "text": "甲 -> 乙\n乙 -> 丙",
+  "style": "matcha",
+  "boxes": 3,
+  "picture": "sx6CSBHk6L"
+ },
+ "#draw/mondrian/---%0Atitle%3A%20%E9%80%80%E8%B2%A8%20%26%20%3C%E6%B5%81%E7%A8%8B%3E%0A---%0Aflowchart%20LR%0A%20%20a%5B%E9%A1%A7%E5%AE%A2%20%F0%9F%98%80%5D%20--%3E%20b%7B%E6%94%B6%E5%88%B0%E4%BA%86%EF%BC%9F%7D%0A%20%20b%20--%3E%7C%E6%98%AF%7C%20c%5B%E9%80%80%E6%AC%BE%5D": {
+  "address": "/#draw/mondrian/---%0Atitle%3A%20%E9%80%80%E8%B2%A8%20%26%20%3C%E6%B5%81%E7%A8%8B%3E%0A---%0Aflowchart%20LR%0A%20%20a%5B%E9%A1%A7%E5%AE%A2%20%F0%9F%98%80%5D%20--%3E%20b%7B%E6%94%B6%E5%88%B0%E4%BA%86%EF%BC%9F%7D%0A%20%20b%20--%3E%7C%E6%98%AF%7C%20c%5B%E9%80%80%E6%AC%BE%5D",
+  "view": "maker",
+  "text": "---\ntitle: 退貨 & <流程>\n---\nflowchart LR\n  a[顧客 😀] --> b{收到了？}\n  b -->|是| c[退款]",
+  "style": "mondrian",
+  "boxes": 3,
+  "picture": "osTHLOGvp4"
+ },
+ "#draw/no-such-style/%E7%94%B2%20-%3E%20%E4%B9%99%0A%E4%B9%99%20-%3E%20%E4%B8%99": {
+  "address": "/#draw/no-such-style/%E7%94%B2%20-%3E%20%E4%B9%99%0A%E4%B9%99%20-%3E%20%E4%B8%99",
+  "view": "maker",
+  "text": "甲 -> 乙\n乙 -> 丙",
+  "style": "blueprint",
+  "boxes": 3,
+  "picture": "fe1bMIBUnE"
+ },
+ "#draw/ukiyo-e/%E7%94%B2%20-%3E%20%E4%B9%99%0A%E4%B9%99%20-%3E%20%E4%B8%99": {
+  "address": "/#draw/ukiyo-e/%E7%94%B2%20-%3E%20%E4%B9%99%0A%E4%B9%99%20-%3E%20%E4%B8%99",
+  "view": "maker",
+  "text": "甲 -> 乙\n乙 -> 丙",
+  "style": "ukiyoe",
+  "boxes": 3,
+  "picture": "HG5GLWzyou"
+ },
+ "#r/WzEsIiIsMCxbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiLCJoZWF2eSJdXQ": {
+  "address": "/#r/WzEsIiIsMCxbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiLCJoZWF2eSJdXQ",
+  "view": "maker",
+  "text": null,
+  "style": null,
+  "boxes": 0,
+  "picture": "B7hjKRNcrf"
+ },
+ "#r/WzEsIiIsMSxbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiLCJoZWF2eSJdXQ": {
+  "address": "/#r/WzEsIiIsMSxbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiLCJoZWF2eSJdXQ",
+  "view": "maker",
+  "text": null,
+  "style": null,
+  "boxes": 0,
+  "picture": "SqYqKketbL"
+ },
+ "#r/WzEsIiIsMixbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiLCJoZWF2eSJdXQ": {
+  "address": "/#r/WzEsIiIsMixbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiLCJoZWF2eSJdXQ",
+  "view": "maker",
+  "text": null,
+  "style": null,
+  "boxes": 0,
+  "picture": "gE_oSiwmRt"
+ },
+ "#r/WzEsIiIsMyxbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiLCJoZWF2eSJdLCJBIC0-IEIiLCIiLCIiLCIiXQ": {
+  "address": "/#r/WzEsIiIsMyxbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiLCJoZWF2eSJdLCJBIC0-IEIiLCIiLCIiLCIiXQ",
+  "view": "maker",
+  "text": "A -> B",
+  "style": null,
+  "boxes": 2,
+  "picture": "i6DzSDAZfY"
+ },
+ "#r/WzEsIiIsMyxbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiLCJoZWF2eSJdLCJBIC0-IEIiLCJUaXRsZSIsIkIiLCJURCIsIjE2OjkiXQ": {
+  "address": "/#r/WzEsIiIsMyxbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiLCJoZWF2eSJdLCJBIC0-IEIiLCJUaXRsZSIsIkIiLCJURCIsIjE2OjkiXQ",
+  "view": "maker",
+  "text": "A -> B",
+  "style": null,
+  "boxes": 2,
+  "picture": "L0C0nbT821"
+ },
+ "#r/WzEsIiIsMyxbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiLCJoZWF2eSJdLCJBIC0-IEIiLCJUaXRsZSIsIkIiLCJURCIsIjE6MSJd": {
+  "address": "/#r/WzEsIiIsMyxbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiLCJoZWF2eSJdLCJBIC0-IEIiLCJUaXRsZSIsIkIiLCJURCIsIjE6MSJd",
+  "view": "maker",
+  "text": "A -> B",
+  "style": null,
+  "boxes": 2,
+  "picture": "1_P-CwLax6"
+ },
+ "#r/WzEsIiIsMyxbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiLCJoZWF2eSJdLCJBIC0-IEIiLCJUaXRsZSIsIkIiLCJURCIsIjk6MTYiXQ": {
+  "address": "/#r/WzEsIiIsMyxbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiLCJoZWF2eSJdLCJBIC0-IEIiLCJUaXRsZSIsIkIiLCJURCIsIjk6MTYiXQ",
+  "view": "maker",
+  "text": "A -> B",
+  "style": null,
+  "boxes": 2,
+  "picture": "fZHod3oJAI"
+ },
+ "#r/WzEsIiIsMyxbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiLCJoZWF2eSJdLCJBIC0-IEIiLCJUaXRsZSIsIkIiLCJURCIsImE0Il0": {
+  "address": "/#r/WzEsIiIsMyxbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiLCJoZWF2eSJdLCJBIC0-IEIiLCJUaXRsZSIsIkIiLCJURCIsImE0Il0",
+  "view": "maker",
+  "text": "A -> B",
+  "style": null,
+  "boxes": 2,
+  "picture": "k6wU2Bw7Fd"
+ },
+ "#r/WzEsIiIsMyxbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiLCJoZWF2eSJdLCJBIC0-IEIiLCJUaXRsZSIsIkIiLCJURCIsImE0LXdpZGUiXQ": {
+  "address": "/#r/WzEsIiIsMyxbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiLCJoZWF2eSJdLCJBIC0-IEIiLCJUaXRsZSIsIkIiLCJURCIsImE0LXdpZGUiXQ",
+  "view": "maker",
+  "text": "A -> B",
+  "style": null,
+  "boxes": 2,
+  "picture": "iTI51Ktlrd"
+ },
+ "#r/WzEsIuiIiueahCIsMyxbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiXSwiLS0tXG50aXRsZTog6YCA6LKoICYgPOa1geeoiz5cbi0tLVxuZmxvd2NoYXJ0IExSXG4gIGFb6aGn5a6iIPCfmIBdIC0tPiBie-aUtuWIsOS6hu-8n31cbiAgYiAtLT585pivfCBjW-mAgOasvl0iLCIiLG51bGwsIiJd": {
+  "address": "/#r/WzEsIuiIiueahCIsMyxbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiXSwiLS0tXG50aXRsZTog6YCA6LKoICYgPOa1geeoiz5cbi0tLVxuZmxvd2NoYXJ0IExSXG4gIGFb6aGn5a6iIPCfmIBdIC0tPiBie-aUtuWIsOS6hu-8n31cbiAgYiAtLT585pivfCBjW-mAgOasvl0iLCIiLG51bGwsIiJd",
+  "view": "maker",
+  "text": "---\ntitle: 退貨 & <流程>\n---\nflowchart LR\n  a[顧客 😀] --> b{收到了？}\n  b -->|是| c[退款]",
+  "style": null,
+  "boxes": 3,
+  "picture": "4W5vQYg9DF"
+ },
+ "#r/WzEsIuiIiueahCIsMyxbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiXV0": {
+  "address": "/#r/WzEsIuiIiueahCIsMyxbImRvdHMiLCIjZmZkOWU4IiwwLjMsIm5vbmUiLCIjZmZmZmZmIiwwLjE1LCJoYXJkIiwwLjQsIm5vbmUiLCIjZmZmZmZmIiwwLjMsIiMxMTExMTEiLCJub25lIiwiY29sb3ItYmxvY2siLCIjZmZmZmZmIiwiI2ZmZjNiOCIsIiNkMzIwM2YiLDYsIiNmZmQ0MDAiLCIjMTYxNjE2IiwiIzNiMmEzYyIsIiNkMzIwM2YiLCIjMGI3ZjgwIiwyLjEsInNhbnMiLCJNRU1QSElTIMK3IE1JTEFOIDE5ODEiLCJzaGFwZXMiXV0",
+  "view": "maker",
+  "text": "",
+  "style": null,
+  "boxes": 4,
+  "picture": "lOiCFLiJhZ"
+ },
+ "#r/WzEsIuiMtuiJsueOu-eSgyDDlyDmmpbmqaHmnKjlrrblhbciLDMsWyJwY29uZSIsIiNkYmQ5ZDQiLDAuMTMsIm5vbmUiLCIjZmZmOWU4IiwwLjI0LCJzb2Z0IiwwLjEzLCJicm9uemUiLCIjN2E1YjNlIiwwLjM0LCIjNjg0YTJlIiwibm9uZSIsInNoZWxmIiwiI2Y5ZjdmMiIsIiNmMWVlZTciLCIjZjZlY2RjIiwwLCIjOWM2ZDQyIiwiIzFlMWMxYSIsIiM0MjNlMzkiLCIjN2IzZDE2IiwiIzJjNGM0OCIsMS4xLCJzYW5zIiwiQ09OQ1JFVEUgwrcgQlJPTlpFIEdMQVNTICYgT0FLIEZVUk5JVFVSRSIsImJyb256ZSIsIm5vbmUiXSwiLS0tXG50aXRsZTog6YCA6LKoICYgPOa1geeoiz5cbi0tLVxuZmxvd2NoYXJ0IExSXG4gIGFb6aGn5a6iIPCfmIBdIC0tPiBie-aUtuWIsOS6hu-8n31cbiAgYiAtLT585pivfCBjW-mAgOasvl0iLCIiLG51bGwsIiJd": {
+  "address": "/#r/WzEsIuiMtuiJsueOu-eSgyDDlyDmmpbmqaHmnKjlrrblhbciLDMsWyJwY29uZSIsIiNkYmQ5ZDQiLDAuMTMsIm5vbmUiLCIjZmZmOWU4IiwwLjI0LCJzb2Z0IiwwLjEzLCJicm9uemUiLCIjN2E1YjNlIiwwLjM0LCIjNjg0YTJlIiwibm9uZSIsInNoZWxmIiwiI2Y5ZjdmMiIsIiNmMWVlZTciLCIjZjZlY2RjIiwwLCIjOWM2ZDQyIiwiIzFlMWMxYSIsIiM0MjNlMzkiLCIjN2IzZDE2IiwiIzJjNGM0OCIsMS4xLCJzYW5zIiwiQ09OQ1JFVEUgwrcgQlJPTlpFIEdMQVNTICYgT0FLIEZVUk5JVFVSRSIsImJyb256ZSIsIm5vbmUiXSwiLS0tXG50aXRsZTog6YCA6LKoICYgPOa1geeoiz5cbi0tLVxuZmxvd2NoYXJ0IExSXG4gIGFb6aGn5a6iIPCfmIBdIC0tPiBie-aUtuWIsOS6hu-8n31cbiAgYiAtLT585pivfCBjW-mAgOasvl0iLCIiLG51bGwsIiJd",
+  "view": "maker",
+  "text": "---\ntitle: 退貨 & <流程>\n---\nflowchart LR\n  a[顧客 😀] --> b{收到了？}\n  b -->|是| c[退款]",
+  "style": null,
+  "boxes": 3,
+  "picture": "wj7RU7Tppl"
+ },
+ "#r/WzEsIumVt-iZueeOu-eSgyDDlyDol53lu4rmjpvnlasiLDMsWyJwY29uZSIsIiNkYWQ5ZDQiLDAuMTMsIm5vbmUiLCIjZmZmOWU4IiwwLjI0LCJzb2Z0IiwwLjEzLCJmbHV0ZWQiLCIjZTRlY2ViIiwwLjU0LCIjMmQzMDMzIiwicmFpbCIsImdhbGxlcnkiLCIjZmFmOWY1IiwiI2YxZjBlYiIsIiNmYWY0ZWEiLDAsIiNjZmM5YmUiLCIjMWMxZDFmIiwiIzQwNDM0NyIsIiM4NTQyMWEiLCIjMjc0NzVlIiwxLjEsInNhbnMiLCJDT05DUkVURSDCtyBGTFVURUQgR0xBU1MgJiBHQUxMRVJZIEZSQU1FUyIsImZsdXRlZCIsIm5vbmUiXSwiLS0tXG50aXRsZTog6YCA6LKoICYgPOa1geeoiz5cbi0tLVxuZmxvd2NoYXJ0IExSXG4gIGFb6aGn5a6iIPCfmIBdIC0tPiBie-aUtuWIsOS6hu-8n31cbiAgYiAtLT585pivfCBjW-mAgOasvl0iLCIiLG51bGwsIiJd": {
+  "address": "/#r/WzEsIumVt-iZueeOu-eSgyDDlyDol53lu4rmjpvnlasiLDMsWyJwY29uZSIsIiNkYWQ5ZDQiLDAuMTMsIm5vbmUiLCIjZmZmOWU4IiwwLjI0LCJzb2Z0IiwwLjEzLCJmbHV0ZWQiLCIjZTRlY2ViIiwwLjU0LCIjMmQzMDMzIiwicmFpbCIsImdhbGxlcnkiLCIjZmFmOWY1IiwiI2YxZjBlYiIsIiNmYWY0ZWEiLDAsIiNjZmM5YmUiLCIjMWMxZDFmIiwiIzQwNDM0NyIsIiM4NTQyMWEiLCIjMjc0NzVlIiwxLjEsInNhbnMiLCJDT05DUkVURSDCtyBGTFVURUQgR0xBU1MgJiBHQUxMRVJZIEZSQU1FUyIsImZsdXRlZCIsIm5vbmUiXSwiLS0tXG50aXRsZTog6YCA6LKoICYgPOa1geeoiz5cbi0tLVxuZmxvd2NoYXJ0IExSXG4gIGFb6aGn5a6iIPCfmIBdIC0tPiBie-aUtuWIsOS6hu-8n31cbiAgYiAtLT585pivfCBjW-mAgOasvl0iLCIiLG51bGwsIiJd",
+  "view": "maker",
+  "text": "---\ntitle: 退貨 & <流程>\n---\nflowchart LR\n  a[顧客 😀] --> b{收到了？}\n  b -->|是| c[退款]",
+  "style": null,
+  "boxes": 3,
+  "picture": "30htNvJLSG"
+ },
+ "#r/garbage": {
+  "address": "/#composer",
+  "view": "maker",
+  "text": "",
+  "style": "blueprint",
+  "boxes": 4,
+  "picture": "82EMeDE2n2"
+ },
+ "#style/blueprint": {
+  "address": "/#style/blueprint",
+  "style": "工程藍圖（淺）",
+  "diagram": "everyday"
+ },
+ "#style/blueprint/sequence": {
+  "address": "/#style/blueprint/sequence",
+  "style": "工程藍圖（淺）",
+  "diagram": "sequence"
+ },
+ "#style/motion/flowchart": {
+  "address": "/#style/motion/flowchart",
+  "style": "動態流動演示（Motion）",
+  "diagram": "flowchart"
+ },
+ "#style/no-such-style": {
+  "address": "/",
+  "view": "gallery"
+ },
+ "#template/leave-request": {
+  "address": "/#template/leave-request",
+  "view": "maker",
+  "text": "請假流程：\n填寫請假單 -> 主管同意？\n主管同意？ -> 超過 3 天？：同意\n主管同意？ -> 退回修改：不同意\n退回修改 -> 填寫請假單\n超過 3 天？ -> 經理簽核：是\n超過 3 天？ -> 人資登記：否\n經理簽核 -> 人資登記",
+  "style": "blueprint",
+  "boxes": 6,
+  "picture": "ItLG7qaEjp"
+ },
+ "#template/no-such-template": {
+  "address": "/#template/no-such-template",
+  "view": "gallery"
+ },
+ "#template/returns/matcha": {
+  "address": "/#template/returns",
+  "view": "maker",
+  "text": "退貨退款流程：\n客人提出退貨 -> 購買 7 天內？\n購買 7 天內？ -> 檢查商品：是\n購買 7 天內？ -> 說明無法退貨：否\n檢查商品 -> 商品完整？\n商品完整？ -> 全額退款：是\n商品完整？ -> 扣除整新費後退款：否",
+  "style": "matcha",
+  "boxes": 7,
+  "picture": "g1XNa4Bj_8"
+ },
+ "en/": {
+  "address": "/en/",
+  "view": "gallery"
+ },
+ "en/#draw/swiss/A%20-%3E%20B%0AB%20-%3E%20C": {
+  "address": "/en/#draw/swiss/A%20-%3E%20B%0AB%20-%3E%20C",
+  "view": "maker",
+  "text": "A -> B\nB -> C",
+  "style": "swiss",
+  "boxes": 3,
+  "picture": "ggI4pPxLjF"
+ },
+ "en/#style/swiss": {
+  "address": "/en/#style/swiss",
+  "style": "Swiss International · Transit System",
+  "diagram": "everyday"
+ },
+ "en/#template/returns/matcha": {
+  "address": "/en/#template/returns",
+  "view": "maker",
+  "text": "Returns and refunds:\nCustomer asks to return -> Within 30 days?\nWithin 30 days? -> Check the item: yes\nWithin 30 days? -> Explain the policy: no\nCheck the item -> In good condition?\nIn good condition? -> Full refund: yes\nIn good condition? -> Partial refund: no",
+  "style": "matcha",
+  "boxes": 7,
+  "picture": "hl3qebLmH2"
+ }
+}
