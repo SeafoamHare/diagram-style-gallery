@@ -11,13 +11,14 @@ Before you start, read [`CONTRIBUTING.md`](CONTRIBUTING.md#where-things-go) from
 | 0 ✓ | Record what the old site does | the old code passes `tests/contract` |
 | 1 ✓ | Scaffold | the empty site builds in CI |
 | 2 ✓ | Move the data to `content/`, with a converter that can be run again | the old site can be built from it, unchanged |
-| 3 | Move the logic to `core/`, unchanged first, then split the large files | `drawings.json` and `links.json` match |
+| 3 ✓ | Move the logic to `core/`, unchanged first, then split the large files | `drawings.json` and `links.json` match |
 | 4 | The command and the GitHub Action | `commands.json` matches |
 | 5 | Style, template and guide pages, `llms.txt`, sitemap, `SKILL.md` | all of `addresses.json` matches |
 | 6 | The gallery, then "Make my diagram" | `opened.json`, `saved-data.json` and the old browser tests pass |
 | 7 | Switch over | old links open on the live site |
 | 8 | Remove what is left of the old site | |
 
+- `tests/contract/core.test.js` compares what `core/` draws. `extra.json` was recorded from the old code in stage 3, for results that no picture shows. If `main` changes how something is drawn or read, bring the change over by hand.
 - `tests/contract/pages.test.js` compares the pages that exist so far. The recorders for the other files are in `tests/contract/` on `chore/rebuild-contract`; bring each over in its stage.
 - Until stage 7, styles and texts are still changed on `main`. To bring them over, run `node scripts/old-site/import.js <folder with main>`, which rewrites `content/` except for its README. Do not edit `content/` by hand before then.
 - `node scripts/old-site/restore.js <copy of the old site>` puts `content/` back into the old files. CI does this with `chore/rebuild-contract` and builds the old site from it, which shows that nothing was lost. When `main` has new styles, merge it into `chore/rebuild-contract` and record again. `scripts/old-site/` goes away in stage 8.

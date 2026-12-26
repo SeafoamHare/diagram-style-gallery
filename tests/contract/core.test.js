@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { isDeepStrictEqual } from "node:util";
 import { drawings } from "./drawings.js";
+import { extra } from "./extra.js";
 import { readLink } from "./subject.js";
 
 const recorded = (part) => JSON.parse(readFileSync(new URL(`${part}.json`, import.meta.url), "utf8"));
@@ -19,6 +20,12 @@ test("every style draws every template exactly as the old site did", (t) => {
   const count = Object.values(before).reduce((n, group) => n + Object.keys(group).length, 0);
   same(Object.keys(before).flatMap((group) => different(before[group], now[group] ?? {}).map((line) => `${group} › ${line}`)), count, "Old pictures and new ones have to match until the switch.");
   t.diagnostic(`${count} drawings and texts match`);
+});
+
+test("what no recorded picture shows is the same as well", () => {
+  const before = recorded("extra");
+  const now = plain(extra());
+  same(Object.keys(before).flatMap((part) => different(before[part], now[part] ?? []).map((line) => `${part} › ${line}`)), "the extra results", "They were recorded while the old code still gave the same results.");
 });
 
 test("links that were shared before are still read the same", (t) => {
