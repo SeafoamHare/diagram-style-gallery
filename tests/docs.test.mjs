@@ -46,3 +46,22 @@ test("the plugin file points at the skill", () => {
   for (const plugin of plugins) for (const skill of plugin.skills) assert.ok(existsSync(join(ROOT, skill, "SKILL.md")), skill);
   assert.ok(read("README.md").includes(`/plugin install ${plugins[0].name} --marketplace SeafoamHare/diagram-style-gallery`));
 });
+
+test("links between the documents lead somewhere", () => {
+  const documents = [...READMES, "CONTRIBUTING.md", "CONTRIBUTING.zh-TW.md", "CLAUDE.md", "docs/user-research.md", "docs/user-research.zh-TW.md", ".github/pull_request_template.md"];
+  const prose = (path) => read(path).replace(/```[^]*?```/g, "");
+  const anchors = (path) => [...prose(path).matchAll(/^#+ (.+)$/gm)].map(([, title]) => title.toLowerCase().replace(/[^\p{L}\p{N}_\- ]/gu, "").replaceAll(" ", "-"));
+  let count = 0;
+  for (const file of documents) {
+    for (const [, link] of prose(file).matchAll(/\]\(([^)\s]+)\)/g)) {
+      const local = link.replace("https://github.com/SeafoamHare/diagram-style-gallery/blob/main/", "/");
+      if (/^[a-z]+:/.test(local)) continue;
+      const [path, anchor] = local.split("#");
+      const target = !path ? file : path.startsWith("/") ? path.slice(1) : join(dirname(file), path);
+      assert.ok(existsSync(join(ROOT, target)), `${file}: ${link}`);
+      if (anchor) assert.ok(anchors(target).includes(decodeURIComponent(anchor)), `${file}: ${link}`);
+      count++;
+    }
+  }
+  assert.ok(count > 20);
+});

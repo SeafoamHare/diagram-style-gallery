@@ -26,6 +26,15 @@ Tell the maintainer about other problems you come across. Do not fix them in the
 - Keep `Co-Authored-By` on commits that an AI helped with.
 - GitHub lets a PR into `main` only when `check` and `browser` pass, the branch is up to date and every conversation is resolved. Urgent fixes are no exception. Only when the checks themselves are broken may the maintainer turn the rules off, and back on once they are fixed.
 
+## When a merge breaks something
+
+Everyone uses `main`, so undo the change first and look for the cause later.
+
+1. The maintainer presses "Revert" on the merged PR, and GitHub opens a new PR that undoes it. If GitHub cannot, because later changes overlap, run `git revert <commit>` on a new `fix/` branch instead.
+2. Say in the title what works again. The PR needs the same checks as any other.
+3. Once it is merged, open the site to see that it is back. All of this takes about three minutes.
+4. Fix the cause in another PR, with a test that would have caught it.
+
 ## Languages
 
 - English: branch names, PR titles, commits and this file.
