@@ -11,7 +11,7 @@ export const address = (lang: Lang, path: string) => `${SITE}${inHome(lang, path
 export const local = (path: string) => `${new URL(SITE).pathname}${path}`;
 export const localIn = (lang: Lang, path: string) => local(inHome(lang, path));
 
-export const HOMES = LANGS.map((lang) => ({ home: inHome(lang, "").replace("/", "") || undefined, lang }));
+export const ROUTES = LANGS.map((lang) => ({ prefix: inHome(lang, "").replace("/", "") || undefined, lang }));
 
 export const stylePath = (id: string) => `styles/${id}.html`;
 export const templatePath = (id: string) => `templates/${id}.html`;

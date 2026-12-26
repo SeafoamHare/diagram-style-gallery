@@ -2,14 +2,14 @@
 import type { InferGetStaticPropsType } from "astro";
 import { REPO, SITE } from "../../../../../core/project.js";
 import { mermaidTheme } from "../../../../../core/style/prompt.js";
-import { HOMES, OTHER, guidePath, local, localIn, stylePath, thumbPath } from "../../../addresses";
+import { OTHER, ROUTES, guidePath, local, localIn, stylePath, thumbPath } from "../../../addresses";
 import Marked from "../../../components/Marked.astro";
 import Picture from "../../../components/Picture.astro";
 import { drawableStyles, guideWorkflow, guides, interleave, templates, textOf } from "../../../gallery";
 import Article from "../../../layouts/Article.astro";
 import { LANGUAGE_NAME, NAME, TEXTS, fill } from "../../../texts";
 
-export const getStaticPaths = () => HOMES.flatMap(({ home, lang }) => guides.map((guide) => ({ params: { home, id: guide.id }, props: { lang, guide } })));
+export const getStaticPaths = () => ROUTES.flatMap(({ prefix, lang }) => guides.map((guide) => ({ params: { lang: prefix, id: guide.id }, props: { lang, guide } })));
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { lang, guide } = Astro.props;

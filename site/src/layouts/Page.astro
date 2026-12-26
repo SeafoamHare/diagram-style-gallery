@@ -48,7 +48,7 @@ const url = address(lang, path);
   <body class={bodyClass} style={bodyStyle}>
     <slot />
     <script>
-      import { countVisits } from "../client/visits";
+      import { countVisits } from "../scripts/visits";
       countVisits();
     </script>
   </body>

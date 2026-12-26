@@ -1,18 +1,18 @@
 ---
 import type { InferGetStaticPropsType } from "astro";
 import { REPO } from "../../../../../core/project.js";
-import { HOMES, OTHER, local, localIn, stylePath, templatePath, thumbPath } from "../../../addresses";
+import { OTHER, ROUTES, local, localIn, stylePath, templatePath, thumbPath } from "../../../addresses";
 import Marked from "../../../components/Marked.astro";
 import Picture from "../../../components/Picture.astro";
 import { drawableStyle, templates, textOf } from "../../../gallery";
 import Article from "../../../layouts/Article.astro";
 import { LANGUAGE_NAME, NAME, TEXTS, fill } from "../../../texts";
 
-export const getStaticPaths = () => HOMES.flatMap(({ home, lang }) => templates.map((template, i) => {
+export const getStaticPaths = () => ROUTES.flatMap(({ prefix, lang }) => templates.map((template, i) => {
   const following = [...templates.slice(i + 1), ...templates.slice(0, i)];
   const isRelated = (x: typeof template) => x.group === template.group;
   const others = [...following.filter(isRelated), ...following.filter((x) => !isRelated(x))].slice(0, 4);
-  return { params: { home, id: template.id }, props: { lang, template, others } };
+  return { params: { lang: prefix, id: template.id }, props: { lang, template, others } };
 }));
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
