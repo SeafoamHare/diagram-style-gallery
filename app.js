@@ -75,6 +75,7 @@
     other.textContent = isEn() ? "中文" : window.I18N.unsure && !isNarrow() ? "View in English" : "English";
     other.lang = other.hreflang = isEn() ? "zh-Hant" : "en";
     other.classList.toggle("btn-accent", window.I18N.unsure);
+    byId("submitGuide").href = Parts.submitGuide();
   }
 
   /* ---- Toast, Clipboard, Sharing ---- */
