@@ -13,6 +13,7 @@ function applyFocus(graph, focus) {
 /**
  * @param {string} source
  * @param {import("./types.d.ts").PlanOptions} [options]
+ * @returns {import("./types.d.ts").Planned}
  */
 export function planOf(source, { focus, dir, prefer, page = 640, paper } = {}) {
   const res = parse(source);

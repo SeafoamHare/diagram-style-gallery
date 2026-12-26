@@ -11,6 +11,7 @@ export interface Recipe {
 }
 
 export interface PlanOptions { focus?: string; dir?: string; prefer?: string; page?: number; paper?: string }
+export interface Planned { ok: boolean; graph?: any; plan?: any; error?: { line: number; code: string; detail?: string } }
 export interface Picture { plan: any; title?: string; ratio?: number }
 export type ExampleKind = "architecture" | "flowchart" | "sequence";
 export type Words = Record<string, string>;
