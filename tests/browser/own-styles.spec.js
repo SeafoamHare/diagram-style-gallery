@@ -28,7 +28,7 @@ test("own styles are saved, renamed and deleted", async ({ page }) => {
   await expect(page.locator("#btnFavOnly")).toBeVisible();
   await page.locator("[data-del-custom]").first().click();
   await expect(own(page)).toHaveCount(1);
-  await expect(page.locator("#btnFavOnly")).toBeHidden(); // its star went with it
+  await expect(page.locator("#btnFavOnly")).toBeHidden();
 });
 
 test("the menu works by keyboard and gives the focus back", async ({ page }) => {
@@ -52,10 +52,10 @@ test("only a changed style with a name can be submitted", async ({ page }) => {
   await fromMenu(page, "#btnCompSubmit");
   await expect(dialog(page)).toBeVisible();
   await page.focus("#submitName");
-  await page.keyboard.press("Enter"); // sends the form, which asks for the name first
+  await page.keyboard.press("Enter");
   await expect(page.locator("#submitError")).toHaveText("請先取個名字");
   await page.fill("#submitName", "測試");
-  await page.keyboard.press("Enter"); // the card needs its one sentence, too
+  await page.keyboard.press("Enter");
   await expect(page.locator("#submitError")).toContainText("靈感來源");
   await expect(page.locator("#submitInspiration")).toBeFocused();
   const link = await copiedBy(page, () => page.click("#btnSubmitLink"));
@@ -72,8 +72,8 @@ test("only a changed style with a name can be submitted", async ({ page }) => {
   expect(url.pathname).toMatch(/\/issues\/new$/);
   expect(url.searchParams.get("template")).toBe("submit-style.yml");
   expect(url.searchParams.get("inspiration")).toBe("外婆家的紫色窗簾");
-  expect(JSON.parse(url.searchParams.get("recipe")).recipe.eyebrowTag).toBe("測試"); // no longer the name of the style it came from
-  await page.goto(`/${new URL(url.searchParams.get("preview")).hash}`); // what the reviewer sees
+  expect(JSON.parse(url.searchParams.get("recipe")).recipe.eyebrowTag).toBe("測試");
+  await page.goto(`/${new URL(url.searchParams.get("preview")).hash}`);
   await expect(picture(page)).toContainText("包裝出貨");
   expect(JSON.parse(url.searchParams.get("recipe"))).toMatchObject({ name: "測試", recipe: { accentColor: expect.any(String) } });
 });
@@ -83,7 +83,7 @@ test("a template does not cover up the visitor's own diagram", async ({ page }) 
   await source(page).fill("一 -> 二");
   await page.selectOption("#mineSample", "order-system");
   await expect(source(page)).toHaveValue(/PostgreSQL/);
-  await expect(page).toHaveURL(/#template\/order-system$/); // reloading or copying the address shows the same
+  await expect(page).toHaveURL(/#template\/order-system$/);
   await page.click('[data-pick="mondrian"]');
   await page.reload();
   await expect(source(page)).toHaveValue(/PostgreSQL/);
@@ -107,6 +107,6 @@ test("an accepted style is shown with its maker, its own words and its own page"
   await expect(card.locator("svg")).toContainText("包裝出貨");
   await card.locator(".stage-link").click();
   expect(await copiedBy(page, () => page.click("#btnInspShare"))).toBe(`${baseURL}styles/night-market.html`);
-  await page.goto("/#composer/mine/night-market"); // the button on that page
+  await page.goto("/#composer/mine/night-market");
   await expect(styleInUse(page)).toHaveAttribute("data-pick", "night-market");
 });

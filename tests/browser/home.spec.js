@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { boxes, copiedBy, expect, open, picture, source, styleInUse, test } from "./helpers.js";
 
-// A few at a time: the test server drops connections when hundreds arrive at once.
 async function inTurn(items, visit) {
   const queue = [...items];
   await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await visit(queue.shift()); }));
@@ -31,7 +30,7 @@ test("a template can be changed at once and never costs the visitor their own te
   await expect(page).toHaveURL(/#template\/returns$/);
   await expect(source(page)).toHaveValue(/客人提出退貨/);
   await expect(boxes(page)).toHaveCount(7);
-  await page.selectOption("#mineSample", "login"); // the list in the drawing view, a sequence diagram
+  await page.selectOption("#mineSample", "login");
   await expect(picture(page)).toContainText("會員登入");
   await page.click("#btnMineRestore");
   await expect(source(page)).toHaveValue("我的第一步\n我的第二步");
@@ -43,7 +42,7 @@ test("the English home page is English before any script runs, and all of it wor
   expect(html).toContain('hreflang="zh-Hant"');
   expect(html.replace(/<a[^>]*id="btnLang".*?<\/a>/, "").match(/[\u4e00-\u9fff]+/g)).toBeNull();
 
-  await page.goto("/en/"); // a Chinese browser that followed an English link still gets English
+  await page.goto("/en/");
   await expect(page.locator("h1")).toHaveText(/polished flowchart/);
   await expect(page.locator("#heroPic img")).toHaveJSProperty("naturalWidth", 960);
   await page.goto("/en/#style/braun/flowchart");
@@ -71,7 +70,7 @@ test("the home page can be read before any script has run", async ({ browser, ba
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
   await page.goto("/");
-  await expect(page.locator(".card")).toHaveCount(46); // every style and the invitation
+  await expect(page.locator(".card")).toHaveCount(46);
   await expect(page.locator("#heroText")).toContainText("客戶下單");
   await page.click("#heroSamples a");
   await expect(page.locator("h1")).toHaveText("請假流程圖");

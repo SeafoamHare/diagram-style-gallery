@@ -1,4 +1,3 @@
-/* The buttons on the static pages: copy, share, and draw what was pasted. Without scripts the pages still read well. */
 (function () {
   "use strict";
   const en = document.documentElement.lang === "en";

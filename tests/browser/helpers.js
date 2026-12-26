@@ -4,10 +4,8 @@ import { test as base, expect } from "playwright/test";
 export { expect };
 
 async function prepare(context, problems) {
-  // The page must look after itself: script errors, missing files and injected scripts fail the test.
   context.on("weberror", (e) => problems.push(e.error().message));
   context.on("console", (m) => { if (m.type() === "error") problems.push(m.text()); });
-  // Tests stay on this machine: nothing reaches GitHub, and Google Fonts are answered with an empty sheet.
   await context.route((url) => /^https?:$/.test(url.protocol) && url.hostname !== "127.0.0.1", (route) => route.abort());
   await context.route("https://fonts.googleapis.com/**", (route) => route.fulfill({
     contentType: "text/css", headers: { "access-control-allow-origin": "*" }, body: "",
@@ -29,7 +27,6 @@ export const test = base.extend({
     await prepare(context, problems);
     await use(context);
   },
-  // Opens the site as someone else, with nothing stored.
   visitor: async ({ browser, problems }, use) => {
     const contexts = [];
     await use(async (options) => {
@@ -42,9 +39,7 @@ export const test = base.extend({
   },
 });
 
-/* ---- What a visitor sees ---- */
 export const picture = (page) => page.locator("#composerStage .comp-svg-box svg");
-// The sample shown before there is any text has four boxes too: wait for a word of your own diagram instead.
 export const boxes = (page) => page.locator("#composerStage [data-node]");
 export const source = (page) => page.locator("#mineSource");
 export const styleInUse = (page) => page.locator("#stylePicker .pick.active");
@@ -55,8 +50,6 @@ export const runsDown = (page) => boxes(page).evaluateAll((all) => {
 });
 export const stored = (page, key) => page.evaluate((k) => localStorage.getItem(k) || "", key);
 
-/* ---- What a visitor does ---- */
-// A fresh load, even when only the part after # differs.
 export async function open(page, url) {
   await page.goto("about:blank");
   await page.goto(url);

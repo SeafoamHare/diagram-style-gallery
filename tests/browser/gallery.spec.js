@@ -30,12 +30,12 @@ test("search, filters and the sample diagram", async ({ page }) => {
   await expect(page.locator(".empty-state")).toBeVisible();
   await page.click("#btnResetFilters");
   await expect(cards(page)).toHaveCount(45);
-  await page.fill("#searchInput", "oscilloscope"); // English words also find styles on the Chinese page
+  await page.fill("#searchInput", "oscilloscope");
   await expect(cards(page)).toHaveCount(1);
   await page.fill("#searchInput", "");
 
   for (const [word, id] of [["可愛", "sketchy"], ["商務", "blueprint"], ["japanese", "ukiyoe"], ["neon", "synthwave"], ["粉紅", "memphis"], ["台灣", "homework-grid"], ["70s", "seventies"], ["報告", "default"]]) {
-    await page.fill("#searchInput", word); // the words people come with, not the names of the styles
+    await page.fill("#searchInput", word);
     await expect(page.locator(`[data-use="${id}"]`)).toBeVisible();
   }
   await page.fill("#searchInput", "");

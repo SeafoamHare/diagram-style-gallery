@@ -11,7 +11,6 @@ const dir = mkdtempSync(join(tmpdir(), "dsg-"));
 after(() => rmSync(dir, { recursive: true }));
 
 let count = 0;
-// Each test works in a folder of its own.
 function project(files) {
   const cwd = join(dir, String(count++));
   mkdirSync(cwd);
@@ -144,7 +143,6 @@ test("--write puts pictures into a document and keeps their names when blocks mo
   assert.ok(written.includes(order) && written.includes(login.replace(/^/gm, "   ")), "the source is still there");
   assert.match(written, /\nThe end\.\n$/);
 
-  // Nothing to do the second time, and a changed source is noticed.
   assert.equal(p.run(["README.md", "--write", "--out", "docs", "--check"]).code, 0);
   assert.equal(p.read("README.md"), written);
   p.put("README.md", `${login}\n\n${written.replace("B[Ship]", "B[Send]")}`);

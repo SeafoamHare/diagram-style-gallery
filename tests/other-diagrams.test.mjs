@@ -13,7 +13,6 @@ const fail = (src) => { const r = parse(src); assert.equal(r.ok, false, src); re
 const sequence = (body) => ok(`sequenceDiagram\n${body}`);
 const names = (g) => g.nodes.map((n) => n.lines.join("/"));
 
-/* ---- Sequence diagrams ---- */
 test("participants, in the order Mermaid gives them", () => {
   const g = sequence(`participant B as 店家<br/>shop
     actor 顧客
@@ -105,7 +104,6 @@ test("random sequence diagrams have no overlaps and nothing leaves the page", ()
   }
 });
 
-/* ---- State diagrams ---- */
 test("states, their descriptions, starts and ends", () => {
   const g = ok(`stateDiagram-v2
     [*] --> Still

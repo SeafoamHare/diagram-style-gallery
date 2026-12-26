@@ -1,4 +1,3 @@
-// The guides, the READMEs and the plugin file say the same as the code does.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";

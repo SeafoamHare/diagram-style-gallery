@@ -2,7 +2,6 @@ import { copiedBy, expect, fromMenu, picture, styleInUse, test } from "./helpers
 
 test.use({ locale: "en-US" });
 
-// Everything visible or read out that is still Chinese, except where Chinese belongs.
 const chineseLeft = (page) => page.evaluate(() => {
   const chinese = /[\u4e00-\u9fff]/;
   const found = new Set();
@@ -22,7 +21,7 @@ const allEnglish = (page) => expect.poll(() => chineseLeft(page)).toEqual([]);
 
 test("the gallery and a style", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("h1")).toHaveText("幾行字，變成好看的流程圖"); // the address says Chinese; search engines rely on it
+  await expect(page.locator("h1")).toHaveText("幾行字，變成好看的流程圖");
   await page.locator("#btnLang", { hasText: "View in English" }).click();
   await expect(page.locator(".card").first()).toBeVisible();
   await allEnglish(page);

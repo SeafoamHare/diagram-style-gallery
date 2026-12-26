@@ -22,7 +22,6 @@ const encode = (data) => Buffer.from(JSON.stringify(data)).toString("base64url")
 
 test("every recipe field has a slot in the link, and old links keep working", () => {
   assert.deepEqual([...S.LINK_KEYS].sort(), [...E.RECIPE_KEYS].sort());
-  // Links store values by position. Add new fields at the end; never reorder.
   assert.deepEqual(S.LINK_KEYS.slice(0, 27), [
     "wallTexture", "wallColor", "wallIntensity", "lightMode", "lightColor", "lightOpacity", "shadowMode", "shadowStrength",
     "glassType", "glassColor", "glassOpacity", "glassBorderColor", "glassHardware", "nodeStyle", "nodeSurface", "nodeSecondary",
@@ -86,7 +85,7 @@ test("title, bar and frame are part of the picture itself", () => {
       assert.ok(size(svg)[1] > size(plain)[1], `${headerBar} ${frame}: the picture grows with its title`);
     }
   }
-  const { frame, ...older } = RECIPE; // saved before frames existed
+  const { frame, ...older } = RECIPE;
   assert.equal(E.renderDiagramSVG("mine", older, "t", { plan: globalThis.FlowLayout.layout(graph), title: "" }), draw({ frame: "none" }, ""));
   assert.ok(frame);
 });

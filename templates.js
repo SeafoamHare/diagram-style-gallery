@@ -1,8 +1,3 @@
-/* ==========================================================================
-   Diagram Style Gallery — from a recipe to SVG, HTML and prompts
-   Draws the three sample diagrams and the visitor's own from the five layers of a
-   recipe (wall, light, glass, nodes, colours). No DOM in here.
-   ========================================================================== */
 (function () {
   "use strict";
 
@@ -15,15 +10,13 @@
     "&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;600;700" +
     "&family=Noto+Serif+TC:wght@400;600&display=swap";
 
-  /* ---- HTML Escaping (text nodes and quoted attributes) ---- */
   function escapeHtml(value) {
     return String(value)
-      .replace(/[\0-\x08\x0b\x0c\x0e-\x1f]/g, "") // not allowed in SVG files
+      .replace(/[\0-\x08\x0b\x0c\x0e-\x1f]/g, "")
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
-  /* ---- Color & WCAG Math ---- */
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
   function hexToRgb(hex) {
@@ -79,11 +72,8 @@
     return target;
   }
 
-  // Text drawn in a line colour. Lines and boxes keep the exact colour; only the letters darken when needed.
-  // The margin above 4.5 covers light beams and wood grain, which the flat `bg` does not show.
   const legible = (color, bg) => adjustForContrast(color, bg, 5.6);
 
-  // Fully saturated faces: the role's own colour with reversed text. Null means a normal material face.
   const SOLID_FACES = {
     "solid-hero": { hero: "accentColor", input: "inkColor" },
     "color-block": { hero: "accentColor", input: "linkColor", sandbox: "trimColor" },
@@ -135,11 +125,9 @@
       r.inkColor = adjustForContrast(r.inkColor, r.nodeSurface, 9.0);
       r.mutedColor = adjustForContrast(r.mutedColor, r.nodeSurface, 5.2);
     }
-    // Also ensure muted/accent/link pass against wallColor & blended glass
     const glassBlend = r.glassType === "none" ? r.wallColor : blendHex(r.wallColor, r.glassColor, r.glassOpacity * 0.85);
     r.mutedColor = adjustForContrast(r.mutedColor, r.wallColor, 4.7);
     r.mutedColor = adjustForContrast(r.mutedColor, glassBlend, 4.7);
-    // A bright face that suits neither white nor black letters gives way a little, keeping its hue.
     for (const field of Object.values(SOLID_FACES[r.nodeStyle] || {})) {
       const { sub } = onSolid(r[field]);
       if (contrastRatio(sub, r[field]) < 4.5) r[field] = adjustForContrast(r[field], sub, 4.7);
@@ -152,7 +140,6 @@
     return r;
   }
 
-  /* ---- Helper: Build SVG <defs> from 5-layer recipe ---- */
   function buildDefs(r, idPrefix) {
     const darkWall = isDarkHex(r.wallColor);
     const ti = clamp(Number(r.wallIntensity) || 0.12, 0.02, 0.35);
@@ -169,7 +156,6 @@
     const p = idPrefix;
     const defs = [];
 
-    // Arrow markers
     defs.push(`
           <marker id="${p}-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
             <polygon points="0 0, 8 3, 0 6" fill="${r.mutedColor}"/>
@@ -184,7 +170,6 @@
             <polyline points="0 0, 8 3, 0 6" fill="none" stroke="${r.mutedColor}" stroke-width="1.2"/>
           </marker>`);
 
-    // 1) Wall Textures
     if (r.wallTexture === "pcone") {
       const pts = [[24, 28], [96, 28], [168, 28], [24, 92], [96, 92], [168, 92]];
       const holes = pts.map(([cx, cy]) =>
@@ -247,7 +232,6 @@
           </pattern>`);
     }
 
-    // 2) Light Gradients
     if (r.lightMode !== "none") {
       defs.push(`
           <linearGradient id="${p}-beam-1" x1="0%" y1="0%" x2="82%" y2="100%">
@@ -262,7 +246,6 @@
           </linearGradient>`);
     }
 
-    // 3) Shadow / Sketchy / Riso Filters
     if (r.shadowMode === "soft") {
       defs.push(`
           <filter id="${p}-node-fx" x="-8%" y="-8%" width="120%" height="130%">
@@ -290,7 +273,6 @@
           </pattern>`);
     }
 
-    // 4) Glass Patterns & Gradients
     if (r.glassType === "fluted") {
       defs.push(`
           <pattern id="${p}-glass-fill" width="7" height="40" patternUnits="userSpaceOnUse">
@@ -332,7 +314,6 @@
           </pattern>`);
     }
 
-    // 5) Woodgrain pattern for Hinoki wood-core mode
     if (r.nodeStyle === "wood-core") {
       defs.push(`
           <pattern id="${p}-wood-grain" width="24" height="60" patternUnits="userSpaceOnUse">
@@ -351,7 +332,6 @@
         ${r.wallTexture !== "none" ? `<rect width="100%" height="100%" fill="url(#${p}-wall-tex)" data-layer="wall" style="cursor:pointer"/>` : ""}`;
   }
 
-  /* ---- Helper: Render Glass Partition Pane ---- */
   function renderGlassPane(r, p, x, y, w, h) {
     const rx = r.nodeRadius > 0 ? Math.min(r.nodeRadius, 4) : 0;
     const darkWall = isDarkHex(r.wallColor);
@@ -390,7 +370,6 @@
     return parts.join("\n        ");
   }
 
-  /* ---- Helper: Centered multi-line title + subtitle (user text, so always escaped) ---- */
   function renderTextBlock({ x, y, w, h, titleLines, subLines }, titleFill, subFill, bodyFont) {
     const { FONT, LINE } = window.FlowLayout;
     const cx = x + w / 2;
@@ -407,8 +386,6 @@
     return out.join("");
   }
 
-  /* ---- Helper: lines drawn by hand ----
-     Every stroke is drawn twice, slightly bent and slightly off, always the same way for the same place. */
   function handLine(points, closed, seed) {
     let n = Math.abs(Math.round(seed)) % 2147483646 + 1;
     const off = (size) => { n = (n * 48271) % 2147483647; return +(((n / 2147483647) * 2 - 1) * size).toFixed(2); };
@@ -430,7 +407,6 @@
     return strokes.join("");
   }
 
-  // The outline of a box by hand: straight strokes for corners, one loop around twice for round shapes.
   function handOutline({ x, y, w, h, shape }, rx, ry, hx) {
     const seed = x * 7 + y * 13;
     if (shape === "hex") return handLine([[x + hx, y], [x + w - hx, y], [x + w, y + h / 2], [x + w - hx, y + h], [x + hx, y + h], [x, y + h / 2]], true, seed);
@@ -449,12 +425,9 @@
     return loop(0.5) + loop(-0.9);
   }
 
-  // Lets the page tell which of the visitor's own boxes was clicked. Exports drop it.
   const nodeRef = (n) => (n && n.id !== undefined ? ` data-node="${escapeHtml(n.id)}"` : "");
 
-  /* ---- Helper: Render Furniture / Gallery Node Box ---- */
   function renderNodeBox(r, p, opts) {
-    // opts: { x, y, w, h, kind: 'primary'|'hero'|'input'|'ext'|'opt'|'sandbox'|'store', shape?, rxOverride?, tag?, title, sub? }
     const { x, y, w, h, kind, tag, title, sub } = opts;
     const rx = opts.rxOverride !== undefined ? opts.rxOverride : r.nodeRadius;
     const inkRgb = hexToRgbStr(r.inkColor);
@@ -468,7 +441,6 @@
     const solid = solidFace(r, kind);
     const isDashed = kind === "opt" || kind === "sandbox";
 
-    // Compute material face fill
     let fill = r.nodeSurface;
     let stroke = r.inkColor;
     let dash = "";
@@ -501,7 +473,6 @@
     if (solid || r.nodeStyle === "color-block") stroke = r.inkColor;
     if (r.nodeStyle === "color-block") strokeW = Math.max(sw, r.strokeWeight);
 
-    // Text colors
     const rev = solid && onSolid(solid);
     const accented = kind === "hero" || kind === "sandbox";
     const titleFill = rev ? rev.title : r.inkColor;
@@ -509,7 +480,6 @@
     const tagFill = rev ? rev.tag : accented ? legible(r.accentColor, /^#/.test(fill) ? fill : r.nodeHeroFill) : r.mutedColor;
     const tagStroke = rev ? rev.line : accented ? `rgba(${accRgb},0.50)` : `rgba(${inkRgb},0.28)`;
 
-    // Decorative trim depending on nodeStyle
     let trim = "";
     const isPill = rx >= 16;
     const { CYL_RY: ry, HEX_INSET: hx } = window.FlowLayout || {};
@@ -559,7 +529,6 @@
     }
 
     if (opts.titleLines) {
-      // Already drawn above.
     } else if (sub) {
       const titleY = tag ? (h >= 90 ? y + 48 : h <= 56 ? y + 32 : y + 40) : (y + h / 2 - 2);
       const subY = titleY + (h >= 90 ? 20 : h <= 56 ? 14 : 16);
@@ -580,11 +549,10 @@
         </g>`;
   }
 
-  /* ---- Helper: Render Diamond Decision Node ---- */
   function renderDiamond(r, p, cx, cy, rxHalf, ryHalf, label, isHero, block) {
     const pts = `${cx},${cy - ryHalf} ${cx + rxHalf},${cy} ${cx},${cy + ryHalf} ${cx - rxHalf},${cy}`;
     const fxAttr = r.shadowMode !== "none" ? ` filter="url(#${p}-node-fx)"` : "";
-    const solid = solidFace(r, isHero || r.nodeStyle === "solid-hero" ? "hero" : "sandbox"); // decisions take the third block colour
+    const solid = solidFace(r, isHero || r.nodeStyle === "solid-hero" ? "hero" : "sandbox");
     const fill = solid || isHero
       ? solid || (r.nodeStyle === "wood-core" ? `url(#${p}-wood-grain)` : r.nodeHeroFill)
       : r.nodeSurface;
@@ -605,7 +573,6 @@
         </g>`;
   }
 
-  /* ---- Helper: Light Beam Final Overlay ---- */
   function renderLightOverlay(r, p) {
     if (r.lightMode === "none") return "";
     if (r.lightMode === "skylight") {
@@ -623,16 +590,12 @@
     return "";
   }
 
-  /* ---- Helper: Mask color inside glass vs raw wall ---- */
   function getGlassMaskColor(r) {
     if (r.glassType === "none") return r.wallColor;
     const factor = r.glassType === "clear" ? 0.38 : r.glassType === "bronze" || r.glassType === "smoked" ? 0.62 : 0.80;
     return blendHex(r.wallColor, r.glassColor, clamp(r.glassOpacity * factor, 0.1, 0.9));
   }
 
-  /* ========================================================================
-     1) ARCHITECTURE DIAGRAM
-     ======================================================================== */
   function renderArchitecture(r, p) {
     const sw = Number(r.strokeWeight) || 1.1;
     const swAcc = +(sw + 0.3).toFixed(2);
@@ -736,9 +699,6 @@
       </svg>`;
   }
 
-  /* ========================================================================
-     2) FLOWCHART DIAGRAM
-     ======================================================================== */
   function renderFlowchart(r, p) {
     const sw = Number(r.strokeWeight) || 1.1;
     const swAcc = +(sw + 0.3).toFixed(2);
@@ -828,9 +788,6 @@
       </svg>`;
   }
 
-  /* ========================================================================
-     3) SEQUENCE DIAGRAM
-     ======================================================================== */
   function renderSequence(r, p) {
     const sw = Number(r.strokeWeight) || 1.1;
     const swAcc = +(sw + 0.3).toFixed(2);
@@ -935,9 +892,6 @@
       </svg>`;
   }
 
-  /* ========================================================================
-     4) USER DIAGRAM (laid out by flow-layout.js)
-     ======================================================================== */
   function roundedPath(points, radius) {
     const pts = points.filter((q, i) => i === 0 || Math.hypot(q[0] - points[i - 1][0], q[1] - points[i - 1][1]) > 0.5);
     const f = (n) => +n.toFixed(1);
@@ -955,7 +909,6 @@
     return d;
   }
 
-  // A connector in one go with bent runs. Both ends stay exact, so arrowheads touch their boxes.
   function handPath(points) {
     const pts = points.filter((q, i) => i === 0 || Math.hypot(q[0] - points[i - 1][0], q[1] - points[i - 1][1]) > 0.5);
     const f = (n) => +n.toFixed(1);
@@ -980,8 +933,6 @@
     return d;
   }
 
-  /* What makes a style recognisable at first glance sits around the drawing: a bar, a band, a seal, a frame.
-     It is part of the picture, so a downloaded file looks exactly like the preview. */
   const FRAME_PAD = { none: 0, line: 14, heavy: 14, double: 18, corners: 16, coordinates: 26, bezel: 22, window: 14 };
 
   function renderHeader(r, W, title, x = { none: 36, bezel: 38 }[r.frame || "none"] || 20) {
@@ -1019,7 +970,6 @@
       };
     }
 
-    // Marks at the right end of the title line.
     const right = x + w;
     const mark = {
       seal: () => {
@@ -1071,7 +1021,6 @@
     return { height: first + (lines.length - 1) * 30 + 16, svg: draw() + write(lines, x, first, r.inkColor) };
   }
 
-  // Drawn around the diagram, below the title. `y` is where the title ends.
   function renderFrame(r, W, H, y, title) {
     const kind = r.frame || "none";
     const top = y + (y ? 10 : 20);
@@ -1114,13 +1063,11 @@
     return "";
   }
 
-  // `ratio` (width ÷ height) adds wall around the drawing until the picture has that shape.
   function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio }) {
     const alt = plan.alt || {};
     const sw = Number(r.strokeWeight) || 1.1;
     const rxSmall = Math.min(r.nodeRadius, 2);
     const pad = FRAME_PAD[r.frame] || 0;
-    // Small graphs keep a sensible page around them instead of being blown up.
     const foot = r.frame === "coordinates" && title ? 26 : 0;
     const heightWith = (heading) => Math.ceil(heading.height + pad * 2 + foot + Math.max(plan.height, 240 - pad * 2));
     let W = Math.max(plan.width + pad * 2, plan.page || 640);
@@ -1134,7 +1081,7 @@
     const dx = (W - plan.width) / 2;
     const dy = top + (H - foot - top - plan.height) / 2;
     const tone = { thick: ["accent", r.accentColor, sw + 0.3], dashed: ["", r.mutedColor, Math.max(0.95, sw - 0.1)], solid: ["link", r.linkColor, sw] };
-    const endMarks = new Map(); // cross, circle and open ends, defined only when used
+    const endMarks = new Map();
     const markOf = (kind, end) => {
       const [name, color] = tone[kind];
       const id = `${p}-${end === "arrow" ? "arrow" : `end-${end}`}${name ? `-${name}` : ""}`;
@@ -1177,7 +1124,6 @@
 
   const NODE_KINDS = { core: "hero", service: "primary", input: "input", ext: "ext", opt: "opt", sandbox: "sandbox", store: "store" };
 
-  // The name of a zone on a small plate in its corner.
   function zoneName(r, x, y, w, name) {
     const tw = Math.min(w - 16, [...name].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e7f ? 11.6 : 7.4), 0) + 14);
     return `<rect x="${x + 8}" y="${y + 8}" width="${tw}" height="18" rx="${Math.min(r.nodeRadius, 2)}" fill="${getGlassMaskColor(r)}"/>
@@ -1198,7 +1144,6 @@
     const lifelines = plan.lifelines.map((l) => `<path d="M${l.x} ${l.y1}V${l.y2}" stroke="rgba(${ink},0.34)" stroke-width="1" stroke-dasharray="3,3"/>`
       + (l.cut ? `<path d="M${l.x - 6} ${l.y2 - 6}l12 12m0-12l-12 12" stroke="${r.inkColor}" stroke-width="1.4"/>` : "")).join("");
     const blocks = plan.blocks.map((b) => renderGlassPane(r, p, b.x, b.y, b.w, b.h)).join("");
-    // The names go on top of the activation bars, which would hide letters otherwise.
     const names = plan.blocks.filter((b) => b.kind !== "rect").map((b) => {
       const plate = (x, y, text) => (text ? `<rect x="${x - 4}" y="${y - 12}" width="${+(window.FlowLayout.kit.textWidth(text, FONT.label, 0.6) + 8).toFixed(1)}" height="16" fill="${glass}"/>${words([text], x, y, r.inkColor, "start", ' font-weight="500"')}` : "");
       return `<rect x="${b.x}" y="${b.y}" width="${+b.tab.toFixed(1)}" height="18" rx="${rx}" fill="${r.nodeSurface}" stroke="rgba(${ink},0.45)" stroke-width="1"/>
@@ -1252,7 +1197,6 @@
         ${plan.nodes.map(drawNode).join("")}`;
   }
 
-  /* ---- Sample diagrams are authored in Chinese; swap whole text nodes for English ---- */
   function translateDiagram(markup) {
     const map = window.DIAGRAM_TEXT_EN;
     if (lang() !== "en" || !map) return markup;
@@ -1265,20 +1209,18 @@
       .replace(/(\s[\w-]+=")([^"]*[\u4e00-\u9fff][^"]*)"/g, (m, head, text) => `${head}${swap(text)}"`);
   }
 
-  // The everyday sample is laid out like any visitor's text; only its shape is fixed, to fill the cards.
   const everyday = {};
   function everydayDiagram() {
     if (!everyday[lang()]) {
       const Flow = window.FlowLayout;
       const { graph } = Flow.parse(window.FLOW_EVERYDAY[lang()]);
       graph.direction = "TD";
-      graph.nodes[graph.nodes.length - 1].role = "core"; // shows how the style marks what matters
+      graph.nodes[graph.nodes.length - 1].role = "core";
       everyday[lang()] = { plan: { ...Flow.layout(graph), page: 440, alt: graph.alt }, title: graph.title, ratio: 1120 / 860 };
     }
     return everyday[lang()];
   }
 
-  // `mine` is { plan, title } and is only needed for the "mine" diagram type.
   function renderDiagramSVG(diagramType, recipe, idPrefix, mine) {
     const p = idPrefix || `cmp-${diagramType}`;
     if (diagramType === "mine") return renderUserDiagram(recipe, p, mine);
@@ -1294,13 +1236,11 @@
     return lang() === "en" && map ? { ...meta, title: map[meta.title] || meta.title } : meta;
   }
 
-  // The sample diagrams keep title and bar outside the picture; pages put this strip above them.
   function renderTitleStrip(r, title) {
     const { height, svg } = renderHeader(r, 960, title, 0);
     return `<svg viewBox="0 0 960 ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(title)}">${svg}</svg>`;
   }
 
-  /* ---- Build Full Standalone HTML5 Deliverable ---- */
   const DIAGRAM_META = {
     architecture: { eyebrow: "ARCHITECTURE", title: "hare_code 系統架構：決策與執行分離" },
     flowchart: { eyebrow: "FLOWCHART", title: "Agent Turn 執行與工具權限判定流程" },
@@ -1374,7 +1314,6 @@
 `;
   }
 
-  /* ---- Recipe Fields: Labels & Validation ---- */
   const LABELS = {
     wallTexture: { none: "素面純紙", pcone: "P-cone 模板清水模（192×120 分割縫＋六孔拉桿孔）", cedar: "水平杉板紋板模清水模", grid: "40px 工程製圖格線", dots: "20px 點陣工作紙", washi: "纖維紋理和紙", crt: "CRT 示波器刻度格線與掃描線" },
     lightMode: { none: "無額外光束", skylight: "單道斜射晨光柱（光之教堂風）", "dual-beam": "雙束 35° 斜射天光", "gallery-cone": "藝廊斜射頂光" },
@@ -1416,12 +1355,10 @@
   function label(group, id, inLang) {
     return ((inLang || lang()) === "en" ? LABELS_EN : LABELS)[group][id];
   }
-  // The part before the parenthesis, for tight UI spots.
   function shortLabel(group, id) {
     return label(group, id).split(/（| \(/)[0];
   }
 
-  /* ---- The small caption above a title always names the materials actually in use ---- */
   const EYEBROW = {
     wallTexture: { none: "PLAIN PAPER", pcone: "CONCRETE", cedar: "CEDAR CONCRETE", grid: "ENGINEERING GRID", dots: "DOT GRID", washi: "WASHI", crt: "CRT" },
     glassType: { none: "", fluted: "FLUTED GLASS", bronze: "TEA GLASS", frosted: "FROSTED GLASS", clear: "CLEAR GLASS", smoked: "SMOKED GLASS" },
@@ -1438,7 +1375,6 @@
     return rgbToHex(...hexToRgb(v));
   };
 
-  // Each parser returns a normalized value, or undefined when the input is invalid.
   const RECIPE_FIELDS = {
     wallTexture: oneOf(Object.keys(LABELS.wallTexture)),
     lightMode: oneOf(Object.keys(LABELS.lightMode)),
@@ -1462,8 +1398,6 @@
     "nodeHeroFill", "trimColor", "inkColor", "mutedColor", "accentColor", "linkColor",
   ]) RECIPE_FIELDS[key] = hexColor;
 
-  // Recipes from JSON import or localStorage end up in innerHTML and exported files, so only known,
-  // validated fields are copied over `base`. Unknown keys are dropped; bad values are listed in `invalid`.
   function sanitizeRecipe(raw, base) {
     const recipe = { ...base };
     const invalid = [];
@@ -1476,8 +1410,6 @@
     return { recipe, invalid };
   }
 
-  /* ---- Build a Prompt from the 5-layer Recipe ----
-     Numbers mirror what renderNodeBox / buildDefs draw, so another tool can reproduce the look. */
   function buildPromptFromRecipe(r, name, inLang) {
     const en = (inLang || lang()) === "en";
     const L = (group, id) => label(group, id, en ? "en" : "zh");

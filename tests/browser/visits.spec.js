@@ -6,7 +6,6 @@ const SITE = "https://seafoamhare.github.io/diagram-style-gallery/";
 const ROOT = join(__dirname, "../..");
 const COUNTING = readFileSync(join(ROOT, "visits.js"), "utf8").replace(/const CODE = "[^"]*"/, 'const CODE = "test"');
 
-// Serves this folder under the real address, with counting on, and keeps what would have been sent.
 async function online(page) {
   const sent = [];
   const context = page.context();
@@ -26,7 +25,7 @@ test("visits and buttons are counted, and never what the visitor wrote", async (
   const sent = await online(page);
   await open(page, `${SITE}?ref=newsletter#draw/blueprint/${encodeURIComponent("機密甲 -> 機密乙")}`);
   await expect(picture(page)).toContainText("機密乙");
-  await expect.poll(sent.names).toEqual(["/diagram-style-gallery/"]); // someone else's diagram is not a drawing
+  await expect.poll(sent.names).toEqual(["/diagram-style-gallery/"]);
   expect(sent.urls[0].searchParams.get("q")).toBe("?ref=newsletter");
 
   await source(page).fill("機密甲 -> 機密乙\n機密乙 -> 機密丙");
@@ -53,7 +52,7 @@ test("the other pages and the templates are counted too", async ({ page }) => {
   await page.locator("#returns .cta").click();
   await expect(picture(page)).toContainText("Full refund");
   await expect.poll(() => sent.names().slice(1)).toEqual(["/diagram-style-gallery/en/templates.html", "/diagram-style-gallery/en/", "template-returns"]);
-  expect(sent.urls.map((u) => u.searchParams.get("r") || "")).toEqual(["", "", "", ""]); // moving around the site is not a referral
+  expect(sent.urls.map((u) => u.searchParams.get("r") || "")).toEqual(["", "", "", ""]);
 });
 
 test("copies of the site and browsers that opted out are not counted", async ({ page }) => {

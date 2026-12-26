@@ -1,6 +1,3 @@
-/* ==========================================================================
-   Diagram Style Gallery — the drawing page: text, style, main colour, advanced settings, download
-   ========================================================================== */
 (function () {
   "use strict";
 
@@ -12,15 +9,14 @@
   const { t, localize } = window.I18N;
   const STORAGE_CUSTOM = "dsg_custom_styles_v1";
   const STORAGE_MINE = "dsg_my_diagram_v1";
-  let savedMine = ""; // the diagram as this tab last read or wrote it; here, because the text is read while the page starts
+  let savedMine = "";
   const STORAGE_MINE_KEPT = "dsg_my_diagram_kept_v1";
-  const STORAGE_DRAFT = "dsg_draft_style_v1"; // the style being worked on, so closing the page loses nothing
+  const STORAGE_DRAFT = "dsg_draft_style_v1";
   const STORAGE_STAR_ASKED = "dsg_star_asked_v1";
   const byId = (id) => document.getElementById(id);
   const toast = (msg) => window.GalleryApp && window.GalleryApp.showToast(msg);
-  const count = (event) => window.VisitKit && window.VisitKit.count(event); // blockers may remove visits.js
+  const count = (event) => window.VisitKit && window.VisitKit.count(event);
 
-  /* ---- Choices in the advanced settings ---- */
   const WALL_TEXTURES = [
     { id: "none", label: "素面紙", preview: "background:var(--sw-bg)" },
     { id: "pcone", label: "P-cone 清水模", preview: "background:radial-gradient(circle,rgba(25,27,30,0.34) 1.4px,transparent 1.5px) 0 0/14px 14px,linear-gradient(90deg,rgba(25,27,30,0.12) 1px,transparent 1px) 0 0/28px 28px,var(--sw-bg)" },
@@ -78,7 +74,6 @@
     { id: "smoked", label: "煙燻黑玻", preview: "background:linear-gradient(135deg,rgba(34,42,46,0.62),rgba(18,22,26,0.42));border:1px solid rgba(180,205,212,0.45)" },
   ];
 
-  // What comes with each kind of glass when it is picked.
   const GLASS_LOOKS = {
     fluted: { glassColor: "#e4eceb", glassOpacity: 0.54, glassBorderColor: "#2d3033", glassHardware: "rail" },
     bronze: { glassColor: "#7a5b3e", glassOpacity: 0.34, glassBorderColor: "#684a2e", glassHardware: "none" },
@@ -136,34 +131,29 @@
 
   const BASE_RECIPE = Draw.PRESET_RECIPES["concrete-fluted"];
 
-  /* ---- Composer State ---- */
   const cState = {
     diagram: "mine",
     recipe: { ...BASE_RECIPE },
-    baseId: "", // the gallery style this started from
-    original: { ...BASE_RECIPE }, // that style untouched, to reset the main colour and to spot unchanged submissions
-    mainColor: "", // the visitor's own colour, kept while they try other styles
-    borrowed: false, // true while showing a shared link, which must not replace the visitor's draft
-    linkedText: false, // the text came with a link, written by someone else or by an assistant
+    baseId: "",
+    original: { ...BASE_RECIPE },
+    mainColor: "",
+    borrowed: false,
+    linkedText: false,
     locks: { wall: false, light: false, glass: false, nodes: false, colors: false },
     openLayers: { wall: false, light: false, glass: false, nodes: false, colors: false },
     activeLayer: "",
     history: [],
     future: [],
     editingCustomId: null,
-    name: "", // what this recipe is called in prompts, links and filenames
+    name: "",
     mine: loadMine(),
-    mineKept: loadKept(), // the visitor's own diagrams set aside by shared ones and examples, newest last
+    mineKept: loadKept(),
   };
 
-  /* ---- "My diagram": Mermaid source kept in this browser only ---- */
   const PLACEHOLDER = {
     zh: "客戶下單 -> 有庫存？\n有庫存？ -> 出貨：有\n有庫存？ -> 通知客戶：沒有",
     en: "Customer orders -> In stock?\nIn stock? -> Ship it: yes\nIn stock? -> Tell the customer: no",
   };
-  // focus: the id of the box picked as the focal point, "" for none, undefined to let the parser decide.
-  // dir: "LR" or "TD" once the visitor turned a diagram whose text names no direction.
-  // paper: the shape of the page it has to fill, one of Draw.PAPERS.
   function readKept(m) {
     return {
       source: m.source,
@@ -184,7 +174,6 @@
     } catch {}
     return null;
   }
-  // Written only when it changed here, so a second tab never puts older text back.
   function storeMine(mine = cState.mine) {
     const text = JSON.stringify(readKept(mine));
     if (text === savedMine) return;
@@ -205,7 +194,6 @@
     const { recipe, name, editingCustomId, baseId, original, mainColor } = cState;
     return JSON.stringify({ recipe, name, editingCustomId, baseId, original, mainColor });
   };
-  // The same goes for the style.
   function storeDraft() {
     const text = draftText();
     if (cState.borrowed || text === savedDraft) return;
@@ -213,12 +201,11 @@
     try { localStorage.setItem(STORAGE_DRAFT, text); } catch {}
   }
 
-  // The visitor changed something: from here on it is their own work and no longer the shared link.
   function claim() {
     const { mine } = cState;
     if (cState.borrowed) {
       cState.borrowed = false;
-      if (cState.diagram === "mine" && mine && !mine.own && !mine.sample) { // a shared picture in a new style must survive a reload
+      if (cState.diagram === "mine" && mine && !mine.own && !mine.sample) {
         mine.own = true;
         storeMine(mine);
       }
@@ -248,14 +235,12 @@
     try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
   }
 
-  // The template on screen, as long as nothing in it was changed.
   const templateOf = (m) => (m && !m.title && m.focus === undefined && !m.dir && !m.paper ? window.FLOW_SAMPLES.find((x) => [x.zh.text, x.en.text].includes(m.source)) : undefined);
   const openTemplate = () => {
     const found = cState.diagram === "mine" && !cState.borrowed && !(cState.mine && cState.mine.own) && templateOf(cState.mine);
     return found ? found.id : "";
   };
 
-  // Shared diagrams, examples and pasted ones never overwrite what the visitor wrote; it stays a click away.
   function setAside() {
     const { mine, mineKept } = cState;
     if (!mine || !mine.own || !mine.source.trim() || templateOf(mine)) return;
@@ -265,11 +250,10 @@
 
   function showBorrowed(input) {
     setAside();
-    cState.mine = null; // a text that cannot be drawn must not show the visitor's own picture instead
+    cState.mine = null;
     setMine({ ...input, own: false });
   }
 
-  // A ready-made text to change. The visitor's own text, if any, stays one click away.
   function useSample(id) {
     const sample = window.FLOW_SAMPLES.find((x) => x.id === id);
     if (!sample) return false;
@@ -280,11 +264,10 @@
     return true;
   }
 
-  // Pressing the button again walks through every diagram kept.
   const otherKept = () => cState.mineKept.filter((m) => m.source !== cState.mine.source);
   function restoreKept() {
     const { mine } = cState;
-    if (cState.borrowed) restoreDraft(); // the picture comes back in the style it had
+    if (cState.borrowed) restoreDraft();
     Object.assign(cState, { borrowed: false, linkedText: false });
     const rest = otherKept();
     const next = rest.pop();
@@ -295,28 +278,24 @@
     renderComposer();
   }
 
-  // Upright phones get diagrams that run downwards on a narrow page, so the words stay readable.
   const uprightPhone = window.matchMedia("(max-width: 640px) and (orientation: portrait)");
 
-  // `own` marks text the visitor wrote. Without any text, a sample shows what will happen.
   function drawMine({ source, title = "", focus, dir, paper, own = false }) {
     const sample = !source.trim();
     const phone = uprightPhone.matches;
     const res = Draw.planOf(sample ? PLACEHOLDER[window.I18N.lang] : source, { focus, dir, paper, prefer: phone ? "TD" : "", page: phone ? 380 : undefined });
     const prev = cState.mine;
     cState.mine = { source, title, focus, dir, paper, own, sample, plan: (prev && !prev.sample && prev.plan) || null, stats: null, error: null };
-    if (!res.ok) { cState.mine.error = res.error; return; } // the last diagram that worked stays on screen
+    if (!res.ok) { cState.mine.error = res.error; return; }
     cState.mine.stats = res.graph;
     cState.mine.plan = res.plan;
   }
 
-  // The visitor's own text is kept; shared diagrams and examples are not.
   function setMine(input) {
     drawMine(input);
     if (cState.mine.own) storeMine();
   }
 
-  // Text the visitor typed or pasted just became a picture. Once per page load is enough to know.
   let drawn = false;
   function countDrawn() {
     const { own, sample, error } = cState.mine;
@@ -325,7 +304,6 @@
     count("draw");
   }
 
-  // The title field wins over a title written in the Mermaid text.
   const mineTitle = () => cState.mine.title || (cState.mine.stats && cState.mine.stats.title) || "";
 
   function ensureMine() {
@@ -334,10 +312,8 @@
     else if (!m.plan && !m.error) drawMine(m);
   }
 
-  // Used by the gallery page too: pasting anywhere starts a diagram.
   function useText(text) {
     setAside();
-    // An edited copy of the same diagram keeps its title and highlight, a new diagram starts without them.
     const lines = (s) => new Set(s.split("\n").map((l) => l.trim()).filter(Boolean));
     const [old, now] = [lines(cState.mine.source), lines(text)];
     const kept = [...now].filter((l) => old.has(l)).length * 2 > Math.max(old.size, now.size) ? cState.mine : {};
@@ -355,7 +331,6 @@
     return res.ok ? res.graph.nodes.length > 1 : Flow.isWholeDiagram(text);
   }
 
-  // Everything a visitor can switch to: diagrams of their own that were set aside, then the templates.
   let listKey = "";
   function renderMineList() {
     const { lang } = window.I18N;
@@ -408,7 +383,6 @@
     box.scrollTop = (line - 3) * parseFloat(getComputedStyle(box).lineHeight);
   }
 
-  // A change made on the picture. From here on the diagram is the visitor's own.
   function changePicture(patch) {
     setMine({ ...cState.mine, ...patch, own: true });
     countDrawn();
@@ -417,7 +391,6 @@
     renderMinePanel(true);
   }
 
-  // Points the words would have on the real page. Under 7 on paper or 12 on a slide nobody can read them.
   function tooSmall() {
     const { paper, plan, error } = cState.mine;
     const width = { a4: 595, "a4-wide": 842, "16:9": 960 }[paper];
@@ -458,7 +431,7 @@
       return;
     }
     const [slip] = (!m.sample && m.stats.renamed) || [];
-    if (slip) { // one step under two names: say so, and mend it with one click
+    if (slip) {
       status.innerHTML = '<span></span> <button type="button" class="as-text"></button>';
       status.firstChild.textContent = t("「{0}」前面沒有線連過來，是不是「{1}」？", slip.lost, slip.like);
       status.lastChild.textContent = t("改成同一個");
@@ -480,7 +453,6 @@
 
   function cloneRecipe(r) { return JSON.parse(JSON.stringify(r)); }
 
-  // Undo/redo also restores which saved style is being edited, so saving never targets the wrong one.
   const SNAPSHOT = ["recipe", "original", "editingCustomId", "name", "baseId", "mainColor"];
   function snapshot() {
     return JSON.parse(JSON.stringify(Object.fromEntries(SNAPSHOT.map((k) => [k, cState[k]]))));
@@ -499,7 +471,6 @@
 
   const EYEBROW_FIELDS = ["wallTexture", "glassType", "nodeStyle"];
 
-  // Once the materials change, a caption naming the preset's materials would be wrong.
   function syncEyebrow(before) {
     if (EYEBROW_FIELDS.some((k) => before[k] !== cState.recipe[k])) cState.recipe.eyebrowTag = E.materialEyebrow(cState.recipe);
   }
@@ -523,7 +494,6 @@
     const nowDark = E.isDarkHex(hex);
     cState.recipe.wallColor = hex;
 
-    // Automatically harmonize unlocked node/text layers when crossing Light <-> Dark threshold
     if (wasDark !== nowDark) {
       if (!cState.locks.nodes) {
         if (nowDark) {
@@ -565,7 +535,6 @@
         }
       }
     }
-    // The visitor's own colour stays theirs on any wall.
     if (cState.mainColor && !cState.locks.colors) cState.recipe = Draw.withMainColor(cState.recipe, cState.mainColor);
     syncEyebrow(before);
     renderComposer();
@@ -630,7 +599,6 @@
 
   const preset = (id) => Draw.styleById(id, window.I18N.lang);
 
-  // The interactive and the animated sample cannot be drawn in; as a picture they look like "default".
   function loadPreset(id) {
     const { recipe, ...found } = preset(id) || preset("default");
     loadRecipe(recipe, found);
@@ -647,7 +615,6 @@
     cState.recipe = hex ? Draw.withMainColor(cState.recipe, hex) : { ...cState.recipe, accentColor, linkColor, nodeHeroFill };
   }
 
-  // `keepColor`: a gallery style takes on the visitor's main colour, a shared or saved one stays as it is.
   function loadRecipe(recipe, { name = "", editingCustomId = null, baseId = "", keepColor = true, borrowed = false } = {}) {
     pushHistory();
     if (borrowed) cState.borrowed = true;
@@ -668,7 +635,6 @@
     pickStyle(others[Math.floor(Math.random() * others.length)].id);
   }
 
-  /* ---- Custom Styles Persistence ---- */
   function buildCustomEntry(id, name, recipe, savedAt) {
     const r = cloneRecipe(recipe);
     return {
@@ -704,7 +670,6 @@
     };
   }
 
-  // Rebuild every entry from its name and validated recipe, so nothing stored is trusted as markup.
   function loadCustomStyles() {
     let stored;
     try { stored = JSON.parse(localStorage.getItem(STORAGE_CUSTOM)); } catch { return []; }
@@ -719,7 +684,6 @@
       ));
   }
 
-  // Accepted submissions live in community/*.json and reach the page through catalog.js.
   function loadCommunityStyles() {
     return (window.DIAGRAM_GALLERY_CATALOG.community || []).map((x) => ({
       ...buildCustomEntry(x.id, x.name, E.sanitizeRecipe(x.recipe, BASE_RECIPE).recipe),
@@ -733,7 +697,6 @@
     }));
   }
 
-  // Returns false when the browser refuses to store (quota exceeded, storage disabled).
   function saveCustomStyles(arr) {
     try {
       localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(arr));
@@ -741,7 +704,6 @@
     } catch { return false; }
   }
 
-  // Saves straight away under a sensible name; the card in the gallery offers a rename.
   function saveCurrentAsCustom(asNew) {
     const list = loadCustomStyles();
     const editing = asNew ? null : list.find((x) => x.id === cState.editingCustomId);
@@ -779,7 +741,6 @@
     }
   }
 
-  /* ---- Export ---- */
   const slugify = (name) => name.trim().toLowerCase().replace(/[\s/\\:*?"<>|]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
 
   function exportBasename() {
@@ -788,7 +749,6 @@
     return `${slugify(cState.name) || "custom"}-${cState.diagram}`;
   }
 
-  // Links and files must hold what the visitor sees, which a source with an error cannot give.
   function blockedByError() {
     if (cState.diagram !== "mine" || !cState.mine.error) return false;
     toast(t("文字還有地方看不懂，修好後就能下載或分享"));
@@ -797,30 +757,25 @@
 
   const exportPrefix = () => Draw.idPrefix(exportBasename(), cState.recipe);
 
-  // What leaves the page: the visitor's title is drawn into the picture.
   const pictureOf = (prefix) => E.renderDiagramSVG(cState.diagram, cState.recipe, prefix, cState.mine && { ...cState.mine, title: mineTitle() });
 
-  // Someone has their picture: count it, and ask for a star the first time only.
   function pictureTaken(event) {
     count(event);
     try {
       if (localStorage.getItem(STORAGE_STAR_ASKED)) return;
       localStorage.setItem(STORAGE_STAR_ASKED, "1");
-    } catch { return; } // it could not be remembered, so it would come back every time
-    // A style they changed themselves is one the gallery would like to have.
+    } catch { return; }
     byId("starAskText").textContent = t(isChanged() ? "這套風格是你調出來的，要不要放進圖鑑？" : "覺得好用嗎？傳給也要畫流程圖的人。");
     byId("btnAskSubmit").hidden = !isChanged();
     byId("btnAskShare").hidden = isChanged();
     byId("starAsk").hidden = false;
   }
 
-  // Phones hand the picture to the share sheet, where "save image" puts it in the photo album.
   const canSendPicture = () => window.GalleryApp && window.GalleryApp.isNarrow() && Boolean(navigator.canShare)
     && navigator.canShare({ files: [new File([""], "a.png", { type: "image/png" })] });
-  // Browsers inside other apps ignore downloads without a word, so there the picture is shown to be held and saved.
   const insideAnApp = /FBAN|FBAV|Instagram|Barcelona|Threads|\bLine\/|MicroMessenger/.test(navigator.userAgent);
   function holdPicture(blob, filename) {
-    const reader = new FileReader(); // these browsers can save a data: address, but not every one a blob:
+    const reader = new FileReader();
     reader.onload = () => {
       byId("heldPicture").src = reader.result;
       byId("heldPicture").alt = filename;
@@ -850,7 +805,6 @@
     if (blockedByError()) return;
     toast(t("正在產生圖片…"));
     try {
-      // The promise goes in directly: Safari only allows the copy while the click is being handled.
       await navigator.clipboard.write([new ClipboardItem({ "image/png": Share.pngBlob(pictureOf(exportPrefix())) })]);
       toast(t("已複製圖片，可以直接貼到簡報"));
       pictureTaken("copy-image");
@@ -881,14 +835,11 @@
     return `${Share.siteBase()}#r/${Share.encodeRecipe({ name: cState.name, diagram: cState.diagram, recipe: cState.recipe, mine: { ...cState.mine, dir: cState.mine.stats && cState.mine.stats.auto ? cState.mine.stats.direction : "" } })}`;
   }
 
-  /* ---- Submit to the gallery: a pre-filled GitHub issue ---- */
-  // Not a gallery style as it was.
   function isChanged() {
     return !cState.baseId || Boolean(cState.editingCustomId) || JSON.stringify(cState.recipe) !== JSON.stringify(cState.original);
   }
 
   function openSubmitDialog() {
-    // A gallery style as it was is not a submission.
     if (!isChanged()) {
       toast(t("這套和圖鑑裡的一樣，先換個顏色或材質再投稿"));
       byId("advanced").open = true;
@@ -899,7 +850,6 @@
     byId("submitDialog").showModal();
   }
 
-  // The small caption over the sample diagrams still names the style this one started from.
   const ownRecipe = (name) => ({ ...cState.recipe, eyebrowTag: name.toUpperCase() });
 
   function sendSubmission(e) {
@@ -914,13 +864,11 @@
     window.open(Share.submissionUrl({ name, inspiration, recipe: ownRecipe(name), sample: window.FLOW_EVERYDAY[window.I18N.lang] }), "_blank", "noopener");
   }
 
-  // For those without a GitHub account: anyone who opens the link can draw with the style.
   function copyOwnStyle() {
     const name = byId("submitName").value.trim() || cState.name || t("自訂風格");
     window.GalleryApp.copyText(Share.ownStyleUrl(name, ownRecipe(name), window.FLOW_EVERYDAY[window.I18N.lang]), t("風格連結"));
   }
 
-  // For text that is not steps yet: any assistant can turn it into lines this page reads.
   const rewritePrompt = () => {
     const { source, sample } = cState.mine;
     const { zh, en } = {
@@ -930,7 +878,6 @@
     const ask = window.I18N.lang === "en" ? en : zh;
     return `${ask}\n\n${sample ? t("（把你的內容貼在這裡）") : source.trim()}`;
   };
-  // An assistant wrote the link, so it is the one to mend it.
   function linkErrorPrompt() {
     const { source, error } = cState.mine;
     const why = t(Draw.PARSE_ERRORS[error.code], error.detail);
@@ -941,7 +888,6 @@
   const copyRewrite = () => window.GalleryApp.copyText(rewritePrompt(), t("給 AI 的說明"));
 
   const promptText = () => {
-    // A gallery style as it is has a full spec, and the command and links know it by its id.
     const { baseId, recipe, original, mine, name, diagram } = cState;
     const style = preset(baseId) && JSON.stringify(recipe) === JSON.stringify(original) ? baseId : "";
     return window.GalleryApp.promptForAI(
@@ -961,7 +907,6 @@
     ].join(" · ");
   }
 
-  /* ---- Render Composer Stage + 5-Layer Sample Drawer ---- */
   function renderStage() {
     const r = cState.recipe;
     const isMine = cState.diagram === "mine";
@@ -991,7 +936,6 @@
     stageEl.dataset.note = stale && drawable ? t("這是上一版的圖") : isMine && cState.mine.sample ? t("範例") : "";
     byId("previewHint").hidden = !isMine || stale;
 
-    // One tab stop for the whole picture; the arrow keys walk from box to box.
     const boxes = [...stageEl.querySelectorAll("[data-node]")];
     if (isMine && !stale) {
       const start = boxes.find((b) => b.dataset.node === cState.mine.focus) || boxes[0];
@@ -1008,7 +952,6 @@
     byId("wcagBadge").textContent = t("有些字看不清楚，幫我修正");
   }
 
-  /* ---- Style picker & main colour ---- */
   const MAIN_COLORS = [
     { name: "藍", hex: "#1b4f9c" }, { name: "綠", hex: "#2f6b47" },
     { name: "橘", hex: "#b4530a" }, { name: "紅", hex: "#b3261e" }, { name: "紫", hex: "#5b3fa8" },
@@ -1016,7 +959,6 @@
 
   let pickerKey = "";
   let revealedId = "";
-  // Scrolls the list alone. scrollIntoView would move the page as well.
   function revealChosen() {
     const box = byId("stylePicker");
     const chosen = box.querySelector(".active");
@@ -1065,7 +1007,6 @@
     renderColorNote();
   }
 
-  // The visitor's colour is changed only when text in it could not be read; then the page says so.
   function renderColorNote() {
     const wanted = cState.mainColor.toLowerCase();
     const used = cState.recipe.accentColor.toLowerCase();
@@ -1341,9 +1282,7 @@
     el.scrollTop = scrollTop;
   }
 
-  /* ---- Changing a box on the picture ----
-     Every letter is applied to the text as it was when the box was opened, so nothing half-typed stays behind. */
-  let editing = null; // { id, start: { source, focus, own… }, startId }
+  let editing = null;
   const boxNode = (id) => cState.mine.stats && cState.mine.stats.nodes.find((n) => n.id === id);
   const boxOnStage = (id) => [...byId("composerStage").querySelectorAll("[data-node]")].find((b) => b.dataset.node === id);
 
@@ -1356,7 +1295,7 @@
     const name = (node.lines[0] || "").trim();
     const field = byId("boxName");
     field.value = name;
-    field.hidden = !name; // the start and end dots of a state diagram
+    field.hidden = !name;
     byId("boxEdit").hidden = false;
     byId("btnBoxNext").hidden = Boolean(cState.mine.stats.kind);
     renderBoxEditor();
@@ -1388,7 +1327,6 @@
     markBox();
   }
 
-  // Under the box, or above it where the window ends; never outside the picture's width.
   function placeBoxEditor() {
     const pop = byId("boxEdit");
     const box = boxOnStage(editing.id);
@@ -1432,14 +1370,14 @@
     const finish = () => {
       settle();
       if (!editing) return;
-      if (byId("boxNote").textContent) return; // it could not be done: the note says where to do it
+      if (byId("boxNote").textContent) return;
       const { id } = editing;
       closeBox();
       focusBox(id);
     };
     byId("boxEdit").addEventListener("submit", (e) => { e.preventDefault(); finish(); });
     byId("boxEdit").addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && e.isComposing) return; // choosing a character, not finishing
+      if (e.key === "Enter" && e.isComposing) return;
       if (e.key !== "Escape") return;
       e.preventDefault();
       e.stopPropagation();
@@ -1479,10 +1417,9 @@
       settle();
       closeBox();
     });
-    window.addEventListener("resize", () => { if (editing && !window.matchMedia("(pointer: coarse)").matches) placeBoxEditor(); }); // a phone's keyboard resizes the window too
+    window.addEventListener("resize", () => { if (editing && !window.matchMedia("(pointer: coarse)").matches) placeBoxEditor(); });
   }
 
-  /* ---- Bind All Composer Events ---- */
   function initComposer() {
     if (!restoreDraft()) {
       loadPreset(Draw.DEFAULT_STYLE);
@@ -1507,7 +1444,7 @@
     let choosing = false;
     byId("mainColor").addEventListener("input", (e) => {
       if (e.target.id === "mainHex") return;
-      if (!choosing) { pushHistory(); choosing = true; } // one undo step for the whole drag
+      if (!choosing) { pushHistory(); choosing = true; }
       changeMainColor(e.target.value);
       renderStage();
       renderColorNote();
@@ -1535,7 +1472,6 @@
       window.GalleryApp.syncUrl("replace");
     };
 
-    // My diagram
     let typing = null;
     const readMine = () => {
       clearTimeout(typing);
@@ -1548,21 +1484,19 @@
       const source = byId("mineSource").value;
       typedHere = true;
       const [old, now] = [cState.mine.source.trim(), source.trim()];
-      if (old && now.length * 4 < old.length && now.length < 12) { // emptied, or selected and typed over: this starts afresh
+      if (old && now.length * 4 < old.length && now.length < 12) {
         if (readsAsDiagram(old)) setAside();
         cState.mine.focus = cState.mine.dir = undefined;
         byId("mineTitle").value = "";
       }
       Object.assign(cState.mine, { source, title: byId("mineTitle").value.trim(), own: true });
-      storeMine(); // kept even if the page closes right now
+      storeMine();
       claim();
       clearTimeout(typing);
       typing = setTimeout(readMine, 160);
     };
     byId("mineSource").addEventListener("input", onType);
     byId("mineTitle").addEventListener("input", onType);
-    // Pasting replaces what is left from the last visit, and a complete diagram replaces any older one.
-    // Neither should land in the middle of the old text.
     let typedHere = false;
     byId("mineSource").addEventListener("paste", (e) => {
       const box = e.target;
@@ -1590,7 +1524,7 @@
       const { mine } = cState;
       const paper = e.target.value || undefined;
       count(`paper-${paper || "auto"}`);
-      if (mine.sample) { drawMine({ ...mine, paper }); renderStage(); } // the page shape is kept for the text to come
+      if (mine.sample) { drawMine({ ...mine, paper }); renderStage(); }
       else changePicture({ paper });
     };
     byId("mineSample").onchange = (e) => {
@@ -1619,7 +1553,6 @@
       if (byId("btnCompRedo").hidden) byId("btnCompUndo").focus();
     };
 
-    // Export / Save Buttons
     byId("btnCompSave").onclick = () => saveCurrentAsCustom(false);
     byId("btnCompSaveNew").onclick = () => saveCurrentAsCustom(true);
     byId("btnCompShare").onclick = () => {
@@ -1644,14 +1577,13 @@
       const { mine } = cState;
       const own = cState.diagram === "mine" && mine.stats && !mine.stats.steps ? mine.source.trim() : "";
       const theme = Draw.mermaidTheme(cState.recipe);
-      // The line belongs after the front matter, which has to come first.
       const text = !own ? theme : own.startsWith("---") ? own.replace(/^(---\n[\s\S]*?\n---\n)/, (front) => `${front}${theme}\n`) : `${theme}\n${own}`;
       window.GalleryApp.copyText(text, t("Mermaid 主題，貼在圖的第一行"));
       count("copy-theme");
     };
     byId("btnCompPng").onclick = savePng;
     byId("btnCompCopyImage").onclick = copyImage;
-    byId("btnCompCopyImage").hidden = !(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) || canSendPicture(); // the share sheet covers it
+    byId("btnCompCopyImage").hidden = !(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) || canSendPicture();
     byId("starAskLink").onclick = () => { byId("starAsk").hidden = true; };
     byId("btnStarAskClose").onclick = () => {
       byId("starAsk").hidden = true;
@@ -1701,12 +1633,10 @@
 
     bindBoxEditor(focusBox);
 
-    // Click a box of your own diagram to change it.
-    // With the advanced settings open, a click elsewhere jumps to that material.
     byId("composerStage").addEventListener("click", (e) => {
       const box = e.target.closest("[data-node]");
       if (box && cState.diagram === "mine" && !cState.mine.error) {
-        openBox(box.dataset.node, { typing: e.detail === 0 || !window.matchMedia("(pointer: coarse)").matches }); // detail 0: from the keyboard
+        openBox(box.dataset.node, { typing: e.detail === 0 || !window.matchMedia("(pointer: coarse)").matches });
         return;
       }
       if (!byId("advanced").open) return;
@@ -1722,7 +1652,6 @@
       if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
 
-    // Drawer Click & Input Delegation
     const drawer = byId("composerDrawer");
     drawer.addEventListener("click", (e) => {
       const lockBtn = e.target.closest("[data-lock]");
@@ -1773,7 +1702,6 @@
         return;
       }
 
-      // Curated Swatches. The field name lives in the attribute value because HTML lowercases attribute names.
       const sw = e.target.closest("[data-swatch-field]");
       if (sw) {
         const { swatchField: prop, swatchVal: v } = sw.dataset;
@@ -1796,7 +1724,6 @@
       if (e.target.matches("[data-range]")) {
         const prop = e.target.dataset.range;
         cState.recipe[prop] = Number(e.target.value);
-        // Live update without flooding undo stack; show readout live
         const valEl = e.target.parentElement.querySelector(".slider-val");
         if (valEl) valEl.textContent = `${Math.round(cState.recipe[prop] * 100)}%`;
         renderStage();
@@ -1819,15 +1746,13 @@
 
     drawer.addEventListener("change", (e) => {
       if (e.target.matches("[data-range]") || e.target.matches("[data-color-field]")) {
-        // Re-sync full drawer readouts & swatches after drag completes
         renderComposer();
       }
     });
 
-    // Keyboard Undo/Redo inside Composer
     document.addEventListener("keydown", (e) => {
       if (!byId("composerView").classList.contains("active")) return;
-      if (e.target.matches("input[type=text], textarea")) return; // leave text undo to the field
+      if (e.target.matches("input[type=text], textarea")) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
         e.preventDefault();
         byId(e.shiftKey ? "btnCompRedo" : "btnCompUndo").click();
@@ -1837,7 +1762,6 @@
     renderComposer();
   }
 
-  // Opens a decoded share link: recipe, name, diagram and optionally the sender's own diagram.
   function openShared({ name, diagram, recipe, mine, baseId }) {
     if (mine) {
       showBorrowed(mine);
@@ -1848,7 +1772,7 @@
   }
 
   window.I18N.onChange(() => {
-    if (cState.mine) drawMine(cState.mine); // the sample speaks the page's language
+    if (cState.mine) drawMine(cState.mine);
     renderComposer();
   });
 
@@ -1857,7 +1781,6 @@
     renderStage();
   });
 
-  // Another tab saved something: take it over, so this one never writes an older version back.
   window.addEventListener("storage", (e) => {
     if (e.key === STORAGE_MINE || e.key === STORAGE_MINE_KEPT) {
       cState.mineKept = loadKept();
@@ -1887,7 +1810,6 @@
     diagram: () => cState.diagram,
     isBorrowed: () => cState.borrowed,
     openTemplate,
-    // On narrow screens the picture comes before the text for someone who followed a link to it.
     pictureFirst: (on) => byId("maker").classList.toggle("picture-first", on),
     setDiagram: (d) => { cState.diagram = d; renderComposer(); },
   };

@@ -1,14 +1,3 @@
-/* ==========================================================================
-   Diagram Style Gallery — Mermaid flowchart parser & layered auto-layout
-   (sequence and state diagrams are in other-diagrams.js)
-   Pure data in, pure data out (no DOM), so it also runs under `node --test`.
-
-   parse(source)  -> { ok, graph } | { ok: false, error: { line, code, detail } }
-   layout(graph)  -> { width, height, nodes, clusters, edges }
-
-   Geometry is computed on two abstract axes: `main` (the direction layers advance)
-   and `cross` (the direction siblings spread). LR/RL/TD/BT are only a final mapping.
-   ========================================================================== */
 (function () {
   "use strict";
 
@@ -16,7 +5,6 @@
   const MAX_EDGES = 160;
   const ROLES = ["core", "service", "input", "ext", "opt", "sandbox", "store"];
 
-  // Class names people already use in their own diagrams, so those keep their meaning.
   const CLASS_ROLES = {
     hero: "core", external: "ext", optional: "opt", sandboxed: "sandbox", user: "input", client: "input",
     db: "store", database: "store", datastore: "store", storage: "store", cache: "store",
@@ -25,7 +13,6 @@
   const FONT = { title: 13, sub: 11, label: 11 };
   const LINE = { title: 18, sub: 15 };
 
-  /* ---- Text measuring (deterministic estimate; CJK is full width) ---- */
   const WIDE = /[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe4f\uff00-\uff60\uffe0-\uffe6]/;
   function textWidth(text, size, latinEm) {
     let em = 0;
@@ -34,7 +21,6 @@
   }
 
   function wrapText(text, size, latinEm, maxWidth) {
-    // Break on spaces, or between any two CJK characters.
     const pieces = text.match(/[\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\uff00-\uff60]|[^\s\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\uff00-\uff60]+|\s+/g) || [];
     const lines = [];
     let cur = "";
@@ -50,11 +36,7 @@
     return lines.length ? lines : [""];
   }
 
-  /* ========================================================================
-     Parser
-     ======================================================================== */
   const SHAPES = [
-    // [open, closers, shape, default role]
     ["(((", [")))"], "pill", "input"],
     ["([", ["])"], "pill", "input"],
     ["[(", [")]"], "store", "store"],
@@ -76,7 +58,6 @@
     [/^\s*([<xo]?)==\s*("[^"]*"|[^\s=](?:.*?[^\s=])?)\s*(==+>|==+[xo](?=\s)|===*)/, "thick"],
     [/^\s*([<xo]?)-\.\s*("[^"]*"|[^\s.](?:.*?[^\s.])?)\s*(\.+->|\.+-[xo](?=\s)|\.+-)/, "dashed"],
   ];
-  // "arrow", "x" (cross), "o" (circle) or "" for a bare line end.
   const headOf = (link) => (/>$/.test(link) ? "arrow" : (link.match(/[xo]$/) || [""])[0]);
   const tailOf = (mark) => (mark === "<" ? "arrow" : mark);
   const IGNORED = /^(?:classDef|style|linkStyle|click|accTitle|accDescr|direction)\b/;
@@ -107,7 +88,6 @@
     }
   }
 
-  // Statements end at a newline or `;`, except inside quotes or brackets.
   function splitStatements(source) {
     const out = [];
     const lines = source.replace(/\r\n?/g, "\n").split("\n");
@@ -134,12 +114,9 @@
     return out;
   }
 
-  /* ---- Forgiving input ----
-     People paste a whole chat answer, type `A -> B`, use full-width punctuation, or just list steps. */
   const HEADER = /^\s*(?:flowchart(?:-elk)?|graph|sequenceDiagram|stateDiagram(?:-v2)?)\b/;
-  const kinds = {}; // other kinds of diagram register here
+  const kinds = {};
 
-  // Keeps only the diagram out of a longer text. `skipped` keeps line numbers in errors right.
   function extractDiagram(source) {
     const lines = source.replace(/\r\n?/g, "\n").split("\n");
     const fences = lines.flatMap((l, i) => (/^\s*```/.test(l) ? [i] : []));
@@ -149,7 +126,6 @@
       if (isDrawing(k)) return { text: body.join("\n"), skipped: fences[k] + 1, others: fences.filter((f, i) => i > k && i % 2 === 0 && isDrawing(i)).length };
     }
     const head = lines.findIndex((l) => HEADER.test(l) && !/[，。：,:]/.test(l));
-    // A closing remark under a diagram: a sentence, without anything Mermaid would use.
     while (head >= 0 && lines.length > head + 2 && (!lines[lines.length - 1].trim() || (/[。！？.!?：:]\s*$/.test(lines[lines.length - 1]) && !/--|==|-\.|-[>x)]|[[\]{}|]|:::|^\s*note\b/i.test(lines[lines.length - 1])))) lines.pop();
     if (head > 0 && lines[0].trim() !== "---" && lines.slice(0, head).some((l) => l.trim() && !/^\s*%%/.test(l))) {
       return { text: lines.slice(head).join("\n"), skipped: head };
@@ -157,7 +133,6 @@
     return { text: lines.join("\n"), skipped: 0 };
   }
 
-  // Full-width punctuation and one-dash arrows, left alone inside quotes, brackets and |labels|.
   const WIDE_MARKS = { "［": "[", "］": "]", "｛": "{", "｝": "}", "｜": "|", "（": "(", "）": ")" };
   function normalizeMarks(text) {
     let out = "";
@@ -179,16 +154,12 @@
     return out;
   }
 
-  // `A -yes-> B` means `A -- yes --> B`.
   const oneDash = (text) => text.replace(/(^|[\s\])}])-\s*([^-.=<>\s|[\](){}"][^-<>|[\](){}"]*?)\s*->/g, "$1-- $2 -->");
 
   const STEP_ARROW = /\s*(<?[-－—–]+[>＞]+|<?[-－]\.+[-－][>＞]|<?[=＝]+[>＞]|[→⟶➔➜➝⇒▶►➤]|\s[>＞](?=\s))\s*/;
   const OPEN_END = new RegExp(`(?:${STEP_ARROW.source})$`);
   const OPEN_START = new RegExp(`^(?:${STEP_ARROW.source})`);
 
-  /* ---- Plain steps ----
-     Reads what people actually paste: numbered answers with small talk around them, sub-items,
-     spreadsheet rows, and "if ... otherwise ...". What is left out is counted, never hidden. */
   const NUM = "[一二三四五六七八九十]{1,3}";
   const NUMBERED = new RegExp(`^(?:\\d\\ufe0f?\\u20e3|\\d+(?:\\.\\d+)+\\s|\\d+\\s*[.)、．](?!\\d)|[（(](?:\\d+|${NUM})[)）]|${NUM}\\s*[、.．]|[①-⑳]|第.{1,3}步\\s*[:：、]?|步驟\\s*(?:\\d+|${NUM})\\s*[:：.、]?|step\\s*\\d+\\s*[:：.]?)\\s*`, "i");
   const BULLET = /^(?:[*•·・‧▪◦●○■□☐☑✅]|[-－–—](?![-－–—=＝>＞.]))\s*/;
@@ -198,22 +169,17 @@
   const OTHERWISE = /^(?:否則|不然|若否|反之|(?:沒有|不是|不行|有|是)(?=的話|就)|otherwise\b|else\b)\s*(?:的話)?\s*[，,:：]?\s*(?:就|則)?\s*/i;
   const IF_AT = /(?:^|[，。；、,]\s*)(?=(?:如果|若是|若|假如|要是)\S|if\s)/i;
   const IF = /^(?:如果|若是|若|假如|要是|if\s)\s*(.+?)\s*(?:[，,]\s*(?:那?就|則|便|then\s)?|就|則|\sthen\s)\s*(.+)$/i;
-  // "Next token" is a name; "Next, ship it" and "next pack the box" only connect.
   const CONNECTIVE = /^(?:首先|然後|接著|接下來|最後|(?:then|finally)\b|(?:first|next)\b(?=\s*[,:：，]|\s+\S+\s+\S))[，,:：]?\s*(?=\S{2})/i;
   const LEAVES = /不能|不可|不得|不予|不受理|無法|拒絕|婉拒|駁回|結束|終止|中止|停止|取消|放棄|作廢|退回|重新|重做|重試|重填|回到|返回|\b(?:end|stop|cancel|abort|exit|retry|re-?run|redo|repeat|return|go back|start over|refuse|reject|deny|decline)\b/i;
   const NOTE = /^(?:※|＊|\*(?=\S)(?!\*)|註\s*\d*\s*[:：]|[【［「[]?(?:備註|附註|注意事項|補充說明)|(?:notes?|remarks?)\s*:)/i;
   const NOTE_HEAD = /^[【［「[]?(?:注意事項|備註|附註|補充說明|notes?|remarks?)[】］」\]]?\s*[:：]?$/i;
   const PROCESS = /(?:流程圖?|步驟|程序|作業|SOP|process|workflow|steps|procedure)$/i;
-  // Answers people write under a question, on their own or in front of ":" or an arrow.
   const ANSWER = /^(?:是的?|否|有的?|沒有?|無|對|錯|不對|不是|要|不要|可以?|不可以?|行|不行|能|不能|會|不會|(?:不|未|沒)?(?:同意|核准|通過|合格|完整|符合|足夠|成功|滿意|合理|及格|正確)|失敗|退件|超過|(?:沒|未|不)超過|懂了?|(?:還)?不懂|yes|no|y|n|true|false|ok|pass(?:ed)?|fail(?:ed)?|approved?|rejected?|valid|invalid|success|failure|found|not found)$/i;
   const ASKS = /[?？]$|是否|有沒有|有無|是不是|能不能|可不可以|能否|可否|要不要|會不會|夠不夠|\bwhether\b/i;
   const BRANCH = /^(.{1,14}?)\s*(?:[-－—–]+[>＞]|[=＝]+[>＞]|[→⟶➔➜➝⇒▶►➤]|[:：](?!\d))\s*(\S.*)$/;
-  // "go to step 3" and "continue" name a place in the list instead of a step of their own.
   const JUMP = /^(?:請|則|就)?(?:(?:進入|進行|進到|執行|回到|返回|重回|退回到?|退至|退到|回|跳到?|跳至|前往|接續?|到|至|go (?:back )?to|back to|return to|jump to|continue (?:to|with)|proceed to)\s*)?(?:第\s*(\d+|[一二三四五六七八九十]{1,3})\s*[步項點]驟?|步驟\s*(\d+|[一二三四五六七八九十]{1,3})|step\s*(\d+)|(?<=[到至回])\s*[（(]?(\d+|[一二三四五六七八九十]{1,3})[）)]?)$/i;
-  // "back to evaporation" names a step that is already there.
   const BACK_TO = /^(?:請|則|就|再|並)?(?:重新)?(?:回到|返回|退回到?|跳回|再?回去?|(?:go |jump |loop )?back to|return to)\s*[「『"“]?(.+?)[」』"”]?$/i;
   const GO_ON = /^(?:請|則|就)?(?:(?:進入|進行|進到|執行|前往|到)?下一步驟?|繼續(?:下一步|流程|往下)?|往下|continue|next step|go on|proceed)$/i;
-  // The wording of a condition without its "not", so that a pair of opposites can be told apart from two questions.
   const bareCondition = (text) => text.replace(/沒有|不是|是否|的話|[沒未不無有是已了\s?？]|\b(?:not|no|is|are|do|does|doesn't|don't|isn't|aren't)\b/gi, "").toLowerCase();
   const NEGATIONS = /[沒未不無]|\bnot\b|n't\b|\bno\b/gi;
   const areOpposites = (a, b) => {
@@ -226,7 +192,6 @@
 
   const untab = (text) => text.replace(new RegExp(`^([ \\t]*)(\\d+(?:\\.\\d+)*[.)、．]|\\d+(?:\\.\\d+)+|${NUM}[、.．]|[（(](?:\\d+|${NUM})[)）]|[*•·・‧▪◦●○■□○-])\\t+`, "gm"), "$1$2 ");
 
-  // Spreadsheet cells arrive separated by tabs, tables in chat answers as | a | b |.
   const TABLE_HEAD = /^(?:步驟|流程|階段|項目|事項|活動|內容|工作|作業|(?:工作|作業|活動|流程|步驟)(?:內容|項目|流程|步驟|名稱|說明)|(?:負責|權責|承辦|經辦|執行|主辦|協辦).*|人員|部門|單位|.{0,2}(?:時間|時限|期限|日期)|天數|工時|說明|備註|注意事項|(?:使用|相關|應附)?(?:表單|文件|附件)|名稱|編號|序號|項次|從|到|起點|終點|來源|目的地?|目標|角色|系統|下一步驟?|後續|條件|判斷|結果|標籤|steps?|tasks?|names?|owner|who|role|team|department|from|to|source|target|next(?: steps?)?|label|condition|when|no\.?|#|id|time|dates?|notes?|description)$/i;
   const COLUMN = {
     name: /^(?:步驟|流程|項目|事項|活動|工作|作業|(?:工作|作業|活動|流程|步驟)(?:內容|項目|流程|步驟|名稱)|名稱|從|起點|來源|steps?|tasks?|activit(?:y|ies)|names?|from|source)$/i,
@@ -236,7 +201,6 @@
   };
   const VERDICT = /^(?:有|沒有|無|是|否|可|不可|可以|不可以|支援|不支援|高|中|低|yes|no|high|low|medium|[✓✔✗✘×○●△▲oxvyn])$/i;
   function readTable(text) {
-    // Word puts a tab after the number or bullet of a list. That is a list, not a table.
     const source = untab(text);
     const lines = source.replace(/\r\n?/g, "\n").split("\n");
     const piped = lines.filter((l) => /^\s*\|.*\|\s*$/.test(l)).length > 1;
@@ -258,7 +222,6 @@
     const name = column("name");
     let items;
     if (next >= 0 && name >= 0) {
-      // A "next step" column says where to go, by name or by number.
       const label = column("label") >= 0 ? column("label") : /^(?:從|起點|來源|from|source)$/i.test(head[name]) ? 2 : -1;
       const number = column("number");
       const byNumber = new Map(rows.map(({ cells }) => [cells[number], cells[name]]));
@@ -277,7 +240,6 @@
     } else {
       const numbered = rows.every((r) => /^\d*$/.test(r.cells[0])) && rows.some((r) => r.cells[1]);
       const from = numbered ? 1 : 0;
-      // "Before day one" three times over is a phase, not a step: the step is the column without repeats.
       const width = Math.max(...rows.map((r) => r.cells.length));
       const differs = (k) => rows.every((r) => r.cells[k]) && new Set(rows.map((r) => r.cells[k])).size === rows.length;
       const columns = Array.from({ length: width - from }, (_, k) => k + from);
@@ -292,15 +254,12 @@
     return items.length ? { title: "", items, skipped: others } : null;
   }
 
-  /* ---- Steps written below each other with ↓ between them, or boxes drawn with ┌─┐ ----
-     Chat assistants answer like this all the time. One column can be read; boxes side by side cannot. */
   const DOWN = /^[\s|│┃┆┊╎]*(?:[↓⬇▼▽⇩⇓🡓]\ufe0f?|(?!))[\s|│┃┆┊╎]*(?:[（(:：]?\s*([^\s|│┃（(:：].{0,30}?)\s*[)）]?)?$/u;
   const BAR = /^\s*[|│┃┆┊╎]\s*$/;
   const BOX_EDGE = /^[\s|│┃┌┐└┘├┤┬┴┼─━═╔╗╚╝╠╣╦╩║╭╮╰╯+=*-]*$/;
   const BOX_CORNER = /[┌┐└┘╔╗╚╝╭╮╰╯]|\+[-=]{3,}\+/;
   function readColumn(source) {
     const raw = source.replace(/\r\n?/g, "\n").split("\n");
-    // In an answer with a code block, the drawing is what the block holds.
     const fences = raw.flatMap((l, i) => (/^\s*```/.test(l) ? [i] : []));
     let [from, to] = [0, raw.length];
     for (let k = 0; k < fences.length; k += 2) {
@@ -312,7 +271,7 @@
       throw new ParseError(from + 1, "boxart");
     }
 
-    const parts = []; // { block: [lines], line } and { arrow, label }
+    const parts = [];
     let gap = true;
     let kept = 0;
     raw.forEach((text, i) => {
@@ -339,7 +298,6 @@
 
     const items = [];
     const plainName = (t) => t.replace(/\*\*|`/g, "").replace(BULLET, "").replace(NUMBERED, "").replace(/^\[([^[\]]+)\]$/, "$1").trim();
-    // A block of several lines is a name with details; `A → B` inside it is a chain of its own.
     const names = (part) => (STEP_ARROW.test(part.block[0]) ? part.block[0].split(STEP_ARROW).filter((x, i) => i % 2 === 0) : [part.block[0]]).map(plainName).filter(Boolean);
     const TREE = /^[├└|+`\\│]?[─━-]+\s*/;
     const waysOf = (part) => part.block.slice(1).filter((l) => TREE.test(l)).map((l) => branchOf(l.replace(TREE, ""))).filter(Boolean);
@@ -375,7 +333,6 @@
     return { title: "", items, skipped: written - kept };
   }
 
-  /* One line can hold several steps: 「1.申請2.簽核3.完成」 or 「報名>繳費>上課」. */
   const ONE_CJK = "[\\u3400-\\u9fff）)」』】]";
   const TIGHT = new RegExp(`(?<=${ONE_CJK})\\s*[>＞]\\s*(?=[\\u3400-\\u9fff（(「『【])`, "g");
   function unpack(st) {
@@ -397,7 +354,6 @@
     return [...out, rest].map((t) => ({ ...st, text: out.length ? t.trim().replace(/[；;，,、]\s*$/, "") : t })).filter((x) => x.text);
   }
 
-  // 「3.」「三、」「第三步」「⑶」 all say 3.
   const HAN = "一二三四五六七八九";
   const hanNumber = (text) => {
     const [, tens, ten, ones] = text.match(/^([一二三四五六七八九])?(十)?([一二三四五六七八九])?$/) || [];
@@ -416,12 +372,10 @@
     return answer && CJK.test(answer) && ANSWER.test(answer) ? { label: answer, text: then.trim().replace(/[。；;]$/, "") } : null;
   };
 
-  // "1. Pay: enter your card" is a step with a short explanation. 32 letters are as wide as 16 Chinese characters.
   const NAME = /^(.{1,16}?)\s*[:：](?!\d)\s*(.{2,40})$/;
-  const LONG_NAME = /^(.{1,32}?)\s*[:：](?!\d|\/\/)\s*(.{1,39}[^?？])$/; // a question stays whole, it is a decision
+  const LONG_NAME = /^(.{1,32}?)\s*[:：](?!\d|\/\/)\s*(.{1,39}[^?？])$/;
   const FULL_WIDTH = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7a3]/;
 
-  // Sorts lines into the title, the steps, details that belong to a step, and small talk.
   function pickSteps(statements) {
     let title = "";
     let skipped = 0;
@@ -436,9 +390,7 @@
       const style = !mark ? "" : /^\d+(?:\.\d+)+\s/.test(mark) ? "deep" : /^\d/.test(mark) ? "digit" : /^[（(]/.test(mark) ? "bracket" : new RegExp(`^${NUM}`).test(mark) ? "han" : "word";
       return { ...s, kind, style, no: numberOf(mark), text: bare, free: STEP_ARROW.test(bare) || IF.test(bare) || OTHERWISE.test(bare) };
     });
-    // Offers of further help and footnotes come after the steps, whatever they look like.
     const notes = rows.filter((r, i) => i > 1 && (NOTE.test(r.text) || (i > rows.length - 3 && (SMALL_TALK.test(r.text) || SIGNOFF.test(r.text)))));
-    // "Notes:" on a line of its own takes the list below it along, up to the next chapter.
     for (const n of notes.filter((r) => NOTE_HEAD.test(r.text))) {
       for (let k = rows.indexOf(n) + 1; k < rows.length && rows[k].kind !== "heading" && !(rows[k].style === "han" && n.style === "han"); k++) {
         if (rows[k].kind === "plain" && rows[k].free) break;
@@ -448,7 +400,6 @@
     const from = rows.indexOf(notes.find((n) => SMALL_TALK.test(n.text) || SIGNOFF.test(n.text)));
     for (const r of from > 0 ? [...new Set([...notes, ...rows.slice(from)])] : notes) { rows.splice(rows.indexOf(r), 1); skipped++; }
 
-    // "一、目的 … 三、作業流程 1. 2. 3.": the longest unbroken 1, 2, 3 is the process, what is around it are chapters.
     const digits = rows.filter((r) => r.style === "digit");
     const run = digits.length > 1 && digits.every((r, i) => r.no === i + 1);
     const outline = run && rows.some((r) => r.style === "han");
@@ -464,7 +415,6 @@
     const isStep = (r) => !under.has(r) && r.style !== "deep"
       && (marked === "parent" ? parents.includes(r) : (r.kind === marked && r.indent <= depth + 1 && (r.style !== "bracket" || !run)) || (r.free && r.kind !== "bullet" && (!marked || r.indent <= depth + 1) && r.kind !== "heading"));
 
-    // A first line such as "Onboarding:" names the diagram.
     const first = rows[0];
     const others = rows.slice(1);
     const names = first && others.length && !isStep(first) && first.text.length <= 40 && !under.has(others[0]) && (
@@ -479,8 +429,6 @@
       else skipped++;
     }
 
-    // Latin names may be longer if most steps are written as "name: detail". A lone colon belongs to a sentence,
-    // and two steps of the same name would become one box.
     const steps = rows.filter((r) => isStep(r) && !r.free);
     const long = steps.map((r) => (r.text.match(LONG_NAME) || [])[1]);
     const longNames = long.filter(Boolean).length * 2 > steps.length && !steps.some((r) => FULL_WIDTH.test(r.text))
@@ -517,12 +465,10 @@
         else if (under.has(r) && last && (under.has(rows[i + 1]) || last.branches)) (last.branches = last.branches || []).push(branchOf(r.text));
         else items.push(r);
       });
-      // An outline of three levels or more, such as a list of departments, is a tree.
       const levels = [...new Set(items.map((r) => r.indent))];
       if (levels.length > 2 && items[0].indent === Math.min(...levels) && !items.some((r) => r.free || r.branches || ASKS.test(r.text))) {
         items.forEach((r, i) => { r.next = items.slice(i + 1, items.findIndex((x, k) => k > i && x.indent <= r.indent) + 1 || undefined).filter((x, k, all) => x.indent > r.indent && x.indent === all[0].indent).map((x) => x.text); });
       }
-      // So is one of two levels when at least two headings have two or more lines of their own.
       if (levels.length === 2 && !items.some((r) => r.free || r.branches || ASKS.test(r.text) || r.next)) {
         const top = Math.min(...levels);
         const heads = items.filter((r) => r.indent === top);
@@ -537,7 +483,6 @@
           return { title: "", items, skipped };
         }
       }
-      // A single line of short words is a list of steps too.
       if (items.length === 1 && !items[0].free) {
         const words = items[0].text.split(/\s+/);
         if (words.length > 2 && words.every((w) => /^[\u3400-\u9fff]{1,6}$/.test(w))) return { title, items: words.map((text) => ({ ...items[0], text })), skipped };
@@ -547,14 +492,11 @@
     return { title, items: items.length ? items : rows, skipped };
   }
 
-  // 「超過 3 天？」 and 「超過3天?」 are one step. So are "Ship it" and "ship it".
   const sameName = (text) => {
     const plain = text.normalize("NFKC").replace(/[ \t]+/g, " ").replace(/ (?=[\u3000-\u9fff])|(?<=[\u3000-\u9fff]) /g, "");
     return plain.length > 3 ? plain.toLowerCase() : plain;
   };
 
-  /* A step nothing leads to, next to one that is called almost the same, is mostly a name changed in
-     one place and not in the other. Reported, never corrected: only the writer can know. */
   function looksRenamed(nodes, edges) {
     const near = (a, b) => {
       const [x, y] = [sameName(a), sameName(b)].map((t) => [...t.replace(/[?.!。]$/, "")]);
@@ -575,9 +517,9 @@
 
   function parseSteps({ title, items, skipped }, direction) {
     const nodes = new Map();
-    const names = new Map(); // spelling without spaces and width -> the name it was first written with
+    const names = new Map();
     const edges = [];
-    const numbers = new Map(); // step number -> its box
+    const numbers = new Map();
     const touch = (label, sub) => {
       const lines = cleanLabel(label);
       const spelled = lines.join("\n");
@@ -595,7 +537,6 @@
     const link = (from, to, label, kind, line) => {
       if (from && to) edges.push({ from, to, kind, label: label || "", head: "arrow", tail: "", line });
     };
-    // An arrow left at the end or start of a line continues to the line next to it.
     const joined = [];
     for (const s of items) {
       const last = joined[joined.length - 1];
@@ -605,16 +546,15 @@
     }
 
     let longest = 0;
-    let open = []; // where the next step continues from: { from, label }
-    let before = null; // the step ahead of the last one
-    let asked = null; // the decision an "otherwise" belongs to
-    let condition = ""; // the wording of the last "if"
-    const jumps = []; // links to a step by its number, drawn once every step is known
-    const order = []; // the steps as listed, for lists without numbers
+    let open = [];
+    let before = null;
+    let asked = null;
+    let condition = "";
+    const jumps = [];
+    const order = [];
     const arrowed = joined.filter((s) => s.listed && STEP_ARROW.test(s.text)).length;
     const mostlyPlain = arrowed * 2 < joined.filter((s) => s.listed).length;
     const say = (yes) => (CJK.test(asked) ? (yes ? "是" : "否") : yes ? "yes" : "no");
-    // A way that ends, refuses or goes back does not run on into the next step, unless nothing else does.
     const goingOn = () => {
       const on = open.filter((o) => o.label || !LEAVES.test(o.from));
       return on.length ? on : open.slice(0, 1);
@@ -622,7 +562,6 @@
     const step = (text, line, sub) => {
       const to = touch(text, sub);
       if (!to) return null;
-      // A way already led here by name, and now the list gets to that step: the other ways went elsewhere.
       const came = open.some((o) => o.from === to) ? [] : open.length > 1 ? goingOn() : open;
       for (const o of came) link(o.from, to, o.label, "solid", line);
       before = came.length ? came[0].from : null;
@@ -642,13 +581,12 @@
       asked = null;
       condition = "";
     };
-    // "、" lists things inside one step. It separates steps only in a line that is all there is.
     const SPLIT = items.length === 1 && items[0].alone && !/[，。；]/.test(items[0].text) ? /[，。；;、]|,(?!\d)/ : /[，。；;]|,(?!\d)/;
     const plain = (text, line) => {
       for (const part of text.replace(/(否則|不然|若否|反之|otherwise|else)\s*[，,]/gi, "$1 ").replace(/^((?:首先|然後|接著|接下來|最後|first|then|next|finally))\s*[，,:：]\s*/i, "").split(SPLIT)) {
         const bare = part.trim().replace(CONNECTIVE, "");
         if (OTHERWISE.test(bare) && asked) otherwise(bare, line);
-        else if (OTHERWISE.test(bare) && before) { // no question asked: both ways leave the step before
+        else if (OTHERWISE.test(bare) && before) {
           const main = open;
           open = [{ from: before, label: "" }];
           step(bare, line);
@@ -660,7 +598,6 @@
     const conditional = (text, line) => {
       const [, when, then] = text.match(IF) || [];
       if (!when) { plain(text, line); return; }
-      // "If it is broken, …; if it is not broken, …" is one question.
       if (asked && condition && areOpposites(condition, when)) { otherwise(then, line); return; }
       step(`${when.replace(/(?:的話)?[?？]?$/, "")}${CJK.test(when) ? "？" : "?"}`, line);
       const question = asked;
@@ -669,10 +606,8 @@
       const parts = then.split(/(?=[，,；;。]\s*(?:否則|不然|若否|反之|otherwise|else))/i);
       plain(parts[0], line);
       if (parts[1]) plain(parts.slice(1).join(""), line);
-      // Without an "otherwise", those the condition does not apply to go straight on.
       else if (asked === question) open = [...open, { from: question, label: say(false) }];
     };
-    // "If A, …; if not A, …" on one line.
     const conditions = (text, line) => {
       for (const one of text.split(/[；;，,]\s*(?=(?:如果|若是|若(?!否)|假如|要是|if\s))/i)) conditional(one, line);
     };
@@ -689,13 +624,11 @@
         for (const more of then) { const to = touch(more); link(end, to, "", "solid", line); end = to || end; }
         if (end) open.push({ from: end, label: "" });
       }
-      // Ways that name a step by number say themselves where they go on.
       if (jumps.some((j) => j.from === question)) open = open.filter((o) => o.label || !LEAVES.test(o.from));
       asked = null;
       condition = "";
     };
 
-    // In `Sales: take order -> Stock: pick` the colon belongs to the names. A second one still names the link.
     const owned = joined.some(({ text }) => STEP_ARROW.test(text) && /(?:：|:\s)\s*\S/.test(text.split(STEP_ARROW)[0]));
     const NAMED = owned ? /^(.+?(?:：|:\s).+?)\s*(?:：\s*|:\s+)(.+)$/ : /^(.+?)\s*(?:：\s*|:\s+)(.+)$/;
     for (const { text, line, sub, whole, listed, next, label, branches, no } of joined) {
@@ -715,7 +648,6 @@
       }
       const parts = text.split(STEP_ARROW);
       if (parts.length > 1) {
-        // `A -> B: yes` names the link, as in PlantUML and D2.
         const named = parts[parts.length - 1].match(NAMED);
         if (named) parts[parts.length - 1] = named[1];
         const inList = listed && mostlyPlain;
@@ -730,7 +662,6 @@
         let rule = "";
         for (let i = 2; i < parts.length; i += 2) {
           if (i === parts.length - 1 && !named && IF.test(parts[i])) { rule = parts[i]; break; }
-          // In `In stock? -> yes -> Ship it` the middle word is an answer, not a step.
           if (i < parts.length - 1 && from && ASKS.test(from) && ANSWER.test(parts[i].trim())) { answer = parts[i].trim(); continue; }
           const to = touch(parts[i]);
           const mark = parts[i - 1];
@@ -739,7 +670,7 @@
           answer = "";
           if (to) from = to;
         }
-        open = inList && from ? [{ from, label: "" }] : []; // elsewhere the next plain line starts a chain of its own
+        open = inList && from ? [{ from, label: "" }] : [];
         before = asked = null;
         condition = "";
         if (rule) { open = [{ from, label: answer }]; conditions(rule, line); }
@@ -762,13 +693,12 @@
       if (no) numbers.set(no, here);
       longest = Math.max(longest, nodes.size);
     }
-    // Without numbers in the list, "step 2" is the second one. A place that does not exist stays readable as a box.
     const placeOf = (no) => numbers.get(no) || (numbers.size ? null : order[no - 1]);
     for (const { from, label, no, line, text } of jumps) link(from, placeOf(Number(no) || hanNumber(no)) || touch(text), label, "solid", line);
     for (const n of [...nodes.values()]) {
       if (n.lines.length > 1 || edges.some((e) => e.from === n.id) || !edges.some((e) => e.to === n.id)) continue;
       const target = (text) => { const [, name] = text.match(BACK_TO) || []; return name && names.get(sameName(name)); };
-      const [, first, then] = n.lines[0].match(/^(.{2,}?)(?:[，,；;]|\s+and\s+(?:then\s+)?)\s*(.+)$/i) || []; // "return the goods, back to ordering"
+      const [, first, then] = n.lines[0].match(/^(.{2,}?)(?:[，,；;]|\s+and\s+(?:then\s+)?)\s*(.+)$/i) || [];
       const onward = first && !names.has(sameName(first)) && target(then);
       if (onward && onward !== n.id) { n.lines[0] = first; link(n.id, onward, "", "solid"); continue; }
       const back = target(n.lines[0]);
@@ -776,9 +706,7 @@
       for (const e of edges) if (e.to === n.id) e.to = back;
       nodes.delete(n.id);
     }
-    // A step that branches on a condition is a decision, question mark or not.
     for (const n of nodes.values()) if (edges.filter((e) => e.from === n.id && e.label).length > 1) n.shape = "diamond";
-    // The step everything starts from gets the rounded start shape people expect.
     for (const n of nodes.values()) {
       if (n.shape === "box" && !edges.some((e) => e.to === n.id) && edges.some((e) => e.from === n.id)) Object.assign(n, { shape: "pill", role: "input" });
     }
@@ -811,7 +739,6 @@
       source = source.slice(front[0].length);
     }
 
-    // Mermaid's own accessibility lines describe the picture; they are not part of it.
     const alt = {};
     if (isWholeDiagram(source)) {
       const blank = (key) => (m, inline, block) => {
@@ -861,15 +788,12 @@
       if (head[2]) typed[0] = { ...first, text: (first.text = head[2]) };
       else { statements.shift(); typed.shift(); }
     }
-    // Brackets, |labels| and keywords mean Mermaid. Anything else reads as plain steps.
     const linked = statements.some((s) => /--|==|-\.|~~~|^\w[\w-]*\s*[[({]/.test(s.text));
     const mermaid = statements.some((s) => /^(?:subgraph|class|classDef|style|linkStyle)\s|:::/.test(s.text) || ((head || linked) && /[[{|]|--[^->\s]|--\s+\S.*--|~~~|^end$/.test(s.text)))
-      // In `Terms & conditions -> Sign` it is a word. Mermaid's own arrows have two dashes.
       || ((head || typed.some((s) => /--|==|-\./.test(s.text))) && linked && statements.some((s) => /\s&\s/.test(s.text)));
     if (!mermaid && !head && typed.length === 1 && WISH.test(typed[0].text) && !STEP_ARROW.test(typed[0].text)) throw new ParseError(1, "wish");
     if (!mermaid && (!head || statements.some((s) => !/[-=.]{2,}/.test(s.text) || /[-=.]>\s*[^\s>-]+\s+[^\s<=.-]/.test(s.text)))) {
       if (!typed.length) throw new ParseError(first.line, "empty");
-      // Between the arrows of a flowchart, a line of plain words is a mistake to point out, not a step.
       const stray = head && statements.some((s) => STEP_ARROW.test(s.text)) && typed.find((s, i) => !STEP_ARROW.test(statements[i].text) && /\s/.test(s.text));
       if (stray) throw new ParseError(stray.line, "syntax", stray.text.slice(0, 40));
       const steps = parseSteps(pickSteps(typed), direction);
@@ -878,7 +802,6 @@
     return { title, alt, auto: !direction, direction: direction || "LR", ...readFlow(statements) };
   }
 
-  // Boxes, links and groups out of Mermaid statements.
   function readFlow(statements) {
     const nodes = new Map();
     const clusters = [];
@@ -906,7 +829,6 @@
     };
 
     const parseNode = (st, text) => {
-      // 「[下單] --> [出貨]」 has no ids: the text names the box.
       const nameless = text.match(/^(?=\[([^[\]()/\\]+)\])/);
       const m = nameless ? [nameless[1].trim()] : text.match(ID);
       if (!m) throw new ParseError(st.line, "syntax", text.slice(0, 40) || st.text.slice(0, 40));
@@ -938,11 +860,9 @@
             const at = quoted ? (body.startsWith(c, quoted[0].length) ? quoted[0].length : -1) : body.indexOf(c);
             if (at >= 0 && (end < 0 || at < end)) { end = at; closer = c; }
           }
-          // `A[Start --> B[End]`: the first bracket was never closed and would swallow the arrow.
           const swallowed = !quoted && /(?:--+|==+|-\.+-)>\s*[\p{L}\p{N}_-]+\s*[[({]/u.test(body.slice(0, end));
           if (end < 0 || swallowed) throw new ParseError(st.line, "unclosed", (id + rest).slice(0, 40));
           if (node) {
-            // In 「出貨(黑貓)」 the brackets are part of the name; Mermaid would keep only the inside.
             const spoken = open === "(" && !quoted && WIDE.test(id);
             const lines = cleanLabel(spoken ? `${id}(${body.slice(0, end)})` : body.slice(0, end));
             node.lines = lines.length ? lines : [id];
@@ -975,7 +895,6 @@
     };
 
     const parseLink = (st, text) => {
-      // `A -- text --> B` must be tried before `A --- B` only when text follows the dashes.
       const plain = text.match(PLAIN_LINK);
       if (plain) {
         const body = plain[2];
@@ -1017,7 +936,7 @@
         stack.pop();
         continue;
       }
-      if (/^[\w-]+@\{[^}]*\b(?:animate|animation|curve)\s*:[^}]*\}$/.test(st.text)) { ignored++; continue; } // settings of a named link
+      if (/^[\w-]+@\{[^}]*\b(?:animate|animation|curve)\s*:[^}]*\}$/.test(st.text)) { ignored++; continue; }
       const cls = st.text.match(/^class\s+([\w,\s.-]+?)\s+([\w-]+)$/);
       if (cls) {
         const name = cls[2].toLowerCase();
@@ -1041,7 +960,6 @@
 
     for (const [ids, name] of pendingRoles) for (const id of ids) if (nodes.has(id)) setRole(nodes.get(id), name);
 
-    // A link may name a group before the group is written, and a group without boxes is drawn as a box.
     const chain = (c) => (c === null ? [] : [c, ...chain(clusters[c].parent)]);
     const holds = (c, n) => chain(n.cluster).includes(c.index);
     for (const c of clusters) {
@@ -1052,12 +970,11 @@
     for (const c of clusters.slice().reverse()) {
       if (isFilled(c)) continue;
       c.empty = true;
-      if (c.names) { c.id = c.names; continue; } // its boxes already belong to an earlier group
+      if (c.names) { c.id = c.names; continue; }
       nodes.set(c.id, { id: c.id, lines: [c.title || c.id], shape: "box", role: "service", explicitRole: false, cluster: c.parent });
     }
     const nodeList = [...nodes.values()];
 
-    // `from` and `to` always name a box. A link to a whole group also says which group, so it can stop at the frame.
     const groupOf = (ref) => clusters.find((c) => !c.empty && (ref.node !== undefined ? c.id === ref.node && !nodes.has(ref.node) : c.index === ref.cluster));
     const flatEdges = edges.map((e) => {
       const [from, to] = [groupOf(e.from), groupOf(e.to)];
@@ -1076,7 +993,6 @@
     };
   }
 
-  // True when the text is a diagram on its own, so pasting it should replace what was there.
   const isWholeDiagram = (text) => /```\s*mermaid/i.test(text) || text.split("\n").some((l) => HEADER.test(l) && !/[，。：,:]/.test(l));
 
   function finish(graph) {
@@ -1085,8 +1001,6 @@
     if (nodes.length > MAX_NODES) throw new ParseError(1, "toobig", `${nodes.length} / ${MAX_NODES}`);
     if (edges.length > MAX_EDGES) throw new ParseError(1, "toobig", `${edges.length} / ${MAX_EDGES}`);
 
-    /* Unless the author picked a focal node, the one box that clearly holds an architecture together
-       becomes it. In a process with decisions, readers would take a highlight for a statement. */
     if (!graph.kind && !nodes.some((n) => n.explicitRole && n.role === "core") && !nodes.some((n) => n.shape === "diamond")) {
       const degree = new Map(nodes.map((n) => [n, edges.filter((e) => (e.from === n.id && e.fromGroup === undefined) || (e.to === n.id && e.toGroup === undefined)).length]));
       const [top, second] = nodes.filter((n) => !n.explicitRole && /^(?:box|round)$/.test(n.shape)).sort((p, q) => degree.get(q) - degree.get(p));
@@ -1096,20 +1010,17 @@
     return graph;
   }
 
-  /* ========================================================================
-     Layout
-     ======================================================================== */
   const GAP = { node: 30, dummy: 16, cluster: 34 };
-  const PAD = 18;          // cluster padding
-  const TITLE_PAD = 34;    // cluster padding on the side that carries its title
-  const TRACK = 13;        // distance between parallel edge runs
-  const ARROW = 20;        // straight run kept free in front of a node
+  const PAD = 18;
+  const TITLE_PAD = 34;
+  const TRACK = 13;
+  const ARROW = 20;
   const MARGIN = 36;
   const tidy = (v) => Math.round(v * 100) / 100;
-  const GUTTER = 30;       // between a folded column and the lines beside it
-  const CYL_RY = 6;        // half height of a cylinder's lid
-  const HOME = [1, 5];     // how much more a link inside a frame pulls than one that leaves it; both are tried
-  const HEX_INSET = 16;    // how far a hexagon's side points stick out
+  const GUTTER = 30;
+  const CYL_RY = 6;
+  const HOME = [1, 5];
+  const HEX_INSET = 16;
 
   function measure(node, horizontal, inLabels, outCount) {
     const maxW = node.shape === "diamond" ? 150 : 230;
@@ -1137,7 +1048,6 @@
       if (node.shape === "hex") w = Math.max(w, tw + 24 + HEX_INSET * 2);
     }
 
-    // Leave room on each side for every port, and for labels sitting on incoming edges.
     const slots = horizontal ? inLabels.map(() => 20) : inLabels.map((lw) => Math.max(22, lw + 12));
     const inNeed = slots.reduce((a, b) => a + b, 0) + 16;
     const outNeed = outCount * (horizontal ? 20 : 24) + 16;
@@ -1185,7 +1095,6 @@
         if (--indeg[e.b] === 0) queue.push(e.b);
       }
     }
-    // Pull sources next to their nearest successor so edges stay short.
     for (const v of order.slice().reverse()) {
       if (real.some((e) => e.b === v)) continue;
       const succ = real.filter((e) => e.a === v).map((e) => layer[e.b]);
@@ -1195,9 +1104,6 @@
     return layer.map((l) => l - lo);
   }
 
-  /* Place items on the cross axis near their desired centers. Items conflict when their layer
-     ranges overlap. The result averages a forward and a backward pass that share one ordering,
-     so every separation constraint holds in the average as well. */
   function placeItems(items, gapOf) {
     const order = items.slice().sort((p, q) => p.want - q.want || p.pos - q.pos || p.seq - q.seq);
     const clash = (p, q) => p.lo <= q.hi && q.lo <= p.hi;
@@ -1224,7 +1130,6 @@
     for (const it of order) it.pos = (fwd.get(it) + bwd.get(it)) / 2;
   }
 
-  // The words of a line cut short at a frame move to the part that is left, clear of boxes and other words.
   function backOnLine(label, points, taken) {
     const [cx, cy] = [label.x + label.w / 2, label.y + label.h / 2];
     const pairs = points.slice(1).map((q, i) => [points[i], q]);
@@ -1246,8 +1151,6 @@
 
   const layout = (graph) => (graph.kind === "sequence" ? kinds.sequenceDiagram.layout(graph) : arrange(graph).emit());
 
-  /* Places everything, then hands back ways to draw it: emit() in one piece, or emit(cuts) as columns
-     (rows when it runs sideways) with a new one after each layer named in `cuts`. */
   function arrange(graph) {
     const horizontal = graph.direction === "LR" || graph.direction === "RL";
     const mirrored = graph.direction === "RL" || graph.direction === "BT";
@@ -1262,8 +1165,6 @@
       id: i, src: e, a: index.get(e.from), b: index.get(e.to), reversed: false,
       labelW: e.label && e.kind !== "hidden" ? textWidth(e.label, FONT.label, 0.6) + 12 : 0,
     }));
-    /* A link to a whole group puts everything in the group before or after the other end. It is then
-       routed to the nearest box inside and cut off at the frame. */
     const grouped = edges.filter((e) => e.src.fromGroup !== undefined || e.src.toGroup !== undefined);
     const ends = (e) => {
       const from = e.src.fromGroup === undefined ? [e.a] : inside.get(e.src.fromGroup);
@@ -1288,14 +1189,13 @@
         const span = layerOf[b] - layerOf[a];
         if (span && (!best || (span > 0) > (best.span > 0) || ((span > 0) === (best.span > 0) && Math.abs(span) < Math.abs(best.span)))) best = { a, b, span };
       }
-      if (!best) { e.a = e.b = -1; continue; } // both ends share one row: nothing sensible to draw
+      if (!best) { e.a = e.b = -1; continue; }
       e.reversed = best.span < 0;
       [e.a, e.b] = e.reversed ? [best.b, best.a] : [best.a, best.b];
     }
     const flow = edges.filter((e) => e.a !== e.b);
     const layerCount = Math.max(...layerOf) + 1;
 
-    /* ---- Items: real nodes, then one dummy per layer an edge passes through ---- */
     const items = graph.nodes.map((node, i) => {
       const incoming = flow.filter((e) => e.b === i);
       const size = measure(node, horizontal, incoming.map((e) => e.labelW), flow.filter((e) => e.a === i).length);
@@ -1309,7 +1209,6 @@
     });
     const segments = [];
     for (const e of flow) {
-      // The smallest frame around both ends also holds the line between them.
       const around = framesOf(items[e.a].cluster).find((c) => framesOf(items[e.b].cluster).includes(c) && c !== e.src.fromGroup && c !== e.src.toGroup);
       let prev = items[e.a];
       e.chain = [prev];
@@ -1333,8 +1232,6 @@
       s.to.links.push({ to: s.from, base, home, weight: base, down: false });
     }
 
-    /* ---- Blocks move as one: a frame with everything in it, a single box, or the whole run of a long
-       link. Keeping a run rigid makes long links straight and stops them from cutting through frames. ---- */
     const makeBlock = (cluster, children, members) => {
       const b = {
         seq: members[0].seq, cluster, children, members, pos: 0, want: 0,
@@ -1358,7 +1255,6 @@
     const blockGap = (p, q) => (p.cluster || q.cluster ? GAP.cluster : p.members[0].dummy || q.members[0].dummy ? GAP.dummy : GAP.node);
     const crossPadStart = horizontal ? TITLE_PAD : PAD;
 
-    // Takes a block's place and size from what is in it, inner frames first.
     const refreshBlock = (b) => {
       if (!b.cluster) {
         const [first] = b.members;
@@ -1420,8 +1316,6 @@
       return c;
     };
 
-    /* Averaging leaves slack. Keeping the order, slide each piece toward the weighted median of its
-       neighbours as far as the pieces beside it allow, so short links become straight. */
     const slide = (piece, pulls, rivals, gapOf, lo, hi) => {
       if (!pulls.length) return 0;
       pulls.sort((p, q) => p.at - q.at);
@@ -1441,13 +1335,11 @@
       for (const b of list.slice().sort((p, q) => (reverse ? q.pos - p.pos : p.pos - q.pos) || p.seq - q.seq)) {
         moveBlock(b, slide(b, b.links.map((l) => ({ at: b.pos + l.to.pos - l.m.pos, weight: l.weight })), list, blockGap, lo + b.before, hi - b.after));
         if (!b.children) continue;
-        // Members may close up but never push the frame outward into its neighbours.
         const start = Math.min(...b.children.map((m) => m.pos - m.before));
         const stop = Math.max(...b.children.map((m) => m.pos + m.after));
         const { pos, before, after } = b;
         straightenLevel(b.children, reverse, start, stop);
         refreshBlock(b);
-        // A frame widened for its title is centred on its members, so it can drift past its old edges.
         moveBlock(b, Math.max(pos - before - (b.pos - b.before), Math.min(0, pos + after - (b.pos + b.after))));
       }
     };
@@ -1455,7 +1347,6 @@
       for (let round = 0; round < 16; round++) straightenLevel(blocks, round % 2 === 1, -Infinity, Infinity);
     };
 
-    // Start from input order, forward and backward, alternate sweeps and keep the best arrangement seen.
     let best = null;
     const sweeps = [(l) => !l.down, (l) => l.down, () => true, () => true];
     for (const home of graph.clusters.length ? HOME : [1]) {
@@ -1477,7 +1368,6 @@
     items.forEach((it, i) => { it.pos = best.pos[i]; });
     blocks.forEach(refreshBlock);
 
-    // Parts that have nothing to do with each other are stacked in the order they were written.
     const partOf = new Map();
     for (const b of blocks) {
       const mates = new Set([b, ...blocks.filter((o) => o.links.some((l) => b.members.includes(l.to)))]);
@@ -1497,7 +1387,6 @@
       }
     }
 
-    /* ---- Ports: spread edges along each node side, ordered by where they go ---- */
     for (const it of items) {
       if (it.dummy) continue;
       for (const [side, mine, other, seg] of [
@@ -1519,7 +1408,6 @@
       if (s.from.dummy) { s.fromPort = s.from.pos; s.fromSolo = false; }
       if (s.to.dummy) { s.toPort = s.to.pos; s.toSolo = false; }
     }
-    // Remove tiny jogs: a lone port may slide along its side to meet the other end.
     for (const s of segments) {
       const d = s.toPort - s.fromPort;
       if (!d || Math.abs(d) > 26) continue;
@@ -1528,19 +1416,16 @@
       else if (s.fromSolo && fits(s.from, s.toPort)) s.fromPort = s.toPort;
     }
 
-    // Sub-pixel differences would draw as slanted lines; carry one value down the whole chain instead.
     segments.forEach((s, i) => {
       if (Math.abs(s.toPort - s.fromPort) > 0.5) return;
       s.toPort = s.fromPort;
       if (s.to.dummy) segments[i + 1].fromPort = s.toPort;
     });
 
-    /* ---- Tracks: overlapping cross-axis runs in one gap never share a line ---- */
     const gaps = Array.from({ length: Math.max(0, layerCount - 1) }, () => []);
     for (const s of segments) if (Math.abs(s.toPort - s.fromPort) > 0.5) gaps[s.from.layer].push(s);
     const within = (v, s) => v > Math.min(s.fromPort, s.toPort) - 1 && v < Math.max(s.fromPort, s.toPort) + 1;
     const near = (u, v) => Math.abs(u - v) < 7;
-    // Crossings (and, much worse, collinear overlaps) caused by putting p on an earlier track than q.
     const penalty = (p, q) =>
       (within(p.toPort, q) ? 1 : 0) + (within(q.fromPort, p) ? 1 : 0) + (near(p.toPort, q.fromPort) ? 50 : 0);
     const trackCount = gaps.map((list) => {
@@ -1569,12 +1454,10 @@
       return used;
     });
 
-    /* ---- Main axis: each gap holds [cluster end][tracks][labels][cluster start][arrow] ---- */
     const titleAtStart = !horizontal && !mirrored;
     const titleAtEnd = !horizontal && mirrored;
     const thick = Array.from({ length: layerCount }, (_, l) => Math.max(0, ...items.filter((it) => it.layer === l).map((it) => it.main)));
     const clusterBlocks = allBlocks.filter((b) => b.cluster).sort((p, q) => framesOf(p.cluster.index).length - framesOf(q.cluster.index).length);
-    // Frames that begin or end on the same row need room for each border.
     const nested = (b, side, own) => own + Math.max(0, ...b.children.filter((c) => c.cluster && c[side] === b[side]).map((c) => nested(c, side, own)));
     for (const b of clusterBlocks) {
       b.padLo = nested(b, "lo", titleAtStart ? TITLE_PAD : PAD);
@@ -1587,17 +1470,13 @@
       return labels.length ? (horizontal ? Math.max(...labels.map((s) => s.e.labelW)) + 6 : 20) : 0;
     });
     const pads = thick.map((_, l) => ({ start: startPad(l), end: endPad(l) }));
-    // Lines that go on from layer l to the next one.
     const across = thick.map((_, l) => segments.filter((s) => s.from.layer === l && s.e.src.kind !== "hidden").sort((p, q) => p.fromPort - q.fromPort || p.e.id - q.e.id));
     const run = (l) => Math.max(0, across[l].length - 1) * TRACK;
-    // What each layer takes up beside the direction of reading, frames included.
     const reach = thick.map((_, l) => {
       const here = [...items.filter((it) => it.layer === l), ...clusterBlocks.filter((b) => b.lo <= l && l <= b.hi)];
       return [Math.min(...here.map((it) => it.pos - it.before)), Math.max(...here.map((it) => it.pos + it.after))];
     });
 
-    /* Where everything goes with these cuts. A line that is cut leaves its column at the far end, goes back
-       through the space between the two columns and enters the next one from the near end. */
     const sheet = (cuts) => {
       const layerStart = [];
       const trackBase = [];
@@ -1637,9 +1516,7 @@
     const bandOf = (l) => bands.find((b) => l <= b.to);
     const beside = (l, c) => c + bandOf(l).shift;
 
-    /* ---- Emit geometry on abstract axes ---- */
     const centerMain = (it) => layerStart[it.layer] + thick[it.layer] / 2;
-    // Distance from a node's center line to its outline at a given cross offset.
     const outline = (it, v) => {
       if (it.dummy) return 0;
       const half = it.main / 2;
@@ -1687,7 +1564,6 @@
       title: b.cluster.title,
     }));
     const frameRect = new Map(clusterBlocks.map((b, i) => [b.cluster.index, outClusters[i]]));
-    // Drops the part of a line that lies inside a frame, reading from the end that is in it.
     const cutAtFrame = (points, f) => {
       const within = ([x, y]) => x > f.x - 0.5 && x < f.x + f.w + 0.5 && y > f.y - 0.5 && y < f.y + f.h + 0.5;
       let i = points.length - 1;
@@ -1707,7 +1583,7 @@
         const l = s.from.layer;
         const [from, to] = [beside(l, s.fromPort), beside(l + 1, s.toPort)];
         if (!s.from.dummy) pts.push([centerMain(s.from) + outline(s.from, s.fromPort), from]);
-        if (cuts.includes(l)) { // the line furthest from the next column takes the outermost way round, so none cross
+        if (cuts.includes(l)) {
           const lane = (across[l].length - 1 - across[l].indexOf(s)) * TRACK;
           const aside = bandOf(l).edge + GUTTER + lane;
           pts.push([trackBase[l] + lane, from], [trackBase[l] + lane, aside], [2 + lane, aside], [2 + lane, to]);
@@ -1748,14 +1624,10 @@
     return { ...outer({ mainSize, crossSize }), horizontal, nodes: outNodes, clusters: outClusters, edges: outEdges };
     };
 
-    // Never through a frame, and not where a whole bundle of lines would have to go round.
     const cuttable = mirrored ? [] : thick.slice(1).map((_, l) => l).filter((l) => across[l].length <= 4 && !clusterBlocks.some((b) => b.lo <= l && l < b.hi));
     return { emit, size: (cuts) => outer(sheet(cuts)), lines: (l) => across[l].length, cuttable };
   }
 
-  /* The arrangement that shows the diagram largest on a page of this shape: which way it runs, and into how
-     many columns or rows it is folded. `least`: the width below which nothing needs to grow any more.
-     `top`: height taken by the heading. */
   function fit(graph, { ratio, least = 0, top = 0, directions = [graph.direction] }) {
     if (graph.kind === "sequence") return layout(graph);
     let best = null;
@@ -1766,8 +1638,8 @@
         const { width, height } = made.size(cuts);
         const [wide, tall] = [ratio / width, 1 / (height + top)];
         const seen = Math.min(wide, tall, least ? ratio / least : Infinity);
-        const even = least && seen === ratio / least ? 1 : 1 + 0.03 * Math.min(2, Math.max(wide, tall) / seen); // of two equally large ones, columns of about the same length
-        const score = seen * even * 0.94 ** cuts.length * 0.97 ** cuts.reduce((sum, l) => sum + made.lines(l), 0); // going round costs the reader something
+        const even = least && seen === ratio / least ? 1 : 1 + 0.03 * Math.min(2, Math.max(wide, tall) / seen);
+        const score = seen * even * 0.94 ** cuts.length * 0.97 ** cuts.reduce((sum, l) => sum + made.lines(l), 0);
         if (!best || score > best.score * 1.0001) best = { score, made, cuts, direction };
         if (cuts.length < most) for (let i = from; i < made.cuttable.length; i++) consider([...cuts, made.cuttable[i]], i + 1);
       };

@@ -14,7 +14,6 @@ const ok = (src) => {
 const edgeList = (g) => g.edges.map((e) => `${e.from}>${e.to}`);
 const node = (g, id) => g.nodes.find((n) => n.id === id);
 
-/* ---- Parser ---- */
 test("shapes, labels and roles", () => {
   const g = ok(`flowchart LR
     U([使用者]) --> A[API Gateway<br/>TLS :443]
@@ -160,7 +159,6 @@ test("errors name the line and the reason", () => {
   assert.equal(fail(`graph TD\n${Array.from({ length: 90 }, (_, i) => `n${i}-->n${i + 1}`).join("\n")}`)[1], "toobig");
 });
 
-/* ---- Layout invariants ---- */
 const overlap = (a, b, slack = 0) =>
   a.x < b.x + b.w - slack && b.x < a.x + a.w - slack && a.y < b.y + b.h - slack && b.y < a.y + a.h - slack;
 const inside = (a, b) => a.x >= b.x - 0.01 && a.y >= b.y - 0.01 && a.x + a.w <= b.x + b.w + 0.01 && a.y + a.h <= b.y + b.h + 0.01;
@@ -305,7 +303,6 @@ test("folded into columns or rows, a diagram stays clean and its lines never sha
     assert.deepEqual([L.width, L.height], Object.values(made.size(cuts)));
     assertClean(src, `round ${round}, cut after ${cuts}\n${src}\n`, g, L);
     if (!cuts.length) continue;
-    // Folding must not add any stretch that two lines share.
     const already = sharedStretches(made.emit());
     assert.deepEqual(sharedStretches(L).filter((pair) => !already.includes(pair)), [], `round ${round}, cut after ${cuts}\n${src}`);
   }
@@ -325,7 +322,6 @@ test("a page shape decides how a diagram runs and where it is folded", () => {
   assert.deepEqual([short.folds, short.direction], [0, "LR"]);
 });
 
-/* Writes a graph as "a -label-> b" pairs. "?" marks decisions, "/" a second line in the box. */
 const story = (src) => {
   const g = ok(src);
   const name = (id) => node(g, id).lines.join("/");
@@ -361,14 +357,12 @@ test("a step's name and its explanation, in Chinese and in longer English words"
   assert.deepEqual(boxes("- Prepare the laptop and accounts：IT\n- Meet the team：manager"), ["Prepare the laptop and accounts/IT", "Meet the team/manager"]);
   assert.deepEqual(boxes("1. Pay: card\n2. Collect the goods: bring your ID\n3. Done"), ["Pay/card", "Collect the goods/bring your ID", "Done"], "most steps are enough");
 
-  // A sentence that happens to contain a colon stays whole.
   const whole = (...steps) => assert.deepEqual(boxes(steps.map((s, i) => `${i + 1}. ${s}`).join("\n")), steps);
   whole("Open the parcel", "Check these three things: size, colour and label", "Ship it");
   whole("Unpack", "Look for two problems: dents and scratches");
   whole("訂閱電子報", "Newsletter sign-up page: 填寫信箱");
   const among = (sentence) => boxes(`1. Send the offer: HR\n2. ${sentence}\n3. Sign the contract: HR`)[1];
   for (const s of ["Ask the new colleague for one of these: passport or licence", "Check the staff list: is the name there?", "Open the form at https://example.com"]) assert.equal(among(s), s);
-  // Boxes are told apart by their names, so two steps of one name would become one.
   whole("Email the customer: ask for photos", "Study the photos closely: support", "Email the customer: send the refund");
 });
 
@@ -475,7 +469,6 @@ test("unrelated parts keep the order they were written in and sit close together
 });
 
 test("steps pasted the way people and chat assistants write them keep their meaning", () => {
-  // From letting people who do not code try the site: each of these used to draw something wrong without a word.
   const cases = {
     "收到訂單\n↓\n確認庫存\n⬇️\n出貨": "收到訂單 --> 確認庫存, 確認庫存 --> 出貨",
     "Tokenizer\n   ↓\nSoftmax\n   ↓\nNext token": "Tokenizer --> Softmax, Softmax --> Next token",
@@ -517,7 +510,6 @@ test("what cannot be read is refused instead of drawn wrong", () => {
   assert.equal(ok("# Doc\n```mermaid\ngraph TD\nA-->B\n```\n```mermaid\ngraph TD\nC-->D\n```").others, 1);
 });
 
-/* ---- Found by walking through the site as an office worker, a teacher, a student and a developer ---- */
 const told = (src) => ok(src).edges.map((e) => `${e.from}>${e.to}${e.label ? `:${e.label}` : ""}`).join(" ");
 
 test("SOP tables are read whatever their columns are called", () => {
@@ -537,7 +529,6 @@ test("going back or on to a step works however the steps are numbered", () => {
   assert.equal(told("一、加溶液\n二、變色了嗎？\n  是：記錄\n  否：回到步驟一\n三、取平均"), "加溶液>變色了嗎？ 變色了嗎？>記錄:是 記錄>取平均 變色了嗎？>加溶液:否");
   assert.equal(told("(一) 收件\n(二) 審核\n 通過：到(三)\n 不通過：回到(一)\n(三) 歸檔"), "收件>審核 審核>歸檔:通過 審核>收件:不通過");
   assert.equal(told("蒸發 -> 凝結 -> 降水\n降水 -> 回到蒸發"), "蒸發>凝結 凝結>降水 降水>蒸發");
-  // A place that does not exist keeps its way instead of vanishing.
   assert.match(told("1. 填單\n2. 可以嗎？\n 可以：到步驟 3\n 不可以：回到步驟 9\n3. 結案"), /可以嗎？>回到步驟 9:不可以/);
 });
 

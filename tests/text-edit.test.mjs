@@ -13,7 +13,7 @@ test("every box of every template can be renamed, and nothing else changes", () 
     const source = x[lang].text;
     const before = read(source);
     before.nodes.forEach((n, i) => {
-      if (/^__/.test(n.id)) return; // the start and end dots have no name
+      if (/^__/.test(n.id)) return;
       const name = lang === "zh" ? "付款（現金）" : "Pay (cash)";
       const done = rename(source, n.id, name);
       assert.ok(done, `${x.id} ${lang}: ${n.id}`);

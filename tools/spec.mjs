@@ -1,9 +1,5 @@
-/* Reads a specimen and describes how it is drawn: node roles, connectors, type and SVG defs.
-   Everything is measured from the drawing itself, so a spec can never disagree with it. */
-
 const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
 
-// Every architecture specimen draws the same eight nodes at the same places.
 const ROLES = [
   ["focal", 332, 268, "主焦點（全圖唯一）", "Focal node (exactly one)"],
   ["service", 332, 132, "一般服務", "Service"],
@@ -30,7 +26,6 @@ export function readSpecimen(html) {
     const here = rects.filter((r) => Number(r.x) === x && Number(r.y) === y && Number(r.width) > 100);
     const face = here.filter((r) => r.stroke && r.stroke !== "none").at(-1) || here.at(-1);
     if (!face) continue;
-    // Where each line of text sits, measured down from the node's top edge.
     const inside = texts.filter((t) => Number(t.x) > x && Number(t.x) < x + Number(face.width) && Number(t.y) > y && Number(t.y) < y + Number(face.height));
     const lineAt = (small, large) => inside.filter((t) => Number(t["font-size"]) >= small && Number(t["font-size"]) <= large).map((t) => Number(t.y) - y);
     nodes.push({
@@ -60,7 +55,6 @@ export function readSpecimen(html) {
     type.set(key, seen);
   }
 
-  // Backdrop: whatever is painted before the first zone. Excerpt: gateway, focal node and their link.
   const elements = [...drawn.replace(/<svg[^>]*>|<\/svg>|<title[\s\S]*?<\/title>|<desc[\s\S]*?<\/desc>/g, "").matchAll(/<text\b[\s\S]*?<\/text>|<[a-z][^>]*\/>|<g\b[^>]*>|<\/g>/g)].map((m) => m[0].replace(/\s+/g, " "));
   const firstZone = elements.findIndex((e) => e.startsWith("<rect") && Number(attrs(e).x) === 40 && Number(attrs(e).y) === 92);
   const backdrop = firstZone > 0 ? elements.slice(0, firstZone).filter((e) => !/^<\/?g/.test(e)) : [];
@@ -76,7 +70,6 @@ export function readSpecimen(html) {
   };
   const excerpt = elements.filter((e) => /^<(rect|text|line|circle|polygon)/.test(e) && within(e));
 
-  // Page furniture outside the SVG: header bars, badges and frames.
   const body = html.slice(html.indexOf("<body"), html.indexOf("<svg")).replace(/<!--[\s\S]*?-->/g, "");
   const furniture = [...css.matchAll(/(?:^|\n)\s*(\.[\w-][^{}]*)\{([^{}]*)\}/g)]
     .map((m) => [m[1].trim(), m[2].trim().replace(/\s+/g, " ")])
@@ -102,7 +95,6 @@ export function readSpecimen(html) {
 
 const firstFont = (stack) => (stack.startsWith("var(--font-mono") ? "Geist Mono" : stack.startsWith("var(") || !stack ? "Geist" : stack.split(",")[0].replace(/['"]/g, ""));
 
-// The few measurements a short prompt cannot do without.
 export function promptDetails(sp, lang) {
   const focal = sp.nodes.find((n) => n.role === "focal");
   const service = sp.nodes.find((n) => n.role === "service");
@@ -126,7 +118,6 @@ export function promptDetails(sp, lang) {
   ];
 }
 
-// The start, decision and highlighted step of a flowchart, as the gallery itself draws them.
 function flowExcerpt(s, defs) {
   const { DiagramEngine: Engine, DrawKit: Draw } = globalThis;
   const { plan } = Draw.planOf("flowchart TD\nstart([Start]) --> check{In stock?}\ncheck -->|yes| ship[Ship it]:::core");
