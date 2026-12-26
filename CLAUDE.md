@@ -1,21 +1,22 @@
 # CLAUDE.md
 
-動手前先讀完 [`CONTRIBUTING.md`](CONTRIBUTING.md) 的「改程式」到「用到別人的作品」，規則都寫在那裡。這裡只列 AI 助理另外要遵守的事。每個檔案的用途見 [`README.md`](README.md#files)。
+Before you start, read [`CONTRIBUTING.md`](CONTRIBUTING.md#change-the-code) from "Change the code" to "Using other people's work". The rules are there. This file lists only what AI assistants must also follow. For what each file does, see [`README.md`](README.md#files).
 
-## 範圍
+## Scope
 
-- 途中發現的其他問題告訴維護者，不要一起改。
-- 推送前先確認這個分支的 PR 還沒合併。已經合併就從最新的 `main` 重新開始。
+- Tell the maintainer about other problems you come across. Do not fix them in the same change.
+- Before you push, make sure the branch's PR has not been merged. If it has, start again from the latest `main`.
 
-## PR
+## PRs
 
-- 維護者要求時才開，說明用英文寫。
-- 不要自己合併，也不要開啟自動合併。按下合併代表審查通過，要由維護者來按。
+- Open one only when the maintainer asks, and write the description in English.
+- Do not merge it yourself or turn on auto-merge. Merging means the review is done, so the maintainer does it.
 
-## 先問維護者
+## Ask the maintainer first
 
-- 移除或改名指令的選項。
-- 新增任何依賴套件。
-- 改版本號、建立 Release 或發布到 npm。
-- 重拍全部縮圖。
-- 改 GitHub 的設定或保護規則，或刪除分支。
+- Pushing any commit. Say what changed and which branch it goes to.
+- Removing or renaming an option of the command.
+- Adding any dependency.
+- Changing the version number, creating a release or publishing to npm.
+- Retaking every thumbnail.
+- Changing GitHub settings or protection rules, or deleting a branch.
