@@ -77,7 +77,7 @@ const cards = inShownOrder(publicStyles).map((style, index) => card(style, lang,
     <div class="door">
       <h2>{t("放進 README 和 CI")}</h2>
       <p>{t("一行指令把 Mermaid 換成淺色和深色兩版 SVG，原始碼收在圖下面。不用安裝 Chromium。")}</p>
-      <pre data-raw id="readmeLine">npx --yes github:SeafoamHare/diagram-style-gallery README.md --dark blueprint-dark --write</pre>
+      <pre data-raw id="readmeLine">npx --yes --allow-git=root github:SeafoamHare/diagram-style-gallery README.md --dark blueprint-dark --write</pre>
       <div class="card-actions">
         <button class="btn btn-sm" data-copy-from="readmeLine">{t("複製指令")}</button>
         <a href={localIn(lang, "guides/mermaid-in-readme.html")}>{t("用 GitHub Action 自動更新")}</a>
