@@ -12,10 +12,11 @@ interface Props {
   preview?: { path: string; width: number; height: number };
   isTranslated?: boolean;
   bodyClass?: string;
+  view?: string;
   bodyStyle?: Record<string, string>;
 }
 
-const { lang, path, title, description, type = "website", isTranslated = true, bodyClass, bodyStyle } = Astro.props;
+const { lang, path, title, description, type = "website", isTranslated = true, bodyClass, bodyStyle, view } = Astro.props;
 const { card = { title, description } } = Astro.props;
 const { preview = { path: lang === "en" ? "assets/og-en.png" : "assets/og.png", width: 1200, height: 630 } } = Astro.props;
 const url = address(lang, path);
@@ -44,12 +45,12 @@ const url = address(lang, path);
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href={local("assets/favicon.svg")} type="image/svg+xml" />
     <slot name="head" />
-  </head>
-  <body class={bodyClass} style={bodyStyle}>
-    <slot />
     <script>
       import { countVisits } from "../scripts/visits";
       countVisits();
     </script>
+  </head>
+  <body class={bodyClass} data-view={view} style={bodyStyle}>
+    <slot />
   </body>
 </html>

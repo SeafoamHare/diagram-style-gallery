@@ -2,6 +2,7 @@
 import type { ComponentProps } from "astro/types";
 import { GOOGLE_FONTS_LINK } from "../../../core/draw/fonts.js";
 import { local } from "../addresses";
+import { TEXTS } from "../texts";
 import Page from "./Page.astro";
 
 interface Props extends ComponentProps<typeof Page> {
@@ -9,15 +10,22 @@ interface Props extends ComponentProps<typeof Page> {
 }
 
 const { hasWebFonts = true, type = "article", ...page } = Astro.props;
+const { copied, copyFailed } = TEXTS[page.lang];
 ---
 <Page {...page} type={type}>
   <Fragment slot="head">
     {hasWebFonts && <link href={GOOGLE_FONTS_LINK} rel="stylesheet" media="print" onload="this.media='all'" />}
     <link rel="stylesheet" href={local("assets/style-page.css")} />
-    <script is:inline src={local("assets/page.js")} defer></script>
     <slot name="head" />
   </Fragment>
   <header><slot name="header" /></header>
   <main><slot /></main>
   <footer><slot name="footer" /></footer>
+  <p class="note" role="status" data-copied={copied} data-failed={copyFailed}></p>
+  <script>
+    import { startCopyButtons } from "../scripts/copy-buttons";
+    import { startPasteForms } from "../scripts/paste-form";
+    startCopyButtons();
+    startPasteForms();
+  </script>
 </Page>

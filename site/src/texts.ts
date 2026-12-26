@@ -4,7 +4,12 @@ export const NAME = "Diagram Style Gallery";
 export const LANGUAGE_NAME: Record<Lang, string> = { zh: "中文", en: "English" };
 
 const zh = {
-  copy: "複製", share: "分享",
+  copy: "複製", share: "分享", copied: "已複製", copyFailed: "複製失敗，請手動選取",
+  home: {
+    title: "免費流程圖產生器｜打字就能畫，43 套風格，免登入",
+    description: "打幾行步驟或貼上 Mermaid，自動排成流程圖，套用藍圖、蒙德里安、清水模等 43 套風格，下載 PNG 或 SVG。免費、免登入。",
+    card: { title: "幾行字，變成好看的流程圖", description: "打幾行步驟或貼上 Mermaid，從 43 套風格挑一套，下載 PNG 或 SVG。免費、免登入、無浮水印。" },
+  },
   style: {
     title: "{0}流程圖風格｜貼上文字就能套用", described: "用「{0}」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。",
     picture: "{0}：{1}", from: "靈感：", draw: "用這套畫我的圖", open: "在圖鑑開啟", spec: "完整規格",
@@ -22,7 +27,12 @@ const zh = {
 };
 
 const en: typeof zh = {
-  copy: "Copy", share: "Share",
+  copy: "Copy", share: "Share", copied: "Copied", copyFailed: "Copying failed. Select the text by hand.",
+  home: {
+    title: "Free flowchart maker with 43 Mermaid styles, no sign-up",
+    description: "Turn plain steps or Mermaid flowcharts into styled diagrams: blueprint, Bauhaus, risograph and 30 more. Download PNG or SVG. Free, no account.",
+    card: { title: "Turn a few lines of text into a polished flowchart", description: "Type steps or paste Mermaid, pick one of 43 styles, download PNG or SVG. Free, no sign-up, no watermark." },
+  },
   style: {
     title: "{0} flowchart style for text or Mermaid", described: "Draw flowcharts in the {0} style from plain text or Mermaid. Download as PNG or SVG. ",
     picture: "{0}: {1}", from: "Inspired by: ", draw: "Use this for my diagram", open: "Open in gallery", spec: "Full spec",
