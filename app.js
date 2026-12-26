@@ -12,13 +12,13 @@
 
   const STORAGE_FAV = "dsg_favorites_v1";
   const STORAGE_THEME = "dsg_theme_v1";
-  const STUDIES = ["architecture", "flowchart", "sequence"]; // drawn by hand for each style
+  const STUDIES = ["architecture", "flowchart", "sequence"];
   const DIAGRAMS = ["everyday", ...STUDIES];
   const isEn = () => window.I18N.lang === "en";
   const isNarrow = () => window.matchMedia("(max-width: 960px)").matches;
 
   const state = {
-    viewMode: "gallery", // gallery | composer
+    viewMode: "gallery",
     category: "all",
     diagram: "everyday",
     mode: "all",
@@ -50,7 +50,6 @@
     try { localStorage.setItem(STORAGE_FAV, JSON.stringify([...state.favorites])); } catch {}
   }
 
-  /* ---- Theme & Language ---- */
   function initTheme() {
     let saved = null;
     try { saved = localStorage.getItem(STORAGE_THEME); } catch {}
@@ -71,14 +70,13 @@
     byId("btnTheme").textContent = isDark ? "☀" : "☾";
     byId("btnTheme").title = themeName;
     byId("btnTheme").setAttribute("aria-label", themeName);
-    const other = byId("btnLang"); // a real link, so that people and search engines without scripts can follow it
+    const other = byId("btnLang");
     other.textContent = isEn() ? "中文" : window.I18N.unsure && !isNarrow() ? "View in English" : "English";
     other.lang = other.hreflang = isEn() ? "zh-Hant" : "en";
     other.classList.toggle("btn-accent", window.I18N.unsure);
     byId("submitGuide").href = Parts.submitGuide();
   }
 
-  /* ---- Toast, Clipboard, Sharing ---- */
   let toastTimer = null;
   function showToast(msg, ms = 2400) {
     const el = byId("toast");
@@ -108,7 +106,6 @@
     document.body.removeChild(ta);
   }
 
-  // Phones get the system share sheet; everywhere else the link goes to the clipboard.
   function shareLink(url, title) {
     if (navigator.share && isNarrow()) {
       navigator.share({ title, url }).catch((err) => { if (err.name !== "AbortError") copyText(url, t("連結")); });
@@ -117,7 +114,6 @@
     }
   }
 
-  /* ---- Style Lookups ---- */
   function allStyles() {
     return [...state.customStyles, ...DATA.styles, ...state.communityStyles];
   }
@@ -135,13 +131,11 @@
   const promptOf = (s) => (s.recipe ? E.buildPromptFromRecipe(s.recipe, s.name) : field(s, "prompt"));
   const diagramLabel = (d) => t(DATA.diagramLabels[d]);
 
-  // Small picture for the style picker; the name is written next to it.
   function thumbnail(s) {
     if (s.recipe) return drawn(s, "everyday", `pick-${s.id}`, "span");
     return `<img src="${thumbSrc(s, "everyday")}" width="960" height="737" alt="" loading="lazy" decoding="async" />`;
   }
 
-  // tools/build.mjs has already written the home page as a first visit sees it. Drawing the same again would only make it flicker.
   let written = isEn() ? Boolean(Parts.home) : !Parts.home;
   const asWritten = () => written && !state.customStyles.length && !state.favorites.size;
 
@@ -162,32 +156,26 @@
     return true;
   }
 
-  /* ---- Views & Routes ----
-     #style/<id>[/<diagram>]  #compare/<id>,<id>[/<diagram>]  #composer[/<diagram>[/<preset>]]
-     #template/<id>[/<preset>]  #draw/<preset>/<percent-encoded text>  #r/<recipe>
-     #composer alone is the visitor's own diagram. */
   function routeHash() {
     if (state.inspectorId) return `#style/${state.inspectorId}/${state.inspectorDiagram}`;
     if (state.compareOpen) return `#compare/${state.compareIds.join(",")}/${state.compareDiagram}`;
     if (state.viewMode !== "composer") return "";
-    if (Composer.isBorrowed() && Share.IS_SHARED.test(location.hash)) return location.hash; // until the visitor changes something
+    if (Composer.isBorrowed() && Share.IS_SHARED.test(location.hash)) return location.hash;
     const template = Composer.openTemplate();
     if (template) return `#template/${template}`;
-    const diagram = Composer.diagram(); // kept in the address so a reload shows the same diagram
+    const diagram = Composer.diagram();
     return diagram === "mine" ? "#composer" : `#composer/${diagram}`;
   }
 
-  // push: a new step the Back button can undo. replace: the same step with other details.
   function syncUrl(how) {
     const hash = routeHash();
     if (hash === location.hash) return;
     const url = hash || location.pathname + location.search;
     try {
       history[how === "push" ? "pushState" : "replaceState"]({ depth: ((history.state && history.state.depth) || 0) + (how === "push" ? 1 : 0) }, "", url);
-    } catch { /* some browsers refuse history changes on file:// pages */ }
+    } catch { }
   }
 
-  // Close a dialog by going back when we opened it, so Back never reopens it.
   function leaveDialog(close) {
     if (history.state && history.state.depth > 0) history.back();
     else { close(); syncUrl("replace"); }
@@ -241,7 +229,7 @@
       if ([...STUDIES, "mine"].includes(rest[0])) Composer.setDiagram(rest[0]);
       else if (!rest[0]) Composer.setDiagram("mine");
       setViewMode("composer");
-      syncUrl("replace"); // Coming Back here must not reload the preset over later edits.
+      syncUrl("replace");
       return;
     }
     if (head === "template" && Composer.useSample(rest[0])) {
@@ -267,7 +255,6 @@
     byId("galleryView").classList.toggle("active", mode === "gallery");
     byId("composerView").classList.toggle("active", mode === "composer");
     if (mode === "composer") Composer.render();
-    // The button that switched views is gone now; its counterpart sits in the same place.
     if (changed && !document.activeElement.getClientRects().length) byId(mode === "composer" ? "btnModeGallery" : "btnModeComposer").focus({ preventScroll: true });
     renderCompareDock();
     if (changed) window.scrollTo({ top: 0 });
@@ -293,7 +280,7 @@
     Composer.pictureFirst(false);
     Composer.setDiagram("mine");
     goTo("composer");
-    if (!isNarrow()) byId("mineSource").focus({ preventScroll: true }); // on a phone the keyboard would hide the page
+    if (!isNarrow()) byId("mineSource").focus({ preventScroll: true });
   }
 
   function refreshCustomStyles() {
@@ -303,7 +290,6 @@
     renderGallery();
   }
 
-  /* ---- Filters ---- */
   function getFilteredStyles() {
     const q = state.query.trim().toLowerCase();
     const list = allStyles().filter((s) => {
@@ -330,8 +316,6 @@
     byId("categoryTabs").innerHTML = Parts.tabs(cats, allStyles(), state.category);
   }
 
-  /* ---- Gallery ---- */
-  // Styles added in the last weeks say so.
   function markNew() {
     const since = Date.now() - 45 * 864e5;
     for (const el of byId("galleryGrid").querySelectorAll("[data-added]")) {
@@ -385,7 +369,6 @@
     byId("diagramSelect").value = state.diagram;
   }
 
-  // Re-rendering replaces the pressed button, so hand focus to its successor.
   function keepFocus(selector, update) {
     const had = document.activeElement && document.activeElement.matches(selector);
     update();
@@ -428,7 +411,6 @@
     goBtn.textContent = state.compareIds.length < 2 ? t("再選 1 套即可對比") : t("開始並排對比 ({0})", state.compareIds.length);
   }
 
-  /* ---- Dialog plumbing: background goes inert, focus moves in and returns ---- */
   let returnFocus = null;
   function openDialog(modal) {
     if (!modal.classList.contains("open")) {
@@ -450,7 +432,6 @@
     returnFocus = null;
   }
 
-  /* ---- Inspector ---- */
   function openInspector(id, diag) {
     if (!getStyle(id)) return;
     showInspector(id, diag || state.diagram);
@@ -491,7 +472,6 @@
     syncUrl("replace");
   }
 
-  // Specimens are authored in Chinese. The English UI loads a translated copy instead.
   async function showSpecimen(wrap, s, diag) {
     const title = `${esc(styleName(s))}, ${diagramLabel(diag)}`;
     if (!isEn()) {
@@ -503,13 +483,12 @@
       const html = await Share.fetchSpecimen(s.files[diag]);
       if (state.inspectorId !== s.id || state.inspectorDiagram !== diag) return;
       wrap.innerHTML = `<iframe srcdoc="${esc(html)}" title="${title}"></iframe>`;
-    } catch { /* offline or file://: the preview stays */ }
+    } catch { }
   }
 
   const inspectedSVG = async (s, diag, prefix) =>
     (isDrawn(s, diag) ? E.renderDiagramSVG(diag, recipeFor(s), prefix) : Share.specimenSVG(await Share.fetchSpecimen(s.files[diag])));
 
-  /* ---- Enlarged view, shared by the inspector (phones) and "my diagram" ---- */
   const zoom = { scale: 1, width: 0 };
   function setZoom(scale) {
     const body = byId("zoomBody");
@@ -531,13 +510,10 @@
     zoom.width = svg ? svg.viewBox.baseVal.width : 960;
     zoom.scale = 1;
     byId("zoomDialog").showModal();
-    // A step of its own in the history, so Back closes the picture and not the page under it.
-    try { history.pushState({ depth: ((history.state && history.state.depth) || 0) + 1, zoom: true }, ""); } catch { /* file:// in some browsers */ }
+    try { history.pushState({ depth: ((history.state && history.state.depth) || 0) + 1, zoom: true }, ""); } catch { }
     const fit = body.clientWidth / zoom.width;
     const height = svg ? svg.viewBox.baseVal.height : 0;
     const whole = Math.min(fit, height ? body.clientHeight / height : fit);
-    // Phones start with about half the picture across, large enough to read without losing the whole.
-    // A picture larger than the screen both ways starts as a whole: its corner may well be empty.
     if (isNarrow()) setZoom(Math.max(0.65, Math.min(1, fit * 2)));
     else setZoom(fit < 1 && height > body.clientHeight ? whole : Math.max(1, Math.min(2, fit)));
     body.scrollTo(0, 0);
@@ -545,7 +521,6 @@
     if (first && isNarrow()) first.scrollIntoView({ block: "nearest", inline: "center" });
   }
 
-  // Click a spot to read it, click again to step back.
   function zoomAt(e, scale) {
     const body = byId("zoomBody");
     const pic = body.querySelector("svg, img");
@@ -583,7 +558,6 @@
     }
   }
 
-  // One text that works in any chat: the style, where the full spec is, and a place for the content.
   function promptForAI(prompt, spec, content, styleId, unsupported) {
     return [
       prompt,
@@ -605,7 +579,6 @@
   function renderInspector() {
     const s = getStyle(state.inspectorId);
     const diag = state.inspectorDiagram;
-    // On phones the full page would shrink to a sliver, so show the picture edge to edge.
     const live = !isNarrow();
 
     byId("inspectorTitle").textContent = styleName(s);
@@ -698,7 +671,6 @@
     on("btnSideFav", () => { toggleFavorite(s.id); renderSidebar(s); byId("btnSideFav").focus(); });
   }
 
-  /* ---- Compare (Grid + Split Curtain) ---- */
   function openCompare() {
     if (state.compareIds.length < 2) return;
     showCompare(state.diagram);
@@ -728,7 +700,6 @@
     });
     byId("btnCmpGrid").classList.toggle("active", state.compareView === "grid");
     byId("btnCmpSplit").classList.toggle("active", state.compareView === "split");
-    // Sharing only makes sense when everyone can see every style in the list.
     byId("btnCmpShare").style.display = state.compareIds.some((id) => getStyle(id).isUserCustom) ? "none" : "";
 
     if (state.compareView === "split") { renderSplit(); return; }
@@ -795,7 +766,6 @@
     moveTo(state.splitPct);
   }
 
-  /* ---- Global Events ---- */
   const CLICK_ACTIONS = [
     ["[data-copy-hex]", (el) => copyText(el.dataset.copyHex, `${el.dataset.copyName} ${el.dataset.copyHex}`)],
     ["[data-use]", (el) => openInComposer(el.dataset.use)],
@@ -860,7 +830,6 @@
       for (const [selector, run] of CLICK_ACTIONS) {
         const el = e.target.closest(selector);
         if (!el) continue;
-        // Let modified clicks on style links open a new tab as usual.
         if (el.tagName === "A" && (e.metaKey || e.ctrlKey || e.shiftKey)) return;
         e.preventDefault();
         run(el);
@@ -876,7 +845,6 @@
     byId("btnInspNext").onclick = () => stepInspector(1);
     byId("btnInspShare").onclick = () => {
       const s = getStyle(state.inspectorId);
-      // A style saved in this browser means nothing to others, so send its recipe instead.
       const url = s.isUserCustom
         ? `${Share.siteBase()}#r/${Share.encodeRecipe({ name: s.name, diagram: state.inspectorDiagram, recipe: s.recipe })}`
         : Share.styleUrl(s);
@@ -893,7 +861,7 @@
       zoomAt(e, zoom.scale < 0.95 ? 1 : zoom.scale < 1.9 && whole >= 1 ? 2 : whole);
     };
     byId("zoomBody").addEventListener("wheel", (e) => {
-      if (!e.ctrlKey && !e.metaKey) return; // plain scrolling moves the picture
+      if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
       zoomAt(e, zoom.scale * Math.exp(-e.deltaY / 300));
     }, { passive: false });
@@ -915,7 +883,6 @@
     };
     byId("btnCmpGrid").onclick = () => { state.compareView = "grid"; renderCompareModal(); };
     byId("btnCmpSplit").onclick = () => { state.compareView = "split"; renderCompareModal(); };
-    // Menus close like menus: on a choice, a click elsewhere, or Escape.
     const menu = byId("moreMenu");
     document.addEventListener("click", (e) => {
       if (!menu.open || e.target.closest("#moreMenu > summary")) return;
@@ -926,7 +893,6 @@
       if (e.key === "Escape") { menu.open = false; menu.querySelector("summary").focus(); }
     });
 
-    // Paste a diagram anywhere and it is drawn: no button or box to find first.
     document.addEventListener("paste", (e) => {
       if (e.target.closest("input, textarea") || state.inspectorId || state.compareOpen || document.querySelector("dialog[open]")) return;
       const text = e.clipboardData ? e.clipboardData.getData("text/plain") : "";
@@ -979,11 +945,9 @@
 
   window.GalleryApp = {
     showToast, copyText, shareLink, refreshCustomStyles, styleName, syncUrl, isNarrow, getStyle, thumbnail, promptForAI, specUrl, openZoom,
-    // The interactive and the animated sample differ from "default" only in ways a picture cannot show.
     pickerStyles: () => Parts.interleave(allStyles()).filter((s) => !window.DrawKit.NOT_FOR_PICTURES.includes(s.id)),
   };
 
-  /* ---- Boot ---- */
   initTheme();
   window.I18N.apply();
   Composer.init();

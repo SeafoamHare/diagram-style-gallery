@@ -18,7 +18,6 @@ const TEXT = `flowchart LR
   pay -.-> bank{{銀行}}:::ext
   db --> gw`;
 
-// tools/draw.mjs promises the same picture as the site. Only the prefix of the ids inside may differ.
 async function expectSame(page, info, id, sourceFile) {
   const samePicture = (svg) => svg.replace(/dsg-[a-z0-9]+-/g, "id-");
   await page.click(`[data-pick="${id}"]`);

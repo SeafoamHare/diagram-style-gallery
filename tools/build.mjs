@@ -1,14 +1,4 @@
 #!/usr/bin/env node
-/* Builds every generated file from its sources. No dependencies; needs Node 20+.
-
-     node tools/build.mjs            write generated files
-     node tools/build.mjs --check    exit 1 if a generated file is stale or a source is invalid (used in CI)
-
-   Sources:   catalog.json, profiles/<id>.json, specimens/, i18n/*.json, community/<id>.json, samples.js,
-              tools/template-pages.mjs, tools/guide-pages.mjs, home-parts.js, index.html
-   Generated: catalog.js, profiles/<id>.md, profiles/<id>.en.md, styles/<id>.html, templates.html, templates/<id>.html,
-              en/index.html, en/styles/<id>.html, en/templates.html, en/templates/<id>.html, guides/<id>.html, en/guides/<id>.html, llms.txt, skills/styled-diagrams/SKILL.md,
-              sitemap.xml, and inside index.html the parts between build: comments */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,9 +15,8 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const problems = [];
 const outputs = new Map();
 
-/* ---- The browser engine doubles as the recipe validator ---- */
 globalThis.window = globalThis;
-globalThis.location = new URL("https://example.com/?lang=en"); // translateDiagram() turns specimens into English
+globalThis.location = new URL("https://example.com/?lang=en");
 globalThis.DIAGRAM_TEXT_EN = json("i18n/diagram-text.en.json");
 await import("../i18n.js");
 await import("../flow-layout.js");
@@ -42,7 +31,6 @@ const Draw = globalThis.DrawKit;
 const { SITE } = Draw;
 const canDraw = (id) => !Draw.NOT_FOR_PICTURES.includes(id);
 
-/* ---- Built-in styles ---- */
 const catalog = json("catalog.json");
 const english = json("i18n/styles.en.json");
 const LABEL = {
@@ -50,7 +38,6 @@ const LABEL = {
   en: { everyday: "Everyday process", architecture: "Architecture", flowchart: "Flowchart", sequence: "Sequence" },
 };
 
-// The first picture on a style's page, which is what a link to it shows.
 const previewOf = (s, lang) => `thumbs/${lang === "en" ? "en/" : ""}${s.id}-${canDraw(s.id) ? "everyday" : s.diagrams[0]}.jpg`;
 const styles = catalog.styles.map((s) => {
   const en = english[s.id];
@@ -70,7 +57,6 @@ const styles = catalog.styles.map((s) => {
   }
   const source = catalog.sources[s.basedOn];
   if (s.basedOn && !source) problems.push(`catalog.json: "${s.id}" is based on "${s.basedOn}", which is not in "sources"`);
-  // The licence asks for its notice in every copy, and specimens are downloaded one at a time.
   if (source) for (const f of Object.values(s.files)) if (!read(f).includes(source.copyright)) problems.push(`${f}: the "${source.copyright}" notice is missing`);
   const html = read(s.files[s.diagrams[0]]);
   const specimen = { zh: readSpecimen(html), en: readSpecimen(Engine.translateDiagram(html)) };
@@ -95,7 +81,6 @@ const styles = catalog.styles.map((s) => {
   };
 });
 
-/* ---- Community styles: one JSON file each, rendered live from the recipe ---- */
 const HANDLE = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
 const community = readdirSync(join(ROOT, "community")).filter((f) => f.endsWith(".json") && !f.startsWith("_")).sort().map((file) => {
   const where = `community/${file}`;
@@ -109,7 +94,7 @@ const community = readdirSync(join(ROOT, "community")).filter((f) => f.endsWith(
   if (typeof inspiration !== "string" || !inspiration.trim() || inspiration.length > 120) problems.push(`${where}: "inspiration" must be 1–120 characters`);
   if (author && !HANDLE.test(author)) problems.push(`${where}: "author" is not a GitHub handle`);
   if (!recipe || typeof recipe !== "object") { problems.push(`${where}: "recipe" is missing`); return null; }
-  const missing = Engine.RECIPE_KEYS.filter((k) => k !== "frame" && !Object.hasOwn(recipe, k)); // frames came later
+  const missing = Engine.RECIPE_KEYS.filter((k) => k !== "frame" && !Object.hasOwn(recipe, k));
   const unknown = Object.keys(recipe).filter((k) => !Engine.RECIPE_KEYS.includes(k));
   const { recipe: clean, invalid } = Engine.sanitizeRecipe(recipe, { frame: "none" });
   if (missing.length) problems.push(`${where}: recipe is missing ${missing.join(", ")}`);
@@ -122,7 +107,6 @@ const community = readdirSync(join(ROOT, "community")).filter((f) => f.endsWith(
   return { id, name, inspiration, author: author || "", page: `styles/${id}.html`, recipe: clean };
 }).filter(Boolean);
 
-/* ---- Words people search with, and what each style is good for ---- */
 const search = json("i18n/search.json");
 for (const [where, ids] of [...search.uses.map((u) => [u.id, u.styles]), ...Object.entries(search.words)]) {
   for (const id of ids) if (!styles.some((s) => s.id === id)) problems.push(`i18n/search.json: "${where}" names an unknown style "${id}"`);
@@ -133,7 +117,6 @@ const wordsFor = (s) => [
   ...Object.entries(search.words).filter(([, ids]) => ids.includes(s.id)).map(([words]) => words),
 ].join(" ");
 
-/* ---- catalog.js ---- */
 const totalDiagrams = styles.reduce((n, s) => n + s.diagrams.length, 0);
 if (catalog.totalStyles !== styles.length || catalog.totalDiagrams !== totalDiagrams) {
   problems.push(`catalog.json: totals should be ${styles.length} styles and ${totalDiagrams} diagrams`);
@@ -145,8 +128,7 @@ const forBrowser = {
   diagramLabels: catalog.diagramLabels,
   sources: catalog.sources,
   uses: search.uses.map(({ id, label }) => ({ id, label })),
-  moods: search.words, // the styles for each group of words, best first
-  // Styles the engine can draw in are shown with the everyday diagram first.
+  moods: search.words,
   styles: styles.map(({ specimen, spec, source, ...s }) => ({
     ...s,
     diagrams: [...(canDraw(s.id) ? ["everyday"] : []), ...s.diagrams],
@@ -160,7 +142,6 @@ window.DIAGRAM_GALLERY_CATALOG = ${JSON.stringify(forBrowser, null, 1)};
 window.DIAGRAM_TEXT_EN = ${JSON.stringify(json("i18n/diagram-text.en.json"), null, 1)};
 `);
 
-/* ---- Full specs for people and agents ---- */
 for (const s of styles) {
   if (!s.specimen) continue;
   outputs.set(`profiles/${s.id}.md`, specMarkdown({ ...s, specimen: s.specimen.zh }, "zh", SITE));
@@ -173,7 +154,6 @@ const alternates = (zh, en) => `<link rel="alternate" hreflang="zh-Hant" href="$
   <link rel="alternate" hreflang="en" href="${SITE}${en}" />
   <link rel="alternate" hreflang="x-default" href="${SITE}${en}" />`;
 
-/* ---- A static page per style and language, so links get their own preview image and search result ---- */
 const STYLE_PAGE = {
   zh: {
     lang: "zh-Hant", base: "../", thumbs: "thumbs/", spec: ".md",
@@ -192,7 +172,6 @@ const STYLE_PAGE = {
     adapted: (src, licence) => `Adapted from <a href="${src.url}">${src.name}</a> by ${src.holder}, used under the <a href="${licence}">MIT licence</a>.`,
   },
 };
-// A style in community/ has one page for both languages.
 const pageOf = (s, lang) => (lang === "en" && s.en ? s.en.page : s.page);
 const nameOf = (s, lang) => (lang === "en" && s.enName ? s.enName : s.name);
 function stylePage(s, i, lang) {
@@ -205,7 +184,6 @@ function stylePage(s, i, lang) {
   const title = canDraw(s.id) ? w.title.replace("{0}", name) : `${name} · Diagram Style Gallery`;
   const shown = [...(canDraw(s.id) ? ["everyday"] : []), ...s.diagrams];
   const url = `${SITE}${pageOf(s, lang)}`;
-  // The files of the specimens are Chinese; the English gallery shows them translated.
   const larger = (d) => (lang === "zh" && s.files[d] ? `${w.base}${s.files[d]}` : `../#style/${s.id}/${d}`);
   const figure = (d) => `
       <figure>
@@ -282,7 +260,6 @@ function stylePage(s, i, lang) {
 }
 styles.forEach((s, i) => { if (s.en) for (const lang of ["zh", "en"]) outputs.set(pageOf(s, lang), stylePage(s, i, lang)); });
 
-/* ---- The same for every accepted submission, with its maker's name on it ---- */
 function communityPage(s) {
   const { recipe } = s;
   const url = `${SITE}${s.page}`;
@@ -352,7 +329,6 @@ function communityPage(s) {
 }
 if (!problems.length) for (const s of community) outputs.set(s.page, communityPage(s));
 
-/* ---- Templates: every sample text with the picture it makes ---- */
 const PAGES = {
   zh: {
     lang: "zh-Hant", path: "templates.html", home: "", base: "",
@@ -375,7 +351,6 @@ const PAGES = {
 };
 const samples = globalThis.FLOW_SAMPLES;
 const styleOf = (x) => styles.find((s) => s.id === x.style);
-// `id` keeps the names inside two pictures on one page apart.
 function templatePicture(id, x, text, where) {
   const res = Draw.planOf(text);
   if (!res.ok || !styleOf(x)) { problems.push(`${where} cannot be drawn`); return ""; }
@@ -447,18 +422,16 @@ function templatesPage(lang) {
 outputs.set("templates.html", templatesPage("zh"));
 outputs.set("en/templates.html", templatesPage("en"));
 
-/* ---- A page for each template, for people who search for that one process ---- */
 const templatePath = (lang, id) => `${PAGES[lang].home}templates/${id}.html`;
 const templateImage = (lang, id) => `thumbs/${PAGES[lang].home}templates/${id}.png`;
 function templatePage(x, i, lang) {
   const w = PAGES[lang];
   const page = TEMPLATE_PAGES[x.id][lang];
   const where = `tools/template-pages.mjs: "${x.id}" (${lang})`;
-  const base = `../${w.base}`; // the site's root, and ../ is the home page in this language
+  const base = `../${w.base}`;
   const style = styleOf(x);
   const url = `${SITE}${templatePath(lang, x.id)}`;
   const { variant } = page;
-  // Others of the same kind first, then whatever comes next.
   const following = samples.map((_, step) => samples[(i + step) % samples.length]).slice(1);
   const more = [...following.filter((o) => o.group === x.group), ...following.filter((o) => o.group !== x.group)].slice(0, 4);
   const picture = templateImage(lang, `${x.id}-picture`);
@@ -528,7 +501,6 @@ function templatePage(x, i, lang) {
 </html>
 `;
 }
-/* ---- Guides: one question each, answered with the tool at hand ---- */
 const guidePath = (lang, id) => `${PAGES[lang].home}guides/${id}.html`;
 const coded = (text) => esc(text).replace(/`([^`]+)`/g, "<code>$1</code>");
 function guidePage(id, lang) {
@@ -614,7 +586,6 @@ samples.forEach((x, i) => {
   for (const lang of ["zh", "en"]) outputs.set(templatePath(lang, x.id), templatePage(x, i, lang));
 });
 
-/* ---- Indexes ---- */
 const usableStyles = styles.filter((s) => canDraw(s.id));
 const mermaidExample = "flowchart TD\n  start([Order arrives]) --> stock{In stock?}\n  stock -->|yes| ship[Pack and ship]:::core\n  stock -->|no| wait[Tell the customer]";
 const HOW_TO_DRAW = `## Write the diagram
@@ -659,7 +630,6 @@ Text after # stays in the browser and is not sent to the server.
 Only when the diagram needs a layout of its own, read the style's spec at ${SITE}profiles/<style id>.en.md. It has colours, sizes, type, line weights, paste-ready SVG <defs> and reference excerpts.
 `;
 
-// The same words the gallery's search understands, so "something cute" means the same to an assistant.
 const MOODS = `## Pick by mood
 
 ${Object.entries(search.words).map(([words, ids]) => `- ${words}: ${ids.filter(canDraw).map((id) => `\`${id}\``).join(", ")}`).join("\n")}
@@ -721,8 +691,6 @@ ${["", "en/", "templates.html", "en/templates.html", ...["zh", "en"].flatMap((la
 
 const withLinks = (html, label, lang = "zh", base = "") => html.replace(/(<!-- build:style-links -->)[\s\S]*?(<!-- \/build:style-links -->)/,
   (m, open, close) => `${open}<ul>${[...styles, ...community].map((s) => `<li><a href="${base}${pageOf(s, lang)}">${esc(s.enName ? label(s) : s.name)}</a></li>`).join("")}</ul>${close}`);
-/* What a first visit shows is written into the page, so nothing jumps while the scripts load and search engines
-   see every style. The page draws the same pieces itself later, from home-parts.js. */
 const PIECE = /(<!-- build:(hero-[a-z]+|tabs|uses|gallery) -->)[\s\S]*?(<!-- \/build:\2 -->)/g;
 function withPieces(html, lang) {
   const before = globalThis.I18N;
@@ -746,7 +714,6 @@ const home = withLinks(read("index.html"), (s) => `${s.name} · ${s.enName}`);
 outputs.set("index.html", withPieces(home, "zh"));
 for (const [, n] of home.replace(PIECE, "").matchAll(/(\d+) 套/g)) if (Number(n) !== usableStyles.length) problems.push(`index.html: says ${n} styles, there are ${usableStyles.length} to draw in`);
 
-/* ---- The English home page: the same page, already translated, for readers and search engines ---- */
 function englishHome() {
   const unesc = (s) => s.replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
   const say = (text) => {
@@ -755,10 +722,9 @@ function englishHome() {
     if (/[\u4e00-\u9fff]/.test(key) && key !== "中文") problems.push(`i18n.js: no English for "${key}" in index.html`);
     return text;
   };
-  const page = home.replace(/<ul>.*?<\/ul>(?=<!-- \/build:style-links)/, "") // names of styles stay as they are
+  const page = home.replace(/<ul>.*?<\/ul>(?=<!-- \/build:style-links)/, "")
     .replace(PIECE, "$1$3")
     .replace(/<a class="btn" id="btnLang".*?<\/a>/, `<a class="btn" id="btnLang" href="./" hreflang="zh-Hant" lang="zh-Hant" data-raw>中文</a>`)
-    .replace(/<!-- tools\/build[^>]*-->/, "<!-- Generated by tools/build.mjs from index.html -->")
     .replace('<html lang="zh-Hant"', '<html lang="en" data-home="../"')
     .replace("CONTRIBUTING.zh-TW.md", "CONTRIBUTING.md")
     .replace(/>([^<>]*[\u4e00-\u9fff][^<>]*)</g, (m, text) => `>${say(text)}<`)
@@ -770,7 +736,6 @@ function englishHome() {
 }
 outputs.set("en/index.html", englishHome());
 
-/* ---- Write or compare ---- */
 const stale = [];
 for (const [path, content] of outputs) {
   const full = join(ROOT, path);

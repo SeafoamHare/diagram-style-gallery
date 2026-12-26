@@ -1,8 +1,3 @@
-/* ==========================================================================
-   Diagram Style Gallery — changes made on the picture, written back into its text
-   The text stays the only source: every change is tried on it, read again, and kept only when the
-   diagram differs in nothing but that change. No DOM in here.
-   ========================================================================== */
 (function () {
   "use strict";
 
@@ -10,7 +5,6 @@
   const read = (source) => { const res = Flow.parse(source); return res.ok ? res.graph : null; };
   const oneLine = (text) => String(text).replace(/\s+/g, " ").trim();
 
-  // What a name may touch on either side: the start or end of a line, a space, an arrow, a bracket, a mark.
   const LEFT = "(?<=^|[\\s>＞→:：.．,，、。;；)）\\]】}|\"'`(（\\[{/\\\\*_-])";
   const RIGHT = "(?=$|[\\s\\-－–—=＝<>＞→~:：,，、。;；(（\\[【{|\"'`)）\\]}/\\\\*_&])";
   const WIDE = { "?": "?？", "!": "!！", "(": "(（", ")": ")）", ",": ",，", ":": ":：" };
@@ -24,7 +18,6 @@
     return new RegExp(`${LEFT}${chars.join("[ \\t]*")}${RIGHT}`, "gim");
   }
 
-  // Same boxes, same lines, same words, apart from the box at `at`.
   function onlyRenamed(a, b, at, name) {
     const place = (g) => new Map(g.nodes.map((n, i) => [n.id, i]));
     const [p, q] = [place(a), place(b)];
@@ -33,8 +26,6 @@
       && a.nodes.every((n, i) => (i === at ? oneLine(b.nodes[i].lines[0]) === name : n.lines.join("\n") === b.nodes[i].lines.join("\n")));
   }
 
-  /* Gives the box `id` another name. Returns { source, id } with the id the box has now,
-     or null when that cannot be done without changing something else. */
   function rename(source, id, wanted) {
     const before = read(source);
     const name = oneLine(wanted);
@@ -51,13 +42,12 @@
       for (const [start, end] of spots) { out += source.slice(from, start) + text; from = end; }
       return out + source.slice(from);
     };
-    // Marks such as ( or " need quotes around the whole label, which may go on after the first line.
     const inQuotes = ([start]) => source[start - 1] === '"';
     const wholeLabel = ([start, end]) => {
       const rest = (/[[({]/.test(source[start - 1] || "") && source.slice(end).match(/^[^\])}|"\n]*/)) || [""];
       return put([[start, end + rest[0].length]], `${quoted.slice(0, -1)}${rest[0]}"`);
     };
-    const bare = !before.steps && old === id; // a box that is only an id so far gets a name beside it
+    const bare = !before.steps && old === id;
     const tries = [
       ...(bare ? [
         ...all.map((spot) => () => put([spot], `${source.slice(...spot)}${/["|()[\]{}<>]/.test(name) ? `[${quoted}]` : `[${name}]`}`)),
@@ -65,7 +55,6 @@
         () => `${source.replace(/\s+$/, "")}\n  state ${quoted} as ${id}`,
       ] : []),
       () => put(all, name),
-      // In Mermaid the same words can also name something else, so only one place may be the right one.
       ...all.flatMap((spot) => [() => put([spot], name), () => (inQuotes(spot) ? put([spot], quoted.slice(1, -1)) : wholeLabel(spot))]),
     ];
     for (const attempt of tries) {
@@ -73,7 +62,6 @@
       const after = read(text);
       if (after && onlyRenamed(before, after, at, name)) return { source: text, id: after.nodes[at].id };
     }
-    // Calling a step by the name of another one makes them one step, which is how a slip is mended.
     if (before.steps) {
       const other = before.nodes.find((n) => oneLine(n.lines[0]) === name);
       const after = other && read(put(all, name));
@@ -82,7 +70,6 @@
     return null;
   }
 
-  /* Adds a box after `id`. Returns { source, id } of the new box, or null. */
   function addAfter(source, id, wanted) {
     const before = read(source);
     const from = before && before.nodes.find((n) => n.id === id);

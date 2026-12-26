@@ -1,6 +1,4 @@
 #!/usr/bin/env node
-/* Draws Mermaid diagrams and plain steps in a gallery style, exactly as the website does.
-   No browser and no dependencies; needs Node 20+. Run it with --help for the options. */
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join, relative } from "node:path";
 import { parseArgs } from "node:util";
@@ -8,7 +6,6 @@ import { parseArgs } from "node:util";
 const chinese = /^zh/i.test(process.env.LC_ALL || process.env.LC_MESSAGES || process.env.LANG || "");
 const say = (zh, en) => (chinese ? zh : en);
 
-// The page's own files, in the order index.html loads them.
 globalThis.window = globalThis;
 globalThis.location = new URL(`https://seafoamhare.github.io/diagram-style-gallery/?lang=${chinese ? "zh" : "en"}`);
 for (const file of ["i18n", "catalog", "flow-layout", "other-diagrams", "templates", "draw", "share"]) await import(`../${file}.js`);
@@ -66,7 +63,6 @@ const HELP = say(`用法：node tools/draw.mjs <檔案或資料夾…> [選項]
 class UsageError extends Error {}
 const wrong = (zh, en) => { throw new UsageError(say(zh, en)); };
 
-/* ---- Style ---- */
 function readStyle(value) {
   const BASE = Draw.PRESET_RECIPES["concrete-fluted"];
   const link = value.match(/#r\/([\w-]+)/);
@@ -92,12 +88,8 @@ function readStyle(value) {
   );
 }
 
-/* ---- Files ---- */
 const MERMAID = /\.(?:mmd|mermaid)$/i;
 const MARKDOWN = /\.(?:md|markdown)$/i;
-/* `line`: how many lines of the document come before the block, so messages can name the right one.
-   `name`: what --write called it, so its picture keeps its file when blocks are added, moved or removed.
-   `from`, `to`: the part of the document that --write replaces. */
 function mermaidBlocks(text) {
   const written = [...text.matchAll(/^[ \t]*<!-- diagram ([^\s>]+) -->\r?\n[\s\S]*?^[ \t]*<!-- \/diagram -->/gm)].map((m) => ({ name: m[1], from: m.index, to: m.index + m[0].length }));
   return [...text.matchAll(/^([ \t]*)(`{3,}|~{3,})[ \t]*mermaid\b.*\r?\n([\s\S]*?)^[ \t]*\2[ \t]*$/gm)].map((m) => ({
@@ -108,7 +100,6 @@ function mermaidBlocks(text) {
     ...(written.find((w) => m.index > w.from && m.index < w.to) || { name: "", from: m.index, to: m.index + m[0].length }),
   }));
 }
-// Named after its title, or numbered. Names already in use are left alone.
 function nameBlocks(blocks) {
   const taken = new Set(blocks.map((b) => b.name).filter(Boolean));
   blocks.forEach((b, i) => {
@@ -151,7 +142,6 @@ function collect(args, { out, write }) {
   return jobs.filter((job, i) => jobs.findIndex((o) => o.file === job.file && o.target === job.target) === i);
 }
 
-// One picture per job and style; no two may end up in the same file.
 function pictures(jobs, styles) {
   const unique = jobs.flatMap((job) => styles.map(({ style, suffix }) => ({ ...job, style, suffix, target: `${job.target}${suffix}.svg` })));
   for (const job of unique) {
@@ -161,7 +151,6 @@ function pictures(jobs, styles) {
   return unique;
 }
 
-/* ---- Drawing ---- */
 function draw(source, name, style, mermaidOnly, paper) {
   const fail = ({ line, code, detail }) => ({ error: { line, code, message: t(Draw.PARSE_ERRORS[code], detail) } });
   const res = Draw.planOf(source, { paper });
@@ -184,7 +173,6 @@ function run({ file, target, source, line, lenient, mermaid, style }, options) {
   const { svg, error, ...facts } = draw(source, basename(target, ".svg"), style, mermaid, options.page);
   if (error) {
     if (error.line) error.line += line;
-    // A folder or document may well hold class diagrams and others for a different tool.
     return { source: file, status: lenient && error.code === "unsupported" ? "skipped" : "error", error };
   }
   const result = { source: file, output: target, status: "", ...facts, ...(options.link && { edit: editLink(source, style, options.page) }) };
@@ -200,13 +188,10 @@ function run({ file, target, source, line, lenient, mermaid, style }, options) {
   return { ...result, status: "written" };
 }
 
-/* ---- Pictures inside a document ---- */
-// Short where the style has a name; a changed style travels as a recipe. Brackets would end a Markdown link.
 function readerLink(source, style, paper) {
   const plain = style.baseId && !style.recoloured ? `${Share.SITE}#draw/${style.baseId}${paper ? `@${paper}` : ""}/${encodeURIComponent(source.trim())}` : editLink(source, style, paper);
   return plain && plain.length < 8000 ? plain.replace(/\(/g, "%28").replace(/\)/g, "%29") : "";
 }
-// The document with every block replaced by its picture and the folded source.
 function withPictures(text, parts, paper) {
   let out = "";
   let from = 0;
@@ -227,7 +212,6 @@ function withPictures(text, parts, paper) {
   return out + text.slice(from);
 }
 
-// What to paste into a README: the picture, or the pair that follows the reader's light or dark mode.
 function embedHTML(light, dark) {
   const near = (path) => relative(dirname(light.source), path).replace(/\\/g, "/");
   const alt = (light.title || basename(light.output, ".svg")).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
@@ -301,7 +285,7 @@ function main() {
   const all = jobs.map((job) => run(job, options));
   jobs.forEach((job, i) => {
     if (options.check || job.suffix || !all[i].output || !(job.embed || styles.length > 1)) return;
-    const last = i + styles.length - 1; // the dark version comes right after the light one
+    const last = i + styles.length - 1;
     if (!options.write || !job.embed) all[last].embed = embedHTML(all[i], last > i ? all[last] : null);
   });
   if (options.write) {
@@ -316,7 +300,7 @@ function main() {
       jobs.push({});
     }
   }
-  const results = all.filter((r, i) => r.output || !jobs[i].suffix); // what cannot be read is said once, not once per style
+  const results = all.filter((r, i) => r.output || !jobs[i].suffix);
   const bad = results.filter((r) => r.status === "error" || r.status === "stale");
   if (bad.length) process.exitCode = 1;
   if (options.json) console.log(JSON.stringify({ ok: !bad.length, results }, null, 2));

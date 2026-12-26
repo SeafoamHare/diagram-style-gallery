@@ -1,9 +1,3 @@
-/* What each template's own page says, besides the text and picture that come from samples.js.
-   Read by tools/build.mjs (templates/<id>.html, en/templates/<id>.html) and tools/thumbs.mjs.
-     title    the search result        heading  the top of the page
-     lead     who it helps and what it settles
-     decide   what to settle before using it; `code` is set as code
-     variant  a second diagram people often need next, drawn in the same style */
 export const TEMPLATE_PAGES = {
   "leave-request": {
     zh: {

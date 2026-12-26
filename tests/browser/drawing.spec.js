@@ -14,7 +14,7 @@ test.describe("text becomes a picture", () => {
     await expect(page).toHaveURL(/#composer$/);
     await expect(picture(page)).toContainText("下單");
     await expect(boxes(page)).toHaveCount(4);
-    await expect(page.locator("#composerStage [data-layer=heading]")).toHaveCount(0); // no title nobody asked for
+    await expect(page.locator("#composerStage [data-layer=heading]")).toHaveCount(0);
     const png = await downloadedBy(page, () => page.click("#btnCompPng"));
     expect(png.name).toBe("下單.png");
     expect(png.bytes.subarray(1, 4).toString()).toBe("PNG");
@@ -70,7 +70,7 @@ test.describe("text becomes a picture", () => {
     await source(page).fill("erDiagram\n A ||--o{ B : has");
     expect(await copiedBy(page, () => page.click("#btnMineAsk"))).toContain("A ||--o{ B : has");
     await source(page).fill("幫我畫一張請假流程圖");
-    await expect(page.locator("#btnMineAsk")).toHaveText("請 AI 整理成步驟"); // the button changes a moment after typing stops
+    await expect(page.locator("#btnMineAsk")).toHaveText("請 AI 整理成步驟");
     const ask = await copiedBy(page, () => page.click("#btnMineAsk"));
     expect(ask).toContain("步驟A -> 步驟B");
     expect(ask).toContain("幫我畫一張請假流程圖");
@@ -232,7 +232,7 @@ test.describe("style, colour and highlight", () => {
     await page.press("#mainHex", "Tab");
     await expect(note).toContainText("#1b4f9c");
     await expect.poll(() => markup(page)).toContain("#0a7d5a");
-    await page.fill("#mainHex", "#FE0"); // yellow on white cannot be read
+    await page.fill("#mainHex", "#FE0");
     await page.press("#mainHex", "Enter");
     await expect(note).toContainText("#ffee00");
     const used = (await note.textContent()).match(/#[\da-f]{6}/g)[1];

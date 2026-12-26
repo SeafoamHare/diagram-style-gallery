@@ -1,7 +1,7 @@
 import { devices } from "playwright/test";
 import { boxes, expect, open, picture, source, test } from "./helpers.js";
 
-const asPhone = ({ defaultBrowserType, ...device }) => device; // Chromium stands in for every phone
+const asPhone = ({ defaultBrowserType, ...device }) => device;
 test.use({ ...asPhone(devices["iPhone 13"]), permissions: [] });
 
 const fitsWidth = (page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
@@ -13,7 +13,7 @@ const tooSmall = (page) => page.evaluate(() => [...document.querySelectorAll("bu
 test("everything is large enough for a finger and nothing runs off the side", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".card").first()).toBeVisible();
-  await expect(page.locator(".controls-wrap")).toHaveCSS("position", "static"); // filters scroll away
+  await expect(page.locator(".controls-wrap")).toHaveCSS("position", "static");
   expect(await tooSmall(page)).toEqual([]);
   expect(await fitsWidth(page)).toBe(true);
   await page.tap("#btnModeComposer");

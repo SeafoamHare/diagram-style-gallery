@@ -1,16 +1,9 @@
-/* ==========================================================================
-   Diagram Style Gallery — Traditional Chinese / English UI
-   Chinese is the source language: strings stay readable where they are used, and
-   EN maps each one to English. `localize(root)` translates rendered markup;
-   `t()` covers strings with values in them. User text and SVGs are left alone.
-   ========================================================================== */
 (function () {
   "use strict";
 
   const STORAGE_LANG = "dsg_lang_v1";
 
   const EN = {
-    /* Header & navigation */
     "跳到圖鑑": "Skip to gallery",
     "跳到文字框": "Skip to the text box",
     "長按圖片儲存": "Hold the picture to save it",
@@ -19,7 +12,6 @@
     "★ 收藏 ({0})": "★ Saved ({0})",
     "切換語言": "Switch language",
 
-    /* Filters */
     "篩選與切換控制列": "Filters",
     "系統架構圖": "Architecture",
     "Agent 流程圖": "Flowchart",
@@ -42,7 +34,6 @@
     "社群投稿": "Community",
     "✦ 我的自訂": "✦ My styles",
 
-    /* Tags: the English search box matches these */
     "儀器": "Instrument",
     "動畫": "Animated",
     "單色": "Monochrome",
@@ -62,7 +53,6 @@
     "典雅": "Elegant", "可愛": "Cute", "台灣": "Taiwan", "彩色": "Colourful", "復古": "Retro", "東方": "East Asian", "活潑": "Playful",
     "溫暖": "Warm", "獨立刊物": "Zine", "粉彩": "Pastel", "霓虹": "Neon",
 
-    /* Cards */
     "自訂": "Custom",
     "社群": "Community",
     "新": "New",
@@ -96,7 +86,6 @@
     "開始做一套": "Start building",
     "怎麼投稿": "How it works",
 
-    /* Toasts */
     "已複製 {0}": "Copied {0}",
     "複製失敗，請手動選取": "Copy failed. Please select the text manually.",
     "並排對比最多可選 4 套風格": "You can compare up to 4 styles",
@@ -127,7 +116,6 @@
     "已下載 {0}": "Downloaded {0}",
     "確定要刪除這套自訂風格嗎？": "Delete this style?",
 
-    /* Compare */
     "對比清單": "Compare list",
     "移除 {0}": "Remove {0}",
     "再選 1 套即可對比": "Pick one more to compare",
@@ -142,7 +130,6 @@
     "⇄ 拖曳滑桿或按 ←／→ 比較細節": "⇄ Drag the handle or press ← / →",
     "疊圖位置": "Slider position",
 
-    /* Inspector */
     "上一套 (←)": "Previous (←)",
     "下一套 (→)": "Next (→)",
     "關閉 (Esc)": "Close (Esc)",
@@ -157,7 +144,6 @@
     "★ 已收藏": "★ Saved",
     "下載": "Download",
 
-    /* Composer toolbar & stage */
 "↩ 換回我原本的圖": "↩ Back to my diagram",    "復原 (⌘Z)": "Undo (⌘Z)",
     "重做 (⇧⌘Z)": "Redo (⇧⌘Z)",
     "材質": "Materials",
@@ -165,7 +151,6 @@
     "節點主字": "Node title", "副標文字": "Node subtitle", "焦點節點": "Focal node", "牆面標籤": "Wall label",
 "玻璃內標籤": "Label on glass",
 
-    /* My diagram */
     "換方向": "Flip direction",
     "文字看得懂之後，圖會出現在這裡。": "The picture appears here once the text can be read.",
     "第 {0} 行：{1}": "Line {0}: {1}",
@@ -179,7 +164,6 @@
     "「{0}」沒有收尾": "“{0}” is never closed",
     "圖太大（{0}），請拆成幾張": "The diagram is too large ({0}). Split it into several.",
 
-    /* Export */
     "全套 3 張 HTML": "All 3 as HTML",
     "正在下載全套 3 份獨立 HTML（架構 / 流程 / 時序）": "Downloading 3 standalone HTML files",
     "5 層配方 JSON": "the 5-layer recipe JSON",
@@ -201,14 +185,12 @@
     "底牆": "Wall", "節點": "Node", "焦點": "Focus", "遠端": "Remote",
     "牆：": "Wall: ", "玻：": "Glass: ", "框：": "Node: ","無": "none",
 
-    /* Submit dialog */
     "投稿到圖鑑": "Submit to the gallery",
     "風格名稱": "Style name",
     "例如：夜市招牌的黃底紅字": "e.g. Night-market signs, red on yellow",
     "前往 GitHub 送出": "Continue on GitHub",
     "取消": "Cancel",
 
-    /* Composer drawer */
     "已鎖定（混搭時不變更）": "Locked (shuffle skips it)",
     "未鎖定": "Unlocked",
     "自訂任意顏色": "Pick any colour",
@@ -245,7 +227,6 @@
     "板岩藍": "Slate blue", "鋼鐵藍": "Steel blue", "焙茶棕": "Hojicha brown", "月光青": "Moonlight teal", "原色藍": "Primary blue",
     "炭墨": "Charcoal", "藏青": "Navy", "墨松": "Dark pine", "鈷藍": "Cobalt", "石灰白": "Limestone", "磷光綠": "Phosphor green",
 
-    /* Footer */
     "在 GitHub 給星": "Star on GitHub",
     "投稿風格": "Submit a style",
     "回報問題": "Report a problem",
@@ -254,7 +235,6 @@
     "MIT 授權。所有風格與程式碼都可自由使用。": "MIT licensed. Use every style and all the code freely.",
     "網站只匿名統計人次和按鈕的使用次數，不用 cookie，也不含你的圖和文字。": "The site only counts visits and button uses, anonymously and without cookies. Your diagrams and text are not part of it.",
 
-    /* Writing, picking and downloading */
     "改名": "Rename",
     "用這套畫我的圖": "Use this for my diagram",
     "改一套成你喜歡的樣子，在「更多」裡按投稿。收錄後會有自己的一頁，卡片標上你的 GitHub 帳號。": "Change a style until you like it, then choose Submit under More. Once accepted it gets a page of its own, and the card carries your GitHub name.",
@@ -407,10 +387,9 @@
     "外觀": "Look",
   };
 
-  // en/index.html is the English home page: it never turns Chinese in place.
-  const ROOT = globalThis.document ? document.documentElement.dataset : {}; // tools/build.mjs has no page
+  const ROOT = globalThis.document ? document.documentElement.dataset : {};
 
-  let unsure = false; // the reader's browser prefers another language than the page
+  let unsure = false;
   function detect() {
     if (ROOT.home) return "en";
     const asked = new URLSearchParams(location.search).get("lang");
@@ -420,8 +399,6 @@
       if (saved === "en" || saved === "zh") return saved;
     } catch {}
     if (/^zh\b/i.test(navigator.language || "")) return "zh";
-    // Someone who was sent a link to a diagram or a style gets it in their language. The home page itself stays what its
-    // address says, Chinese here and English at en/, so that search engines never index one as the other.
     if (location.hash.length > 1 || !globalThis.document) return "en";
     unsure = true;
     return "zh";
@@ -435,7 +412,6 @@
     return values.length ? s.replace(/\{(\d)\}/g, (m, i) => (values[i] === undefined ? m : values[i])) : s;
   }
 
-  // Remembers the Chinese original of every static node, so switching back needs no reload.
   const originals = new WeakMap();
   const ATTRS = ["title", "placeholder", "aria-label"];
 

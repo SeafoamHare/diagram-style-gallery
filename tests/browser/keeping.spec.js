@@ -94,16 +94,16 @@ test("a link written by hand or by an AI opens the finished picture", async ({ p
   await expect(picture(page)).toContainText("POST /pay");
   await expect(source(page)).toHaveValue(text);
   await expect(styleInUse(page)).toHaveAttribute("data-pick", "mondrian");
-  await expect(page).toHaveURL(/#draw\/mondrian/); // reloading or copying the address shows the same
+  await expect(page).toHaveURL(/#draw\/mondrian/);
   await source(page).fill(`${text}\n  b --> c[寄信]`);
   await expect(page).toHaveURL(/#composer$/);
   await page.click("#btnMineRestore");
   await expect(source(page)).toHaveValue("我的 -> 圖");
 
-  await open(page, "/#draw/no-such-style/A%20-%3E%20B"); // still useful with a style name that was made up
+  await open(page, "/#draw/no-such-style/A%20-%3E%20B");
   await expect(boxes(page)).toHaveCount(2);
   await expect(page.locator("#toast")).toContainText("找不到");
-  await open(page, "/#draw/ukiyo-e/折扣 50% -> 結帳"); // not encoded at all, and a style that is only nearly right
+  await open(page, "/#draw/ukiyo-e/折扣 50% -> 結帳");
   await expect(picture(page)).toContainText("折扣 50%");
   await expect(styleInUse(page)).toHaveAttribute("data-pick", "ukiyoe");
   await open(page, "/#draw/crt/");
@@ -117,7 +117,7 @@ test("a link that cannot be drawn says why, and gives the assistant its mistake 
   await expect(picture(page)).toContainText("我的");
   await open(page, `/#draw/crt/${encodeURIComponent("flowchart TD\n  A[開始 --> B")}`);
   await expect(page.locator("#mineStatus")).toContainText("第 2 行");
-  await expect(picture(page)).toHaveCount(0); // and never someone else's picture
+  await expect(picture(page)).toHaveCount(0);
   const said = await copiedBy(page, () => page.click("#btnMineAsk"));
   expect(said).toContain("A[開始 --> B");
   expect(said).toContain("#draw/crt/");
@@ -156,7 +156,7 @@ test("two tabs never overwrite each other with something older", async ({ page, 
 
   await page.click('[data-pick="mondrian"]');
   await expect(styleInUse(other)).toHaveAttribute("data-pick", "mondrian");
-  await page.evaluate(() => { // dragging in the colour picker
+  await page.evaluate(() => {
     const input = document.querySelector("#mainColorInput");
     for (let i = 0; i < 25; i++) {
       input.value = `#${(0x201000 + i * 0x050301).toString(16)}`;

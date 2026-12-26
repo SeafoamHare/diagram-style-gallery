@@ -1,8 +1,3 @@
-/* Pages that answer one question people search for. Read by tools/build.mjs (guides/<id>.html, en/guides/<id>.html).
-     box, go, placeholder   a box to paste into, when the page has one
-     text      the diagram drawn at the top
-     sections  { h, p, list, code }; text between backticks is set as code
-   "{n}" is the number of styles. */
 export const GUIDES = {
   "mermaid-to-image": {
     style: "blueprint",
@@ -198,7 +193,6 @@ The action draws the SVG -> It commits the result`,
   },
 };
 
-// Also in the READMEs; tests/docs.test.mjs keeps them the same.
 export const WORKFLOW = `name: diagrams
 on:
   push:

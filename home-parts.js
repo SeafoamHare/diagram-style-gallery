@@ -1,8 +1,3 @@
-/* ==========================================================================
-   Diagram Style Gallery — the pieces the home page is made of
-   Shared by the page and tools/build.mjs, which writes them into index.html, so
-   readers and search engines get the gallery before any script has run. No DOM.
-   ========================================================================== */
 (function () {
   "use strict";
 
@@ -14,33 +9,28 @@
   const isEn = () => lang() === "en";
 
   const HERO_STYLES = ["porcelain", "blueprint", "memphis", "sketchy", "synthwave"];
-  const HERO_SAMPLES = ["leave-request", "returns", "onboarding", "research", "experiment", "order-system"]; // work, school and software
-  // One style per family in turn, so the first screen shows how different they are. The colourful ones come round more often.
+  const HERO_SAMPLES = ["leave-request", "returns", "onboarding", "research", "experiment", "order-system"];
   const FAMILY_ORDER = ["color", "art", "color", "concrete", "color", "industrial", "custom", "color", "presets", "interactive"];
   const SHORT_DIAGRAM = { everyday: "日常", architecture: "架構", flowchart: "流程", sequence: "時序" };
 
-  // The English home page lives one folder down and says where the files are.
   const asset = (path) => `${Parts.home}${path}`;
 
-  // Built-in styles carry an `en` block; user and community styles have one language only.
   const field = (s, key) => (isEn() && s.en && s.en[key] ? s.en[key] : s[key]);
   const styleName = (s) => (isEn() && s.enName && !s.recipe ? s.enName : s.name);
   const recipeFor = (s) => s.recipe || Draw.recipeOf(s.id, s);
 
-  // Drawn by the engine on this page, as opposed to a hand-made file.
   const isDrawn = (s, diag) => Boolean(s.recipe) || diag === "everyday";
   const drawn = (s, diag, prefix, tag = "div") =>
     `<${tag} class="custom-svg-thumb${diag === "everyday" ? " is-whole" : ""}" style="background:${recipeFor(s).wallColor}">${Engine.renderDiagramSVG(diag, recipeFor(s), prefix)}</${tag}>`;
   const thumbSrc = (s, diag) => asset(`thumbs/${isEn() ? "en/" : ""}${s.id}-${diag}.webp`);
 
-  // `size` is "card" for grid tiles and "full" for large previews.
   function media(s, diag, size, eager) {
     if (s.recipe || (size !== "card" && isDrawn(s, diag))) return drawn(s, diag, `${size}-${s.id}-${diag}`);
     return `<img src="${thumbSrc(s, diag)}" width="960" height="737" alt="${esc(styleName(s))}, ${t(globalThis.DIAGRAM_GALLERY_CATALOG.diagramLabels[diag])}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />`;
   }
 
   function interleave(all) {
-    const demos = all.filter((s) => Draw.NOT_FOR_PICTURES.includes(s.id)); // pages to look at, not styles to draw in
+    const demos = all.filter((s) => Draw.NOT_FOR_PICTURES.includes(s.id));
     const list = all.filter((s) => !demos.includes(s));
     const lead = list.filter((s) => !FAMILY_ORDER.includes(s.category));
     const queues = new Map(FAMILY_ORDER.map((c) => [c, list.filter((s) => s.category === c)]));
@@ -49,7 +39,6 @@
     return [...lead, ...mixed, ...demos];
   }
 
-  /* ---- The top of the home page: the text on the left becomes the picture on the right ---- */
   const heroText = () => globalThis.FLOW_EVERYDAY[lang()];
   const heroPic = (s) => media(s, "everyday", "card", true);
   const heroStyles = (getStyle, current) => HERO_STYLES.map((id) => {
@@ -70,7 +59,6 @@
   }).join("");
   const useOptions = (uses) => [{ id: "all", label: "用途不限" }, ...uses].map((u) => `<option value="${u.id}">${t(u.label)}</option>`).join("");
 
-  /* ---- One style in the gallery ---- */
   function card(s, { index = 0, diagram = "everyday", isFav = false, isCmp = false } = {}) {
     const diag = s.diagrams.includes(diagram) ? diagram : s.diagrams[0];
     const name = esc(styleName(s));

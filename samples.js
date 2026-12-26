@@ -1,13 +1,6 @@
-/* ==========================================================================
-   Diagram Style Gallery — templates to start from
-   Shared by the page and tools/build.mjs (templates.html). No DOM.
-   `use` says when it helps, `style` is the look it wears on templates.html.
-   Texts are written the way visitors write them.
-   ========================================================================== */
 (function () {
   "use strict";
 
-  // The one diagram every style is shown with, in the gallery and at the top of the home page.
   globalThis.FLOW_EVERYDAY = {
     zh: `訂單出貨：
 客戶下單 -> 哪裡有貨？

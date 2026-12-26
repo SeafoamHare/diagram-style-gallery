@@ -1,7 +1,3 @@
-/* Tests of the page in a real browser. The site itself needs none of this.
-
-     npm install --no-save playwright@1.63.0 && npx playwright install chromium
-     npx playwright test -c tests/browser              add --headed to watch, or a file name to run one file */
 import { join } from "node:path";
 import { defineConfig } from "playwright/test";
 
@@ -23,7 +19,7 @@ export default defineConfig({
     permissions: ["clipboard-read", "clipboard-write"],
     actionTimeout: 8000,
     trace: CI ? "on-first-retry" : "off",
-    launchOptions: { env: { ...process.env, LC_ALL: "C.UTF-8" } }, // or files with Chinese names lose them
+    launchOptions: { env: { ...process.env, LC_ALL: "C.UTF-8" } },
   },
   webServer: {
     command: `python3 -m http.server ${PORT} --bind 127.0.0.1`,

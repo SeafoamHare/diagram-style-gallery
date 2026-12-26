@@ -1,6 +1,3 @@
-/* ==========================================================================
-   Diagram Style Gallery — share links, GitHub submission links, SVG/PNG export
-   ========================================================================== */
 (function () {
   "use strict";
 
@@ -8,11 +5,9 @@
   const Draw = window.DrawKit;
   const { SITE, REPO } = Draw;
   const DIAGRAMS = ["architecture", "flowchart", "sequence", "mine"];
-  const MAX_SOURCE = 20000; // characters of diagram text a link may carry
+  const MAX_SOURCE = 20000;
   const GITHUB_HANDLE = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
 
-  /* ---- Recipe links: #r/<base64url(JSON array)> ----
-     Values are stored by position to keep links short, so this list is append-only. */
   const LINK_KEYS = [
     "wallTexture", "wallColor", "wallIntensity", "lightMode", "lightColor", "lightOpacity", "shadowMode", "shadowStrength",
     "glassType", "glassColor", "glassOpacity", "glassBorderColor", "glassHardware", "nodeStyle", "nodeSurface", "nodeSecondary",
@@ -31,22 +26,17 @@
     return new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
   }
 
-  // `mine` ({ source, title, focus, dir, paper }) travels along only when that diagram is on screen and is not the sample.
   function encodeRecipe({ name, diagram, recipe, mine }) {
     const data = [1, name || "", DIAGRAMS.indexOf(diagram), LINK_KEYS.map((k) => recipe[k])];
     if (diagram === "mine" && mine && mine.source.trim()) {
-      // `dir` only applies to text that does not say its direction itself.
       data.push(mine.source, mine.title, mine.focus === undefined ? null : mine.focus, mine.dir || "", ...(mine.paper ? [mine.paper] : []));
     }
     return toBase64Url(JSON.stringify(data));
   }
 
-  /* ---- Links anyone can write by hand: #draw/<style id>[@<page shape>]/<percent-encoded text> ---- */
   const IS_SHARED = /^#(?:r|draw)\//;
   const drawUrl = (styleId, source) => `${siteBase()}#draw/${styleId}/${encodeURIComponent(source)}`;
-  /* Assistants get the encoding slightly wrong all the time: a bare %, + for a space, everything encoded
-     twice, \\n or &gt; as they stood in their answer, or a link cut off in the middle. All of that can be read. */
-  const decodeRuns = (text) => text.replace(/(?:%[\da-f]{2})+/gi, (run) => // a character cut in half is left out
+  const decodeRuns = (text) => text.replace(/(?:%[\da-f]{2})+/gi, (run) =>
     new TextDecoder().decode(Uint8Array.from(run.match(/[\da-f]{2}/gi), (byte) => parseInt(byte, 16))).replace(/\ufffd/g, ""));
   function readDrawText(text) {
     let s;
@@ -56,17 +46,15 @@
     if (!/\n/.test(s)) s = s.replace(/\\n/g, "\n");
     return s.replace(/&(gt|lt|amp|quot);/g, (m, name) => ({ gt: ">", lt: "<", amp: "&", quot: '"' })[name]).slice(0, MAX_SOURCE);
   }
-  // A link without a style has its text right after #draw/.
   function decodeDraw(hash) {
     const [, first, text] = hash.match(/^#draw\/([^/]*)(?:\/([\s\S]*))?$/) || [, ""];
     const head = readDrawText(first).trim();
     if (/\n|[-=]>|→/.test(head)) return { styleId: "", source: readDrawText(hash.slice(6)) };
     const [styleId, page = ""] = head.split("@");
-    const paper = page.toLowerCase().replace(/x/, ":"); // blueprint@16:9, or @16x9 where a colon is trouble
+    const paper = page.toLowerCase().replace(/x/, ":");
     return { styleId, source: readDrawText(text || ""), ...(Object.hasOwn(Draw.PAPERS, paper) && { paper }) };
   }
 
-  // A style by its id, or by what someone remembered of it: "Blueprint", "blue-print", "ukiyo-e", "japanese".
   function findStyleId(asked) {
     const { styles, community = [], moods = {} } = window.DIAGRAM_GALLERY_CATALOG;
     const all = [...styles.filter((s) => !Draw.NOT_FOR_PICTURES.includes(s.id)), ...community];
@@ -83,7 +71,6 @@
     return found ? found.id : "";
   }
 
-  // Links come from strangers: every field is validated, and null means "do not use any of it".
   function decodeRecipe(code, base) {
     try {
       const [version, name, diagram, values, source, title, focus, dir, paper] = JSON.parse(fromBase64Url(code));
@@ -102,23 +89,18 @@
     } catch { return null; }
   }
 
-  // The English home page lives one folder down and says where the files are.
   const home = () => document.documentElement.dataset.home || "";
   const asset = (path) => `${home()}${path}`;
 
-  // Opened from disk, links should still point somewhere other people can reach.
   function siteBase() {
     return /^https?:$/.test(location.protocol) ? new URL(home() || "./", location.href.split(/[?#]/)[0]).href : SITE;
   }
 
-  // Built-in styles share their static page because link previews cannot read a #hash.
   function styleUrl(style) {
     const page = (window.I18N && window.I18N.lang === "en" && style.en && style.en.page) || style.page;
     return page ? `${siteBase()}${page}` : `${siteBase()}#style/${style.id}`;
   }
 
-  // The preview link lets whoever reviews the style see it, drawn around `sample`, with one click.
-  // Opens a style of the visitor's own, on a sample diagram instead of theirs.
   const ownStyleUrl = (name, recipe, sample = "") => `${SITE}#r/${encodeRecipe({ name, diagram: "mine", recipe, mine: { source: sample, title: "" } })}`;
 
   function submissionUrl({ name, inspiration, author, recipe, sample = "" }) {
@@ -135,7 +117,6 @@
     return `${REPO}/issues/new?${q}`;
   }
 
-  /* ---- SVG / PNG ---- */
   function parseSVG(markup) {
     const doc = new DOMParser().parseFromString(markup, "image/svg+xml");
     if (doc.querySelector("parsererror")) throw new Error("invalid svg");
@@ -143,12 +124,10 @@
   }
 
   function standaloneSVG(markup) {
-    parseSVG(markup); // refuses anything that is not valid
+    parseSVG(markup);
     return Draw.standaloneSVG(markup);
   }
 
-  /* An SVG drawn as an image cannot reach the page's web fonts, so a PNG would fall back to system
-     fonts. Embed the subsets it uses. They come from the stylesheet this page already loads. */
   async function fontStyles(svg) {
     const css = await (await fetch(document.querySelector('link[href*="fonts.googleapis.com/css2"]').href)).text();
     const faces = [...css.matchAll(/@font-face\s*\{([^}]+)\}/g)].map(([rule, body]) => ({
@@ -193,7 +172,7 @@
   async function withFonts(text) {
     const svg = parseSVG(text);
     const timeout = new Promise((resolve) => setTimeout(resolve, 6000, ""));
-    const css = await Promise.race([fontStyles(svg), timeout]).catch(() => ""); // offline: system fonts
+    const css = await Promise.race([fontStyles(svg), timeout]).catch(() => "");
     if (!css) return text;
     const style = svg.ownerDocument.createElementNS("http://www.w3.org/2000/svg", "style");
     style.textContent = css;
@@ -231,7 +210,6 @@
 
   const pngBlob = (markup) => toPNG(standaloneSVG(markup));
 
-  // kind: "svg" | "png" | "html"
   async function download(kind, basename, content) {
     const filename = `${basename}.${kind}`;
     if (kind === "html") {
@@ -243,14 +221,12 @@
     return filename;
   }
 
-  /* ---- Built-in specimens ---- */
   async function fetchSpecimen(path) {
     const res = await fetch(asset(path));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return E.translateDiagram(await res.text());
   }
 
-  // Interactive specimens style their SVG from the page, so that CSS has to travel with it.
   function specimenSVG(html) {
     const doc = new DOMParser().parseFromString(html, "text/html");
     const svg = doc.querySelector("svg");

@@ -1,18 +1,11 @@
-/* ==========================================================================
-   Diagram Style Gallery — from text and a style to a finished picture
-   Shared by the page (composer.js) and the command line (tools/draw.mjs), so both draw
-   the same thing. No DOM in here.
-   ========================================================================== */
 (function () {
   "use strict";
 
   const E = globalThis.DiagramEngine;
   const Flow = globalThis.FlowLayout;
   const DEFAULT_STYLE = "blueprint";
-  // Their point is clicking and motion, which a picture cannot carry.
   const NOT_FOR_PICTURES = ["explore", "motion"];
 
-  /* ---- Recipes of the gallery styles ---- */
   const PRESET_RECIPES = {
     "concrete-fluted": {
       wallTexture: "pcone", wallColor: "#dad9d4", wallIntensity: 0.13,
@@ -295,9 +288,6 @@
     },
   };
 
-  /* ---- Style to recipe ----
-     Most gallery styles have a recipe of their own. The others are derived from their colours,
-     plus what their colours cannot tell. */
   const SIGNATURES = {
     ukiyoe: { wallTexture: "washi", wallIntensity: 0.16, headerBar: "seal", frame: "double", nodeSurface: "#fbf5e8", nodeSecondary: "#efe4cd", nodeHeroFill: "#f7e2d6", nodeRadius: 0, trimColor: "#ae3120" },
     terminal: { headerBar: "window", frame: "window", nodeSurface: "#1b1b1b", nodeSecondary: "#141414", nodeHeroFill: "#2d1a15", linkColor: "#c8c8c8", trimColor: "#ff5a36" },
@@ -342,8 +332,6 @@
     };
   }
 
-  /* One colour for everything that carries emphasis. It is used exactly as given unless it would
-     vanish against the background. Colour-block styles keep their other blocks. */
   function withMainColor(recipe, hex) {
     const seen = E.adjustForContrast(hex, recipe.wallColor, E.isDarkHex(recipe.wallColor) ? 3.5 : 2.4);
     return {
@@ -354,7 +342,6 @@
     };
   }
 
-  /* ---- Text to layout ---- */
   const PARSE_ERRORS = {
     empty: "還沒有內容",
     unsupported: "這裡還不會畫 {0}，可以請 AI 照這個風格畫",
@@ -380,9 +367,6 @@
     }
   }
 
-  /* focus: id of the highlighted box, "" for none, undefined to let the parser decide.
-     dir: "LR" or "TD" for text that names no direction. prefer: the same, as a mere suggestion.
-     paper: one of PAPERS, to fill a page of that shape. */
   const PAPERS = {
     "16:9": { ratio: 16 / 9, least: 880 }, "a4": { ratio: 210 / 297, least: 600 }, "a4-wide": { ratio: 297 / 210, least: 840 },
     "1:1": { ratio: 1, least: 600 }, "9:16": { ratio: 9 / 16, least: 420 },
@@ -401,23 +385,19 @@
     }
     if (graph.auto) graph.direction = dir || prefer || graph.direction;
     let plan = Flow.layout(graph);
-    if (graph.auto && !dir && graph.direction === "LR" && plan.width > 1500) { // a strip too long to read
+    if (graph.auto && !dir && graph.direction === "LR" && plan.width > 1500) {
       graph.direction = "TD";
       plan = Flow.layout(graph);
     }
     return { ok: true, graph, plan: { ...plan, page, alt: graph.alt } };
   }
 
-  /* ---- Layout to file ---- */
-  // Several pictures can end up in one web page, so the ids inside each start with a mark of its own.
   function idPrefix(name, recipe) {
     let h = 0;
     for (const ch of name + JSON.stringify(recipe)) h = (Math.imul(h, 31) + ch.codePointAt(0)) >>> 0;
     return `dsg-${h.toString(36)}`;
   }
 
-  /* The colours of a style as a Mermaid theme, for places that only show Mermaid's own drawing (GitHub, Notion,
-     Obsidian). Frames, materials and layout cannot come along. */
   function mermaidTheme(recipe) {
     const r = recipe;
     const themeVariables = {
@@ -430,8 +410,6 @@
     return `%%{init: ${JSON.stringify({ theme: "base", themeVariables })}}%%`;
   }
 
-  // An SVG that stands on its own: a real size, and none of the marks the page uses for clicking.
-  // A comment, which no viewer shows, tells whoever opens the file later where it was made.
   function standaloneSVG(markup) {
     const svg = markup.trim();
     const [, w, h] = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).map(Number);
@@ -441,7 +419,6 @@
     return { text: `${text}\n`, w, h };
   }
 
-  // Any style by its id, built-in or accepted from a visitor. null when it cannot be drawn in.
   function styleById(id, lang) {
     const { styles, community = [] } = window.DIAGRAM_GALLERY_CATALOG;
     const meta = styles.find((s) => s.id === id);
@@ -450,12 +427,9 @@
     return shared ? { baseId: id, name: shared.name, recipe: shared.recipe } : null;
   }
 
-  /* ---- What an AI assistant needs to know to get a picture without placing boxes by hand ----
-     Used by the prompts the site copies, by every style spec, llms.txt and the skill. */
   const SITE = "https://seafoamhare.github.io/diagram-style-gallery/";
   const REPO = "https://github.com/SeafoamHare/diagram-style-gallery";
   const COMMAND = "npx --yes github:SeafoamHare/diagram-style-gallery";
-  // "kind" is a sort of Mermaid diagram the gallery cannot lay out: drawing that again would only bring the user back.
   function agentShortcut(styleId, lang, kind = "") {
     if (kind) return lang === "en"
       ? `The gallery cannot draw ${kind}. Rewrite it as a Mermaid flowchart first (an ER or class diagram becomes one box per table or class, such as [(ORDER<br/>id, status)], with "1 to many" on the lines), then give your user the link ${SITE}#draw/${styleId}/<text>, where <text> is the Mermaid text percent-encoded as encodeURIComponent does. If a flowchart cannot show it, draw the SVG yourself from the description above.`

@@ -1,8 +1,3 @@
-/* ==========================================================================
-   Diagram Style Gallery — Mermaid sequence and state diagrams
-   Pure data in, pure data out (no DOM). Loaded after flow-layout.js, which hands
-   over the statements of these two kinds of diagram.
-   ========================================================================== */
 (function () {
   "use strict";
 
@@ -12,14 +7,11 @@
 
   const IGNORED = /^(?:classDef|class|style|click|links?|properties|details|hide\s+empty|scale)\b/i;
 
-  /* ========================================================================
-     State diagrams become flowcharts: a state is a rounded box, [*] is where it starts or ends
-     ======================================================================== */
   function stateToFlow(statements) {
     const cjk = statements.some((s) => CJK.test(s.text));
     const words = cjk ? { start: "開始", end: "結束" } : { start: "Start", end: "End" };
-    const names = new Map(); // id -> its text, where it differs from the id
-    const special = new Map(); // id -> choice, fork or join
+    const names = new Map();
+    const special = new Map();
     const describe = (id, text) => names.set(id, [...(names.get(id) || []), ...cleanLabel(text)]);
     const quote = (text) => text.replace(/"/g, "”").replace(/\|/g, "｜");
     const out = [];
@@ -34,7 +26,6 @@
     const ONLY = new RegExp(`^(${STATE})(?::::[\\w-]+)?\\s*(?:[:：]\\s*(.+))?$`, "u");
     const key = (id) => id.replace(/[\s.-]+/g, "_");
 
-    // Names first: a state may be described after it was used.
     const rows = [];
     for (let i = 0; i < statements.length; i++) {
       const st = statements[i];
@@ -103,22 +94,18 @@
     return { statements: out, direction: direction || "TD", ignored };
   }
 
-  /* ========================================================================
-     Sequence diagrams
-     ======================================================================== */
   const MAX_ACTORS = 16;
   const MAX_EVENTS = 160;
   const BLOCKS = /^(loop|alt|opt|par|critical|break|rect)\b\s*(.*)$/i;
   const PARTS = /^(else|and|option)\b\s*(.*)$/i;
   const COLOUR = /^(?:rgba?\([^)]*\)|hsla?\([^)]*\)|#[\da-f]{3,8}|transparent|aqua|black|blue|brown|coral|crimson|cyan|gold|gr[ae]y|green|indigo|ivory|khaki|lavender|lime|magenta|maroon|navy|olive|orange|orchid|pink|plum|purple|red|salmon|silver|tan|teal|tomato|violet|wheat|white|yellow|(?:light|dark|medium|pale|deep|hot|sky|steel|royal|dodger|forest|sea|spring|slate|alice|ghost|honey|mint|misty|old|peach|powder|rosy|sandy|snow|thistle)\w+)(?=\s|$)\s*/i;
-  // Arrows with a clear head first: "a-xray->>b" is not a cross.
   const ARROWS = [/^(.+?)\s*(<<-->>|<<->>|-->>|->>|-->|->)\s*([+-]?)\s*(.+)$/, /^(.+?)\s*(--x|-x|--\)|-\))\s*([+-]?)\s*(.+)$/];
   const TYPES = { actor: ["pill", "input"], database: ["store", "store"], collections: ["store", "store"], queue: ["store", "store"] };
 
   function parseSequence(statements) {
     const actors = new Map();
     const events = [];
-    const groups = []; // participants inside "box ... end"
+    const groups = [];
     const open = [];
     let title = "";
     let number = 0;
@@ -227,11 +214,10 @@
     };
   }
 
-  /* ---- Layout: one column for each participant, one row for each event ---- */
   const MARGIN = 36;
   const TEXT = { size: FONT.label, em: 0.6, line: 15 };
-  const LOOP = { w: 34, h: 20 }; // a message to oneself
-  const BAR = 5; // half width of an activation bar
+  const LOOP = { w: 34, h: 20 };
+  const BAR = 5;
 
   const widest = (lines) => Math.max(0, ...lines.map((l) => textWidth(l, TEXT.size, TEXT.em)));
   const wrapAll = (lines, max) => lines.flatMap((l) => wrapText(l, TEXT.size, TEXT.em, max));
@@ -260,9 +246,8 @@
       return e;
     });
 
-    // Columns stand far enough apart for every word written between them.
-    const gaps = []; // [left column, right column, distance]
-    let [before, after] = [0, 0]; // room needed outside the first and last column
+    const gaps = [];
+    let [before, after] = [0, 0];
     boxes.forEach((b, i) => { if (i) gaps.push([i - 1, i, (boxes[i - 1].w + b.w) / 2 + 28]); });
     const beside = (i, need) => { if (i + 1 < boxes.length) gaps.push([i, i + 1, need]); else after = Math.max(after, need); };
     for (const e of events) {
@@ -284,12 +269,12 @@
     for (let i = 1; i < x.length; i++) x[i] = Math.max(...gaps.filter(([, hi]) => hi === i).map(([lo, , need]) => x[lo] + need));
 
     let y = boxH;
-    let last = y; // where the latest message was drawn; activations start and end there
+    let last = y;
     const messages = [];
     const notes = [];
     const blocks = [];
     const bars = [];
-    const ends = new Map(); // participants that were destroyed
+    const ends = new Map();
     const stack = [];
     const active = boxes.map(() => []);
     const reach = (lo, hi) => { for (const b of stack) { b.lo = Math.min(b.lo, lo); b.hi = Math.max(b.hi, hi); } };
@@ -328,7 +313,6 @@
         const b = stack.pop();
         y += 12;
         if (b.lo > b.hi) [b.lo, b.hi] = [x[0] - 24, x[x.length - 1] + 24];
-        // The heading and every condition fit on one line.
         const tab = b.kind === "rect" ? 0 : textWidth(b.kind, 9, 0.75) + 18;
         b.hi = Math.max(b.hi, b.lo + tab + widest([b.label]) + 28, ...b.parts.map((q) => b.lo + widest([q.label]) + 32));
         blocks.push({ kind: b.kind, label: b.label, parts: b.parts, depth: b.depth, tab, x: b.lo, y: b.y, w: b.hi - b.lo, h: y - b.y });
@@ -347,7 +331,6 @@
     y += 16;
     active.forEach((list, i) => list.forEach((from, level) => bars.push({ i, from, to: y - 6, level })));
 
-    // Long ones repeat the names at the foot, so nobody has to scroll back up.
     const repeat = y - boxH > 520;
     const foot = repeat ? y : null;
     const height = repeat ? y + boxH : y;
@@ -381,7 +364,6 @@
       messages: messages.map((m) => {
         const [xa, xb] = [lineOf(m.a), lineOf(m.b)];
         const at = round(m.y + dy);
-        // Arrows stop at the edge of an activation bar.
         const barAt = (i) => bars.filter((b) => b.i === i && m.y >= b.from - 0.5 && m.y <= b.to + 0.5);
         const side = (i, way) => { const on = barAt(i); return on.length ? way * BAR + (way > 0 ? Math.max(...on.map((b) => b.level)) * 4 : 0) : 0; };
         const way = Math.sign(xb - xa);

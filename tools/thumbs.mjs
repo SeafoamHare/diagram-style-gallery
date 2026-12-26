@@ -1,18 +1,4 @@
 #!/usr/bin/env node
-/* Captures the pictures the gallery shows. Needed after adding a style, changing a specimen, or
-   changing how the engine draws.
-
-     npm install --no-save playwright && npx playwright install chromium
-     node tools/thumbs.mjs [style-id ...]        all styles when no id is given
-     node tools/thumbs.mjs --everyday            only what the engine draws, and the link previews
-     node tools/thumbs.mjs --templates           only the templates' link previews
-
-   Writes thumbs/<id>-<diagram>.webp (gallery) and thumbs/en/*.webp (English gallery). thumbs/<id>-everyday.webp
-   is drawn by the engine, and the .jpg next to it is the link preview of the style's page, as not every site can
-   show WebP (styles that cannot draw use their first specimen). assets/og*.png are the home pages' link previews.
-   thumbs/templates/<id>.png and thumbs/en/templates/<id>.png are the link previews of the templates,
-   <id>-picture.png next to them is what their pages offer to download.
-   For a style in community/ it writes thumbs/<id>-everyday.png, the preview of links to its page. */
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -24,7 +10,7 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const catalog = JSON.parse(readFileSync(join(ROOT, "catalog.json"), "utf8"));
 const english = JSON.parse(readFileSync(join(ROOT, "i18n/diagram-text.en.json"), "utf8"));
 const only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
-const englishOnly = process.argv.includes("--en"); // keep the existing Chinese captures
+const englishOnly = process.argv.includes("--en");
 const templatesOnly = process.argv.includes("--templates");
 const everydayOnly = process.argv.includes("--everyday") || templatesOnly;
 
@@ -69,7 +55,6 @@ const everyday = (id, lang) => {
 };
 const sheet = (css, body) => `<!DOCTYPE html><link rel="stylesheet" href="${FONTS}"><style>*{box-sizing:border-box;margin:0}svg{display:block;width:100%;height:100%}${css}</style>${body}`;
 
-/* The home page's link preview: the promise, and the same flow in four styles. */
 const PROMISE = {
   zh: ["幾行字，<br>變成好看的流程圖", "打字或貼上 Mermaid，43 套風格<br>免費、免登入、無浮水印"],
   en: ["A few lines of text,<br>a polished flowchart", "Type steps or paste Mermaid. 43 styles.<br>Free, no sign-up, no watermark."],
@@ -80,7 +65,6 @@ const preview = (lang) => sheet(`
   div{display:grid;grid-template-columns:392px 392px;gap:18px}b{display:block;font-weight:400;height:301px;border-radius:10px;overflow:hidden;box-shadow:0 6px 22px rgba(20,22,26,.16)}`,
   `<section><h1>${PROMISE[lang][0]}</h1><p>${PROMISE[lang][1]}</p><small>Diagram Style Gallery</small></section><div>${["memphis", "porcelain", "synthwave", "seventies"].map((id) => `<b>${everyday(id, lang)}</b>`).join("")}</div>`);
 
-/* The picture itself, for the download button on the template's page. */
 function templatePicture(x, lang) {
   const res = planOf(x[lang].text);
   const { text, w, h } = standaloneSVG(renderDiagramSVG("mine", recipeOf(x.style, catalog.styles.find((s) => s.id === x.style)), `dl-${x.id}`, { plan: res.plan, title: res.graph.title }));
@@ -89,7 +73,6 @@ function templatePicture(x, lang) {
   return { html: sheet(`body{width:${view.width}px;height:${view.height}px;overflow:hidden}svg{display:block;width:100%;height:100%}`, text), view, size: { width: Math.round(w * scale), height: Math.round(h * scale) } };
 }
 
-/* A template's link preview: its name and its picture. Wide pictures go below the name, others beside it. */
 function templatePreview(x, lang) {
   const res = planOf(x[lang].text);
   const { text, w, h } = standaloneSVG(renderDiagramSVG("mine", recipeOf(x.style, catalog.styles.find((s) => s.id === x.style)), `og-${x.id}`, { plan: res.plan, title: res.graph.title }));
@@ -110,7 +93,6 @@ const drawings = templatesOnly ? [] : picked.filter((s) => !NOT_FOR_PICTURES.inc
   preview: `thumbs/${lang === "en" ? "en/" : ""}${s.id}-everyday.jpg`,
   html: sheet("body{width:1120px;height:860px;overflow:hidden}", everyday(s.id, lang)),
 })));
-// Accepted submissions are drawn live on the site; only their link preview needs a file.
 for (const { id } of templatesOnly ? [] : community.filter((s) => !only.length || only.includes(s.id))) {
   drawings.push({ out: `thumbs/${id}-everyday.png`, html: sheet("body{width:1120px;height:860px;overflow:hidden}", everyday(id, "zh")), view: VIEW, size: OUT });
 }
