@@ -2,6 +2,8 @@
 
 [English](CONTRIBUTING.md)
 
+這個專案由 [SeafoamHare](https://github.com/SeafoamHare) 維護，風格要不要收錄、PR 要不要合併，都由維護者決定。
+
 ## 投稿一套風格（不用寫程式）
 
 1. 在[畫我的圖](https://seafoamhare.github.io/diagram-style-gallery/#composer)挑一套風格來改。材質在「進階設定」裡。
@@ -18,30 +20,23 @@ node tools/build.mjs
 
 它會檢查欄位與對比度，並產生 `catalog.js`、這套風格自己的頁面 `styles/<代號>.html` 等檔案。
 
-## 維護者：收錄投稿
+## 改程式
 
-把 issue 裡「配方」欄位的 JSON 存成 `community/<代號>.json`，加上一行 `"author": "<投稿者的 GitHub 帳號>"`，執行上面的指令，提交所有變動的檔案。投稿者不想署名就不加。issue 裡的「預覽」連結可以直接看到這套風格。
+直接開啟 `index.html` 就能用。英文標本、複製完整規格與下載標本需要透過網址讀檔，請執行下面的指令，再打開 `http://localhost:8080`：
 
-想讓分享連結有自己的預覽圖，再執行 `node tools/thumbs.mjs <代號> --everyday`（需要 Playwright）和一次 `node tools/build.mjs`。
-
-收錄後回覆投稿者：
-
-```markdown
-謝謝投稿，已經收錄了！這是你的頁面，最下面有可以放在個人頁或 README 的徽章：
-https://seafoamhare.github.io/diagram-style-gallery/styles/<代號>.html
+```bash
+python3 -m http.server 8080
 ```
 
-## 改程式
+主要檔案的用途見[專案結構](README.zh-TW.md#專案結構)。
 
 - 網站不用打包，也沒有執行期依賴，直接開啟 `index.html` 必須能用。
 - 不要寫任何註解。用命名表達意思，為什麼這樣改寫在 commit 內文。授權聲明和 `<!-- build:… -->` 這類程式會讀取的標記不算註解，必須保留。
-- 介面文字以中文寫在程式裡，英文加在 `i18n.js`。
-- `draw.js`、`flow-layout.js`、`other-diagrams.js`、`templates.js` 由網頁和 `tools/draw.mjs` 共用，`home-parts.js`、`samples.js` 由網頁和 `tools/build.mjs` 共用，都不能用到 DOM。
-- `index.html` 裡 `<!-- build:… -->` 之間的內容是產生的，請改 `home-parts.js`。
-- 說明頁寫在 `tools/guide-pages.mjs`。
-- 範本寫在 `samples.js`，它的獨立頁寫在 `tools/template-pages.mjs`。
-- 搜尋用詞和用途寫在 `i18n/search.json`。
-- `share.js` 的 `LINK_KEYS` 只能在最後面加新欄位，改順序會讓舊的分享連結失效。
+- 介面文字以中文寫在程式裡，英文寫在 `i18n.js`，兩邊都要改。
+- `draw.js`、`flow-layout.js`、`other-diagrams.js`、`templates.js`、`home-parts.js`、`samples.js` 也會在瀏覽器以外執行，不能用到 DOM。
+- `share.js` 的 `LINK_KEYS` 只能在最後面加新欄位。`#r/…` 分享連結照這個順序存放風格的設定值，順序一改，舊連結的設定就會對錯。
+- 不要手改產生檔（清單在 `.gitattributes`），也不要改 `index.html` 裡 `<!-- build:… -->` 之間的內容。請改 `tools/build.mjs` 讀取的來源，再執行 `node tools/build.mjs`，把結果一起提交。
+- 有變動的圖片由維護者重拍。缺圖時，`node tools/build.mjs --check` 會告訴你要執行哪個指令。
 - 送出前執行：
 
 ```bash
@@ -62,92 +57,29 @@ npm install --no-save playwright@1.63.0 && npx playwright install chromium
 npx playwright test -c tests/browser
 ```
 
-測試在 `tests/browser/`，按使用情境分檔。
-
 ## 不能弄壞的東西
 
-合併進 `main` 就會上線，README 教人用的指令和 GitHub Action 也直接取自 `main`。下面這些已經寫在別人的連結、README 和程式裡。
+網站、指令和 GitHub Action 都直接使用 `main` 的內容，PR 一合併，所有人馬上用到新版。所以別人已經在用的東西不能失效。
 
-**永遠要能用：**
+**不能改名、移除或失效：**
 
-- 分享連結，也就是 `#r/…`、`#draw/<風格代號>/…` 和網站上其他 `#` 開頭的網址。
-- 風格代號和範本代號。不改名、不移除，也不拿給另一套用。
+- 分享連結。別人存下來或貼出去的網址，包括 `#` 後面的部分，以後都要打得開。
+- 風格和範本的代號，例如 `blueprint`。連結和指令都靠它找到風格，所以舊代號也不能拿給另一套用。
 - 公開的頁面和文件：`styles/`、`templates/`、`guides/`、`en/`、`profiles/*.md`、`llms.txt`。
-- `assets/badge.svg`，投稿者的 README 會引用它。
+- `assets/badge.svg`，投稿者放在自己 README 裡的徽章。
 
-**可以改，但要寫在 PR 的「合併前請留意」：** 指令的選項、結束代碼、`--json` 的欄位、`action.yml` 的輸入欄位，以及同一份原始檔畫出來的樣子。
+**可以改，但要在 PR 的「合併前請留意」寫清楚：** 指令的選項和輸出、GitHub Action 的設定欄位，以及圖畫出來的樣子。
 
-**不保證：** `thumbs/` 裡的圖檔網址，以及程式內部的函式。
+## 發 PR
 
-## 分支
-
-`main` 是唯一長期存在的分支。其他分支都從最新的 `main` 開，PR 合併後就刪除。還有要改的，再開新分支和新 PR，推到舊分支的 commit 不會進 `main`。
-
-名稱用 `<類型>/<英文主題>`，全部小寫，用連字號連接：
-
-| 類型 | 用途 | 例子 |
-|---|---|---|
-| `feat/` | 新功能 | `feat/er-diagram` |
-| `fix/` | 修正 | `fix/share-link` |
-| `gallery/` | 新增或修改圖鑑裡的風格 | `gallery/ukiyo-e` |
-| `docs/` | 文件 | `docs/branch-rules` |
-| `chore/` | CI、工具、設定 | `chore/deploy-after-tests` |
-
-不用 `style/`，因為在這裡會和視覺風格混淆。工具自動取的名稱（例如 `claude/…`）可以不改。
-
-## PR 與 commit
-
-**合併的條件**，GitHub 會強制執行，維護者也沒有例外：
-
-- `main` 只透過 PR 更新，一律用 squash，所以一個 PR 在 `main` 上就是一個 commit。
-- `check` 和 `browser` 兩項檢查都通過，分支跟上最新的 `main`，留言都已解決。
-- 緊急修正也走 PR。只有檢查本身壞掉時，維護者才能暫時停用規則，修好就開回來。
-
-**一個 PR 只做一件事：**
-
-- 標題要用「和」或逗號才寫得完，就拆成幾個 PR。
+- 一個 PR 只做一件事。標題要用「和」或逗號才寫得完，就拆成幾個 PR。
 - 手寫的改動以 500 行為參考上限，不含產生檔和圖片。超過就在說明裡寫為什麼不能拆。
-
-**標題和 commit：**
-
-- 動詞開頭，65 個字元以內，寫使用者會感受到的改變，例如 `Split longer English step names like Chinese ones`。不加 `feat:` 這類前綴。
-- PR 標題會成為 `main` 上的 commit 標題，PR 裡的 commit 訊息會成為它的內文。內文寫為什麼要改，不要留下 `fix typo` 這類訊息。
-- 有 AI 參與的 commit，保留 `Co-Authored-By`。
-
-**流程：**
-
-1. 先開草稿 PR，照範本寫說明。
-2. 檢查都做完，再改成可以合併。
-3. 維護者看過標題、「合併前請留意」和畫面後合併。這裡不要求另一個人核准，所以按下合併就代表審查通過。
-
-## 產生檔與圖片
-
-- 不要手改產生檔，清單在 `.gitattributes`。改來源，再執行 `node tools/build.mjs`，把結果一起提交。
-- GitHub 會依這份清單在 PR 裡收合產生的頁面。`tools/build.mjs` 開始產生新的檔案時，也要加進去。
-- 圖檔用 WebP，只有分享預覽圖和給人下載的圖用 PNG 或 JPG。新增的圖單檔不超過 500 KB。
-- 圖檔會永久留在 git 歷史裡，所以只重拍有變的，不要順手全部重拍。
-
-下面這些改動要先重拍圖片，再執行 `node tools/build.mjs`。重拍需要 Playwright，安裝方式和瀏覽器測試相同。
-
-| 改了什麼 | 重拍的指令 |
-|---|---|
-| `specimens/` 裡的標本 | `node tools/thumbs.mjs <代號>` |
-| 畫圖的方式，例如 `templates.js` | `node tools/thumbs.mjs --everyday` |
-| 新增範本，或改了範本的文字或頁面標題 | `node tools/thumbs.mjs --templates` |
-
-## 語言
-
-- 英文：分支名稱、PR 標題、commit。
-- 中英文都要，而且在同一個 PR 更新：介面文字、頁面（包括範本和說明頁）、`README` 和 `CONTRIBUTING` 的兩份檔案。
-- 都可以：PR 說明、issue、留言。
+- 標題用英文，動詞開頭，65 個字元以內，寫使用者會感受到的改變，例如 `Split longer English step names like Chinese ones`。不加 `feat:` 這類前綴。
+- 一個 PR 會變成 `main` 上的一個 commit，用的是 PR 的標題和各個 commit 的訊息。commit 訊息也用英文，寫為什麼要改，不要留下 `fix typo` 這類訊息。
+- 先開草稿，照範本填寫，中英文皆可。檢查都做完，再改成可以合併。
 
 ## 用到別人的作品
 
-只取靈感的，在風格的 `inspiration` 寫出來源就好。沿用了別人的程式、版面或整組配色，就算改作，要在同一個 PR 裡：
-
-1. 在 `catalog.json` 的 `sources` 登記來源，並在風格的 `basedOn` 寫上它的名稱。
-2. 把授權全文放進 `LICENSES/`。
-3. 在每張標本裡保留版權聲明。`node tools/build.mjs --check` 會檢查這一項。
-4. 更新 README 最下面的來源說明。
+只取靈感的，在風格的 `inspiration` 寫出來源就好。沿用了別人的程式、版面或整組配色，請在 PR 裡寫明來源和授權，並保留版權聲明。來源說明由維護者補上。
 
 查不到授權，或授權不允許以 MIT 再散布的，不收。
