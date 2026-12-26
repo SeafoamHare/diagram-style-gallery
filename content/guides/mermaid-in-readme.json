@@ -15,13 +15,13 @@
       {
         "h": "一行指令",
         "p": "需要 Node 20 以上。`--write` 會改寫 README：放上圖、收好原始碼。之後改了原始碼，再跑一次就會更新，檔名不變。",
-        "code": "npx --yes github:SeafoamHare/diagram-style-gallery README.md --style blueprint --dark blueprint-dark --write"
+        "code": "npx --yes --allow-git=root github:SeafoamHare/diagram-style-gallery README.md --style blueprint --dark blueprint-dark --write"
       },
       { "h": "推上 GitHub 就自動更新", "p": "存成 `.github/workflows/diagrams.yml`：", "code": "{workflow}" },
       {
         "h": "只想在 CI 檢查圖有沒有過期",
         "p": "加上 `--check`。它不改任何檔案，有圖過期就以 1 結束。",
-        "code": "npx --yes github:SeafoamHare/diagram-style-gallery README.md --style blueprint --dark blueprint-dark --write --check"
+        "code": "npx --yes --allow-git=root github:SeafoamHare/diagram-style-gallery README.md --style blueprint --dark blueprint-dark --write --check"
       },
       {
         "h": "常用的選項",
@@ -57,7 +57,7 @@
       {
         "h": "One command",
         "p": "It needs Node 20 or later. `--write` changes the README: the picture goes in, the source is folded away. After changing the source, run it again. File names stay the same.",
-        "code": "npx --yes github:SeafoamHare/diagram-style-gallery README.md --style blueprint --dark blueprint-dark --write"
+        "code": "npx --yes --allow-git=root github:SeafoamHare/diagram-style-gallery README.md --style blueprint --dark blueprint-dark --write"
       },
       {
         "h": "Update on every push",
@@ -67,7 +67,7 @@
       {
         "h": "Only check in CI",
         "p": "Add `--check`. It changes nothing and exits with 1 when a picture is out of date.",
-        "code": "npx --yes github:SeafoamHare/diagram-style-gallery README.md --style blueprint --dark blueprint-dark --write --check"
+        "code": "npx --yes --allow-git=root github:SeafoamHare/diagram-style-gallery README.md --style blueprint --dark blueprint-dark --write --check"
       },
       {
         "h": "Options you may want",

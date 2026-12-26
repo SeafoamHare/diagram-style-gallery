@@ -40,13 +40,15 @@ npx skills add SeafoamHare/diagram-style-gallery
 不開網頁也能畫，只需要 Node 20 以上，不用安裝 Chromium。這行指令把 README 裡的 Mermaid 換成淺色和深色兩版圖，原始碼收在圖下面：
 
 ```bash
-npx --yes github:SeafoamHare/diagram-style-gallery README.md --style blueprint --dark blueprint-dark --write
+npx --yes --allow-git=root github:SeafoamHare/diagram-style-gallery README.md --style blueprint --dark blueprint-dark --write
 ```
+
+`--allow-git=root` 讓 npm 12 以上可以從 GitHub 下載這個指令，否則會被擋下；舊版 npm 加了也沒問題。
 
 改了原始碼就再跑一次，檔名不會變。整個資料夾的圖也能一次畫完：
 
 ```bash
-npx --yes github:SeafoamHare/diagram-style-gallery docs --style blueprint
+npx --yes --allow-git=root github:SeafoamHare/diagram-style-gallery docs --style blueprint
 ```
 
 這會找出 `docs` 裡所有的 `.mmd`，在旁邊各產生一個 SVG，和網站畫的一樣。直接指定 `.md` 檔時，裡面每一段 Mermaid 各畫成一張，例如 `README-1.svg`。純文字步驟請存成 `.txt` 並直接指定檔名。

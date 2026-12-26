@@ -40,13 +40,15 @@ Works with Claude Code, Cursor, Codex and other tools that support skills. In Cl
 No web page and no Chromium needed, only Node 20 or later. This replaces the Mermaid in a README with pictures for light and dark mode, and folds the source away under each:
 
 ```bash
-npx --yes github:SeafoamHare/diagram-style-gallery README.md --style blueprint --dark blueprint-dark --write
+npx --yes --allow-git=root github:SeafoamHare/diagram-style-gallery README.md --style blueprint --dark blueprint-dark --write
 ```
+
+`--allow-git=root` lets npm 12 and later fetch this one command from GitHub, which they otherwise refuse. Older versions work with it, too.
 
 Run it again after changing a source. File names stay the same. It works on a whole folder of diagrams, too:
 
 ```bash
-npx --yes github:SeafoamHare/diagram-style-gallery docs --style blueprint
+npx --yes --allow-git=root github:SeafoamHare/diagram-style-gallery docs --style blueprint
 ```
 
 This finds every `.mmd` file in `docs` and puts an SVG next to each, the same as the site would draw. Name a `.md` file and every Mermaid block in it becomes a picture, such as `README-1.svg`. Save plain steps as `.txt` and name the file.

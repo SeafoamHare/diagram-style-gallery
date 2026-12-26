@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { COMMAND } from "../../core/project.js";
 import { gallery, read as readContent, recipeOf } from "../content.js";
 
 const ROOT = new URL("../../", import.meta.url);
@@ -46,4 +47,13 @@ test("the plugin file points at the skill", () => {
 
 test("the plugin file and the package have the same version", () => {
   assert.equal(JSON.parse(read(".claude-plugin/marketplace.json")).metadata.version, JSON.parse(read("package.json")).version);
+});
+
+test("every command that people are told to run is one that npm 12 accepts", () => {
+  assert.match(COMMAND, / --allow-git=root github:/);
+  for (const file of [...READMES, "skills/styled-diagrams/SKILL.md", "content/guides/mermaid-in-readme.json", "content/templates/pull-request.json", "site/src/components/GalleryView.astro"]) {
+    const told = read(file).match(/npx [^`\n]*?github:SeafoamHare\/diagram-style-gallery/g);
+    assert.ok(told, file);
+    for (const command of told) assert.equal(command, COMMAND, file);
+  }
 });

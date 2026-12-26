@@ -22,7 +22,7 @@ Write Mermaid: `flowchart`, `sequenceDiagram` or `stateDiagram-v2`. Class, ER, G
 
 ## Draw it with a command (Node 20 or later, nothing to install)
 
-    npx --yes github:SeafoamHare/diagram-style-gallery diagram.mmd --style <style id> --json --link
+    npx --yes --allow-git=root github:SeafoamHare/diagram-style-gallery diagram.mmd --style <style id> --json --link
 
 - Writes diagram.svg next to the source. The report names the line if something cannot be read, and says how many lines were left out.
 - "edit" is a link where your user can change the diagram and download a PNG. It contains the diagram's text.

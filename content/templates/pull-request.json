@@ -27,7 +27,7 @@
         "需要幾個人核准，寫在審查那一格的第二行：`D[同事審查<br/>兩人核准]`。",
         "哪些檢查一定要過，例如測試、型別、格式。",
         "誰可以按合併，是作者還是維護者。",
-        "想讓 README 的圖跟著文字更新，用 `npx --yes github:SeafoamHare/diagram-style-gallery README.md --write`。"
+        "想讓 README 的圖跟著文字更新，用 `npx --yes --allow-git=root github:SeafoamHare/diagram-style-gallery README.md --write`。"
       ]
     },
     "variant": {
@@ -73,7 +73,7 @@
         "How many approvals you need. It fits in a second line: `D[Review<br/>two approvals]`.",
         "Which checks must pass: tests, types, formatting.",
         "Who presses merge, the author or a maintainer.",
-        "To redraw the picture when the text changes, use `npx --yes github:SeafoamHare/diagram-style-gallery README.md --write`."
+        "To redraw the picture when the text changes, use `npx --yes --allow-git=root github:SeafoamHare/diagram-style-gallery README.md --write`."
       ]
     },
     "variant": {
