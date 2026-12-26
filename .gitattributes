@@ -8,3 +8,4 @@ profiles/*.md                      linguist-generated
 skills/styled-diagrams/SKILL.md    linguist-generated
 styles/*.html                      linguist-generated
 templates/*.html                   linguist-generated
+tests/contract/*.json              linguist-generated
