@@ -111,7 +111,7 @@ jobs:
 
 ## 投稿你的風格
 
-在「畫我的圖」改出一套喜歡的，按「更多」裡的「投稿到圖鑑」，取個名字、寫一句靈感來源，就會開啟已填好的 GitHub 投稿單。不用 fork，也不用寫程式。收錄後卡片會標上你的帳號，並有一個寫著你名字的專屬頁和徽章，指令也能用它的代號出圖。細節見 [CONTRIBUTING.zh-TW.md](CONTRIBUTING.zh-TW.md)。
+在「畫我的圖」改出一套喜歡的，按「更多」裡的「投稿到圖鑑」，取個名字、寫一句靈感來源，就會開啟已填好的 GitHub 投稿單。不用 fork，也不用寫程式。收錄後卡片會標上你的帳號，並有一個寫著你名字的專屬頁和徽章，指令也能用它的代號出圖。細節見 [CONTRIBUTING.zh-TW.md](CONTRIBUTING.zh-TW.md)，想在本機執行或改程式也看這份。
 
 ## 限制
 
@@ -125,47 +125,21 @@ jobs:
 
 官方網站用 [GoatCounter](https://www.goatcounter.com) 匿名統計頁面人次、來源網站，以及「畫圖、用範本、下載、複製、分享、點 GitHub」的次數。不用 cookie，也不會送出你的圖、文字，或網址 `#` 後面的內容。全部寫在 [`visits.js`](visits.js)，自己架設的版本和指令都不會送出任何統計。
 
-## 在本機執行
-
-直接開啟 `index.html` 就能用。英文標本、複製完整規格與下載標本需要透過網址讀檔，請開一個靜態伺服器：
-
-```bash
-python3 -m http.server 8080
-```
-
 ## 專案結構
 
 ```text
-index.html  styles.css  app.js     圖鑑、檢視窗、對比、網址路由
-home-parts.js                      首頁的各個區塊，網頁會用，build 也會先寫進 HTML
-composer.js                        「畫我的圖」頁：文字、風格、主色、進階設定
-visits.js                          匿名統計人次與按鈕使用次數
-samples.js                         範本與示範圖的文字（來源）
-text-edit.js                       在圖上改方塊時，把改動寫回文字
-flow-layout.js                     步驟文字與 Mermaid flowchart 的解析、自動排版
-other-diagrams.js                  Mermaid 時序圖與狀態圖的解析、排版
-templates.js                       由配方產生 SVG、HTML 與 Prompt
-draw.js                            風格配方、從文字到成品的流程，網頁與指令共用
-share.js                           分享連結、投稿連結、SVG／PNG 匯出
-i18n.js  i18n/                     介面、風格與圖中文字的英文版，搜尋用詞與用途（search.json）
-catalog.json  profiles/*.json      風格資料（來源）
-community/*.json                   社群投稿的風格（來源）
-specimens/  thumbs/                標本與縮圖
-styles/  templates.html  templates/  guides/  en/   風格、範本、說明的頁面和英文版（產生的檔案）
-assets/page.js                     這些頁面上的複製、分享、貼上
-skills/  .claude-plugin/           給 AI agent 的 skill（產生的檔案），以及把它做成 plugin 的設定
-action.yml                         GitHub Action
-LICENSES/                          改作來源的授權條款
-tools/draw.mjs                     出圖指令
-tools/build.mjs  tools/spec.mjs    產生 catalog.js、styles/、en/、profiles/*.md、llms.txt 等
-tools/template-pages.mjs           每份範本獨立頁的說明與變化版（來源）
-tools/guide-pages.mjs              說明頁的文字（來源）
-tools/thumbs.mjs                   重拍縮圖
-docs/user-research.md              網站給誰用、試用時發現了什麼
-tests/  tests/browser/             單元測試與瀏覽器測試
+index.html  styles.css  app.js       圖鑑、檢視窗、對比、網址路由
+composer.js                          「畫我的圖」頁
+flow-layout.js  other-diagrams.js    讀懂步驟文字與 Mermaid，自動排版
+templates.js  draw.js                把圖和風格變成成品，網頁與指令共用
+i18n.js  i18n/                       英文版的文字
+catalog.json  profiles/*.json        風格資料
+community/*.json                     社群投稿的風格
+specimens/  thumbs/                  標本與縮圖
+action.yml  tools/draw.mjs           GitHub Action 與出圖指令
+tools/build.mjs                      寫出產生的檔案，例如 styles/、templates/、guides/、en/
+tests/                               單元測試與瀏覽器測試
 ```
-
-改過來源檔後執行 `node tools/build.mjs`，並把產生的檔案一起提交。
 
 ## 來源與授權
 

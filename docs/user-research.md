@@ -1,38 +1,40 @@
-# 使用者研究筆記
+# User research notes
 
-2026 年 12 月。**這些人都是模擬的**，不是真人訪談。做法是照每種人的情境，用真的瀏覽器操作本機版網站，記下卡住的地方。當時網站剛上線，沒有任何實際的使用資料。有真人回饋時，以真人為準。
+[中文](user-research.zh-TW.md)
 
-## 六種人
+December 2026. **These people are simulated**, not interviewed. For each kind of person, we used a local copy of the site in a real browser, the way their situation would have them do it, and wrote down where they got stuck. The site had just gone live and there was no data on real use. Once real people give feedback, trust that instead.
 
-| 誰 | 什麼時候會來 | 想帶走什麼 | 最想要的功能 |
+## Six kinds of people
+
+| Who | When they come | What they want to take away | What they want most |
 |---|---|---|---|
-| 行政與人資 | 稽核前要替 SOP 補圖，或主管十分鐘後要用 | 放得進 A4 或投影片的圖 | 紙張選項、點方塊改字、負責單位分欄 |
-| 大學生 | 晚上用手機從社群點進來，明天要交報告 | 存進相簿的一張圖 | 方形和限動比例、分享時先看到圖 |
-| 國中老師 | 備課，同一張圖要投影也要印黑白學習單 | 後排也看得清楚的圖 | 學校範本、比較表、心智圖、大字 |
-| 開源專案維護者 | 嫌 README 裡的 Mermaid 不好看 | 一行指令，明暗模式都對 | README 就地更新、GitHub Action、ER 和 class 圖 |
-| 用 AI 做事的人 | 請 AI 畫圖，收到一條連結 | 打開就是畫好的圖 | 首頁有「交給你的 AI」、連結寫得不完美也打得開 |
-| 設計師和愛好者 | 找靈感，或想做一套署名的風格 | 色票、一張可以曬的圖、自己的頁面 | 更多彩色風格、靈感來源、投稿後看得到成果 |
+| Office and HR staff | They need a picture for a procedure before an audit, or their manager wants one in ten minutes | A picture that fits on A4 or a slide | Page sizes, changing words by clicking a box, a column for each department |
+| University students | They tap a link on social media at night, on a phone, with a report due tomorrow | A picture saved to their photos | Square and story shapes, seeing the picture before sharing it |
+| Junior high school teachers | Preparing a lesson, with one picture for both the projector and a black-and-white worksheet | A picture the back row can read | Templates for schools, comparison tables, mind maps, large text |
+| Open source maintainers | They do not like how Mermaid looks in their README | One command, right in both light and dark mode | Updating the README in place, a GitHub Action, ER and class diagrams |
+| People who work with AI | They ask an AI for a diagram and get a link | A link that opens the finished picture | "Hand it to your AI" on the home page, links that open even when written imperfectly |
+| Designers and enthusiasts | Looking for inspiration, or wanting to make a style with their name on it | Colours, a picture to show off, a page of their own | More colourful styles, where each style comes from, seeing the result after submitting |
 
-## 發現了什麼，做了什麼
+## What we found, and what we did
 
-- **有些圖畫錯卻不說。** 中文步驟編號、SOP 表格、「回到第三步」、改名的步驟。已修，讀不懂的行會標出來。
-- **步驟一多就看不清楚。** 22 步的圖放進 A4，字只剩 4 pt。現在可以選 A4、16:9、方形、9:16，太長會折成幾欄。
-- **每張卡看起來都一樣。** 原本沒有一套是彩色的底。加了十套彩色風格，並排在前面。
-- **卡片說明和圖對不起來。** 例如寫了玻璃，但沒有分組的圖看不到玻璃。已改成照圖說話，並寫出靈感來源。
-- **搜尋引擎和沒跑程式的瀏覽器看不到風格。** 現在首頁的 HTML 就有全部風格。
-- **改一個字要回到文字裡找。** 現在點方塊就能改。
-- **網站沒提指令和 AI 用法。** 首頁和說明頁都補上了。
-- **在 Threads、IG、LINE 裡下載會沒反應。** 改成顯示圖片，讓人長按儲存。這一項只用模擬的瀏覽器試過，還需要真的手機確認。
+- **Some diagrams were wrong without saying so.** Chinese step numbers, tables of procedures, "go back to step 3" and renamed steps. Fixed, and lines that cannot be read are now marked.
+- **Many steps were hard to read.** With 22 steps on A4, the text shrank to 4 pt. There is now a choice of A4, 16:9, square and 9:16, and long diagrams fold into columns.
+- **Every card looked the same.** No style had a coloured background. We added ten colourful styles and put them first.
+- **Card descriptions did not match the pictures.** Some mentioned glass, for example, but a diagram without groups shows none. They now describe what the picture shows, and name the inspiration.
+- **Search engines and browsers that run no scripts saw no styles.** The HTML of the home page now holds them all.
+- **Changing one word meant finding it in the text again.** Now you can click the box and change it.
+- **The site did not mention the command or how to use it with AI.** The home page and the guides now do.
+- **Downloads did nothing inside Threads, Instagram and LINE.** The picture is now shown there, so it can be held and saved. This was only tried in a simulated browser and still needs checking on a real phone.
 
-## 還沒做，照優先順序
+## Not done yet, most important first
 
-1. **泳道圖**：按負責單位分欄。行政最想要，排版要新寫。
-2. **風格卡和九宮格**：一張直式圖，上面是圖，下面是名稱、靈感、色票；或同一段文字換九套風格。貼出去就是介紹。
-3. **ER 和 class 圖**：兩種可以共用「有欄位的方框」。
-4. **比較表、心智圖、時間軸**：老師和學生常把這些也叫做「圖」。
-5. **字大一點、白底 PNG**：給投影機和黑白列印。
-6. **本機 MCP server、發佈到 npm**：讓 AI 工具直接拿到 SVG。
+1. **Swimlane diagrams**: a column for each department. Office staff want this most, and it needs a new layout.
+2. **Style cards and a grid of nine**: one tall picture with the diagram on top and the name, inspiration and colours below, or the same text in nine styles. Posting it introduces the site.
+3. **ER and class diagrams**: both can share a "box with fields".
+4. **Comparison tables, mind maps and timelines**: teachers and students often call these diagrams too.
+5. **Larger text and PNG on white**: for projectors and black-and-white printing.
+6. **A local MCP server, and publishing to npm**: so that AI tools get the SVG directly.
 
-## 怎麼知道有沒有用
+## How to tell whether it works
 
-看 [`visits.js`](../visits.js) 記下的次數：從哪裡來、畫圖和下載的比例、範本和說明頁各有多少人看。先看哪個頁面真的帶來下載，再決定要多寫哪一類。
+Look at the counts that [`visits.js`](../visits.js) keeps: where people come from, how many draw compared with how many download, and how many look at each template and guide. First find out which pages really lead to downloads, then decide what to write more of.

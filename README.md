@@ -111,7 +111,7 @@ Read https://seafoamhare.github.io/diagram-style-gallery/llms.txt, pick a style 
 
 ## Submit your style
 
-Change a style under "Make my diagram" until you like it, then choose "Submit to gallery" under "More" give it a name and say in one sentence what inspired it. It opens a GitHub issue with everything filled in. No fork, no code. Once it is accepted, your handle appears on the card, the style gets a page and a badge of its own, and the command draws in it by name. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Change a style under "Make my diagram" until you like it, then choose "Submit to gallery" under "More", give it a name and say in one sentence what inspired it. It opens a GitHub issue with everything filled in. No fork, no code. Once it is accepted, your handle appears on the card, the style gets a page and a badge of its own, and the command draws in it by name. See [CONTRIBUTING.md](CONTRIBUTING.md), which also explains how to run the site locally and change the code.
 
 ## Limits
 
@@ -125,47 +125,21 @@ Change a style under "Make my diagram" until you like it, then choose "Submit to
 
 The official site uses [GoatCounter](https://www.goatcounter.com) to count, anonymously, page visits, the sites they come from, and how often people draw, open a template, download, copy, share or follow a link to GitHub. There are no cookies, and your diagram, your text and the part of the address after `#` are never sent. All of it is in [`visits.js`](visits.js). Copies you host yourself and the command send nothing.
 
-## Run it locally
-
-Open `index.html`. English specimens, "Copy full spec" and specimen downloads read files over HTTP, so for those start a static server:
-
-```bash
-python3 -m http.server 8080
-```
-
 ## Files
 
 ```text
-index.html  styles.css  app.js     gallery, viewer, comparison, addresses
-home-parts.js                      the pieces of the home page, drawn by the page and written into the HTML by the build
-composer.js                        the "Make my diagram" page: text, style, main colour, advanced settings
-visits.js                          anonymous counts of visits and button presses
-samples.js                         text of the templates and the sample diagram (source)
-text-edit.js                       changes the text when a box in the picture is changed
-flow-layout.js                     reads plain steps and Mermaid flowcharts, lays them out
-other-diagrams.js                  reads Mermaid sequence and state diagrams, lays them out
-templates.js                       turns a recipe into SVG, HTML and prompts
-draw.js                            style recipes, and the way from text to picture that the site and the command share
-share.js                           share links, submission links, SVG and PNG export
-i18n.js  i18n/                     English for the interface, styles and diagrams; search words and uses (search.json)
-catalog.json  profiles/*.json      style data (source)
-community/*.json                   styles submitted by people (source)
-specimens/  thumbs/                sample diagrams and thumbnails
-styles/  templates.html  templates/  guides/  en/   pages for styles, templates and guides, and the English pages (generated)
-assets/page.js                     copy, share and paste on those pages
-skills/  .claude-plugin/           the skill for AI agents (generated), and the file that offers it as a plugin
-action.yml                         the GitHub Action
-LICENSES/                          licences of adapted work
-tools/draw.mjs                     the drawing command
-tools/build.mjs  tools/spec.mjs    write catalog.js, styles/, en/, profiles/*.md, llms.txt and more
-tools/template-pages.mjs           advice and second version on each template's page (source)
-tools/guide-pages.mjs              text of the guides (source)
-tools/thumbs.mjs                   retakes the thumbnails
-docs/user-research.md              who the site is for, and what was tried and found
-tests/  tests/browser/             unit tests and browser tests
+index.html  styles.css  app.js       gallery, viewer, comparison, addresses
+composer.js                          the "Make my diagram" page
+flow-layout.js  other-diagrams.js    read plain steps and Mermaid, and lay them out
+templates.js  draw.js                turn a diagram and a style into a picture, for the site and the command
+i18n.js  i18n/                       the English text
+catalog.json  profiles/*.json        style data
+community/*.json                     styles submitted by people
+specimens/  thumbs/                  sample diagrams and thumbnails
+action.yml  tools/draw.mjs           the GitHub Action and the drawing command
+tools/build.mjs                      writes the generated files, such as styles/, templates/, guides/ and en/
+tests/                               unit tests and browser tests
 ```
-
-After changing a source file, run `node tools/build.mjs` and commit what it generates.
 
 ## Credits and licence
 
