@@ -1,0 +1,55 @@
+{
+  "name": { "zh": "黑白印刷（深）", "en": "Mono-Print · Dark Preset" },
+  "category": "presets",
+  "mode": "dark",
+  "featured": false,
+  "basedOn": "diagram-design",
+  "tags": ["單色", "印刷", "預設", "深色"],
+  "inspiration": { "zh": "反相底片與高對比黑白版畫", "en": "Film negatives and high-contrast woodcuts" },
+  "summary": {
+    "zh": "純粹深黑底搭配俐落純白線條與灰階區塊，極致俐落的無彩色深色版本。",
+    "en": "Near-black ground with crisp white lines and grey blocks: an uncompromising achromatic dark version."
+  },
+  "bestFor": { "zh": "極簡暗色簡報、黑白視覺主題站", "en": "Minimal dark decks, black-and-white sites" },
+  "spec": {
+    "zh": "無彩色炭黑底 #1c1c1c 配亮白 #f0f0f0 線條與灰階階層。",
+    "en": "Achromatic charcoal background #1c1c1c with bright #f0f0f0 lines and a greyscale hierarchy."
+  },
+  "swatches": [
+    { "hex": "#1c1c1c", "zh": "炭黑底", "en": "Charcoal" },
+    { "hex": "#262626", "zh": "深灰卡", "en": "Dark grey card" },
+    { "hex": "#f2f2f0", "zh": "柔白字", "en": "Soft white" },
+    { "hex": "#f0f0f0", "zh": "亮白線", "en": "Bright line" },
+    { "hex": "#c8c8c8", "zh": "銀灰", "en": "Silver grey" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#1c1c1c",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#fff9e8",
+    "lightOpacity": 0.22,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#e4eceb",
+    "glassOpacity": 0.45,
+    "glassBorderColor": "#c8c8c8",
+    "glassHardware": "none",
+    "nodeStyle": "solid-hero",
+    "nodeSurface": "#2a2a2a",
+    "nodeSecondary": "#232323",
+    "nodeHeroFill": "#3c3c3c",
+    "nodeRadius": 0,
+    "trimColor": "#c8c8c8",
+    "inkColor": "#f2f2f0",
+    "mutedColor": "#c8c8c8",
+    "accentColor": "#f0f0f0",
+    "linkColor": "#c8c8c8",
+    "strokeWeight": 1.4,
+    "titleFont": "sans",
+    "eyebrowTag": "MONO-PRINT · DARK PRESET",
+    "headerBar": "rule",
+    "frame": "line"
+  }
+}

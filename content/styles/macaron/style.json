@@ -1,0 +1,55 @@
+{
+  "name": { "zh": "馬卡龍手帳", "en": "Macaron Planner" },
+  "category": "color",
+  "mode": "light",
+  "featured": false,
+  "added": "2026-12-25",
+  "tags": ["彩色", "可愛", "粉彩"],
+  "inspiration": { "zh": "甜點櫥窗與手帳貼紙", "en": "Pastry windows and planner stickers" },
+  "summary": {
+    "zh": "奶油底、圓圓的方塊，配草莓粉、檸檬黃和薄荷綠。柔軟、可愛，字還是看得清楚。",
+    "en": "Cream background and round boxes in strawberry pink, lemon and mint. Soft and cute, and still easy to read."
+  },
+  "bestFor": { "zh": "班級公告、手帳與社團、親子活動", "en": "Class notices, planners and clubs, family events" },
+  "spec": {
+    "zh": "奶油底 #fff7ef 加淡點陣，圓角 22px；主角草莓粉 #ffc2d4、判斷檸檬黃 #ffe08a、起點與連線薄荷綠 #3c9c80，文字葡萄紫 #53365c。",
+    "en": "Cream #fff7ef with faint dots and 22px corners; strawberry pink #ffc2d4 for the key box, lemon #ffe08a for decisions, mint #3c9c80 for the start and connectors, grape text #53365c."
+  },
+  "swatches": [
+    { "hex": "#fff7ef", "zh": "奶油", "en": "Cream" },
+    { "hex": "#ffb3cb", "zh": "草莓粉", "en": "Strawberry pink" },
+    { "hex": "#ffe08a", "zh": "檸檬黃", "en": "Lemon" },
+    { "hex": "#3c9c80", "zh": "薄荷綠", "en": "Mint green" },
+    { "hex": "#53365c", "zh": "葡萄紫", "en": "Grape purple" }
+  ],
+  "recipe": {
+    "wallTexture": "dots",
+    "wallColor": "#fff7ef",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "soft",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#111111",
+    "glassHardware": "none",
+    "nodeStyle": "color-block",
+    "nodeSurface": "#ffffff",
+    "nodeSecondary": "#fdeaf1",
+    "nodeHeroFill": "#ffc2d4",
+    "nodeRadius": 22,
+    "trimColor": "#ffe08a",
+    "inkColor": "#53365c",
+    "mutedColor": "#6e4f76",
+    "accentColor": "#ffb3cb",
+    "linkColor": "#3c9c80",
+    "strokeWeight": 1.8,
+    "titleFont": "sans",
+    "eyebrowTag": "MACARON PLANNER",
+    "headerBar": "none",
+    "frame": "none"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": { "zh": "青花瓷", "en": "Blue-and-White Porcelain" },
+  "category": "color",
+  "mode": "light",
+  "featured": true,
+  "added": "2026-12-25",
+  "tags": ["彩色", "東方", "典雅"],
+  "inspiration": { "zh": "明代青花瓷，鈷藍畫在白釉上", "en": "Ming porcelain: cobalt painted on white glaze" },
+  "summary": {
+    "zh": "白釉底、鈷藍線條和雙線外框，右上角一方小印。只用一種藍，安靜又有份量。",
+    "en": "White glaze, cobalt lines, a double border and a small seal. A single blue, calm but with presence."
+  },
+  "bestFor": { "zh": "文化活動、茶館與餐飲、正式簡報", "en": "Cultural events, tea houses and restaurants, formal slides" },
+  "spec": {
+    "zh": "白釉底 #f6f9fb、鈷藍 #1746a2 的雙線外框、連線與主角方塊，深青文字 #0f2f78，標題用襯線體，右上角印章。",
+    "en": "White glaze #f6f9fb; cobalt #1746a2 for the double border, connectors and key box; deep blue text #0f2f78, serif title and a seal at the top right."
+  },
+  "swatches": [
+    { "hex": "#f6f9fb", "zh": "白釉", "en": "White glaze" },
+    { "hex": "#ffffff", "zh": "純白", "en": "White" },
+    { "hex": "#e6eef8", "zh": "淡青", "en": "Pale blue" },
+    { "hex": "#1746a2", "zh": "鈷藍", "en": "Cobalt" },
+    { "hex": "#0f2f78", "zh": "深青", "en": "Deep blue" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#f6f9fb",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#111111",
+    "glassHardware": "none",
+    "nodeStyle": "solid-hero",
+    "nodeSurface": "#ffffff",
+    "nodeSecondary": "#e6eef8",
+    "nodeHeroFill": "#1746a2",
+    "nodeRadius": 2,
+    "trimColor": "#1746a2",
+    "inkColor": "#0f2f78",
+    "mutedColor": "#2f4f8f",
+    "accentColor": "#1746a2",
+    "linkColor": "#1746a2",
+    "strokeWeight": 1.4,
+    "titleFont": "serif",
+    "eyebrowTag": "BLUE AND WHITE PORCELAIN",
+    "headerBar": "seal",
+    "frame": "double"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "style": "riso-pink-green",
+  "group": "shop",
+  "zh": {
+    "name": "餐廳外場",
+    "use": "新人第一天就知道從帶位到結帳做什麼。",
+    "text": [
+      "餐廳外場流程：",
+      "迎賓帶位 -> 遞菜單與水 -> 點餐並複誦 -> 有過敏或忌口？",
+      "有過敏或忌口？ -> 註記並告知廚房：有",
+      "有過敏或忌口？ -> 送單到廚房：沒有",
+      "註記並告知廚房 -> 送單到廚房",
+      "送單到廚房 -> 出餐前核對桌號 -> 上菜 -> 結帳並清桌"
+    ],
+    "page": {
+      "title": "餐廳外場流程圖範本：帶位、點餐、過敏註記到結帳",
+      "heading": "餐廳外場流程圖",
+      "lead": "新進外場第一天就看得懂的服務順序，特別把過敏和忌口拉出來問，貼在出餐口旁邊最好用。",
+      "decide": ["過敏要怎麼傳到廚房。只寫在單上，還是要口頭再說一次。", "客滿時怎麼候位。可以在最前面加一個「有空位？」。", "先結帳還是後結帳，照店裡的做法改。", "外帶和外送另外畫一張，不要混在內用裡。"]
+    },
+    "variant": {
+      "name": "客人說餐點有問題時",
+      "why": "第一線最怕遇到這個情況，先寫好就不慌。",
+      "text": [
+        "餐點有問題時：",
+        "客人反映餐點有問題 -> 先道歉並問清楚 -> 要重做還是換一道？",
+        "要重做還是換一道？ -> 請廚房優先重做：重做",
+        "要重做還是換一道？ -> 換一道並改單：換",
+        "要重做還是換一道？ -> 取消該品項費用：都不要",
+        "請廚房優先重做 -> 告訴店長並記錄",
+        "換一道並改單 -> 告訴店長並記錄",
+        "取消該品項費用 -> 告訴店長並記錄"
+      ]
+    }
+  },
+  "en": {
+    "name": "Restaurant service",
+    "use": "New staff see the whole visit, from the door to the bill.",
+    "text": [
+      "Restaurant service:",
+      "Greet and seat -> Bring menus and water -> Take the order and repeat it -> Any allergies?",
+      "Any allergies? -> Mark the ticket and tell the kitchen: yes",
+      "Any allergies? -> Send the order: no",
+      "Mark the ticket and tell the kitchen -> Send the order",
+      "Send the order -> Check the table number -> Serve -> Bill and clear"
+    ],
+    "page": {
+      "title": "Restaurant service flowchart template: seating, orders and allergies",
+      "heading": "Restaurant service flowchart",
+      "lead": "The order of service on one page, with the allergy question where nobody can miss it. It works best next to the pass.",
+      "decide": [
+        "How an allergy reaches the kitchen: on the ticket only, or said out loud as well.",
+        "What happens when you are full. Add “Table free?” at the start.",
+        "Whether guests pay before or after they eat.",
+        "Takeaway and delivery. Give them a chart of their own."
+      ]
+    },
+    "variant": {
+      "name": "When something is wrong with a dish",
+      "why": "New staff worry about this most. It is easier with a plan.",
+      "text": [
+        "Something is wrong with a dish:",
+        "Guest reports a problem -> Apologise and ask what happened -> Remake or replace?",
+        "Remake or replace? -> Kitchen remakes it first: remake",
+        "Remake or replace? -> Change the order: replace",
+        "Remake or replace? -> Take it off the bill: neither",
+        "Kitchen remakes it first -> Tell the manager and note it",
+        "Change the order -> Tell the manager and note it",
+        "Take it off the bill -> Tell the manager and note it"
+      ]
+    }
+  }
+}

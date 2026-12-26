@@ -1,0 +1,57 @@
+{
+  "name": { "zh": "杉板紋板模清水模", "en": "Board-Formed Cedar Concrete & Black Steel" },
+  "category": "concrete",
+  "mode": "light",
+  "featured": false,
+  "tags": ["清水模", "木作", "紋理"],
+  "inspiration": { "zh": "傳統杉板紋板模清水混凝土 × 霧黑鐵件與胡桃木", "en": "Board-formed concrete × black steel and walnut" },
+  "summary": {
+    "zh": "混凝土牆上留著一條條杉木板的印痕，配霧黑鐵件和深胡桃木收邊。",
+    "en": "Concrete that still shows the cedar boards it was cast in, with matte-black steel and dark walnut edges."
+  },
+  "bestFor": {
+    "zh": "重視工藝感與穩重結構的底層架構／基礎設施圖",
+    "en": "Low-level architecture and infrastructure where craft and weight matter"
+  },
+  "spec": {
+    "zh": "水平 36px 交替灰階杉板板模紋路底牆 #dbd8d1，配霧黑鐵件 1.2px 線框、深胡桃木 #6d3a1c 收邊與 2×3px 俐落陰影。",
+    "en": "Wall #dbd8d1 with alternating 36px horizontal grey bands of board-formed cedar grain; 1.2px matte-black steel outlines, dark walnut #6d3a1c trim and a crisp 2×3px shadow."
+  },
+  "swatches": [
+    { "hex": "#dbd8d1", "zh": "杉板灰", "en": "Cedar grey" },
+    { "hex": "#f2f0ea", "zh": "灰泥白", "en": "Plaster white" },
+    { "hex": "#6d3a1c", "zh": "深胡桃", "en": "Dark walnut" },
+    { "hex": "#284b63", "zh": "黑鋼藍", "en": "Black-steel blue" },
+    { "hex": "#1d1c1a", "zh": "霧黑鐵", "en": "Matte black" }
+  ],
+  "recipe": {
+    "wallTexture": "cedar",
+    "wallColor": "#dbd8d1",
+    "wallIntensity": 0.14,
+    "lightMode": "none",
+    "lightColor": "#fff9e8",
+    "lightOpacity": 0.22,
+    "shadowMode": "hard",
+    "shadowStrength": 0.11,
+    "glassType": "none",
+    "glassColor": "#ece9e2",
+    "glassOpacity": 0.35,
+    "glassBorderColor": "#1d1c1a",
+    "glassHardware": "none",
+    "nodeStyle": "stripe",
+    "nodeSurface": "#f2f0ea",
+    "nodeSecondary": "#e8e5de",
+    "nodeHeroFill": "#ece3d9",
+    "nodeRadius": 0,
+    "trimColor": "#43403b",
+    "inkColor": "#1d1c1a",
+    "mutedColor": "#43403b",
+    "accentColor": "#6d3a1c",
+    "linkColor": "#284b63",
+    "strokeWeight": 1.2,
+    "titleFont": "sans",
+    "eyebrowTag": "BOARD-FORMED CEDAR CONCRETE",
+    "headerBar": "bronze",
+    "frame": "none"
+  }
+}

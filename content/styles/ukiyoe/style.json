@@ -1,0 +1,57 @@
+{
+  "name": { "zh": "浮世繪和紙版畫", "en": "Ukiyo-e · Washi Woodblock Print" },
+  "category": "art",
+  "mode": "light",
+  "featured": false,
+  "tags": ["藝術", "印刷", "紋理", "襯線"],
+  "inspiration": { "zh": "江戶木版浮世繪・藍染與朱紅落款印章", "en": "Edo woodblock prints: indigo dye and a vermilion seal" },
+  "summary": {
+    "zh": "和紙紋理的底、藍染雙層外框、明體標題，右上角蓋一方朱紅印章，刻的是標題的第一個字。",
+    "en": "Washi-paper texture, a double indigo frame and a serif title, signed in the top-right corner with a vermilion seal that carries the title's first letter."
+  },
+  "bestFor": {
+    "zh": "東方美學簡報、技術專文插圖、品牌故事化介紹",
+    "en": "East-Asian aesthetics decks, article illustrations, brand storytelling"
+  },
+  "spec": {
+    "zh": "纖維和紙底 #f4ebd9 配雙層江戶藍外框 #1b2a41、明朝襯線大標、朱紅 #ae3120 焦點與落款方印。",
+    "en": "Fibrous washi paper #f4ebd9 with double Edo-indigo outlines #1b2a41, a large Ming-style serif title, vermilion #ae3120 focus and a square signature seal."
+  },
+  "swatches": [
+    { "hex": "#f4ebd9", "zh": "和紙底", "en": "Washi" },
+    { "hex": "#fbf5e8", "zh": "淡和紙", "en": "Light washi" },
+    { "hex": "#1b2a41", "zh": "江戶藍", "en": "Edo indigo" },
+    { "hex": "#ae3120", "zh": "朱紅印", "en": "Vermilion seal" },
+    { "hex": "#1f4875", "zh": "群青藍", "en": "Ultramarine" }
+  ],
+  "recipe": {
+    "wallTexture": "washi",
+    "wallColor": "#f4ebd9",
+    "wallIntensity": 0.16,
+    "lightMode": "none",
+    "lightColor": "#fff9e8",
+    "lightOpacity": 0.22,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#e4eceb",
+    "glassOpacity": 0.45,
+    "glassBorderColor": "#3b4d63",
+    "glassHardware": "none",
+    "nodeStyle": "flat",
+    "nodeSurface": "#fbf5e8",
+    "nodeSecondary": "#efe4cd",
+    "nodeHeroFill": "#f7e2d6",
+    "nodeRadius": 0,
+    "trimColor": "#ae3120",
+    "inkColor": "#1b2a41",
+    "mutedColor": "#3b4d63",
+    "accentColor": "#ae3120",
+    "linkColor": "#1f4875",
+    "strokeWeight": 1.1,
+    "titleFont": "serif",
+    "eyebrowTag": "UKIYO-E · WASHI WOODBLOCK PRINT",
+    "headerBar": "seal",
+    "frame": "double"
+  }
+}

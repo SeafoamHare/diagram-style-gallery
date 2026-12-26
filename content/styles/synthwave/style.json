@@ -1,0 +1,55 @@
+{
+  "name": { "zh": "合成波夜色", "en": "Synthwave Night" },
+  "category": "color",
+  "mode": "dark",
+  "featured": true,
+  "added": "2026-12-25",
+  "tags": ["彩色", "深色", "霓虹"],
+  "inspiration": { "zh": "80 年代合成器唱片封面與霓虹招牌", "en": "1980s synthesiser album covers and neon signs" },
+  "summary": {
+    "zh": "深紫夜空打上粉紅斜光，配電光藍連線和螢光粉重點。適合晚上看的圖。",
+    "en": "A deep violet night with a slant of pink light, electric-blue connectors and hot-pink highlights. Made for dark rooms."
+  },
+  "bestFor": { "zh": "遊戲與音樂企劃、直播畫面、深色簡報", "en": "Game and music projects, streams, dark slides" },
+  "spec": {
+    "zh": "夜紫底 #1a0b2e 加細網格與粉紅斜光，方塊暗紫 #2a1450，連線電光藍 #3fe0ff，重點螢光粉 #ff5fae，標題用等寬字。",
+    "en": "Night violet #1a0b2e with a fine grid and a pink beam; violet panels #2a1450, electric-blue connectors #3fe0ff, hot-pink #ff5fae highlights, monospaced title."
+  },
+  "swatches": [
+    { "hex": "#1a0b2e", "zh": "夜紫", "en": "Night violet" },
+    { "hex": "#2a1450", "zh": "暗紫面", "en": "Violet panel" },
+    { "hex": "#ff5fae", "zh": "螢光粉", "en": "Hot pink" },
+    { "hex": "#3fe0ff", "zh": "電光藍", "en": "Electric blue" },
+    { "hex": "#f7ecff", "zh": "月白", "en": "Moon white" }
+  ],
+  "recipe": {
+    "wallTexture": "grid",
+    "wallColor": "#1a0b2e",
+    "wallIntensity": 0.3,
+    "lightMode": "gallery-cone",
+    "lightColor": "#ff4fa3",
+    "lightOpacity": 0.2,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#111111",
+    "glassHardware": "none",
+    "nodeStyle": "flat",
+    "nodeSurface": "#2a1450",
+    "nodeSecondary": "#22103f",
+    "nodeHeroFill": "#4a1450",
+    "nodeRadius": 10,
+    "trimColor": "#7b5cff",
+    "inkColor": "#f7ecff",
+    "mutedColor": "#c9b0ee",
+    "accentColor": "#ff5fae",
+    "linkColor": "#3fe0ff",
+    "strokeWeight": 1.6,
+    "titleFont": "mono",
+    "eyebrowTag": "SYNTHWAVE · 1985",
+    "headerBar": "none",
+    "frame": "bezel"
+  }
+}

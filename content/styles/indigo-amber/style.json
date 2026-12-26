@@ -1,0 +1,60 @@
+{
+  "name": { "zh": "深夜靛藍 × 琥珀金", "en": "Midnight Indigo & Warm Amber Gold" },
+  "category": "custom",
+  "mode": "dark",
+  "featured": true,
+  "tags": ["客製", "深色", "奢華"],
+  "inspiration": { "zh": "深夜靛藍夜空 × 溫潤琥珀金微光", "en": "A midnight indigo sky with amber light" },
+  "summary": {
+    "zh": "沉邃午夜靛藍畫布配琥珀金核心路徑與晴空藍遠端連線，高雅且科技感十足。",
+    "en": "Deep midnight indigo with an amber-gold core path and clear-sky blue remote links. Elegant and technical."
+  },
+  "bestFor": { "zh": "AI 產品官網、主題演講簡報、深色技術文件", "en": "AI product sites, keynotes, dark technical docs" },
+  "spec": {
+    "zh": "深夜靛藍 #141b2d 底色搭配月白字 #eef1f8、琥珀金 #e5a93c 核心路徑與晴空藍 #7aa2e3 遠端連線。",
+    "en": "Midnight indigo background #141b2d, moon-white text #eef1f8, amber gold #e5a93c core path and clear-sky blue #7aa2e3 remote links."
+  },
+  "swatches": [
+    { "hex": "#141b2d", "zh": "深夜靛", "en": "Midnight indigo" },
+    { "hex": "#1c2640", "zh": "靛藍卡", "en": "Indigo card" },
+    { "hex": "#eef1f8", "zh": "月白字", "en": "Moon white" },
+    { "hex": "#e5a93c", "zh": "琥珀金", "en": "Amber gold" },
+    { "hex": "#7aa2e3", "zh": "晴空藍", "en": "Clear-sky blue" }
+  ],
+  "cssVars": {
+    "--color-paper": "#141b2d",
+    "--color-ink": "#eef1f8",
+    "--color-muted": "#b4bfd8",
+    "--color-accent": "#e5a93c"
+  },
+  "recipe": {
+    "wallTexture": "dots",
+    "wallColor": "#0f1629",
+    "wallIntensity": 0.14,
+    "lightMode": "gallery-cone",
+    "lightColor": "#e8a838",
+    "lightOpacity": 0.1,
+    "shadowMode": "soft",
+    "shadowStrength": 0.32,
+    "glassType": "smoked",
+    "glassColor": "#67c1d6",
+    "glassOpacity": 0.1,
+    "glassBorderColor": "#4a6596",
+    "glassHardware": "none",
+    "nodeStyle": "gallery",
+    "nodeSurface": "#17223d",
+    "nodeSecondary": "#131c33",
+    "nodeHeroFill": "#26221c",
+    "nodeRadius": 4,
+    "trimColor": "#3b4c73",
+    "inkColor": "#eef2fa",
+    "mutedColor": "#a2b0cc",
+    "accentColor": "#e8a838",
+    "linkColor": "#67c1d6",
+    "strokeWeight": 1.1,
+    "titleFont": "sans",
+    "eyebrowTag": "MIDNIGHT INDIGO & AMBER GOLD",
+    "headerBar": "light-slit",
+    "frame": "none"
+  }
+}

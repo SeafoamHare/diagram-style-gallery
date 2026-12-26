@@ -1,0 +1,78 @@
+{
+  "style": "bauhaus",
+  "group": "work",
+  "zh": {
+    "name": "新人報到",
+    "use": "每一步都寫上負責人和時間。",
+    "text": [
+      "新人報到流程：",
+      "1. 寄發錄取通知：HR，報到前 7 天",
+      "2. 準備電腦與帳號：IT，報到前 3 天",
+      "3. 簽約與領識別證：HR，報到當天",
+      "4. 認識團隊：主管，報到當天",
+      "5. 工作教學：導師，第一週",
+      "6. 試用期面談：主管，滿三個月"
+    ],
+    "page": {
+      "title": "新人報到流程圖範本：從報到前 7 天到滿三個月",
+      "heading": "新人報到流程圖",
+      "lead": "把報到前、報到當天到試用期的六件事排成一條線，每一步都有負責人和時間。HR、IT 和主管看同一張圖，就知道輪到誰。",
+      "decide": [
+        "負責人寫職稱，不寫人名，換人時就不用重畫。",
+        "準備電腦要多久。需要採購的話，把 IT 那一步往前移。",
+        "報到當天排多少事。範例只放簽約和認識團隊，留時間讓新人安頓。",
+        "試用期多長、什麼時候面談，依公司規定修改。"
+      ]
+    },
+    "variant": {
+      "name": "離職交接：同樣的寫法，反過來走",
+      "why": "離職也有固定的人和時間，最常漏掉的是停用帳號。",
+      "text": [
+        "離職交接流程：",
+        "1. 提出離職：員工，依預告期",
+        "2. 確認最後上班日：主管與 HR",
+        "3. 列出交接清單：員工，一週內",
+        "4. 帶接手的人做一遍：員工，離職前",
+        "5. 歸還設備、停用帳號：IT，最後一天",
+        "6. 結算薪資與證明：HR，離職後"
+      ]
+    }
+  },
+  "en": {
+    "name": "New hire onboarding",
+    "use": "Every step names its owner and its time.",
+    "text": [
+      "New hire onboarding:",
+      "1. Send the offer: HR, 7 days before",
+      "2. Set up accounts: IT, 3 days before",
+      "3. Sign the contract: HR, first day",
+      "4. Meet the team: manager, first day",
+      "5. Hands-on training: mentor, first week",
+      "6. Probation review: manager, 3 months"
+    ],
+    "page": {
+      "title": "New hire onboarding flowchart template: 7 days before to 3 months in",
+      "heading": "New hire onboarding flowchart",
+      "lead": "Six steps in one line, from the offer to the probation review, each with an owner and a time. HR, IT and the manager can all see whose turn it is.",
+      "decide": [
+        "Name roles, not people, so the chart survives the next reorganisation.",
+        "How long a laptop takes. If it has to be bought, move the IT step earlier.",
+        "How much fits in the first day. The example keeps it to the contract and the team.",
+        "How long probation lasts and when the review happens."
+      ]
+    },
+    "variant": {
+      "name": "Offboarding: the same list, the other way round",
+      "why": "Leaving has owners and dates too. Closing the accounts is the step people forget.",
+      "text": [
+        "Offboarding:",
+        "1. Hand in notice: employee, as agreed",
+        "2. Set the last day: manager and HR",
+        "3. List open work: employee, 1 week",
+        "4. Train successor: employee, before leaving",
+        "5. Return devices: IT closes accounts, last day",
+        "6. Settle final pay: HR, after leaving"
+      ]
+    }
+  }
+}

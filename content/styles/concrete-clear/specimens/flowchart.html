@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Turn 與工具權限判定流程 · Flowchart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #dadbd9;
+      --color-ink:     #181b1d;
+      --color-muted:   #3d4448;
+      --color-accent:  #185861;
+      --font-sans:     'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: 'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+      .clear-header { height: 5px; background: linear-gradient(90deg, rgba(24,88,97,0.34), rgba(245,252,252,0.90) 40%, rgba(24,88,97,0.14)); border-top: 1px solid rgba(255,255,255,0.95); border-bottom: 1.5px solid #185861; margin-bottom: 1.15rem; }
+    svg { border: 1px solid rgba(24,27,29,0.18); }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="clear-header" aria-hidden="true"></div>
+    <p class="eyebrow">FLOWCHART · 2F7FE32 · EXPOSED CONCRETE · ULTRA-CLEAR LOW-IRON GLASS & BLACK STEEL</p>
+    <h1>Agent Turn 執行與工具權限判定流程</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hare-flowchart-concrete-clear-title hare-flowchart-concrete-clear-desc">
+        <title id="hare-flowchart-concrete-clear-title">Agent Turn 執行與工具權限判定流程</title>
+        <desc id="hare-flowchart-concrete-clear-desc">流程圖展示單一 Agent Turn 如何進行對話壓縮、呼叫 LLM、依 Policy 規則放行或拒絕工具呼叫、必要時向使用者請求核准，並將結果或錯誤寫回歷史以繼續迴圈直到輸出最終回覆。</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#3d4448"/>
+          </marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#185861"/>
+          </marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#224668"/>
+          </marker>
+          <pattern id="formwork" width="192" height="120" patternUnits="userSpaceOnUse">
+            <rect width="192" height="120" fill="none" stroke="rgba(26,28,30,0.09)" stroke-width="0.8"/>
+            <circle cx="24" cy="28" r="2.1" fill="rgba(26,28,30,0.13)"/>
+            <circle cx="24" cy="28" r="0.95" fill="rgba(255,255,255,0.36)"/>
+            <circle cx="96" cy="28" r="2.1" fill="rgba(26,28,30,0.13)"/>
+            <circle cx="96" cy="28" r="0.95" fill="rgba(255,255,255,0.36)"/>
+            <circle cx="168" cy="28" r="2.1" fill="rgba(26,28,30,0.13)"/>
+            <circle cx="168" cy="28" r="0.95" fill="rgba(255,255,255,0.36)"/>
+            <circle cx="24" cy="92" r="2.1" fill="rgba(26,28,30,0.13)"/>
+            <circle cx="24" cy="92" r="0.95" fill="rgba(255,255,255,0.36)"/>
+            <circle cx="96" cy="92" r="2.1" fill="rgba(26,28,30,0.13)"/>
+            <circle cx="96" cy="92" r="0.95" fill="rgba(255,255,255,0.36)"/>
+            <circle cx="168" cy="92" r="2.1" fill="rgba(26,28,30,0.13)"/>
+            <circle cx="168" cy="92" r="0.95" fill="rgba(255,255,255,0.36)"/>
+          </pattern>
+          <filter id="obj-shadow" x="-6%" y="-6%" width="116%" height="126%">
+            <feDropShadow dx="0" dy="3.5" stdDeviation="2.8" flood-color="#18191b" flood-opacity="0.13"/>
+            <feDropShadow dx="0" dy="1" stdDeviation="0.5" flood-color="#18191b" flood-opacity="0.08"/>
+          </filter>
+          <linearGradient id="clear-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e4f3f3" stop-opacity="0.34"/>
+            <stop offset="50%" stop-color="#eef7f7" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#d2e8e8" stop-opacity="0.28"/>
+          </linearGradient>
+          <pattern id="clear-streak" width="160" height="160" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <rect x="0" y="0" width="14" height="160" fill="rgba(255,255,255,0.22)"/>
+            <rect x="20" y="0" width="3" height="160" fill="rgba(255,255,255,0.14)"/>
+          </pattern>
+        </defs>
+
+        <!-- Clean blueprint paper background -->
+        <rect width="100%" height="100%" fill="#dadbd9"/>
+        <rect width="100%" height="100%" fill="url(#formwork)"/>
+        <!-- Clerestory architectural glass transom -->
+        <rect x="40" y="10" width="880" height="14" rx="0" fill="url(#clear-glass)"/>
+        <rect x="40" y="10" width="880" height="14" rx="0" fill="url(#clear-streak)" stroke="rgba(24,88,97,0.46)" stroke-width="1"/>
+        <line x1="41" y1="11" x2="919" y2="11" stroke="rgba(255,255,255,0.92)" stroke-width="1.1"/>
+        <line x1="41" y1="11" x2="41" y2="23" stroke="rgba(255,255,255,0.92)" stroke-width="0.7"/>
+        <circle cx="47" cy="17" r="2.2" fill="#edf4f4" stroke="#2c5860" stroke-width="0.9"/>
+        <circle cx="913" cy="17" r="2.2" fill="#edf4f4" stroke="#2c5860" stroke-width="0.9"/>
+        <circle cx="47" cy="17" r="2.2" fill="#edf4f4" stroke="#2c5860" stroke-width="0.9"/>
+        <circle cx="913" cy="17" r="2.2" fill="#edf4f4" stroke="#2c5860" stroke-width="0.9"/>
+
+        <!-- =================================================================
+             CONNECTORS (symmetric 96px left/right gaps around center cx=480)
+             ================================================================= -->
+        <!-- 1: Start -> LLM Step -->
+        <line x1="480" y1="84" x2="480" y2="116"
+              stroke="#3d4448" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- 2: LLM Step -> Diamond 1 (Tool calls?) -->
+        <line x1="480" y1="168" x2="480" y2="204"
+              stroke="#3d4448" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- 3: Diamond 1 -> End Oval (No tool calls — happy completion) -->
+        <line x1="384" y1="240" x2="288" y2="240"
+              stroke="#185861" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+
+        <!-- 4: Diamond 1 -> Diamond 2 (Yes: tool calls) -->
+        <line x1="480" y1="276" x2="480" y2="316"
+              stroke="#3d4448" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- 5: Diamond 2 -> Left Deny Step (Policy deny rule) -->
+        <line x1="384" y1="352" x2="288" y2="352"
+              stroke="#3d4448" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- 6: Diamond 2 -> Execute Step (Policy allow) -->
+        <line x1="480" y1="388" x2="480" y2="432"
+              stroke="#185861" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+
+        <!-- 7: Diamond 2 -> Diamond 3 (Policy ask) -->
+        <line x1="576" y1="352" x2="672" y2="352"
+              stroke="#3d4448" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- 8: Diamond 3 -> Execute Step (User approved) -->
+        <path d="M 764,388 V 452 Q 764,460 756,460 H 580"
+              fill="none" stroke="#185861" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+
+        <!-- 9: Diamond 3 -> Right Deny Step (User denied / timeout) -->
+        <line x1="764" y1="316" x2="764" y2="264"
+              stroke="#3d4448" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- 10: Right Deny Step -> LLM Step right edge (return loop) -->
+        <path d="M 764,216 V 148 Q 764,140 756,140 H 580"
+              fill="none" stroke="#3d4448" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+        <!-- 11: Left Deny Step -> LLM Step left edge port 2 (y=152, x=68 corridor) -->
+        <path d="M 104,352 H 76 Q 68,352 68,344 V 160 Q 68,152 76,152 H 380"
+              fill="none" stroke="#3d4448" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+        <!-- 12: Execute Step -> LLM Step left edge port 1 (y=132, x=44 corridor) -->
+        <path d="M 380,460 H 52 Q 44,460 44,452 V 140 Q 44,132 52,132 H 380"
+              fill="none" stroke="#3d4448" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+        <!-- =================================================================
+             ARROW LABELS (12px Han sans weight 500, 16px mask, 8px from stroke)
+             ================================================================= -->
+        <!-- 3: 否 -->
+        <rect x="324" y="216" width="28" height="16" rx="0" fill="#dadbd9"/>
+        <text x="338" y="228" fill="#185861" font-size="12" font-weight="500"
+              font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">否</text>
+
+        <!-- 4: 是 -->
+        <rect x="488" y="288" width="28" height="16" rx="0" fill="#dadbd9"/>
+        <text x="502" y="300" fill="#3d4448" font-size="12" font-weight="500"
+              font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">是</text>
+
+        <!-- 5: 拒絕 -->
+        <rect x="316" y="328" width="40" height="16" rx="0" fill="#dadbd9"/>
+        <text x="336" y="340" fill="#3d4448" font-size="12" font-weight="500"
+              font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">拒絕</text>
+
+        <!-- 6: 放行 -->
+        <rect x="488" y="400" width="40" height="16" rx="0" fill="#dadbd9"/>
+        <text x="508" y="412" fill="#185861" font-size="12" font-weight="500"
+              font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">放行</text>
+
+        <!-- 7: 詢問 -->
+        <rect x="604" y="328" width="40" height="16" rx="0" fill="#dadbd9"/>
+        <text x="624" y="340" fill="#3d4448" font-size="12" font-weight="500"
+              font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">詢問</text>
+
+        <!-- 8: 核准 -->
+        <rect x="772" y="412" width="40" height="16" rx="0" fill="#dadbd9"/>
+        <text x="792" y="424" fill="#185861" font-size="12" font-weight="500"
+              font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">核准</text>
+
+        <!-- 9: 拒絕／逾時 -->
+        <rect x="772" y="280" width="76" height="16" rx="0" fill="#dadbd9"/>
+        <text x="810" y="292" fill="#3d4448" font-size="12" font-weight="500"
+              font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">拒絕／逾時</text>
+
+        <!-- 10: 寫回錯誤 -->
+        <rect x="640" y="116" width="64" height="16" rx="0" fill="#dadbd9"/>
+        <text x="672" y="128" fill="#3d4448" font-size="12" font-weight="500"
+              font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">寫回錯誤</text>
+
+        <!-- 12: 寫回結果 -->
+        <rect x="164" y="436" width="64" height="16" rx="0" fill="#dadbd9"/>
+        <text x="196" y="448" fill="#3d4448" font-size="12" font-weight="500"
+              font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">寫回結果</text>
+
+        <!-- =================================================================
+             NODES (shape carries type: oval=start/end, rect=step, diamond=decision)
+             ================================================================= -->
+        <!-- Node 1: Start Oval -->
+        <rect x="388" y="40" width="184" height="44" rx="20" fill="#dadbd9" filter="url(#obj-shadow)"/>
+        <rect x="388" y="40" width="184" height="44" rx="20" fill="#f1f3f2" stroke="rgba(24,27,29,0.42)" stroke-width="1"/>
+        <text x="480" y="66" fill="#181b1d" font-size="12" font-weight="600"
+              font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">收到使用者訊息</text>
+
+        <!-- Node 2: Step Rect (Compact + LLM) -->
+        <rect x="380" y="116" width="200" height="52" rx="0" fill="#dadbd9" filter="url(#obj-shadow)"/>
+        <rect x="380" y="116" width="200" height="52" rx="0" fill="#f9fafa" stroke="#181b1d" stroke-width="1"/>
+        <line x1="381" y1="117" x2="579" y2="117" stroke="rgba(255,255,255,0.85)" stroke-width="0.8"/>
+        <line x1="381" y1="166.8" x2="579" y2="166.8" stroke="#8d9698" stroke-width="1.8"/>
+        <text x="480" y="140" fill="#181b1d" font-size="12" font-weight="600"
+              font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">壓縮檢查並呼叫 LLM</text>
+        <text x="480" y="156" fill="#3d4448" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">compact · llm.complete</text>
+
+        <!-- Node 3: Diamond 1 (Tool calls?) -->
+        <polygon points="480,204 576,240 480,276 384,240" fill="#dadbd9" filter="url(#obj-shadow)"/>
+        <polygon points="480,204 576,240 480,276 384,240" fill="#f9fafa" stroke="#181b1d" stroke-width="1"/>
+        <text x="480" y="244" fill="#181b1d" font-size="12" font-weight="600"
+              font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">需要呼叫工具？</text>
+
+        <!-- Node 4: End Oval (Final response — focal #1) -->
+        <rect x="104" y="216" width="184" height="48" rx="20" fill="#dadbd9" filter="url(#obj-shadow)"/>
+        <rect x="104" y="216" width="184" height="48" rx="20" fill="#f1f7f7" stroke="#185861" stroke-width="1.2"/>
+        <text x="196" y="238" fill="#181b1d" font-size="12" font-weight="600"
+              font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">輸出最終回覆</text>
+        <text x="196" y="254" fill="#3d4448" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">turn.finished</text>
+
+        <!-- Node 5: Diamond 2 (Policy decide — focal #2) -->
+        <polygon points="480,316 576,352 480,388 384,352" fill="#dadbd9" filter="url(#obj-shadow)"/>
+        <polygon points="480,316 576,352 480,388 384,352" fill="#f1f7f7" stroke="#185861" stroke-width="1.2"/>
+        <text x="480" y="356" fill="#181b1d" font-size="12" font-weight="600"
+              font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">Policy 權限判定</text>
+
+        <!-- Node 6: Left Step Rect (Rule denied) -->
+        <rect x="104" y="328" width="184" height="48" rx="0" fill="#dadbd9" filter="url(#obj-shadow)"/>
+        <rect x="104" y="328" width="184" height="48" rx="0" fill="#f9fafa" stroke="#181b1d" stroke-width="1"/>
+        <line x1="105" y1="329" x2="287" y2="329" stroke="rgba(255,255,255,0.85)" stroke-width="0.8"/>
+        <line x1="105" y1="374.8" x2="287" y2="374.8" stroke="#8d9698" stroke-width="1.8"/>
+        <text x="196" y="350" fill="#181b1d" font-size="12" font-weight="600"
+              font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">回傳規則拒絕錯誤</text>
+        <text x="196" y="366" fill="#3d4448" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">is_error · deny rule</text>
+
+        <!-- Node 7: Diamond 3 (User approval?) -->
+        <polygon points="764,316 856,352 764,388 672,352" fill="#dadbd9" filter="url(#obj-shadow)"/>
+        <polygon points="764,316 856,352 764,388 672,352" fill="#f9fafa" stroke="#181b1d" stroke-width="1"/>
+        <text x="764" y="356" fill="#181b1d" font-size="12" font-weight="600"
+              font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">使用者核准？</text>
+
+        <!-- Node 8: Right Step Rect (Approval denied / timeout) -->
+        <rect x="672" y="216" width="184" height="48" rx="0" fill="#dadbd9" filter="url(#obj-shadow)"/>
+        <rect x="672" y="216" width="184" height="48" rx="0" fill="#f9fafa" stroke="#181b1d" stroke-width="1"/>
+        <line x1="673" y1="217" x2="855" y2="217" stroke="rgba(255,255,255,0.85)" stroke-width="0.8"/>
+        <line x1="673" y1="262.8" x2="855" y2="262.8" stroke="#8d9698" stroke-width="1.8"/>
+        <text x="764" y="238" fill="#181b1d" font-size="12" font-weight="600"
+              font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">回傳拒絕／逾時錯誤</text>
+        <text x="764" y="254" fill="#3d4448" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">is_error · deny / timeout</text>
+
+        <!-- Node 9: Bottom Step Rect (Execute tool) -->
+        <rect x="380" y="432" width="200" height="56" rx="0" fill="#dadbd9" filter="url(#obj-shadow)"/>
+        <rect x="380" y="432" width="200" height="56" rx="0" fill="#f9fafa" stroke="#181b1d" stroke-width="1"/>
+        <line x1="381" y1="433" x2="579" y2="433" stroke="rgba(255,255,255,0.85)" stroke-width="0.8"/>
+        <line x1="381" y1="486.8" x2="579" y2="486.8" stroke="#8d9698" stroke-width="1.8"/>
+        <text x="480" y="456" fill="#181b1d" font-size="12" font-weight="600"
+              font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">執行工具並寫回結果</text>
+        <text x="480" y="472" fill="#3d4448" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Local / Sandbox Pod</text>
+
+        <!-- =================================================================
+             LEGEND STRIP (bottom 60px, shape carries type)
+             ================================================================= -->
+        <line x1="40" y1="524" x2="920" y2="524" stroke="rgba(24,27,29,0.12)" stroke-width="0.8"/>
+        <text x="40" y="540" fill="#3d4448" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND · SHAPE CARRIES TYPE</text>
+
+        <rect x="40" y="556" width="24" height="12" rx="0" fill="#f1f3f2" stroke="rgba(24,27,29,0.42)" stroke-width="1"/>
+        <text x="72" y="566" fill="#3d4448" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">起點／終點</text>
+
+        <rect x="160" y="556" width="24" height="12" rx="0" fill="#f9fafa" stroke="#181b1d" stroke-width="1"/>
+        <text x="192" y="566" fill="#3d4448" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">執行步驟</text>
+
+        <polygon points="272,562 284,556 296,562 284,568" fill="#f9fafa" stroke="#181b1d" stroke-width="1"/>
+        <text x="304" y="566" fill="#3d4448" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">條件判斷</text>
+
+        <rect x="384" y="556" width="16" height="12" rx="0" fill="#f1f7f7" stroke="#185861" stroke-width="1"/>
+        <text x="408" y="566" fill="#3d4448" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">焦點節點</text>
+
+        <line x1="488" y1="562" x2="516" y2="562" stroke="#185861" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <text x="524" y="566" fill="#3d4448" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">放行／完成路徑</text>
+
+        <line x1="636" y1="562" x2="664" y2="562" stroke="#3d4448" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <text x="672" y="566" fill="#3d4448" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">一般分支</text>
+
+        <line x1="748" y1="562" x2="776" y2="562" stroke="#3d4448" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+        <text x="784" y="566" fill="#3d4448" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">回到下一輪 LLM</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

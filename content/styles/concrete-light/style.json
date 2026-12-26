@@ -1,0 +1,54 @@
+{
+  "name": { "zh": "清水模 × 晨光切面", "en": "Concrete · Skylight & Hard Shadow" },
+  "category": "concrete",
+  "mode": "light",
+  "featured": false,
+  "tags": ["清水模", "光影", "極簡"],
+  "inspiration": { "zh": "安藤忠雄《光之教堂》斜射天光與硬邊建築陰影", "en": "Tadao Ando's Church of the Light: slanted sun, hard shadows" },
+  "summary": {
+    "zh": "兩道暖色晨光斜斜切過清水模牆，方塊投下俐落的影子，頁首有一道光縫。",
+    "en": "Two beams of warm morning light cut across a concrete wall, boxes drop crisp shadows, and a slit of light runs through the header."
+  },
+  "bestFor": { "zh": "強調空間深度與立體結構的系統架構圖", "en": "System diagrams that need depth and structure" },
+  "spec": {
+    "zh": "素面清水模 #d9d8d3 搭配兩道斜射暖天光柱與右下微陰影；節點投射 4×5px 硬邊日照陰影；古銅褐 #7c3c0a 與影岩藍 #24435e 強調核心與遠端路徑。",
+    "en": "Plain concrete #d9d8d3 with two slanted warm light shafts and a faint lower-right shade; nodes cast a hard 4×5px sunlight shadow; bronze #7c3c0a marks the core and shadow-rock blue #24435e marks remote paths."
+  },
+  "swatches": [
+    { "hex": "#d9d8d3", "zh": "清水模", "en": "Concrete" },
+    { "hex": "#f0efeb", "zh": "受光面", "en": "Lit face" },
+    { "hex": "#fff9e8", "zh": "暖天光", "en": "Warm skylight" },
+    { "hex": "#7c3c0a", "zh": "古銅褐", "en": "Bronze" },
+    { "hex": "#24435e", "zh": "影岩藍", "en": "Shadow blue" }
+  ],
+  "recipe": {
+    "wallTexture": "pcone",
+    "wallColor": "#d9d8d3",
+    "wallIntensity": 0.14,
+    "lightMode": "dual-beam",
+    "lightColor": "#fff9e8",
+    "lightOpacity": 0.32,
+    "shadowMode": "hard",
+    "shadowStrength": 0.15,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#3d4045",
+    "glassHardware": "none",
+    "nodeStyle": "flat",
+    "nodeSurface": "#f0efeb",
+    "nodeSecondary": "#e6e5e0",
+    "nodeHeroFill": "#ebe3d9",
+    "nodeRadius": 0,
+    "trimColor": "#9c9a94",
+    "inkColor": "#18191b",
+    "mutedColor": "#3d4045",
+    "accentColor": "#7c3c0a",
+    "linkColor": "#24435e",
+    "strokeWeight": 1.1,
+    "titleFont": "sans",
+    "eyebrowTag": "CONCRETE · SKYLIGHT & HARD SHADOW",
+    "headerBar": "light-slit",
+    "frame": "none"
+  }
+}

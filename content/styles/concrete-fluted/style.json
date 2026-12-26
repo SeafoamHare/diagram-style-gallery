@@ -1,0 +1,57 @@
+{
+  "name": { "zh": "長虹玻璃 × 藝廊掛畫", "en": "Fluted Glass & Gallery Frames" },
+  "category": "concrete",
+  "mode": "light",
+  "featured": true,
+  "tags": ["清水模", "玻璃", "長虹玻璃", "家具掛飾", "極簡"],
+  "inspiration": { "zh": "台日極簡清水模住宅 × 美術館無框掛畫", "en": "Minimalist concrete homes × frameless museum hanging" },
+  "summary": {
+    "zh": "清水模牆配霧黑細框，重點方塊多一圈畫框內襯，像掛在藝廊裡。步驟有分組時，分組底下是直紋的長虹玻璃。",
+    "en": "A concrete wall with fine matte-black frames, and a picture mat around the key box, as if hung in a gallery. Groups of steps sit on ribbed, fluted glass."
+  },
+  "bestFor": {
+    "zh": "架構設計書、設計系統展示、高質感技術簡報",
+    "en": "Architecture design docs, design-system showcases, polished technical decks"
+  },
+  "spec": {
+    "zh": "底牆為純清水模 #dad9d4 配 192×120 模板分割縫與六孔 P-cone；分區隔間使用垂直條紋長虹玻璃與上下黑鋁軌道；節點皆採不透明霧白／淺石灰實體面、底部 1.8px 厚度收邊與微浮雕離牆陰影；主焦點採胡桃褐 #85421a 框與 4px 雙線美術館內襯。",
+    "en": "Base wall is plain concrete #dad9d4 with 192×120 formwork joints and six tie holes per panel; zones are vertically fluted glass between black aluminium top and bottom rails; nodes are opaque off-white or pale stone with a 1.8px bottom edge and a soft wall-lift shadow; the focal node has a walnut #85421a border with a 4px inset double-line mat."
+  },
+  "swatches": [
+    { "hex": "#dad9d4", "zh": "清水模", "en": "Concrete" },
+    { "hex": "#faf9f5", "zh": "藝廊白", "en": "Gallery white" },
+    { "hex": "#e4e6e5", "zh": "長虹玻", "en": "Fluted glass" },
+    { "hex": "#85421a", "zh": "胡桃褐", "en": "Walnut" },
+    { "hex": "#27475e", "zh": "板岩藍", "en": "Slate blue" }
+  ],
+  "recipe": {
+    "wallTexture": "pcone",
+    "wallColor": "#dad9d4",
+    "wallIntensity": 0.13,
+    "lightMode": "none",
+    "lightColor": "#fff9e8",
+    "lightOpacity": 0.24,
+    "shadowMode": "soft",
+    "shadowStrength": 0.13,
+    "glassType": "fluted",
+    "glassColor": "#e4eceb",
+    "glassOpacity": 0.54,
+    "glassBorderColor": "#2d3033",
+    "glassHardware": "rail",
+    "nodeStyle": "gallery",
+    "nodeSurface": "#faf9f5",
+    "nodeSecondary": "#f1f0eb",
+    "nodeHeroFill": "#faf4ea",
+    "nodeRadius": 0,
+    "trimColor": "#cfc9be",
+    "inkColor": "#1c1d1f",
+    "mutedColor": "#404347",
+    "accentColor": "#85421a",
+    "linkColor": "#27475e",
+    "strokeWeight": 1.1,
+    "titleFont": "sans",
+    "eyebrowTag": "CONCRETE · FLUTED GLASS & GALLERY FRAMES",
+    "headerBar": "fluted",
+    "frame": "none"
+  }
+}

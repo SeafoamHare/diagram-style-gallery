@@ -1,0 +1,98 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+
+const CONTENT = fileURLToPath(new URL("../../content", import.meta.url));
+const read = (...path) => readFileSync(join(CONTENT, ...path), "utf8");
+const json = (...path) => JSON.parse(read(...path));
+const jsonIn = (folder) => readdirSync(join(CONTENT, folder)).filter((name) => name.endsWith(".json") && !name.startsWith("_")).map((name) => name.slice(0, -5));
+const sorted = (list) => [...list].sort();
+
+const gallery = json("gallery.json");
+const styles = Object.fromEntries(readdirSync(join(CONTENT, "styles")).map((id) => [id, json("styles", id, "style.json")]));
+const drawable = Object.keys(styles).filter((id) => styles[id].recipe);
+const HEX = /^#[\da-f]{6}$/i;
+const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+const STYLE_FIELDS = ["name", "category", "mode", "featured", "added", "basedOn", "tags", "inspiration", "summary", "bestFor", "spec", "swatches", "cssVars", "recipe"];
+
+const isText = (value) => (Array.isArray(value) ? value.length > 0 && value.every((v) => typeof v === "string") : typeof value === "string" && value.trim() !== "");
+const inBoth = (value, where) => { for (const lang of ["zh", "en"]) assert.ok(isText(value?.[lang]), `${where} has no "${lang}"`); };
+function sameShape(a, b, where) {
+  if (Array.isArray(a) !== Array.isArray(b) || typeof a !== typeof b) assert.fail(`${where} differs between the languages`);
+  if (!a || typeof a !== "object" || Array.isArray(a)) return;
+  assert.deepEqual(sorted(Object.keys(a)), sorted(Object.keys(b)), where);
+  for (const key of Object.keys(a)) sameShape(a[key], b[key], `${where} › ${key}`);
+}
+
+test("gallery.json lists every style, template and guide once", () => {
+  assert.deepEqual(sorted(gallery.styles), sorted(Object.keys(styles)));
+  assert.deepEqual(sorted(gallery.templates), sorted(jsonIn("templates")));
+  assert.deepEqual(sorted(gallery.guides), sorted(jsonIn("guides")));
+  for (const id of [...gallery.styles, ...gallery.templates, ...gallery.guides]) assert.match(id, ID);
+});
+
+for (const [id, style] of Object.entries(styles)) {
+  test(`the style ${id} is complete`, () => {
+    assert.deepEqual(Object.keys(style).filter((field) => !STYLE_FIELDS.includes(field)), [], "unknown fields");
+    for (const field of ["name", "inspiration", "summary", "bestFor", "spec"]) {
+      inBoth(style[field], field);
+      assert.equal(Object.keys(style[field]).length, 2, `${field} is only for "zh" and "en"`);
+    }
+    assert.ok(gallery.categories.some((c) => c.id === style.category), `unknown category ${style.category}`);
+    assert.match(style.mode, /^(?:light|dark)$/);
+    for (const swatch of style.swatches) { assert.match(swatch.hex, HEX); inBoth(swatch, swatch.hex); }
+    if (style.recipe) {
+      assert.deepEqual(sorted(Object.keys(style.recipe)), sorted(Object.keys(styles.blueprint.recipe)));
+      for (const [key, value] of Object.entries(style.recipe)) if (/Color$|^node(?:Surface|Secondary|HeroFill)$/.test(key)) assert.match(value, HEX, key);
+    } else assert.ok(style.cssVars, "a style that cannot be drawn in needs cssVars");
+
+    const specimens = readdirSync(join(CONTENT, "styles", id, "specimens"));
+    assert.ok(specimens.length);
+    for (const name of specimens) assert.match(name, /^(?:architecture|flowchart|sequence)\.html$/);
+    if (!style.basedOn) return;
+    const source = gallery.sources[style.basedOn];
+    assert.ok(source, `${style.basedOn} is not in the sources`);
+    assert.ok(existsSync(join(CONTENT, "..", source.license)), source.license);
+    for (const name of specimens) assert.ok(read("styles", id, "specimens", name).includes(source.copyright), `${name} has lost the notice "${source.copyright}"`);
+  });
+}
+
+test("search words name styles that exist", () => {
+  const { uses, words } = json("search.json");
+  for (const [where, ids] of [...uses.map((u) => [u.id, u.styles]), ...Object.entries(words)]) {
+    assert.deepEqual(ids.filter((id) => !styles[id]), [], where);
+    assert.equal(new Set(ids).size, ids.length, `${where} names a style twice`);
+  }
+});
+
+test("templates and guides are complete in both languages", () => {
+  const groups = gallery.templateGroups.map((g) => g.id);
+  for (const id of gallery.templates) {
+    const template = json("templates", `${id}.json`);
+    assert.ok(drawable.includes(template.style), `${id}: ${template.style}`);
+    assert.ok(groups.includes(template.group), `${id}: ${template.group}`);
+    sameShape(template.zh, template.en, id);
+  }
+  for (const id of gallery.guides) {
+    const guide = json("guides", `${id}.json`);
+    assert.ok(drawable.includes(guide.style), `${id}: ${guide.style}`);
+    sameShape(guide.zh, guide.en, id);
+  }
+  inBoth(json("example.json"), "example.json");
+});
+
+test("no translation is empty", () => {
+  for (const name of jsonIn("i18n")) for (const [zh, en] of Object.entries(json("i18n", `${name}.json`))) assert.ok(isText(en), `${name}: ${zh}`);
+});
+
+test("submitted styles have ids of their own", () => {
+  for (const id of jsonIn("community")) {
+    assert.match(id, ID);
+    assert.ok(!styles[id], `"${id}" is already a built-in style`);
+    const { name, inspiration, recipe } = json("community", `${id}.json`);
+    assert.ok(isText(name) && isText(inspiration) && recipe, id);
+  }
+});

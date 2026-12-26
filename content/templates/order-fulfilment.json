@@ -1,0 +1,80 @@
+{
+  "style": "ukiyoe",
+  "group": "shop",
+  "zh": {
+    "name": "訂單出貨",
+    "use": "小店或電商的出貨順序，缺貨時也有路走。",
+    "text": [
+      "訂單出貨流程：",
+      "收到訂單 -> 有庫存？",
+      "有庫存？ -> 撿貨包裝：有",
+      "有庫存？ -> 通知客人等候：沒有",
+      "通知客人等候 -> 補貨到店",
+      "補貨到店 -> 撿貨包裝",
+      "撿貨包裝 -> 交給物流 -> 通知客人取貨"
+    ],
+    "page": {
+      "title": "訂單出貨流程圖範本：有庫存、缺貨都有路走",
+      "heading": "訂單出貨流程圖",
+      "lead": "小店和電商每天重複最多次的流程。有貨就撿貨包裝，缺貨先告訴客人，補到貨再接回同一條路。",
+      "decide": [
+        "在哪一步扣庫存。收到訂單就扣，比包裝時才扣更不容易超賣。",
+        "缺貨要等多久，客人不想等怎麼辦。可以多加一個判斷。",
+        "自取和宅配要不要分兩條路，下面有現成的版本。",
+        "誰負責通知客人、什麼時候通知。"
+      ]
+    },
+    "variant": {
+      "name": "自取與宅配：包裝之後分兩條路",
+      "why": "同一張訂單，兩種交貨方式，要核對的東西不一樣。",
+      "text": [
+        "取貨方式：",
+        "包裝完成 -> 怎麼取貨？",
+        "怎麼取貨？ -> 通知到店取貨：自取",
+        "怎麼取貨？ -> 交給物流：宅配",
+        "通知到店取貨 -> 核對取貨人",
+        "交給物流 -> 傳送追蹤編號",
+        "核對取貨人 -> 訂單完成",
+        "傳送追蹤編號 -> 訂單完成"
+      ]
+    }
+  },
+  "en": {
+    "name": "Order fulfilment",
+    "use": "For a small shop, including what happens when stock runs out.",
+    "text": [
+      "Order fulfilment:",
+      "Order arrives -> In stock?",
+      "In stock? -> Pick and pack: yes",
+      "In stock? -> Ask the customer to wait: no",
+      "Ask the customer to wait -> Restock",
+      "Restock -> Pick and pack",
+      "Pick and pack -> Hand to courier -> Send tracking number"
+    ],
+    "page": {
+      "title": "Order fulfilment flowchart template: in stock or sold out",
+      "heading": "Order fulfilment flowchart",
+      "lead": "The process a small shop repeats most. In stock goes straight to packing. Sold out tells the customer first, then joins the same path after restocking.",
+      "decide": [
+        "When stock is deducted. Doing it when the order arrives makes overselling less likely than doing it at packing.",
+        "How long a customer waits, and what happens if they would rather not. That can be one more decision.",
+        "Whether pick-up and delivery need separate paths. The version below has both.",
+        "Who tells the customer, and when."
+      ]
+    },
+    "variant": {
+      "name": "Pick-up or delivery: two paths after packing",
+      "why": "The same order, handed over in two ways, with different things to check.",
+      "text": [
+        "Handing over the order:",
+        "Packed -> How does it leave?",
+        "How does it leave? -> Tell them it is ready: pick-up",
+        "How does it leave? -> Hand to courier: delivery",
+        "Tell them it is ready -> Check who collects it",
+        "Hand to courier -> Send tracking number",
+        "Check who collects it -> Order complete",
+        "Send tracking number -> Order complete"
+      ]
+    }
+  }
+}

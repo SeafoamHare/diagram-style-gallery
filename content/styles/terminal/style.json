@@ -1,0 +1,66 @@
+{
+  "name": { "zh": "終端機 ASCII 面板", "en": "CLI Terminal / TUI Box Drawing" },
+  "category": "interactive",
+  "mode": "dark",
+  "featured": false,
+  "basedOn": "diagram-design",
+  "tags": ["終端", "深色", "極簡"],
+  "inspiration": { "zh": "現代 CLI / TUI 終端機視窗介面", "en": "Modern CLI and TUI windows" },
+  "summary": {
+    "zh": "深墨終端機視窗框架搭配等寬字體與單一亮橘強調色，與 CLI 開發工具氣質天然契合。",
+    "en": "A dark terminal window frame with monospace type and a single bright orange accent. A natural match for command-line tools."
+  },
+  "bestFor": { "zh": "CLI 工具 README、終端機開發者社群分享", "en": "CLI tool READMEs, posts for terminal people" },
+  "spec": {
+    "zh": "macOS/Linux 終端機視窗外框、深墨底 #141414、全等寬字體與單一亮橘 #ff5a36 強調色。",
+    "en": "A macOS/Linux terminal window frame, dark ink background #141414, monospace throughout and one bright orange #ff5a36 accent."
+  },
+  "swatches": [
+    { "hex": "#141414", "zh": "終端黑", "en": "Terminal black" },
+    { "hex": "#1b1b1b", "zh": "標題列灰", "en": "Title-bar grey" },
+    { "hex": "#f5f5f5", "zh": "亮白字", "en": "Bright text" },
+    { "hex": "#ff5a36", "zh": "亮橘", "en": "Bright orange" },
+    { "hex": "#9a9a9a", "zh": "訊號灰", "en": "Signal grey" }
+  ],
+  "cssVars": {
+    "--color-page": "#0a0a0a",
+    "--color-paper": "#141414",
+    "--color-bar": "#1b1b1b",
+    "--color-border": "#2b2b2b",
+    "--color-ink": "#f5f5f5",
+    "--color-muted": "#9a9a9a",
+    "--color-soft": "#5c5c5c",
+    "--color-accent": "#ff5a36",
+    "--color-accent-tint": "rgba(255,90,54,0.12)"
+  },
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#141414",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#fff9e8",
+    "lightOpacity": 0.22,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#e4eceb",
+    "glassOpacity": 0.45,
+    "glassBorderColor": "#9a9a9a",
+    "glassHardware": "none",
+    "nodeStyle": "flat",
+    "nodeSurface": "#1b1b1b",
+    "nodeSecondary": "#141414",
+    "nodeHeroFill": "#2d1a15",
+    "nodeRadius": 4,
+    "trimColor": "#ff5a36",
+    "inkColor": "#f5f5f5",
+    "mutedColor": "#9a9a9a",
+    "accentColor": "#ff5a36",
+    "linkColor": "#c8c8c8",
+    "strokeWeight": 1.1,
+    "titleFont": "mono",
+    "eyebrowTag": "CLI TERMINAL / TUI BOX DRAWING",
+    "headerBar": "window",
+    "frame": "window"
+  }
+}

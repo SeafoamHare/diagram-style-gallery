@@ -1,0 +1,91 @@
+{
+  "style": "blueprint",
+  "zh": {
+    "title": "把 README 的 Mermaid 換成好看的 SVG：一行指令，GitHub Action 自動更新",
+    "heading": "README 裡的 Mermaid，換成好看的圖",
+    "lead": "一行指令把 Markdown 裡的 Mermaid 畫成 SVG，換到原本的位置，原始碼收在圖下面。有淺色和深色版，不用安裝 Chromium。",
+    "text": [
+      "README 的圖怎麼保持最新：",
+      "改 README 裡的 Mermaid -> 推上 GitHub -> 圖有變嗎？",
+      "圖有變嗎？ -> Action 重新畫 SVG：有",
+      "圖有變嗎？ -> 什麼都不做：沒有",
+      "Action 重新畫 SVG -> 自動提交"
+    ],
+    "sections": [
+      {
+        "h": "一行指令",
+        "p": "需要 Node 20 以上。`--write` 會改寫 README：放上圖、收好原始碼。之後改了原始碼，再跑一次就會更新，檔名不變。",
+        "code": "npx --yes github:SeafoamHare/diagram-style-gallery README.md --style blueprint --dark blueprint-dark --write"
+      },
+      { "h": "推上 GitHub 就自動更新", "p": "存成 `.github/workflows/diagrams.yml`：", "code": "{workflow}" },
+      {
+        "h": "只想在 CI 檢查圖有沒有過期",
+        "p": "加上 `--check`。它不改任何檔案，有圖過期就以 1 結束。",
+        "code": "npx --yes github:SeafoamHare/diagram-style-gallery README.md --style blueprint --dark blueprint-dark --write --check"
+      },
+      {
+        "h": "常用的選項",
+        "list": [
+          "`--color 00857c`：換成你們的品牌色。",
+          "`--page 16:9`：排成簡報的形狀，太長的圖會折成幾欄。",
+          "`docs`：給資料夾，就畫裡面所有的 `.mmd` 檔。",
+          "`--json`：用 JSON 回報，方便腳本和 AI agent 讀。"
+        ]
+      },
+      {
+        "h": "先知道這些限制",
+        "list": [
+          "支援 `flowchart`、`sequenceDiagram`、`stateDiagram`。類別圖、ER 圖、甘特圖還不行。",
+          "上限是 80 個節點、160 條線。",
+          "SVG 不內嵌字型，讀者沒有的字型會換成系統字型。"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "Turn the Mermaid in your README into good-looking SVG, with a GitHub Action",
+    "heading": "Better pictures for the Mermaid in your README",
+    "lead": "One command draws the Mermaid in a Markdown file as SVG, puts it in place and folds the source away under it. Light and dark versions, no Chromium to install.",
+    "text": [
+      "Keeping a README up to date:",
+      "Change the Mermaid -> Push to GitHub -> Did a diagram change?",
+      "Did a diagram change? -> The action draws the SVG: yes",
+      "Did a diagram change? -> Nothing to do: no",
+      "The action draws the SVG -> It commits the result"
+    ],
+    "sections": [
+      {
+        "h": "One command",
+        "p": "It needs Node 20 or later. `--write` changes the README: the picture goes in, the source is folded away. After changing the source, run it again. File names stay the same.",
+        "code": "npx --yes github:SeafoamHare/diagram-style-gallery README.md --style blueprint --dark blueprint-dark --write"
+      },
+      {
+        "h": "Update on every push",
+        "p": "Save this as `.github/workflows/diagrams.yml`:",
+        "code": "{workflow}"
+      },
+      {
+        "h": "Only check in CI",
+        "p": "Add `--check`. It changes nothing and exits with 1 when a picture is out of date.",
+        "code": "npx --yes github:SeafoamHare/diagram-style-gallery README.md --style blueprint --dark blueprint-dark --write --check"
+      },
+      {
+        "h": "Options you may want",
+        "list": [
+          "`--color 00857c` uses your brand colour.",
+          "`--page 16:9` gives the picture the shape of a slide and folds long diagrams into columns.",
+          "`docs` instead of a file draws every `.mmd` in that folder.",
+          "`--json` reports as JSON, for scripts and AI agents."
+        ]
+      },
+      {
+        "h": "Limits to know first",
+        "list": [
+          "`flowchart`, `sequenceDiagram` and `stateDiagram` work. Class, ER and Gantt diagrams do not yet.",
+          "Up to 80 nodes and 160 links.",
+          "The SVG does not embed fonts. Readers without them see their system font."
+        ]
+      }
+    ]
+  }
+}

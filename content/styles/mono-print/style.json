@@ -1,0 +1,55 @@
+{
+  "name": { "zh": "黑白印刷（淺）", "en": "Mono-Print · Light Preset" },
+  "category": "presets",
+  "mode": "light",
+  "featured": false,
+  "basedOn": "diagram-design",
+  "tags": ["單色", "印刷", "預設"],
+  "inspiration": { "zh": "黑白雷射影印與經典教科書圖版", "en": "Laser copies and textbook plates" },
+  "summary": {
+    "zh": "純粹黑白灰階，僅靠線寬、虛實與填充密度分層，黑白列印也 100% 不失真。",
+    "en": "Pure greyscale. Line weight, dashes and fill density do all the layering, so a black-and-white printout loses nothing."
+  },
+  "bestFor": { "zh": "PDF 論文、可列印規格書、專利附圖", "en": "PDF papers, printable specs, patent figures" },
+  "spec": {
+    "zh": "100% 無彩色黑白灰階，純黑 #111111 與線寬、虛線樣式建立資訊層級，完全相容黑白列印。",
+    "en": "Fully achromatic greyscale; pure black #111111, line weight and dash patterns carry the hierarchy, so it survives black-and-white printing."
+  },
+  "swatches": [
+    { "hex": "#f7f7f4", "zh": "印刷紙", "en": "Print paper" },
+    { "hex": "#ffffff", "zh": "純白", "en": "Pure white" },
+    { "hex": "#2b2b2b", "zh": "炭灰字", "en": "Charcoal text" },
+    { "hex": "#111111", "zh": "純黑墨", "en": "Pure black" },
+    { "hex": "#4a4a4a", "zh": "中灰", "en": "Mid grey" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#f7f7f4",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#fff9e8",
+    "lightOpacity": 0.22,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#e4eceb",
+    "glassOpacity": 0.45,
+    "glassBorderColor": "#4a4a4a",
+    "glassHardware": "none",
+    "nodeStyle": "solid-hero",
+    "nodeSurface": "#ffffff",
+    "nodeSecondary": "#fbfbfa",
+    "nodeHeroFill": "#e2e2e0",
+    "nodeRadius": 0,
+    "trimColor": "#4a4a4a",
+    "inkColor": "#2b2b2b",
+    "mutedColor": "#4a4a4a",
+    "accentColor": "#111111",
+    "linkColor": "#4a4a4a",
+    "strokeWeight": 1.4,
+    "titleFont": "sans",
+    "eyebrowTag": "MONO-PRINT · LIGHT PRESET",
+    "headerBar": "rule",
+    "frame": "line"
+  }
+}

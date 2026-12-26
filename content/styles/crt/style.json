@@ -1,0 +1,54 @@
+{
+  "name": { "zh": "CRT 螢光示波器", "en": "Oscilloscope · P31 Phosphor Glass" },
+  "category": "industrial",
+  "mode": "dark",
+  "featured": false,
+  "tags": ["工業", "儀器", "深色", "紋理"],
+  "inspiration": { "zh": "實驗室 P31 綠磷光體陰極射線示波器", "en": "A lab oscilloscope with a P31 green phosphor tube" },
+  "summary": {
+    "zh": "圓角螢幕邊框、48px 刻度格線與細掃描線，全面等寬字體搭配亮綠磷光與琥珀色觸發告警。",
+    "en": "A rounded screen bezel, a 48px graticule and fine scan lines, all in monospace, with bright phosphor green and amber triggers."
+  },
+  "bestFor": { "zh": "資安、監控、低階系統、Retro 開發者簡報", "en": "Security, monitoring, low-level systems, retro developer talks" },
+  "spec": {
+    "zh": "深綠螢幕 #0a130e 疊加 48px 刻度格線與水平掃描線，全面等寬字體，P31 磷光綠 #86f5ac 配琥珀金 #f2b83e 焦點。",
+    "en": "Dark green screen #0a130e with a 48px graticule and horizontal scan lines; monospace throughout; P31 phosphor green #86f5ac with amber #f2b83e focus."
+  },
+  "swatches": [
+    { "hex": "#0a130e", "zh": "磷光黑", "en": "Phosphor black" },
+    { "hex": "#102018", "zh": "深綠屏", "en": "Deep green screen" },
+    { "hex": "#86f5ac", "zh": "P31綠", "en": "P31 green" },
+    { "hex": "#f2b83e", "zh": "觸發琥珀", "en": "Trigger amber" },
+    { "hex": "#5ce0cf", "zh": "青綠線", "en": "Cyan line" }
+  ],
+  "recipe": {
+    "wallTexture": "crt",
+    "wallColor": "#0a130e",
+    "wallIntensity": 0.16,
+    "lightMode": "none",
+    "lightColor": "#86f5ac",
+    "lightOpacity": 0.08,
+    "shadowMode": "none",
+    "shadowStrength": 0.25,
+    "glassType": "smoked",
+    "glassColor": "#86f5ac",
+    "glassOpacity": 0.08,
+    "glassBorderColor": "#4bb875",
+    "glassHardware": "none",
+    "nodeStyle": "flat",
+    "nodeSurface": "#102018",
+    "nodeSecondary": "#0d1a13",
+    "nodeHeroFill": "#1e1b10",
+    "nodeRadius": 4,
+    "trimColor": "#52cf82",
+    "inkColor": "#86f5ac",
+    "mutedColor": "#52cf82",
+    "accentColor": "#f2b83e",
+    "linkColor": "#5ce0cf",
+    "strokeWeight": 1.1,
+    "titleFont": "mono",
+    "eyebrowTag": "OSC-CH1 · P31 PHOSPHOR",
+    "headerBar": "none",
+    "frame": "bezel"
+  }
+}

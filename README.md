@@ -13,7 +13,8 @@ core/       turns text and a style into a picture. No dependencies, no browser, 
 cli/        the command, on top of core/
 content/    styles, templates, guides, submitted styles and translations
 site/       the website, built with Astro. The only folder with dependencies
-tests/      unit/ for the code, contract/ for what must stay as it was
+tests/      unit/ for the code and the content, contract/ for what must stay as it was
+scripts/    tools for the maintainer
 ```
 
 How to run and change it: [CONTRIBUTING.md](CONTRIBUTING.md).

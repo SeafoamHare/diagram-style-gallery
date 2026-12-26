@@ -1,0 +1,61 @@
+{
+  "name": { "zh": "工程藍圖（深）", "en": "Blueprint · Dark Preset" },
+  "category": "presets",
+  "mode": "dark",
+  "featured": false,
+  "basedOn": "diagram-design",
+  "tags": ["工程", "預設", "深色"],
+  "inspiration": { "zh": "深海藍圖夜覽模式", "en": "Reading a deep-sea blueprint at night" },
+  "summary": {
+    "zh": "深海軍藍畫布搭配明亮天藍核心線條，長時間閱讀護眼，適合深色主題文件與簡報。",
+    "en": "Deep navy canvas with bright sky-blue core lines. Easy on the eyes for long sessions, dark-theme docs and slides."
+  },
+  "bestFor": { "zh": "Dark Mode 技術文件、夜間簡報與系統監控手冊", "en": "Dark-mode docs, evening presentations, monitoring runbooks" },
+  "spec": {
+    "zh": "深海軍藍底 #1b2436、雪白字 #f4f7fb、天藍強調色 #7eb3f0，所有文字維持 WCAG AA 以上對比。",
+    "en": "Deep navy background #1b2436, snow-white text #f4f7fb and sky-blue accent #7eb3f0, with every text at WCAG AA contrast or better."
+  },
+  "swatches": [
+    { "hex": "#1b2436", "zh": "深藍圖", "en": "Deep blueprint" },
+    { "hex": "#243044", "zh": "深藍卡", "en": "Navy card" },
+    { "hex": "#f4f7fb", "zh": "雪白字", "en": "Snow text" },
+    { "hex": "#7eb3f0", "zh": "天藍光", "en": "Sky light" },
+    { "hex": "#b7c3d4", "zh": "柔藍灰", "en": "Soft blue grey" }
+  ],
+  "cssVars": {
+    "--color-paper": "#1b2436",
+    "--color-ink": "#f4f7fb",
+    "--color-muted": "#b7c3d4",
+    "--color-accent": "#7eb3f0"
+  },
+  "recipe": {
+    "wallTexture": "grid",
+    "wallColor": "#0d1526",
+    "wallIntensity": 0.1,
+    "lightMode": "none",
+    "lightColor": "#6ba4ff",
+    "lightOpacity": 0.1,
+    "shadowMode": "none",
+    "shadowStrength": 0.25,
+    "glassType": "smoked",
+    "glassColor": "#7ba9eb",
+    "glassOpacity": 0.1,
+    "glassBorderColor": "#5878ad",
+    "glassHardware": "none",
+    "nodeStyle": "flat",
+    "nodeSurface": "#132038",
+    "nodeSecondary": "#101b30",
+    "nodeHeroFill": "#182c4e",
+    "nodeRadius": 6,
+    "trimColor": "#365282",
+    "inkColor": "#e8eef8",
+    "mutedColor": "#94a9cc",
+    "accentColor": "#6ba4ff",
+    "linkColor": "#7ec8e3",
+    "strokeWeight": 1.1,
+    "titleFont": "sans",
+    "eyebrowTag": "ENGINEERING BLUEPRINT · DARK",
+    "headerBar": "none",
+    "frame": "none"
+  }
+}

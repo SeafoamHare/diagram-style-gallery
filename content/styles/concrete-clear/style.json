@@ -1,0 +1,57 @@
+{
+  "name": { "zh": "超白清玻璃 × 黑鐵石材", "en": "Ultra-Clear Low-Iron Glass & Black Steel" },
+  "category": "concrete",
+  "mode": "light",
+  "featured": true,
+  "tags": ["清水模", "玻璃", "清玻", "家具掛飾", "極簡"],
+  "inspiration": { "zh": "極簡點支式玻璃幕牆 × 黑鐵礦物石材量體", "en": "Point-fixed glass façades × blackened steel and stone" },
+  "summary": {
+    "zh": "冷白方塊配極細的黑鐵框，清爽俐落。步驟有分組時，分組底下是透明玻璃，四個角用不鏽鋼釘固定。",
+    "en": "Cool white boxes with hairline black frames. Groups of steps sit on clear glass, pinned at the four corners with stainless fixings."
+  },
+  "bestFor": {
+    "zh": "工程系統藍圖、雲端安全架構、極簡現代科技展示",
+    "en": "Engineering blueprints, cloud security architecture, minimal tech showcases"
+  },
+  "spec": {
+    "zh": "冷灰清水模 #dadbd9 底牆搭配高透低鐵清玻與四角點支式不鏽鋼圓釘；節點採礦物冷白 #f9fafa 與霧黑鐵細框，核心焦點採氧化青鋼 #185861 雙線框。",
+    "en": "Cool grey concrete #dadbd9 wall with highly transparent low-iron glass pinned by round stainless fixings at each corner; nodes are mineral white #f9fafa with thin matte-black steel lines; the focal node uses an oxide-teal #185861 double-line frame."
+  },
+  "swatches": [
+    { "hex": "#dadbd9", "zh": "冷灰模", "en": "Cool concrete" },
+    { "hex": "#dce4e3", "zh": "清玻青", "en": "Clear glass" },
+    { "hex": "#f9fafa", "zh": "礦物白", "en": "Mineral white" },
+    { "hex": "#185861", "zh": "氧化青", "en": "Oxide teal" },
+    { "hex": "#224668", "zh": "鋼鐵藍", "en": "Steel blue" }
+  ],
+  "recipe": {
+    "wallTexture": "pcone",
+    "wallColor": "#dadbd9",
+    "wallIntensity": 0.13,
+    "lightMode": "none",
+    "lightColor": "#f4fbfb",
+    "lightOpacity": 0.22,
+    "shadowMode": "soft",
+    "shadowStrength": 0.12,
+    "glassType": "clear",
+    "glassColor": "#d6ecec",
+    "glassOpacity": 0.5,
+    "glassBorderColor": "#185861",
+    "glassHardware": "pins",
+    "nodeStyle": "gallery",
+    "nodeSurface": "#f9fafa",
+    "nodeSecondary": "#eff2f1",
+    "nodeHeroFill": "#f1f7f7",
+    "nodeRadius": 0,
+    "trimColor": "#8d9698",
+    "inkColor": "#181b1d",
+    "mutedColor": "#3d4448",
+    "accentColor": "#185861",
+    "linkColor": "#224668",
+    "strokeWeight": 1.1,
+    "titleFont": "sans",
+    "eyebrowTag": "CONCRETE · ULTRA-CLEAR GLASS & BLACK STEEL",
+    "headerBar": "clear",
+    "frame": "none"
+  }
+}

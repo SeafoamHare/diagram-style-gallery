@@ -1,0 +1,54 @@
+{
+  "name": { "zh": "包浩斯德紹", "en": "Bauhaus Dessau · 1923" },
+  "category": "art",
+  "mode": "light",
+  "featured": false,
+  "tags": ["藝術", "幾何", "極簡"],
+  "inspiration": { "zh": "德國包浩斯學院（紅圓・藍方・黃三角構成主義）", "en": "The Bauhaus school: red circle, blue square, yellow triangle" },
+  "summary": {
+    "zh": "溫潤暖紙底配紅圓藍方黃三角標誌，方框左側嵌以 5px 紅／藍／黃模組原色色條，比蒙德里安更節制耐看。",
+    "en": "Warm paper with the red-circle, blue-square, yellow-triangle mark, and a 5px red, blue or yellow module bar on each box. Calmer than Mondrian."
+  },
+  "bestFor": { "zh": "現代設計系統、教育型架構圖、設計工程團隊", "en": "Modern design systems, teaching diagrams, design-engineering teams" },
+  "spec": {
+    "zh": "暖紙底 #f4efe2、純直角白盒、節點左側嵌入 5px 紅／藍／黃模組實色條，頁首附經典三幾何徽標。",
+    "en": "Warm paper #f4efe2, square white boxes with a 5px solid red, blue or yellow module bar on the left; the header carries the three classic shapes."
+  },
+  "swatches": [
+    { "hex": "#f4efe2", "zh": "德紹紙", "en": "Dessau paper" },
+    { "hex": "#ffffff", "zh": "純白", "en": "Pure white" },
+    { "hex": "#b82922", "zh": "包浩斯紅", "en": "Bauhaus red" },
+    { "hex": "#1d4c8a", "zh": "包浩斯藍", "en": "Bauhaus blue" },
+    { "hex": "#d9a404", "zh": "包浩斯黃", "en": "Bauhaus yellow" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#f4efe2",
+    "wallIntensity": 0.08,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.1,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#161616",
+    "glassHardware": "none",
+    "nodeStyle": "stripe",
+    "nodeSurface": "#ffffff",
+    "nodeSecondary": "#f0eadc",
+    "nodeHeroFill": "#f7eae8",
+    "nodeRadius": 0,
+    "trimColor": "#d9a404",
+    "inkColor": "#161616",
+    "mutedColor": "#42403b",
+    "accentColor": "#b82922",
+    "linkColor": "#1d4c8a",
+    "strokeWeight": 1.4,
+    "titleFont": "sans",
+    "eyebrowTag": "BAUHAUS DESSAU · 1923",
+    "headerBar": "shapes",
+    "frame": "none"
+  }
+}

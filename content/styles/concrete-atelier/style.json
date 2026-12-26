@@ -1,0 +1,57 @@
+{
+  "name": { "zh": "清水模 × 光・玻・木極簡總合", "en": "Concrete Atelier · Light, Glass & Timber" },
+  "category": "concrete",
+  "mode": "light",
+  "featured": true,
+  "tags": ["清水模", "光影", "玻璃", "木作", "極簡"],
+  "inspiration": { "zh": "極簡建築工作室（安藤光影 × 低鐵玻璃 × 檜木）", "en": "A minimalist studio: Ando light × low-iron glass × hinoki" },
+  "summary": {
+    "zh": "清水模牆、一道斜射晨光，重點方塊有檜木的木紋。步驟有分組時，分組底下是磨砂玻璃，層次最豐富。",
+    "en": "A concrete wall, slanted morning light and a key box with hinoki grain. Groups of steps sit on frosted glass. The richest sense of space in the set."
+  },
+  "bestFor": {
+    "zh": "旗艦系統總覽圖、對外演講主視覺、品牌技術介紹",
+    "en": "Flagship system overviews, keynote visuals, brand engineering stories"
+  },
+  "spec": {
+    "zh": "清水模 #dad8d2 基底疊加斜射晨光漸層；分區為低鐵微青磨砂玻璃；核心節點採淡檜木直紋與左側 4.5px 實木收邊 #8b4b1e；搭配 3×4px 建築日照陰影。",
+    "en": "Concrete #dad8d2 base with a slanted morning-light gradient; zones are low-iron frosted glass with a hint of teal; the core node uses pale straight-grain hinoki with a 4.5px solid-wood left edge #8b4b1e; objects cast a 3×4px sunlight shadow."
+  },
+  "swatches": [
+    { "hex": "#dad8d2", "zh": "畫廊灰", "en": "Gallery grey" },
+    { "hex": "#f5ebd9", "zh": "淡檜木", "en": "Pale hinoki" },
+    { "hex": "#804218", "zh": "橡木褐", "en": "Oak brown" },
+    { "hex": "#1e545e", "zh": "玻璃青", "en": "Glass teal" },
+    { "hex": "#1a1c1c", "zh": "炭黑", "en": "Charcoal" }
+  ],
+  "recipe": {
+    "wallTexture": "pcone",
+    "wallColor": "#dad8d2",
+    "wallIntensity": 0.13,
+    "lightMode": "skylight",
+    "lightColor": "#fffaf0",
+    "lightOpacity": 0.28,
+    "shadowMode": "soft",
+    "shadowStrength": 0.12,
+    "glassType": "frosted",
+    "glassColor": "#e4f2f0",
+    "glassOpacity": 0.56,
+    "glassBorderColor": "#1e545e",
+    "glassHardware": "none",
+    "nodeStyle": "wood-core",
+    "nodeSurface": "#f3f2ee",
+    "nodeSecondary": "#eae8e2",
+    "nodeHeroFill": "#f5ebd9",
+    "nodeRadius": 0,
+    "trimColor": "#8b4b1e",
+    "inkColor": "#1a1c1c",
+    "mutedColor": "#3e4143",
+    "accentColor": "#804218",
+    "linkColor": "#1e545e",
+    "strokeWeight": 1.1,
+    "titleFont": "sans",
+    "eyebrowTag": "CONCRETE ATELIER · LIGHT · GLASS · TIMBER",
+    "headerBar": "triad",
+    "frame": "none"
+  }
+}

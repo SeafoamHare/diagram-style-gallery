@@ -1,0 +1,73 @@
+{
+  "style": "sketchy",
+  "group": "school",
+  "zh": {
+    "name": "遇到不會的題目",
+    "use": "貼在教室裡，學生自己照著走。",
+    "text": [
+      "遇到不會的題目：",
+      "再讀一次題目 -> 看懂題目了嗎？",
+      "看懂題目了嗎？ -> 畫圖或列出已知條件：懂了",
+      "看懂題目了嗎？ -> 圈出不懂的詞，問同學：還不懂",
+      "圈出不懂的詞，問同學 -> 再讀一次題目",
+      "畫圖或列出已知條件 -> 試著計算 -> 答案合理？",
+      "答案合理？ -> 完成：合理",
+      "答案合理？ -> 請老師幫忙：不合理"
+    ],
+    "page": {
+      "title": "遇到不會的題目怎麼辦？教室可以貼的解題流程圖",
+      "heading": "遇到不會的題目：解題流程圖",
+      "lead": "貼在教室牆上，學生卡住時先照著走一遍，真的需要再找老師。",
+      "decide": ["用學生平常說的話，不用教案裡的詞。", "中間那一步依科目換。數學是畫圖或列出已知條件，國文可以是找關鍵句。", "問同學之前，要不要先自己想幾分鐘。", "年紀小的班級，把步驟減到五個以內。"]
+    },
+    "variant": {
+      "name": "閱讀測驗：先看題目，再讀文章",
+      "why": "同樣的做法，換成語文課用的版本。",
+      "text": [
+        "閱讀測驗怎麼做：",
+        "先看題目 -> 讀一遍文章 -> 找得到關鍵句？",
+        "找得到關鍵句？ -> 畫線並作答：找到了",
+        "找得到關鍵句？ -> 圈出題目的關鍵字：找不到",
+        "圈出題目的關鍵字 -> 讀一遍文章",
+        "畫線並作答 -> 檢查有沒有漏題"
+      ]
+    }
+  },
+  "en": {
+    "name": "Stuck on a problem",
+    "use": "For a classroom wall. Students follow it on their own.",
+    "text": [
+      "Stuck on a problem:",
+      "Read it again -> Do I understand it?",
+      "Do I understand it? -> Draw it or list what I know: yes",
+      "Do I understand it? -> Circle hard words and ask a friend: not yet",
+      "Circle hard words and ask a friend -> Read it again",
+      "Draw it or list what I know -> Try to solve it -> Does the answer make sense?",
+      "Does the answer make sense? -> Done: yes",
+      "Does the answer make sense? -> Ask the teacher: no"
+    ],
+    "page": {
+      "title": "Stuck on a problem? A problem-solving flowchart for the classroom",
+      "heading": "Stuck on a problem: a classroom flowchart",
+      "lead": "For the classroom wall. Students who get stuck follow it on their own first, and ask the teacher when they really need to.",
+      "decide": [
+        "Use the words students use, not the ones in the lesson plan.",
+        "Change the middle step for the subject. In maths it is a drawing, in reading it can be the key sentence.",
+        "Whether to think alone for a few minutes before asking a friend.",
+        "For younger classes, keep it to five steps or fewer."
+      ]
+    },
+    "variant": {
+      "name": "Reading tests: questions first, then the text",
+      "why": "The same idea for a language class.",
+      "text": [
+        "How to do a reading test:",
+        "Look at the questions -> Read the text -> Found the key sentence?",
+        "Found the key sentence? -> Underline it and answer: yes",
+        "Found the key sentence? -> Circle key words in the question: not yet",
+        "Circle key words in the question -> Read the text",
+        "Underline it and answer -> Check for missed questions"
+      ]
+    }
+  }
+}

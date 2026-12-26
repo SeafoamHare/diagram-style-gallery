@@ -13,7 +13,8 @@ core/       把文字和風格變成圖。沒有相依套件，不碰瀏覽器�
 cli/        指令，建立在 core/ 之上
 content/    風格、範本、教學、投稿和翻譯
 site/       用 Astro 建置的網站，只有這個資料夾有相依套件
-tests/      unit/ 測程式，contract/ 確認不能變的東西沒變
+tests/      unit/ 測程式和內容，contract/ 確認不能變的東西沒變
+scripts/    維護者用的工具
 ```
 
 怎麼執行和修改：[CONTRIBUTING.zh-TW.md](CONTRIBUTING.zh-TW.md)。

@@ -1,0 +1,74 @@
+{
+  "style": "swiss",
+  "group": "work",
+  "zh": {
+    "name": "採購請款",
+    "use": "交代金額門檻和簽核順序。",
+    "text": [
+      "採購請款流程：",
+      "提出採購需求 -> 金額超過 1 萬元？",
+      "金額超過 1 萬元？ -> 三家比價：是",
+      "金額超過 1 萬元？ -> 主管簽核：否",
+      "三家比價 -> 主管簽核",
+      "主管簽核 -> 下單採購 -> 驗收 -> 附發票請款 -> 會計付款"
+    ],
+    "page": {
+      "title": "採購請款流程圖範本：多少錢要比價、誰簽核",
+      "heading": "採購請款流程圖",
+      "lead": "一張圖交代金額門檻、簽核和付款的順序，同事買東西前就知道要準備什麼。",
+      "decide": [
+        "金額門檻。範例是 1 萬元，也可以再加一級，例如 10 萬元以上由總經理簽核。",
+        "小額要不要走簡單的路，別讓買文具也要三家比價。",
+        "驗收的人最好不是採購的人。",
+        "請款要附什麼。發票、驗收單、報價單可以直接寫進步驟名稱。"
+      ]
+    },
+    "variant": {
+      "name": "代墊報帳：先付錢，再請款",
+      "why": "小額支出常常是同事先墊，流程短，但單據不能少。",
+      "text": [
+        "代墊報帳流程：",
+        "先墊錢購買 -> 索取發票或收據 -> 填寫報帳單 -> 主管同意？",
+        "主管同意？ -> 會計核對：同意",
+        "主管同意？ -> 補上說明：資料不足",
+        "補上說明 -> 填寫報帳單",
+        "會計核對 -> 匯款給同事"
+      ]
+    }
+  },
+  "en": {
+    "name": "Purchase request",
+    "use": "Makes the spending limit and the approvals clear.",
+    "text": [
+      "Purchase request:",
+      "Request a purchase -> Over $500?",
+      "Over $500? -> Get three quotes: yes",
+      "Over $500? -> Manager approves: no",
+      "Get three quotes -> Manager approves",
+      "Manager approves -> Place the order -> Check the delivery -> Submit the invoice -> Accounts pays"
+    ],
+    "page": {
+      "title": "Purchase request flowchart template: limits, quotes and approval",
+      "heading": "Purchase request flowchart",
+      "lead": "The spending limit, the approvals and the order of payment in one picture, so people know what to prepare before they buy.",
+      "decide": [
+        "The limit. The example uses $500. You can add a second one, for example a director above $5,000.",
+        "A short path for small things, so nobody collects three quotes for pens.",
+        "Who checks the delivery. Ideally not the person who ordered it.",
+        "What the invoice needs with it. Put the quote or the delivery note in the name of the step."
+      ]
+    },
+    "variant": {
+      "name": "Expense claims: pay first, claim later",
+      "why": "Small costs are often paid by staff. The path is short, but the receipt still matters.",
+      "text": [
+        "Expense claim:",
+        "Pay for it -> Keep the receipt -> Fill in the claim -> Manager agrees?",
+        "Manager agrees? -> Accounts checks it: yes",
+        "Manager agrees? -> Add the missing details: not yet",
+        "Add the missing details -> Fill in the claim",
+        "Accounts checks it -> Pay the employee back"
+      ]
+    }
+  }
+}

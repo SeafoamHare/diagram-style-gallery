@@ -10,7 +10,7 @@ Before you start, read [`CONTRIBUTING.md`](CONTRIBUTING.md#where-things-go) from
 |---|---|---|
 | 0 ✓ | Record what the old site does | the old code passes `tests/contract` |
 | 1 ✓ | Scaffold | the empty site builds in CI |
-| 2 | Move the data to `content/`, with a converter that can be run again | the old `catalog.js` can be made from it |
+| 2 ✓ | Move the data to `content/`, with a converter that can be run again | the old site can be built from it, unchanged |
 | 3 | Move the logic to `core/`, unchanged first, then split the large files | `drawings.json` and `links.json` match |
 | 4 | The command and the GitHub Action | `commands.json` matches |
 | 5 | Style, template and guide pages, `llms.txt`, sitemap, `SKILL.md` | all of `addresses.json` matches |
@@ -19,6 +19,8 @@ Before you start, read [`CONTRIBUTING.md`](CONTRIBUTING.md#where-things-go) from
 | 8 | Remove what is left of the old site | |
 
 - `tests/contract/pages.test.js` compares the pages that exist so far. The recorders for the other files are in `tests/contract/` on `chore/rebuild-contract`; bring each over in its stage.
+- Until stage 7, styles and texts are still changed on `main`. To bring them over, run `node scripts/old-site/import.js <folder with main>`, which rewrites `content/` except for its README. Do not edit `content/` by hand before then.
+- `node scripts/old-site/restore.js <copy of the old site>` puts `content/` back into the old files. CI does this with `chore/rebuild-contract` and builds the old site from it, which shows that nothing was lost. When `main` has new styles, merge it into `chore/rebuild-contract` and record again. `scripts/old-site/` goes away in stage 8.
 - GitHub does not open a PR between branches without shared history. For stage 7, start a branch from `main`, replace all of its files with these, and open the PR from there. The old history stays, so commits that people named in their workflows keep working.
 - The issue forms, the PR template and the rules for accepting styles come back in stage 7, because GitHub reads them from `main`.
 

@@ -1,0 +1,65 @@
+{
+  "name": { "zh": "滿版點陣工作紙", "en": "Full-Bleed Dot-Grid Notebook" },
+  "category": "interactive",
+  "mode": "light",
+  "featured": false,
+  "basedOn": "diagram-design",
+  "tags": ["紋理", "工程"],
+  "inspiration": { "zh": "滿版點陣工程筆記本 × 懸浮卡片排版", "en": "A full-bleed dot-grid engineering notebook" },
+  "summary": {
+    "zh": "全視窗點陣方格背景搭配居中的細框圖表卡片，適合嵌入全寬網頁展示頁。",
+    "en": "A dot grid fills the viewport behind a centred, thinly framed diagram card. Works well in full-width pages."
+  },
+  "bestFor": { "zh": "全螢幕簡報、獨立作品頁、設計工作坊筆記", "en": "Full-screen slides, standalone project pages, workshop notes" },
+  "spec": {
+    "zh": "滿版 CSS 點陣格線背景承載懸浮白框圖表卡片，保留清晰留白與列印相容性。",
+    "en": "A full-bleed CSS dot grid carries a floating white-framed diagram card, keeping generous margins and print compatibility."
+  },
+  "swatches": [
+    { "hex": "#f5f5f5", "zh": "點陣底", "en": "Dot-grid ground" },
+    { "hex": "#ffffff", "zh": "卡片白", "en": "Card white" },
+    { "hex": "#2d3142", "zh": "石板墨", "en": "Slate ink" },
+    { "hex": "#bf4520", "zh": "磚橘", "en": "Brick orange" },
+    { "hex": "#2e5aa8", "zh": "連線藍", "en": "Link blue" }
+  ],
+  "cssVars": {
+    "--color-paper": "#f5f5f5",
+    "--color-paper-2": "#ececec",
+    "--color-ink": "#2d3142",
+    "--color-muted": "#4f5d75",
+    "--color-soft": "#5a6580",
+    "--color-rule": "rgba(45,49,66,0.12)",
+    "--color-accent": "#bf4520",
+    "--color-link": "#2e5aa8"
+  },
+  "recipe": {
+    "wallTexture": "dots",
+    "wallColor": "#f5f5f5",
+    "wallIntensity": 0.2,
+    "lightMode": "none",
+    "lightColor": "#fff9e8",
+    "lightOpacity": 0.22,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#e4eceb",
+    "glassOpacity": 0.45,
+    "glassBorderColor": "#4f5d75",
+    "glassHardware": "none",
+    "nodeStyle": "flat",
+    "nodeSurface": "#ffffff",
+    "nodeSecondary": "#fafafa",
+    "nodeHeroFill": "#f0e5e2",
+    "nodeRadius": 6,
+    "trimColor": "#4f5d75",
+    "inkColor": "#2d3142",
+    "mutedColor": "#4f5d75",
+    "accentColor": "#bf4520",
+    "linkColor": "#2e5aa8",
+    "strokeWeight": 1.1,
+    "titleFont": "sans",
+    "eyebrowTag": "FULL-BLEED DOT-GRID NOTEBOOK",
+    "headerBar": "none",
+    "frame": "none"
+  }
+}

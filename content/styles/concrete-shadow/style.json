@@ -1,0 +1,54 @@
+{
+  "name": { "zh": "暗室天光清水模", "en": "Nocturnal Concrete · Gallery Skylight" },
+  "category": "concrete",
+  "mode": "dark",
+  "featured": true,
+  "tags": ["清水模", "光影", "玻璃", "木作", "深色"],
+  "inspiration": { "zh": "Peter Zumthor 瓦爾斯溫泉 × 深夜混凝土藝廊", "en": "Zumthor's Therme Vals × a concrete gallery at night" },
+  "summary": {
+    "zh": "深色清水模牆，一束暖光斜斜打進來，重點方塊像背光的琥珀木。步驟有分組時，分組底下是煙燻玻璃。",
+    "en": "Dark concrete lit by one slanted beam of warm light, with a key box like back-lit amber wood. Groups of steps sit on smoked glass."
+  },
+  "bestFor": { "zh": "深色模式文件、暗場簡報投影、開發者儀表板", "en": "Dark-mode docs, dim-room presentations, developer dashboards" },
+  "spec": {
+    "zh": "深玄武岩清水模 #1b1d1f 與凹陷暗孔 P-cone；一束斜向藝廊暖光掃過牆面；分區採煙燻玻璃與頂邊微光；核心採背光琥珀木 #e2a45c 與左側實木光條，遠端 API 為月光青 #7ac0cc。",
+    "en": "Dark basalt concrete #1b1d1f with recessed tie holes; one slanted warm gallery beam crosses the wall; zones are smoked glass with a faint lit top edge; the core is back-lit amber wood #e2a45c with a solid-wood light strip on its left; remote APIs use moonlight teal #7ac0cc."
+  },
+  "swatches": [
+    { "hex": "#1b1d1f", "zh": "玄武黑", "en": "Basalt black" },
+    { "hex": "#24272a", "zh": "暗石面", "en": "Dark stone" },
+    { "hex": "#eeede9", "zh": "石灰白", "en": "Limestone white" },
+    { "hex": "#e2a45c", "zh": "暖木金", "en": "Warm wood gold" },
+    { "hex": "#7ac0cc", "zh": "月光青", "en": "Moonlight teal" }
+  ],
+  "recipe": {
+    "wallTexture": "pcone",
+    "wallColor": "#1b1d1f",
+    "wallIntensity": 0.14,
+    "lightMode": "gallery-cone",
+    "lightColor": "#f6d5a0",
+    "lightOpacity": 0.13,
+    "shadowMode": "soft",
+    "shadowStrength": 0.35,
+    "glassType": "smoked",
+    "glassColor": "#cde6eb",
+    "glassOpacity": 0.12,
+    "glassBorderColor": "#b8d4da",
+    "glassHardware": "none",
+    "nodeStyle": "stripe",
+    "nodeSurface": "#24272a",
+    "nodeSecondary": "#1f2225",
+    "nodeHeroFill": "#2f271e",
+    "nodeRadius": 0,
+    "trimColor": "#636870",
+    "inkColor": "#eeede9",
+    "mutedColor": "#b6b9be",
+    "accentColor": "#e2a45c",
+    "linkColor": "#7ac0cc",
+    "strokeWeight": 1.1,
+    "titleFont": "sans",
+    "eyebrowTag": "NOCTURNAL CONCRETE · SKYLIGHT & SMOKED GLASS",
+    "headerBar": "light-slit",
+    "frame": "none"
+  }
+}

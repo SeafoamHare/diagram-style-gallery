@@ -1,0 +1,22 @@
+{
+  "zh": [
+    "訂單出貨：",
+    "客戶下單 -> 哪裡有貨？",
+    "哪裡有貨？ -> 撿貨：倉庫",
+    "哪裡有貨？ -> 調貨：門市",
+    "哪裡有貨？ -> 補貨：都沒有",
+    "撿貨 -> 包裝出貨",
+    "調貨 -> 包裝出貨",
+    "補貨 -> 包裝出貨"
+  ],
+  "en": [
+    "Order fulfilment:",
+    "Customer orders -> Where is it?",
+    "Where is it? -> Pick it: warehouse",
+    "Where is it? -> Fetch it: store",
+    "Where is it? -> Restock: nowhere",
+    "Pick it -> Pack and ship",
+    "Fetch it -> Pack and ship",
+    "Restock -> Pack and ship"
+  ]
+}

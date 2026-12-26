@@ -1,0 +1,35 @@
+{
+  "name": { "zh": "互動點擊展開（Explore）", "en": "Interactive Click-to-Inspect Architecture" },
+  "category": "interactive",
+  "mode": "light",
+  "featured": true,
+  "basedOn": "diagram-design",
+  "tags": ["互動", "架構"],
+  "inspiration": { "zh": "互動式技術導覽文件（內建零依賴點擊檢視面板）", "en": "Interactive technical tours with a built-in inspector" },
+  "summary": {
+    "zh": "點任何一個元件，就會打開它的說明、程式碼位置和安全邊界。適合帶新人認識系統。",
+    "en": "Click any component to open its notes, source paths and security boundary. Good for showing newcomers a system."
+  },
+  "bestFor": { "zh": "團隊新人導覽、互動架構文件、線上 Demo", "en": "Onboarding, interactive architecture docs, live demos" },
+  "spec": {
+    "zh": "在靜態 SVG 上內嵌輕量原生 JS 點擊檢視器，支援點選節點展開詳細說明與高亮相連路徑。",
+    "en": "A static SVG with a small vanilla-JS click inspector: select a node to expand its description and highlight the paths connected to it."
+  },
+  "swatches": [
+    { "hex": "#f5f5f5", "zh": "淺灰紙", "en": "Pale paper" },
+    { "hex": "#ffffff", "zh": "純白", "en": "Pure white" },
+    { "hex": "#2d3142", "zh": "石板墨", "en": "Slate ink" },
+    { "hex": "#bf4520", "zh": "磚橘", "en": "Brick orange" },
+    { "hex": "#2e5aa8", "zh": "連線藍", "en": "Link blue" }
+  ],
+  "cssVars": {
+    "--color-paper": "#f5f5f5",
+    "--color-paper-2": "#ececec",
+    "--color-card": "#ffffff",
+    "--color-ink": "#2d3142",
+    "--color-muted": "#4f5d75",
+    "--color-rule-solid": "#bfc0c0",
+    "--color-accent": "#bf4520",
+    "--color-link": "#2e5aa8"
+  }
+}

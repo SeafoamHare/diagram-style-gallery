@@ -1,0 +1,54 @@
+{
+  "name": { "zh": "蒙德里安風格派", "en": "De Stijl · Neo-Plasticism" },
+  "category": "art",
+  "mode": "light",
+  "featured": true,
+  "tags": ["藝術", "幾何", "高對比"],
+  "inspiration": { "zh": "荷蘭風格派 De Stijl（蒙德里安三原色正交構成）", "en": "De Stijl: Mondrian's primary-colour grid" },
+  "summary": {
+    "zh": "2px 粗黑正交網格框線鎖定純實心紅／黃／藍原色方塊，頁首附三原色比例條，視覺衝擊極強。",
+    "en": "A 2px heavy black orthogonal grid locks in solid red, yellow and blue blocks, with a three-primary bar in the header. Maximum impact."
+  },
+  "bestFor": { "zh": "創意分享演講、高辨識度重點架構海報", "en": "Creative talks, highly recognisable architecture posters" },
+  "spec": {
+    "zh": "暖白畫布 #f6f4ec、純直角粗黑框線 #111111，以純實心紅 #c21e26、黃 #f2c900、藍 #184799 鎖定核心角色方塊。",
+    "en": "Warm white canvas #f6f4ec, square corners and heavy black lines #111111; solid red #c21e26, yellow #f2c900 and blue #184799 mark the key role blocks."
+  },
+  "swatches": [
+    { "hex": "#f6f4ec", "zh": "畫布白", "en": "Canvas white" },
+    { "hex": "#c21e26", "zh": "風格紅", "en": "De Stijl red" },
+    { "hex": "#f2c900", "zh": "原色黃", "en": "Primary yellow" },
+    { "hex": "#184799", "zh": "原色藍", "en": "Primary blue" },
+    { "hex": "#111111", "zh": "純黑格", "en": "Grid black" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#f6f4ec",
+    "wallIntensity": 0.08,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#111111",
+    "glassHardware": "none",
+    "nodeStyle": "color-block",
+    "nodeSurface": "#ffffff",
+    "nodeSecondary": "#edebe3",
+    "nodeHeroFill": "#c21e26",
+    "nodeRadius": 0,
+    "trimColor": "#f2c900",
+    "inkColor": "#111111",
+    "mutedColor": "#383838",
+    "accentColor": "#c21e26",
+    "linkColor": "#184799",
+    "strokeWeight": 1.9,
+    "titleFont": "sans",
+    "eyebrowTag": "DE STIJL · NEO-PLASTICISM",
+    "headerBar": "primaries",
+    "frame": "heavy"
+  }
+}

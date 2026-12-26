@@ -1,0 +1,84 @@
+{
+  "style": "matcha",
+  "group": "work",
+  "zh": {
+    "name": "請假",
+    "use": "放進員工手冊，或貼在部門公告。",
+    "text": [
+      "請假流程：",
+      "填寫請假單 -> 主管同意？",
+      "主管同意？ -> 超過 3 天？：同意",
+      "主管同意？ -> 退回修改：不同意",
+      "退回修改 -> 填寫請假單",
+      "超過 3 天？ -> 經理簽核：是",
+      "超過 3 天？ -> 人資登記：否",
+      "經理簽核 -> 人資登記"
+    ],
+    "page": {
+      "title": "請假流程圖範本：誰簽核、幾天要再往上送",
+      "heading": "請假流程圖",
+      "lead": "從填請假單到人資登記，把「誰同意」和「幾天以上要再簽一層」畫清楚。新人不用問，主管也不用重複解釋。",
+      "decide": [
+        "天數門檻。範例是超過 3 天要經理簽核，換成你們公司的規定。",
+        "不同假別分開畫。病假常常是先休再補單，和特休放在同一張會很亂。",
+        "退回之後回到哪一步。範例是改好後重新填單。",
+        "由誰登記。寫清楚最後一步，大家才知道單子走到哪裡算完成。"
+      ]
+    },
+    "variant": {
+      "name": "臨時病假：先通知，回來再補單",
+      "why": "身體不舒服的時候，先讓主管知道比填表重要。",
+      "text": [
+        "臨時病假流程：",
+        "身體不適 -> 上班前通知主管 -> 工作有人接手？",
+        "工作有人接手？ -> 安心休息：有",
+        "工作有人接手？ -> 主管安排代理人：沒有",
+        "主管安排代理人 -> 安心休息",
+        "安心休息 -> 回來後補請假單 -> 需要證明？",
+        "需要證明？ -> 附上看診收據：要",
+        "需要證明？ -> 人資登記：不用",
+        "附上看診收據 -> 人資登記"
+      ]
+    }
+  },
+  "en": {
+    "name": "Leave request",
+    "use": "For a staff handbook or a team page.",
+    "text": [
+      "Leave request:",
+      "Fill in the form -> Manager agrees?",
+      "Manager agrees? -> More than 3 days?: yes",
+      "Manager agrees? -> Change the dates: no",
+      "Change the dates -> Fill in the form",
+      "More than 3 days? -> Director signs: yes",
+      "More than 3 days? -> HR records it: no",
+      "Director signs -> HR records it"
+    ],
+    "page": {
+      "title": "Leave request flowchart template: who approves, and when it goes higher",
+      "heading": "Leave request flowchart",
+      "lead": "From the form to the HR record, it shows who has to agree and how many days need a second signature. New staff can look it up, and managers explain it once.",
+      "decide": [
+        "The number of days. The example sends anything over 3 days to a director.",
+        "One chart per kind of leave. Sick leave is usually filed afterwards, so it does not mix well with holidays.",
+        "Where a refused request goes. Here the dates are changed and the form is sent again.",
+        "Who records it. A clear last step tells everyone when the request is finished."
+      ]
+    },
+    "variant": {
+      "name": "Sick leave: say so first, file the form later",
+      "why": "When someone is ill, telling the manager matters more than the form.",
+      "text": [
+        "Sick leave:",
+        "Feeling ill -> Tell the manager before work -> Is someone covering?",
+        "Is someone covering? -> Rest: yes",
+        "Is someone covering? -> Manager finds cover: no",
+        "Manager finds cover -> Rest",
+        "Rest -> File the form when back -> Proof needed?",
+        "Proof needed? -> Attach the doctor's note: yes",
+        "Proof needed? -> HR records it: no",
+        "Attach the doctor's note -> HR records it"
+      ]
+    }
+  }
+}

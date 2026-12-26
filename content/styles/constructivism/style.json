@@ -1,0 +1,57 @@
+{
+  "name": { "zh": "蘇式建構主義", "en": "Soviet Constructivism · 1925" },
+  "category": "art",
+  "mode": "light",
+  "featured": true,
+  "tags": ["藝術", "海報", "幾何", "高對比"],
+  "inspiration": {
+    "zh": "1925 蘇聯構成主義宣傳海報（Rodchenko / El Lissitzky）",
+    "en": "1925 Soviet Constructivist posters (Rodchenko, El Lissitzky)"
+  },
+  "summary": {
+    "zh": "黑底紅邊重磅標題橫幅、四角幾何紅黑斜切三角，搭配實心深紅與純黑反白塊面，戲劇張力十足。",
+    "en": "A heavy black banner with a red edge, red and black triangles cutting the corners, and solid red and black blocks with reversed text."
+  },
+  "bestFor": { "zh": "技術宣言、大型發表會封面、極具記憶點的圖說", "en": "Technical manifestos, launch covers, diagrams people remember" },
+  "spec": {
+    "zh": "泛黃海報紙 #efe5cf、黑底紅邊頂部橫幅、四角斜切幾何三角，核心與閘道採實心構成紅 #b21b16 與炭黑 #141414 反白呈現。",
+    "en": "Aged poster paper #efe5cf, a black top banner with a red edge, geometric triangles cutting the four corners; core and gateway are solid constructivist red #b21b16 and charcoal #141414 with reversed text."
+  },
+  "swatches": [
+    { "hex": "#efe5cf", "zh": "舊報米", "en": "Aged newsprint" },
+    { "hex": "#b21b16", "zh": "構成紅", "en": "Constructivist red" },
+    { "hex": "#141414", "zh": "炭黑", "en": "Charcoal" },
+    { "hex": "#f7f1e1", "zh": "奶白字", "en": "Cream text" },
+    { "hex": "#3f3a32", "zh": "深褐灰", "en": "Deep taupe" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#efe5cf",
+    "wallIntensity": 0.08,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#141414",
+    "glassHardware": "none",
+    "nodeStyle": "solid-hero",
+    "nodeSurface": "#f5eedd",
+    "nodeSecondary": "#e2d8c2",
+    "nodeHeroFill": "#b21b16",
+    "nodeRadius": 0,
+    "trimColor": "#141414",
+    "inkColor": "#141414",
+    "mutedColor": "#3f3a32",
+    "accentColor": "#b21b16",
+    "linkColor": "#141414",
+    "strokeWeight": 2,
+    "titleFont": "sans",
+    "eyebrowTag": "SOVIET CONSTRUCTIVISM · 1925",
+    "headerBar": "poster",
+    "frame": "corners"
+  }
+}

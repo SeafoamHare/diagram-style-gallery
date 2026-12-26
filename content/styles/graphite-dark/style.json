@@ -1,0 +1,55 @@
+{
+  "name": { "zh": "石墨銅色（深）", "en": "Graphite Copper · Dark Preset" },
+  "category": "presets",
+  "mode": "dark",
+  "featured": false,
+  "basedOn": "diagram-design",
+  "tags": ["金屬", "預設", "深色"],
+  "inspiration": { "zh": "陽極氧化深灰鋁與亮銅光澤", "en": "Anodised dark aluminium with bright copper" },
+  "summary": {
+    "zh": "高質感深石墨底搭配溫潤亮銅強調線，兼具科技感與精緻度。",
+    "en": "Deep graphite ground with warm bright-copper accent lines. Technical and refined at once."
+  },
+  "bestFor": { "zh": "開發者工具官網、深色產品介紹頁", "en": "Developer-tool sites, dark product pages" },
+  "spec": {
+    "zh": "深石墨底 #1c1b19、暖白字 #f3f1ec 與溫潤亮銅 #e89a5c 焦點線條。",
+    "en": "Deep graphite background #1c1b19, warm white text #f3f1ec and warm bright-copper #e89a5c focal lines."
+  },
+  "swatches": [
+    { "hex": "#1c1b19", "zh": "深石墨", "en": "Deep graphite" },
+    { "hex": "#2a2824", "zh": "石墨卡", "en": "Graphite card" },
+    { "hex": "#f3f1ec", "zh": "暖白字", "en": "Warm white" },
+    { "hex": "#e89a5c", "zh": "亮銅", "en": "Bright copper" },
+    { "hex": "#e8a070", "zh": "淺銅", "en": "Light bronze" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#1c1b19",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#fff9e8",
+    "lightOpacity": 0.22,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#e4eceb",
+    "glassOpacity": 0.45,
+    "glassBorderColor": "#c8c3b8",
+    "glassHardware": "none",
+    "nodeStyle": "shelf",
+    "nodeSurface": "#2a2927",
+    "nodeSecondary": "#232220",
+    "nodeHeroFill": "#3b2e23",
+    "nodeRadius": 2,
+    "trimColor": "#e89a5c",
+    "inkColor": "#f3f1ec",
+    "mutedColor": "#c8c3b8",
+    "accentColor": "#e89a5c",
+    "linkColor": "#e8a070",
+    "strokeWeight": 1.1,
+    "titleFont": "sans",
+    "eyebrowTag": "GRAPHITE COPPER · DARK PRESET",
+    "headerBar": "rule",
+    "frame": "none"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": { "zh": "七〇年代客廳", "en": "Seventies Living Room" },
+  "category": "color",
+  "mode": "light",
+  "featured": false,
+  "added": "2026-12-25",
+  "tags": ["彩色", "復古", "溫暖"],
+  "inspiration": { "zh": "1970 年代的壁紙、鍋具和唱片封套", "en": "1970s wallpaper, enamel pots and record sleeves" },
+  "summary": {
+    "zh": "焦糖底配酪梨綠、南瓜橘和蜂蜜黃，頂上一條色帶。溫暖的復古感。",
+    "en": "Caramel cream with avocado green, burnt orange and honey yellow under a striped band. Warm and retro."
+  },
+  "bestFor": { "zh": "餐廳與選物店、品牌故事、懷舊活動", "en": "Restaurants and shops, brand stories, retro events" },
+  "spec": {
+    "zh": "焦糖米底 #f6e2bd，圓角 14px；主角南瓜橘 #b8431a、判斷蜂蜜黃 #f0a51f、起點與連線酪梨綠 #6b7a1e，文字可可棕 #3b1d0e，頂部三色帶。",
+    "en": "Caramel cream #f6e2bd with 14px corners; burnt orange #b8431a for the key box, honey yellow #f0a51f for decisions, avocado green #6b7a1e for the start and connectors, cocoa text #3b1d0e, colour band on top."
+  },
+  "swatches": [
+    { "hex": "#f6e2bd", "zh": "焦糖米", "en": "Caramel cream" },
+    { "hex": "#b8431a", "zh": "南瓜橘", "en": "Burnt orange" },
+    { "hex": "#f0a51f", "zh": "蜂蜜黃", "en": "Honey yellow" },
+    { "hex": "#6b7a1e", "zh": "酪梨綠", "en": "Avocado green" },
+    { "hex": "#3b1d0e", "zh": "可可棕", "en": "Cocoa brown" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#f6e2bd",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#111111",
+    "glassHardware": "none",
+    "nodeStyle": "color-block",
+    "nodeSurface": "#fff3d9",
+    "nodeSecondary": "#edd2a0",
+    "nodeHeroFill": "#b8431a",
+    "nodeRadius": 14,
+    "trimColor": "#f0a51f",
+    "inkColor": "#3b1d0e",
+    "mutedColor": "#5e3a22",
+    "accentColor": "#b8431a",
+    "linkColor": "#6b7a1e",
+    "strokeWeight": 2.1,
+    "titleFont": "sans",
+    "eyebrowTag": "LIVING ROOM · 1974",
+    "headerBar": "primaries",
+    "frame": "none"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": { "zh": "Riso 螢光粉 × 森林綠", "en": "Riso Pink & Forest Green" },
+  "category": "color",
+  "mode": "light",
+  "featured": true,
+  "added": "2026-12-25",
+  "tags": ["彩色", "印刷", "獨立刊物"],
+  "inspiration": { "zh": "獨立刊物常用的兩色孔版印刷", "en": "Two-colour risograph printing, as in independent zines" },
+  "summary": {
+    "zh": "只用螢光粉和森林綠兩個版，邊緣帶一點套印錯位。像剛從孔版機印出來的小誌。",
+    "en": "Only two inks, fluorescent pink and forest green, slightly out of register, like a zine fresh off the press."
+  },
+  "bestFor": { "zh": "小誌、市集文宣、課程講義", "en": "Zines, market flyers, course handouts" },
+  "spec": {
+    "zh": "米紙底 #f6f1e4，森林綠 #00594c 印文字與線條，螢光粉 #ff62b0 印重點，兩版略為錯位，線寬 2.1px。",
+    "en": "Cream paper #f6f1e4; forest green #00594c for text and lines, fluorescent pink #ff62b0 for highlights, the two plates slightly misregistered, 2.1px strokes."
+  },
+  "swatches": [
+    { "hex": "#f6f1e4", "zh": "米紙", "en": "Cream paper" },
+    { "hex": "#fffbf0", "zh": "奶白", "en": "Milk white" },
+    { "hex": "#ff62b0", "zh": "螢光粉", "en": "Fluorescent pink" },
+    { "hex": "#00594c", "zh": "森林綠", "en": "Forest green" },
+    { "hex": "#e6efe4", "zh": "淺綠", "en": "Pale green" }
+  ],
+  "recipe": {
+    "wallTexture": "dots",
+    "wallColor": "#f6f1e4",
+    "wallIntensity": 0.2,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "riso",
+    "shadowStrength": 0.22,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#111111",
+    "glassHardware": "none",
+    "nodeStyle": "solid-hero",
+    "nodeSurface": "#fffbf0",
+    "nodeSecondary": "#e6efe4",
+    "nodeHeroFill": "#ff62b0",
+    "nodeRadius": 6,
+    "trimColor": "#00594c",
+    "inkColor": "#00594c",
+    "mutedColor": "#1c6659",
+    "accentColor": "#ff62b0",
+    "linkColor": "#00594c",
+    "strokeWeight": 2.1,
+    "titleFont": "sans",
+    "eyebrowTag": "RISO · FLUO PINK + FOREST GREEN",
+    "headerBar": "none",
+    "frame": "none"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": { "zh": "編輯部象牙紙（淺）", "en": "Default Editorial · Light Preset" },
+  "category": "presets",
+  "mode": "light",
+  "featured": false,
+  "basedOn": "diagram-design",
+  "tags": ["編輯部", "預設", "襯線"],
+  "inspiration": { "zh": "經典學術論文與設計評論雜誌", "en": "Academic papers and design criticism magazines" },
+  "summary": {
+    "zh": "淺灰紙底搭配優雅襯線標題與磚橘點綴，呈現沉穩的人文出版質感。",
+    "en": "Pale grey paper with an elegant serif title and a touch of brick orange: the calm of a well-made journal."
+  },
+  "bestFor": { "zh": "技術長文、白皮書、架構復盤報告", "en": "Long technical articles, white papers, architecture retrospectives" },
+  "spec": {
+    "zh": "淺灰紙 #f5f5f5、襯線大標、石板墨 #2d3142 與磚橘 #bf4520 焦點色，遠端連線用鋼藍 #2e5aa8。",
+    "en": "Pale grey paper #f5f5f5, large serif title, slate ink #2d3142 and brick-orange #bf4520 focal colour; remote links use steel blue #2e5aa8."
+  },
+  "swatches": [
+    { "hex": "#f5f5f5", "zh": "淺灰紙", "en": "Pale paper" },
+    { "hex": "#ffffff", "zh": "純白", "en": "Pure white" },
+    { "hex": "#2d3142", "zh": "石板墨", "en": "Slate ink" },
+    { "hex": "#bf4520", "zh": "磚橘", "en": "Brick orange" },
+    { "hex": "#2e5aa8", "zh": "鋼藍", "en": "Steel blue" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#f5f5f5",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#fff9e8",
+    "lightOpacity": 0.22,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#e4eceb",
+    "glassOpacity": 0.45,
+    "glassBorderColor": "#4f5d75",
+    "glassHardware": "none",
+    "nodeStyle": "flat",
+    "nodeSurface": "#ffffff",
+    "nodeSecondary": "#fafafa",
+    "nodeHeroFill": "#f0e5e2",
+    "nodeRadius": 6,
+    "trimColor": "#4f5d75",
+    "inkColor": "#2d3142",
+    "mutedColor": "#4f5d75",
+    "accentColor": "#bf4520",
+    "linkColor": "#2e5aa8",
+    "strokeWeight": 1.1,
+    "titleFont": "serif",
+    "eyebrowTag": "DEFAULT EDITORIAL · LIGHT PRESET",
+    "headerBar": "none",
+    "frame": "none"
+  }
+}

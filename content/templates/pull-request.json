@@ -1,0 +1,97 @@
+{
+  "style": "synthwave",
+  "group": "software",
+  "kind": "mermaid",
+  "zh": {
+    "name": "PR 審查流程",
+    "use": "放進 CONTRIBUTING.md，新貢獻者知道會發生什麼。Mermaid flowchart。",
+    "text": [
+      "---",
+      "title: PR 審查流程",
+      "---",
+      "flowchart LR",
+      "  A([發 PR]) --> B{檢查通過？}",
+      "  B -->|否| C[修正再推]",
+      "  C --> B",
+      "  B -->|是| D[同事審查]",
+      "  D --> E{核准？}",
+      "  E -->|要改| C",
+      "  E -->|核准| F[合併]:::core",
+      "  F --> G[部署]"
+    ],
+    "page": {
+      "title": "PR 審查流程圖：用 Mermaid 寫，可放進 CONTRIBUTING",
+      "heading": "PR 審查流程圖",
+      "lead": "從發 PR 到部署，檢查沒過和要改的時候都回到同一格。文字就是 Mermaid，可以直接放進 repo。",
+      "decide": [
+        "需要幾個人核准，寫在審查那一格的第二行：`D[同事審查<br/>兩人核准]`。",
+        "哪些檢查一定要過，例如測試、型別、格式。",
+        "誰可以按合併，是作者還是維護者。",
+        "想讓 README 的圖跟著文字更新，用 `node tools/draw.mjs README.md --write`。"
+      ]
+    },
+    "variant": {
+      "name": "緊急修正：先上線再補審查",
+      "why": "正式環境壞掉時走的路，事後一定要補上審查。",
+      "text": [
+        "---",
+        "title: 緊急修正",
+        "---",
+        "flowchart LR",
+        "  A([正式環境出錯]) --> B[開 hotfix 分支]",
+        "  B --> C[修正並加測試]",
+        "  C --> D{一位同事看過？}",
+        "  D -->|是| E[部署]:::core",
+        "  D -->|找不到人| E",
+        "  E --> F[24 小時內補審查]",
+        "  F --> G[寫下原因]"
+      ]
+    }
+  },
+  "en": {
+    "name": "Pull request review",
+    "use": "For CONTRIBUTING.md, so new contributors know what happens next. A Mermaid flowchart.",
+    "text": [
+      "---",
+      "title: Pull request review",
+      "---",
+      "flowchart LR",
+      "  A([Open a pull request]) --> B{Checks pass?}",
+      "  B -->|no| C[Fix and push]",
+      "  C --> B",
+      "  B -->|yes| D[Review]",
+      "  D --> E{Approved?}",
+      "  E -->|changes asked| C",
+      "  E -->|yes| F[Merge]:::core",
+      "  F --> G[Deploy]"
+    ],
+    "page": {
+      "title": "Pull request flowchart in Mermaid, ready for CONTRIBUTING.md",
+      "heading": "Pull request flowchart",
+      "lead": "From opening a pull request to the deploy. Failed checks and requested changes lead back to the same box. The text is Mermaid, so it can live in your repository.",
+      "decide": [
+        "How many approvals you need. It fits in a second line: `D[Review<br/>two approvals]`.",
+        "Which checks must pass: tests, types, formatting.",
+        "Who presses merge, the author or a maintainer.",
+        "To redraw the picture when the text changes, use `node tools/draw.mjs README.md --write`."
+      ]
+    },
+    "variant": {
+      "name": "Hotfix: ship first, review after",
+      "why": "For when production is down. The review still happens, only later.",
+      "text": [
+        "---",
+        "title: Hotfix",
+        "---",
+        "flowchart LR",
+        "  A([Production breaks]) --> B[Hotfix branch]",
+        "  B --> C[Fix it and add a test]",
+        "  C --> D{Someone looked at it?}",
+        "  D -->|yes| E[Deploy]:::core",
+        "  D -->|nobody around| E",
+        "  E --> F[Review within 24 hours]",
+        "  F --> G[Write down the cause]"
+      ]
+    }
+  }
+}

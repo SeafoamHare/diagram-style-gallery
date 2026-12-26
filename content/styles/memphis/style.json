@@ -1,0 +1,55 @@
+{
+  "name": { "zh": "孟菲斯 1981", "en": "Memphis 1981" },
+  "category": "color",
+  "mode": "light",
+  "featured": true,
+  "added": "2026-12-25",
+  "tags": ["彩色", "活潑", "復古"],
+  "inspiration": { "zh": "孟菲斯設計團體，米蘭 1981", "en": "The Memphis Group, Milan 1981" },
+  "summary": {
+    "zh": "粉紅點點牆配黃色菱形、紅色方塊和土耳其綠線條，右上角三個幾何小圖。熱鬧、好笑，一眼就記得。",
+    "en": "Dotted pink wall, yellow diamonds, red blocks and teal lines, with three little shapes in the corner. Loud, funny and hard to forget."
+  },
+  "bestFor": { "zh": "活動海報、社群貼文、創意課程", "en": "Event posters, social posts, creative classes" },
+  "spec": {
+    "zh": "粉紅底 #ffd9e8 加點陣、黑色粗框線 2.1px 與硬陰影；主角方塊番茄紅 #d3203f、判斷檸檬黃 #ffd400、連線土耳其綠 #0b7f80。",
+    "en": "Pink canvas #ffd9e8 with a dot pattern, heavy 2.1px black outlines and hard shadows; tomato red #d3203f for the key box, lemon yellow #ffd400 for decisions, teal #0b7f80 connectors."
+  },
+  "swatches": [
+    { "hex": "#ffd9e8", "zh": "粉紅牆", "en": "Pink wall" },
+    { "hex": "#d3203f", "zh": "番茄紅", "en": "Tomato red" },
+    { "hex": "#ffd400", "zh": "檸檬黃", "en": "Lemon yellow" },
+    { "hex": "#0b7f80", "zh": "土耳其綠", "en": "Teal" },
+    { "hex": "#161616", "zh": "墨黑", "en": "Ink black" }
+  ],
+  "recipe": {
+    "wallTexture": "dots",
+    "wallColor": "#ffd9e8",
+    "wallIntensity": 0.3,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "hard",
+    "shadowStrength": 0.4,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#111111",
+    "glassHardware": "none",
+    "nodeStyle": "color-block",
+    "nodeSurface": "#ffffff",
+    "nodeSecondary": "#fff3b8",
+    "nodeHeroFill": "#d3203f",
+    "nodeRadius": 6,
+    "trimColor": "#ffd400",
+    "inkColor": "#161616",
+    "mutedColor": "#3b2a3c",
+    "accentColor": "#d3203f",
+    "linkColor": "#0b7f80",
+    "strokeWeight": 2.1,
+    "titleFont": "sans",
+    "eyebrowTag": "MEMPHIS · MILAN 1981",
+    "headerBar": "shapes",
+    "frame": "heavy"
+  }
+}

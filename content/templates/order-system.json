@@ -1,0 +1,101 @@
+{
+  "style": "terminal",
+  "group": "software",
+  "kind": "mermaid",
+  "zh": {
+    "name": "系統架構",
+    "use": "README 或技術文件。Mermaid flowchart，含分區、資料庫與訊息佇列。",
+    "text": [
+      "---",
+      "title: 訂單系統",
+      "---",
+      "flowchart LR",
+      "  user([顧客]) -->|HTTPS| gw[API Gateway<br/>TLS :443]",
+      "  subgraph core [訂單領域]",
+      "    order[訂單服務<br/>order-svc]:::core",
+      "    pay[付款服務<br/>payment-svc]",
+      "    order ==>|扣款| pay",
+      "  end",
+      "  gw --> order",
+      "  order --> db[(PostgreSQL)]",
+      "  order -.->|事件| bus[[Kafka]]",
+      "  bus -.-> mail[通知服務<br/>Email · 簡訊]",
+      "  pay --> bank[銀行 API]:::ext"
+    ],
+    "page": {
+      "title": "系統架構圖範本：用 Mermaid 寫，含分區、資料庫與訊息佇列",
+      "heading": "系統架構圖（Mermaid）",
+      "lead": "README 和設計文件最常用的一張：請求從哪裡進來、哪些服務在同一區、資料放在哪裡。",
+      "decide": [
+        "用 `subgraph` 框出同一個團隊或同一個網路區域，一張圖兩三個就夠。",
+        "線的意思要一致。範例裡 `-->` 是同步呼叫，`-.->` 是事件，`==>` 是最重要的那一條。",
+        "在方塊後面加 `:::core` 標出主角，加 `:::ext` 標出外部系統。",
+        "超過 12 個方塊就拆成兩張，一張看全貌，一張看細節。"
+      ]
+    },
+    "variant": {
+      "name": "網站架構：CDN、API、快取與背景工作",
+      "why": "一般網站的起點，刪掉你沒有用到的就好。",
+      "text": [
+        "---",
+        "title: 網站架構",
+        "---",
+        "flowchart LR",
+        "  user([使用者]) --> cdn[CDN<br/>靜態檔案]",
+        "  user -->|HTTPS| api[後端 API]:::core",
+        "  api --> cache[(Redis)]",
+        "  api --> db[(資料庫)]",
+        "  api -.->|工作| queue[[工作佇列]]",
+        "  queue -.-> mail[寄信服務]:::ext"
+      ]
+    }
+  },
+  "en": {
+    "name": "System architecture",
+    "use": "For a README or a design doc. A Mermaid flowchart with a zone, a database and a queue.",
+    "text": [
+      "---",
+      "title: Order system",
+      "---",
+      "flowchart LR",
+      "  user([Customer]) -->|HTTPS| gw[API Gateway<br/>TLS :443]",
+      "  subgraph core [Order domain]",
+      "    order[Order service<br/>order-svc]:::core",
+      "    pay[Payment service<br/>payment-svc]",
+      "    order ==>|charge| pay",
+      "  end",
+      "  gw --> order",
+      "  order --> db[(PostgreSQL)]",
+      "  order -.->|events| bus[[Kafka]]",
+      "  bus -.-> mail[Notifications<br/>Email · SMS]",
+      "  pay --> bank[Bank API]:::ext"
+    ],
+    "page": {
+      "title": "System architecture diagram template in Mermaid: zones, database, queue",
+      "heading": "System architecture diagram (Mermaid)",
+      "lead": "The picture most READMEs and design docs need: where requests come in, which services belong together, and where the data lives.",
+      "decide": [
+        "Use `subgraph` for one team or one network zone. Two or three are enough for a picture.",
+        "Give each kind of line one meaning. Here `-->` is a call, `-.->` is an event and `==>` is the path that matters most.",
+        "Add `:::core` to the service the document is about, and `:::ext` to systems that are not yours.",
+        "Past 12 boxes, split it: one picture for the overview, one for the details."
+      ]
+    },
+    "variant": {
+      "name": "A web app: CDN, API, cache and background jobs",
+      "why": "A starting point for an ordinary site. Delete what you do not use.",
+      "text": [
+        "---",
+        "title: Web app",
+        "---",
+        "flowchart LR",
+        "  user([Visitor]) --> cdn[CDN<br/>static files]",
+        "  user -->|HTTPS| api[Backend API]:::core",
+        "  api --> cache[(Redis)]",
+        "  api --> db[(Database)]",
+        "  api -.->|jobs| queue[[Job queue]]",
+        "  queue -.-> mail[Email service]:::ext"
+      ]
+    }
+  }
+}

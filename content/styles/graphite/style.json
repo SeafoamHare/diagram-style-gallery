@@ -1,0 +1,55 @@
+{
+  "name": { "zh": "石墨銅色（淺）", "en": "Graphite Copper · Light Preset" },
+  "category": "presets",
+  "mode": "light",
+  "featured": false,
+  "basedOn": "diagram-design",
+  "tags": ["金屬", "預設", "極簡"],
+  "inspiration": { "zh": "精密製圖石墨筆芯與氧化紅銅", "en": "Drafting graphite and oxidised copper" },
+  "summary": {
+    "zh": "暖石墨灰紙底搭配沉穩紅銅色與深銅連線，俐落克制的現代工程美學。",
+    "en": "Warm graphite paper with steady copper and deep-bronze connectors: a crisp, restrained modern engineering look."
+  },
+  "bestFor": { "zh": "開發工具架構、API 規範、工程團隊簡報", "en": "Developer-tool architecture, API specs, engineering decks" },
+  "spec": {
+    "zh": "暖石墨紙 #f3f1ec、石墨墨 #1c1b19 與沉穩紅銅 #a2572c 焦點強調。",
+    "en": "Warm graphite paper #f3f1ec, graphite ink #1c1b19 and steady copper #a2572c for emphasis."
+  },
+  "swatches": [
+    { "hex": "#f3f1ec", "zh": "暖石墨紙", "en": "Warm graphite paper" },
+    { "hex": "#ffffff", "zh": "亮白", "en": "Bright white" },
+    { "hex": "#1c1b19", "zh": "石墨墨", "en": "Graphite ink" },
+    { "hex": "#a2572c", "zh": "紅銅", "en": "Copper" },
+    { "hex": "#8a4a24", "zh": "深銅", "en": "Deep bronze" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#f3f1ec",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#fff9e8",
+    "lightOpacity": 0.22,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#e4eceb",
+    "glassOpacity": 0.45,
+    "glassBorderColor": "#4f4b44",
+    "glassHardware": "none",
+    "nodeStyle": "shelf",
+    "nodeSurface": "#ffffff",
+    "nodeSecondary": "#f9f8f6",
+    "nodeHeroFill": "#ece3db",
+    "nodeRadius": 2,
+    "trimColor": "#a2572c",
+    "inkColor": "#1c1b19",
+    "mutedColor": "#4f4b44",
+    "accentColor": "#a2572c",
+    "linkColor": "#8a4a24",
+    "strokeWeight": 1.1,
+    "titleFont": "sans",
+    "eyebrowTag": "GRAPHITE COPPER · LIGHT PRESET",
+    "headerBar": "rule",
+    "frame": "none"
+  }
+}

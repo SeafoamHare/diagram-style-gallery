@@ -1,0 +1,55 @@
+{
+  "name": { "zh": "工程藍圖（淺）", "en": "Blueprint · Light Preset" },
+  "category": "presets",
+  "mode": "light",
+  "featured": true,
+  "basedOn": "diagram-design",
+  "tags": ["工程", "預設", "極簡"],
+  "inspiration": { "zh": "傳統建築工程藍圖與系統白皮書", "en": "Classic engineering blueprints and system white papers" },
+  "summary": {
+    "zh": "清爽淡藍紙底與沉穩藏青線條，高辨識度、零干擾，最適合日常工程設計文件與 README。",
+    "en": "Pale blue paper and steady navy lines. Highly legible, zero distraction, and the best everyday choice for design docs and READMEs."
+  },
+  "bestFor": { "zh": "系統設計文件、RFC、技術部落格與團隊協作", "en": "System design docs, RFCs, engineering blogs, team collaboration" },
+  "spec": {
+    "zh": "藍圖淡藍紙底 #f4f7fb、藏青主墨 #1a2744、工程藍強調色 #1b4f9c，簡潔圓角與正交連線。",
+    "en": "Pale blueprint paper #f4f7fb, navy ink #1a2744 and engineering-blue accent #1b4f9c, with modest rounded corners and orthogonal connectors."
+  },
+  "swatches": [
+    { "hex": "#f4f7fb", "zh": "藍圖紙", "en": "Blueprint paper" },
+    { "hex": "#ffffff", "zh": "純白", "en": "Pure white" },
+    { "hex": "#1a2744", "zh": "藏青墨", "en": "Navy ink" },
+    { "hex": "#1b4f9c", "zh": "藍圖藍", "en": "Blueprint blue" },
+    { "hex": "#3d4f72", "zh": "石青灰", "en": "Azurite grey" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#f4f7fb",
+    "wallIntensity": 0.1,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.2,
+    "shadowMode": "none",
+    "shadowStrength": 0.1,
+    "glassType": "none",
+    "glassColor": "#e6eef8",
+    "glassOpacity": 0.35,
+    "glassBorderColor": "#3d4f72",
+    "glassHardware": "none",
+    "nodeStyle": "flat",
+    "nodeSurface": "#ffffff",
+    "nodeSecondary": "#eef3f9",
+    "nodeHeroFill": "#e6effa",
+    "nodeRadius": 6,
+    "trimColor": "#cbd5e1",
+    "inkColor": "#1a2744",
+    "mutedColor": "#3d4f72",
+    "accentColor": "#1b4f9c",
+    "linkColor": "#1b4f9c",
+    "strokeWeight": 1.1,
+    "titleFont": "sans",
+    "eyebrowTag": "ENGINEERING BLUEPRINT",
+    "headerBar": "none",
+    "frame": "none"
+  }
+}
