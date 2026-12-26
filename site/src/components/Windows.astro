@@ -1,0 +1,98 @@
+---
+import type { Lang } from "../addresses";
+import { say } from "../interface";
+
+interface Props {
+  lang: Lang;
+}
+
+const t = (zh: string) => say(Astro.props.lang, zh);
+---
+<div class="compare-dock" id="compareDock" role="region" aria-label={t("對比清單")} data-bg>
+  <div class="dock-chips" id="dockChips"></div>
+  <button class="dock-btn" id="btnOpenCompare" disabled></button>
+  <button class="dock-clear" id="btnClearCompare">{t("清空")}</button>
+</div>
+
+<div class="modal-backdrop" id="inspectorModal" role="dialog" aria-modal="true" aria-labelledby="inspectorTitle">
+  <div class="modal-panel" tabindex="-1">
+    <div class="modal-head">
+      <div class="modal-title-group">
+        <button class="btn btn-sm" id="btnInspPrev" title={t("上一套 (←)")} aria-label={t("上一套 (←)")}>←</button>
+        <button class="btn btn-sm" id="btnInspNext" title={t("下一套 (→)")} aria-label={t("下一套 (→)")}>→</button>
+        <h2 class="modal-title" id="inspectorTitle" data-raw></h2>
+      </div>
+      <div class="modal-controls">
+        <div class="diagram-switch" id="inspectorDiagramSwitch"></div>
+        <button class="btn btn-sm" id="btnInspShare">{t("分享")}</button>
+        <button class="btn btn-sm btn-close" id="btnCloseInspector" title={t("關閉 (Esc)")}>{t("✕ 關閉")}</button>
+      </div>
+    </div>
+
+    <div class="inspector-body">
+      <div class="inspector-stage">
+        <div class="stage-frame-wrap" id="inspectorStageWrap"></div>
+      </div>
+      <aside class="inspector-sidebar" id="inspectorSidebar"></aside>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-label={t("風格對比")}>
+  <div class="modal-panel" tabindex="-1">
+    <div class="modal-head">
+      <div class="modal-title-group">
+        <h2 class="modal-title">{t("風格對比")}</h2>
+        <div class="diagram-switch" id="compareDiagramSwitch">
+          <button data-cmp-diag="everyday">{t("日常流程圖")}</button>
+          <button data-cmp-diag="architecture">{t("系統架構圖")}</button>
+          <button data-cmp-diag="flowchart">{t("Agent 流程圖")}</button>
+          <button data-cmp-diag="sequence">{t("工具時序圖")}</button>
+        </div>
+      </div>
+      <div class="modal-controls">
+        <button class="btn btn-sm active" id="btnCmpGrid">{t("並排")}</button>
+        <button class="btn btn-sm" id="btnCmpSplit">{t("疊圖")}</button>
+        <button class="btn btn-sm" id="btnCmpShare">{t("分享")}</button>
+        <button class="btn btn-sm btn-close" id="btnCloseCompare">{t("✕ 關閉")}</button>
+      </div>
+    </div>
+    <div class="compare-body" id="compareBody"></div>
+  </div>
+</div>
+
+<dialog class="form-dialog" id="submitDialog" aria-labelledby="submitHeading">
+  <form method="dialog" id="submitForm">
+    <h2 id="submitHeading">{t("投稿到圖鑑")}</h2>
+    <p>{t("收錄後它會有自己的一頁，卡片標上你的 GitHub 帳號，每個人都能用它畫圖。配方會自動填進 GitHub 投稿單，到那邊按送出就好。")}</p>
+    <label><span>{t("風格名稱")}</span><input type="text" id="submitName" maxlength="40" /></label>
+    <label><span>{t("靈感來源，一句話")}</span><input type="text" id="submitInspiration" maxlength="120" placeholder={t("例如：夜市招牌的黃底紅字")} /></label>
+    <p class="form-error" id="submitError" role="alert"></p>
+    <p class="form-aside">{t("沒有 GitHub 帳號？")}<button type="button" class="btn btn-sm" id="btnSubmitLink">{t("複製風格連結")}</button> {t("傳給朋友，他們打開就能用你的風格畫圖。")}</p>
+    <div class="form-actions">
+      <button type="button" class="btn" id="btnSubmitCancel">{t("取消")}</button>
+      <button class="btn btn-primary" value="send">{t("前往 GitHub 送出")}</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="form-dialog" id="pictureDialog" aria-labelledby="pictureHeading">
+  <form method="dialog">
+    <h2 id="pictureHeading">{t("長按圖片儲存")}</h2>
+    <p>{t("你是在別的 App 裡開啟這個網頁，它不能直接下載。長按下面的圖選「儲存」，或從右上角的選單改用瀏覽器開啟。")}</p>
+    <img class="held-picture" id="heldPicture" alt="" />
+    <div class="form-actions"><button class="btn btn-primary">{t("完成")}</button></div>
+  </form>
+</dialog>
+
+<dialog class="zoom-dialog" id="zoomDialog" aria-label={t("放大檢視")}>
+  <div class="zoom-bar">
+    <button class="btn" id="btnZoomOut" aria-label={t("縮小")}>−</button>
+    <span id="zoomLevel" role="status">100%</span>
+    <button class="btn" id="btnZoomIn" aria-label={t("放大")}>+</button>
+    <button class="btn" id="btnZoomClose" aria-label={t("關閉")}>✕</button>
+  </div>
+  <div class="zoom-body" id="zoomBody" tabindex="0" role="region" aria-label={t("放大檢視")}></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>

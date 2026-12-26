@@ -1,0 +1,87 @@
+---
+import { type Lang, localIn } from "../addresses";
+import { say } from "../interface";
+import { EXAMPLE_TEXT } from "../pictures";
+import { HERO_STYLES, card, categoryTabs, heroStyleButtons, heroTemplates, inviteCard, useOptions } from "../scripts/gallery/cards";
+import { inShownOrder, publicStyles } from "../scripts/shown-styles";
+import { pictureIn } from "../scripts/style-picture";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = (zh: string) => say(lang, zh);
+const firstStyle = publicStyles.find((s) => s.id === HERO_STYLES[0])!;
+const cards = inShownOrder(publicStyles).map((style, index) => card(style, lang, { index })).join("");
+---
+<div id="galleryView" class="view-section active" data-bg>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <h1 id="heroTitle">{t("幾行字，變成好看的流程圖")}</h1>
+      <p>{t("打幾行步驟或貼上 Mermaid，從 43 套風格挑一套，下載 PNG 或 SVG。免費、免登入、無浮水印。")}</p>
+      <button class="btn btn-accent btn-lg" id="btnModeComposer">{t("✎ 畫我的圖")}</button>
+      <p class="hero-or">{t("或從範本開始改")}</p>
+      <div class="chips" id="heroSamples" set:html={heroTemplates(lang)}></div>
+      <p class="hero-also"><a href={localIn(lang, "guides/draw-with-ai.html")}>{t("讓 AI 幫你畫")}</a> <a href={localIn(lang, "guides/mermaid-in-readme.html")}>{t("用指令放進 README")}</a></p>
+    </div>
+    <figure class="hero-demo">
+      <figcaption>{t("你打的字")}</figcaption>
+      <pre class="hero-text" id="heroText" data-raw>{EXAMPLE_TEXT[lang]}</pre>
+      <span class="hero-arrow" aria-hidden="true">→</span>
+      <button class="hero-pic" id="heroPic" aria-label={t("看這套風格")} set:html={pictureIn(firstStyle, "everyday", "card", lang)}></button>
+      <div class="hero-styles" id="heroStyles" role="group" aria-label={t("換一套風格看看")} set:html={heroStyleButtons(publicStyles, firstStyle.id, lang)}></div>
+    </figure>
+  </section>
+  <section class="controls-wrap" aria-label={t("篩選與切換控制列")}>
+    <div class="controls-inner">
+      <div class="controls-row">
+        <div class="category-tabs" id="categoryTabs" set:html={categoryTabs(publicStyles, "all", lang)}></div>
+        <div class="filter-row">
+          <div class="search-box">
+            <span class="icon" aria-hidden="true">⌕</span>
+            <input type="search" id="searchInput" aria-label={t("搜尋風格")} placeholder={t("搜尋風格")} autocomplete="off" />
+          </div>
+          <select class="comp-select" id="useSelect" aria-label={t("用途")} set:html={useOptions(lang)}></select>
+          <select class="comp-select" id="modeSelect" aria-label={t("明暗")}>
+            <option value="all">{t("深淺不限")}</option>
+            <option value="light">{t("淺色")}</option>
+            <option value="dark">{t("深色")}</option>
+          </select>
+          <select class="comp-select" id="diagramSelect" aria-label={t("示範圖")}>
+            <option value="everyday">{t("看日常流程")}</option>
+            <option value="architecture">{t("看架構圖")}</option>
+            <option value="flowchart">{t("看流程圖")}</option>
+            <option value="sequence">{t("看時序圖")}</option>
+          </select>
+        </div>
+      </div>
+      <p class="result-meta" id="resultMeta" role="status"></p>
+    </div>
+  </section>
+
+  <main class="gallery-main">
+    <div class="gallery-grid" id="galleryGrid" tabindex="-1" set:html={`${cards}${inviteCard(lang)}`}></div>
+  </main>
+
+  <section class="doors" aria-label={t("其他用法")}>
+    <div class="door">
+      <h2>{t("交給你的 AI")}</h2>
+      <p>{t("把這句話和你的流程貼給 ChatGPT、Claude 或 Gemini，它會給你一個連結，打開就是畫好的圖。")}</p>
+      <pre id="aiLine">{t("請讀 https://seafoamhare.github.io/diagram-style-gallery/llms.txt ，挑一套適合的風格，幫我把這個流程畫成圖：")}</pre>
+      <div class="card-actions">
+        <button class="btn btn-sm" data-copy-from="aiLine">{t("複製這句話")}</button>
+        <a href={localIn(lang, "guides/draw-with-ai.html")}>{t("怎麼說，結果會更好")}</a>
+      </div>
+    </div>
+    <div class="door">
+      <h2>{t("放進 README 和 CI")}</h2>
+      <p>{t("一行指令把 Mermaid 換成淺色和深色兩版 SVG，原始碼收在圖下面。不用安裝 Chromium。")}</p>
+      <pre data-raw id="readmeLine">npx --yes github:SeafoamHare/diagram-style-gallery README.md --dark blueprint-dark --write</pre>
+      <div class="card-actions">
+        <button class="btn btn-sm" data-copy-from="readmeLine">{t("複製指令")}</button>
+        <a href={localIn(lang, "guides/mermaid-in-readme.html")}>{t("用 GitHub Action 自動更新")}</a>
+      </div>
+    </div>
+  </section>
+</div>
