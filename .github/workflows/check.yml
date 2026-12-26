@@ -15,6 +15,43 @@ jobs:
           node-version: 22
       - run: node --test "tests/*.test.mjs"
       - run: node tools/build.mjs --check
+      - name: Use the oldest Node.js the README promises
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run the command the way npx installs it
+        run: |
+          npm pack --pack-destination "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/command"
+          cd "$RUNNER_TEMP/command"
+          printf 'Order -> Ship\n' > order.txt
+          npx --yes --package "$RUNNER_TEMP"/diagram-style-gallery-*.tgz diagram-style-gallery order.txt --style blueprint
+          grep -q Ship order.svg
+      - name: Write a document for the action
+        run: printf '```mermaid\nflowchart LR\n  Order --> Ship\n```\n' > action-test.md
+      - name: Run the action
+        uses: ./
+        with:
+          files: action-test.md
+          style: blueprint
+          dark: blueprint-dark
+          page: "16:9"
+          out: action-test
+          write: true
+      - name: Run the action again to check what it drew
+        uses: ./
+        with:
+          files: action-test.md
+          style: blueprint
+          dark: blueprint-dark
+          page: "16:9"
+          out: action-test
+          write: true
+          check: true
+      - name: Look for both pictures
+        run: |
+          grep -q '<picture>' action-test.md
+          test "$(ls action-test/*.svg | wc -l)" -eq 2
   browser:
     runs-on: ubuntu-latest
     steps:
