@@ -343,3 +343,16 @@
   max-width: calc(100vw - 2rem);
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.has-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; width: max-content; }
+.toast.show.has-actions { pointer-events: auto; }
+.toast button {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.toast button:hover { background: var(--bg); color: var(--ink); }
+.toast button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.toast:not(.show) button { visibility: hidden; }

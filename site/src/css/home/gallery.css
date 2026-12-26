@@ -235,7 +235,7 @@
   cursor: pointer;
 }
 .card-title:hover { color: var(--accent); }
-.card-en {
+.card-en, .card-kept {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--soft);

@@ -1,7 +1,7 @@
 import type { Page } from "playwright/test";
 import { buildWithSubmission } from "../../tests/built-copy.js";
 import { recipeOf } from "../../tests/content.js";
-import { copiedBy, expect, fromMenu, open, picture, source, styleInUse, test } from "./helpers";
+import { copiedBy, expect, fromMenu, markup, open, picture, source, stored, styleInUse, test } from "./helpers";
 
 const own = (page: Page) => page.locator(".card .pill-custom");
 const toast = (page: Page) => page.locator("#toast");
@@ -11,13 +11,16 @@ test("own styles are saved, renamed and deleted", async ({ page }) => {
   await page.goto("./#composer/mine/braun");
   await page.click('#mainColor [data-main="#5b3fa8"]');
   await fromMenu(page, "#btnCompSave");
-  await expect(toast(page)).toContainText("已存成");
+  await expect(toast(page)).toContainText("已暫存在這台裝置");
   await page.click('#mainColor [data-main="#b3261e"]');
   await expect(page.locator("#btnCompSave")).toHaveText("更新這套風格");
   await fromMenu(page, "#btnCompSaveNew");
+  await expect(toast(page)).toContainText("已存成");
+  await expect(toast(page).getByRole("button")).toHaveCount(0);
 
   await page.click("#btnModeGallery");
   await expect(own(page)).toHaveCount(2);
+  await expect(page.locator(".card").first()).toContainText("暫存在這台裝置");
   page.on("dialog", (d) => d.accept("公司風格"));
   await page.locator("[data-rename-custom]").first().click();
   await expect(page.locator(".card").first()).toContainText("公司風格");
@@ -41,8 +44,53 @@ test("the menu works by keyboard and gives the focus back", async ({ page }) => 
   for (let i = 0; i < 5; i++) await page.keyboard.press("Tab");
   await expect(page.locator("#btnCompSave")).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(toast(page)).toContainText("已存成");
+  await expect(toast(page)).toContainText("已暫存在這台裝置");
   await expect(page.locator("#moreMenu > summary")).toBeFocused();
+  await toast(page).getByRole("button").focus();
+  await page.keyboard.press("Enter");
+  await expect(toast(page)).toContainText("已複製連結");
+  await expect(page.locator("#moreMenu > summary")).toBeFocused();
+});
+
+test("the link sent to oneself brings a lost style back", async ({ page, visitor }) => {
+  await page.goto("./#composer/mine/braun");
+  await page.click('#mainColor [data-main="#5b3fa8"]');
+  await fromMenu(page, "#btnCompSave");
+  const link = await copiedBy(page, () => toast(page).getByRole("button", { name: "傳給自己" }).click());
+  const [saved] = JSON.parse(await stored(page, "dsg_custom_styles_v1"));
+
+  const other = await visitor();
+  await other.goto(`./${new URL(link).hash}`);
+  await expect(toast(other)).toContainText("已套用連結裡的風格");
+  await fromMenu(other, "#btnCompSave");
+  await expect(toast(other)).toContainText("已暫存在這台裝置");
+  const [restored] = JSON.parse(await stored(other, "dsg_custom_styles_v1"));
+  expect(restored).toMatchObject({ name: saved.name, recipe: saved.recipe });
+});
+
+test("an updated style can be put back as it was", async ({ page }) => {
+  const accents = async () => JSON.parse(await stored(page, "dsg_custom_styles_v1")).map((s: { recipe: { accentColor: string } }) => s.recipe.accentColor);
+  await page.goto("./#composer/mine/braun");
+  await page.click('#mainColor [data-main="#5b3fa8"]');
+  await fromMenu(page, "#btnCompSave");
+  const before = await accents();
+  await fromMenu(page, "#btnCompSave");
+  await expect(toast(page)).toContainText("已更新「");
+  await expect(toast(page).getByRole("button")).toHaveCount(0);
+
+  await page.click('#mainColor [data-main="#b3261e"]');
+  await fromMenu(page, "#btnCompSave");
+  await expect(toast(page)).toContainText("想留住新的樣子");
+  const after = await accents();
+  expect(after).not.toEqual(before);
+  await toast(page).getByRole("button", { name: "換回原本的" }).click();
+  await expect(toast(page)).toContainText("已換回原本的樣子");
+  expect(await accents()).toEqual(before);
+  const drawn = await markup(page);
+  expect(drawn).toContain(before[0]);
+  expect(drawn).not.toContain(after[0]);
+  await page.click("#btnCompUndo");
+  await expect.poll(() => markup(page)).toContain(after[0]);
 });
 
 test("only a changed style with a name can be submitted", async ({ page }) => {
@@ -134,7 +182,7 @@ test("a style that was deleted while it was open can still be submitted", async 
   await page.goto("./#composer/mine/braun");
   await page.click('#mainColor [data-main="#5b3fa8"]');
   await fromMenu(page, "#btnCompSave");
-  await expect(toast(page)).toContainText("已存成");
+  await expect(toast(page)).toContainText("已暫存在這台裝置");
   await page.click("#btnModeGallery");
   page.on("dialog", (d) => d.accept());
   await page.locator(".card").first().hover();

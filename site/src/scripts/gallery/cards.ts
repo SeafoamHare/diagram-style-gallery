@@ -64,7 +64,7 @@ export function card(style: ShownStyle, lang: Lang, { index = 0, diagram = "ever
 <div class="card-title-row">
 <div>
 <h2 class="card-title" data-open-id="${id}" data-open-diag="${shown}"${style.builtIn?.added ? ` data-added="${style.builtIn.added}"` : ""}>${escapeHtml(style.name[lang])}</h2>
-${makerOf(style, lang) || `<div class="card-en">${escapeHtml(style.inspiration[lang])}</div>`}
+${makerOf(style, lang) || (origin === "own" ? `<div class="card-kept">${t("暫存在這台裝置")}</div>` : `<div class="card-en">${escapeHtml(style.inspiration[lang])}</div>`)}
 </div>${origin === "own" ? `
 <div class="card-own">
 <button class="btn btn-sm btn-ghost" data-rename-custom="${id}">${t("改名")}</button>
