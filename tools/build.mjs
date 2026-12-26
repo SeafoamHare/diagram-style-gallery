@@ -736,6 +736,14 @@ function englishHome() {
 }
 outputs.set("en/index.html", englishHome());
 
+const folded = read(".gitattributes").split("\n").filter((line) => line.includes("linguist-generated")).map((line) => line.split(" ")[0]);
+const isFolded = folded.map((pattern) => new RegExp(`^${pattern.replace(/\./g, "\\.").replace(/\*+/g, (stars) => (stars.length > 1 ? ".*" : "[^/]*"))}$`));
+const matches = (path) => isFolded.some((pattern) => pattern.test(path));
+for (const path of outputs.keys()) if (path !== "index.html" && !matches(path)) problems.push(`.gitattributes: does not list ${path}, which the build writes`);
+const isFile = /(^|\/)[^./][^/]*\.\w+$/;
+const inFolders = folded.filter((pattern) => pattern.includes("*")).flatMap((pattern) => readdirSync(join(ROOT, dirname(pattern)), { recursive: true }).map((name) => `${dirname(pattern)}/${name.replaceAll("\\", "/")}`));
+if (!problems.length) for (const path of new Set(inFolders)) if (isFile.test(path) && matches(path) && !outputs.has(path)) problems.push(`${path}: the build does not write this file, so delete it or change .gitattributes`);
+
 const stale = [];
 for (const [path, content] of outputs) {
   const full = join(ROOT, path);
