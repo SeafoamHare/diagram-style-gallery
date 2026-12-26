@@ -1,0 +1,84 @@
+{
+  "style": "mondrian",
+  "group": "shop",
+  "zh": {
+    "name": "客訴處理",
+    "use": "讓第一線知道問題該交給誰。",
+    "text": [
+      "客訴處理流程：",
+      "接到客訴 -> 建立案件 -> 30 分鐘內回覆客戶 -> 哪一類問題？",
+      "哪一類問題？ -> 品保部：產品瑕疵",
+      "哪一類問題？ -> 客服主管：服務態度",
+      "哪一類問題？ -> 倉儲部：物流延遲",
+      "品保部 -> 提出處理方案",
+      "客服主管 -> 提出處理方案",
+      "倉儲部 -> 提出處理方案",
+      "提出處理方案 -> 通知客戶並結案"
+    ],
+    "page": {
+      "title": "客訴處理流程圖範本：先回覆，再分給對的部門",
+      "heading": "客訴處理流程圖",
+      "lead": "第一線接到客訴時先回覆客戶，再依問題類型交給對的部門，最後統一通知客戶並結案。",
+      "decide": [
+        "第一次回覆的時限。範例是 30 分鐘，選一個每次都做得到的時間。",
+        "問題分幾類。三到五類最好用，太多時第一線反而分不出來。",
+        "每一類只寫一個負責單位，才不會互相等。",
+        "多久沒解決要往上呈報。範例沒有畫這一段，可以用下面的版本。"
+      ]
+    },
+    "variant": {
+      "name": "加上呈報：什麼時候交給主管",
+      "why": "第一線處理不了時，大家都知道下一個找誰、等多久。",
+      "text": [
+        "客訴呈報流程：",
+        "接到客訴 -> 當場能解決？",
+        "當場能解決？ -> 解決並記錄：可以",
+        "當場能解決？ -> 交給主管：不行",
+        "交給主管 -> 24 小時內解決？",
+        "24 小時內解決？ -> 解決並記錄：是",
+        "24 小時內解決？ -> 經理聯絡客戶：否",
+        "經理聯絡客戶 -> 解決並記錄"
+      ]
+    }
+  },
+  "en": {
+    "name": "Complaint handling",
+    "use": "Shows the front line who takes which problem.",
+    "text": [
+      "Complaint handling:",
+      "Complaint arrives -> Open a case -> Reply within 30 minutes -> What kind of problem?",
+      "What kind of problem? -> Quality team: faulty product",
+      "What kind of problem? -> Support lead: poor service",
+      "What kind of problem? -> Warehouse: late delivery",
+      "Quality team -> Offer a solution",
+      "Support lead -> Offer a solution",
+      "Warehouse -> Offer a solution",
+      "Offer a solution -> Tell the customer and close"
+    ],
+    "page": {
+      "title": "Complaint handling flowchart template: reply first, then route it",
+      "heading": "Complaint handling flowchart",
+      "lead": "The front line replies first, passes the problem to the right team, and one message closes the case with the customer.",
+      "decide": [
+        "How fast the first reply goes out. The example says 30 minutes. Pick a time you can always keep.",
+        "How many kinds of problem there are. Three to five work best. With more, the front line has to guess.",
+        "One team for each kind, so nobody waits for somebody else.",
+        "When an open case moves up. The example leaves this out; the version below has it."
+      ]
+    },
+    "variant": {
+      "name": "With escalation: when a manager steps in",
+      "why": "When the front line cannot fix it, everyone knows who is next and how long to wait.",
+      "text": [
+        "Complaint escalation:",
+        "Complaint arrives -> Can it be solved now?",
+        "Can it be solved now? -> Solve and record it: yes",
+        "Can it be solved now? -> Pass to the team lead: no",
+        "Pass to the team lead -> Solved within 24 hours?",
+        "Solved within 24 hours? -> Solve and record it: yes",
+        "Solved within 24 hours? -> Manager calls the customer: no",
+        "Manager calls the customer -> Solve and record it"
+      ]
+    }
+  }
+}

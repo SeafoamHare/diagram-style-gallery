@@ -1,0 +1,54 @@
+{
+  "name": { "zh": "茶色玻璃 × 暖橡木家具", "en": "Bronze Tea Glass & Oak Furniture" },
+  "category": "concrete",
+  "mode": "light",
+  "featured": true,
+  "tags": ["清水模", "玻璃", "茶玻", "木作", "家具掛飾", "極簡"],
+  "inspiration": { "zh": "京都建築旅宿 × 煙燻茶玻與實木層板", "en": "Kyoto design inns × smoked tea glass and oak shelving" },
+  "summary": {
+    "zh": "清水模牆配暖白方塊，每個方塊底下一條橡木收邊，沉靜溫潤。步驟有分組時，分組底下是煙燻茶色玻璃。",
+    "en": "A concrete wall with warm white boxes, each on a strip of oak. Calm and warm. Groups of steps sit on smoked tea glass."
+  },
+  "bestFor": { "zh": "產品架構提案、溫潤閱讀體驗文件、作品集", "en": "Product architecture proposals, comfortable long reads, portfolios" },
+  "spec": {
+    "zh": "純清水模 #dbd9d4 底牆搭配暖煙燻茶色玻璃隔間與斜向暖光折射；節點採不透明暖灰泥 #f9f7f2 與淡橡木核心面 #f6ecdc，底部附 1.8px 實木收邊條 #9c6d42 與柔和離牆陰影。",
+    "en": "Plain concrete #dbd9d4 wall with warm smoked-bronze glass zones and a diagonal warm sheen; nodes are opaque warm plaster #f9f7f2, the core is pale oak #f6ecdc, each with a 1.8px solid-wood bottom edge #9c6d42 and a soft wall-lift shadow."
+  },
+  "swatches": [
+    { "hex": "#dbd9d4", "zh": "清水模", "en": "Concrete" },
+    { "hex": "#cdc5b9", "zh": "茶玻", "en": "Tea glass" },
+    { "hex": "#f9f7f2", "zh": "暖灰泥", "en": "Warm plaster" },
+    { "hex": "#7b3d16", "zh": "深橡木", "en": "Dark oak" },
+    { "hex": "#2c4c48", "zh": "氧化青", "en": "Oxide green" }
+  ],
+  "recipe": {
+    "wallTexture": "pcone",
+    "wallColor": "#dbd9d4",
+    "wallIntensity": 0.13,
+    "lightMode": "none",
+    "lightColor": "#fff9e8",
+    "lightOpacity": 0.24,
+    "shadowMode": "soft",
+    "shadowStrength": 0.13,
+    "glassType": "bronze",
+    "glassColor": "#7a5b3e",
+    "glassOpacity": 0.34,
+    "glassBorderColor": "#684a2e",
+    "glassHardware": "none",
+    "nodeStyle": "shelf",
+    "nodeSurface": "#f9f7f2",
+    "nodeSecondary": "#f1eee7",
+    "nodeHeroFill": "#f6ecdc",
+    "nodeRadius": 0,
+    "trimColor": "#9c6d42",
+    "inkColor": "#1e1c1a",
+    "mutedColor": "#423e39",
+    "accentColor": "#7b3d16",
+    "linkColor": "#2c4c48",
+    "strokeWeight": 1.1,
+    "titleFont": "sans",
+    "eyebrowTag": "CONCRETE · BRONZE GLASS & OAK FURNITURE",
+    "headerBar": "bronze",
+    "frame": "none"
+  }
+}

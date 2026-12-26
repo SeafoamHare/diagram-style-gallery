@@ -1,0 +1,55 @@
+{
+  "name": { "zh": "裝飾藝術・黑金", "en": "Art Deco Black & Gold" },
+  "category": "color",
+  "mode": "dark",
+  "featured": false,
+  "added": "2026-12-25",
+  "tags": ["彩色", "深色", "奢華"],
+  "inspiration": { "zh": "1925 巴黎博覽會與紐約克萊斯勒大樓", "en": "The 1925 Paris exposition and New York's Chrysler Building" },
+  "summary": {
+    "zh": "黑底金線加雙層外框，像老飯店的菜單和電影片頭。隆重但不花俏。",
+    "en": "Gold lines on black inside a double frame, like a grand hotel menu or a film title. Formal without fuss."
+  },
+  "bestFor": { "zh": "典禮流程、餐酒館與飯店、年終晚會", "en": "Ceremony run-downs, bars and hotels, year-end galas" },
+  "spec": {
+    "zh": "漆黑底 #12110f、金色 #d8b24a 細線與雙層外框，主角方塊實心金，文字香檳金 #f0dca6，標題用襯線體，直角。",
+    "en": "Lacquer black #12110f with thin gold #d8b24a lines and a double frame; the key box in solid gold, champagne text #f0dca6, serif title, square corners."
+  },
+  "swatches": [
+    { "hex": "#12110f", "zh": "漆黑", "en": "Lacquer black" },
+    { "hex": "#1d1b17", "zh": "暗面", "en": "Dark panel" },
+    { "hex": "#d8b24a", "zh": "金", "en": "Gold" },
+    { "hex": "#f0dca6", "zh": "香檳金", "en": "Champagne" },
+    { "hex": "#c9b37c", "zh": "舊金", "en": "Old gold" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#12110f",
+    "wallIntensity": 0.12,
+    "lightMode": "gallery-cone",
+    "lightColor": "#f0cf7a",
+    "lightOpacity": 0.1,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#111111",
+    "glassHardware": "none",
+    "nodeStyle": "solid-hero",
+    "nodeSurface": "#1d1b17",
+    "nodeSecondary": "#191713",
+    "nodeHeroFill": "#d8b24a",
+    "nodeRadius": 0,
+    "trimColor": "#d8b24a",
+    "inkColor": "#f0dca6",
+    "mutedColor": "#c9b37c",
+    "accentColor": "#d8b24a",
+    "linkColor": "#d8b24a",
+    "strokeWeight": 1.2,
+    "titleFont": "serif",
+    "eyebrowTag": "ART DECO · 1925",
+    "headerBar": "light-slit",
+    "frame": "double"
+  }
+}

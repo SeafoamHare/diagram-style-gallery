@@ -1,0 +1,13 @@
+---
+import { drawText } from "../pictures";
+
+interface Props {
+  id: string;
+  text: string;
+  style: string;
+}
+
+const { id, text, style } = Astro.props;
+const { markup, isTall, background } = drawText(id, text, style);
+---
+<div class:list={["picture", { tall: isTall }]} style={{ background }} set:html={markup} />

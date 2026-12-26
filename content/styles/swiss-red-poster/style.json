@@ -1,0 +1,54 @@
+{
+  "name": { "zh": "瑞士海報・滿版紅", "en": "Swiss Poster Red" },
+  "category": "color",
+  "mode": "dark",
+  "featured": false,
+  "added": "2026-12-25",
+  "tags": ["彩色", "海報", "極簡"],
+  "inspiration": { "zh": "蘇黎世 1950–60 年代的網格海報", "en": "Zurich grid posters of the 1950s and 60s" },
+  "summary": {
+    "zh": "滿版正紅、白線、白色主角方塊，沒有任何裝飾。貼在牆上隔著走廊也看得到。",
+    "en": "Solid red, white lines and a white key box, no ornament at all. Readable from across the corridor."
+  },
+  "bestFor": { "zh": "公告海報、緊急流程、重點宣傳", "en": "Posters, emergency procedures, bold announcements" },
+  "spec": {
+    "zh": "滿版正紅 #c8102e，一般方塊深紅 #b00d27 配 2.1px 白線，主角方塊全白，文字純白 #ffffff，直角無陰影。",
+    "en": "Full signal red #c8102e; plain boxes in deep red #b00d27 with 2.1px white outlines, a solid white key box, white text #ffffff, square corners and no shadow."
+  },
+  "swatches": [
+    { "hex": "#c8102e", "zh": "正紅", "en": "Signal red" },
+    { "hex": "#b00d27", "zh": "深紅", "en": "Deep red" },
+    { "hex": "#ffffff", "zh": "純白", "en": "White" },
+    { "hex": "#ffe9ec", "zh": "淡粉", "en": "Pale pink" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#c8102e",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#111111",
+    "glassHardware": "none",
+    "nodeStyle": "solid-hero",
+    "nodeSurface": "#b00d27",
+    "nodeSecondary": "#b00d27",
+    "nodeHeroFill": "#ffffff",
+    "nodeRadius": 0,
+    "trimColor": "#ffffff",
+    "inkColor": "#ffffff",
+    "mutedColor": "#ffe9ec",
+    "accentColor": "#ffffff",
+    "linkColor": "#ffffff",
+    "strokeWeight": 2.1,
+    "titleFont": "sans",
+    "eyebrowTag": "SWISS POSTER · ZÜRICH",
+    "headerBar": "rule",
+    "frame": "none"
+  }
+}

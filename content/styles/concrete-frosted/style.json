@@ -1,0 +1,57 @@
+{
+  "name": { "zh": "霧面玉砂玻璃 × 無印白灰", "en": "Acid-Etched Frosted Glass & Matte Objects" },
+  "category": "concrete",
+  "mode": "light",
+  "featured": false,
+  "tags": ["清水模", "玻璃", "霧玻", "家具掛飾", "極簡"],
+  "inspiration": { "zh": "無印極簡建築 × 柔霧玉砂玻璃隔屏", "en": "Quiet Japanese minimalism × acid-etched screens" },
+  "summary": {
+    "zh": "清水模牆、霧白方塊，只有重點用一點低飽和的紅磚色。步驟有分組時，分組底下是乳白的霧面玻璃。",
+    "en": "A concrete wall and matte white boxes, with a muted brick red for the key box only. Groups of steps sit on milky etched glass."
+  },
+  "bestFor": {
+    "zh": "清爽現代技術文件、極簡產品說明、白皮書",
+    "en": "Clean modern technical docs, minimal product explainers, white papers"
+  },
+  "spec": {
+    "zh": "純清水模 #d9d8d4 底牆搭配柔霧乳白玉砂玻璃隔間與白光頂邊；節點皆為霧白 #ffffff／淺灰白不透明實體＋微浮雕陰影；核心焦點採低飽和磚陶紅 #8d3c1f 雙線畫框。",
+    "en": "Plain concrete #d9d8d4 wall with soft milky etched-glass zones and a bright top edge; nodes are opaque matte white #ffffff or pale grey with a soft relief shadow; the focal node uses a muted terracotta #8d3c1f double-line frame."
+  },
+  "swatches": [
+    { "hex": "#d9d8d4", "zh": "清水模", "en": "Concrete" },
+    { "hex": "#ecebe8", "zh": "玉砂霧", "en": "Etched frost" },
+    { "hex": "#ffffff", "zh": "純霧白", "en": "Matte white" },
+    { "hex": "#8d3c1f", "zh": "磚陶紅", "en": "Terracotta" },
+    { "hex": "#24495e", "zh": "北歐藍", "en": "Nordic blue" }
+  ],
+  "recipe": {
+    "wallTexture": "pcone",
+    "wallColor": "#d9d8d4",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.22,
+    "shadowMode": "soft",
+    "shadowStrength": 0.12,
+    "glassType": "frosted",
+    "glassColor": "#f8f8f5",
+    "glassOpacity": 0.62,
+    "glassBorderColor": "#606468",
+    "glassHardware": "none",
+    "nodeStyle": "gallery",
+    "nodeSurface": "#ffffff",
+    "nodeSecondary": "#f3f2ee",
+    "nodeHeroFill": "#f9f5f0",
+    "nodeRadius": 0,
+    "trimColor": "#c9c8c2",
+    "inkColor": "#1b1c1e",
+    "mutedColor": "#424448",
+    "accentColor": "#8d3c1f",
+    "linkColor": "#24495e",
+    "strokeWeight": 1.1,
+    "titleFont": "sans",
+    "eyebrowTag": "CONCRETE · FROSTED GLASS & MATTE OBJECTS",
+    "headerBar": "rule",
+    "frame": "none"
+  }
+}

@@ -1,0 +1,46 @@
+import type { OwnDrawing, Planned, Recipe } from "../../../../core/types";
+import type { Specimen } from "../../styles";
+import { BASE_RECIPE } from "../own-styles";
+
+export type Kind = "mine" | Specimen;
+export interface MyDiagram extends OwnDrawing {
+  isOwn: boolean;
+  isSample: boolean;
+  graph?: Planned["graph"];
+  plan?: Planned["plan"];
+  error?: Planned["error"];
+}
+export interface Look {
+  recipe: Recipe;
+  original: Recipe;
+  name: string;
+  baseId: string;
+  mainColor: string;
+  editingId: string | null;
+}
+interface State extends Look {
+  kind: Kind;
+  mine: MyDiagram;
+  older: OwnDrawing[];
+  isBorrowed: boolean;
+  isTextFromLink: boolean;
+}
+
+export const state: State = {
+  recipe: { ...BASE_RECIPE }, original: { ...BASE_RECIPE }, name: "", baseId: "", mainColor: "", editingId: null,
+  kind: "mine",
+  mine: { source: "", title: "", isOwn: false, isSample: true },
+  older: [],
+  isBorrowed: false,
+  isTextFromLink: false,
+};
+export const isMine = () => state.kind === "mine";
+export const boxNamed = (id: string) => state.mine.graph?.nodes.find((n: { id: string }) => n.id === id);
+export const firstWords = (): string => state.mine.graph?.nodes[0].lines[0] ?? "";
+
+const onAll: (() => void)[] = [];
+const onPicture: ((isTyping: boolean) => void)[] = [];
+export const onChange = (run: () => void) => onAll.push(run);
+export const onPictureChange = (run: (isTyping: boolean) => void) => onPicture.push(run);
+export const changed = () => { for (const run of onAll) run(); };
+export const pictureChanged = (isTyping = false) => { for (const run of onPicture) run(isTyping); };

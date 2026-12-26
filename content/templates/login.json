@@ -1,0 +1,109 @@
+{
+  "style": "indigo-amber",
+  "group": "software",
+  "kind": "mermaid",
+  "zh": {
+    "name": "會員登入（時序圖）",
+    "use": "說明幾個系統之間誰先呼叫誰。Mermaid sequenceDiagram。",
+    "text": [
+      "sequenceDiagram",
+      "  title 會員登入",
+      "  actor 會員",
+      "  participant 網站",
+      "  participant 驗證服務",
+      "  會員->>+網站: 輸入帳號密碼",
+      "  網站->>+驗證服務: POST /login",
+      "  alt 密碼正確",
+      "    驗證服務-->>網站: 200 + token",
+      "    網站-->>會員: 進入首頁",
+      "  else 密碼錯誤",
+      "    驗證服務-->>-網站: 401",
+      "    網站-->>-會員: 請重新輸入",
+      "  end"
+    ],
+    "page": {
+      "title": "會員登入時序圖範本：用 Mermaid 寫，成功與失敗兩條路",
+      "heading": "會員登入時序圖（Mermaid）",
+      "lead": "說明會員、網站和驗證服務之間誰先呼叫誰，密碼正確和錯誤時各回什麼。",
+      "decide": [
+        "用 `participant` 寫出你的系統名稱，圖會照順序由左到右排。",
+        "成功和失敗放在 `alt … else … end` 裡，少畫一張圖。",
+        "`->>` 是請求，`-->>` 是回應。在箭頭後面加 `+` 和 `-`，會畫出處理中的那一段。",
+        "不要把真的帳號、內部網址或金鑰寫進圖裡。"
+      ]
+    },
+    "variant": {
+      "name": "忘記密碼：多了信箱這一步",
+      "why": "登入之後最常被問到的流程，重點是連結過期怎麼辦。",
+      "text": [
+        "sequenceDiagram",
+        "  title 忘記密碼",
+        "  actor 會員",
+        "  participant 網站",
+        "  participant 信箱",
+        "  會員->>+網站: 輸入 Email",
+        "  網站->>信箱: 寄出重設連結",
+        "  網站-->>-會員: 請到信箱收信",
+        "  會員->>信箱: 打開連結",
+        "  會員->>+網站: 設定新密碼",
+        "  alt 連結還有效",
+        "    網站-->>會員: 已更新，請重新登入",
+        "  else 連結過期",
+        "    網站-->>-會員: 請重新申請",
+        "  end"
+      ]
+    }
+  },
+  "en": {
+    "name": "Sign-in (sequence)",
+    "use": "Shows which system calls which, and when. A Mermaid sequenceDiagram.",
+    "text": [
+      "sequenceDiagram",
+      "  title Sign-in",
+      "  actor Member",
+      "  participant Web",
+      "  participant Auth as Auth service",
+      "  Member->>+Web: email and password",
+      "  Web->>+Auth: POST /login",
+      "  alt password is right",
+      "    Auth-->>Web: 200 + token",
+      "    Web-->>Member: home page",
+      "  else password is wrong",
+      "    Auth-->>-Web: 401",
+      "    Web-->>-Member: try again",
+      "  end"
+    ],
+    "page": {
+      "title": "Sign-in sequence diagram template in Mermaid: success and failure",
+      "heading": "Sign-in sequence diagram (Mermaid)",
+      "lead": "Shows who calls whom between the member, the site and the auth service, and what comes back when the password is right or wrong.",
+      "decide": [
+        "Name your own systems with `participant`. They are drawn from left to right in that order.",
+        "Put success and failure in `alt … else … end`, and one picture covers both.",
+        "`->>` is a request and `-->>` is a reply. A `+` or `-` after the arrow draws how long something is busy.",
+        "Leave out real accounts, internal addresses and keys."
+      ]
+    },
+    "variant": {
+      "name": "Forgotten password: with an inbox in between",
+      "why": "The question that follows sign-in. What matters is what happens when the link has expired.",
+      "text": [
+        "sequenceDiagram",
+        "  title Forgotten password",
+        "  actor Member",
+        "  participant Web",
+        "  participant Inbox",
+        "  Member->>+Web: enter email",
+        "  Web->>Inbox: send reset link",
+        "  Web-->>-Member: check your inbox",
+        "  Member->>Inbox: open the link",
+        "  Member->>+Web: set a new password",
+        "  alt link still works",
+        "    Web-->>Member: updated, sign in again",
+        "  else link has expired",
+        "    Web-->>-Member: ask for a new link",
+        "  end"
+      ]
+    }
+  }
+}

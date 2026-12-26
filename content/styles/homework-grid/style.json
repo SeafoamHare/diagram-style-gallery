@@ -1,0 +1,58 @@
+{
+  "name": { "zh": "國語作業簿", "en": "Homework Notebook" },
+  "category": "color",
+  "mode": "light",
+  "featured": false,
+  "added": "2026-12-25",
+  "tags": ["彩色", "台灣", "手繪"],
+  "inspiration": {
+    "zh": "台灣小學的綠格作業簿與老師的紅筆",
+    "en": "The green-grid notebooks of Taiwanese schools, and the teacher's red pen"
+  },
+  "summary": {
+    "zh": "淺綠格子紙、鉛筆感的綠線，重點用老師的紅筆圈起來。在台灣讀過小學的人都認得。",
+    "en": "Pale green grid paper with pencil-like lines, and the teacher's red pen around what matters. Every child in Taiwan knows it."
+  },
+  "bestFor": { "zh": "教學講義、班級公告、懷舊主題", "en": "Lesson handouts, class notices, nostalgic themes" },
+  "spec": {
+    "zh": "淺綠格子紙 #eef6e6，手繪線條用作業綠 #2c7a4b，主角方塊以紅筆 #d02a1e 斜線標出，文字墨綠 #1d4a30。",
+    "en": "Pale green grid paper #eef6e6; hand-drawn lines in notebook green #2c7a4b, the key box hatched in red pen #d02a1e, dark green text #1d4a30."
+  },
+  "swatches": [
+    { "hex": "#eef6e6", "zh": "格子紙", "en": "Grid paper" },
+    { "hex": "#fbfef7", "zh": "紙白", "en": "Paper white" },
+    { "hex": "#2c7a4b", "zh": "作業綠", "en": "Notebook green" },
+    { "hex": "#d02a1e", "zh": "紅筆", "en": "Red pen" },
+    { "hex": "#1d4a30", "zh": "墨綠", "en": "Dark green" }
+  ],
+  "recipe": {
+    "wallTexture": "grid",
+    "wallColor": "#eef6e6",
+    "wallIntensity": 0.22,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#111111",
+    "glassHardware": "none",
+    "nodeStyle": "sketchy",
+    "nodeSurface": "#fbfef7",
+    "nodeSecondary": "#e2f0d6",
+    "nodeHeroFill": "#fde9e6",
+    "nodeRadius": 4,
+    "trimColor": "#2c7a4b",
+    "inkColor": "#1d4a30",
+    "mutedColor": "#2c6242",
+    "accentColor": "#d02a1e",
+    "linkColor": "#2c7a4b",
+    "strokeWeight": 1.6,
+    "titleFont": "sans",
+    "eyebrowTag": "HOMEWORK NOTEBOOK",
+    "headerBar": "none",
+    "frame": "line"
+  }
+}

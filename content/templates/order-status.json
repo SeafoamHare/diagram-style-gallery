@@ -1,0 +1,93 @@
+{
+  "style": "concrete-fluted",
+  "group": "software",
+  "kind": "mermaid",
+  "zh": {
+    "name": "訂單狀態（狀態圖）",
+    "use": "列出一筆資料會經過的狀態。Mermaid stateDiagram。",
+    "text": [
+      "---",
+      "title: 訂單狀態",
+      "---",
+      "stateDiagram-v2",
+      "  direction LR",
+      "  [*] --> 待付款",
+      "  待付款 --> 已付款 : 收到款項",
+      "  待付款 --> 已取消 : 24 小時未付",
+      "  已付款 --> 已出貨 : 交給物流",
+      "  已出貨 --> 已完成 : 簽收",
+      "  已完成 --> [*]"
+    ],
+    "page": {
+      "title": "訂單狀態圖範本：用 Mermaid 寫出每個狀態怎麼轉換",
+      "heading": "訂單狀態圖（Mermaid）",
+      "lead": "工程、客服和營運對「已付款」的想法一樣嗎？把狀態和轉換的條件畫出來，開發前就能對齊。",
+      "decide": [
+        "方塊寫「現在是什麼狀態」，線上寫「發生了什麼事」。",
+        "除了終點，每個狀態都要有出口，不然訂單會卡在那裡。",
+        "逾時也算一種事件。範例是 24 小時未付就取消。",
+        "退貨和退款另外畫一張，下面有現成的版本。"
+      ]
+    },
+    "variant": {
+      "name": "退款狀態：從申請到入帳",
+      "why": "和訂單狀態分開，兩邊都好讀。",
+      "text": [
+        "---",
+        "title: 退款狀態",
+        "---",
+        "stateDiagram-v2",
+        "  direction LR",
+        "  [*] --> 審核中",
+        "  審核中 --> 已拒絕 : 不符條件",
+        "  審核中 --> 待退款 : 同意退款",
+        "  待退款 --> 已退款 : 款項匯出",
+        "  已退款 --> [*]"
+      ]
+    }
+  },
+  "en": {
+    "name": "Order status (states)",
+    "use": "Lists the states a record goes through. A Mermaid stateDiagram.",
+    "text": [
+      "---",
+      "title: Order status",
+      "---",
+      "stateDiagram-v2",
+      "  direction LR",
+      "  [*] --> Unpaid",
+      "  Unpaid --> Paid : payment received",
+      "  Unpaid --> Cancelled : no payment in 24 h",
+      "  Paid --> Shipped : courier takes it",
+      "  Shipped --> Done : signed for",
+      "  Done --> [*]"
+    ],
+    "page": {
+      "title": "Order status state diagram template in Mermaid",
+      "heading": "Order status state diagram (Mermaid)",
+      "lead": "Do engineering, support and operations mean the same thing by “paid”? Draw the states and what moves an order between them, and settle it before anyone writes code.",
+      "decide": [
+        "A box says what the order is now. The words on a line say what happened.",
+        "Every state except the last needs a way out, or orders get stuck there.",
+        "Running out of time is an event too. Here an order is cancelled after 24 hours without payment.",
+        "Draw returns and refunds separately. The version below is ready to use."
+      ]
+    },
+    "variant": {
+      "name": "Refund status: from request to payment",
+      "why": "Kept apart from the order, so both stay easy to read.",
+      "text": [
+        "---",
+        "title: Refund status",
+        "---",
+        "stateDiagram-v2",
+        "  direction LR",
+        "  [*] --> Reviewing",
+        "  Reviewing --> Refused : rules not met",
+        "  Reviewing --> Approved : refund agreed",
+        "  Approved --> Refunded : money sent",
+        "  Refunded --> [*]"
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "style": "apollo",
+  "group": "work",
+  "zh": {
+    "name": "設備報修",
+    "use": "貼在機台旁邊，先問有沒有危險。",
+    "text": [
+      "設備報修流程：",
+      "發現設備故障 -> 有立即危險？",
+      "有立即危險？ -> 停機並疏散：有",
+      "有立即危險？ -> 填寫報修單：沒有",
+      "停機並疏散 -> 填寫報修單",
+      "填寫報修單 -> 維修人員檢查 -> 修得好？",
+      "修得好？ -> 測試後恢復使用：可以",
+      "修得好？ -> 送原廠或更換：不行"
+    ],
+    "page": {
+      "title": "設備報修流程圖範本：先問有沒有危險",
+      "heading": "設備報修流程圖",
+      "lead": "適合貼在機台旁邊。機器故障時，第一個問題是有沒有立即危險，第二個才是修不修得好。",
+      "decide": ["「立即危險」寫具體，例如冒煙、漏電、有人受傷。", "報修單交給誰、分機幾號，直接寫在圖上最快。", "修好之後，誰可以決定恢復使用。", "要列印張貼時，可以換成「黑白印刷」風格，影印也清楚。"]
+    },
+    "variant": {
+      "name": "定期保養：在故障之前",
+      "why": "同一台設備的另一張圖，每個月照著做一次。",
+      "text": [
+        "設備保養流程：",
+        "每月保養日 -> 依清單檢查 -> 有異常？",
+        "有異常？ -> 停用並掛牌：有",
+        "有異常？ -> 清潔與上油：沒有",
+        "停用並掛牌 -> 填寫報修單",
+        "填寫報修單 -> 簽名記錄",
+        "清潔與上油 -> 簽名記錄"
+      ]
+    }
+  },
+  "en": {
+    "name": "Equipment repair",
+    "use": "To hang next to a machine. Danger comes first.",
+    "text": [
+      "Equipment repair:",
+      "Machine breaks down -> Immediate danger?",
+      "Immediate danger? -> Stop and evacuate: yes",
+      "Immediate danger? -> Fill in a repair form: no",
+      "Stop and evacuate -> Fill in a repair form",
+      "Fill in a repair form -> Technician checks -> Can it be fixed?",
+      "Can it be fixed? -> Test and use again: yes",
+      "Can it be fixed? -> Replace it: no"
+    ],
+    "page": {
+      "title": "Equipment repair flowchart template: danger comes first",
+      "heading": "Equipment repair flowchart",
+      "lead": "Made to hang next to a machine. When something breaks, the first question is whether anyone is in danger. Whether it can be fixed comes second.",
+      "decide": [
+        "What counts as danger. Be specific: smoke, exposed wires, someone hurt.",
+        "Who gets the repair form. A name and an extension on the chart save time.",
+        "Who may decide that the machine can be used again.",
+        "If you print it, the Mono-Print style stays clear on a photocopy."
+      ]
+    },
+    "variant": {
+      "name": "Regular maintenance: before it breaks",
+      "why": "The other chart for the same machine, followed once a month.",
+      "text": [
+        "Equipment maintenance:",
+        "Monthly check day -> Go through the checklist -> Anything wrong?",
+        "Anything wrong? -> Stop and tag it: yes",
+        "Anything wrong? -> Clean and oil: no",
+        "Stop and tag it -> Fill in a repair form",
+        "Fill in a repair form -> Sign the log",
+        "Clean and oil -> Sign the log"
+      ]
+    }
+  }
+}

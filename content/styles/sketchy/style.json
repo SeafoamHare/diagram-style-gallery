@@ -1,0 +1,61 @@
+{
+  "name": { "zh": "手繪白板風（Sketchy）", "en": "Hand-Drawn Whiteboard Filter" },
+  "category": "interactive",
+  "mode": "light",
+  "featured": false,
+  "basedOn": "diagram-design",
+  "tags": ["手繪", "紋理"],
+  "inspiration": { "zh": "Excalidraw / 團隊白板草圖手感", "en": "Excalidraw and team whiteboard sketches" },
+  "summary": {
+    "zh": "線條像用白板筆畫的，微微抖動，親切沒有距離感。適合還在討論的草案。",
+    "en": "Lines wobble slightly, as if drawn with a whiteboard marker. Friendly and informal. Good for a draft that is still being discussed."
+  },
+  "bestFor": { "zh": "腦力激盪提案、早期架構討論、輕鬆教學文章", "en": "Brainstorms, early architecture discussions, relaxed tutorials" },
+  "spec": {
+    "zh": "透過 SVG feTurbulence + feDisplacementMap 產生手繪線條筆觸，保留清晰文字不被扭曲。",
+    "en": "Hand-drawn strokes from SVG feTurbulence plus feDisplacementMap, applied to shapes only so text stays sharp."
+  },
+  "swatches": [
+    { "hex": "#f5f5f5", "zh": "白板灰", "en": "Whiteboard grey" },
+    { "hex": "#ffffff", "zh": "純白", "en": "Pure white" },
+    { "hex": "#2d3142", "zh": "石板墨", "en": "Slate ink" },
+    { "hex": "#bf4520", "zh": "橘紅筆", "en": "Orange-red pen" },
+    { "hex": "#2e5aa8", "zh": "藍筆", "en": "Blue pen" }
+  ],
+  "cssVars": {
+    "--color-paper": "#f5f5f5",
+    "--color-ink": "#2d3142",
+    "--color-muted": "#4f5d75",
+    "--color-accent": "#bf4520"
+  },
+  "recipe": {
+    "wallTexture": "dots",
+    "wallColor": "#faf9f5",
+    "wallIntensity": 0.1,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.1,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#4a4a4a",
+    "glassHardware": "none",
+    "nodeStyle": "sketchy",
+    "nodeSurface": "#ffffff",
+    "nodeSecondary": "#f3f1ea",
+    "nodeHeroFill": "#fbece9",
+    "nodeRadius": 6,
+    "trimColor": "#4a4a4a",
+    "inkColor": "#232323",
+    "mutedColor": "#505050",
+    "accentColor": "#b8352a",
+    "linkColor": "#1e56a0",
+    "strokeWeight": 1.3,
+    "titleFont": "serif",
+    "eyebrowTag": "SKETCHY WHITEBOARD",
+    "headerBar": "none",
+    "frame": "none"
+  }
+}

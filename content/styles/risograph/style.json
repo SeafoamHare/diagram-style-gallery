@@ -1,0 +1,57 @@
+{
+  "name": { "zh": "Risograph 雙色油印", "en": "Risograph · 2-Ink Cobalt & Coral" },
+  "category": "art",
+  "mode": "light",
+  "featured": true,
+  "tags": ["藝術", "印刷", "紋理", "襯線"],
+  "inspiration": { "zh": "獨立出版孔版雙色油印（鈷藍＋珊瑚紅錯版套印）", "en": "Indie two-ink risograph printing, slightly out of register" },
+  "summary": {
+    "zh": "再生米紙網點肌理，僅用鈷藍與珊瑚紅兩色油墨印製，每個節點皆帶 4px 錯版紅墨位移套印效果。",
+    "en": "Dotted recycled paper printed with only cobalt and coral. Every node carries a 4px misregistered red plate."
+  },
+  "bestFor": {
+    "zh": "創意獨立專案、技術電子報、活潑有溫度的架構圖",
+    "en": "Creative side projects, tech newsletters, lively architecture diagrams"
+  },
+  "spec": {
+    "zh": "再生米紙 #f7f2e7 疊加雙色細網點，全圖僅用鈷藍 #1d4499 與珊瑚紅 #c43326 雙墨，節點套用 4px 錯版紅墨偏移濾鏡。",
+    "en": "Recycled paper #f7f2e7 with a fine two-colour dot grain; only cobalt #1d4499 and coral #c43326 inks are used; nodes have a 4px misregistration filter in translucent red."
+  },
+  "swatches": [
+    { "hex": "#f7f2e7", "zh": "再生紙", "en": "Recycled paper" },
+    { "hex": "#fcf9f2", "zh": "淡米白", "en": "Pale cream" },
+    { "hex": "#1d4499", "zh": "鈷藍墨", "en": "Cobalt ink" },
+    { "hex": "#c43326", "zh": "珊瑚紅", "en": "Coral ink" },
+    { "hex": "#2b4f9e", "zh": "藍灰墨", "en": "Blue-grey ink" }
+  ],
+  "recipe": {
+    "wallTexture": "dots",
+    "wallColor": "#f7f2e7",
+    "wallIntensity": 0.14,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "riso",
+    "shadowStrength": 0.16,
+    "glassType": "none",
+    "glassColor": "#fcf9f2",
+    "glassOpacity": 0.35,
+    "glassBorderColor": "#1d4499",
+    "glassHardware": "none",
+    "nodeStyle": "flat",
+    "nodeSurface": "#fcf9f2",
+    "nodeSecondary": "#f4efe2",
+    "nodeHeroFill": "#faeae6",
+    "nodeRadius": 6,
+    "trimColor": "#c43326",
+    "inkColor": "#1d4499",
+    "mutedColor": "#2b4f9e",
+    "accentColor": "#c43326",
+    "linkColor": "#1d4499",
+    "strokeWeight": 1.1,
+    "titleFont": "serif",
+    "eyebrowTag": "RISOGRAPH · 2-INK COBALT & CORAL",
+    "headerBar": "none",
+    "frame": "none"
+  }
+}

@@ -1,0 +1,89 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm test
+      - run: npm ci --prefix site
+      - run: npm run check --prefix site
+      - run: npm run build --prefix site
+      - run: npm run test:contract
+  oldest-node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+      - run: npm test
+      - run: node --test tests/contract/core.test.js tests/contract/commands.test.js
+  command:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: printf '# Test\n\n```mermaid\nflowchart LR\n  A --> B\n```\n' > test.md
+      - uses: ./
+        with:
+          files: test.md
+          dark: blueprint-dark
+          write: true
+      - uses: ./
+        with:
+          files: test.md
+          dark: blueprint-dark
+          write: true
+          check: true
+      - run: test -s test-1.svg && test -s test-1-dark.svg && grep -q '<picture>' test.md
+      - run: npx --yes "./$(npm pack --silent)" test.md --out packed && cmp test-1.svg packed/test-1.svg
+  content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: SeafoamHare/diagram-style-gallery
+          ref: chore/rebuild-contract
+          path: old
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: node scripts/old-site/restore.js old
+      - run: node tools/build.mjs --check
+        working-directory: old
+      - run: node --test tests/contract.test.mjs
+        working-directory: old
+  browser:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm test
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: failed-browser-tests
+          path: site/test-results

@@ -1,0 +1,57 @@
+{
+  "name": { "zh": "原版純清水模", "en": "Pure Exposed Concrete · Baseline" },
+  "category": "concrete",
+  "mode": "light",
+  "featured": false,
+  "tags": ["清水模", "極簡"],
+  "inspiration": { "zh": "安藤忠雄純素面清水混凝土 × 耐候鋼鏽紅", "en": "Tadao Ando's bare concrete × weathering-steel red" },
+  "summary": {
+    "zh": "最樸素的清水模牆，方塊是直角，沒有多餘裝飾，只用鐵鏽紅點出重點。",
+    "en": "The plainest concrete wall: square corners, no ornament, and rust red for the key box."
+  },
+  "bestFor": {
+    "zh": "極度克制的技術文件、作為清水模系列的風格基準",
+    "en": "Very restrained technical docs; the reference for the concrete series"
+  },
+  "spec": {
+    "zh": "素面清水模 #dfdeda 搭配 192×120 模板分割縫與六孔 P-cone，純直角 rx=0，耐候鋼紅鏽 #9e3b20 與冷鋼藍 #2a435c 區分核心與遠端 API。",
+    "en": "Plain concrete #dfdeda with 192×120 formwork joints and six tie holes, square corners (rx=0); weathering-steel rust #9e3b20 for the core and cold steel blue #2a435c for remote APIs."
+  },
+  "swatches": [
+    { "hex": "#dfdeda", "zh": "清水模", "en": "Concrete" },
+    { "hex": "#eae9e5", "zh": "灰白石", "en": "Pale stone" },
+    { "hex": "#9e3b20", "zh": "耐候鏽", "en": "Weathered rust" },
+    { "hex": "#2a435c", "zh": "冷鋼藍", "en": "Cold steel blue" },
+    { "hex": "#1c1d1f", "zh": "深炭", "en": "Dark charcoal" }
+  ],
+  "recipe": {
+    "wallTexture": "pcone",
+    "wallColor": "#dfdeda",
+    "wallIntensity": 0.13,
+    "lightMode": "none",
+    "lightColor": "#fff9e8",
+    "lightOpacity": 0.22,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#eae9e5",
+    "glassOpacity": 0.35,
+    "glassBorderColor": "#44464a",
+    "glassHardware": "none",
+    "nodeStyle": "flat",
+    "nodeSurface": "#eae9e5",
+    "nodeSecondary": "#e3e2de",
+    "nodeHeroFill": "#e6dcd6",
+    "nodeRadius": 0,
+    "trimColor": "#888a8e",
+    "inkColor": "#1c1d1f",
+    "mutedColor": "#44464a",
+    "accentColor": "#9e3b20",
+    "linkColor": "#2a435c",
+    "strokeWeight": 1.1,
+    "titleFont": "sans",
+    "eyebrowTag": "PURE EXPOSED CONCRETE · BASELINE",
+    "headerBar": "rule",
+    "frame": "none"
+  }
+}

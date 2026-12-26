@@ -1,0 +1,57 @@
+{
+  "name": { "zh": "清水模 × 檜木格柵", "en": "Concrete · Hinoki Timber & Louvers" },
+  "category": "concrete",
+  "mode": "light",
+  "featured": false,
+  "tags": ["清水模", "木作", "極簡"],
+  "inspiration": { "zh": "隈研吾日式木格柵 × 住宅清水模", "en": "Kengo Kuma's timber louvres × concrete houses" },
+  "summary": {
+    "zh": "頁首是一排檜木格柵，方塊左側有木條收邊，重點方塊帶淡檜木直紋。",
+    "en": "A row of hinoki louvres along the top, a wooden edge on every box, and pale straight grain on the key box."
+  },
+  "bestFor": {
+    "zh": "人文氣息專案、日系產品簡報、親切導覽型架構圖",
+    "en": "Human-centred projects, Japanese-style decks, friendly guided tours"
+  },
+  "spec": {
+    "zh": "暖灰清水模 #ddd9d0 搭配左右邊緣垂直木格柵與頁首格柵條；核心節點使用淡檜木直紋 #f4e8d4 與左側 4.5px 杉木實木條 #8b4b1e。",
+    "en": "Warm grey concrete #ddd9d0 with vertical timber louvres on both edges and in the header; the core node uses pale straight-grain hinoki #f4e8d4 with a 4.5px solid cedar strip #8b4b1e on its left."
+  },
+  "swatches": [
+    { "hex": "#ddd9d0", "zh": "暖灰模", "en": "Warm concrete" },
+    { "hex": "#f4e8d4", "zh": "淡檜木", "en": "Pale hinoki" },
+    { "hex": "#7e4016", "zh": "杉木褐", "en": "Cedar brown" },
+    { "hex": "#2b4b41", "zh": "苔岩綠", "en": "Moss green" },
+    { "hex": "#201d19", "zh": "墨炭", "en": "Ink charcoal" }
+  ],
+  "recipe": {
+    "wallTexture": "pcone",
+    "wallColor": "#ddd9d0",
+    "wallIntensity": 0.13,
+    "lightMode": "none",
+    "lightColor": "#fff9e8",
+    "lightOpacity": 0.22,
+    "shadowMode": "soft",
+    "shadowStrength": 0.1,
+    "glassType": "none",
+    "glassColor": "#f4e8d4",
+    "glassOpacity": 0.35,
+    "glassBorderColor": "#7e4016",
+    "glassHardware": "none",
+    "nodeStyle": "wood-core",
+    "nodeSurface": "#f2efe8",
+    "nodeSecondary": "#e8e4db",
+    "nodeHeroFill": "#f4e8d4",
+    "nodeRadius": 0,
+    "trimColor": "#8b4b1e",
+    "inkColor": "#201d19",
+    "mutedColor": "#46413a",
+    "accentColor": "#7e4016",
+    "linkColor": "#2b4b41",
+    "strokeWeight": 1.1,
+    "titleFont": "sans",
+    "eyebrowTag": "CONCRETE · HINOKI TIMBER & LOUVERS",
+    "headerBar": "wood",
+    "frame": "none"
+  }
+}

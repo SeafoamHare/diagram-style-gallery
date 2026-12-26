@@ -1,0 +1,76 @@
+{
+  "style": "blueprint",
+  "group": "shop",
+  "zh": {
+    "name": "退貨退款",
+    "use": "放在賣場說明，或給客服人員照著做。",
+    "text": [
+      "退貨退款流程：",
+      "客人提出退貨 -> 購買 7 天內？",
+      "購買 7 天內？ -> 檢查商品：是",
+      "購買 7 天內？ -> 說明無法退貨：否",
+      "檢查商品 -> 商品完整？",
+      "商品完整？ -> 全額退款：是",
+      "商品完整？ -> 扣除整新費後退款：否"
+    ],
+    "page": {
+      "title": "退貨退款流程圖範本：幾天內、商品狀況、退多少",
+      "heading": "退貨退款流程圖",
+      "lead": "客服照著問兩個問題，就知道能不能退、退多少。也可以直接放在賣場的退換貨說明。",
+      "decide": [
+        "期限從哪天起算。台灣的網購依《消費者保護法》是從收到商品後起算七天，部分商品例外，使用前請確認最新規定。",
+        "「商品完整」的標準，例如吊牌還在、配件齊全、沒有使用痕跡。",
+        "扣款的金額或比例。先寫清楚，客人才不會覺得被臨時加價。",
+        "多久入帳。可以把步驟名稱改成「3 個工作天內全額退款」。"
+      ]
+    },
+    "variant": {
+      "name": "換貨：先看有沒有現貨",
+      "why": "換貨多了一個問題：沒有現貨時，客人願不願意等。",
+      "text": [
+        "換貨流程：",
+        "客人提出換貨 -> 寄回商品 -> 檢查商品 -> 有同款現貨？",
+        "有同款現貨？ -> 寄出新品：有",
+        "有同款現貨？ -> 客人願意等？：沒有",
+        "客人願意等？ -> 補貨後寄出：願意",
+        "客人願意等？ -> 改為退款：不願意"
+      ]
+    }
+  },
+  "en": {
+    "name": "Returns and refunds",
+    "use": "For a shop's help page or a support team.",
+    "text": [
+      "Returns and refunds:",
+      "Customer asks to return -> Within 30 days?",
+      "Within 30 days? -> Check the item: yes",
+      "Within 30 days? -> Explain the policy: no",
+      "Check the item -> In good condition?",
+      "In good condition? -> Full refund: yes",
+      "In good condition? -> Partial refund: no"
+    ],
+    "page": {
+      "title": "Returns and refunds flowchart template: time limit, condition, amount",
+      "heading": "Returns and refunds flowchart",
+      "lead": "Two questions tell your support team whether an item can come back and how much to refund. It also works on a shop's help page.",
+      "decide": [
+        "When the time limit starts: the day of the order or the day it arrives. Check the consumer law where you sell.",
+        "What “good condition” means, for example tags on, parts complete, no signs of use.",
+        "How much a partial refund takes off. Write the amount or the percentage.",
+        "How long the money takes. A step can say “Full refund in 3 working days”."
+      ]
+    },
+    "variant": {
+      "name": "Exchanges: check the stock first",
+      "why": "An exchange adds one question: will the customer wait if it is sold out?",
+      "text": [
+        "Exchange:",
+        "Customer asks to exchange -> Sends the item back -> Check the item -> Same item in stock?",
+        "Same item in stock? -> Send the new one: yes",
+        "Same item in stock? -> Will they wait?: no",
+        "Will they wait? -> Send it after restocking: yes",
+        "Will they wait? -> Refund instead: no"
+      ]
+    }
+  }
+}

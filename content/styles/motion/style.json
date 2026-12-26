@@ -1,0 +1,36 @@
+{
+  "name": { "zh": "動態流動演示（Motion）", "en": "Animated Flow & Sequence Playback" },
+  "category": "interactive",
+  "mode": "light",
+  "featured": false,
+  "basedOn": "diagram-design",
+  "tags": ["互動", "動畫"],
+  "inspiration": { "zh": "逐步引導式動畫流程與時序圖", "en": "Step-by-step animated flows and sequences" },
+  "summary": {
+    "zh": "虛線會流動、步驟會依序亮起，一眼看懂資料往哪裡走。系統設定減少動態時會停下來。",
+    "en": "Dashes flow and steps light up in turn, so you see at a glance where the data goes. It holds still when the system asks for reduced motion."
+  },
+  "bestFor": {
+    "zh": "簡報現場演示、非同步時序教學、產品頁動態圖",
+    "en": "Live presentations, teaching async sequences, animated product pages"
+  },
+  "spec": {
+    "zh": "純 CSS 路徑流動與階段揭示動畫，支援播放/暫停與 prefers-reduced-motion 無障礙回退。",
+    "en": "Pure-CSS path flow and staged reveal animation, with play and pause and a prefers-reduced-motion fallback."
+  },
+  "swatches": [
+    { "hex": "#f5f5f5", "zh": "淺灰紙", "en": "Pale paper" },
+    { "hex": "#ffffff", "zh": "純白", "en": "Pure white" },
+    { "hex": "#2d3142", "zh": "石板墨", "en": "Slate ink" },
+    { "hex": "#bf4520", "zh": "流動橘", "en": "Flow orange" },
+    { "hex": "#2e5aa8", "zh": "連線藍", "en": "Link blue" }
+  ],
+  "cssVars": {
+    "--color-paper": "#f5f5f5",
+    "--color-ink": "#2d3142",
+    "--color-muted": "#4f5d75",
+    "--color-soft": "#5a6580",
+    "--color-accent": "#bf4520",
+    "--color-rule": "rgba(45,49,66,0.12)"
+  }
+}

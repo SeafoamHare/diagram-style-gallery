@@ -1,0 +1,78 @@
+{
+  "style": "seventies",
+  "group": "work",
+  "zh": {
+    "name": "加班申請",
+    "use": "事前同意、補休還是加班費，一張講完。",
+    "text": [
+      "加班申請流程：",
+      "員工填加班單 -> 主管事前同意？",
+      "主管事前同意？ -> 加班並打卡：同意",
+      "主管事前同意？ -> 改到隔天處理：不同意",
+      "加班並打卡 -> 選補休還是加班費？",
+      "選補休還是加班費？ -> 登記補休時數：補休",
+      "選補休還是加班費？ -> 併入當月薪資：加班費",
+      "登記補休時數 -> 人資存檔",
+      "併入當月薪資 -> 人資存檔"
+    ],
+    "page": {
+      "title": "加班申請流程圖範本：事前同意、補休還是加班費",
+      "heading": "加班申請流程圖",
+      "lead": "誰要先同意、加班後選補休或加班費、最後由誰登記，一張圖講清楚，月底算薪水時不用再回頭問。",
+      "decide": [
+        "臨時加班怎麼辦。範例是先同意再加班，來不及申請的情況可以用下面的版本。",
+        "補休要由員工自己選，也要公司同意，計算方式請依《勞動基準法》的最新規定。",
+        "補休的使用期限，以及到期沒休完怎麼處理。",
+        "由誰核對打卡時數。寫出一個人或一個部門，才不會兩邊各算一次。"
+      ]
+    },
+    "variant": {
+      "name": "臨時加班：先做，隔天補單",
+      "why": "客戶臨時出狀況時來不及填單，先傳訊息留下紀錄，隔天補上。",
+      "text": [
+        "臨時加班流程：",
+        "臨時需要加班 -> 傳訊息告知主管 -> 主管回覆同意？",
+        "主管回覆同意？ -> 處理完再打卡：同意",
+        "主管回覆同意？ -> 明天再處理：不同意",
+        "處理完再打卡 -> 隔天補加班單 -> 主管核對時數 -> 人資登記"
+      ]
+    }
+  },
+  "en": {
+    "name": "Overtime request",
+    "use": "Approval first, then time off or pay, all on one page.",
+    "text": [
+      "Overtime request:",
+      "Fill in the request -> Approved beforehand?",
+      "Approved beforehand? -> Work and clock out: yes",
+      "Approved beforehand? -> Do it tomorrow: no",
+      "Work and clock out -> Time off or pay?",
+      "Time off or pay? -> Add hours to leave balance: time off",
+      "Time off or pay? -> Add to this month's pay: pay",
+      "Add hours to leave balance -> HR files it",
+      "Add to this month's pay -> HR files it"
+    ],
+    "page": {
+      "title": "Overtime request flowchart template: approval first, then time off or pay",
+      "heading": "Overtime request flowchart",
+      "lead": "Who agrees first, whether the hours become time off or pay, and who records them. Nobody has to ask again on payday.",
+      "decide": [
+        "What happens when there was no time to ask. The version below covers it.",
+        "The rules on pay and time off where you are. Check the labour law before you print this.",
+        "How long saved hours can be used, and what happens to those left over.",
+        "Who compares the hours with the clock. Name one person or one team."
+      ]
+    },
+    "variant": {
+      "name": "Urgent overtime: message now, form tomorrow",
+      "why": "When a customer has an emergency there is no time for a form. A message leaves a record, and the form follows.",
+      "text": [
+        "Urgent overtime:",
+        "Something urgent comes up -> Message the manager -> Manager agrees?",
+        "Manager agrees? -> Finish and clock out: yes",
+        "Manager agrees? -> Leave it for tomorrow: no",
+        "Finish and clock out -> File the form next day -> Manager checks the hours -> HR records it"
+      ]
+    }
+  }
+}

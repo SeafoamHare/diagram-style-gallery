@@ -1,0 +1,22 @@
+{
+  "name": "diagram-style-gallery-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "tsc -p ../core && astro sync && tsc",
+    "test": "playwright test -c tests"
+  },
+  "dependencies": {
+    "astro": "7.5.3"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0",
+    "typescript": "7.1.2"
+  }
+}

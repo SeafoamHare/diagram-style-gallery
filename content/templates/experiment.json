@@ -1,0 +1,72 @@
+{
+  "style": "homework-grid",
+  "group": "school",
+  "zh": {
+    "name": "實驗步驟",
+    "use": "自然課的實驗單，做錯了知道回哪一步。",
+    "text": [
+      "種子發芽實驗：",
+      "提出問題 -> 寫下預測 -> 準備兩盆，一盆遮光 -> 每天澆一樣多的水 -> 第 7 天量高度 -> 結果和預測一樣？",
+      "結果和預測一樣？ -> 寫下結論：一樣",
+      "結果和預測一樣？ -> 想想原因：不一樣",
+      "想想原因 -> 寫下預測"
+    ],
+    "page": {
+      "title": "實驗步驟流程圖範本：自然課、科展的實驗單",
+      "heading": "實驗步驟流程圖",
+      "lead": "用種子發芽當例子，把提問、預測、操作變因到結論排成一條線。結果和預測不同也沒關係，圖上寫了回到哪一步。",
+      "decide": [
+        "只改變一件事。範例只有光線不同，水量和土都一樣。",
+        "怎麼量、量幾次。寫出單位，大家的紀錄才能比較。",
+        "安全事項放在最前面，例如戴護目鏡、請大人點火。",
+        "年紀小的班級把字改短，一格不超過六個字。"
+      ]
+    },
+    "variant": {
+      "name": "科展：從題目到發表",
+      "why": "科展時間長，多了討論題目和重複實驗。",
+      "text": [
+        "科展流程：",
+        "觀察生活找題目 -> 和老師討論 -> 題目做得到？",
+        "題目做得到？ -> 設計實驗：可以",
+        "題目做得到？ -> 縮小題目：太難",
+        "縮小題目 -> 和老師討論",
+        "設計實驗 -> 重複做三次 -> 整理圖表 -> 寫報告 -> 做海報並練習解說"
+      ]
+    }
+  },
+  "en": {
+    "name": "Science experiment",
+    "use": "For a lab sheet. Students know where to go back when it fails.",
+    "text": [
+      "Seed experiment:",
+      "Ask a question -> Write down a guess -> Prepare two pots, one in the dark -> Water both the same -> Measure on day 7 -> Was the guess right?",
+      "Was the guess right? -> Write the conclusion: yes",
+      "Was the guess right? -> Think why and try again: no",
+      "Think why and try again -> Write down a guess"
+    ],
+    "page": {
+      "title": "Science experiment flowchart template for a lab sheet or a science fair",
+      "heading": "Science experiment flowchart",
+      "lead": "A seed experiment from question to conclusion. A wrong guess is fine: the chart shows which step to go back to.",
+      "decide": [
+        "Change one thing only. Here it is the light. Water and soil stay the same.",
+        "What you measure and how often. Write the unit so results can be compared.",
+        "Safety first: goggles on, an adult lights the burner.",
+        "Short words for young classes, at most three in a box."
+      ]
+    },
+    "variant": {
+      "name": "Science fair: from idea to display",
+      "why": "A fair project takes weeks and adds a talk with the teacher and repeated trials.",
+      "text": [
+        "Science fair:",
+        "Notice something odd -> Talk to the teacher -> Can we test it?",
+        "Can we test it? -> Plan the experiment: yes",
+        "Can we test it? -> Make the question smaller: too hard",
+        "Make the question smaller -> Talk to the teacher",
+        "Plan the experiment -> Repeat it three times -> Draw the charts -> Write the report -> Make the poster and practise"
+      ]
+    }
+  }
+}

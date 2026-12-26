@@ -1,0 +1,92 @@
+{
+  "style": "graphite",
+  "group": "work",
+  "zh": {
+    "name": "組織圖",
+    "use": "誰向誰報告，一眼看懂。",
+    "text": [
+      "公司組織圖：",
+      "總經理 -> 業務部",
+      "總經理 -> 產品部",
+      "總經理 -> 行政部",
+      "業務部 -> 北區業務",
+      "業務部 -> 南區業務",
+      "產品部 -> 設計組",
+      "產品部 -> 研發組",
+      "行政部 -> 人資",
+      "行政部 -> 會計"
+    ],
+    "page": {
+      "title": "組織圖範本：打字就能排好公司或社團的組織圖",
+      "heading": "組織圖",
+      "lead": "一行寫一組「主管 -> 部門」，圖會自動排成樹狀。人事異動時改字就好，不用重拉線。",
+      "decide": [
+        "寫部門還是寫人名。人名常常換，對外的版本寫部門就好。",
+        "最多畫幾層。三層最清楚，再細的部門各自畫一張。",
+        "虛線主管要不要畫。兩邊都要報告的人，用另一條線接上去。",
+        "更新日期。寫在標題裡，大家才知道是不是最新版。"
+      ]
+    },
+    "variant": {
+      "name": "社團或班級幹部",
+      "why": "學校社團、班級、志工隊也能用同樣的寫法。",
+      "text": [
+        "社團幹部：",
+        "社長 -> 副社長",
+        "副社長 -> 活動組",
+        "副社長 -> 公關組",
+        "副社長 -> 總務組",
+        "活動組 -> 企劃",
+        "活動組 -> 場地",
+        "公關組 -> 文宣",
+        "公關組 -> 社群",
+        "總務組 -> 財務",
+        "總務組 -> 器材"
+      ]
+    }
+  },
+  "en": {
+    "name": "Org chart",
+    "use": "Shows who reports to whom.",
+    "text": [
+      "Company org chart:",
+      "CEO -> Sales",
+      "CEO -> Product",
+      "CEO -> Operations",
+      "Sales -> North",
+      "Sales -> South",
+      "Product -> Design",
+      "Product -> Engineering",
+      "Operations -> HR",
+      "Operations -> Finance"
+    ],
+    "page": {
+      "title": "Org chart template: type the names, get the tree",
+      "heading": "Org chart",
+      "lead": "Write one line for each “manager -> team”. The tree is laid out for you, and a change of staff is a change of words.",
+      "decide": [
+        "Teams or people. Names change often, so a public chart is better off with teams.",
+        "How many levels. Three read best. Draw a separate chart for the details.",
+        "Whether to show a second manager. Add another line for people who report to two.",
+        "The date. Put it in the title so everyone knows which version is current."
+      ]
+    },
+    "variant": {
+      "name": "A club or a class",
+      "why": "The same few lines work for a school club, a class or volunteers.",
+      "text": [
+        "Club officers:",
+        "President -> Vice president",
+        "Vice president -> Events",
+        "Vice president -> Outreach",
+        "Vice president -> Logistics",
+        "Events -> Planning",
+        "Events -> Venue",
+        "Outreach -> Posters",
+        "Outreach -> Social media",
+        "Logistics -> Money",
+        "Logistics -> Equipment"
+      ]
+    }
+  }
+}

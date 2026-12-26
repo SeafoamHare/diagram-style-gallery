@@ -1,0 +1,75 @@
+{
+  "style": "risograph",
+  "group": "work",
+  "zh": {
+    "name": "活動籌備",
+    "use": "哪些事可以同時進行，一眼看出來。",
+    "text": [
+      "活動籌備流程：",
+      "確定主題與日期 -> 場地預約",
+      "確定主題與日期 -> 邀請講師",
+      "確定主題與日期 -> 設計文宣",
+      "場地預約 -> 開放報名",
+      "邀請講師 -> 開放報名",
+      "設計文宣 -> 開放報名",
+      "開放報名 -> 活動當天 -> 檢討與結案"
+    ],
+    "page": {
+      "title": "活動籌備流程圖範本：哪些事可以同時進行",
+      "heading": "活動籌備流程圖",
+      "lead": "場地、講師和文宣可以同時進行，三件都好了才開放報名。畫出來，就不會有人以為要等別人先做完。",
+      "decide": ["真的能同時做嗎？文宣要放講師照片的話，就要排在邀請講師之後。", "每一條路由誰負責。", "最晚的日期。可以寫進步驟名稱，例如「6 週前預約場地」。", "報名人數不夠時怎麼辦，下面有現成的版本。"]
+    },
+    "variant": {
+      "name": "報名截止後：人數夠不夠",
+      "why": "先說好幾人開辦、什麼時候決定，臨時取消才不會手忙腳亂。",
+      "text": [
+        "活動開辦判斷：",
+        "報名截止 -> 人數達標？",
+        "人數達標？ -> 寄行前通知：有",
+        "人數達標？ -> 還有兩週以上？：沒有",
+        "還有兩週以上？ -> 延長報名並加強宣傳：有",
+        "還有兩週以上？ -> 取消並退費：沒有",
+        "延長報名並加強宣傳 -> 報名截止"
+      ]
+    }
+  },
+  "en": {
+    "name": "Event planning",
+    "use": "Shows what can happen at the same time.",
+    "text": [
+      "Event planning:",
+      "Set the topic and date -> Book the venue",
+      "Set the topic and date -> Invite speakers",
+      "Set the topic and date -> Design the poster",
+      "Book the venue -> Open registration",
+      "Invite speakers -> Open registration",
+      "Design the poster -> Open registration",
+      "Open registration -> Event day -> Review and wrap up"
+    ],
+    "page": {
+      "title": "Event planning flowchart template: what can happen at the same time",
+      "heading": "Event planning flowchart",
+      "lead": "The venue, the speakers and the poster can move at the same time, and registration opens when all three are ready. Once it is drawn, nobody waits for a step they do not need.",
+      "decide": [
+        "Whether the steps are really independent. A poster with photos of the speakers has to come after inviting them.",
+        "Who owns each path.",
+        "The latest date. It can go in the name of a step, such as “Book the venue, 6 weeks before”.",
+        "What happens if too few people sign up. The version below covers it."
+      ]
+    },
+    "variant": {
+      "name": "After sign-up closes: enough people or not",
+      "why": "Agree on the number and the date early, and calling it off stays calm.",
+      "text": [
+        "Go or no-go:",
+        "Sign-up closes -> Enough people?",
+        "Enough people? -> Send the joining details: yes",
+        "Enough people? -> More than two weeks left?: no",
+        "More than two weeks left? -> Extend and promote again: yes",
+        "More than two weeks left? -> Cancel and refund: no",
+        "Extend and promote again -> Sign-up closes"
+      ]
+    }
+  }
+}

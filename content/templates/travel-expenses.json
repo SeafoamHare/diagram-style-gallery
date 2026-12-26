@@ -1,0 +1,82 @@
+{
+  "style": "porcelain",
+  "group": "work",
+  "zh": {
+    "name": "出差報帳",
+    "use": "單據缺了怎麼辦、幾天內要報。",
+    "text": [
+      "出差報帳流程：",
+      "提出差單 -> 主管核准？",
+      "主管核准？ -> 出差並留單據：准",
+      "主管核准？ -> 修改行程：不准",
+      "修改行程 -> 提出差單",
+      "出差並留單據 -> 回來 7 天內填報帳單 -> 單據齊全？",
+      "單據齊全？ -> 會計審核：齊全",
+      "單據齊全？ -> 補單據或說明：缺件",
+      "補單據或說明 -> 會計審核",
+      "會計審核 -> 撥款入帳"
+    ],
+    "page": {
+      "title": "出差報帳流程圖範本：單據缺了怎麼辦、幾天內要報",
+      "heading": "出差報帳流程圖",
+      "lead": "從出差單到撥款入帳，把期限、單據和缺件時的做法寫清楚，會計不用一件一件退。",
+      "decide": [
+        "報帳期限。範例是回來後 7 天內，換成你們公司的規定。",
+        "哪些費用一定要單據，哪些可以用說明代替。",
+        "住宿和交通的上限。可以寫進步驟的說明，例如「出差並留單據：住宿每晚上限」。",
+        "撥款日。寫出每月幾號，大家就不會一直問。"
+      ]
+    },
+    "variant": {
+      "name": "先借款再出差：預支的版本",
+      "why": "需要先拿錢的出差，回來後多退少補。",
+      "text": [
+        "出差預支流程：",
+        "提出差單並申請預支 -> 主管核准 -> 會計撥預支款 -> 出差並留單據 -> 結算實際花費 -> 花費比預支多？",
+        "花費比預支多？ -> 補差額給員工：多",
+        "花費比預支多？ -> 退回剩餘款項：少",
+        "補差額給員工 -> 結案",
+        "退回剩餘款項 -> 結案"
+      ]
+    }
+  },
+  "en": {
+    "name": "Travel expenses",
+    "use": "Covers the deadline and what to do about a lost receipt.",
+    "text": [
+      "Travel expenses:",
+      "Request the trip -> Approved?",
+      "Approved? -> Travel and keep receipts: yes",
+      "Approved? -> Change the plan: no",
+      "Change the plan -> Request the trip",
+      "Travel and keep receipts -> File expenses within 7 days -> All receipts there?",
+      "All receipts there? -> Finance checks: yes",
+      "All receipts there? -> Add the missing proof: no",
+      "Add the missing proof -> Finance checks",
+      "Finance checks -> Money paid back"
+    ],
+    "page": {
+      "title": "Travel expense flowchart template: deadlines and missing receipts",
+      "heading": "Travel expense flowchart",
+      "lead": "From the request to the refund, with the deadline and what to do when a receipt is gone. Finance sends fewer claims back.",
+      "decide": [
+        "The deadline. The example says 7 days after the trip.",
+        "Which costs need a receipt, and which can be explained in a note.",
+        "Limits for hotels and transport. They fit in the second line of a step.",
+        "The day money is paid out. Write it down and people stop asking."
+      ]
+    },
+    "variant": {
+      "name": "With an advance: settle up afterwards",
+      "why": "When someone needs money before the trip, the difference is settled on return.",
+      "text": [
+        "Travel advance:",
+        "Request the trip and an advance -> Manager approves -> Finance pays the advance -> Travel and keep receipts -> Add up the real cost -> Cost more than the advance?",
+        "Cost more than the advance? -> Pay the difference: yes",
+        "Cost more than the advance? -> Return what is left: no",
+        "Pay the difference -> Close the claim",
+        "Return what is left -> Close the claim"
+      ]
+    }
+  }
+}

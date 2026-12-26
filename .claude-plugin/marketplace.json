@@ -1,0 +1,17 @@
+{
+  "name": "diagram-style-gallery",
+  "owner": { "name": "SeafoamHare" },
+  "metadata": {
+    "description": "Flowcharts, architecture, sequence and state diagrams drawn in the styles of the Diagram Style Gallery",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "styled-diagrams",
+      "description": "Draws a flowchart, architecture, sequence or state diagram as SVG in a visual style, from Mermaid or plain steps",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/styled-diagrams"]
+    }
+  ]
+}

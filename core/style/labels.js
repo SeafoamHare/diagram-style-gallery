@@ -1,0 +1,63 @@
+export const LABELS = {
+  wallTexture: { none: "素面純紙", pcone: "P-cone 模板清水模（192×120 分割縫＋六孔拉桿孔）", cedar: "水平杉板紋板模清水模", grid: "40px 工程製圖格線", dots: "20px 點陣工作紙", washi: "纖維紋理和紙", crt: "CRT 示波器刻度格線與掃描線" },
+  lightMode: { none: "無額外光束", skylight: "單道斜射晨光柱（光之教堂風）", "dual-beam": "雙束 35° 斜射天光", "gallery-cone": "藝廊斜射頂光" },
+  shadowMode: { none: "扁平無陰影", soft: "柔和離牆微浮雕陰影（如掛畫懸浮）", hard: "4×5px 硬邊日照建築陰影", riso: "4px Risograph 錯版色塊位移" },
+  glassType: { none: "極簡細線隔間（無玻璃）", fluted: "垂直條紋長虹壓花玻璃", bronze: "暖煙燻茶色玻璃", frosted: "柔霧噴砂玉砂玻璃", clear: "高透低鐵超白清玻璃", smoked: "暗色煙燻玻璃" },
+  glassHardware: { none: "無五金", rail: "上下細鋁框軌道", pins: "四角點支式不鏽鋼五金角釘" },
+  nodeStyle: { flat: "簡約扁平細框", gallery: "美術館掛畫（主焦點附 4px 雙線畫框內襯與微浮雕）", shelf: "極簡家具（底部 2.4px 實木／石材層板收邊）", stripe: "包浩斯左側 4.5px 原色模組條", "wood-core": "淡檜木直紋核心塊＋左側實木條", "solid-hero": "實心飽和色塊主焦點反白字", "color-block": "依角色上色的實心色塊與粗外框", sketchy: "手繪白板位移抖動筆觸" },
+  titleFont: { sans: "現代無襯線（Geist / Noto Sans TC）", serif: "編輯部襯線（Instrument Serif / Noto Serif TC）", mono: "工程等寬（Geist Mono）" },
+  headerBar: {
+    none: "無飾條", rule: "細墨線（標題上方 2px）", fluted: "長虹玻璃條", bronze: "木色與茶玻璃雙段條", triad: "木、玻璃、灰泥三段條", "light-slit": "細墨線中間一道光縫", wood: "木格柵條", clear: "清玻璃線",
+    primaries: "紅黃藍白四段條（2px 墨框）", poster: "海報帶（標題反白在墨色帶上，左側紅方塊、底部 5px 紅線）", seal: "落款印（標題右側方框朱印，刻標題第一個字）", shapes: "圓方三角（標題右側三原形，下方 2px 線）",
+    dots: "三顆按鈕點（標題右側，下方細線）", tags: "路線標（標題上方粗線，右側三個小色標）", window: "視窗列（頂端 34px 標題列與三顆圓點）",
+  },
+  frame: {
+    none: "無外框", line: "細框", heavy: "粗墨框（2px）", double: "雙線框（2px 加內側 0.8px）", corners: "切角框（2px 墨框，右上紅色三角、左下墨色三角）",
+    coordinates: "工程圖框（A–D、1–3 座標與底部標題欄）", bezel: "螢幕框（深色邊與圓角亮線）", window: "視窗邊",
+  },
+};
+
+const LABELS_EN = {
+  wallTexture: { none: "Plain paper", pcone: "Tie-hole concrete (192×120 formwork joints, six tie holes per panel)", cedar: "Horizontal board-formed concrete", grid: "40px engineering grid", dots: "20px dot grid", washi: "Washi paper with fibre texture", crt: "CRT graticule with scan lines" },
+  lightMode: { none: "No light beam", skylight: "One slanted shaft of morning light", "dual-beam": "Two 35° beams of daylight", "gallery-cone": "Slanted gallery top light" },
+  shadowMode: { none: "Flat, no shadow", soft: "Soft wall-lift shadow, like a hung picture", hard: "Hard 4×5px sunlight shadow", riso: "4px risograph misregistration" },
+  glassType: { none: "Hairline zones, no glass", fluted: "Vertically fluted glass", bronze: "Warm smoked tea glass", frosted: "Soft acid-etched glass", clear: "Low-iron clear glass", smoked: "Dark smoked glass" },
+  glassHardware: { none: "none", rail: "thin aluminium rails top and bottom", pins: "round stainless fixings at the four corners" },
+  nodeStyle: { flat: "Flat with a thin outline", gallery: "Gallery frame (4px inset double-line mat on the focal node, soft relief shadow)", shelf: "Minimal furniture (2.4px solid wood or stone bottom edge)", stripe: "Bauhaus module bar, 4.5px on the left edge", "wood-core": "Straight-grain hinoki core with a solid-wood left bar", "solid-hero": "Solid saturated focal block with reversed text", "color-block": "Solid colour blocks by role with heavy outlines", sketchy: "Hand-drawn whiteboard wobble" },
+  titleFont: { sans: "Modern sans (Geist / Noto Sans TC)", serif: "Editorial serif (Instrument Serif / Noto Serif TC)", mono: "Engineering mono (Geist Mono)" },
+  headerBar: {
+    none: "No bar", rule: "Thin rule (2px above the title)", fluted: "Fluted glass bar", bronze: "Wood and tea glass bar", triad: "Wood, glass and plaster bar", "light-slit": "Rule with a slit of light", wood: "Wood louvre bar", clear: "Clear glass line",
+    primaries: "Red, yellow, blue and white blocks (2px ink outline)", poster: "Poster band (title reversed on an ink band, red square at the left, 5px red line below)", seal: "Seal (red outlined stamp right of the title, holding its first letter)", shapes: "Circle, square, triangle (right of the title, 2px line below)",
+    dots: "Three button dots (right of the title, hairline below)", tags: "Route tags (thick rule above the title, three small colour tags at the right)", window: "Window bar (34px title bar with three dots)",
+  },
+  frame: {
+    none: "No frame", line: "Thin frame", heavy: "Heavy frame (2px ink)", double: "Double frame (2px plus 0.8px inside)", corners: "Cut corners (2px ink frame, red triangle top right, ink triangle bottom left)",
+    coordinates: "Drawing sheet (A–D and 1–3 marks, title block at the bottom)", bezel: "Screen bezel (dark edge, rounded glowing line)", window: "Window edge",
+  },
+};
+
+/**
+ * @param {string} group
+ * @param {string} id
+ * @param {import("../types.d.ts").Lang} lang
+ * @returns {string}
+ */
+export function label(group, id, lang) {
+  return (lang === "en" ? LABELS_EN : LABELS)[group][id];
+}
+
+export function shortLabel(group, id, lang) {
+  return label(group, id, lang).split(/（| \(/)[0];
+}
+
+const EYEBROW = {
+  wallTexture: { none: "PLAIN PAPER", pcone: "CONCRETE", cedar: "CEDAR CONCRETE", grid: "ENGINEERING GRID", dots: "DOT GRID", washi: "WASHI", crt: "CRT" },
+  glassType: { none: "", fluted: "FLUTED GLASS", bronze: "TEA GLASS", frosted: "FROSTED GLASS", clear: "CLEAR GLASS", smoked: "SMOKED GLASS" },
+  nodeStyle: { flat: "HAIRLINE FRAME", gallery: "GALLERY FRAME", shelf: "WOOD SHELF", stripe: "MODULE BAR", "wood-core": "HINOKI CORE", "solid-hero": "SOLID FOCUS", "color-block": "COLOUR BLOCKS", sketchy: "SKETCH" },
+};
+
+export function materialEyebrow(r) {
+  return ["wallTexture", "glassType", "nodeStyle"].map((k) => EYEBROW[k][r[k]]).filter(Boolean).join(" · ");
+}
+
+export const optionsOf = (group) => Object.keys(LABELS[group]);

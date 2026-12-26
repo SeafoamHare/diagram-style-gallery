@@ -1,0 +1,54 @@
+{
+  "name": { "zh": "克萊因藍", "en": "Klein Blue" },
+  "category": "color",
+  "mode": "dark",
+  "featured": false,
+  "added": "2026-12-25",
+  "tags": ["彩色", "深色", "極簡"],
+  "inspiration": { "zh": "Yves Klein 的單色藍畫", "en": "Yves Klein's blue monochromes" },
+  "summary": {
+    "zh": "整張純粹的群青藍，白線白字，只有重點是一塊金黃。投影出來非常搶眼。",
+    "en": "One sheet of pure ultramarine with white lines and words, and gold only where it matters. Very striking on a projector."
+  },
+  "bestFor": { "zh": "開場頁、展覽文宣、品牌提案", "en": "Opening slides, exhibition notices, brand pitches" },
+  "spec": {
+    "zh": "滿版群青藍 #0a2fa8，方塊同色只留白線 1.6px，主角方塊金黃 #f2c230，文字純白 #ffffff，標題用襯線體。",
+    "en": "Full ultramarine #0a2fa8; boxes in the same blue with 1.6px white outlines, the key box in gold #f2c230, white text #ffffff and a serif title."
+  },
+  "swatches": [
+    { "hex": "#0a2fa8", "zh": "群青藍", "en": "Ultramarine" },
+    { "hex": "#f2c230", "zh": "金黃", "en": "Gold" },
+    { "hex": "#ffffff", "zh": "純白", "en": "White" },
+    { "hex": "#dfe6ff", "zh": "霧白", "en": "Mist white" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#0a2fa8",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#111111",
+    "glassHardware": "none",
+    "nodeStyle": "solid-hero",
+    "nodeSurface": "#0a2fa8",
+    "nodeSecondary": "#0a2fa8",
+    "nodeHeroFill": "#f2c230",
+    "nodeRadius": 0,
+    "trimColor": "#ffffff",
+    "inkColor": "#ffffff",
+    "mutedColor": "#dfe6ff",
+    "accentColor": "#f2c230",
+    "linkColor": "#ffffff",
+    "strokeWeight": 1.6,
+    "titleFont": "serif",
+    "eyebrowTag": "INTERNATIONAL BLUE",
+    "headerBar": "none",
+    "frame": "none"
+  }
+}

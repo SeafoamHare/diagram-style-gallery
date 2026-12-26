@@ -1,0 +1,60 @@
+{
+  "name": { "zh": "抹茶綠 × 米白紙", "en": "Matcha Green & Warm Cream Paper" },
+  "category": "custom",
+  "mode": "light",
+  "featured": false,
+  "tags": ["客製", "自然", "極簡"],
+  "inspiration": { "zh": "京都抹茶茶室 × 溫暖手工棉紙", "en": "Kyoto tea rooms × warm handmade paper" },
+  "summary": {
+    "zh": "柔和米白紙底配深抹茶綠與青松綠連線，閱讀久了最不疲勞的溫潤自然風格。",
+    "en": "Soft cream paper with deep matcha and pine-green connectors: a warm, natural style that stays easy to read."
+  },
+  "bestFor": { "zh": "知識庫、個人筆記、輕鬆閱讀型技術文章", "en": "Knowledge bases, personal notes, relaxed technical reads" },
+  "spec": {
+    "zh": "米白紙底 #f6f4ec、墨松綠主字 #232d25、抹茶綠 #2f6b3e 焦點與青松綠 #2a614f 連線。",
+    "en": "Cream paper #f6f4ec, dark pine text #232d25, matcha green #2f6b3e focus and pine-teal #2a614f connectors."
+  },
+  "swatches": [
+    { "hex": "#f6f4ec", "zh": "米白紙", "en": "Cream paper" },
+    { "hex": "#ffffff", "zh": "純白", "en": "Pure white" },
+    { "hex": "#232d25", "zh": "墨松綠", "en": "Dark pine" },
+    { "hex": "#2f6b3e", "zh": "抹茶綠", "en": "Matcha green" },
+    { "hex": "#2a614f", "zh": "青松綠", "en": "Pine teal" }
+  ],
+  "cssVars": {
+    "--color-paper": "#f6f4ec",
+    "--color-ink": "#232d25",
+    "--color-muted": "#445347",
+    "--color-accent": "#2f6b3e"
+  },
+  "recipe": {
+    "wallTexture": "washi",
+    "wallColor": "#f7f5ee",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#fffdf5",
+    "lightOpacity": 0.2,
+    "shadowMode": "soft",
+    "shadowStrength": 0.08,
+    "glassType": "frosted",
+    "glassColor": "#fbfaf5",
+    "glassOpacity": 0.55,
+    "glassBorderColor": "#56705d",
+    "glassHardware": "none",
+    "nodeStyle": "shelf",
+    "nodeSurface": "#fdfcf8",
+    "nodeSecondary": "#f2efe4",
+    "nodeHeroFill": "#ebf2ec",
+    "nodeRadius": 4,
+    "trimColor": "#88a48e",
+    "inkColor": "#1f2e24",
+    "mutedColor": "#46594c",
+    "accentColor": "#2f6b47",
+    "linkColor": "#7a5230",
+    "strokeWeight": 1.1,
+    "titleFont": "serif",
+    "eyebrowTag": "MATCHA GREEN & CREAM PAPER",
+    "headerBar": "rule",
+    "frame": "none"
+  }
+}

@@ -1,0 +1,40 @@
+name: 回報問題 Report a bug
+description: 網站、指令、GitHub Action 或 AI skill 出了問題。Something is wrong with the site, the command, the GitHub Action or the AI skill.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        這裡的內容所有人都看得到，請先拿掉公司機密和個人資料。分享連結裡也包含圖的文字。
+        Everyone can read what you write here, so take out anything confidential first. A share link contains the text of your diagram, too.
+  - type: dropdown
+    id: where
+    attributes:
+      label: 哪裡出了問題 Where
+      options:
+        - 網站 The site
+        - 指令 The command
+        - GitHub Action
+        - AI skill
+        - 其他或不確定 Something else, or not sure
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 發生了什麼 What happened
+      description: 你做了什麼、看到什麼、原本以為會怎樣。可以直接貼上截圖。What you did, what you saw and what you expected. You can paste screenshots.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 圖的文字 The text of the diagram
+      description: 和某張圖有關的話，貼上會出錯的步驟或 Mermaid，越短越好。If it is about a diagram, paste the steps or the Mermaid that goes wrong, as short as you can make it.
+      render: text
+  - type: textarea
+    id: used
+    attributes:
+      label: 使用的設定 What you used
+      description: 網站請寫網址、風格、裝置和瀏覽器；指令或 Action 請貼上完整指令或 workflow、Node 版本和錯誤訊息。For the site, the address, the style, your device and browser. For the command or the Action, the whole command or workflow, the Node version and the error.

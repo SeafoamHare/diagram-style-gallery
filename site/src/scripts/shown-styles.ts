@@ -1,0 +1,74 @@
+import { isDarkHex } from "../../../core/draw/colour.js";
+import { GITHUB_HANDLE } from "../../../core/link.js";
+import { shortLabel } from "../../../core/style/labels.js";
+import type { Recipe } from "../../../core/types";
+import { inBoth, say } from "../interface";
+import { type Both, type Diagram, type Style, type Swatch, DIAGRAMS, interleave, styles, submittedStyles, uses, wordsToFind } from "../styles";
+
+export interface ShownStyle {
+  id: string;
+  origin: "built-in" | "submitted" | "own";
+  name: Both;
+  category: string;
+  mode: "light" | "dark";
+  inspiration: Both;
+  summary: Both;
+  bestFor: Both;
+  tags: string[];
+  uses: string[];
+  words: string;
+  swatches: Swatch[];
+  diagrams: Diagram[];
+  recipe?: Recipe;
+  builtIn?: Style;
+  author?: string;
+  savedAt?: string;
+}
+export interface MadeStyle { id: string; name: string; recipe: Recipe }
+
+const same = (text: string): Both => ({ zh: text, en: text });
+
+const builtInStyles: ShownStyle[] = styles.map((style) => ({
+  ...style, origin: "built-in", builtIn: style, words: wordsToFind(style), uses: uses.filter((use) => use.styles.includes(style.id)).map((use) => use.id),
+}));
+
+export function madeStyle({ id, name, recipe }: MadeStyle, origin: "submitted" | "own"): ShownStyle {
+  const materials = inBoth((lang) => [
+    `${say(lang, "牆：")}${shortLabel("wallTexture", recipe.wallTexture, lang)}`,
+    `${say(lang, "玻：")}${recipe.glassType === "none" ? say(lang, "無") : shortLabel("glassType", recipe.glassType, lang)}`,
+    `${say(lang, "框：")}${shortLabel("nodeStyle", recipe.nodeStyle, lang)}`,
+  ].join(" · "));
+  const swatch = (label: string, hex: string) => ({ hex, ...inBoth((lang) => say(lang, label)) });
+  return {
+    id, origin, recipe, name: same(name),
+    category: origin === "own" ? "custom-user" : "community",
+    mode: isDarkHex(recipe.wallColor) ? "dark" : "light",
+    inspiration: inBoth((lang) => say(lang, "使用者於材質工坊自訂組裝")),
+    summary: materials,
+    bestFor: inBoth((lang) => say(lang, "自訂專案架構、流程與時序圖表")),
+    tags: [
+      "自訂",
+      /^(?:pcone|cedar)$/.test(recipe.wallTexture) ? "清水模" : "客製",
+      ...(recipe.glassType !== "none" ? ["玻璃"] : []),
+      ...(recipe.lightMode !== "none" ? ["光影"] : []),
+      ...(/^(?:wood-core|shelf)$/.test(recipe.nodeStyle) ? ["木作"] : []),
+      ...(recipe.nodeStyle === "gallery" ? ["家具掛飾"] : []),
+    ],
+    uses: [], words: "",
+    swatches: [
+      swatch("底牆", recipe.wallColor), swatch("玻璃", recipe.glassColor), swatch("節點", recipe.nodeSurface),
+      swatch("焦點", recipe.accentColor), swatch("遠端", recipe.linkColor),
+    ],
+    diagrams: DIAGRAMS,
+  };
+}
+
+const submitted = submittedStyles.map((style): ShownStyle => ({
+  ...madeStyle(style, "submitted"),
+  inspiration: same(style.inspiration),
+  author: style.author && GITHUB_HANDLE.test(style.author) ? style.author : undefined,
+}));
+
+export const publicStyles = [...builtInStyles, ...submitted];
+export const isDrawn = (style: ShownStyle, diagram: Diagram) => style.origin !== "built-in" || diagram === "everyday";
+export const inShownOrder = (all: ShownStyle[]) => [...interleave(all.filter((s) => s.recipe)), ...all.filter((s) => !s.recipe)];

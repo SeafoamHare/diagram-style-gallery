@@ -1,0 +1,57 @@
+{
+  "name": { "zh": "清水模 × 清玻璃幕牆", "en": "Concrete · Low-Iron Frosted Curtain" },
+  "category": "concrete",
+  "mode": "light",
+  "featured": false,
+  "tags": ["清水模", "玻璃", "極簡"],
+  "inspiration": {
+    "zh": "21_21 Design Sight 銀灰混凝土與低鐵玻璃幕牆",
+    "en": "21_21 Design Sight: silver concrete and low-iron curtain wall"
+  },
+  "summary": {
+    "zh": "冷銀灰的牆配冰青色重點，清透冷靜。步驟有分組時，分組底下是帶斜反光的冰青玻璃。",
+    "en": "A cool silver wall with icy teal for the key box. Clear and calm. Groups of steps sit on icy glass with slanted reflections."
+  },
+  "bestFor": { "zh": "雲端架構、安全邊界隔離與現代 SaaS 系統圖", "en": "Cloud architecture, security boundaries, modern SaaS diagrams" },
+  "spec": {
+    "zh": "冷銀灰清水模 #d6dbdc 配低鐵微青磨砂玻璃分區、45° 反光條紋與 1px 白色高光頂邊；核心路徑採玻璃青 #175961。",
+    "en": "Cool silver concrete #d6dbdc with faintly teal low-iron frosted zones, 45° reflection stripes and a 1px white highlight along the top edge; core paths use glass teal #175961."
+  },
+  "swatches": [
+    { "hex": "#d6dbdc", "zh": "銀灰模", "en": "Silver concrete" },
+    { "hex": "#f2f8f8", "zh": "冰玻璃", "en": "Ice glass" },
+    { "hex": "#175961", "zh": "玻璃青", "en": "Glass teal" },
+    { "hex": "#21486b", "zh": "冷鋼藍", "en": "Cold steel blue" },
+    { "hex": "#172226", "zh": "墨青", "en": "Ink teal" }
+  ],
+  "recipe": {
+    "wallTexture": "pcone",
+    "wallColor": "#d6dbdc",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#fff9e8",
+    "lightOpacity": 0.22,
+    "shadowMode": "soft",
+    "shadowStrength": 0.12,
+    "glassType": "clear",
+    "glassColor": "#dff0ef",
+    "glassOpacity": 0.5,
+    "glassBorderColor": "#175961",
+    "glassHardware": "pins",
+    "nodeStyle": "gallery",
+    "nodeSurface": "#ffffff",
+    "nodeSecondary": "#ebedee",
+    "nodeHeroFill": "#c5cfd1",
+    "nodeRadius": 0,
+    "trimColor": "#8d9698",
+    "inkColor": "#172226",
+    "mutedColor": "#3a4b52",
+    "accentColor": "#175961",
+    "linkColor": "#172226",
+    "strokeWeight": 1.1,
+    "titleFont": "sans",
+    "eyebrowTag": "CONCRETE · LOW-IRON FROSTED CURTAIN",
+    "headerBar": "clear",
+    "frame": "none"
+  }
+}

@@ -1,0 +1,67 @@
+import { blendHex, clamp, hexToRgbStr, isDarkHex } from "./colour.js";
+
+export function renderWall(r, p) {
+  return `<rect width="100%" height="100%" fill="${r.wallColor}" data-layer="wall" style="cursor:pointer"/>
+        ${r.wallTexture !== "none" ? `<rect width="100%" height="100%" fill="url(#${p}-wall-tex)" data-layer="wall" style="cursor:pointer"/>` : ""}`;
+}
+
+export function renderGlassPane(r, p, x, y, w, h) {
+  const rx = r.nodeRadius > 0 ? Math.min(r.nodeRadius, 4) : 0;
+  const darkWall = isDarkHex(r.wallColor);
+  const hit = `data-layer="glass" style="cursor:pointer"`;
+  if (r.glassType === "none") {
+    const fill = darkWall ? "rgba(255,255,255,0.03)" : "rgba(26,28,32,0.025)";
+    const heavy = r.nodeStyle === "color-block";
+    const stroke = heavy ? r.inkColor : darkWall ? "rgba(255,255,255,0.14)" : "rgba(26,28,32,0.14)";
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${heavy ? r.strokeWeight : 0.9}" ${hit}/>`;
+  }
+  const borderRgb = hexToRgbStr(r.glassBorderColor);
+  const stroke = `rgba(${borderRgb},0.42)`;
+  const topHi = darkWall ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.85)";
+  const hasSheen = r.glassType !== "fluted";
+  const parts = [];
+  if (hasSheen) {
+    parts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="url(#${p}-glass-fill)" ${hit}/>`);
+    parts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="url(#${p}-glass-sheen)" stroke="${stroke}" stroke-width="1" ${hit}/>`);
+  } else {
+    parts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="url(#${p}-glass-fill)" stroke="${stroke}" stroke-width="1" ${hit}/>`);
+  }
+  parts.push(`<line x1="${x + 1}" y1="${y + 1}" x2="${x + w - 1}" y2="${y + 1}" stroke="${topHi}" stroke-width="1.1"/>`);
+  parts.push(`<line x1="${x + 1}" y1="${y + 1}" x2="${x + 1}" y2="${y + h - 1}" stroke="${topHi}" stroke-width="0.7"/>`);
+
+  if (r.glassHardware === "rail") {
+    parts.push(`<line x1="${x}" y1="${y}" x2="${x + w}" y2="${y}" stroke="${r.glassBorderColor}" stroke-width="2"/>`);
+    parts.push(`<line x1="${x}" y1="${y + h}" x2="${x + w}" y2="${y + h}" stroke="${r.glassBorderColor}" stroke-width="2"/>`);
+  } else if (r.glassHardware === "pins") {
+    const pyTop = h <= 20 ? y + h / 2 : y + 7;
+    const pyBot = h <= 20 ? null : y + h - 7;
+    const pts = pyBot ? [[x + 7, pyTop], [x + w - 7, pyTop], [x + 7, pyBot], [x + w - 7, pyBot]] : [[x + 7, pyTop], [x + w - 7, pyTop]];
+    for (const [cx, cy] of pts) {
+      parts.push(`<circle cx="${cx}" cy="${cy}" r="2.2" fill="#edf4f4" stroke="${r.glassBorderColor}" stroke-width="0.9"/>`);
+    }
+  }
+  return parts.join("\n        ");
+}
+
+export function renderLightOverlay(r, p) {
+  if (r.lightMode === "none") return "";
+  if (r.lightMode === "skylight") {
+    return `<polygon points="0,0 440,0 160,600 0,600" fill="url(#${p}-beam-1)" style="pointer-events:none"/>`;
+  }
+  if (r.lightMode === "dual-beam") {
+    return (
+      `<polygon points="0,0 380,0 120,600 0,600" fill="url(#${p}-beam-1)" style="pointer-events:none"/>\n` +
+      `        <polygon points="440,0 600,0 340,600 180,600" fill="url(#${p}-beam-2)" style="pointer-events:none"/>`
+    );
+  }
+  if (r.lightMode === "gallery-cone") {
+    return `<polygon points="100,0 540,0 300,600 0,600" fill="url(#${p}-beam-1)" style="pointer-events:none"/>`;
+  }
+  return "";
+}
+
+export function getGlassMaskColor(r) {
+  if (r.glassType === "none") return r.wallColor;
+  const factor = r.glassType === "clear" ? 0.38 : r.glassType === "bronze" || r.glassType === "smoked" ? 0.62 : 0.80;
+  return blendHex(r.wallColor, r.glassColor, clamp(r.glassOpacity * factor, 0.1, 0.9));
+}

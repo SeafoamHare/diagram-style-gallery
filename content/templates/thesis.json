@@ -1,0 +1,74 @@
+{
+  "style": "mono-print",
+  "group": "school",
+  "zh": {
+    "name": "論文研究",
+    "use": "論文第三章的研究流程圖，黑白列印也清楚。",
+    "text": [
+      "論文研究流程：",
+      "確定研究主題 -> 文獻探討 -> 提出研究假設 -> 設計問卷 -> 預試信效度達標？",
+      "預試信效度達標？ -> 設計問卷：否",
+      "預試信效度達標？ -> 正式施測：是",
+      "正式施測 -> 資料分析 -> 結論與建議"
+    ],
+    "page": {
+      "title": "論文研究流程圖範例：從研究主題到結論，可直接改",
+      "heading": "論文研究流程圖",
+      "lead": "放在論文第三章或計畫書裡的研究流程圖，預試沒過就回去改問卷。改幾個字就是你的，黑白列印也清楚。",
+      "decide": [
+        "步驟名稱和章節標題要一致，口委會對照著看。",
+        "量化寫出假設和檢定方法，質性改用下面的版本。",
+        "預試的標準寫成數字，例如 Cronbach's α 要多少以上。",
+        "圖的比例。按「版面」選 A4 直式，太長會自動折成兩欄。"
+      ]
+    },
+    "variant": {
+      "name": "實驗設計：有實驗組和對照組",
+      "why": "做實驗或教學介入時，兩組分開做，最後再放在一起比較。",
+      "text": [
+        "實驗研究流程：",
+        "招募參與者 -> 簽署同意書 -> 前測 -> 隨機分組",
+        "隨機分組 -> 實驗組：新教學法",
+        "隨機分組 -> 對照組：原本教學",
+        "實驗組 -> 後測",
+        "對照組 -> 後測",
+        "後測 -> 比較兩組差異 -> 結論與建議"
+      ]
+    }
+  },
+  "en": {
+    "name": "Thesis research",
+    "use": "The research design figure of a thesis. Clear in black and white.",
+    "text": [
+      "Thesis research:",
+      "Choose the topic -> Review the literature -> State the hypotheses -> Design the survey -> Pilot reliable and valid?",
+      "Pilot reliable and valid? -> Design the survey: no",
+      "Pilot reliable and valid? -> Run the survey: yes",
+      "Run the survey -> Analyse the data -> Conclusions"
+    ],
+    "page": {
+      "title": "Thesis research flowchart: from topic to conclusions, ready to edit",
+      "heading": "Thesis research flowchart",
+      "lead": "A research design figure for a thesis or a proposal. If the pilot fails, it goes back to the survey. It stays clear in black and white.",
+      "decide": [
+        "Step names that match your chapter titles. Examiners compare them.",
+        "The hypotheses and the tests by name. For interviews, use the survey template's second version.",
+        "A number for the pilot, such as the lowest Cronbach's α you accept.",
+        "The shape of the page. Choose A4 portrait under “Page”, and a long chart folds into two columns."
+      ]
+    },
+    "variant": {
+      "name": "An experiment with two groups",
+      "why": "In an experiment or a teaching study, the two groups split and meet again for the comparison.",
+      "text": [
+        "Experimental design:",
+        "Recruit participants -> Get consent -> Pre-test -> Assign at random",
+        "Assign at random -> Treatment group: new method",
+        "Assign at random -> Control group: usual method",
+        "Treatment group -> Post-test",
+        "Control group -> Post-test",
+        "Post-test -> Compare the groups -> Conclusions"
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": { "zh": "Braun 德國功能主義", "en": "Braun · Dieter Rams Functionalism" },
+  "category": "industrial",
+  "mode": "light",
+  "featured": false,
+  "tags": ["工業", "極簡"],
+  "inspiration": { "zh": "Dieter Rams 1960s 德國百靈經典工業設計", "en": "Dieter Rams' 1960s Braun products" },
+  "summary": {
+    "zh": "霧面鋁灰底、圓角方塊，右上角是百靈經典的橘紅、綠、黑三顆圓鈕。",
+    "en": "A matte aluminium ground, rounded boxes, and Braun's orange-red, green and black buttons in the top-right corner."
+  },
+  "bestFor": {
+    "zh": "極度重視功能清晰與精密感之軟體架構圖",
+    "en": "Software architecture where functional clarity and precision matter most"
+  },
+  "spec": {
+    "zh": "陽極鋁灰 #e8e7e2 底色搭配頂部精密刻度線與紅／綠／黑三圓鈕徽標；按鈕橘 #b83614 與儀表綠 #205c40 區分焦點與遠端連線。",
+    "en": "Anodised aluminium grey #e8e7e2 with precise tick marks along the top and a red, green and black three-button mark; button orange #b83614 marks the focus and instrument green #205c40 marks remote links."
+  },
+  "swatches": [
+    { "hex": "#e8e7e2", "zh": "鋁殼灰", "en": "Aluminium" },
+    { "hex": "#f6f6f3", "zh": "霧白面", "en": "Matte white" },
+    { "hex": "#1f2022", "zh": "百靈黑", "en": "Braun black" },
+    { "hex": "#b83614", "zh": "按鈕橘", "en": "Button orange" },
+    { "hex": "#205c40", "zh": "儀表綠", "en": "Instrument green" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#e8e7e2",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#fff9e8",
+    "lightOpacity": 0.22,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#e4eceb",
+    "glassOpacity": 0.45,
+    "glassBorderColor": "#45474a",
+    "glassHardware": "none",
+    "nodeStyle": "flat",
+    "nodeSurface": "#f6f6f3",
+    "nodeSecondary": "#dddcd6",
+    "nodeHeroFill": "#e4d7cf",
+    "nodeRadius": 8,
+    "trimColor": "#45474a",
+    "inkColor": "#1f2022",
+    "mutedColor": "#45474a",
+    "accentColor": "#b83614",
+    "linkColor": "#205c40",
+    "strokeWeight": 1.1,
+    "titleFont": "sans",
+    "eyebrowTag": "BRAUN · DIETER RAMS FUNCTIONALISM",
+    "headerBar": "dots",
+    "frame": "none"
+  }
+}

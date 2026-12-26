@@ -1,0 +1,66 @@
+{
+  "style": "macaron",
+  "group": "school",
+  "zh": {
+    "name": "水循環",
+    "use": "自然課講義，轉一圈又回到海洋。",
+    "text": [
+      "水循環：",
+      "海水受熱 -> 蒸發成水氣 -> 上升變冷 -> 凝結成雲 -> 下雨或下雪",
+      "下雨或下雪 -> 流進河川",
+      "下雨或下雪 -> 滲入地下",
+      "流進河川 -> 回到海洋",
+      "滲入地下 -> 回到海洋",
+      "回到海洋 -> 海水受熱"
+    ],
+    "page": {
+      "title": "水循環流程圖範本：蒸發、凝結、降水到回到海洋",
+      "heading": "水循環流程圖",
+      "lead": "自然課常用的循環圖，最後一步會接回第一步。改幾個字就能換成碳循環、食物鏈或蝴蝶的一生。",
+      "decide": [
+        "要不要寫專有名詞。低年級寫「變成水氣」，高年級寫「蒸發」。",
+        "植物的蒸散作用要不要加。加一行「植物蒸散 -> 上升變冷」就好。",
+        "留幾格空白。把字刪掉改成「？」，就是一張學習單。",
+        "顏色。選淺色風格，影印後還看得清楚。"
+      ]
+    },
+    "variant": {
+      "name": "蝴蝶的一生",
+      "why": "同樣的寫法換成生命週期，也是繞一圈回到起點。",
+      "text": ["蝴蝶的一生：", "卵 -> 幼蟲 -> 蛹 -> 成蟲 -> 產卵", "產卵 -> 卵"]
+    }
+  },
+  "en": {
+    "name": "Water cycle",
+    "use": "For a science lesson. It ends where it began.",
+    "text": [
+      "Water cycle:",
+      "Sun heats the sea -> Water evaporates -> Air rises and cools -> Clouds form -> Rain or snow",
+      "Rain or snow -> Runs into rivers",
+      "Rain or snow -> Soaks into the ground",
+      "Runs into rivers -> Back to the sea",
+      "Soaks into the ground -> Back to the sea",
+      "Back to the sea -> Sun heats the sea"
+    ],
+    "page": {
+      "title": "Water cycle diagram template: evaporation, clouds, rain and back",
+      "heading": "Water cycle diagram",
+      "lead": "A cycle for a science lesson, with the last step leading back to the first. Change a few words and it is the carbon cycle or a food chain.",
+      "decide": [
+        "Technical words or plain ones: “evaporates” or “turns into vapour”.",
+        "Whether to add plants. One line does it: Plants give off water -> Air rises and cools.",
+        "Blanks for a worksheet. Replace some words with “?”.",
+        "A light style, so photocopies stay readable."
+      ]
+    },
+    "variant": {
+      "name": "The life of a butterfly",
+      "why": "A life cycle is written the same way and also ends where it began.",
+      "text": [
+        "Life of a butterfly:",
+        "Egg -> Caterpillar -> Chrysalis -> Butterfly -> Lays eggs",
+        "Lays eggs -> Egg"
+      ]
+    }
+  }
+}
