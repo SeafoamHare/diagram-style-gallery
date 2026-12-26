@@ -1,6 +1,10 @@
-# Written by tools/build.mjs. GitHub folds these in pull requests.
-catalog.js       linguist-generated
-llms.txt         linguist-generated
-sitemap.xml      linguist-generated
-styles/*.html    linguist-generated
-profiles/*.md    linguist-generated
+catalog.js                         linguist-generated
+llms.txt                           linguist-generated
+sitemap.xml                        linguist-generated
+templates.html                     linguist-generated
+en/**                              linguist-generated
+guides/*.html                      linguist-generated
+profiles/*.md                      linguist-generated
+skills/styled-diagrams/SKILL.md    linguist-generated
+styles/*.html                      linguist-generated
+templates/*.html                   linguist-generated
