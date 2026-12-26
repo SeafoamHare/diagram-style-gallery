@@ -76,3 +76,14 @@ test("a style has an English page of its own, which leads to the English site an
   await expect(styleInUse(page)).toHaveAttribute("data-pick", "blueprint");
   await expect(page.locator("#btnCompPng")).toHaveText("Download PNG");
 });
+
+test("how to submit a style is explained in the language of the page", async ({ page }) => {
+  const files = () => page.locator('a[href*="/CONTRIBUTING"]').evaluateAll((links) => links.map((a) => a.href.split("/").pop()));
+  await page.goto("/");
+  await expect.poll(files).toEqual(["CONTRIBUTING.zh-TW.md", "CONTRIBUTING.zh-TW.md"]);
+  await page.goto("/en/");
+  await expect.poll(files).toEqual(["CONTRIBUTING.md", "CONTRIBUTING.md"]);
+  await page.goto("/#composer");
+  await expect.poll(files).toContain("CONTRIBUTING.md");
+  await expect.poll(files).not.toContain("CONTRIBUTING.zh-TW.md");
+});

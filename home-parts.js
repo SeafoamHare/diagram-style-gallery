@@ -109,6 +109,7 @@
       </article>`;
   }
 
+  const submitGuide = () => `${Draw.REPO}/blob/main/CONTRIBUTING${isEn() ? "" : ".zh-TW"}.md`;
   const inviteCard = () => `
     <article class="card card-invite">
       <div class="invite-mark" aria-hidden="true">＋</div>
@@ -116,13 +117,13 @@
       <p>${t("改一套成你喜歡的樣子，在「更多」裡按投稿。收錄後會有自己的一頁，卡片標上你的 GitHub 帳號。")}</p>
       <div class="card-actions">
         <button class="btn btn-sm" data-start-composer>${t("開始做一套")}</button>
-        <a class="btn btn-sm" href="${Draw.REPO}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">${t("怎麼投稿")}</a>
+        <a class="btn btn-sm" href="${submitGuide()}" target="_blank" rel="noopener">${t("怎麼投稿")}</a>
       </div>
     </article>`;
 
   const Parts = globalThis.HomeParts = {
     home: globalThis.document ? document.documentElement.dataset.home || "" : "",
     HERO_STYLES, field, styleName, recipeFor, isDrawn, drawn, thumbSrc, media, interleave,
-    heroText, heroPic, heroStyles, heroSamples, tabs, useOptions, card, inviteCard,
+    heroText, heroPic, heroStyles, heroSamples, tabs, useOptions, card, inviteCard, submitGuide,
   };
 })();

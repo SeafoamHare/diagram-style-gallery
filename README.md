@@ -111,7 +111,7 @@ Read https://seafoamhare.github.io/diagram-style-gallery/llms.txt, pick a style 
 
 ## Submit your style
 
-Change a style under "Make my diagram" until you like it, then choose "Submit to gallery" under "More" give it a name and say in one sentence what inspired it. It opens a GitHub issue with everything filled in. No fork, no code. Once it is accepted, your handle appears on the card, the style gets a page and a badge of its own, and the command draws in it by name. See [CONTRIBUTING.md](CONTRIBUTING.md#english).
+Change a style under "Make my diagram" until you like it, then choose "Submit to gallery" under "More" give it a name and say in one sentence what inspired it. It opens a GitHub issue with everything filled in. No fork, no code. Once it is accepted, your handle appears on the card, the style gets a page and a badge of its own, and the command draws in it by name. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Limits
 

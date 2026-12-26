@@ -1,75 +1,8 @@
-# 參與貢獻 Contributing
+# Contributing
 
-[English below](#english)
+[中文](CONTRIBUTING.zh-TW.md)
 
-## 投稿一套風格（不用寫程式）
-
-1. 在[畫我的圖](https://seafoamhare.github.io/diagram-style-gallery/#composer)挑一套風格來改。材質在「進階設定」裡。
-2. 圖下方若出現「有些字看不清楚」，按一下就會修正。
-3. 按「更多」裡的「投稿到圖鑑」，取個名字、寫一句靈感來源，再到 GitHub 按送出。沒有 GitHub 帳號的話，同一個視窗可以複製風格連結，傳給別人直接用。
-
-收錄標準：和現有風格看得出差別、靈感說得出來源、所有文字對比度至少 4.5:1。投稿以 MIT 授權收錄。
-
-想直接發 PR 也可以：把配方存成 `community/<代號>.json`（格式見 [`community/_template.json`](community/_template.json)，`recipe` 的內容用「進階設定」裡的「複製 JSON」取得），再執行：
-
-```bash
-node tools/build.mjs
-```
-
-它會檢查欄位與對比度，並產生 `catalog.js`、這套風格自己的頁面 `styles/<代號>.html` 等檔案。
-
-## 維護者：收錄投稿
-
-把 issue 裡「配方」欄位的 JSON 存成 `community/<代號>.json`，加上一行 `"author": "<投稿者的 GitHub 帳號>"`，執行上面的指令，提交所有變動的檔案。投稿者不想署名就不加。issue 裡的「預覽」連結可以直接看到這套風格。
-
-想讓分享連結有自己的預覽圖，再執行 `node tools/thumbs.mjs <代號> --everyday`（需要 Playwright）和一次 `node tools/build.mjs`。
-
-收錄後回覆投稿者：
-
-```markdown
-謝謝投稿，已經收錄了！這是你的頁面，最下面有可以放在個人頁或 README 的徽章：
-https://seafoamhare.github.io/diagram-style-gallery/styles/<代號>.html
-```
-
-## 改程式
-
-- 網站不用打包，也沒有執行期依賴，直接開啟 `index.html` 必須能用。
-- 介面文字以中文寫在程式裡，英文加在 `i18n.js`。
-- `draw.js`、`flow-layout.js`、`other-diagrams.js`、`templates.js` 由網頁和 `tools/draw.mjs` 共用，`home-parts.js`、`samples.js` 由網頁和 `tools/build.mjs` 共用，都不能用到 DOM。
-- `index.html` 裡 `<!-- build:… -->` 之間的內容是產生的，請改 `home-parts.js`。
-- 說明頁寫在 `tools/guide-pages.mjs`，中英文都要有。
-- 範本寫在 `samples.js`，它的獨立頁寫在 `tools/template-pages.mjs`，中英文都要有。新增範本，或改了範本的文字或頁面標題，先執行 `node tools/thumbs.mjs --templates` 重拍預覽圖（需要 Playwright）。
-- 搜尋用詞和用途寫在 `i18n/search.json`。以上改完都要執行 `node tools/build.mjs`。
-- `share.js` 的 `LINK_KEYS` 只能在最後面加新欄位，改順序會讓舊的分享連結失效。
-- 送出前執行：
-
-```bash
-node --test "tests/*.test.mjs"
-```
-
-```bash
-node tools/build.mjs --check
-```
-
-改了畫面或操作，再跑瀏覽器測試（約半分鐘，第一次要先安裝，需要 Python 3）：
-
-```bash
-npm install --no-save playwright@1.63.0 && npx playwright install chromium
-```
-
-```bash
-npx playwright test -c tests/browser
-```
-
-測試在 `tests/browser/`，按使用情境分檔。GitHub 會在每個 PR 自動跑全部檢查。
-
-改了 `specimens/` 之後，用 `node tools/thumbs.mjs <代號>` 重拍縮圖（需要 Playwright，說明在檔案開頭）。改了畫圖的方式（例如 `templates.js`），用 `node tools/thumbs.mjs --everyday` 重拍圖鑑首頁的圖。
-
----
-
-## English
-
-### Submit a style (no code)
+## Submit a style (no code)
 
 1. Open [Make my diagram](https://seafoamhare.github.io/diagram-style-gallery/en/#composer) and change a style. Materials are under "Advanced settings".
 2. If "Some text is hard to read" appears below the picture, press it to fix the contrast.
@@ -81,16 +14,104 @@ You can also open a PR: save the recipe as `community/<id>.json` (see [`communit
 
 Maintainers: save the JSON from the issue as `community/<id>.json`, add `"author"` with the submitter's GitHub handle unless they prefer not to be named, run the same command and commit everything that changed. The preview link in the issue shows the style. For a link preview of its own, run `node tools/thumbs.mjs <id> --everyday` and build once more. Then tell the submitter about their page, `styles/<id>.html`, which has a badge at the bottom.
 
-### Change the code
+## Change the code
 
 - The site has no build step at runtime and no dependencies. Opening `index.html` directly must keep working.
+- Do not write any comments. Let names carry the meaning, and say why in the commit message. Licence notices and marks that a program reads, such as `<!-- build:… -->`, are not comments and must stay.
 - Interface text is written in Chinese in the code. Add the English to `i18n.js`.
 - The page and `tools/draw.mjs` share `draw.js`, `flow-layout.js`, `other-diagrams.js` and `templates.js`; the page and `tools/build.mjs` share `home-parts.js` and `samples.js`. None of these may touch the DOM.
 - What stands between `<!-- build:… -->` marks in `index.html` is generated. Change `home-parts.js` instead.
-- The guides are written in `tools/guide-pages.mjs`, in two languages.
-- Templates live in `samples.js` and their own pages in `tools/template-pages.mjs`, both in two languages. After adding one, or changing its text or heading, run `node tools/thumbs.mjs --templates` to redraw the link previews (needs Playwright).
-- Search words and uses live in `i18n/search.json`. Run `node tools/build.mjs` after any of these.
+- The guides are written in `tools/guide-pages.mjs`.
+- Templates live in `samples.js` and their own pages in `tools/template-pages.mjs`.
+- Search words and uses live in `i18n/search.json`.
 - `LINK_KEYS` in `share.js` is append-only. Reordering it breaks links people have already shared.
 - Before you send a PR, run `node --test "tests/*.test.mjs"` and `node tools/build.mjs --check`.
-- If you changed the page, also run the browser tests (half a minute, needs Python 3): `npm install --no-save playwright@1.63.0 && npx playwright install chromium` once, then `npx playwright test -c tests/browser`. GitHub runs everything on each PR.
-- After changing `specimens/`, retake thumbnails with `node tools/thumbs.mjs <id>` (needs Playwright; see the top of the file). After changing how pictures are drawn, run `node tools/thumbs.mjs --everyday`.
+- If you changed the page or the command, also run the browser tests (half a minute, needs Python 3): `npm install --no-save playwright@1.63.0 && npx playwright install chromium` once, then `npx playwright test -c tests/browser`.
+
+## What must not break
+
+Merging into `main` publishes the site, and the command and the GitHub Action in the README run from `main` too. These are already in other people's links, READMEs and scripts.
+
+**Must always work:**
+
+- Share links: `#r/…`, `#draw/<style id>/…` and every other address on the site that starts with `#`.
+- Style ids and template ids. Do not rename or remove one, or give it to another style.
+- Public pages and documents: `styles/`, `templates/`, `guides/`, `en/`, `profiles/*.md`, `llms.txt`.
+- `assets/badge.svg`, which submitters show in their READMEs.
+
+**May change, if the PR says so under "Before merging":** the command's options, exit codes and `--json` fields, the inputs of `action.yml`, and how the same source is drawn.
+
+**Not promised:** the addresses of pictures in `thumbs/`, and functions inside the code.
+
+## Branches
+
+`main` is the only branch that stays. Start every other branch from the latest `main` and delete it once its PR is merged. For anything more, open a new branch and a new PR: commits pushed to the old branch never reach `main`.
+
+Name a branch `<type>/<topic>`, in lower case with hyphens:
+
+| Type | For | Example |
+|---|---|---|
+| `feat/` | new features | `feat/er-diagram` |
+| `fix/` | fixes | `fix/share-link` |
+| `gallery/` | adding or changing a style in the gallery | `gallery/ukiyo-e` |
+| `docs/` | documents | `docs/branch-rules` |
+| `chore/` | CI, tools, settings | `chore/deploy-after-tests` |
+
+There is no `style/`, because here it would be mistaken for a visual style. Names that a tool made up, such as `claude/…`, may stay.
+
+## PRs and commits
+
+**What a merge needs.** GitHub enforces this, for maintainers too:
+
+- `main` changes only through PRs, and they are always squashed, so one PR is one commit on `main`.
+- Both checks, `check` and `browser`, pass, the branch is up to date with `main`, and every conversation is resolved.
+- Urgent fixes go through a PR as well. Only when the checks themselves are broken may a maintainer turn the rules off, and back on once they are fixed.
+
+**One PR does one thing:**
+
+- If the title needs an "and" or a comma to cover everything, split the PR.
+- Aim for at most 500 lines written by hand, not counting generated files and pictures. If there are more, say in the description why it cannot be split.
+
+**Titles and commits:**
+
+- Start with a verb, stay within 65 characters and say what changes for the user, such as `Split longer English step names like Chinese ones`. Do not add a prefix like `feat:`.
+- The PR title becomes the title of the commit on `main`, and the commit messages in the PR become its text. Say why the change is needed, and leave no messages like `fix typo`.
+- Keep `Co-Authored-By` on commits that an AI helped with.
+
+**Steps:**
+
+1. Open a draft PR and fill in the template.
+2. Mark it ready once every check is done.
+3. A maintainer reads the title and "Before merging", looks at the result, and merges. No second person has to approve, so merging means the review is done.
+
+## Generated files and pictures
+
+- Do not edit generated files; `.gitattributes` lists them. Change the source, run `node tools/build.mjs` and commit the result with it.
+- GitHub uses that list to fold generated pages in PRs. When `tools/build.mjs` starts to write a new file, add it there.
+- Pictures are WebP. Only link previews and pictures offered for download are PNG or JPG. No new file is larger than 500 KB.
+- Pictures stay in the git history for good, so retake only those that changed.
+
+After these changes, retake the pictures first and then run `node tools/build.mjs`. This needs Playwright, installed as for the browser tests.
+
+| What changed | Command |
+|---|---|
+| a specimen in `specimens/` | `node tools/thumbs.mjs <id>` |
+| how pictures are drawn, such as `templates.js` | `node tools/thumbs.mjs --everyday` |
+| a new template, or the text or heading of one | `node tools/thumbs.mjs --templates` |
+
+## Languages
+
+- English: branch names, PR titles, commits.
+- Both English and Chinese, updated in the same PR: interface text, pages (templates and guides included), both files of `README` and of `CONTRIBUTING`.
+- Either: PR descriptions, issues, comments.
+
+## Using other people's work
+
+If a style is only inspired by something, name it in `inspiration`. If it reuses someone's code, layout or whole palette, it is an adaptation, and the same PR must:
+
+1. List the source under `sources` in `catalog.json`, and put its name in the style's `basedOn`.
+2. Add the full licence to `LICENSES/`.
+3. Keep the copyright notice in every specimen. `node tools/build.mjs --check` checks this.
+4. Update the credits at the end of the README.
+
+We do not accept work whose licence is unknown or does not allow release under MIT.
