@@ -30,6 +30,7 @@ jobs:
         with:
           node-version: 20
       - run: npm test
+      - run: node --test tests/contract/core.test.js
   content:
     runs-on: ubuntu-latest
     steps:

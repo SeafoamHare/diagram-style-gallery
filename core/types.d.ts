@@ -1,0 +1,20 @@
+export type Lang = "zh" | "en";
+
+export interface Recipe {
+  wallTexture: string; wallColor: string; wallIntensity: number;
+  lightMode: string; lightColor: string; lightOpacity: number;
+  shadowMode: string; shadowStrength: number;
+  glassType: string; glassColor: string; glassOpacity: number; glassBorderColor: string; glassHardware: string;
+  nodeStyle: string; nodeSurface: string; nodeSecondary: string; nodeHeroFill: string; nodeRadius: number;
+  trimColor: string; inkColor: string; mutedColor: string; accentColor: string; linkColor: string;
+  strokeWeight: number; titleFont: string; eyebrowTag: string; headerBar: string; frame?: string;
+}
+
+export interface PlanOptions { focus?: string; dir?: string; prefer?: string; page?: number; paper?: string }
+export interface Picture { plan: any; title?: string; ratio?: number }
+export type ExampleKind = "architecture" | "flowchart" | "sequence";
+export type Words = Record<string, string>;
+
+export interface OwnDrawing { source: string; title: string; focus?: string; dir?: string; paper?: string }
+export interface Shared { name: string; diagram: ExampleKind | "mine"; recipe: Recipe; mine?: OwnDrawing | null }
+export interface FoundStyle { id: string; words: string }

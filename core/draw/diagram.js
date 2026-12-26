@@ -1,0 +1,75 @@
+import { escapeHtml } from "../text.js";
+import { flowBody, sequenceBody } from "./body.js";
+import { buildDefs } from "./defs.js";
+import { FRAME_PAD, renderFrame } from "./frame.js";
+import { renderHeader } from "./header.js";
+import { handPath, roundedPath } from "./line.js";
+import { renderLightOverlay, renderWall } from "./material.js";
+import { renderDiamond, renderNodeBox } from "./node.js";
+
+/**
+ * @param {import("../types.d.ts").Recipe} r
+ * @param {string} p
+ * @param {import("../types.d.ts").Picture} picture
+ * @returns {string}
+ */
+export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio }) {
+  const alt = plan.alt || {};
+  const sw = Number(r.strokeWeight) || 1.1;
+  const rxSmall = Math.min(r.nodeRadius, 2);
+  const pad = FRAME_PAD[r.frame] || 0;
+  const foot = r.frame === "coordinates" && title ? 26 : 0;
+  const heightWith = (heading) => Math.ceil(heading.height + pad * 2 + foot + Math.max(plan.height, 240 - pad * 2));
+  let W = Math.max(plan.width + pad * 2, plan.page || 640);
+  let head = renderHeader(r, W, title || "");
+  if (ratio && W < heightWith(head) * ratio) {
+    W = Math.round(heightWith(head) * ratio);
+    head = renderHeader(r, W, title || "");
+  }
+  const top = head.height;
+  const H = Math.max(heightWith(head), ratio ? Math.round(W / ratio) : 0);
+  const dx = (W - plan.width) / 2;
+  const dy = top + (H - foot - top - plan.height) / 2;
+  const tone = { thick: ["accent", r.accentColor, sw + 0.3], dashed: ["", r.mutedColor, Math.max(0.95, sw - 0.1)], solid: ["link", r.linkColor, sw] };
+  const endMarks = new Map();
+  const markOf = (kind, end) => {
+    const [name, color] = tone[kind];
+    const id = `${p}-${end === "arrow" ? "arrow" : `end-${end}`}${name ? `-${name}` : ""}`;
+    if (end !== "arrow") {
+      const draw = {
+        x: [6, `<path d="M2 2 8 8M8 2 2 8" fill="none" stroke="${color}" stroke-width="1.4"/>`],
+        o: [8, `<circle cx="5" cy="5" r="3" fill="${r.wallColor}" stroke="${color}" stroke-width="1.2"/>`],
+        open: [8.4, `<path d="M2 1.5 8.5 5 2 8.5" fill="none" stroke="${color}" stroke-width="1.3"/>`],
+      }[end];
+      endMarks.set(id, `<marker id="${id}" markerWidth="10" markerHeight="10" refX="${draw[0]}" refY="5" orient="auto-start-reverse">${draw[1]}</marker>`);
+    }
+    return `url(#${id})`;
+  };
+  const drawLink = (e) => {
+    const [, color, width] = tone[e.kind];
+    return `<path d="${r.nodeStyle === "sketchy" ? handPath(e.points) : roundedPath(e.points, 8)}" fill="none" stroke="${color}" stroke-width="${+width.toFixed(2)}"` +
+      `${e.kind === "dashed" ? ' stroke-dasharray="4,3"' : ""}${e.head ? ` marker-end="${markOf(e.kind, e.head)}"` : ""}${e.tail ? ` marker-start="${markOf(e.kind, e.tail)}"` : ""}/>`;
+  };
+  const drawNode = (n) => {
+    if (n.shape === "diamond") return renderDiamond(r, p, n.x + n.w / 2, n.y + n.h / 2, n.w / 2, n.h / 2, "", n.role === "core", n);
+    if (n.shape === "bar") return `<rect data-layer="nodes" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${rxSmall}" fill="${r.inkColor}"/>`;
+    const rxOverride = n.shape === "pill" ? n.h / 2 : n.shape === "round" ? Math.max(r.nodeRadius, 8) : undefined;
+    return renderNodeBox(r, p, { ...n, kind: NODE_KINDS[n.role], rxOverride });
+  };
+  const body = plan.kind === "sequence" ? sequenceBody(r, p, plan, { tone, drawLink, drawNode }) : flowBody(r, p, plan, { tone, drawLink, drawNode });
+
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${p}-title"${alt.desc ? ` aria-describedby="${p}-desc"` : ""}>
+        <title id="${p}-title">${escapeHtml(title || alt.title || "Diagram")}</title>${alt.desc ? `
+        <desc id="${p}-desc">${escapeHtml(alt.desc)}</desc>` : ""}
+        ${buildDefs(r, p)}${endMarks.size ? `<defs>${[...endMarks.values()].join("")}</defs>` : ""}
+        ${renderWall(r, p)}
+        ${renderFrame(r, W, H, top, title)}
+        ${head.svg ? `<g data-layer="heading">${head.svg}</g>` : ""}
+        <g transform="translate(${dx} ${dy})">
+        ${body}
+        </g>
+        ${r.lightMode !== "none" ? `<g transform="scale(${+(W / 960).toFixed(4)} ${+(H / 600).toFixed(4)})">${renderLightOverlay(r, p)}</g>` : ""}
+      </svg>`;
+}
+
+const NODE_KINDS = { core: "hero", service: "primary", input: "input", ext: "ext", opt: "opt", sandbox: "sandbox", store: "store" };

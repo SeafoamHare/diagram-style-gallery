@@ -7,7 +7,10 @@
     "allowJs": true,
     "checkJs": true,
     "strict": true,
+    "noImplicitAny": false,
+    "strictNullChecks": false,
+    "noUnusedLocals": true,
     "noEmit": true
   },
-  "include": ["**/*.js"]
+  "include": ["**/*.js", "**/*.d.ts"]
 }

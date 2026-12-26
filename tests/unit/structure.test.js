@@ -17,7 +17,7 @@ function codeIn(folder) {
 }
 
 export function importsOf(code) {
-  const written = /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(["'])([^"'\n]+)\1/g;
+  const written = /(?:(?<!["'])\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(["'])([^"'\n]+)\1/g;
   return [...code.matchAll(written)].map(([, , name]) => name);
 }
 
@@ -42,7 +42,7 @@ for (const [folder, allowed] of Object.entries(MAY_USE)) {
 }
 
 test("every way of importing is seen", () => {
-  assert.deepEqual(importsOf(`import a from "./a.js";\nimport "./b.js";\nexport * from './c.js';\nconst d = await import("./d.js");\nimport {\n  e,\n} from "e";`), ["./a.js", "./b.js", "./c.js", "./d.js", "e"]);
+  assert.deepEqual(importsOf(`import a from "./a.js";\nimport "./b.js";\nexport * from './c.js';\nconst d = await import("./d.js");\nimport {\n  e,\n} from "e";\nconst sides = ["from", "to"];`), ["./a.js", "./b.js", "./c.js", "./d.js", "e"]);
 });
 
 test("content/ holds no code", () => assert.deepEqual(codeIn("content"), []));
