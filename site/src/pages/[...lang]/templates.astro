@@ -3,8 +3,9 @@ import type { InferGetStaticPropsType } from "astro";
 import { REPO } from "../../../../core/project.js";
 import { OTHER, ROUTES, localIn, stylePath, templatePath } from "../../addresses";
 import Picture from "../../components/Picture.astro";
-import { drawableStyle, templateGroups, templates, textOf } from "../../gallery";
 import Article from "../../layouts/Article.astro";
+import { drawableStyle } from "../../styles";
+import { templateGroups, templates, textOf } from "../../templates";
 import { LANGUAGE_NAME, NAME, TEXTS, fill } from "../../texts";
 
 export const getStaticPaths = () => ROUTES.map(({ prefix, lang }) => ({ params: { lang: prefix }, props: { lang } }));

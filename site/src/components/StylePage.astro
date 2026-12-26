@@ -1,10 +1,11 @@
 ---
 import { REPO } from "../../../core/project.js";
 import { mermaidTheme } from "../../../core/style/prompt.js";
-import { HTML_LANG, type Lang, OTHER, local, localIn, specPath, stylePath, thumbPath } from "../addresses";
+import { HTML_LANG, type Lang, OTHER, local, localIn, specPath, specimenPath, stylePath, thumbPath } from "../addresses";
 import { stylePrompt } from "../documents/prompt";
-import { type Style, shownDiagrams } from "../gallery";
+import { specimenHtml } from "../gallery";
 import Article from "../layouts/Article.astro";
+import type { Style } from "../styles";
 import { LANGUAGE_NAME, NAME, TEXTS, fill } from "../texts";
 
 interface Props {
@@ -18,11 +19,11 @@ const { style, previous, next, lang } = Astro.props;
 const { copy, share, style: text, diagrams } = TEXTS[lang];
 const { id, recipe, source, colours } = style;
 const name = style.name[lang];
-const shown = shownDiagrams(style);
+const shown = style.diagrams;
 const inGallery = (diagram: string) => localIn(lang, `#style/${id}/${diagram}`);
 const larger = (diagram: string) => {
-  const specimen = lang === "zh" && style.specimens.find((s) => s.diagram === diagram);
-  return specimen ? local(specimen.path) : inGallery(diagram);
+  const specimen = lang === "zh" && style.specimens.find((name) => name === diagram);
+  return specimen ? local(specimenPath(id, specimen)) : inGallery(diagram);
 };
 ---
 <Article
@@ -64,7 +65,7 @@ const larger = (diagram: string) => {
   </section>
   <section>
     <h2>{text.prompt}</h2>
-    <pre id="prompt">{stylePrompt(style, lang)}</pre>
+    <pre id="prompt">{stylePrompt(style, lang, specimenHtml(style))}</pre>
     <p class="after"><button class="btn" data-copy aria-controls="prompt">{copy}</button></p>
   </section>
   {recipe && (

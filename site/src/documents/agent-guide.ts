@@ -2,7 +2,8 @@ import { PAPERS } from "../../../core/paper.js";
 import { COMMAND, REPO, SITE } from "../../../core/project.js";
 import interfaceInEnglish from "../../../content/i18n/interface.en.json";
 import { address, guidePath, specPath } from "../addresses";
-import { adaptedFrom, drawableStyles, guides, moods, styles, uses } from "../gallery";
+import { guides } from "../gallery";
+import { adaptedFrom, drawableStyles, moods, styles, uses } from "../styles";
 
 const inEnglish: Record<string, string> = interfaceInEnglish;
 const EXAMPLE = "flowchart TD\n  start([Order arrives]) --> stock{In stock?}\n  stock -->|yes| ship[Pack and ship]:::core\n  stock -->|no| wait[Tell the customer]";

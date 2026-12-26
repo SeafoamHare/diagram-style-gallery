@@ -3,9 +3,9 @@ import { existsSync } from "node:fs";
 import { publicDir } from "astro:config/server";
 import { REPO, SITE } from "../../../core/project.js";
 import { LANGS, address, local, stylePath } from "../addresses";
-import type { SubmittedStyle } from "../gallery";
 import Article from "../layouts/Article.astro";
 import { drawExample } from "../pictures";
+import type { SubmittedStyle } from "../styles";
 import { NAME } from "../texts";
 
 interface Props {

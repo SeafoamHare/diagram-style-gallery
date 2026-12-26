@@ -1,7 +1,7 @@
 import type { APIRoute, InferGetStaticPropsType } from "astro";
 import { LANGS } from "../../addresses";
 import { specMarkdown } from "../../documents/spec";
-import { styles } from "../../gallery";
+import { styles } from "../../styles";
 
 export const getStaticPaths = () => LANGS.flatMap((lang) => styles.map((style) => ({ params: { file: lang === "en" ? `${style.id}.en` : style.id }, props: { style, lang } })));
 

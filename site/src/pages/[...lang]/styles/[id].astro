@@ -3,7 +3,7 @@ import type { InferGetStaticPropsType } from "astro";
 import { ROUTES } from "../../../addresses";
 import StylePage from "../../../components/StylePage.astro";
 import SubmittedStylePage from "../../../components/SubmittedStylePage.astro";
-import { styles, submittedStyles } from "../../../gallery";
+import { styles, submittedStyles } from "../../../styles";
 
 export function getStaticPaths() {
   const builtIn = ROUTES.flatMap(({ prefix, lang }) => styles.map((style, i) => ({

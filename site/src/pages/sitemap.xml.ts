@@ -1,5 +1,7 @@
 import { LANGS, address, guidePath, stylePath, templatePath } from "../addresses";
-import { guides, styles, submittedStyles, templates } from "../gallery";
+import { guides } from "../gallery";
+import { styles, submittedStyles } from "../styles";
+import { templates } from "../templates";
 
 const paths = ["", "templates.html", ...guides.map((g) => guidePath(g.id)), ...templates.map((x) => templatePath(x.id)), ...styles.map((s) => stylePath(s.id))];
 const urls = [...LANGS.flatMap((lang) => paths.map((path) => address(lang, path))), ...submittedStyles.map((s) => address("zh", stylePath(s.id)))];

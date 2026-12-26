@@ -4,10 +4,11 @@ import { planOf } from "../../../core/plan.js";
 import { SITE } from "../../../core/project.js";
 import { agentShortcut } from "../../../core/style/prompt.js";
 import type { Recipe } from "../../../core/types";
-import type { Lang } from "../addresses";
-import type { Style } from "../gallery";
-import { specimenOf } from "./prompt";
-import type { Specimen } from "./specimen";
+import { type Lang, specimenPath } from "../addresses";
+import { specimenHtml } from "../gallery";
+import type { Style } from "../styles";
+import { specimenIn } from "./prompt";
+import { type Specimen, readSpecimen } from "./specimen";
 
 type Say = (zh: string, en: string) => string;
 type Section = (style: Style, specimen: Specimen, say: Say, lang: Lang) => string[];
@@ -27,7 +28,7 @@ const about: Section = (style, _, say, lang) => [
   `- ${say("靈感", "Inspiration")}: ${style.inspiration[lang]}`,
   `- ${say("適合", "Best for")}: ${style.bestFor[lang]}`,
   `- ${say("明暗", "Tone")}: ${style.mode}`,
-  `- ${say("官方標本", "Specimens")}: ${style.specimens.map((s) => `${SITE}${s.path}`).join(" · ")}`,
+  `- ${say("官方標本", "Specimens")}: ${style.specimens.map((diagram) => `${SITE}${specimenPath(style.id, diagram)}`).join(" · ")}`,
   ...(style.source ? [`- ${say("來源", "Credit")}: ${say("改作自", "adapted from")} [${style.source.name}](${style.source.url}), ${style.source.copyright}, [MIT](${SITE}${style.source.license})`] : []),
   "",
 ];
@@ -139,7 +140,7 @@ const snippets: Section = (style, specimen, say) => [
 const SECTIONS = [about, fastestWay, craft, colour, skeleton, layout, manyBoxes, nodes, connectors, type, snippets];
 
 export function specMarkdown(style: Style, lang: Lang) {
-  const specimen = specimenOf(style, lang);
+  const specimen = readSpecimen(specimenIn(specimenHtml(style), lang));
   const say: Say = (zh, en) => (lang === "en" ? en : zh);
   return `${SECTIONS.flatMap((section) => section(style, specimen, say, lang)).join("\n").trimEnd()}\n`;
 }

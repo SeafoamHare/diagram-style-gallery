@@ -1,6 +1,6 @@
 import type { APIRoute, InferGetStaticPropsType } from "astro";
 import { shortPrompt } from "../../documents/prompt";
-import { styles } from "../../gallery";
+import { styles } from "../../styles";
 
 export const getStaticPaths = () => styles.map((style) => ({ params: { id: style.id }, props: { style } }));
 

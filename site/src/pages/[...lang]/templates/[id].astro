@@ -4,8 +4,9 @@ import { REPO } from "../../../../../core/project.js";
 import { OTHER, ROUTES, local, localIn, stylePath, templatePath, thumbPath } from "../../../addresses";
 import Marked from "../../../components/Marked.astro";
 import Picture from "../../../components/Picture.astro";
-import { drawableStyle, templates, textOf } from "../../../gallery";
 import Article from "../../../layouts/Article.astro";
+import { drawableStyle } from "../../../styles";
+import { templates, textOf } from "../../../templates";
 import { LANGUAGE_NAME, NAME, TEXTS, fill } from "../../../texts";
 
 export const getStaticPaths = () => ROUTES.flatMap(({ prefix, lang }) => templates.map((template, i) => {
