@@ -292,6 +292,24 @@ test.describe("style, colour and highlight", () => {
     expect(Number(await slider.inputValue())).toBeCloseTo(start);
   });
 
+  test("a city style starts with a skyline that can be changed, faded or taken away", async ({ page }) => {
+    await page.goto("./#composer/mine/tokyo");
+    await expect.poll(() => markup(page)).toContain("-skyline");
+    const before = await markup(page);
+    await page.click("#advanced > summary");
+    await page.click('[data-toggle-layer="wall"]');
+    await expect(page.locator('[data-val="skyline-tokyo"]')).toHaveClass(/active/);
+    await expect(page.locator(".mat-grid-cities svg")).toHaveCount(10);
+    await expect(page.locator("#layer-wall")).toContainText("天際線深淺");
+    await page.click('[data-val="skyline-sydney"]');
+    await expect.poll(() => markup(page)).not.toBe(before);
+    await page.click('[data-field="wallTexture"][data-val="none"]');
+    await expect.poll(() => markup(page)).not.toContain("-skyline");
+    await expect(page.locator("#layer-wall")).not.toContainText("天際線深淺");
+    await page.click('[data-val="skyline-tokyo"]');
+    await expect.poll(() => markup(page)).toContain("-skyline");
+  });
+
   test("a random style is always another one, and shuffled materials stay readable", async ({ page }) => {
     await page.goto("./#composer/mine/mondrian");
     await page.click("#btnLucky");

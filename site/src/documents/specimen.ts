@@ -8,7 +8,7 @@ export interface SpecimenNode {
 interface Connector { stroke: string; width: string; dash: string; count: number }
 interface TypeStyle { family: string; size: string; weight: string; spacing: string; fills: string[]; samples: string[] }
 export interface Specimen {
-  viewBox: string; defs: string; interactive: boolean;
+  viewBox: string; defs: string; skyline: string; interactive: boolean;
   nodes: SpecimenNode[]; connectors: Connector[]; type: TypeStyle[];
   title: { font: string; size: string; weight: string; spacing: string };
   css: string[]; fontVars: string[]; fonts: string; eyebrow: string; furniture: string[];
@@ -128,10 +128,11 @@ function readPage(html: string) {
 export function readSpecimen(html: string): Specimen {
   const pictures = html.match(/<svg\b[\s\S]*?<\/svg>/g) ?? [""];
   const svg = pictures.reduce((a, b) => (b.length > a.length ? b : a)).replace(/<!--[\s\S]*?-->/g, "");
-  const drawn = svg.replace(/<defs>[\s\S]*?<\/defs>/, "");
+  const drawn = svg.replace(/<defs>[\s\S]*?<\/defs>/, "").replace(/<g id="[^"]*-skyline">[\s\S]*?<rect[^>]*><\/g>/, "");
   return {
     viewBox: first(svg, /viewBox="([^"]+)"/, 1) || "0 0 960 600",
     defs: first(svg, /<defs>[\s\S]*?<\/defs>/),
+    skyline: first(svg, /<g id="([^"]*-skyline)">/, 1),
     interactive: /<script/.test(html),
     nodes: readNodes(drawn), connectors: readConnectors(drawn), type: readType(drawn),
     ...readPage(html), ...readExcerpts(drawn),

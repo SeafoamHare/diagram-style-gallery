@@ -1,5 +1,16 @@
 export const LABELS = {
-  wallTexture: { none: "素面純紙", pcone: "P-cone 模板清水模（192×120 分割縫＋六孔拉桿孔）", cedar: "水平杉板紋板模清水模", grid: "40px 工程製圖格線", dots: "20px 點陣工作紙", washi: "纖維紋理和紙", crt: "CRT 示波器刻度格線與掃描線" },
+  wallTexture: { none: "素面純紙", pcone: "P-cone 模板清水模（192×120 分割縫＋六孔拉桿孔）", cedar: "水平杉板紋板模清水模", grid: "40px 工程製圖格線", dots: "20px 點陣工作紙", washi: "纖維紋理和紙", crt: "CRT 示波器刻度格線與掃描線",
+    "skyline-london": "倫敦天際線（底邊整排剪影，高 120px：碎片大廈、倫敦塔橋、大笨鐘、倫敦眼、聖保羅大教堂）",
+    "skyline-new-york": "紐約天際線（底邊整排剪影，高 120px：自由女神、布魯克林大橋、帝國大廈、克萊斯勒大樓、計程車）",
+    "skyline-tokyo": "東京天際線（底邊整排剪影，高 120px：富士山、晴空塔、東京鐵塔、五重塔、鳥居、新幹線）",
+    "skyline-paris": "巴黎天際線（底邊整排剪影，高 120px：凱旋門、聖心堂、艾菲爾鐵塔、羅浮宮金字塔、聖母院、紅磨坊）",
+    "skyline-singapore": "新加坡天際線（底邊整排剪影，高 120px：摩天觀景輪、擎天樹、金沙酒店、藝術科學館、魚尾獅、彩色店屋）",
+    "skyline-shanghai": "上海天際線（底邊整排剪影，高 120px：外灘、和平飯店、東方明珠、金茂大廈、環球金融中心、上海中心）",
+    "skyline-hong-kong": "香港天際線（底邊整排剪影，高 120px：太平山、天星小輪、中銀大廈、匯豐總行、霓虹招牌、叮叮車、紅帆船）",
+    "skyline-beijing": "北京天際線（底邊整排剪影，高 120px：長城、中國尊、白塔、天壇、太和殿、鳥巢）",
+    "skyline-dubai": "杜拜天際線（底邊整排剪影，高 120px：沙丘、帆船飯店、哈里發塔、杜拜之框、未來博物館、駱駝）",
+    "skyline-sydney": "雪梨天際線（底邊整排剪影，高 120px：燈塔、港灣大橋、雪梨歌劇院、雪梨塔、渡輪與帆船）",
+  },
   lightMode: { none: "無額外光束", skylight: "單道斜射晨光柱（光之教堂風）", "dual-beam": "雙束 35° 斜射天光", "gallery-cone": "藝廊斜射頂光" },
   shadowMode: { none: "扁平無陰影", soft: "柔和離牆微浮雕陰影（如掛畫懸浮）", hard: "4×5px 硬邊日照建築陰影", riso: "4px Risograph 錯版色塊位移" },
   glassType: { none: "極簡細線隔間（無玻璃）", fluted: "垂直條紋長虹壓花玻璃", bronze: "暖煙燻茶色玻璃", frosted: "柔霧噴砂玉砂玻璃", clear: "高透低鐵超白清玻璃", smoked: "暗色煙燻玻璃", zone: "路網分區（無框淡色塊，區與區之間留 2.5px 縫）", market: "市場大棚（無框淡色塊，上緣一排扇形窗的玻璃小拱，連線畫在拱的前面）", platform: "月台（細框，底邊一道 4px 警戒線）", fence: "鐵柵圍欄（細鐵框，上緣一排矛尖）" },
@@ -23,7 +34,18 @@ export const LABELS = {
 };
 
 const LABELS_EN = {
-  wallTexture: { none: "Plain paper", pcone: "Tie-hole concrete (192×120 formwork joints, six tie holes per panel)", cedar: "Horizontal board-formed concrete", grid: "40px engineering grid", dots: "20px dot grid", washi: "Washi paper with fibre texture", crt: "CRT graticule with scan lines" },
+  wallTexture: { none: "Plain paper", pcone: "Tie-hole concrete (192×120 formwork joints, six tie holes per panel)", cedar: "Horizontal board-formed concrete", grid: "40px engineering grid", dots: "20px dot grid", washi: "Washi paper with fibre texture", crt: "CRT graticule with scan lines",
+    "skyline-london": "London skyline (silhouettes 120px tall across the bottom edge: the Shard, Tower Bridge, Big Ben, the London Eye, St Paul's)",
+    "skyline-new-york": "New York skyline (silhouettes 120px tall across the bottom edge: the Statue of Liberty, Brooklyn Bridge, the Empire State and Chrysler buildings, a taxi)",
+    "skyline-tokyo": "Tokyo skyline (silhouettes 120px tall across the bottom edge: Mount Fuji, Skytree, Tokyo Tower, a pagoda, a torii, a bullet train)",
+    "skyline-paris": "Paris skyline (silhouettes 120px tall across the bottom edge: the Arc de Triomphe, Sacré-Cœur, the Eiffel Tower, the Louvre pyramid, Notre-Dame, a red windmill)",
+    "skyline-singapore": "Singapore skyline (silhouettes 120px tall across the bottom edge: the Flyer, supertrees, Marina Bay Sands, the ArtScience Museum, the Merlion, shophouses)",
+    "skyline-shanghai": "Shanghai skyline (silhouettes 120px tall across the bottom edge: the Bund, the Peace Hotel, the Oriental Pearl, Jin Mao, the World Financial Center, Shanghai Tower)",
+    "skyline-hong-kong": "Hong Kong skyline (silhouettes 120px tall across the bottom edge: the Peak, the Star Ferry, the Bank of China and HSBC buildings, neon signs, a tram, a red-sailed junk)",
+    "skyline-beijing": "Beijing skyline (silhouettes 120px tall across the bottom edge: the Great Wall, CITIC Tower, the White Dagoba, the Temple of Heaven, the Forbidden City, the Bird's Nest)",
+    "skyline-dubai": "Dubai skyline (silhouettes 120px tall across the bottom edge: dunes, Burj Al Arab, Burj Khalifa, the Dubai Frame, the Museum of the Future, a camel)",
+    "skyline-sydney": "Sydney skyline (silhouettes 120px tall across the bottom edge: a lighthouse, the Harbour Bridge, the Opera House, Sydney Tower, a ferry and a sailing boat)",
+  },
   lightMode: { none: "No light beam", skylight: "One slanted shaft of morning light", "dual-beam": "Two 35° beams of daylight", "gallery-cone": "Slanted gallery top light" },
   shadowMode: { none: "Flat, no shadow", soft: "Soft wall-lift shadow, like a hung picture", hard: "Hard 4×5px sunlight shadow", riso: "4px risograph misregistration" },
   glassType: { none: "Hairline zones, no glass", fluted: "Vertically fluted glass", bronze: "Warm smoked tea glass", frosted: "Soft acid-etched glass", clear: "Low-iron clear glass", smoked: "Dark smoked glass", zone: "Map zones (flat tint without an outline, 2.5px gap between zones)", market: "Market hall (flat tint without an outline, a row of small glass arches with fan windows along the top, connectors drawn in front of them)", platform: "Platform (thin outline, a 4px warning line along the bottom edge)", fence: "Iron fence (thin iron outline, a row of spear points along the top)" },
@@ -61,7 +83,10 @@ export function shortLabel(group, id, lang) {
 }
 
 const EYEBROW = {
-  wallTexture: { none: "PLAIN PAPER", pcone: "CONCRETE", cedar: "CEDAR CONCRETE", grid: "ENGINEERING GRID", dots: "DOT GRID", washi: "WASHI", crt: "CRT" },
+  wallTexture: { none: "PLAIN PAPER", pcone: "CONCRETE", cedar: "CEDAR CONCRETE", grid: "ENGINEERING GRID", dots: "DOT GRID", washi: "WASHI", crt: "CRT",
+    "skyline-london": "LONDON SKYLINE", "skyline-new-york": "NEW YORK SKYLINE", "skyline-tokyo": "TOKYO SKYLINE", "skyline-paris": "PARIS SKYLINE", "skyline-singapore": "SINGAPORE SKYLINE",
+    "skyline-shanghai": "SHANGHAI SKYLINE", "skyline-hong-kong": "HONG KONG SKYLINE", "skyline-beijing": "BEIJING SKYLINE", "skyline-dubai": "DUBAI SKYLINE", "skyline-sydney": "SYDNEY SKYLINE",
+  },
   glassType: { none: "", zone: "MAP ZONES", market: "MARKET HALL", platform: "PLATFORM", fence: "IRON FENCE", fluted: "FLUTED GLASS", bronze: "TEA GLASS", frosted: "FROSTED GLASS", clear: "CLEAR GLASS", smoked: "SMOKED GLASS" },
   nodeStyle: { flat: "HAIRLINE FRAME", gallery: "GALLERY FRAME", shelf: "WOOD SHELF", stripe: "MODULE BAR", "wood-core": "HINOKI CORE", "solid-hero": "SOLID FOCUS", "color-block": "COLOUR BLOCKS", sketchy: "SKETCH", interchange: "INTERCHANGE", "station-sign": "STATION SIGN", balcony: "BALCONY FRONT" },
 };

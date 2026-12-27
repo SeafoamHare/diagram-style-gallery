@@ -1,5 +1,6 @@
 import { isDarkHex } from "../../../../core/draw/colour.js";
 import { isGround } from "../../../../core/draw/material.js";
+import { isSkyline, skylineIcon } from "../../../../core/draw/skyline.js";
 import { optionsOf, shortLabel } from "../../../../core/style/labels.js";
 import type { Recipe } from "../../../../core/types";
 import { byId, closest, keepFocus } from "../dom";
@@ -52,9 +53,9 @@ const heading = (text: string, more = "") => `<div class="ctrl-label"${more}>${t
 const pills = (field: keyof Recipe, choices: Choice[], more = "") => `<div class="pill-grid"${more}>${choices.map(([value, label]) =>
   `<button class="pill-choice ${(state.recipe[field] ?? "none") === value ? "active" : ""}" ${typeof value === "number" ? "data-num-field" : "data-field"}="${field}" data-val="${value}">${t(label)}</button>`).join("")}</div>`;
 const allOf = (field: "headerBar" | "frame" | "lineStyle"): Choice[] => optionsOf(field).map((id) => [id, short(field, id)]);
-const tile = (isOn: boolean, data: string, preview: string, label: string) => `
+const tile = (isOn: boolean, data: string, preview: string, label: string, picture = "") => `
   <button class="mat-tile ${isOn ? "active" : ""}" ${data}>
-    <span class="mat-preview" style="${preview}"></span>
+    <span class="mat-preview" style="${preview}">${picture}</span>
     <span class="mat-label">${t(label)}</span>
   </button>`;
 const slider = (field: "wallIntensity" | "lightOpacity" | "shadowStrength" | "glassOpacity", label: string, [min, max, step]: number[]) => `
@@ -76,13 +77,17 @@ function swatches(field: ColourField) {
     </div>`;
 }
 
+const cityOf = (id: string) => short("wallTexture", id).replace(/天際線$| skyline$/, "");
 function wallBody({ wallTexture, wallColor }: Recipe) {
   const [ink, line] = isDarkHex(wallColor) ? ["rgba(255,255,255,0.34)", "rgba(255,255,255,0.18)"] : ["rgba(25,27,30,0.32)", "rgba(25,27,30,0.13)"];
   const tiles = WALLS.map(([id, label, preview]) =>
     tile(wallTexture === id, `data-field="wallTexture" data-val="${id}"`, `--sw-bg:${wallColor};--sw-ink:${ink};--sw-line:${line};background:${preview}var(--sw-bg)`, label));
+  const cities = optionsOf("wallTexture").filter(isSkyline).map((id) =>
+    tile(wallTexture === id, `data-field="wallTexture" data-val="${id}"`, `background:${wallColor}`, cityOf(id), skylineIcon(state.recipe, id)));
   return `<div class="mat-grid">${tiles.join("")}</div>
+    ${heading("城市天際線")}<div class="mat-grid mat-grid-cities">${cities.join("")}</div>
     ${heading("底牆色彩（選深色自動切換暗室文字）")}${swatches("wallColor")}
-    ${wallTexture === "none" ? "" : slider("wallIntensity", "紋理濃淡", [0.04, 0.28, 0.01])}`;
+    ${wallTexture === "none" ? "" : slider("wallIntensity", isSkyline(wallTexture) ? "天際線深淺" : "紋理濃淡", [0.04, 0.28, 0.01])}`;
 }
 const lightBody = ({ lightMode, shadowMode }: Recipe) => `
   ${heading("自然採光光束")}${pills("lightMode", LIGHTS)}

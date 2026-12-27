@@ -1,9 +1,12 @@
 import { blendHex, clamp, hexToRgbStr, isDarkHex } from "./colour.js";
 import { glassArches, railing } from "./signs.js";
+import { isSkyline } from "./skyline.js";
+
+const hasTexture = (r) => r.wallTexture !== "none" && !isSkyline(r.wallTexture);
 
 export function renderWall(r, p) {
   return `<rect width="100%" height="100%" fill="${r.wallColor}" data-layer="wall" style="cursor:pointer"/>
-        ${r.wallTexture !== "none" ? `<rect width="100%" height="100%" fill="url(#${p}-wall-tex)" data-layer="wall" style="cursor:pointer"/>` : ""}`;
+        ${hasTexture(r) ? `<rect width="100%" height="100%" fill="url(#${p}-wall-tex)" data-layer="wall" style="cursor:pointer"/>` : ""}`;
 }
 
 const flatZone = (r, { x, y, w, h }, look) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" stroke="${r.wallColor}" stroke-width="2.5" ${look}/>`;

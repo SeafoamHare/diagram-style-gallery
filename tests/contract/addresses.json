@@ -28,7 +28,7 @@
   "leads": "yf0A_WMoLV",
   "words": "xTlYCWhDFY"
  },
- "llms.txt": "hf9xEbtK0I",
+ "llms.txt": "g33rcvEBsB",
  "sitemap.xml": [
   "https://seafoamhare.github.io/diagram-style-gallery/",
   "https://seafoamhare.github.io/diagram-style-gallery/en/",
@@ -3344,7 +3344,7 @@
  "en/styles/london.html": {
   "lang": "en",
   "title": "London · Lines & Street Signs flowchart style for text or Mermaid",
-  "description": "Draw flowcharts in the London · Lines & Street Signs style from plain text or Mermaid. Download as PNG or SVG. Every branch is a coloured line that you can follow until it meets the others. Boxes are interchanges, groups are market halls under a row of small glass arches, the title is a street nameplate, a bowler hat hangs on the corner of the starting box and a flower-trimmed one on the last end box, and a double-decker bus is parked on the key box.",
+  "description": "Draw flowcharts in the London · Lines & Street Signs style from plain text or Mermaid. Download as PNG or SVG. Every branch is a coloured line that you can follow until it meets the others. Boxes are interchanges, groups are market halls under a row of small glass arches, the title is a street nameplate, a bowler hat hangs on the corner of the starting box and a flower-trimmed one on the last end box, and a double-decker bus is parked on the key box. A pale London skyline runs along the bottom.",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/styles/london.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/london.html",
@@ -3353,15 +3353,15 @@
   ],
   "spec": "/diagram-style-gallery/profiles/london.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/london-everyday.jpg 960x737",
-  "card": "0BhU6TxTU-",
+  "card": "KfeFf7-r6j",
   "anchors": "47DEQpj8HB",
   "leads": "lxSoANCnjw",
-  "words": "jFPunvDRrH"
+  "words": "b4Gb6iL1Un"
  },
  "en/styles/paris.html": {
   "lang": "en",
   "title": "Paris · Balconies & Plaques flowchart style for text or Mermaid",
-  "description": "Draw flowcharts in the Paris · Balconies & Plaques style from plain text or Mermaid. Download as PNG or SVG. Boxes are balconies with a stone cornice and an iron railing, joined by wrought-iron lines, and groups stand behind iron fences. Only the title and the key step get a blue enamel plaque.",
+  "description": "Draw flowcharts in the Paris · Balconies & Plaques style from plain text or Mermaid. Download as PNG or SVG. Boxes are balconies with a stone cornice and an iron railing, joined by wrought-iron lines, and groups stand behind iron fences. Only the title and the key step get a blue enamel plaque. A stone-coloured Paris skyline runs along the bottom.",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/styles/paris.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/paris.html",
@@ -3370,15 +3370,15 @@
   ],
   "spec": "/diagram-style-gallery/profiles/paris.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/paris-everyday.jpg 960x737",
-  "card": "W9pg_CwI4b",
+  "card": "qKd1aUcBwO",
   "anchors": "47DEQpj8HB",
   "leads": "yMng9ra2v4",
-  "words": "8r6dLLll0Y"
+  "words": "L-N7v-pp_O"
  },
  "en/styles/tokyo.html": {
   "lang": "en",
   "title": "Tokyo · Station Platform flowchart style for text or Mermaid",
-  "description": "Draw flowcharts in the Tokyo · Station Platform style from plain text or Mermaid. Download as PNG or SVG. Boxes are station signs whose bands point to the next stop. Lines are the black-and-white railways of a map, decisions are warning yellow, and a row of tactile paving runs along the bottom. A punched ticket hangs on the starting box, a small railway car stops on the key box and the last end box gets a cherry blossom stamp.",
+  "description": "Draw flowcharts in the Tokyo · Station Platform style from plain text or Mermaid. Download as PNG or SVG. Boxes are station signs whose bands point to the next stop. Lines are the black-and-white railways of a map, decisions are warning yellow, and a row of tactile paving runs along the bottom. A punched ticket hangs on the starting box, a small railway car stops on the key box and the last end box gets a cherry blossom stamp. A pale Tokyo skyline with Mount Fuji stands above the paving.",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/styles/tokyo.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/tokyo.html",
@@ -3387,33 +3387,33 @@
   ],
   "spec": "/diagram-style-gallery/profiles/tokyo.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/tokyo-everyday.jpg 960x737",
-  "card": "s9frrzq8nT",
+  "card": "H_1nXS4b1Q",
   "anchors": "47DEQpj8HB",
   "leads": "iQQ7pU-ioJ",
-  "words": "cX63it5NT1"
+  "words": "VEGMdG5j_f"
  },
- "profiles/london.en.md": "uPIu6VOYrd",
+ "profiles/london.en.md": "M4xG3_Yi-f",
  "profiles/london.json": "exists",
- "profiles/london.md": "nIWy7aAmBS",
- "profiles/paris.en.md": "EsLr0Tteio",
+ "profiles/london.md": "d9qrE4Qugv",
+ "profiles/paris.en.md": "t3mKqsH7OK",
  "profiles/paris.json": "exists",
- "profiles/paris.md": "G7KLMlxG2O",
- "profiles/tokyo.en.md": "sPb-kuradn",
+ "profiles/paris.md": "iuEwfoXWae",
+ "profiles/tokyo.en.md": "D6oVPyehzM",
  "profiles/tokyo.json": "exists",
- "profiles/tokyo.md": "L-zeCC7ILG",
- "specimens/london/architecture.html": "4GOTdxIuhc",
- "specimens/london/flowchart.html": "2XjSY8NvUW",
- "specimens/london/sequence.html": "oQG8OCJGtE",
- "specimens/paris/architecture.html": "4HedsW6pqJ",
- "specimens/paris/flowchart.html": "RH6_wGAqDo",
- "specimens/paris/sequence.html": "pgVzCR4MRW",
- "specimens/tokyo/architecture.html": "AmpFq0Ipwl",
- "specimens/tokyo/flowchart.html": "7Sxl497DmJ",
- "specimens/tokyo/sequence.html": "eMeurlw4HO",
+ "profiles/tokyo.md": "nQURnWZloz",
+ "specimens/london/architecture.html": "8BLth-PihN",
+ "specimens/london/flowchart.html": "W3qTo1sLF4",
+ "specimens/london/sequence.html": "jcwTBfnO88",
+ "specimens/paris/architecture.html": "_upVgmzZGr",
+ "specimens/paris/flowchart.html": "7KhO5srG0D",
+ "specimens/paris/sequence.html": "EXUWrhGxAi",
+ "specimens/tokyo/architecture.html": "3CuIQh6ZVt",
+ "specimens/tokyo/flowchart.html": "S0UHR7lk6J",
+ "specimens/tokyo/sequence.html": "495stemwn3",
  "styles/london.html": {
   "lang": "zh-Hant",
   "title": "倫敦・路網與街牌流程圖風格｜貼上文字就能套用",
-  "description": "用「倫敦・路網與街牌」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。每條分支是一條有顏色的路線，一路跟到會合處。方塊是轉乘站，分組是有一排玻璃小拱的市場大棚，標題是街道名牌，起點的角上掛一頂紳士帽，最後的結束掛一頂花飾禮帽，重點方塊上停一台雙層巴士。",
+  "description": "用「倫敦・路網與街牌」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。每條分支是一條有顏色的路線，一路跟到會合處。方塊是轉乘站，分組是有一排玻璃小拱的市場大棚，標題是街道名牌，起點的角上掛一頂紳士帽，最後的結束掛一頂花飾禮帽，重點方塊上停一台雙層巴士。底部是淡灰的倫敦天際線。",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/styles/london.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/london.html",
@@ -3422,15 +3422,15 @@
   ],
   "spec": "/diagram-style-gallery/profiles/london.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/london-everyday.jpg 960x737",
-  "card": "Gel-Zr52pM",
+  "card": "QW-Wjvu4mD",
   "anchors": "47DEQpj8HB",
   "leads": "39gFcVSWcZ",
-  "words": "7t52ml9Dgn"
+  "words": "cuwu-dV6SQ"
  },
  "styles/paris.html": {
   "lang": "zh-Hant",
   "title": "巴黎・陽台與路牌流程圖風格｜貼上文字就能套用",
-  "description": "用「巴黎・陽台與路牌」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。方塊是有石簷和鐵欄杆的陽台，連線是鍛鐵細線，分組圍著鐵柵。只有標題和重點掛上藍色琺瑯路牌。",
+  "description": "用「巴黎・陽台與路牌」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。方塊是有石簷和鐵欄杆的陽台，連線是鍛鐵細線，分組圍著鐵柵。只有標題和重點掛上藍色琺瑯路牌。底部是石灰色的巴黎天際線。",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/styles/paris.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/paris.html",
@@ -3439,15 +3439,15 @@
   ],
   "spec": "/diagram-style-gallery/profiles/paris.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/paris-everyday.jpg 960x737",
-  "card": "50nGdaw0XT",
+  "card": "kfcGb2ogdp",
   "anchors": "47DEQpj8HB",
   "leads": "_lGG_kHgn_",
-  "words": "mcLfB0EJKQ"
+  "words": "uuFs23tlky"
  },
  "styles/tokyo.html": {
   "lang": "zh-Hant",
   "title": "東京・車站月台流程圖風格｜貼上文字就能套用",
-  "description": "用「東京・車站月台」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。方塊是站名牌，底部色帶指向下一站；連線是地圖上的黑白鐵道，判斷用警示黃，圖的底邊鋪一排導盲磚。起點掛一張剪過的車票，重點方塊上停一節小電車，最後的結束蓋一枚櫻花紀念章。",
+  "description": "用「東京・車站月台」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。方塊是站名牌，底部色帶指向下一站；連線是地圖上的黑白鐵道，判斷用警示黃，圖的底邊鋪一排導盲磚。起點掛一張剪過的車票，重點方塊上停一節小電車，最後的結束蓋一枚櫻花紀念章。導盲磚上方是淡灰的東京天際線和富士山。",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/styles/tokyo.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/tokyo.html",
@@ -3456,10 +3456,10 @@
   ],
   "spec": "/diagram-style-gallery/profiles/tokyo.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/tokyo-everyday.jpg 960x737",
-  "card": "BZK7DeuGcy",
+  "card": "qnrrkF0iJH",
   "anchors": "47DEQpj8HB",
   "leads": "RFsXMMDTiy",
-  "words": "S48wFb1lB8"
+  "words": "lFW95LAhLq"
  },
  "thumbs/en/london-architecture.webp": "exists",
  "thumbs/en/london-everyday.jpg": "exists",

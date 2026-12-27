@@ -1,5 +1,6 @@
 import { escapeHtml } from "../../text.js";
 import { renderTitleStrip } from "../header.js";
+import { renderSkyline, skylineHeight } from "../skyline.js";
 import { renderArchitecture } from "./architecture.js";
 import { renderFlowchart } from "./flowchart.js";
 import { renderSequence } from "./sequence.js";
@@ -29,6 +30,13 @@ export function translatePage(page, map, recipe) {
   return translated.replace(/<h1>[\s\S]*?<\/h1>/, () => `<h1>${renderTitleStrip(recipe, title)}</h1>`);
 }
 
+function withSkyline(markup, r, prefix) {
+  const foot = skylineHeight(r, 960);
+  if (!foot) return markup;
+  return markup.replace('viewBox="0 0 960 600"', `viewBox="0 0 960 ${600 + foot}"`)
+    .replace(/<rect width="100%"[^>]*>/, (wall) => `${wall}${renderSkyline(r, prefix, { x: 0, bottom: 600 + foot, width: 960 })}`);
+}
+
 const EXAMPLES = { architecture: renderArchitecture, flowchart: renderFlowchart, sequence: renderSequence };
 
 /**
@@ -39,7 +47,7 @@ const EXAMPLES = { architecture: renderArchitecture, flowchart: renderFlowchart,
  * @returns {string}
  */
 export function renderExample(kind, recipe, prefix, english) {
-  const markup = EXAMPLES[kind](recipe, prefix);
+  const markup = withSkyline(EXAMPLES[kind](recipe, prefix), recipe, prefix);
   return english ? translateDiagram(markup, english) : markup;
 }
 

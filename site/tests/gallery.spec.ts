@@ -102,15 +102,16 @@ test("a style's page shares, copies, downloads and leads to drawing", async ({ p
   await expect(detail(page)).toBeVisible();
 });
 
-test("a heading drawn as its own picture is not taken for the diagram", async ({ page }) => {
-  await page.goto("./#style/deco-gold/flowchart");
-  expect(await copiedBy(page, () => page.click("#btnSideCopyPrompt"))).toContain("960×600 畫布");
+for (const [id, height] of [["deco-gold", 600], ["tokyo", 728]] as const) test(`a heading drawn as its own picture is not taken for the diagram: ${id}`, async ({ page }) => {
+  await page.goto(`./#style/${id}/flowchart`);
+  expect(await copiedBy(page, () => page.click("#btnSideCopyPrompt"))).toContain(`960×${height} 畫布`);
   await page.click("#sideMore summary");
   const spec = await copiedBy(page, () => page.click("#btnSideSpec"));
-  expect(spec).toContain('viewBox="0 0 960 600"');
+  expect(spec).toContain(`viewBox="0 0 960 ${height}"`);
+  expect(spec.includes("## 天際線")).toBe(id === "tokyo");
   expect(spec).toContain("## 可直接貼用的 SVG 定義");
   expect(spec).not.toContain("頁面標題: —");
-  expect((await downloadedBy(page, () => page.click("#btnSideSvg"))).text).toContain('viewBox="0 0 960 600"');
+  expect((await downloadedBy(page, () => page.click("#btnSideSvg"))).text).toContain(`viewBox="0 0 960 ${height}"`);
 });
 
 test("the two halves of the site lead back to each other", async ({ page }) => {
