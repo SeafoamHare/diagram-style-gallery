@@ -102,6 +102,17 @@ test("a style's page shares, copies, downloads and leads to drawing", async ({ p
   await expect(detail(page)).toBeVisible();
 });
 
+test("a heading drawn as its own picture is not taken for the diagram", async ({ page }) => {
+  await page.goto("./#style/deco-gold/flowchart");
+  expect(await copiedBy(page, () => page.click("#btnSideCopyPrompt"))).toContain("960×600 畫布");
+  await page.click("#sideMore summary");
+  const spec = await copiedBy(page, () => page.click("#btnSideSpec"));
+  expect(spec).toContain('viewBox="0 0 960 600"');
+  expect(spec).toContain("## 可直接貼用的 SVG 定義");
+  expect(spec).not.toContain("頁面標題: —");
+  expect((await downloadedBy(page, () => page.click("#btnSideSvg"))).text).toContain('viewBox="0 0 960 600"');
+});
+
 test("the two halves of the site lead back to each other", async ({ page }) => {
   await page.goto("./#composer");
   await page.click("#btnModeGallery");
