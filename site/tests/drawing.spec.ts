@@ -346,16 +346,21 @@ test.describe("style, colour and highlight", () => {
     await expect.poll(() => markup(page)).not.toBe(marked);
   });
 
-  test("a pair of hats can be put on the first and last box of any style", async ({ page }) => {
+  test("markers can be put on the first and last box of any style", async ({ page }) => {
     await page.goto("./#composer/mine/blueprint");
     await source(page).fill("flowchart TD\n a([一]) --> b[二]\n b --> c([三])");
     await expect(boxes(page)).toHaveCount(3);
-    const hats = async () => [...(await markup(page)).matchAll(/rotate\((-?36)\)/g)].map(([, lean]) => lean);
+    const found = async (mark: RegExp) => [...(await markup(page)).matchAll(mark)].map(([, lean]) => lean);
+    const hats = () => found(/rotate\((-?36)\)/g);
+    const ticket = () => found(/rotate\((-22)\)/g);
     expect(await hats()).toEqual([]);
     await page.click("#advanced > summary");
-    await page.click('[data-toggle-layer="colors"]');
-    await page.locator('[data-field="frame"][data-val="hats"]').click();
+    await page.click('[data-toggle-layer="nodes"]');
+    await page.locator('[data-field="endMarks"][data-val="hats"]').click();
     await expect.poll(hats).toEqual(["-36", "36"]);
+    await page.locator('[data-field="endMarks"][data-val="ticket"]').click();
+    await expect.poll(ticket).toEqual(["-22"]);
+    expect(await hats()).toEqual([]);
   });
 
   test("a box is renamed, highlighted and followed by another one on the picture itself", async ({ page }) => {

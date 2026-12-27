@@ -9,12 +9,15 @@ import { buildPromptFromRecipe } from "../../core/style/prompt.js";
 import { recipeOf, templates } from "../content.js";
 
 const LONDON = recipeOf("london");
+const TOKYO = recipeOf("tokyo");
 const BODY = /<g style="pointer-events:none"><rect x="([\d.-]+)" y="([\d.-]+)" width="34" height="19.5"/g;
+const CAR = /<g transform="translate\(([\d.-]+) ([\d.-]+)\)" style="pointer-events:none"><path d="M2 0.8H35.4/g;
 const draw = (plan, recipe = LONDON) => renderUserDiagram(recipe, "t", { plan, title: "" });
 const busesOn = (plan, recipe) => [...draw(plan, recipe).matchAll(BODY)].map(([, x, y]) => ({ x: Number(x), y: Number(y), w: 34, h: 22.5 }));
+const carsOn = (plan) => [...draw(plan, TOKYO).matchAll(CAR)].map(([, x, y]) => ({ x: Number(x), y: Number(y), w: 40, h: 18.5 }));
 const planned = (text, options) => planOf(text, options).plan;
 const meets = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
-const parkedOn = (plan, bus) => plan.nodes.find((n) => bus.x >= n.x && bus.x + 34 <= n.x + n.w && Math.abs(n.y - bus.y - 23.9) < 0.2)?.id;
+const parkedOn = (plan, bus) => plan.nodes.find((n) => bus.x >= n.x && bus.x + bus.w <= n.x + n.w && Math.abs(n.y - bus.y - bus.h - 1.4) < 0.2)?.id;
 
 test("one bus is parked on the first key box, and none where nothing is marked", () => {
   const two = planned("flowchart TD\n s([start]) --> a[one]:::core\n a --> b[two]:::core\n b --> e([end])");
@@ -26,7 +29,7 @@ test("one bus is parked on the first key box, and none where nothing is marked",
   assert.deepEqual(busesOn(talk).map((bus) => parkedOn(talk, bus)), ["A"]);
 });
 
-test("the bus covers no connector, name, label or box", () => {
+for (const [name, vehiclesOn] of [["bus", busesOn], ["train", carsOn]]) test(`the ${name} covers no connector, name, label or box`, () => {
   const texts = [
     ...templates.flatMap((x) => [x.zh.text, x.en.text, x.zh.variant.text, x.en.variant.text]),
     "flowchart TD\n subgraph a very long name for one group\n k[key]:::core\n end\n a[one] --> k",
@@ -39,7 +42,7 @@ test("the bus covers no connector, name, label or box", () => {
     for (const { id, shape } of first.nodes) {
       if (shape === "diamond") continue;
       const plan = planned(text, { focus: id });
-      for (const bus of busesOn(plan)) {
+      for (const bus of vehiclesOn(plan)) {
         seen++;
         assert.ok(bus.x >= 0 && bus.y >= 0, text);
         for (const e of plan.edges || []) {
@@ -54,7 +57,15 @@ test("the bus covers no connector, name, label or box", () => {
     }
   }
   assert.ok(seen > 50, `${seen}`);
-  assert.equal(busesOn(planned("flowchart TD\n subgraph a very long name for one group\n k[key]:::core\n end\n a[one] --> k")).length, 0);
+  assert.equal(vehiclesOn(planned("flowchart TD\n subgraph a very long name for one group\n k[key]:::core\n end\n a[one] --> k")).length, 0);
+});
+
+test("one railway car stops on the first key box, behind the connectors", () => {
+  const two = planned("flowchart TD\n s([start]) --> a[one]:::core\n a --> b[two]:::core\n b --> e([end])");
+  assert.deepEqual(carsOn(two).map((car) => parkedOn(two, car)), ["a"]);
+  assert.equal(carsOn(planned("flowchart TD\n a[one] --> b[two]")).length, 0);
+  const svg = draw(two, TOKYO);
+  assert.ok(svg.search(CAR) < svg.indexOf('data-layer="connectors"'));
 });
 
 test("the bus is drawn behind the connectors", () => {
@@ -70,6 +81,11 @@ test("a marker travels in a link with or without a line style, and other links s
   assert.deepEqual(decodeRecipe(code(marked), {}).recipe, marked);
   assert.deepEqual(decodeRecipe(code(LONDON), {}).recipe, LONDON);
   assert.equal(values(marked).length, 30);
+  const ended = { ...blueprint, endMarks: "ticket" };
+  assert.deepEqual(decodeRecipe(code(ended), {}).recipe, ended);
+  assert.deepEqual(decodeRecipe(code(TOKYO), {}).recipe, TOKYO);
+  assert.equal(values(ended).length, 31);
+  assert.equal(code({ ...blueprint, endMarks: "none" }), code(blueprint));
   assert.equal(values({ ...blueprint, lineStyle: "metro" }).length, 29);
   assert.equal(code({ ...blueprint, focusMark: "none" }), code(blueprint));
 });
@@ -77,5 +93,6 @@ test("a marker travels in a link with or without a line style, and other links s
 test("the prompt describes the marker only where there is one, and asks for no particular model", () => {
   assert.match(buildPromptFromRecipe(LONDON, "London", "en"), /Double-decker bus .*no logo, lettering or particular model/);
   assert.match(buildPromptFromRecipe(LONDON, "倫敦", "zh"), /不含標誌、文字或特定車款/);
+  assert.match(buildPromptFromRecipe(TOKYO, "Tokyo", "en"), /Railway car .*no logo, lettering or particular model/);
   assert.doesNotMatch(buildPromptFromRecipe(recipeOf("blueprint"), "x", "en"), /key box/i);
 });

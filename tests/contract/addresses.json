@@ -28,7 +28,7 @@
   "leads": "yf0A_WMoLV",
   "words": "xTlYCWhDFY"
  },
- "llms.txt": "JGuWiyffAN",
+ "llms.txt": "hf9xEbtK0I",
  "sitemap.xml": [
   "https://seafoamhare.github.io/diagram-style-gallery/",
   "https://seafoamhare.github.io/diagram-style-gallery/en/",
@@ -3378,7 +3378,7 @@
  "en/styles/tokyo.html": {
   "lang": "en",
   "title": "Tokyo · Station Platform flowchart style for text or Mermaid",
-  "description": "Draw flowcharts in the Tokyo · Station Platform style from plain text or Mermaid. Download as PNG or SVG. Boxes are station signs whose bands point to the next stop. Lines are the black-and-white railways of a map, decisions are warning yellow, and a row of tactile paving runs along the bottom.",
+  "description": "Draw flowcharts in the Tokyo · Station Platform style from plain text or Mermaid. Download as PNG or SVG. Boxes are station signs whose bands point to the next stop. Lines are the black-and-white railways of a map, decisions are warning yellow, and a row of tactile paving runs along the bottom. A punched ticket hangs on the starting box, a small railway car stops on the key box and the last end box gets a cherry blossom stamp.",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/styles/tokyo.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/tokyo.html",
@@ -3387,10 +3387,10 @@
   ],
   "spec": "/diagram-style-gallery/profiles/tokyo.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/tokyo-everyday.jpg 960x737",
-  "card": "AW2L3ZZfiJ",
+  "card": "s9frrzq8nT",
   "anchors": "47DEQpj8HB",
   "leads": "iQQ7pU-ioJ",
-  "words": "siRMpFDdCp"
+  "words": "kWubdTJpmh"
  },
  "profiles/london.en.md": "yuQ7ENq4YO",
  "profiles/london.json": "exists",
@@ -3398,9 +3398,9 @@
  "profiles/paris.en.md": "M36AyR5WPO",
  "profiles/paris.json": "exists",
  "profiles/paris.md": "U7naplocJK",
- "profiles/tokyo.en.md": "24N--YjmCl",
+ "profiles/tokyo.en.md": "nbOIo10gsi",
  "profiles/tokyo.json": "exists",
- "profiles/tokyo.md": "1QUVaQO7Iy",
+ "profiles/tokyo.md": "Z9cceR5FmG",
  "specimens/london/architecture.html": "4GOTdxIuhc",
  "specimens/london/flowchart.html": "2XjSY8NvUW",
  "specimens/london/sequence.html": "oQG8OCJGtE",
@@ -3447,7 +3447,7 @@
  "styles/tokyo.html": {
   "lang": "zh-Hant",
   "title": "東京・車站月台流程圖風格｜貼上文字就能套用",
-  "description": "用「東京・車站月台」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。方塊是站名牌，底部色帶指向下一站；連線是地圖上的黑白鐵道，判斷用警示黃，圖的底邊鋪一排導盲磚。",
+  "description": "用「東京・車站月台」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。方塊是站名牌，底部色帶指向下一站；連線是地圖上的黑白鐵道，判斷用警示黃，圖的底邊鋪一排導盲磚。起點掛一張剪過的車票，重點方塊上停一節小電車，最後的結束蓋一枚櫻花紀念章。",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/styles/tokyo.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/tokyo.html",
@@ -3456,10 +3456,10 @@
   ],
   "spec": "/diagram-style-gallery/profiles/tokyo.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/tokyo-everyday.jpg 960x737",
-  "card": "Y76cxe66DW",
+  "card": "BZK7DeuGcy",
   "anchors": "47DEQpj8HB",
   "leads": "RFsXMMDTiy",
-  "words": "O_XLzYh3tz"
+  "words": "zshIfB41kC"
  },
  "thumbs/en/london-architecture.webp": "exists",
  "thumbs/en/london-everyday.jpg": "exists",

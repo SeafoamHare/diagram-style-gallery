@@ -2,8 +2,8 @@ import { escapeHtml } from "../text.js";
 import { flowBody, sequenceBody } from "./body.js";
 import { isFineLine, renderConnector, renderStops, routeColours } from "./connector.js";
 import { buildDefs } from "./defs.js";
+import { renderEnds } from "./ends.js";
 import { FRAME_PAD, renderFrame } from "./frame.js";
-import { renderHats } from "./hats.js";
 import { renderHeader } from "./header.js";
 import { handPath, roundedPath } from "./line.js";
 import { renderLightOverlay, renderWall } from "./material.js";
@@ -73,7 +73,7 @@ export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio }) {
         ${renderFrame(r, W, H, top, title)}
         ${head.svg ? `<g data-layer="heading">${head.svg}</g>` : ""}
         <g transform="translate(${dx} ${dy})">
-        ${body}${renderHats(r, plan)}
+        ${body}${renderEnds(r, plan)}
         </g>
         ${r.lightMode !== "none" ? `<g transform="scale(${+(W / 960).toFixed(4)} ${+(H / 600).toFixed(4)})">${renderLightOverlay(r, p)}</g>` : ""}
       </svg>`;

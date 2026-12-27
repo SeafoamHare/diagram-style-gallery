@@ -51,8 +51,9 @@
     "titleFont": "sans",
     "eyebrowTag": "LONDON · LINES",
     "headerBar": "nameplate",
-    "frame": "hats",
+    "frame": "none",
     "lineStyle": "metro",
-    "focusMark": "bus"
+    "focusMark": "bus",
+    "endMarks": "hats"
   }
 }

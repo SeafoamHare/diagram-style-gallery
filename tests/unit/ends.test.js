@@ -1,19 +1,20 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { renderUserDiagram } from "../../core/draw/diagram.js";
-import { hatsOf, renderHats } from "../../core/draw/hats.js";
+import { endsOf, renderEnds } from "../../core/draw/ends.js";
 import { planOf } from "../../core/plan.js";
 import { buildPromptFromRecipe } from "../../core/style/prompt.js";
 import { recipeOf, templates } from "../content.js";
 
 const LONDON = recipeOf("london");
+const TOKYO = recipeOf("tokyo");
 const LEAN = /rotate\((-?36)\)/g;
-const BUS = /<rect x="[\d.-]+" y="[\d.-]+" width="34" height="19.5"/g;
+const VEHICLE = /<rect x="[\d.-]+" y="[\d.-]+" width="34" height="19.5"|<path d="M2 0.8H35.4/g;
 const planned = (text, options) => planOf(text, options).plan;
 const hatsOn = (text, { recipe = LONDON, ...options } = {}) => {
   const plan = planned(text, options);
-  const hats = hatsOf(recipe, plan);
-  assert.deepEqual([...renderHats(recipe, plan).matchAll(LEAN)].map(([, lean]) => Number(lean)), hats.map((hat) => hat.lean));
+  const hats = endsOf(recipe, plan);
+  assert.deepEqual([...renderEnds(recipe, plan).matchAll(LEAN)].map(([, lean]) => Number(lean)), hats.map((hat) => hat.lean));
   return Object.fromEntries(hats.map(({ side, node }) => [side, node.id]));
 };
 const meets = (a, b, room = 0) => a.x < b.x + b.w + room && a.x + a.w > b.x - room && a.y < b.y + b.h + room && a.y + a.h > b.y - room;
@@ -37,10 +38,10 @@ test("a flowered hat hangs on the last end box, whichever way the diagram runs",
 test("no hat hangs in a group, or where nothing starts or ends", () => {
   assert.deepEqual(hatsOn("flowchart TD\n subgraph shop\n s([start]) --> a[one] --> e([end])\n end\n a --> b"), {});
   assert.deepEqual(hatsOn("flowchart TD\n a[one] --> b[two]"), {});
-  assert.deepEqual(hatsOn("flowchart TD\n s([start]) --> e([end])", { recipe: { ...LONDON, frame: "none" } }), {});
+  assert.deepEqual(hatsOn("flowchart TD\n s([start]) --> e([end])", { recipe: { ...LONDON, endMarks: "none" } }), {});
 });
 
-test("the hats cover no connector, label, group or other box, and stay on the page", () => {
+for (const recipe of [LONDON, TOKYO]) test(`the ${recipe.endMarks} cover no connector, label, group or other box, and stay on the page`, () => {
   const crowd = (count) => `flowchart TD\n${Array.from({ length: count }, (_, i) => ` n${i}[box ${i}] --> e([end])`).join("\n")}`;
   const texts = [
     ...templates.flatMap((x) => [x.zh.text, x.en.text, x.zh.variant.text, x.en.variant.text]),
@@ -50,7 +51,7 @@ test("the hats cover no connector, label, group or other box, and stay on the pa
   let seen = 0;
   for (const text of texts) {
     const plan = planned(text);
-    for (const { node, box } of hatsOf(LONDON, plan)) {
+    for (const { node, box } of endsOf(recipe, plan)) {
       seen++;
       assert.ok(box.x >= 0 && box.y >= 0 && box.x + box.w <= plan.width && box.y + box.h <= plan.height, text);
       for (const e of plan.edges || []) {
@@ -64,16 +65,31 @@ test("the hats cover no connector, label, group or other box, and stay on the pa
     }
   }
   assert.ok(seen > 15, `${seen}`);
-  assert.deepEqual(hatsOn(crowd(3)), { right: "e" });
+  assert.deepEqual(endsOf(recipe, planned(crowd(3))).map(({ node }) => node.id), ["e"]);
+  assert.deepEqual(endsOf(recipe, planned(crowd(6))), []);
 });
 
-test("an end box that is also the key box keeps its hat and gets no bus", () => {
-  const svg = renderUserDiagram(LONDON, "t", { plan: planned("flowchart TD\n s([start]) --> a[one] --> e([end]):::core"), title: "" });
-  assert.deepEqual([...svg.matchAll(LEAN)].map(([, lean]) => lean), ["-36", "36"]);
-  assert.equal([...svg.matchAll(BUS)].length, 0);
+test("an end box that is also the key box keeps its marker and gets no bus or train", () => {
+  const draw = (recipe, key) => renderUserDiagram(recipe, "t", { plan: planned(`flowchart TD\n s([start]) --> a[one] --> e([end])\n class ${key} core`), title: "" });
+  for (const recipe of [LONDON, TOKYO]) {
+    assert.equal(endsOf(recipe, planned("flowchart TD\n s([start]) --> a[one] --> e([end]):::core")).length, 2);
+    assert.equal([...draw(recipe, "a").matchAll(VEHICLE)].length, 1);
+    assert.equal([...draw(recipe, "e").matchAll(VEHICLE)].length, 0);
+  }
 });
 
-test("the prompt describes both hats", () => {
+test("a ticket hangs on the first box and a stamp on the last one", () => {
+  const marks = renderEnds(TOKYO, planned("flowchart TD\n s([start]) --> a[one] --> e([end])"));
+  assert.equal([...marks.matchAll(/rotate\(-22\)/g)].length, 1);
+  assert.equal([...marks.matchAll(/<circle r="13"/g)].length, 1);
+  assert.ok(marks.includes("#c8402f"));
+  assert.doesNotMatch(marks, /<text|NaN|undefined/);
+});
+
+test("the prompt describes the markers at both ends only where there are any", () => {
+  assert.match(buildPromptFromRecipe(TOKYO, "Tokyo", "en"), /Ticket and stamp .*no lettering or logo/);
+  assert.match(buildPromptFromRecipe(TOKYO, "東京", "zh"), /車票與紀念章（.*不含文字或標誌/);
+  assert.doesNotMatch(buildPromptFromRecipe(recipeOf("blueprint"), "x", "en"), /start and the end/i);
   assert.match(buildPromptFromRecipe(LONDON, "London", "en"), /Pair of hats \(a bowler .* flower-trimmed hat .* last end box/);
   assert.match(buildPromptFromRecipe(LONDON, "倫敦", "zh"), /一對帽子（圓頂禮帽.*花飾禮帽/);
 });

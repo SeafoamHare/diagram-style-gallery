@@ -66,6 +66,20 @@ export function flowerHat(place, ink, band, bloom, wall) {
   return hat(place, { shape: `${crown}${brim}`, ink }, wall, `<path d="M-9 -6.4C-4 -5.8 4 -5.8 9 -6.4" fill="none" stroke="${band}" stroke-width="1.5"/>${flower(-7.2, -8, 2.1)}${flower(-3, -6.2, 1.5)}`);
 }
 
+const petal = (turn, fill) => `<path transform="rotate(${turn})" d="M0 -1.2C-4.6 -3.6 -4.8 -8 -1.9 -10L0 -8.3L1.9 -10C4.8 -8 4.6 -3.6 0 -1.2Z" fill="${fill}"/>`;
+
+export function punchedTicket({ x, y }, { paper, ink, band, wall }) {
+  const card = "M-16 -17.5H4.4V-13.6L7 -15.4L9.6 -13.6V-17.5H16V-0.5H-16Z";
+  return `<g transform="translate(${f(x)} ${f(y)}) rotate(-22)" style="pointer-events:none">`
+    + `<path d="${card}" fill="${wall}" stroke="${wall}" stroke-width="4" stroke-linejoin="round"/><path d="${card}" fill="${paper}" stroke="${ink}" stroke-width="1.3" stroke-linejoin="round"/>`
+    + `<path d="M-15.3 -2.9H15.3" stroke="${band}" stroke-width="3.4"/><path d="M-9 -9.2H4" stroke="${ink}" stroke-width="1.8"/><path d="M3 -12L8 -9.2L3 -6.4Z" fill="${ink}"/></g>`;
+}
+
+export function cherryStamp({ x, y }, { red, paper, wall }) {
+  return `<g transform="translate(${f(x + 2.2)} ${f(y - 8.7)}) rotate(6)" style="pointer-events:none"><circle r="15.5" fill="${wall}"/><circle r="13" fill="${paper}" stroke="${red}" stroke-width="1.7"/>`
+    + `${[0, 72, 144, 216, 288].map((turn) => petal(turn, red)).join("")}<circle r="1.7" fill="${paper}"/></g>`;
+}
+
 export function glassArches({ x, y, w }, { glass, shine, bar, rim }) {
   const [inset, bay, rise] = [10, 34, 9.5];
   const span = w - inset * 2;
@@ -88,4 +102,14 @@ export function doubleDecker({ x, y }, { body, ink, glass, hub }) {
   const wheels = (radius, fill) => [8, 22].map((dx) => `<circle cx="${f(x + dx)}" cy="${f(y + BUS.h - 3.4)}" r="${radius}" fill="${fill}"/>`).join("");
   return `<g style="pointer-events:none"><rect x="${f(x)}" y="${f(y)}" width="${BUS.w}" height="19.5" rx="2.6" fill="${body}" stroke="${ink}" stroke-width="1.3"/>`
     + `<path d="${row(5, 2.8, 4.6)}${row(4, 10, 4.2)}${pane(26.6, 10, 8)}" fill="${glass}"/>${wheels(3.4, ink)}${wheels(1.2, hub)}</g>`;
+}
+
+export const TRAIN = { w: 40, h: 18.5 };
+export function railCar({ x, y }, { body, ink, glass, band }) {
+  const doors = [7.6, 23.4];
+  const pane = (dx, w) => `M${dx} 3.8h${w}v4.8h${-w}z`;
+  return `<g transform="translate(${f(x)} ${f(y)})" style="pointer-events:none"><path d="M2 0.8H35.4Q39 0.8 39.2 5V15.2H0.8V2Q0.8 0.8 2 0.8Z" fill="${body}" stroke="${ink}" stroke-width="1.3" stroke-linejoin="round"/>`
+    + `<path d="M1.4 11.6H38.6" stroke="${band}" stroke-width="2.6"/><path d="${pane(2.6, 3.6)}${pane(14.8, 7)}M31.4 3.8H34.8Q37 3.8 37.2 6V8.6H31.4Z" fill="${glass}"/>`
+    + `<path d="${doors.map((dx) => `M${dx} 3.4h5.6v11.6h-5.6zM${f(dx + 2.8)} 3.4v11.6`).join("")}" fill="${body}" stroke="${ink}" stroke-width="0.7"/><path d="${doors.flatMap((dx) => [dx + 0.9, dx + 3.5]).map((dx) => `M${f(dx)} 4.8h1.2v3.6h-1.2z`).join("")}" fill="${glass}"/>`
+    + `${[7.5, 13, 27, 32.5].map((cx) => `<circle cx="${cx}" cy="16.3" r="2" fill="${ink}"/>`).join("")}</g>`;
 }
