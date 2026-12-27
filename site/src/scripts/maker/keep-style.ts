@@ -2,11 +2,12 @@ import { encodeRecipe, ownStyleUrl, submissionUrl } from "../../../../core/link.
 import { sanitizeRecipe } from "../../../../core/style/recipe.js";
 import type { Recipe } from "../../../../core/types";
 import { EXAMPLE_TEXT } from "../../pictures";
+import { siteAddress } from "../ask-ai";
 import { byId } from "../dom";
 import { language, t } from "../language";
 import { ownStyles, saveOwnStyle } from "../own-styles";
 import { publicStyles } from "../shown-styles";
-import { copyText, offer, toast } from "../toast";
+import { copyText, offer, shareLink, toast } from "../toast";
 import { changed, onChange, state } from "./state";
 import { isChanged, loadStyle, pickStyle } from "./style";
 
@@ -41,11 +42,20 @@ function copyLink() {
 }
 
 const isPublicName = (name: string) => publicStyles.some((s) => s.name.zh === name || s.name.en === name);
-const codeOf = (recipe: Recipe) => encodeRecipe({ name: "", diagram: "mine", recipe });
+const codeOf = (recipe: Recipe, name = "") => encodeRecipe({ name, diagram: "mine", recipe });
 const NOT_SAVED = "儲存失敗：瀏覽器空間不足或已停用儲存，請先用「複製 JSON」備份";
 
-const upload = (id: string) => ({
-  label: t("上傳到 GitHub"),
+const shareWithSelf = (id: string) => ({
+  label: t("分享給自己"),
+  run() {
+    const style = ownStyles().find((s) => s.id === id);
+    if (!style?.recipe) return;
+    const name = style.name.zh;
+    void shareLink(`${siteAddress()}#r/${codeOf(style.recipe, name)}`, name, t("已複製連結，貼到聊天或筆記裡留著"));
+  },
+});
+const submitToAll = (id: string) => ({
+  label: t("投稿給大家"),
   run() {
     if (!ownStyles().some((s) => s.id === id)) return;
     if (state.editingId !== id) pickStyle(id);
@@ -81,10 +91,10 @@ function saveAsOwn(isNew: boolean) {
   }
   Object.assign(state, { editingId: id, name, baseId: id, original: { ...state.recipe }, mainColor: "", isBorrowed: false });
   changed();
-  if (isFirst) offer({ title: t("已存好，但隨時可能會消失"), detail: t("喜歡的話，記得上傳到 GitHub。"), choices: [upload(id)] });
+  if (isFirst) offer({ title: t("已存好，但隨時可能會消失"), detail: t("喜歡的話，記得分享給自己，或投稿給大家。"), choices: [shareWithSelf(id), submitToAll(id)] });
   else if (!editing) toast(t("已存成「{0}」，在所有風格的最前面", name));
   else if (!editing.recipe || codeOf(editing.recipe) === codeOf(state.recipe)) toast(t("已更新「{0}」✓", name));
-  else offer({ title: t("已更新，但隨時可能會消失"), detail: t("喜歡的話，記得上傳到 GitHub。"), choices: [upload(id), putBack(id, editing.recipe)] });
+  else offer({ title: t("已更新，但隨時可能會消失"), detail: t("喜歡的話，記得分享給自己，或投稿給大家。"), choices: [shareWithSelf(id), submitToAll(id), putBack(id, editing.recipe)] });
 }
 
 function importRecipe() {

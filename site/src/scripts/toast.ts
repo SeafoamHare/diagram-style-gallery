@@ -52,9 +52,9 @@ export function offer({ title, detail, choices }: Offer) {
   show([textIn("p", "toast-title", title), textIn("p", "toast-detail", detail), row, close], true, TIME_TO_CHOOSE);
 }
 
-export async function copyText(text: string, what: string) {
-  toast((await copy(text)) ? t("已複製 {0}", what) : t("複製失敗，請手動選取"));
+export async function copyText(text: string, what: string, done = t("已複製 {0}", what)) {
+  toast((await copy(text)) ? done : t("複製失敗，請手動選取"));
 }
-export async function shareLink(url: string, title: string) {
-  if (!(await shareSheet({ title, url }))) await copyText(url, t("連結"));
+export async function shareLink(url: string, title: string, done?: string) {
+  if (!(await shareSheet({ title, url }))) await copyText(url, t("連結"), done);
 }

@@ -132,7 +132,7 @@ test("the reminder after saving covers neither the header nor the buttons below"
     await page.click("#btnModeGallery");
     await expect(page.locator(".card").first()).toBeVisible();
     await expect(reminder).toBeVisible();
-    await reminder.getByRole("button", { name: "上傳到 GitHub" }).click();
+    await reminder.getByRole("button", { name: "投稿給大家" }).click();
     await expect(page.locator("#submitDialog")).toBeVisible();
   }
 });

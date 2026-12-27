@@ -46,20 +46,37 @@ test("the menu works by keyboard and gives the focus back", async ({ page }) => 
   await page.keyboard.press("Enter");
   await expect(toast(page)).toContainText("隨時可能會消失");
   await expect(page.locator("#moreMenu > summary")).toBeFocused();
-  await toast(page).getByRole("button", { name: "上傳到 GitHub" }).focus();
+  await toast(page).getByRole("button", { name: "投稿給大家" }).focus();
   await page.keyboard.press("Enter");
   await expect(dialog(page)).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator("#moreMenu > summary")).toBeFocused();
 });
 
-test("the reminder leads to the upload, and the link kept there brings a lost style back", async ({ page, visitor }) => {
+test("the link shared with oneself brings a lost style back", async ({ page, visitor }) => {
+  await page.goto("./#composer/mine/braun");
+  await page.click('#mainColor [data-main="#5b3fa8"]');
+  await fromMenu(page, "#btnCompSave");
+  const [saved] = JSON.parse(await stored(page, "dsg_custom_styles_v1"));
+  const link = await copiedBy(page, () => toast(page).getByRole("button", { name: "分享給自己" }).click());
+  await expect(toast(page)).toContainText("已複製連結");
+
+  const other = await visitor();
+  await other.goto(link);
+  await expect(toast(other)).toContainText("已套用連結裡的風格");
+  await fromMenu(other, "#btnCompSave");
+  await expect(toast(other)).toContainText("隨時可能會消失");
+  const [restored] = JSON.parse(await stored(other, "dsg_custom_styles_v1"));
+  expect(restored).toMatchObject({ name: saved.name, recipe: saved.recipe });
+});
+
+test("the reminder leads to the submission, and the link kept there brings a lost style back", async ({ page, visitor }) => {
   await page.goto("./#composer/mine/braun");
   await page.click('#mainColor [data-main="#5b3fa8"]');
   await fromMenu(page, "#btnCompSave");
   const [saved] = JSON.parse(await stored(page, "dsg_custom_styles_v1"));
   await page.click('[data-pick="mondrian"]');
-  await toast(page).getByRole("button", { name: "上傳到 GitHub" }).click();
+  await toast(page).getByRole("button", { name: "投稿給大家" }).click();
   await expect(dialog(page)).toBeVisible();
   await expect(page.locator("#submitName")).toHaveValue(saved.name);
   const link = await copiedBy(page, () => page.click("#btnSubmitLink"));
