@@ -1,3 +1,4 @@
+import { readDecorations } from "./draw/decorations.js";
 import { PAPERS } from "./paper.js";
 import { REPO, SITE } from "./project.js";
 import { OPTIONAL_FIELDS, sanitizeRecipe } from "./style/recipe.js";
@@ -34,9 +35,11 @@ function fromBase64Url(code) {
  * @returns {string}
  */
 export function encodeRecipe({ name, diagram, recipe, mine }) {
+  /** @type {any[]} */
   const data = [1, name || "", DIAGRAMS.indexOf(diagram), valuesOf(recipe)];
   if (diagram === "mine" && mine && mine.source.trim()) {
-    data.push(mine.source, mine.title, mine.focus === undefined ? null : mine.focus, mine.dir || "", ...(mine.paper ? [mine.paper] : []));
+    const { paper, decorations } = mine;
+    data.push(mine.source, mine.title, mine.focus === undefined ? null : mine.focus, mine.dir || "", ...(paper || decorations ? [paper || ""] : []), ...(decorations ? [decorations] : []));
   }
   return toBase64Url(JSON.stringify(data));
 }
@@ -75,18 +78,19 @@ export function decodeDraw(hash) {
  */
 export function decodeRecipe(code, base) {
   try {
-    const [version, name, diagram, values, source, title, focus, dir, paper] = JSON.parse(fromBase64Url(code));
+    const [version, name, diagram, values, source, title, focus, dir, paper, chosen] = JSON.parse(fromBase64Url(code));
     if (version !== 1 || !Array.isArray(values)) return null;
     const raw = {};
     LINK_KEYS.forEach((k, i) => { if (values[i] !== undefined && values[i] !== null) raw[k] = values[i]; });
     const { recipe, invalid } = sanitizeRecipe(raw, base);
     if (invalid.length) return null;
     const hasMine = typeof source === "string";
+    const decorations = readDecorations(chosen);
     return {
       name: String(name || "").slice(0, 60),
       diagram: DIAGRAMS[diagram] || "architecture",
       recipe,
-      mine: hasMine ? { source: source.slice(0, MAX_SOURCE), title: String(title || "").slice(0, 120), ...(typeof focus === "string" && { focus: focus.slice(0, 200) }), ...(/^(?:LR|TD)$/.test(dir) && { dir }), ...(Object.hasOwn(PAPERS, paper) && { paper }) } : null,
+      mine: hasMine ? { source: source.slice(0, MAX_SOURCE), title: String(title || "").slice(0, 120), ...(typeof focus === "string" && { focus: focus.slice(0, 200) }), ...(/^(?:LR|TD)$/.test(dir) && { dir }), ...(Object.hasOwn(PAPERS, paper) && { paper }), ...(decorations && { decorations }) } : null,
     };
   } catch { return null; }
 }

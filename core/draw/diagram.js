@@ -1,8 +1,8 @@
 import { escapeHtml } from "../text.js";
 import { flowBody, sequenceBody } from "./body.js";
 import { isFineLine, renderConnector, renderStops, routeColours } from "./connector.js";
+import { decorationsOn } from "./decorations.js";
 import { buildDefs } from "./defs.js";
-import { renderEnds } from "./ends.js";
 import { FRAME_PAD, renderFrame } from "./frame.js";
 import { renderHeader } from "./header.js";
 import { handPath, roundedPath } from "./line.js";
@@ -63,7 +63,9 @@ export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio }) {
     return renderNodeBox(r, p, { ...n, kind: NODE_KINDS[n.role], rxOverride });
   };
   const stops = (links) => renderStops(r, links, scale);
-  const body = plan.kind === "sequence" ? sequenceBody(r, p, plan, { tone, drawLink, drawNode, stops }) : flowBody(r, p, plan, { colourOf, drawLink, drawNode, stops });
+  const decorations = decorationsOn(r, plan);
+  const [behind, inFront] = [true, false].map((side) => decorations.filter((one) => Boolean(one.isBehind) === side).map((one) => one.svg).join(""));
+  const body = plan.kind === "sequence" ? sequenceBody(r, p, plan, { tone, drawLink, drawNode, stops, behind }) : flowBody(r, p, plan, { colourOf, drawLink, drawNode, stops, behind });
 
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${p}-title"${alt.desc ? ` aria-describedby="${p}-desc"` : ""}>
         <title id="${p}-title">${escapeHtml(title || alt.title || "Diagram")}</title>${alt.desc ? `
@@ -73,7 +75,7 @@ export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio }) {
         ${renderFrame(r, W, H, top, title)}
         ${head.svg ? `<g data-layer="heading">${head.svg}</g>` : ""}
         <g transform="translate(${dx} ${dy})">
-        ${body}${renderEnds(r, plan)}
+        ${body}${inFront}
         </g>
         ${r.lightMode !== "none" ? `<g transform="scale(${+(W / 960).toFixed(4)} ${+(H / 600).toFixed(4)})">${renderLightOverlay(r, p)}</g>` : ""}
       </svg>`;

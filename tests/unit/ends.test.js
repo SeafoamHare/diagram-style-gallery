@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { renderUserDiagram } from "../../core/draw/diagram.js";
 import { inkOf } from "../../core/draw/connector.js";
-import { endsOf, renderEnds } from "../../core/draw/ends.js";
+import { decorationsOn } from "../../core/draw/decorations.js";
 import { planOf } from "../../core/plan.js";
 import { buildPromptFromRecipe } from "../../core/style/prompt.js";
 import { recipeOf, templates } from "../content.js";
@@ -12,6 +12,8 @@ const LONDON = recipeOf("london");
 const TOKYO = recipeOf("tokyo");
 const LEAN = /rotate\((-?36)\)/g;
 const VEHICLE = /<rect x="[\d.-]+" y="[\d.-]+" width="34" height="19.5"|<path d="M2 0.8H35.4/g;
+const endsOf = (recipe, plan) => decorationsOn(recipe, plan).filter(({ kind }) => kind !== "bus" && kind !== "train");
+const renderEnds = (recipe, plan) => endsOf(recipe, plan).map(({ svg }) => svg).join("");
 const planned = (text, options) => planOf(text, options).plan;
 const hatsOn = (text, { recipe = LONDON, ...options } = {}) => {
   const plan = planned(text, options);

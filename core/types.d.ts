@@ -10,12 +10,13 @@ export interface Recipe {
   strokeWeight: number; titleFont: string; eyebrowTag: string; headerBar: string; frame?: string; lineStyle?: string; focusMark?: string; endMarks?: string;
 }
 
-export interface PlanOptions { focus?: string; dir?: string; prefer?: string; page?: number; paper?: string }
+export type Decorations = Record<string, string>;
+export interface PlanOptions { focus?: string; dir?: string; prefer?: string; page?: number; paper?: string; decorations?: Decorations }
 export interface Planned { ok: boolean; graph?: any; plan?: any; error?: { line: number; code: string; detail?: string } }
 export interface Picture { plan: any; title?: string; ratio?: number }
 export type ExampleKind = "architecture" | "flowchart" | "sequence";
 export type Words = Record<string, string>;
 
-export interface OwnDrawing { source: string; title: string; focus?: string; dir?: string; paper?: string }
+export interface OwnDrawing { source: string; title: string; focus?: string; dir?: string; paper?: string; decorations?: Decorations }
 export interface Shared { name: string; diagram: ExampleKind | "mine"; recipe: Recipe; mine?: OwnDrawing | null }
 export interface FoundStyle { id: string; words: string }

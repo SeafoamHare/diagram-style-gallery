@@ -1,16 +1,11 @@
 import { FONT, escapeHtml, textWidth } from "../text.js";
 import { blendHex, hexToRgbStr, isDarkHex, legible } from "./colour.js";
-import { inkOf } from "./connector.js";
-import { endsOf } from "./ends.js";
 import { FONT_MONO } from "./fonts.js";
 import { handLine } from "./line.js";
-import { renderFocusMark } from "./mark.js";
 import { getGlassMaskColor, renderGlassPane, renderRoofs } from "./material.js";
 import { namesOf, renderName } from "./names.js";
 
-const endBoxes = (r, plan) => endsOf(r, plan).map((end) => end.box);
-
-export function sequenceBody(r, p, plan, { tone, drawLink, drawNode, stops }) {
+export function sequenceBody(r, p, plan, { tone, drawLink, drawNode, stops, behind }) {
   const glass = getGlassMaskColor(r);
   const ink = hexToRgbStr(r.inkColor);
   const rx = Math.min(r.nodeRadius, 2);
@@ -45,7 +40,7 @@ export function sequenceBody(r, p, plan, { tone, drawLink, drawNode, stops }) {
       : `${face} stroke="${r.mutedColor}" stroke-width="0.9"/>`;
     return `${edge}<path d="M${+(n.x + n.w - 10).toFixed(1)} ${n.y}v10h10" fill="none" stroke="${r.mutedColor}" stroke-width="0.9"/>${words(n.lines, +(n.x + n.w / 2).toFixed(1), n.y + 18, legible(r.inkColor, paper), "middle")}`;
   }).join("");
-  return `${groups}${renderRoofs(r, plan.groups)}${renderFocusMark(r, plan.nodes, [...titles.flat(), ...endBoxes(r, plan)])}
+  return `${groups}${renderRoofs(r, plan.groups)}${behind}
         ${blocks}
         ${lifelines}
         ${bars}
@@ -59,7 +54,7 @@ export function sequenceBody(r, p, plan, { tone, drawLink, drawNode, stops }) {
         ${plan.foot.map(({ id, ...n }) => drawNode(n)).join("")}`;
 }
 
-export function flowBody(r, p, plan, { colourOf, drawLink, drawNode, stops }) {
+export function flowBody(r, p, plan, { colourOf, drawLink, drawNode, stops, behind }) {
   const maskGlass = getGlassMaskColor(r);
   const inGlass = (l) => plan.clusters.some((c) => l.x + l.w / 2 > c.x && l.x + l.w / 2 < c.x + c.w && l.y + l.h / 2 > c.y && l.y + l.h / 2 < c.y + c.h);
 
@@ -69,8 +64,7 @@ export function flowBody(r, p, plan, { colourOf, drawLink, drawNode, stops }) {
     `<rect x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="${Math.min(r.nodeRadius, 2)}" fill="${inGlass(l) ? maskGlass : r.wallColor}"/>` +
     `<text x="${l.x + l.w / 2}" y="${l.y + 13}" fill="${legible(color, inGlass(l) ? maskGlass : r.wallColor)}" font-size="${FONT.label}" font-family="${FONT_MONO}" text-anchor="middle">${escapeHtml(l.text)}</text>`
   ).join("\n        ");
-  const taken = [...names.flat(), ...endBoxes(r, plan), ...plan.edges.flatMap((e) => [...inkOf(r, e), ...(e.label ? [e.label] : [])])];
-  return `${zones}${renderRoofs(r, plan.clusters)}${renderFocusMark(r, plan.nodes, taken)}
+  return `${zones}${renderRoofs(r, plan.clusters)}${behind}
         <g data-layer="connectors" style="cursor:pointer">
           ${plan.edges.map(drawLink).join("\n          ")}
         </g>
