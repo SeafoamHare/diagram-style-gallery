@@ -43,7 +43,6 @@ function copyLink() {
 
 const isPublicName = (name: string) => publicStyles.some((s) => s.name.zh === name || s.name.en === name);
 const codeOf = (recipe: Recipe, name = "") => encodeRecipe({ name, diagram: "mine", recipe });
-const NOT_SAVED = "儲存失敗：瀏覽器空間不足或已停用儲存，請先用「複製 JSON」備份";
 
 const shareWithSelf = (id: string) => ({
   label: t("分享給自己"),
@@ -63,20 +62,6 @@ const submitToAll = (id: string) => ({
     open();
   },
 });
-const putBack = (id: string, recipe: Recipe) => ({
-  label: t("換回原本的"),
-  run() {
-    const style = ownStyles().find((s) => s.id === id);
-    if (!style) return;
-    const name = style.name.zh;
-    if (!saveOwnStyle(id, name, recipe)) {
-      toast(t(NOT_SAVED));
-      return;
-    }
-    if (state.editingId === id) loadStyle({ recipe, name, baseId: id, editingId: id });
-    toast(t("已換回原本的樣子"));
-  },
-});
 
 function saveAsOwn(isNew: boolean) {
   const isFirst = !ownStyles().length;
@@ -86,7 +71,7 @@ function saveAsOwn(isNew: boolean) {
   for (let n = 2; !editing && ownStyles().some((s) => s.name.zh === name); n++) name = `${stem} ${n}`;
   const id = editing?.id ?? `custom-${Date.now().toString(36)}`;
   if (!saveOwnStyle(id, name, { ...state.recipe })) {
-    toast(t(NOT_SAVED));
+    toast(t("儲存失敗：瀏覽器空間不足或已停用儲存，請先用「複製 JSON」備份"));
     return;
   }
   Object.assign(state, { editingId: id, name, baseId: id, original: { ...state.recipe }, mainColor: "", isBorrowed: false });
@@ -94,7 +79,7 @@ function saveAsOwn(isNew: boolean) {
   if (isFirst) offer({ title: t("已存好，但隨時可能會消失"), detail: t("喜歡的話，記得分享給自己，或投稿給大家。"), choices: [shareWithSelf(id), submitToAll(id)] });
   else if (!editing) toast(t("已存成「{0}」，在所有風格的最前面", name));
   else if (!editing.recipe || codeOf(editing.recipe) === codeOf(state.recipe)) toast(t("已更新「{0}」✓", name));
-  else offer({ title: t("已更新，但隨時可能會消失"), detail: t("喜歡的話，記得分享給自己，或投稿給大家。"), choices: [shareWithSelf(id), submitToAll(id), putBack(id, editing.recipe)] });
+  else offer({ title: t("已更新，但隨時可能會消失"), detail: t("喜歡的話，記得分享給自己，或投稿給大家。"), choices: [shareWithSelf(id), submitToAll(id)] });
 }
 
 function importRecipe() {

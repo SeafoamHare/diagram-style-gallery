@@ -1,7 +1,7 @@
 import type { Page } from "playwright/test";
 import { buildWithSubmission } from "../../tests/built-copy.js";
 import { recipeOf } from "../../tests/content.js";
-import { copiedBy, expect, fromMenu, markup, open, picture, source, stored, styleInUse, test } from "./helpers";
+import { copiedBy, expect, fromMenu, open, picture, source, stored, styleInUse, test } from "./helpers";
 
 const own = (page: Page) => page.locator(".card .pill-custom");
 const toast = (page: Page) => page.locator("#toast");
@@ -90,12 +90,10 @@ test("the reminder leads to the submission, and the link kept there brings a los
   expect(restored).toMatchObject({ name: saved.name, recipe: { ...saved.recipe, eyebrowTag: saved.name.toUpperCase() } });
 });
 
-test("an updated style can be put back as it was", async ({ page }) => {
-  const accents = async () => JSON.parse(await stored(page, "dsg_custom_styles_v1")).map((s: { recipe: { accentColor: string } }) => s.recipe.accentColor);
+test("an update brings the reminder back only when the style has changed", async ({ page }) => {
   await page.goto("./#composer/mine/braun");
   await page.click('#mainColor [data-main="#5b3fa8"]');
   await fromMenu(page, "#btnCompSave");
-  const before = await accents();
   await toast(page).getByRole("button", { name: "關閉" }).click();
   await expect(toast(page)).not.toHaveClass(/show/);
   await fromMenu(page, "#btnCompSave");
@@ -105,16 +103,7 @@ test("an updated style can be put back as it was", async ({ page }) => {
   await page.click('#mainColor [data-main="#b3261e"]');
   await fromMenu(page, "#btnCompSave");
   await expect(toast(page)).toContainText("已更新，但");
-  const after = await accents();
-  expect(after).not.toEqual(before);
-  await toast(page).getByRole("button", { name: "換回原本的" }).click();
-  await expect(toast(page)).toContainText("已換回原本的樣子");
-  expect(await accents()).toEqual(before);
-  const drawn = await markup(page);
-  expect(drawn).toContain(before[0]);
-  expect(drawn).not.toContain(after[0]);
-  await page.click("#btnCompUndo");
-  await expect.poll(() => markup(page)).toContain(after[0]);
+  await expect(toast(page).locator(".btn")).toHaveText(["分享給自己", "投稿給大家"]);
 });
 
 test("only a changed style with a name can be submitted", async ({ page }) => {
