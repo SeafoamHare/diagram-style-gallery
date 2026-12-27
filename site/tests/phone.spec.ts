@@ -1,6 +1,6 @@
 import type { Page } from "playwright/test";
 import { devices } from "playwright/test";
-import { boxes, expect, open, picture, source, test } from "./helpers";
+import { boxes, expect, fromMenu, open, picture, source, test } from "./helpers";
 
 const asPhone = ({ defaultBrowserType, ...device }) => device;
 test.use({ ...asPhone(devices["iPhone 13"]), permissions: [] });
@@ -118,4 +118,21 @@ test("a phone set to dark gets the dark page", async ({ visitor }) => {
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.tap("#btnCloseInspector");
   await expect(page.locator("#btnModeGallery")).toBeHidden();
+});
+
+test("the reminder after saving covers neither the header nor the buttons below", async ({ visitor }) => {
+  for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 1000, height: 700 }]) {
+    const page = await visitor({ viewport });
+    await page.goto("./#composer/mine/braun");
+    await fromMenu(page, "#btnCompSave");
+    const reminder = page.locator(".toast-offer.show");
+    await expect(reminder).toBeVisible();
+    if (viewport.width < 960) expect(await tooSmall(page)).toEqual([]);
+    await page.click("#btnCompCopyImage", { trial: true });
+    await page.click("#btnModeGallery");
+    await expect(page.locator(".card").first()).toBeVisible();
+    await expect(reminder).toBeVisible();
+    await reminder.getByRole("button", { name: "上傳到 GitHub" }).click();
+    await expect(page.locator("#submitDialog")).toBeVisible();
+  }
 });

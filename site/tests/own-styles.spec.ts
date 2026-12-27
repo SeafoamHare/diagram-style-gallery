@@ -11,7 +11,7 @@ test("own styles are saved, renamed and deleted", async ({ page }) => {
   await page.goto("./#composer/mine/braun");
   await page.click('#mainColor [data-main="#5b3fa8"]');
   await fromMenu(page, "#btnCompSave");
-  await expect(toast(page)).toContainText("已暫存在這台裝置");
+  await expect(toast(page)).toContainText("隨時可能會消失");
   await page.click('#mainColor [data-main="#b3261e"]');
   await expect(page.locator("#btnCompSave")).toHaveText("更新這套風格");
   await fromMenu(page, "#btnCompSaveNew");
@@ -20,7 +20,7 @@ test("own styles are saved, renamed and deleted", async ({ page }) => {
 
   await page.click("#btnModeGallery");
   await expect(own(page)).toHaveCount(2);
-  await expect(page.locator(".card").first()).toContainText("暫存在這台裝置");
+  await expect(page.locator(".card").first()).toContainText("只在這台裝置");
   page.on("dialog", (d) => d.accept("公司風格"));
   await page.locator("[data-rename-custom]").first().click();
   await expect(page.locator(".card").first()).toContainText("公司風格");
@@ -44,28 +44,33 @@ test("the menu works by keyboard and gives the focus back", async ({ page }) => 
   for (let i = 0; i < 5; i++) await page.keyboard.press("Tab");
   await expect(page.locator("#btnCompSave")).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(toast(page)).toContainText("已暫存在這台裝置");
+  await expect(toast(page)).toContainText("隨時可能會消失");
   await expect(page.locator("#moreMenu > summary")).toBeFocused();
-  await toast(page).getByRole("button", { name: "傳給自己" }).focus();
+  await toast(page).getByRole("button", { name: "上傳到 GitHub" }).focus();
   await page.keyboard.press("Enter");
-  await expect(toast(page)).toContainText("已複製連結");
+  await expect(dialog(page)).toBeVisible();
+  await page.keyboard.press("Escape");
   await expect(page.locator("#moreMenu > summary")).toBeFocused();
 });
 
-test("the link sent to oneself brings a lost style back", async ({ page, visitor }) => {
+test("the reminder leads to the upload, and the link kept there brings a lost style back", async ({ page, visitor }) => {
   await page.goto("./#composer/mine/braun");
   await page.click('#mainColor [data-main="#5b3fa8"]');
   await fromMenu(page, "#btnCompSave");
-  const link = await copiedBy(page, () => toast(page).getByRole("button", { name: "傳給自己" }).click());
   const [saved] = JSON.parse(await stored(page, "dsg_custom_styles_v1"));
+  await page.click('[data-pick="mondrian"]');
+  await toast(page).getByRole("button", { name: "上傳到 GitHub" }).click();
+  await expect(dialog(page)).toBeVisible();
+  await expect(page.locator("#submitName")).toHaveValue(saved.name);
+  const link = await copiedBy(page, () => page.click("#btnSubmitLink"));
 
   const other = await visitor();
   await other.goto(`./${new URL(link).hash}`);
-  await expect(toast(other)).toContainText("已套用連結裡的風格");
+  await expect(toast(other)).toContainText("已開啟連結裡的圖");
   await fromMenu(other, "#btnCompSave");
-  await expect(toast(other)).toContainText("已暫存在這台裝置");
+  await expect(toast(other)).toContainText("隨時可能會消失");
   const [restored] = JSON.parse(await stored(other, "dsg_custom_styles_v1"));
-  expect(restored).toMatchObject({ name: saved.name, recipe: saved.recipe });
+  expect(restored).toMatchObject({ name: saved.name, recipe: { ...saved.recipe, eyebrowTag: saved.name.toUpperCase() } });
 });
 
 test("an updated style can be put back as it was", async ({ page }) => {
@@ -82,7 +87,7 @@ test("an updated style can be put back as it was", async ({ page }) => {
 
   await page.click('#mainColor [data-main="#b3261e"]');
   await fromMenu(page, "#btnCompSave");
-  await expect(toast(page)).toContainText("想留住新的樣子");
+  await expect(toast(page)).toContainText("已更新，但");
   const after = await accents();
   expect(after).not.toEqual(before);
   await toast(page).getByRole("button", { name: "換回原本的" }).click();
@@ -184,7 +189,7 @@ test("a style that was deleted while it was open can still be submitted", async 
   await page.goto("./#composer/mine/braun");
   await page.click('#mainColor [data-main="#5b3fa8"]');
   await fromMenu(page, "#btnCompSave");
-  await expect(toast(page)).toContainText("已暫存在這台裝置");
+  await expect(toast(page)).toContainText("隨時可能會消失");
   await page.click("#btnModeGallery");
   page.on("dialog", (d) => d.accept());
   await page.locator(".card").first().hover();
