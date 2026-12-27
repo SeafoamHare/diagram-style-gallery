@@ -1,5 +1,5 @@
 import { adjustForContrast } from "./colour.js";
-import { bevelledPath, roundedPath } from "./line.js";
+import { bevelledPath, piecesOf, roundedPath } from "./line.js";
 
 const f = (n) => +n.toFixed(1);
 export const isFineLine = (r) => !r.lineStyle || r.lineStyle === "none";
@@ -10,7 +10,32 @@ const LINES = {
   iron: { weight: 1, path: (points) => roundedPath(points, 14), dash: "5,4" },
 };
 
+const headSize = (r, width) => (r.lineStyle === "iron" ? 4.6 : width);
 export const lineWidth = (r) => r.strokeWeight * LINES[r.lineStyle].weight;
+
+/**
+ * @param {import("../types.d.ts").Recipe} r
+ * @param {{ points: number[][], head?: string, tail?: string }} link
+ * @returns {{ x: number, y: number, w: number, h: number }[]}
+ */
+export function inkOf(r, { points, head, tail }) {
+  const isFine = isFineLine(r);
+  const half = isFine ? r.strokeWeight / 2 + 0.2 : lineWidth(r) * 0.7;
+  const size = isFine ? r.strokeWeight + 0.3 : headSize(r, lineWidth(r));
+  const [long, side] = isFine ? [size * 7, size * 3] : [size * (r.lineStyle === "iron" ? 2.9 : 2.1), size * 1.25];
+  const tip = (before, end) => {
+    const [[ax, ay], [x, y]] = [before, end];
+    const [bx, by] = [x - Math.sign(x - ax) * long, y - Math.sign(y - ay) * long];
+    const [acrossX, acrossY] = [x === ax ? side : 0, y === ay ? side : 0];
+    return { x: Math.min(x, bx) - acrossX, y: Math.min(y, by) - acrossY, w: Math.abs(x - bx) + acrossX * 2, h: Math.abs(y - by) + acrossY * 2 };
+  };
+  const stop = r.strokeWeight * 3.1;
+  return [
+    ...piecesOf(points).map(({ x, y, w, h }) => ({ x: x - half, y: y - half, w: w + half * 2, h: h + half * 2 })),
+    ...(head ? [tip(points[points.length - 2], points[points.length - 1])] : []),
+    ...(tail ? [tip(points[1], points[0])] : r.lineStyle === "metro" ? [{ x: points[0][0] - stop, y: points[0][1] - stop, w: stop * 2, h: stop * 2 }] : []),
+  ];
+}
 
 function endOf(points) {
   const [[ax, ay], [x, y]] = points.slice(-2);
@@ -48,7 +73,7 @@ function capEnd(points, kind, r, size, color) {
 export function renderConnector(r, { points, color, kind = "solid", head = "", tail = "", scale = 1 }) {
   const { path, dash } = LINES[r.lineStyle];
   const full = lineWidth(r) * (r.lineStyle === "iron" ? 1 : scale);
-  const size = r.lineStyle === "iron" ? 4.6 : full;
+  const size = headSize(r, full);
   const front = capEnd(points, head, r, size, color);
   const back = capEnd([...front.points].reverse(), tail, r, size, color);
   const d = path([...back.points].reverse());

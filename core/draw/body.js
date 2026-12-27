@@ -1,21 +1,13 @@
 import { FONT, escapeHtml, textWidth } from "../text.js";
 import { blendHex, hexToRgbStr, isDarkHex, legible } from "./colour.js";
-import { isFineLine } from "./connector.js";
 import { endsOf } from "./ends.js";
 import { FONT_MONO } from "./fonts.js";
 import { handLine } from "./line.js";
 import { renderFocusMark, spaceOf } from "./mark.js";
 import { getGlassMaskColor, renderGlassPane, renderRoofs } from "./material.js";
+import { namesOf, renderName } from "./names.js";
 
-const plateOf = ({ x, y, w, title }) => ({ x: x + 8, y: y + 8, w: Math.min(w - 16, [...title].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e7f ? 11.6 : 7.4), 0) + 14), h: 18 });
-const platesOf = (groups) => groups.filter((g) => g.title).map(plateOf);
 const endBoxes = (r, plan) => endsOf(r, plan).map((end) => end.box);
-
-function zoneName(r, x, y, w, name) {
-  const plate = plateOf({ x, y, w, title: name });
-  return `<rect x="${plate.x}" y="${plate.y}" width="${plate.w}" height="${plate.h}" rx="${Math.min(r.nodeRadius, 2)}" fill="${getGlassMaskColor(r)}"/>
-        <text x="${x + 15}" y="${y + 21}" fill="${r.mutedColor}" font-size="${FONT.label}" font-weight="600" font-family="${FONT_MONO}" letter-spacing="0.06em">${escapeHtml(name)}</text>`;
-}
 
 export function sequenceBody(r, p, plan, { tone, drawLink, drawNode, stops }) {
   const glass = getGlassMaskColor(r);
@@ -26,7 +18,8 @@ export function sequenceBody(r, p, plan, { tone, drawLink, drawNode, stops }) {
   const words = (lines, x, y, fill, anchor, more = "") => lines.map((line, i) =>
     `<text x="${x}" y="${+(y + i * 15).toFixed(1)}" fill="${fill}" font-size="${FONT.label}" font-family="${FONT_MONO}" text-anchor="${anchor}"${more}>${escapeHtml(line)}</text>`).join("");
 
-  const groups = plan.groups.map((g) => `${renderGlassPane(r, p, g.x, g.y, g.w, g.h)}${g.title ? zoneName(r, g.x, g.y, g.w, g.title) : ""}`).join("");
+  const titles = namesOf(r, plan);
+  const groups = plan.groups.map((g, i) => `${renderGlassPane(r, p, g.x, g.y, g.w, g.h)}${renderName(r, titles[i])}`).join("");
   const lifelines = plan.lifelines.map((l) => `<path d="M${l.x} ${l.y1}V${l.y2}" stroke="rgba(${ink},0.34)" stroke-width="1" stroke-dasharray="3,3"/>`
     + (l.cut ? `<path d="M${l.x - 6} ${l.y2 - 6}l12 12m0-12l-12 12" stroke="${r.inkColor}" stroke-width="1.4"/>` : "")).join("");
   const blocks = plan.blocks.map((b) => renderGlassPane(r, p, b.x, b.y, b.w, b.h)).join("");
@@ -51,7 +44,7 @@ export function sequenceBody(r, p, plan, { tone, drawLink, drawNode, stops }) {
       : `${face} stroke="${r.mutedColor}" stroke-width="0.9"/>`;
     return `${edge}<path d="M${+(n.x + n.w - 10).toFixed(1)} ${n.y}v10h10" fill="none" stroke="${r.mutedColor}" stroke-width="0.9"/>${words(n.lines, +(n.x + n.w / 2).toFixed(1), n.y + 18, legible(r.inkColor, paper), "middle")}`;
   }).join("");
-  return `${groups}${renderRoofs(r, plan.groups)}${renderFocusMark(r, plan.nodes, [...platesOf(plan.groups), ...endBoxes(r, plan)])}
+  return `${groups}${renderRoofs(r, plan.groups)}${renderFocusMark(r, plan.nodes, [...titles.flat(), ...endBoxes(r, plan)])}
         ${blocks}
         ${lifelines}
         ${bars}
@@ -69,18 +62,17 @@ export function flowBody(r, p, plan, { colourOf, drawLink, drawNode, stops }) {
   const maskGlass = getGlassMaskColor(r);
   const inGlass = (l) => plan.clusters.some((c) => l.x + l.w / 2 > c.x && l.x + l.w / 2 < c.x + c.w && l.y + l.h / 2 > c.y && l.y + l.h / 2 < c.y + c.h);
 
-  const nameOf = (c) => (c.title ? zoneName(r, c.x, c.y, c.w, c.title) : "");
-  const zones = plan.clusters.map((c) => `${renderGlassPane(r, p, c.x, c.y, c.w, c.h)}${isFineLine(r) ? nameOf(c) : ""}`).join("");
-  const namesOnTop = isFineLine(r) ? "" : plan.clusters.map(nameOf).join("");
+  const names = namesOf(r, plan);
+  const zones = plan.clusters.map((c, i) => `${renderGlassPane(r, p, c.x, c.y, c.w, c.h)}${renderName(r, names[i])}`).join("");
   const labels = plan.edges.filter((e) => e.label).map((e) => [e.label, colourOf(e)]).map(([l, color]) =>
     `<rect x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="${Math.min(r.nodeRadius, 2)}" fill="${inGlass(l) ? maskGlass : r.wallColor}"/>` +
     `<text x="${l.x + l.w / 2}" y="${l.y + 13}" fill="${legible(color, inGlass(l) ? maskGlass : r.wallColor)}" font-size="${FONT.label}" font-family="${FONT_MONO}" text-anchor="middle">${escapeHtml(l.text)}</text>`
   ).join("\n        ");
-  const taken = [...platesOf(plan.clusters), ...endBoxes(r, plan), ...plan.edges.flatMap((e) => [...spaceOf(e.points), ...(e.label ? [e.label] : [])])];
+  const taken = [...names.flat(), ...endBoxes(r, plan), ...plan.edges.flatMap((e) => [...spaceOf(e.points), ...(e.label ? [e.label] : [])])];
   return `${zones}${renderRoofs(r, plan.clusters)}${renderFocusMark(r, plan.nodes, taken)}
         <g data-layer="connectors" style="cursor:pointer">
           ${plan.edges.map(drawLink).join("\n          ")}
         </g>
-        ${namesOnTop}${labels}
+        ${labels}
         ${plan.nodes.map(drawNode).join("")}${stops(plan.edges)}`;
 }
