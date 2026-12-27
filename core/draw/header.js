@@ -11,8 +11,8 @@ export function renderHeader(r, W, title, x = { none: 36, bezel: 38, tactile: 36
   const weight = r.titleFont === "serif" ? 400 : bold ? 700 : 500;
   const em = r.titleFont === "mono" ? 0.62 : bold ? 0.6 : 0.58;
   const rect = (rx, ry, rw, rh, fill, more = "") => `<rect x="${+rx.toFixed(1)}" y="${ry}" width="${+rw.toFixed(1)}" height="${rh}" fill="${fill}"${more}/>`;
-  const write = (lines, tx, first, fill) => lines.map((line, i) =>
-    `<text x="${tx}" y="${first + i * 30}" fill="${fill}" font-size="24" font-weight="${weight}" font-family="${font}">${escapeHtml(line)}</text>`).join("");
+  const write = (lines, tx, first, fill, size = 24) => lines.map((line, i) =>
+    `<text x="${tx}" y="${first + i * 30}" fill="${fill}" font-size="${size}" font-weight="${weight}" font-family="${font}">${escapeHtml(line)}</text>`).join("");
   const wrap = (room) => (title ? wrapText(title, 24, em, w - room) : []);
   const wrapEvenly = (room) => {
     const lines = wrap(room);
@@ -21,6 +21,8 @@ export function renderHeader(r, W, title, x = { none: 36, bezel: 38, tactile: 36
     if (lines.length > 1) while (width > 48 && fits(width - 12)) width -= 12;
     return lines.length > 1 ? wrapText(title, 24, em, width) : lines;
   };
+  const widest = (lines) => Math.max(...lines.map((line) => textWidth(line, 24, em)));
+  const sizeOf = (lines, room) => Math.max(9, Math.min(24, Math.floor((24 * (w - room)) / widest(lines))));
 
   if (kind === "poster") {
     const lines = wrap(76);
@@ -49,7 +51,9 @@ export function renderHeader(r, W, title, x = { none: 36, bezel: 38, tactile: 36
     if (!lines.length) return { height: 0, svg: "" };
     const h = lines.length * 30 + 42;
     const middle = x + w / 2;
-    const names = lines.map((line, i) => `<text x="${middle}" y="${52 + i * 30}" fill="${r.inkColor}" font-size="24" font-weight="${weight}" font-family="${font}" text-anchor="middle" letter-spacing="${lines.length > 1 ? 0 : "0.06em"}">${escapeHtml(line)}</text>`).join("");
+    const size = sizeOf(lines, 40);
+    const isSpaced = lines.length === 1 && widest(lines) + title.length * 1.44 <= w - 40;
+    const names = lines.map((line, i) => `<text x="${middle}" y="${52 + i * 30}" fill="${r.inkColor}" font-size="${size}" font-weight="${weight}" font-family="${font}" text-anchor="middle" letter-spacing="${isSpaced ? "0.06em" : 0}">${escapeHtml(line)}</text>`).join("");
     return {
       height: 20 + h,
       svg: rect(x + 0.8, 20, w - 1.6, h, r.nodeSurface, ` rx="2" stroke="${r.inkColor}" stroke-width="1.6"`) + stationBand({ x: x + 1.6, y: 20 + h - 21, w: w - 13 }, 14, r.accentColor, r.inkColor) + names,
@@ -58,13 +62,13 @@ export function renderHeader(r, W, title, x = { none: 36, bezel: 38, tactile: 36
   if (kind === "nameplate" || kind === "enamel") {
     const lines = wrapEvenly(64);
     if (!lines.length) return { height: 0, svg: "" };
-    const plate = { x: x + 1.8, y: 22, w: Math.min(w - 3.6, Math.max(...lines.map((line) => textWidth(line, 24, em))) + 60), h: lines.length * 30 + 26 };
+    const plate = { x: x + 1.8, y: 22, w: Math.min(w - 3.6, widest(lines) + 60), h: lines.length * 30 + 26 };
     const [face, edge, ink] = kind === "enamel" ? [r.accentColor, r.trimColor, onSolid(r.accentColor).title] : [r.nodeSurface, r.inkColor, r.inkColor];
     return {
       height: 22 + plate.h + 2,
       svg: rect(plate.x, plate.y, plate.w, plate.h, face, ` stroke="${edge}" stroke-width="${kind === "enamel" ? 3.6 : 1.2}"${kind === "enamel" ? ' rx="2"' : ""}`)
         + (kind === "enamel" ? enamelRim(plate, ink) : nameplateRim(plate, r.inkColor))
-        + write(lines, +(plate.x + plate.w / 2).toFixed(1), 59, ink).replaceAll("<text ", '<text text-anchor="middle" '),
+        + write(lines, +(plate.x + plate.w / 2).toFixed(1), 59, ink, sizeOf(lines, 64)).replaceAll("<text ", '<text text-anchor="middle" '),
     };
   }
 
