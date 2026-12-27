@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { renderUserDiagram } from "../../core/draw/diagram.js";
+import { inkOf } from "../../core/draw/connector.js";
 import { endsOf, renderEnds } from "../../core/draw/ends.js";
 import { planOf } from "../../core/plan.js";
 import { buildPromptFromRecipe } from "../../core/style/prompt.js";
 import { recipeOf, templates } from "../content.js";
+import { tangles } from "../contract/extra.js";
 
 const LONDON = recipeOf("london");
 const TOKYO = recipeOf("tokyo");
@@ -33,6 +35,11 @@ test("a flowered hat hangs on the last end box, whichever way the diagram runs",
   assert.deepEqual(hatsOn(long, { paper: "a4" }), { left: "s", right: "e" });
   assert.deepEqual(hatsOn("stateDiagram-v2\n [*] --> A\n A --> B\n B --> A\n B --> [*]"), { left: "__start_0", right: "__end_0" });
   assert.deepEqual(hatsOn("flowchart TD\n s([start]) --> a[one]\n a --> d[(store)]"), { left: "s" });
+});
+
+test("the hats hang where the whole diagram starts and ends, not on a loose box or an inner state", () => {
+  assert.deepEqual(hatsOn("flowchart TD\n note([legend])\n s([start]) --> a[one] --> e([end])"), { left: "s", right: "e" });
+  assert.deepEqual(hatsOn("stateDiagram-v2\n state Order {\n [*] --> New\n New --> [*]\n }\n [*] --> Order\n Order --> [*]"), { left: "__start_0", right: "__end_0" });
 });
 
 test("no hat hangs in a group, or where nothing starts or ends", () => {
@@ -67,6 +74,22 @@ for (const recipe of [LONDON, TOKYO]) test(`the ${recipe.endMarks} cover no conn
   assert.ok(seen > 15, `${seen}`);
   assert.deepEqual(endsOf(recipe, planned(crowd(3))).map(({ node }) => node.id), ["e"]);
   assert.deepEqual(endsOf(recipe, planned(crowd(6))), []);
+});
+
+test("markers keep clear of arrowheads and stops, however heavy the lines are", () => {
+  let seen = 0;
+  const plans = tangles.map((text) => planned(text.replaceAll("[(c)]", "([c])")));
+  for (const recipe of [LONDON, TOKYO]) for (const lineStyle of ["none", "metro", "rail", "iron"]) for (const strokeWeight of [1, 4]) {
+    const heavy = { ...recipe, lineStyle, strokeWeight };
+    for (const plan of plans) {
+      const inks = plan.edges.flatMap((e) => inkOf(heavy, e));
+      for (const { box } of endsOf(heavy, plan)) {
+        seen++;
+        assert.ok(!inks.some((ink) => meets(box, ink)), `${lineStyle} ${strokeWeight}`);
+      }
+    }
+  }
+  assert.ok(seen > 100, `${seen}`);
 });
 
 test("an end box that is also the key box keeps its marker and gets no bus or train", () => {

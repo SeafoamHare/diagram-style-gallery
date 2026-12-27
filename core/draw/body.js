@@ -1,9 +1,10 @@
 import { FONT, escapeHtml, textWidth } from "../text.js";
 import { blendHex, hexToRgbStr, isDarkHex, legible } from "./colour.js";
+import { inkOf } from "./connector.js";
 import { endsOf } from "./ends.js";
 import { FONT_MONO } from "./fonts.js";
 import { handLine } from "./line.js";
-import { renderFocusMark, spaceOf } from "./mark.js";
+import { renderFocusMark } from "./mark.js";
 import { getGlassMaskColor, renderGlassPane, renderRoofs } from "./material.js";
 import { namesOf, renderName } from "./names.js";
 
@@ -68,7 +69,7 @@ export function flowBody(r, p, plan, { colourOf, drawLink, drawNode, stops }) {
     `<rect x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="${Math.min(r.nodeRadius, 2)}" fill="${inGlass(l) ? maskGlass : r.wallColor}"/>` +
     `<text x="${l.x + l.w / 2}" y="${l.y + 13}" fill="${legible(color, inGlass(l) ? maskGlass : r.wallColor)}" font-size="${FONT.label}" font-family="${FONT_MONO}" text-anchor="middle">${escapeHtml(l.text)}</text>`
   ).join("\n        ");
-  const taken = [...names.flat(), ...endBoxes(r, plan), ...plan.edges.flatMap((e) => [...spaceOf(e.points), ...(e.label ? [e.label] : [])])];
+  const taken = [...names.flat(), ...endBoxes(r, plan), ...plan.edges.flatMap((e) => [...inkOf(r, e), ...(e.label ? [e.label] : [])])];
   return `${zones}${renderRoofs(r, plan.clusters)}${renderFocusMark(r, plan.nodes, taken)}
         <g data-layer="connectors" style="cursor:pointer">
           ${plan.edges.map(drawLink).join("\n          ")}

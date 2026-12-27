@@ -2,11 +2,12 @@ import assert from "node:assert/strict";
 import { Buffer } from "node:buffer";
 import { test } from "node:test";
 import { renderUserDiagram } from "../../core/draw/diagram.js";
-import { renderFocusMark } from "../../core/draw/mark.js";
+import { inkOf } from "../../core/draw/connector.js";
 import { decodeRecipe, encodeRecipe } from "../../core/link.js";
 import { planOf } from "../../core/plan.js";
 import { buildPromptFromRecipe } from "../../core/style/prompt.js";
 import { recipeOf, templates } from "../content.js";
+import { tangles } from "../contract/extra.js";
 
 const LONDON = recipeOf("london");
 const TOKYO = recipeOf("tokyo");
@@ -58,6 +59,24 @@ for (const [name, vehiclesOn] of [["bus", busesOn], ["train", carsOn]]) test(`th
   }
   assert.ok(seen > 50, `${seen}`);
   assert.equal(vehiclesOn(planned("flowchart TD\n subgraph a very long name for one group\n k[key]:::core\n end\n a[one] --> k")).length, 0);
+});
+
+test("a bus keeps clear of the whole connector, however heavy it is", () => {
+  let seen = 0;
+  const plans = tangles.flatMap((text) => {
+    const key = planned(text).nodes.find((n) => n.shape === "box");
+    return key ? [planned(text, { focus: key.id })] : [];
+  });
+  for (const lineStyle of ["none", "metro", "rail", "iron"]) for (const strokeWeight of [1, 4]) {
+    const recipe = { ...LONDON, lineStyle, strokeWeight };
+    for (const plan of plans) {
+      for (const bus of busesOn(plan, recipe)) {
+        seen++;
+        assert.ok(!plan.edges.flatMap((e) => inkOf(recipe, e)).some((ink) => meets(bus, ink)), `${lineStyle} ${strokeWeight}`);
+      }
+    }
+  }
+  assert.ok(seen > 100, `${seen}`);
 });
 
 test("one railway car stops on the first key box, behind the connectors", () => {

@@ -1,18 +1,22 @@
 import { adjustForContrast, blendHex, isDarkHex } from "./colour.js";
-import { piecesOf } from "./line.js";
+import { inkOf } from "./connector.js";
 import { bowlerHat, cherryStamp, flowerHat, punchedTicket } from "./signs.js";
 
 const LEAN = 36;
-const LINE_ROOM = 6;
+const ROOM = 0.5;
+const INNER = /^__(?:start|end)_[1-9]/;
 const REACH = {
   hats: { left: { x: -19, y: -18, w: 32, h: 27 }, right: { x: -13, y: -19, w: 30, h: 33 } },
   ticket: { left: { x: -25, y: -25, w: 43, h: 34 }, right: { x: -14, y: -25, w: 32, h: 32 } },
 };
 
+const pillsIn = (nodes) => nodes.filter((n) => n.shape === "pill" && !INNER.test(n.id));
+
 function startOf({ kind, nodes, edges = [] }) {
-  const pills = nodes.filter((n) => n.shape === "pill");
+  const pills = pillsIn(nodes);
   if (kind === "sequence") return pills[0];
-  return pills.find((n) => !edges.some((e) => e.to === n.id)) || pills.find((n) => edges.some((e) => e.from === n.id));
+  const [leads, follows] = ["from", "to"].map((side) => (n) => edges.some((e) => e[side] === n.id));
+  return pills.find((n) => leads(n) && !follows(n)) || pills.find(leads) || pills.find((n) => !follows(n));
 }
 
 function stepsAlong(edges) {
@@ -29,7 +33,7 @@ function stepsAlong(edges) {
 function endOf({ kind, nodes, edges = [] }) {
   if (kind === "sequence") return undefined;
   const stepsTo = stepsAlong(edges);
-  const ends = nodes.filter((n) => n.shape === "pill" && edges.some((e) => e.to === n.id) && !edges.some((e) => e.from === n.id));
+  const ends = pillsIn(nodes).filter((n) => edges.some((e) => e.to === n.id) && !edges.some((e) => e.from === n.id));
   return ends.reduce((last, n) => (last && stepsTo(last.id) >= stepsTo(n.id) ? last : n), undefined);
 }
 
@@ -47,9 +51,9 @@ export function endsOf(r, plan) {
   const reach = REACH[r.endMarks];
   if (!reach) return [];
   const [start, end] = [startOf(plan), endOf(plan)];
-  const lines = (plan.edges || []).flatMap((e) => piecesOf(e.points));
+  const inks = (plan.edges || []).flatMap((e) => inkOf(r, e));
   const others = [...(plan.clusters || []), ...(plan.groups || []), ...(plan.edges || []).map((e) => e.label).filter(Boolean)];
-  const isClear = ({ node, box }) => !lines.some((l) => meets(box, l, LINE_ROOM)) && ![...others, ...plan.nodes.filter((n) => n !== node)].some((o) => meets(box, o));
+  const isClear = ({ node, box }) => !inks.some((ink) => meets(box, ink, ROOM)) && ![...others, ...plan.nodes.filter((n) => n !== node)].some((o) => meets(box, o));
   return [start && hang(start, "left", reach.left), end && hang(end, "right", reach.right)].filter(Boolean).filter(isClear);
 }
 
