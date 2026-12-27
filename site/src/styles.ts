@@ -80,7 +80,7 @@ export const moodStyles: Record<string, string[]> = search.words;
 export const wordsToFind = (style: Style) => searchWords(style.id, style, search);
 export const adaptedFrom = Object.entries(sources).map(([name, source]) => ({ name, ...source, count: styles.filter((s) => s.basedOn === name).length }));
 
-const FAMILY_ORDER = ["color", "art", "color", "concrete", "color", "industrial", "custom", "color", "presets", "interactive"];
+const FAMILY_ORDER = ["color", "art", "city", "color", "concrete", "color", "industrial", "custom", "color", "presets", "interactive"];
 export function interleave<T extends { category: string }>(all: T[]) {
   const rest = Map.groupBy(all, (s) => s.category);
   const mixed: T[] = [];

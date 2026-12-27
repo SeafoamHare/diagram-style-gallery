@@ -625,7 +625,25 @@
   "false 3.77",
   "false 1.06",
   "false 1.57",
-  "false 1.39"
+  "false 1.39",
+  "false 1.75",
+  "false 1.05",
+  "false 1.21",
+  "true 7.90",
+  "false 1.58",
+  "false 1.56",
+  "false 1.10",
+  "false 1.47",
+  "false 1.05",
+  "false 1.20",
+  "false 1.01",
+  "false 1.03",
+  "false 1.17",
+  "false 1.66",
+  "false 1.15",
+  "false 1.03",
+  "false 1.13",
+  "false 1.89"
  ],
  "contrast mended": [
   "iY-xKLqwkI",
@@ -885,7 +903,25 @@
   "i6hVxIAqJ8",
   "imOtfHqskT",
   "oTa0ZqfTPN",
-  "g0UdGi2Dd4"
+  "g0UdGi2Dd4",
+  "tgY3rX8Uh8",
+  "Jfw7lDZnIK",
+  "QlITYEYFLy",
+  "JfNi_qoePK",
+  "P26T3C1Hf5",
+  "rJYsKr7n8l",
+  "wnwg4o1I4C",
+  "rBedqroSVh",
+  "Dr0pwRMgO2",
+  "cLgZ44VeZ8",
+  "cEbXO_GXxH",
+  "VUsMIey_bV",
+  "tRideJON8f",
+  "UlVVS20Lcb",
+  "7N1v8BVTfb",
+  "BNZuXd1CX7",
+  "qt57PTUYIT",
+  "QWJTT3yclw"
  ],
  "materials": [
   "CONCRETE · FLUTED GLASS · GALLERY FRAME",
@@ -930,7 +966,10 @@
   "PLAIN PAPER · COLOUR BLOCKS",
   "ENGINEERING GRID · SKETCH",
   "PLAIN PAPER · SOLID FOCUS",
-  "PLAIN PAPER · SOLID FOCUS"
+  "PLAIN PAPER · SOLID FOCUS",
+  "PLAIN PAPER · MAP ZONES · INTERCHANGE",
+  "PLAIN PAPER · PLATFORM · STATION SIGN",
+  "PLAIN PAPER · IRON FENCE · BALCONY FRONT"
  ],
  "short names": [
   "素面純紙",
@@ -1121,7 +1160,10 @@
   "HpGMVzFLUV",
   "XfqW8IKDIM",
   "NDF6kTWEIW",
-  "tFtWsCh_hu"
+  "tFtWsCh_hu",
+  "W2gr_6a08e",
+  "yenV_BVbYX",
+  "cBp_xfzNBe"
  ],
  "example titles": [
   {
@@ -1192,7 +1234,10 @@
   "nixK7Ecyfm",
   "bOlRRc-iD5",
   "kYVfgGD3rm",
-  "lIhFhuk5HQ"
+  "lIhFhuk5HQ",
+  "o2wAZeLr97",
+  "F4NkLUmZn3",
+  "jR5H8GU4A6"
  ],
  "advice for AI": [
   "MaV7JKqs1_",
@@ -1237,7 +1282,10 @@
   "MDvpuwaZNX",
   "eEKcfddMaH",
   "PG8TQkmoWF",
-  "ezp4y_VvDL"
+  "ezp4y_VvDL",
+  "MINvKVfFQL",
+  "ncmZpu1Ndb",
+  "qN9y03CNYD"
  ],
  "own styles": [
   "wBiFkUEu3w",
@@ -1282,6 +1330,9 @@
   "g2mf1xVWOZ",
   "JioYO2HXJh",
   "08hKv2Y0f4",
-  "fri3dRxsUB"
+  "fri3dRxsUB",
+  "AvvBkl8eFC",
+  "QIa8TkIGtF",
+  "_jjLiwHGs8"
  ]
 }

@@ -1,6 +1,6 @@
 ---
 name: styled-diagrams
-description: Draws flowcharts, architecture, sequence and state diagrams as good-looking SVG in one of 43 visual styles, from Mermaid or plain steps. Use when the user wants a diagram or flowchart, wants a Mermaid diagram to look better, or wants diagrams that match a brand colour, a README or a slide deck.
+description: Draws flowcharts, architecture, sequence and state diagrams as good-looking SVG in one of 46 visual styles, from Mermaid or plain steps. Use when the user wants a diagram or flowchart, wants a Mermaid diagram to look better, or wants diagrams that match a brand colour, a README or a slide deck.
 ---
 
 # Styled diagrams
@@ -55,7 +55,7 @@ Only when the diagram needs a layout of its own, read the style's spec at https:
 - 可愛 活潑 年輕 有趣 cute playful fun kawaii: `macaron`, `memphis`, `sketchy`, `risograph`, `matcha`, `bauhaus`
 - 商務 專業 正式 公司 企業 business professional corporate formal: `blueprint`, `graphite`, `braun`, `swiss`, `default`, `mono-print`, `concrete-frosted`, `klein-blue`
 - 簡單 乾淨 簡潔 minimal simple clean plain: `blueprint`, `default`, `mono-print`, `braun`, `swiss`, `graphite`, `concrete`, `concrete-frosted`, `klein-blue`
-- 日式 日本 和風 日系 無印 japanese japan zen muji: `ukiyoe`, `concrete-wood`, `matcha`, `concrete-frosted`, `concrete-cedar`
+- 日式 日本 和風 日系 無印 japanese japan zen muji: `ukiyoe`, `concrete-wood`, `matcha`, `concrete-frosted`, `concrete-cedar`, `tokyo`
 - 霓虹 科技 科幻 駭客 賽博龐克 neon tech cyberpunk sci-fi hacker futuristic: `synthwave`, `crt`, `terminal`, `indigo-amber`, `blueprint-dark`, `concrete-shadow`
 - 粉彩 柔和 溫柔 溫暖 pastel soft gentle cozy: `macaron`, `matcha`, `risograph`, `ukiyoe`, `default`, `concrete-wood`, `concrete-bronze`
 - 復古 懷舊 經典 vintage retro classic nostalgic: `seventies`, `memphis`, `deco-gold`, `crt`, `apollo`, `risograph`, `constructivism`, `ukiyoe`, `bauhaus`, `mondrian`
@@ -71,6 +71,11 @@ Only when the diagram needs a layout of its own, read the style's spec at https:
 - 紫色 紫 purple violet: `synthwave`, `macaron`
 - 金色 黑金 gold golden: `deco-gold`, `indigo-amber`
 - 中國風 中式 東方 古風 chinese east asian china: `porcelain`, `ukiyoe`
+- 城市 都市 旅行 旅遊 city cities urban travel trip: `london`, `tokyo`, `paris`
+- 倫敦 英國 英式 london uk british england: `london`
+- 東京 tokyo: `tokyo`
+- 巴黎 法國 法式 paris france french: `paris`, `deco-gold`
+- 地鐵 捷運 車站 鐵路 火車 metro subway underground tube railway train station: `london`, `tokyo`, `swiss`
 - 台灣 台式 小學 taiwan taiwanese: `homework-grid`, `concrete-fluted`
 - 七〇年代 70年代 70s 1970s seventies: `seventies`
 - 八〇年代 80年代 80s 1980s eighties: `memphis`, `synthwave`, `crt`
@@ -79,12 +84,12 @@ Only when the diagram needs a layout of its own, read the style's spec at https:
 
 ## Pick by where it goes
 
-- Slides: `matcha`, `swiss`, `bauhaus`, `braun`, `graphite`, `indigo-amber`, `default-dark`, `blueprint-dark`, `mondrian`, `concrete-atelier`, `concrete-bronze`, `full-dotted`, `klein-blue`, `porcelain`, `synthwave`, `deco-gold`
+- Slides: `matcha`, `swiss`, `bauhaus`, `braun`, `graphite`, `indigo-amber`, `default-dark`, `blueprint-dark`, `mondrian`, `concrete-atelier`, `concrete-bronze`, `full-dotted`, `klein-blue`, `porcelain`, `synthwave`, `deco-gold`, `london`, `tokyo`, `paris`
 - Reports & papers: `default`, `mono-print`, `blueprint`, `swiss`, `braun`, `graphite`, `concrete`, `concrete-clear`, `concrete-frosted`
-- Handbooks & notices: `matcha`, `blueprint`, `default`, `bauhaus`, `braun`, `swiss`, `sketchy`, `ukiyoe`, `concrete-wood`, `apollo`, `porcelain`, `homework-grid`
-- Technical docs: `blueprint`, `blueprint-dark`, `graphite`, `graphite-dark`, `terminal`, `default`, `mono-print`, `mono-print-dark`, `apollo`, `crt`
-- Teaching: `homework-grid`, `macaron`, `riso-pink-green`, `sketchy`, `bauhaus`, `risograph`, `matcha`, `mondrian`, `blueprint`, `full-dotted`
-- Posts & posters: `memphis`, `swiss-red-poster`, `riso-pink-green`, `macaron`, `klein-blue`, `seventies`, `synthwave`, `deco-gold`, `mondrian`, `constructivism`, `bauhaus`, `risograph`, `ukiyoe`, `crt`, `indigo-amber`, `sketchy`, `concrete-shadow`
+- Handbooks & notices: `matcha`, `blueprint`, `default`, `bauhaus`, `braun`, `tokyo`, `london`, `swiss`, `sketchy`, `ukiyoe`, `concrete-wood`, `apollo`, `porcelain`, `homework-grid`
+- Technical docs: `blueprint`, `blueprint-dark`, `graphite`, `graphite-dark`, `terminal`, `default`, `mono-print`, `mono-print-dark`, `apollo`, `crt`, `london`
+- Teaching: `homework-grid`, `macaron`, `riso-pink-green`, `sketchy`, `bauhaus`, `risograph`, `matcha`, `mondrian`, `blueprint`, `full-dotted`, `tokyo`
+- Posts & posters: `memphis`, `swiss-red-poster`, `riso-pink-green`, `macaron`, `klein-blue`, `seventies`, `synthwave`, `deco-gold`, `london`, `tokyo`, `paris`, `mondrian`, `constructivism`, `bauhaus`, `risograph`, `ukiyoe`, `crt`, `indigo-amber`, `sketchy`, `concrete-shadow`
 - Printing: `mono-print`, `default`, `blueprint`, `apollo`, `braun`, `swiss`, `sketchy`, `concrete`, `riso-pink-green`
 
 ## Before you hand it over
@@ -138,3 +143,6 @@ Read the report: no errors, and no lines left out that belong to the diagram. If
 | `homework-grid` | light | Lesson handouts, class notices, nostalgic themes |
 | `swiss-red-poster` | dark | Posters, emergency procedures, bold announcements |
 | `deco-gold` | dark | Ceremony run-downs, bars and hotels, year-end galas |
+| `london` | light | Processes with many branches, user journeys, integration overviews |
+| `tokyo` | light | Step-by-step processes, transport and logistics, onboarding guides |
+| `paris` | light | Brand stories, travel and dining, exhibitions and events |

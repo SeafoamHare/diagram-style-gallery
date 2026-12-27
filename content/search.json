@@ -20,7 +20,10 @@
         "klein-blue",
         "porcelain",
         "synthwave",
-        "deco-gold"
+        "deco-gold",
+        "london",
+        "tokyo",
+        "paris"
       ]
     },
     {
@@ -49,6 +52,8 @@
         "default",
         "bauhaus",
         "braun",
+        "tokyo",
+        "london",
         "swiss",
         "sketchy",
         "ukiyoe",
@@ -72,7 +77,8 @@
         "mono-print",
         "mono-print-dark",
         "apollo",
-        "crt"
+        "crt",
+        "london"
       ]
     },
     {
@@ -89,7 +95,8 @@
         "matcha",
         "mondrian",
         "blueprint",
-        "full-dotted"
+        "full-dotted",
+        "tokyo"
       ]
     },
     {
@@ -105,6 +112,9 @@
         "seventies",
         "synthwave",
         "deco-gold",
+        "london",
+        "tokyo",
+        "paris",
         "mondrian",
         "constructivism",
         "bauhaus",
@@ -147,7 +157,7 @@
       "concrete-frosted",
       "klein-blue"
     ],
-    "日式 日本 和風 日系 無印 japanese japan zen muji": ["ukiyoe", "concrete-wood", "matcha", "concrete-frosted", "concrete-cedar"],
+    "日式 日本 和風 日系 無印 japanese japan zen muji": ["ukiyoe", "concrete-wood", "matcha", "concrete-frosted", "concrete-cedar", "tokyo"],
     "霓虹 科技 科幻 駭客 賽博龐克 neon tech cyberpunk sci-fi hacker futuristic": ["synthwave", "crt", "terminal", "indigo-amber", "blueprint-dark", "concrete-shadow"],
     "粉彩 柔和 溫柔 溫暖 pastel soft gentle cozy": ["macaron", "matcha", "risograph", "ukiyoe", "default", "concrete-wood", "concrete-bronze"],
     "復古 懷舊 經典 vintage retro classic nostalgic": [
@@ -196,6 +206,11 @@
     "紫色 紫 purple violet": ["synthwave", "macaron"],
     "金色 黑金 gold golden": ["deco-gold", "indigo-amber"],
     "中國風 中式 東方 古風 chinese east asian china": ["porcelain", "ukiyoe"],
+    "城市 都市 旅行 旅遊 city cities urban travel trip": ["london", "tokyo", "paris"],
+    "倫敦 英國 英式 london uk british england": ["london"],
+    "東京 tokyo": ["tokyo"],
+    "巴黎 法國 法式 paris france french": ["paris", "deco-gold"],
+    "地鐵 捷運 車站 鐵路 火車 metro subway underground tube railway train station": ["london", "tokyo", "swiss"],
     "台灣 台式 小學 taiwan taiwanese": ["homework-grid", "concrete-fluted"],
     "七〇年代 70年代 70s 1970s seventies": ["seventies"],
     "八〇年代 80年代 80s 1980s eighties": ["memphis", "synthwave", "crt"],

@@ -1,8 +1,8 @@
 {
  "index.html": {
   "lang": "zh-Hant",
-  "title": "免費流程圖產生器｜打字就能畫，43 套風格，免登入",
-  "description": "打幾行步驟或貼上 Mermaid，自動排成流程圖，套用藍圖、蒙德里安、清水模等 43 套風格，下載 PNG 或 SVG。免費、免登入。",
+  "title": "免費流程圖產生器｜打字就能畫，46 套風格，免登入",
+  "description": "打幾行步驟或貼上 Mermaid，自動排成流程圖，套用藍圖、蒙德里安、清水模等 46 套風格，下載 PNG 或 SVG。免費、免登入。",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/",
@@ -10,7 +10,7 @@
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/"
   ],
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/assets/og.png 1200x630",
-  "card": "l9-no82lCP"
+  "card": "r7nWMjvx5J"
  },
  "templates.html": {
   "lang": "zh-Hant",
@@ -28,7 +28,7 @@
   "leads": "yf0A_WMoLV",
   "words": "xTlYCWhDFY"
  },
- "llms.txt": "Ah7vwCUsOL",
+ "llms.txt": "rzMQl_LIKB",
  "sitemap.xml": [
   "https://seafoamhare.github.io/diagram-style-gallery/",
   "https://seafoamhare.github.io/diagram-style-gallery/en/",
@@ -64,6 +64,7 @@
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/homework-grid.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/indigo-amber.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/klein-blue.html",
+  "https://seafoamhare.github.io/diagram-style-gallery/en/styles/london.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/macaron.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/matcha.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/memphis.html",
@@ -71,6 +72,7 @@
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/mono-print-dark.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/mono-print.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/motion.html",
+  "https://seafoamhare.github.io/diagram-style-gallery/en/styles/paris.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/porcelain.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/riso-pink-green.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/risograph.html",
@@ -80,6 +82,7 @@
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/swiss.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/synthwave.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/terminal.html",
+  "https://seafoamhare.github.io/diagram-style-gallery/en/styles/tokyo.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/ukiyoe.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/templates.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/templates/complaints.html",
@@ -135,6 +138,7 @@
   "https://seafoamhare.github.io/diagram-style-gallery/styles/homework-grid.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/indigo-amber.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/klein-blue.html",
+  "https://seafoamhare.github.io/diagram-style-gallery/styles/london.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/macaron.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/matcha.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/memphis.html",
@@ -142,6 +146,7 @@
   "https://seafoamhare.github.io/diagram-style-gallery/styles/mono-print-dark.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/mono-print.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/motion.html",
+  "https://seafoamhare.github.io/diagram-style-gallery/styles/paris.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/porcelain.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/riso-pink-green.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/risograph.html",
@@ -151,6 +156,7 @@
   "https://seafoamhare.github.io/diagram-style-gallery/styles/swiss.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/synthwave.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/terminal.html",
+  "https://seafoamhare.github.io/diagram-style-gallery/styles/tokyo.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/ukiyoe.html",
   "https://seafoamhare.github.io/diagram-style-gallery/templates.html",
   "https://seafoamhare.github.io/diagram-style-gallery/templates/complaints.html",
@@ -187,7 +193,7 @@
  "en/guides/draw-with-ai.html": {
   "lang": "en",
   "title": "Get good-looking flowcharts from ChatGPT or Claude with one sentence",
-  "description": "Tell your AI about the process and it answers with a link. The link opens the finished picture in one of 43 styles, ready to change or download as PNG. Free, no sign-up.",
+  "description": "Tell your AI about the process and it answers with a link. The link opens the finished picture in one of 46 styles, ready to change or download as PNG. Free, no sign-up.",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/guides/draw-with-ai.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/guides/draw-with-ai.html",
@@ -195,10 +201,10 @@
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/guides/draw-with-ai.html"
   ],
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/assets/og-en.png 1200x630",
-  "card": "jyq3M_24gq",
+  "card": "bQC84Jzc67",
   "anchors": "47DEQpj8HB",
   "leads": "sH4B1mBsNH",
-  "words": "LtNtyLE2pk"
+  "words": "BaCkf6P-DU"
  },
  "en/guides/mermaid-in-readme.html": {
   "lang": "en",
@@ -218,8 +224,8 @@
  },
  "en/guides/mermaid-themes.html": {
   "lang": "en",
-  "title": "Mermaid themes: the same flowchart in 43 styles, side by side",
-  "description": "One flowchart drawn in 43 styles, so you can compare them fairly. Use a style for your own diagram, or copy its colours as a Mermaid theme for GitHub, Notion or Obsidian.",
+  "title": "Mermaid themes: the same flowchart in 46 styles, side by side",
+  "description": "One flowchart drawn in 46 styles, so you can compare them fairly. Use a style for your own diagram, or copy its colours as a Mermaid theme for GitHub, Notion or Obsidian.",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/guides/mermaid-themes.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/guides/mermaid-themes.html",
@@ -227,10 +233,10 @@
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/guides/mermaid-themes.html"
   ],
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/assets/og-en.png 1200x630",
-  "card": "o2l416ykZc",
-  "anchors": "Yg8-wkNyXX",
-  "leads": "CX5VViNgGT",
-  "words": "ukLMuIuELN"
+  "card": "RzEOxWIuwE",
+  "anchors": "YYWcp-CFkB",
+  "leads": "Orlexu4x2F",
+  "words": "ezJwHgD5lb"
  },
  "en/guides/mermaid-to-image.html": {
   "lang": "en",
@@ -250,7 +256,7 @@
  },
  "en/index.html": {
   "lang": "en",
-  "title": "Free flowchart maker with 43 Mermaid styles, no sign-up",
+  "title": "Free flowchart maker with 46 Mermaid styles, no sign-up",
   "description": "Turn plain steps or Mermaid flowcharts into styled diagrams: blueprint, Bauhaus, risograph and 30 more. Download PNG or SVG. Free, no account.",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/",
   "languages": [
@@ -259,7 +265,7 @@
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/"
   ],
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/assets/og-en.png 1200x630",
-  "card": "tARlKWBk4k"
+  "card": "IjJepbGBBU"
  },
  "en/styles/apollo.html": {
   "lang": "en",
@@ -428,8 +434,8 @@
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/concrete-fluted-everyday.jpg 960x737",
   "card": "VX2PHgVMYy",
   "anchors": "47DEQpj8HB",
-  "leads": "An6kTXkTYP",
-  "words": "qBUh8ik0tN"
+  "leads": "hwqBmwFHKh",
+  "words": "kM_0q7oRxu"
  },
  "en/styles/concrete-frosted.html": {
   "lang": "en",
@@ -581,8 +587,8 @@
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/deco-gold-everyday.jpg 960x737",
   "card": "LWTqh0c1oO",
   "anchors": "47DEQpj8HB",
-  "leads": "6fpc9mN__s",
-  "words": "h3JuLRItfr"
+  "leads": "cM5HodvQXW",
+  "words": "XGVZF1CV80"
  },
  "en/styles/default-dark.html": {
   "lang": "en",
@@ -1381,7 +1387,7 @@
  "guides/draw-with-ai.html": {
   "lang": "zh-Hant",
   "title": "讓 ChatGPT、Claude 畫出好看的流程圖：貼一句話就行",
-  "description": "跟 AI 說你的流程，它會給你一個連結，打開就是畫好的圖，有 43 種風格可以換，也能下載 PNG。免費、免登入。",
+  "description": "跟 AI 說你的流程，它會給你一個連結，打開就是畫好的圖，有 46 種風格可以換，也能下載 PNG。免費、免登入。",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/guides/draw-with-ai.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/guides/draw-with-ai.html",
@@ -1389,10 +1395,10 @@
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/guides/draw-with-ai.html"
   ],
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/assets/og.png 1200x630",
-  "card": "ytPqda3Rk5",
+  "card": "2BlqbdwwT9",
   "anchors": "47DEQpj8HB",
   "leads": "1gLAPwaiQI",
-  "words": "tydtGjjLwX"
+  "words": "laDiwyjUng"
  },
  "guides/mermaid-in-readme.html": {
   "lang": "zh-Hant",
@@ -1412,8 +1418,8 @@
  },
  "guides/mermaid-themes.html": {
   "lang": "zh-Hant",
-  "title": "Mermaid 主題與美化：同一張流程圖，43 種樣子並排看",
-  "description": "同一張流程圖用 43 種風格畫出來，方便並排挑選。喜歡哪一套，可以直接套用下載，也可以把顏色複製成 Mermaid 主題，貼進 GitHub、Notion 或 Obsidian。",
+  "title": "Mermaid 主題與美化：同一張流程圖，46 種樣子並排看",
+  "description": "同一張流程圖用 46 種風格畫出來，方便並排挑選。喜歡哪一套，可以直接套用下載，也可以把顏色複製成 Mermaid 主題，貼進 GitHub、Notion 或 Obsidian。",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/guides/mermaid-themes.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/guides/mermaid-themes.html",
@@ -1421,10 +1427,10 @@
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/guides/mermaid-themes.html"
   ],
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/assets/og.png 1200x630",
-  "card": "cAwFaEtv-B",
-  "anchors": "Yg8-wkNyXX",
-  "leads": "qA5p8reRG4",
-  "words": "CNWNaab-1V"
+  "card": "i7PrPy4-q2",
+  "anchors": "YYWcp-CFkB",
+  "leads": "UaEa3hylbs",
+  "words": "QsKDQ9CpLF"
  },
  "guides/mermaid-to-image.html": {
   "lang": "zh-Hant",
@@ -1876,8 +1882,8 @@
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/concrete-fluted-everyday.jpg 960x737",
   "card": "ZycmWN1PpK",
   "anchors": "47DEQpj8HB",
-  "leads": "82_MCjd-jx",
-  "words": "4-5x1-qbE3"
+  "leads": "pSP28UGIC2",
+  "words": "Rit9LJZoCP"
  },
  "styles/concrete-frosted.html": {
   "lang": "zh-Hant",
@@ -2029,8 +2035,8 @@
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/deco-gold-everyday.jpg 960x737",
   "card": "e9K18mqlT2",
   "anchors": "47DEQpj8HB",
-  "leads": "Qa5FM4YeYG",
-  "words": "wj8L7-UBtg"
+  "leads": "pg1Yh8P82p",
+  "words": "HV5XohHSXz"
  },
  "styles/default-dark.html": {
   "lang": "zh-Hant",
@@ -3334,5 +3340,155 @@
  "thumbs/ukiyoe-everyday.webp": "exists",
  "thumbs/ukiyoe-flowchart.webp": "exists",
  "thumbs/ukiyoe-sequence.webp": "exists",
- "skills/styled-diagrams/SKILL.md": "gkCFFna_6M"
+ "skills/styled-diagrams/SKILL.md": "_h_mOZbUBj",
+ "en/styles/london.html": {
+  "lang": "en",
+  "title": "London · Lines & Street Signs flowchart style for text or Mermaid",
+  "description": "Draw flowcharts in the London · Lines & Street Signs style from plain text or Mermaid. Download as PNG or SVG. Every branch is a coloured line that you can follow until it meets the others. Boxes are interchanges, groups are fare zones, and the title hangs on a street nameplate.",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/styles/london.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/london.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/london.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/london.html"
+  ],
+  "spec": "/diagram-style-gallery/profiles/london.en.md",
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/london-everyday.jpg 960x737",
+  "card": "yIsKtzsgCI",
+  "anchors": "47DEQpj8HB",
+  "leads": "lxSoANCnjw",
+  "words": "U5JgjHLdro"
+ },
+ "en/styles/paris.html": {
+  "lang": "en",
+  "title": "Paris · Balconies & Plaques flowchart style for text or Mermaid",
+  "description": "Draw flowcharts in the Paris · Balconies & Plaques style from plain text or Mermaid. Download as PNG or SVG. Boxes are balconies with a stone cornice and an iron railing, joined by wrought-iron lines, and groups stand behind iron fences. Only the title and the key step get a blue enamel plaque.",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/styles/paris.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/paris.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/paris.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/paris.html"
+  ],
+  "spec": "/diagram-style-gallery/profiles/paris.en.md",
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/paris-everyday.jpg 960x737",
+  "card": "W9pg_CwI4b",
+  "anchors": "47DEQpj8HB",
+  "leads": "yMng9ra2v4",
+  "words": "B6X0Yy8_ht"
+ },
+ "en/styles/tokyo.html": {
+  "lang": "en",
+  "title": "Tokyo · Station Platform flowchart style for text or Mermaid",
+  "description": "Draw flowcharts in the Tokyo · Station Platform style from plain text or Mermaid. Download as PNG or SVG. Boxes are station signs whose bands point to the next stop. Lines are the black-and-white railways of a map, decisions are warning yellow, and a row of tactile paving runs along the bottom.",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/styles/tokyo.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/tokyo.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/tokyo.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/tokyo.html"
+  ],
+  "spec": "/diagram-style-gallery/profiles/tokyo.en.md",
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/tokyo-everyday.jpg 960x737",
+  "card": "AW2L3ZZfiJ",
+  "anchors": "47DEQpj8HB",
+  "leads": "iQQ7pU-ioJ",
+  "words": "siRMpFDdCp"
+ },
+ "profiles/london.en.md": "fjx94ByTjO",
+ "profiles/london.json": "exists",
+ "profiles/london.md": "F3nTr4Z6J4",
+ "profiles/paris.en.md": "M36AyR5WPO",
+ "profiles/paris.json": "exists",
+ "profiles/paris.md": "U7naplocJK",
+ "profiles/tokyo.en.md": "24N--YjmCl",
+ "profiles/tokyo.json": "exists",
+ "profiles/tokyo.md": "1QUVaQO7Iy",
+ "specimens/london/architecture.html": "lZ8BWCWlUw",
+ "specimens/london/flowchart.html": "2XjSY8NvUW",
+ "specimens/london/sequence.html": "oQG8OCJGtE",
+ "specimens/paris/architecture.html": "4HedsW6pqJ",
+ "specimens/paris/flowchart.html": "RH6_wGAqDo",
+ "specimens/paris/sequence.html": "pgVzCR4MRW",
+ "specimens/tokyo/architecture.html": "AmpFq0Ipwl",
+ "specimens/tokyo/flowchart.html": "7Sxl497DmJ",
+ "specimens/tokyo/sequence.html": "eMeurlw4HO",
+ "styles/london.html": {
+  "lang": "zh-Hant",
+  "title": "倫敦・路網與街牌流程圖風格｜貼上文字就能套用",
+  "description": "用「倫敦・路網與街牌」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。每條分支是一條有顏色的路線，一路跟到會合處。方塊是轉乘站，分組是票價分區，標題掛在街道名牌上。",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/styles/london.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/london.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/london.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/london.html"
+  ],
+  "spec": "/diagram-style-gallery/profiles/london.md",
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/london-everyday.jpg 960x737",
+  "card": "hNiXwerUNd",
+  "anchors": "47DEQpj8HB",
+  "leads": "39gFcVSWcZ",
+  "words": "6Z9cS9d3ik"
+ },
+ "styles/paris.html": {
+  "lang": "zh-Hant",
+  "title": "巴黎・陽台與路牌流程圖風格｜貼上文字就能套用",
+  "description": "用「巴黎・陽台與路牌」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。方塊是有石簷和鐵欄杆的陽台，連線是鍛鐵細線，分組圍著鐵柵。只有標題和重點掛上藍色琺瑯路牌。",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/styles/paris.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/paris.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/paris.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/paris.html"
+  ],
+  "spec": "/diagram-style-gallery/profiles/paris.md",
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/paris-everyday.jpg 960x737",
+  "card": "50nGdaw0XT",
+  "anchors": "47DEQpj8HB",
+  "leads": "_lGG_kHgn_",
+  "words": "1BGUxDWIWV"
+ },
+ "styles/tokyo.html": {
+  "lang": "zh-Hant",
+  "title": "東京・車站月台流程圖風格｜貼上文字就能套用",
+  "description": "用「東京・車站月台」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。方塊是站名牌，底部色帶指向下一站；連線是地圖上的黑白鐵道，判斷用警示黃，圖的底邊鋪一排導盲磚。",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/styles/tokyo.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/tokyo.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/tokyo.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/tokyo.html"
+  ],
+  "spec": "/diagram-style-gallery/profiles/tokyo.md",
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/tokyo-everyday.jpg 960x737",
+  "card": "Y76cxe66DW",
+  "anchors": "47DEQpj8HB",
+  "leads": "RFsXMMDTiy",
+  "words": "O_XLzYh3tz"
+ },
+ "thumbs/en/london-architecture.webp": "exists",
+ "thumbs/en/london-everyday.jpg": "exists",
+ "thumbs/en/london-everyday.webp": "exists",
+ "thumbs/en/london-flowchart.webp": "exists",
+ "thumbs/en/london-sequence.webp": "exists",
+ "thumbs/en/paris-architecture.webp": "exists",
+ "thumbs/en/paris-everyday.jpg": "exists",
+ "thumbs/en/paris-everyday.webp": "exists",
+ "thumbs/en/paris-flowchart.webp": "exists",
+ "thumbs/en/paris-sequence.webp": "exists",
+ "thumbs/en/tokyo-architecture.webp": "exists",
+ "thumbs/en/tokyo-everyday.jpg": "exists",
+ "thumbs/en/tokyo-everyday.webp": "exists",
+ "thumbs/en/tokyo-flowchart.webp": "exists",
+ "thumbs/en/tokyo-sequence.webp": "exists",
+ "thumbs/london-architecture.webp": "exists",
+ "thumbs/london-everyday.jpg": "exists",
+ "thumbs/london-everyday.webp": "exists",
+ "thumbs/london-flowchart.webp": "exists",
+ "thumbs/london-sequence.webp": "exists",
+ "thumbs/paris-architecture.webp": "exists",
+ "thumbs/paris-everyday.jpg": "exists",
+ "thumbs/paris-everyday.webp": "exists",
+ "thumbs/paris-flowchart.webp": "exists",
+ "thumbs/paris-sequence.webp": "exists",
+ "thumbs/tokyo-architecture.webp": "exists",
+ "thumbs/tokyo-everyday.jpg": "exists",
+ "thumbs/tokyo-everyday.webp": "exists",
+ "thumbs/tokyo-flowchart.webp": "exists",
+ "thumbs/tokyo-sequence.webp": "exists"
 }
