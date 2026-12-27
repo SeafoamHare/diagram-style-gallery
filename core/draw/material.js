@@ -1,9 +1,18 @@
 import { blendHex, clamp, hexToRgbStr, isDarkHex } from "./colour.js";
+import { railing } from "./signs.js";
 
 export function renderWall(r, p) {
   return `<rect width="100%" height="100%" fill="${r.wallColor}" data-layer="wall" style="cursor:pointer"/>
         ${r.wallTexture !== "none" ? `<rect width="100%" height="100%" fill="url(#${p}-wall-tex)" data-layer="wall" style="cursor:pointer"/>` : ""}`;
 }
+
+const GROUNDS = {
+  zone: (r, { x, y, w, h }, look) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" stroke="${r.wallColor}" stroke-width="2.5" ${look}/>`,
+  platform: (r, { x, y, w, h }, look) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" stroke="${r.glassBorderColor}" stroke-width="1.2" ${look}/>`
+    + `<path d="M${x + 5} ${y + h - 5.5}h${+(w - 10).toFixed(1)}" stroke="${r.trimColor}" stroke-width="4"/>`,
+  fence: (r, { x, y, w, h }, look) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" stroke="${r.glassBorderColor}" stroke-width="1.4" ${look}/>${railing({ x, y, w }, r.glassBorderColor)}`,
+};
+export const isGround = (r) => Object.hasOwn(GROUNDS, r.glassType);
 
 export function renderGlassPane(r, p, x, y, w, h) {
   const rx = r.nodeRadius > 0 ? Math.min(r.nodeRadius, 4) : 0;
@@ -15,6 +24,7 @@ export function renderGlassPane(r, p, x, y, w, h) {
     const stroke = heavy ? r.inkColor : darkWall ? "rgba(255,255,255,0.14)" : "rgba(26,28,32,0.14)";
     return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${heavy ? r.strokeWeight : 0.9}" ${hit}/>`;
   }
+  if (isGround(r)) return GROUNDS[r.glassType](r, { x, y, w, h }, `fill="${getGlassMaskColor(r)}" ${hit}`);
   const borderRgb = hexToRgbStr(r.glassBorderColor);
   const stroke = `rgba(${borderRgb},0.42)`;
   const topHi = darkWall ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.85)";
@@ -62,6 +72,6 @@ export function renderLightOverlay(r, p) {
 
 export function getGlassMaskColor(r) {
   if (r.glassType === "none") return r.wallColor;
-  const factor = r.glassType === "clear" ? 0.38 : r.glassType === "bronze" || r.glassType === "smoked" ? 0.62 : 0.80;
+  const factor = isGround(r) ? 0.85 : r.glassType === "clear" ? 0.38 : r.glassType === "bronze" || r.glassType === "smoked" ? 0.62 : 0.80;
   return blendHex(r.wallColor, r.glassColor, clamp(r.glassOpacity * factor, 0.1, 0.9));
 }

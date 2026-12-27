@@ -54,6 +54,19 @@ export function roundedPath(points, radius) {
   return d;
 }
 
+export function bevelledPath(points, size) {
+  const f = (n) => +n.toFixed(1);
+  const corners = points.slice(1, -1).map(([x, y], i) => {
+    const [[ax, ay], [bx, by]] = [points[i], points[i + 2]];
+    const [a, b] = [Math.hypot(x - ax, y - ay), Math.hypot(bx - x, by - y)];
+    const cut = Math.min(size, a / 2, b / 2);
+    if (cut < 0.5) return `L${f(x)} ${f(y)}`;
+    return `L${f(x + ((ax - x) / a) * cut)} ${f(y + ((ay - y) / a) * cut)}L${f(x + ((bx - x) / b) * cut)} ${f(y + ((by - y) / b) * cut)}`;
+  });
+  const [from, to] = [points[0], points[points.length - 1]];
+  return `M${f(from[0])} ${f(from[1])}${corners.join("")}L${f(to[0])} ${f(to[1])}`;
+}
+
 export function handPath(points) {
   const pts = points.filter((q, i) => i === 0 || Math.hypot(q[0] - points[i - 1][0], q[1] - points[i - 1][1]) > 0.5);
   const f = (n) => +n.toFixed(1);

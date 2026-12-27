@@ -1,4 +1,5 @@
 import { blendHex, hexToRgbStr, isDarkHex, legible, solidFace } from "../colour.js";
+import { renderExampleLink, renderStops } from "../connector.js";
 import { buildDefs } from "../defs.js";
 import { FONT_MONO, FONT_SANS } from "../fonts.js";
 import { getGlassMaskColor, renderGlassPane, renderLightOverlay, renderWall } from "../material.js";
@@ -27,17 +28,20 @@ export function renderArchitecture(r, p) {
         <rect x="384" y="96" width="96" height="12" rx="${rxSmall}" fill="${maskGlass}"/>
         <text x="432" y="105" fill="${r.mutedColor}" font-size="7" font-family="${FONT_MONO}" text-anchor="middle" letter-spacing="0.14em">HARE-CORE POD</text>`;
 
+  const links = [
+    { points: [[128, 204], [128, 324]], color: r.linkColor, width: sw, marker: "arrow-link" },
+    { points: [[204, 156], [332, 156]], color: r.mutedColor, width: swDash, dash: "4,3" },
+    { points: [[204, 360], [244, 360], [244, 180], [332, 180]], color: r.linkColor, width: sw, marker: "arrow-link" },
+    { points: [[432, 204], [432, 268]], color: r.accentColor, width: swAcc, marker: "arrow-accent" },
+    { points: [[532, 280], [576, 280], [576, 88], [704, 88]], color: r.linkColor, width: sw, marker: "arrow-link" },
+    { points: [[532, 300], [600, 300], [600, 196], [704, 196]], color: r.mutedColor, width: swDash, dash: "4,3" },
+    { points: [[532, 320], [704, 320]], color: r.accentColor, width: swAcc, marker: "arrow-accent" },
+    { points: [[532, 344], [588, 344], [588, 444], [704, 444]], color: r.mutedColor, width: sw },
+    { points: [[812, 360], [812, 412]], color: r.mutedColor, width: swDash, dash: "4,3" },
+  ];
   const connectors = `
         <g data-layer="connectors" style="cursor:pointer">
-          <line x1="128" y1="204" x2="128" y2="324" stroke="${r.linkColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow-link)"/>
-          <line x1="204" y1="156" x2="332" y2="156" stroke="${r.mutedColor}" stroke-width="${swDash}" stroke-dasharray="4,3" marker-end="url(#${p}-arrow)"/>
-          <path d="M 204,360 H 236 Q 244,360 244,352 V 188 Q 244,180 252,180 H 332" fill="none" stroke="${r.linkColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow-link)"/>
-          <line x1="432" y1="204" x2="432" y2="268" stroke="${r.accentColor}" stroke-width="${swAcc}" marker-end="url(#${p}-arrow-accent)"/>
-          <path d="M 532,280 H 568 Q 576,280 576,272 V 96 Q 576,88 584,88 H 704" fill="none" stroke="${r.linkColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow-link)"/>
-          <path d="M 532,300 H 592 Q 600,300 600,292 V 204 Q 600,196 608,196 H 704" fill="none" stroke="${r.mutedColor}" stroke-width="${swDash}" stroke-dasharray="4,3" marker-end="url(#${p}-arrow)"/>
-          <line x1="532" y1="320" x2="704" y2="320" stroke="${r.accentColor}" stroke-width="${swAcc}" marker-end="url(#${p}-arrow-accent)"/>
-          <path d="M 532,344 H 580 Q 588,344 588,352 V 436 Q 588,444 596,444 H 704" fill="none" stroke="${r.mutedColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow)"/>
-          <line x1="812" y1="360" x2="812" y2="412" stroke="${r.mutedColor}" stroke-width="${swDash}" stroke-dasharray="4,3" marker-end="url(#${p}-arrow)"/>
+          ${links.map((link) => renderExampleLink(r, p, link)).join("\n          ")}
         </g>`;
 
   const lbl = (x, y, w, text, col, bg) =>
@@ -84,13 +88,13 @@ export function renderArchitecture(r, p) {
         <text x="328" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">儲存</text>
         <rect x="368" y="556" width="16" height="12" rx="${rxSmall}" fill="${extSwatch}" stroke="rgba(${inkRgb},0.42)" stroke-width="1"/>
         <text x="392" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">外部系統</text>
-        <line x1="456" y1="562" x2="484" y2="562" stroke="${r.accentColor}" stroke-width="${swAcc}" marker-end="url(#${p}-arrow-accent)"/>
+        ${renderExampleLink(r, p, { points: [[456, 562], [484, 562]], color: r.accentColor, width: swAcc, marker: "arrow-accent" })}
         <text x="492" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">核心路徑</text>
-        <line x1="560" y1="562" x2="588" y2="562" stroke="${r.linkColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow-link)"/>
+        ${renderExampleLink(r, p, { points: [[560, 562], [588, 562]], color: r.linkColor, width: sw, marker: "arrow-link" })}
         <text x="596" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">遠端 API</text>
-        <line x1="668" y1="562" x2="696" y2="562" stroke="${r.mutedColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow)"/>
+        ${renderExampleLink(r, p, { points: [[668, 562], [696, 562]], color: r.mutedColor, width: sw })}
         <text x="704" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">內部寫入</text>
-        <line x1="772" y1="562" x2="800" y2="562" stroke="${r.mutedColor}" stroke-width="${swDash}" stroke-dasharray="4,3" marker-end="url(#${p}-arrow)"/>
+        ${renderExampleLink(r, p, { points: [[772, 562], [800, 562]], color: r.mutedColor, width: swDash, dash: "4,3" })}
         <text x="808" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">本機／選用</text>`;
 
   return `<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${p}-title ${p}-desc">
@@ -101,7 +105,7 @@ export function renderArchitecture(r, p) {
         ${zones}
         ${connectors}
         ${labels}
-        ${nodes}
+        ${nodes}${renderStops(r, links, 0.8)}
         ${legend}
         ${renderLightOverlay(r, p)}
       </svg>`;

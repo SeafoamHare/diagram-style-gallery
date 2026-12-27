@@ -18,6 +18,7 @@ export const RECIPE_FIELDS = {
   titleFont: oneOf(Object.keys(LABELS.titleFont)),
   headerBar: oneOf(Object.keys(LABELS.headerBar)),
   frame: oneOf(Object.keys(LABELS.frame)),
+  lineStyle: oneOf(Object.keys(LABELS.lineStyle)),
   wallIntensity: inRange(0.02, 0.35),
   lightOpacity: inRange(0.04, 0.55),
   shadowStrength: inRange(0.04, 0.45),

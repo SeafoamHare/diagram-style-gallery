@@ -1,5 +1,6 @@
 import { FONT, escapeHtml, textWidth } from "../text.js";
 import { blendHex, hexToRgbStr, isDarkHex, legible } from "./colour.js";
+import { isFineLine } from "./connector.js";
 import { FONT_MONO } from "./fonts.js";
 import { handLine } from "./line.js";
 import { getGlassMaskColor, renderGlassPane } from "./material.js";
@@ -10,7 +11,7 @@ function zoneName(r, x, y, w, name) {
         <text x="${x + 15}" y="${y + 21}" fill="${r.mutedColor}" font-size="${FONT.label}" font-weight="600" font-family="${FONT_MONO}" letter-spacing="0.06em">${escapeHtml(name)}</text>`;
 }
 
-export function sequenceBody(r, p, plan, { tone, drawLink, drawNode }) {
+export function sequenceBody(r, p, plan, { tone, drawLink, drawNode, stops }) {
   const glass = getGlassMaskColor(r);
   const ink = hexToRgbStr(r.inkColor);
   const rx = Math.min(r.nodeRadius, 2);
@@ -51,26 +52,28 @@ export function sequenceBody(r, p, plan, { tone, drawLink, drawNode }) {
         ${names}
         ${labels}
         <g data-layer="connectors" style="cursor:pointer">
-          ${plan.messages.map(drawLink).join("\n          ")}
+          ${plan.messages.map(drawLink).join("\n          ")}${stops(plan.messages)}
         </g>
         ${notes}
         ${plan.nodes.map(drawNode).join("")}
         ${plan.foot.map(({ id, ...n }) => drawNode(n)).join("")}`;
 }
 
-export function flowBody(r, p, plan, { tone, drawLink, drawNode }) {
+export function flowBody(r, p, plan, { colourOf, drawLink, drawNode, stops }) {
   const maskGlass = getGlassMaskColor(r);
   const inGlass = (l) => plan.clusters.some((c) => l.x + l.w / 2 > c.x && l.x + l.w / 2 < c.x + c.w && l.y + l.h / 2 > c.y && l.y + l.h / 2 < c.y + c.h);
 
-  const zones = plan.clusters.map((c) => `${renderGlassPane(r, p, c.x, c.y, c.w, c.h)}${c.title ? zoneName(r, c.x, c.y, c.w, c.title) : ""}`).join("");
-  const labels = plan.edges.filter((e) => e.label).map(({ kind, label: l }) =>
+  const nameOf = (c) => (c.title ? zoneName(r, c.x, c.y, c.w, c.title) : "");
+  const zones = plan.clusters.map((c) => `${renderGlassPane(r, p, c.x, c.y, c.w, c.h)}${isFineLine(r) ? nameOf(c) : ""}`).join("");
+  const namesOnTop = isFineLine(r) ? "" : plan.clusters.map(nameOf).join("");
+  const labels = plan.edges.filter((e) => e.label).map((e) => [e.label, colourOf(e)]).map(([l, color]) =>
     `<rect x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="${Math.min(r.nodeRadius, 2)}" fill="${inGlass(l) ? maskGlass : r.wallColor}"/>` +
-    `<text x="${l.x + l.w / 2}" y="${l.y + 13}" fill="${legible(tone[kind][1], inGlass(l) ? maskGlass : r.wallColor)}" font-size="${FONT.label}" font-family="${FONT_MONO}" text-anchor="middle">${escapeHtml(l.text)}</text>`
+    `<text x="${l.x + l.w / 2}" y="${l.y + 13}" fill="${legible(color, inGlass(l) ? maskGlass : r.wallColor)}" font-size="${FONT.label}" font-family="${FONT_MONO}" text-anchor="middle">${escapeHtml(l.text)}</text>`
   ).join("\n        ");
   return `${zones}
         <g data-layer="connectors" style="cursor:pointer">
           ${plan.edges.map(drawLink).join("\n          ")}
         </g>
-        ${labels}
-        ${plan.nodes.map(drawNode).join("")}`;
+        ${namesOnTop}${labels}
+        ${plan.nodes.map(drawNode).join("")}${stops(plan.edges)}`;
 }

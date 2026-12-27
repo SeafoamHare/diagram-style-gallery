@@ -1,3 +1,4 @@
+import { isFineLine } from "./draw/connector.js";
 import { PAPERS } from "./paper.js";
 import { REPO, SITE } from "./project.js";
 import { sanitizeRecipe } from "./style/recipe.js";
@@ -11,8 +12,9 @@ export const LINK_KEYS = [
   "wallTexture", "wallColor", "wallIntensity", "lightMode", "lightColor", "lightOpacity", "shadowMode", "shadowStrength",
   "glassType", "glassColor", "glassOpacity", "glassBorderColor", "glassHardware", "nodeStyle", "nodeSurface", "nodeSecondary",
   "nodeHeroFill", "nodeRadius", "trimColor", "inkColor", "mutedColor", "accentColor", "linkColor", "strokeWeight",
-  "titleFont", "eyebrowTag", "headerBar", "frame",
+  "titleFont", "eyebrowTag", "headerBar", "frame", "lineStyle",
 ];
+const valuesOf = (recipe) => LINK_KEYS.filter((key) => key !== "lineStyle" || !isFineLine(recipe)).map((key) => recipe[key]);
 
 function toBase64Url(text) {
   let bin = "";
@@ -30,7 +32,7 @@ function fromBase64Url(code) {
  * @returns {string}
  */
 export function encodeRecipe({ name, diagram, recipe, mine }) {
-  const data = [1, name || "", DIAGRAMS.indexOf(diagram), LINK_KEYS.map((k) => recipe[k])];
+  const data = [1, name || "", DIAGRAMS.indexOf(diagram), valuesOf(recipe)];
   if (diagram === "mine" && mine && mine.source.trim()) {
     data.push(mine.source, mine.title, mine.focus === undefined ? null : mine.focus, mine.dir || "", ...(mine.paper ? [mine.paper] : []));
   }

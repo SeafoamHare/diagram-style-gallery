@@ -1,8 +1,9 @@
 import { escapeHtml, wrapText } from "../text.js";
 import { blendHex } from "./colour.js";
 import { FONT_MONO } from "./fonts.js";
+import { tactileStrip } from "./signs.js";
 
-export const FRAME_PAD = { none: 0, line: 14, heavy: 14, double: 18, corners: 16, coordinates: 26, bezel: 22, window: 14 };
+export const FRAME_PAD = { none: 0, line: 14, heavy: 14, double: 18, corners: 16, coordinates: 26, bezel: 22, window: 14, tactile: 12 };
 
 export function renderFrame(r, W, H, y, title) {
   const kind = r.frame || "none";
@@ -20,6 +21,7 @@ export function renderFrame(r, W, H, y, title) {
       + `<rect x="13" y="13" width="${W - 26}" height="${H - 26}" rx="12" fill="none" stroke="${r.trimColor}" stroke-width="1.2" stroke-opacity="0.8"/>`;
   }
   if (kind === "window") return `<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" fill="none" stroke="${blendHex(r.wallColor, r.inkColor, 0.22)}"/>`;
+  if (kind === "tactile") return tactileStrip(W, H, 21, r.trimColor, r.inkColor);
   if (kind === "coordinates") {
     const foot = title ? 26 : 0;
     const [x2, y2] = [W - 20, H - 20 - foot];

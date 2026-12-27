@@ -7,7 +7,7 @@ export interface Recipe {
   glassType: string; glassColor: string; glassOpacity: number; glassBorderColor: string; glassHardware: string;
   nodeStyle: string; nodeSurface: string; nodeSecondary: string; nodeHeroFill: string; nodeRadius: number;
   trimColor: string; inkColor: string; mutedColor: string; accentColor: string; linkColor: string;
-  strokeWeight: number; titleFont: string; eyebrowTag: string; headerBar: string; frame?: string;
+  strokeWeight: number; titleFont: string; eyebrowTag: string; headerBar: string; frame?: string; lineStyle?: string;
 }
 
 export interface PlanOptions { focus?: string; dir?: string; prefer?: string; page?: number; paper?: string }
