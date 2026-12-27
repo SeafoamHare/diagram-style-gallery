@@ -15,8 +15,9 @@ test("own styles are saved, renamed and deleted", async ({ page }) => {
   await page.click('#mainColor [data-main="#b3261e"]');
   await expect(page.locator("#btnCompSave")).toHaveText("更新這套風格");
   await fromMenu(page, "#btnCompSaveNew");
-  await expect(toast(page)).toContainText("已存成");
-  await expect(toast(page).getByRole("button")).toHaveCount(0);
+  await expect(page.locator("#stylePicker .pick.active")).toContainText("2");
+  await expect(toast(page)).toContainText("已存好，但隨時可能會消失");
+  await expect(toast(page).locator(".btn")).toHaveText(["分享給自己", "投稿給大家"]);
 
   await page.click("#btnModeGallery");
   await expect(own(page)).toHaveCount(2);
@@ -105,6 +106,22 @@ test("an update brings the reminder back only when the style has changed", async
   await fromMenu(page, "#btnCompSave");
   await expect(toast(page)).toContainText("已更新，但");
   await expect(toast(page).locator(".btn")).toHaveText(["分享給自己", "投稿給大家"]);
+});
+
+test("a style that cannot be saved can still be kept as a link", async ({ page }) => {
+  await page.addInitScript(() => {
+    const setItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === "dsg_custom_styles_v1") throw new DOMException("full", "QuotaExceededError");
+      setItem.call(this, key, value);
+    };
+  });
+  await page.goto("./#composer/mine/braun");
+  await page.click('#mainColor [data-main="#5b3fa8"]');
+  await fromMenu(page, "#btnCompSave");
+  await expect(toast(page)).toContainText("沒有存成功，先按「分享連結」留一份");
+  await expect(page.locator("#btnCompSave")).toHaveText("存成我的風格");
+  expect(await copiedBy(page, () => page.click("#btnCompShare"))).toContain("#r/");
 });
 
 test("a gallery style that was saved unchanged is not submitted again", async ({ page }) => {
