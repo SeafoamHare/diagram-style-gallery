@@ -1,12 +1,24 @@
 {
   "zh": [
-    "故宮的顏色和數字都有等級。黃色琉璃瓦代表皇帝；大門上的門釘也分級，最高是九行九列，共八十一顆。屋簷下的彩畫以青、藍、綠這些冷色為主，再配上紅色和金色。",
-    "每個方塊都有一道瓦簷，像一座殿。重點方塊換成紅門和金色門釘，因為門釘本來就用來表示地位。分組上緣是一道蓋著瓦的宮牆，牆內就是一個院落。連線取自樑上的彩畫，深色的漆線中間描一道金。標題是掛在殿前的匾額。",
+    "故宮的顏色和數字都有講究。黃色琉璃瓦代表皇帝；大門上的金色門釘幾乎都是九行九列，共八十一顆，而九正是和皇帝連在一起的數字。屋簷下的彩畫以青、藍、綠這些冷色為主，再配上紅色和金色。",
+    "每個方塊都有一道瓦簷，像一座殿。重點方塊換成紅門和金色門釘，因為宮裡的大門本來就是最氣派的入口。分組上緣是一道蓋著瓦的宮牆，牆內就是一個院落。連線取自樑上的彩畫，深色的漆線中間描一道金。標題是掛在殿前的匾額。",
     "門釘只在重點方塊的邊上留一排，沒有畫滿八十一顆，文字才有地方放。方塊上有標籤時，瓦片會變薄讓出空間。龍鳳和匾額上的題字都沒有畫進來。"
   ],
   "en": [
-    "In the Forbidden City, colours and numbers have ranks. Yellow glazed tiles stand for the emperor. The studs on a gate are ranked too, and the highest rank has nine rows of nine, 81 in all. The painting under the eaves is mostly cool blues and greens, set off with red and gold.",
-    "Every box has tiled eaves, like a hall. The key box is a red door with gold studs, because studs were a sign of rank to begin with. A group sits under a palace wall topped with tiles, and inside the wall is a courtyard. Lines come from the painted beams, dark lacquer with gold along the middle. The title is the plaque that hangs in front of a hall.",
+    "In the Forbidden City, colours and numbers carry meaning. Yellow glazed tiles stand for the emperor. Almost every gate has nine rows of nine gold studs, 81 in all, and nine is a number tied to the emperor. The painting under the eaves is mostly cool blues and greens, set off with red and gold.",
+    "Every box has tiled eaves, like a hall. The key box is a red door with gold studs, because the gates are the grandest way into the palace. A group sits under a palace wall topped with tiles, and inside the wall is a courtyard. Lines come from the painted beams, dark lacquer with gold along the middle. The title is the plaque that hangs in front of a hall.",
     "Studs are only kept in a row at the edge of the key box, not all 81 of them, so there is room for words. When a box has a tag, its tiles become thinner to make space. Dragons, phoenixes and the writing on real plaques are left out."
+  ],
+  "sources": [
+    {
+      "publisher": "Wikipedia",
+      "title": "Forbidden City",
+      "url": "https://en.wikipedia.org/wiki/Forbidden_City"
+    },
+    {
+      "publisher": "當代中國",
+      "title": "我們的故宮｜八大作的彩畫作是甚麽？",
+      "url": "https://www.ourchinastory.com/zh/6584"
+    }
   ]
 }

@@ -13,7 +13,7 @@ const zh = {
   style: {
     title: "{0}流程圖風格｜貼上文字就能套用", described: "用「{0}」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。",
     picture: "{0}：{1}", from: "靈感：", draw: "用這套畫我的圖", open: "在圖鑑開啟", spec: "完整規格",
-    story: "設計理念", palette: "色票", copyHex: "複製 {0}", prompt: "給 AI 的說明", theme: "Mermaid 主題",
+    story: "設計理念", sources: "參考來源", palette: "色票", copyHex: "複製 {0}", prompt: "給 AI 的說明", theme: "Mermaid 主題",
     themeText: "GitHub、Notion 這類直接顯示 Mermaid 的地方，把這一行貼在圖的最前面，就會換成這套的顏色。", credit: "來源",
   },
   diagrams: { everyday: "日常流程圖", architecture: "系統架構圖", flowchart: "流程圖", sequence: "時序圖" },
@@ -36,7 +36,7 @@ const en: typeof zh = {
   style: {
     title: "{0} flowchart style for text or Mermaid", described: "Draw flowcharts in the {0} style from plain text or Mermaid. Download as PNG or SVG. ",
     picture: "{0}: {1}", from: "Inspired by: ", draw: "Use this for my diagram", open: "Open in gallery", spec: "Full spec",
-    story: "Design notes", palette: "Palette", copyHex: "Copy {0}", prompt: "Prompt for your AI", theme: "Mermaid theme",
+    story: "Design notes", sources: "Sources", palette: "Palette", copyHex: "Copy {0}", prompt: "Prompt for your AI", theme: "Mermaid theme",
     themeText: "Where Mermaid is shown as it is, such as GitHub and Notion, put this line before the diagram to give it the colours of this style.", credit: "Credit",
   },
   diagrams: { everyday: "Everyday process", architecture: "Architecture", flowchart: "Flowchart", sequence: "Sequence" },

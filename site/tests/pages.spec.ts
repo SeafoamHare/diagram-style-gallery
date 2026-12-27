@@ -16,6 +16,7 @@ test("a style can tell the thinking behind it, and its window leads there", asyn
   await expect(page).toHaveURL(/\/styles\/singapore\.html#story$/);
   await expect(page.locator("#story")).toBeInViewport();
   await expect(page.locator("#story p")).toHaveCount(3);
+  await expect(page.locator("#story li a").first()).toHaveAttribute("href", /^https:/);
   await page.getByRole("link", { name: "English" }).click();
   await expect(page.locator("#story h2")).toHaveText("Design notes");
   await page.goto("./styles/matcha.html");

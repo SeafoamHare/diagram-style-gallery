@@ -21,7 +21,7 @@ const { copy, share, style: text, diagrams } = TEXTS[lang];
 const { id, recipe, source, colours } = style;
 const name = style.name[lang];
 const shown = style.diagrams;
-const story = storyOf(id)?.[lang];
+const story = storyOf(id);
 const inGallery = (diagram: string) => localIn(lang, `#style/${id}/${diagram}`);
 const larger = (diagram: string) => {
   const specimen = lang === "zh" && style.specimens.find((name) => name === diagram);
@@ -60,7 +60,11 @@ const larger = (diagram: string) => {
   {story && (
     <section id="story" class="story">
       <h2>{text.story}</h2>
-      {story.map((paragraph) => <p>{paragraph}</p>)}
+      {story[lang].map((paragraph) => <p>{paragraph}</p>)}
+      <h3>{text.sources}</h3>
+      <ul>
+        {story.sources.map(({ publisher, title, url }) => <li>{publisher}{lang === "zh" ? "：" : ": "}<a href={url}>{title}</a></li>)}
+      </ul>
     </section>
   )}
   <section>

@@ -9,7 +9,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `gallery.json` | the order of styles, templates and guides, the categories, and whose work the styles are adapted from |
 | `styles/<id>/style.json` | a style: its texts in both languages, its colours, and its `recipe`, the settings it is drawn with |
 | `styles/<id>/specimens/` | the sample diagrams of the style |
-| `styles/<id>/story.json` | optional: why the style looks the way it does, one paragraph in each item, shown on its page |
+| `styles/<id>/story.json` | optional: why the style looks the way it does, one paragraph in each item, and the sources of its facts, shown on its page |
 | `templates/<id>.json` | a flowchart template: the steps, the text of its page and a second version |
 | `guides/<id>.json` | a guide. `workflow.yml` is the GitHub workflow that a guide shows |
 | `community/<id>.json` | a style that someone submitted |
@@ -34,7 +34,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `gallery.json` | 風格、範本、教學的順序，分類，以及改作風格的來源 |
 | `styles/<代號>/style.json` | 一套風格：中英文說明、顏色，以及畫圖用的設定 `recipe` |
 | `styles/<代號>/specimens/` | 這套風格的樣本圖 |
-| `styles/<代號>/story.json` | 選填：這套風格的設計理念，一項一段，顯示在它的頁面上 |
+| `styles/<代號>/story.json` | 選填：這套風格的設計理念，一項一段，加上背景資料的來源，顯示在它的頁面上 |
 | `templates/<代號>.json` | 一份流程圖範本：步驟、頁面文字和另一個版本 |
 | `guides/<代號>.json` | 一篇教學。`workflow.yml` 是教學裡示範的 GitHub 流程 |
 | `community/<代號>.json` | 別人投稿的風格 |

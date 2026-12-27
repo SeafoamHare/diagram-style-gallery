@@ -64,12 +64,17 @@ for (const [id, style] of Object.entries(styles)) {
   });
 }
 
-test("a story has the same number of paragraphs in both languages", () => {
+test("a story has the same number of paragraphs in both languages and names its sources", () => {
   for (const id of Object.keys(styles).filter((id) => existsSync(join(CONTENT, "styles", id, "story.json")))) {
     const story = json("styles", id, "story.json");
-    assert.deepEqual(sorted(Object.keys(story)), ["en", "zh"], id);
+    assert.deepEqual(sorted(Object.keys(story)), ["en", "sources", "zh"], id);
     for (const lang of ["zh", "en"]) assert.ok(Array.isArray(story[lang]) && isText(story[lang]) && story[lang].every(isText), `${id} › ${lang}`);
     assert.equal(story.zh.length, story.en.length, id);
+    assert.ok(story.sources.length, `${id} names no source`);
+    for (const { publisher, title, url } of story.sources) {
+      assert.ok(isText(publisher) && isText(title), `${id} › ${url}`);
+      assert.equal(new URL(url).protocol, "https:", `${id} › ${url}`);
+    }
   }
 });
 

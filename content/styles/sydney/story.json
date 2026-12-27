@@ -8,5 +8,22 @@
     "The Sydney Harbour Bridge opened in 1932, and the shape of its steel arch earned it the nickname “the Coathanger”. The roof of the Opera House took years to solve: every shell is cut from the same sphere, so that all of them could be put together from standard parts. The harbour ferries are painted green and cream and are still an everyday way to travel.",
     "A bridge joins two shores, so a steel arch spans the top of every group. Lines rise and fall like the wake of a boat on its way to the next box. Boxes have two layers of surf along the bottom, and three white shells stand beside the title. The key box is sail red, with a small ferry moored on it.",
     "The waves are low, enough to look like water without making a line hard to follow. The surf keeps to the bottom of a box, and a second line of text moves up to make room for it. There is only one ferry in a diagram, and everything else that is lively stays in the skyline."
+  ],
+  "sources": [
+    {
+      "publisher": "Wikipedia",
+      "title": "Sydney Harbour Bridge",
+      "url": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge"
+    },
+    {
+      "publisher": "Sydney Opera House",
+      "title": "The spherical solution",
+      "url": "https://www.sydneyoperahouse.com/our-story/the-spherical-solution"
+    },
+    {
+      "publisher": "NSW Government",
+      "title": "New Aussie-built ferry arrives at Sydney Opera House",
+      "url": "https://www.nsw.gov.au/media-releases/new-aussie-built-ferry-arrives-at-sydney-opera-house"
+    }
   ]
 }

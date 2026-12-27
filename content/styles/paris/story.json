@@ -5,8 +5,25 @@
     "這套沒有小裝飾，欄杆的花樣也畫得簡單，因為細節太多會干擾文字。顏色只有石灰色、鑄鐵色，以及路牌的藍和綠。"
   ],
   "en": [
-    "When Haussmann rebuilt Paris in the middle of the 19th century, its streets filled with buildings that look alike: pale cut stone, wrought-iron railings, and long balconies mostly on the second and fifth floors above the ground floor. The blue street plaques with white letters go back to a rule of 1844, when they were made of enamelled volcanic stone.",
+    "After Haussmann rebuilt Paris in the mid-1800s, its streets filled with buildings that look alike: pale cut stone, wrought-iron railings, and long balconies mostly on the second and fifth floors, not counting the ground floor. The blue street plaques with white letters go back to a rule of 1844, when they were made of enamelled volcanic stone.",
     "The buildings look orderly together because they all keep to the same pattern, and so do the boxes of a flowchart. Each box has a stone cornice and an iron railing, and a row of them looks like one street. Lines and groups are wrought iron, thin and dark, so they stand apart from the stone. Only the title and the key box get a blue enamel plaque, so they are seen first.",
     "There are no small decorations, and the railings are kept simple, because too much detail gets in the way of the words. The only colours are limestone, cast iron, and the blue and green of the plaques."
+  ],
+  "sources": [
+    {
+      "publisher": "Paris ZigZag",
+      "title": "Les plus belles plaques de rues parisiennes",
+      "url": "https://www.pariszigzag.fr/sortir-paris/lieux-insolites/plaques-rues-parisiennes/"
+    },
+    {
+      "publisher": "Paris ZigZag",
+      "title": "Pourquoi les immeubles haussmanniens n'ont un balcon filant qu'aux 2e et 5e étages ?",
+      "url": "https://www.pariszigzag.fr/insolite/histoire-insolite-paris/immeubles-haussmanniens-paris/"
+    },
+    {
+      "publisher": "Wikipedia",
+      "title": "Haussmann's renovation of Paris",
+      "url": "https://en.wikipedia.org/wiki/Haussmann%27s_renovation_of_Paris"
+    }
   ]
 }

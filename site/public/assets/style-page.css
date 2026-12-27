@@ -16,6 +16,9 @@ section > p + pre { margin-top: 0.6rem; }
 .story { scroll-margin-top: 1rem; }
 .story p { max-width: 68ch; }
 .story p + p { margin-top: 0.8rem; }
+.story h3 { margin: 1.2rem 0 0.3rem; font-size: 0.9rem; color: var(--muted); }
+.story ul { padding-left: 1.2em; max-width: 68ch; font-size: 0.9rem; color: var(--muted); }
+.story li { margin: 0.25rem 0; overflow-wrap: anywhere; }
 nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; margin-top: 1.2rem; }
 .cta { padding: 0.65rem 1.2rem; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; }
 .cta:hover { background: transparent; color: var(--ink); }
