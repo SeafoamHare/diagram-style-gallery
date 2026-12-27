@@ -343,16 +343,19 @@
   max-width: calc(100vw - 2rem);
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
-.toast.has-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; width: max-content; }
-.toast.show.has-actions { pointer-events: auto; }
-.toast button {
-  padding: 0.3rem 0.7rem;
-  border: 1px solid currentColor;
-  border-radius: 5px;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
+.toast-offer {
+  width: 21rem;
+  padding: 0.95rem 1.05rem 1.05rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--bg-elev);
+  color: var(--ink);
 }
-.toast button:hover { background: var(--bg); color: var(--ink); }
-.toast button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.toast-offer.show { pointer-events: auto; }
 .toast:not(.show) button { visibility: hidden; }
+.toast-title { padding-right: 2rem; font-size: 0.95rem; font-weight: 600; }
+.toast-detail { margin-top: 0.2rem; color: var(--muted); font-size: 0.84rem; font-weight: 400; }
+.toast-choices { display: flex; gap: 0.5rem; margin-top: 0.8rem; }
+.toast-choices .btn { flex: 1; min-height: 40px; }
+.toast-close { position: absolute; top: 0.45rem; right: 0.45rem; width: 2.2rem; height: 2.2rem; border-radius: 50%; color: var(--muted); font-size: 0.8rem; }
+.toast-close:hover { background: var(--bg-subtle); color: var(--ink); }

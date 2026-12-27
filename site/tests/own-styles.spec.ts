@@ -46,7 +46,7 @@ test("the menu works by keyboard and gives the focus back", async ({ page }) => 
   await page.keyboard.press("Enter");
   await expect(toast(page)).toContainText("已暫存在這台裝置");
   await expect(page.locator("#moreMenu > summary")).toBeFocused();
-  await toast(page).getByRole("button").focus();
+  await toast(page).getByRole("button", { name: "傳給自己" }).focus();
   await page.keyboard.press("Enter");
   await expect(toast(page)).toContainText("已複製連結");
   await expect(page.locator("#moreMenu > summary")).toBeFocused();
@@ -74,6 +74,8 @@ test("an updated style can be put back as it was", async ({ page }) => {
   await page.click('#mainColor [data-main="#5b3fa8"]');
   await fromMenu(page, "#btnCompSave");
   const before = await accents();
+  await toast(page).getByRole("button", { name: "關閉" }).click();
+  await expect(toast(page)).not.toHaveClass(/show/);
   await fromMenu(page, "#btnCompSave");
   await expect(toast(page)).toContainText("已更新「");
   await expect(toast(page).getByRole("button")).toHaveCount(0);

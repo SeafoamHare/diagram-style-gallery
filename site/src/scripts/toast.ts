@@ -2,7 +2,8 @@ import { copy, shareSheet } from "./clipboard";
 import { byId } from "./dom";
 import { t } from "./language";
 
-export interface ToastAction { label: string; run: () => void }
+interface Choice { label: string; run: () => void }
+interface Offer { title: string; detail: string; choices: Choice[] }
 const TIME_TO_CHOOSE = 12000;
 
 let timer = 0;
@@ -13,30 +14,42 @@ function hide() {
 }
 function hideAfter(ms: number) {
   clearTimeout(timer);
-  timer = window.setTimeout(() => (byId("toast").matches(".has-actions:is(:hover, :focus-within)") ? hideAfter(1000) : hide()), ms);
+  timer = window.setTimeout(() => (byId("toast").matches(".toast-offer:is(:hover, :focus-within)") ? hideAfter(1000) : hide()), ms);
 }
-function button({ label, run }: ToastAction) {
-  const el = document.createElement("button");
-  el.textContent = label;
+function textIn<K extends "p" | "button">(tag: K, className: string, text: string) {
+  const el = document.createElement(tag);
+  el.className = className;
+  el.textContent = text;
+  return el;
+}
+function button(className: string, text: string, run?: () => void) {
+  const el = textIn("button", className, text);
   el.addEventListener("focus", ({ relatedTarget }) => {
     if (relatedTarget instanceof HTMLElement && !byId("toast").contains(relatedTarget)) focusBefore = relatedTarget;
   });
   el.onclick = () => {
     focusBefore?.focus({ preventScroll: true });
     hide();
-    run();
+    run?.();
   };
   return el;
 }
-export function toast(text: string, ms = 2400, actions: ToastAction[] = []) {
+function show(content: (Node | string)[], isOffer: boolean, ms: number) {
   const box = byId("toast");
   focusBefore = undefined;
-  const words = document.createElement("span");
-  words.textContent = text;
-  box.replaceChildren(words, ...actions.map(button));
-  box.classList.toggle("has-actions", actions.length > 0);
+  box.replaceChildren(...content);
+  box.classList.toggle("toast-offer", isOffer);
   box.classList.add("show");
-  hideAfter(actions.length ? Math.max(ms, TIME_TO_CHOOSE) : ms);
+  hideAfter(ms);
+}
+export const toast = (text: string, ms = 2400) => show([text], false, ms);
+export function offer({ title, detail, choices }: Offer) {
+  const row = document.createElement("div");
+  row.className = "toast-choices";
+  row.append(...choices.map(({ label, run }, i) => button(i ? "btn" : "btn btn-accent", label, run)));
+  const close = button("toast-close", "✕");
+  close.ariaLabel = t("關閉");
+  show([textIn("p", "toast-title", title), textIn("p", "toast-detail", detail), row, close], true, TIME_TO_CHOOSE);
 }
 
 export async function copyText(text: string, what: string, done = t("已複製 {0}", what)) {

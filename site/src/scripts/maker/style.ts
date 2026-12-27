@@ -8,7 +8,7 @@ import { siteAddress } from "../ask-ai";
 import { language, t } from "../language";
 import { allStyles, ownStyles, publicRecipe, saveOwnStyle, styleById } from "../own-styles";
 import { inShownOrder, publicStyles } from "../shown-styles";
-import { shareLink, toast } from "../toast";
+import { offer, shareLink, toast } from "../toast";
 import { claim } from "./diagram";
 import { readDraft } from "./saved";
 import { type Look, changed, state } from "./state";
@@ -136,10 +136,10 @@ export function saveAsOwn(isNew: boolean) {
   }
   Object.assign(state, { editingId: id, name, baseId: id, original: { ...state.recipe }, mainColor: "", isBorrowed: false });
   changed();
-  if (isFirst) toast(t("已暫存在這台裝置。想一直留著，就把連結傳給自己。"), undefined, [sendToSelf(id)]);
+  if (isFirst) offer({ title: t("已暫存在這台裝置"), detail: t("想一直留著，就把連結傳給自己。"), choices: [sendToSelf(id)] });
   else if (!editing) toast(t("已存成「{0}」，在所有風格的最前面", name));
   else if (!editing.recipe || looksSame(editing.recipe, state.recipe)) toast(t("已更新「{0}」✓", name));
-  else toast(t("已更新。想留住新的樣子，再傳一次連結。"), undefined, [sendToSelf(id), putBack(id, editing.recipe)]);
+  else offer({ title: t("已更新"), detail: t("想留住新的樣子，再傳一次連結。"), choices: [sendToSelf(id), putBack(id, editing.recipe)] });
 }
 
 export function followOwnStyles() {
