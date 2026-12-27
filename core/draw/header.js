@@ -3,7 +3,7 @@ import { blendHex, legible, onSolid } from "./colour.js";
 import { FONT_MONO, FONT_SANS, FONT_SERIF } from "./fonts.js";
 import { enamelRim, nameplateRim, stationBand } from "./signs.js";
 
-export function renderHeader(r, W, title, x = { none: 36, bezel: 38, tactile: 36 }[r.frame || "none"] || 20) {
+export function renderHeader(r, W, title, x = { none: 36, bezel: 38, tactile: 36, bowler: 36 }[r.frame || "none"] || 20) {
   const kind = r.headerBar || "rule";
   const w = W - x * 2;
   const font = r.titleFont === "serif" ? FONT_SERIF : r.titleFont === "mono" ? FONT_MONO : FONT_SANS;

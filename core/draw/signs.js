@@ -44,3 +44,13 @@ export function tactileStrip(W, H, thick, tile, ink) {
   const joints = Array.from({ length: count - 1 }, (_, i) => `M${f((i + 1) * step)} ${y}v${thick}`).join("");
   return rect(0, y, W, thick, tile) + `<path d="${joints}" stroke="${ink}" stroke-opacity="0.25" stroke-width="0.8"/><path d="${dots.join("")}" stroke="${ink}" stroke-opacity="0.28" stroke-width="3.6" stroke-linecap="round"/>`;
 }
+
+export function bowlerHat({ x, y, h }, ink, band, wall) {
+  const [lean, round] = [36, h / 2];
+  const turn = (lean * Math.PI) / 180;
+  const crown = "M-10.4 -2.6V-6.4C-10.4 -11.6 -6.4 -14 0 -14S10.4 -11.6 10.4 -6.4V-2.6Z";
+  const brim = "M-16.6 -5C-14.8 -0.4 -9 -0.6 0 -0.6S14.8 -0.4 16.6 -5C12.6 -2.9 9 -3.4 0 -3.4S-12.6 -2.9 -16.6 -5Z";
+  return `<g transform="translate(${f(x + round - round * Math.sin(turn))} ${f(y + round - round * Math.cos(turn))}) rotate(${-lean})" style="pointer-events:none">`
+    + `<path d="${crown}${brim}" fill="${wall}" stroke="${wall}" stroke-width="4" stroke-linejoin="round"/><path d="${crown}${brim}" fill="${ink}" stroke="${ink}" stroke-width="0.8" stroke-linejoin="round"/>`
+    + `<path d="M-10.4 -5.2H10.4" stroke="${band}" stroke-width="1.1"/></g>`;
+}
