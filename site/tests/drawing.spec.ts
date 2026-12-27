@@ -303,6 +303,26 @@ test.describe("style, colour and highlight", () => {
     }
   });
 
+  test("a line style can be put on any style, travels in the address and can be taken off again", async ({ page }) => {
+    await page.goto("./#composer/mine/blueprint");
+    await source(page).fill("一 -> 二\n一 -> 三");
+    await expect(boxes(page)).toHaveCount(3);
+    const plain = await markup(page);
+    await page.click("#advanced > summary");
+    await page.click('[data-toggle-layer="colors"]');
+    await expect(page.locator('[data-field="lineStyle"].active')).toHaveAttribute("data-val", "none");
+    await page.click('[data-field="lineStyle"][data-val="metro"]');
+    await expect.poll(() => markup(page)).not.toBe(plain);
+    const metro = await markup(page);
+    await page.reload();
+    await expect.poll(() => markup(page)).toBe(metro);
+    await page.click("#advanced > summary");
+    await page.click('[data-toggle-layer="colors"]');
+    await page.click('[data-field="lineStyle"][data-val="none"]');
+    await expect(page.locator('[data-field="lineStyle"].active')).toHaveAttribute("data-val", "none");
+    await expect.poll(() => markup(page)).not.toBe(metro);
+  });
+
   test("a box is renamed, highlighted and followed by another one on the picture itself", async ({ page }) => {
     await page.goto("./#composer");
     await source(page).fill("一 -> 二\n二 -> 三");

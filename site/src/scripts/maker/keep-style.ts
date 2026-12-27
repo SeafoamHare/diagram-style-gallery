@@ -90,7 +90,8 @@ function importRecipe() {
   try {
     const pasted = JSON.parse(text);
     if (!pasted.wallColor || !pasted.inkColor) throw new Error("missing fields");
-    const { recipe, invalid } = sanitizeRecipe(pasted, state.recipe);
+    const { lineStyle: _, ...withoutLines } = state.recipe;
+    const { recipe, invalid } = sanitizeRecipe(pasted, pasted.nodeStyle ? withoutLines : state.recipe);
     if (invalid.length) {
       toast(t("未匯入，JSON 欄位值無效：{0}", invalid.join(", ")));
       return;
