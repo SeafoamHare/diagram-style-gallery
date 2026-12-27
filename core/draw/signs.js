@@ -54,3 +54,18 @@ export function bowlerHat({ x, y, h }, ink, band, wall) {
     + `<path d="${crown}${brim}" fill="${wall}" stroke="${wall}" stroke-width="4" stroke-linejoin="round"/><path d="${crown}${brim}" fill="${ink}" stroke="${ink}" stroke-width="0.8" stroke-linejoin="round"/>`
     + `<path d="M-10.4 -5.2H10.4" stroke="${band}" stroke-width="1.1"/></g>`;
 }
+
+export function glassArches({ x, y, w }, { glass, shine, bar, rim }) {
+  const [inset, bay, rise] = [10, 34, 9.5];
+  const span = w - inset * 2;
+  const count = Math.max(3, 2 * Math.round((span / bay - 1) / 2) + 1);
+  const half = span / count / 2;
+  const radius = (half * half + rise * rise) / (2 * rise);
+  const topAt = (share) => f(y - rise + radius - Math.sqrt(radius * radius - (share * half) ** 2));
+  const curve = (cx, from, to) => `${f(cx + from * half)} ${topAt(from)}A${f(radius)} ${f(radius)} 0 0 1 ${f(cx + to * half)} ${topAt(to)}`;
+  const each = (draw) => Array.from({ length: count }, (_, i) => draw(x + inset + (2 * i + 1) * half)).join("");
+  return `<g style="pointer-events:none"><path d="${each((cx) => `M${curve(cx, -1, 1)}Z`)}" fill="${glass}" fill-opacity="0.75"/>`
+    + `<path d="${each((cx) => `M${f(cx - 0.7 * half)} ${f(y)}L${curve(cx, -0.7, -0.38)}V${f(y)}Z`)}" fill="#ffffff" fill-opacity="${shine}"/>`
+    + `<path d="${each((cx) => [-0.55, 0, 0.55].map((share) => `M${f(cx)} ${f(y)}L${f(cx + share * half)} ${topAt(share)}`).join(""))}" stroke="${bar}" stroke-width="0.7"/>`
+    + `<path d="${each((cx) => `M${curve(cx, -1, 1)}`)}" fill="none" stroke="${rim}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+}

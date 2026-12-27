@@ -48,6 +48,7 @@ const GLASS_LOOKS: Record<string, Partial<Recipe>> = {
   clear: { glassColor: "#d6ecec", glassOpacity: 0.5, glassBorderColor: "#185861", glassHardware: "pins" },
   smoked: { glassColor: "#2a3940", glassOpacity: 0.28, glassBorderColor: "#b8d4da", glassHardware: "none" },
   zone: { glassColor: "#d9dfe7", glassOpacity: 0.8, glassBorderColor: "#2d3033", glassHardware: "none" },
+  market: { glassColor: "#d9dfe7", glassOpacity: 0.8, glassBorderColor: "#2d3033", glassHardware: "none" },
   platform: { glassColor: "#ffffff", glassOpacity: 0.55, glassBorderColor: "#606468", glassHardware: "none" },
   fence: { glassColor: "#f6eedd", glassOpacity: 0.6, glassBorderColor: "#2d3033", glassHardware: "none" },
 };

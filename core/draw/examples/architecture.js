@@ -2,7 +2,7 @@ import { blendHex, hexToRgbStr, isDarkHex, legible, solidFace } from "../colour.
 import { renderExampleLink, renderStops } from "../connector.js";
 import { buildDefs } from "../defs.js";
 import { FONT_MONO, FONT_SANS } from "../fonts.js";
-import { getGlassMaskColor, renderGlassPane, renderLightOverlay, renderWall } from "../material.js";
+import { getGlassMaskColor, renderGlassPane, renderLightOverlay, renderRoofs, renderWall } from "../material.js";
 import { renderNodeBox } from "../node.js";
 
 export function renderArchitecture(r, p) {
@@ -102,7 +102,7 @@ export function renderArchitecture(r, p) {
         <desc id="${p}-desc">系統架構圖展示 hare chat 與 tui 透過本機 TCP 或遠端 Envoy Gateway 連入 hare-core，由核心引擎持有金鑰與權限決策，並將不可信指令隔離至沙箱 Pod 執行。</desc>
         ${buildDefs(r, p)}
         ${bgWall}
-        ${zones}
+        ${zones}${renderRoofs(r, [{ x: 40, y: 92, w: 176, h: 332 }, { x: 320, y: 92, w: 224, h: 332 }])}
         ${connectors}
         ${labels}
         ${nodes}${renderStops(r, links, 0.8)}

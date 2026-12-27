@@ -27,6 +27,7 @@ const GLASSES: [id: string, label: string, preview: string][] = [
   ["clear", "超白清玻", "background:linear-gradient(135deg,rgba(210,238,238,0.55) 0 38%,rgba(255,255,255,0.85) 42% 50%,rgba(210,238,238,0.35) 54% 100%);border:1px solid rgba(24,88,97,0.55)"],
   ["smoked", "煙燻黑玻", "background:linear-gradient(135deg,rgba(34,42,46,0.62),rgba(18,22,26,0.42));border:1px solid rgba(180,205,212,0.45)"],
   ["zone", "路網分區", "background:linear-gradient(90deg,#dfe4ea 0 48%,transparent 48% 52%,#dfe4ea 52%);border-radius:5px"],
+  ["market", "市場大棚", "background:radial-gradient(ellipse 9px 8px at 50% 100%,#bfd8e2 88%,#6b7683 90% 99%,transparent) 0 0/18px 8px repeat-x,linear-gradient(#dfe4ea,#dfe4ea) 0 8px/100% 100% no-repeat;border-radius:0 0 5px 5px"],
   ["platform", "月台警戒線", "background:linear-gradient(0deg,transparent 0 3px,#ffd21f 3px 6px,#f6f8f7 6px);border:1px solid #7d8583"],
   ["fence", "鐵柵圍欄", "background:repeating-linear-gradient(90deg,#22302c 0 1px,transparent 1px 6px) 0 0/100% 7px no-repeat,#f0e7d4;border:1px solid #22302c;border-top:0"],
 ];
