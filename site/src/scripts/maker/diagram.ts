@@ -2,7 +2,7 @@ import { MAX_SOURCE } from "../../../../core/link.js";
 import { parse } from "../../../../core/parse/index.js";
 import { isWholeDiagram } from "../../../../core/parse/source.js";
 import { planOf } from "../../../../core/plan.js";
-import type { OwnDrawing, Planned } from "../../../../core/types";
+import type { Decorations, OwnDrawing, Planned } from "../../../../core/types";
 import { templates, textOf } from "../../templates";
 import { isEnglish, language } from "../language";
 import { isInMaker, updateAddress } from "../router";
@@ -26,22 +26,34 @@ function orRefuse(source: string, run: () => Planned): Planned {
     return { ok: false, error: { line: 1, code: "syntax", detail: source.trim().split("\n")[0].slice(0, 40) } };
   }
 }
+export const textNow = () => (state.mine.isSample ? exampleText() : state.mine.source);
 export const readText = (source: string) => orRefuse(source, () => parse(source));
 
-export function draw({ source, title, focus, dir, paper }: OwnDrawing, isOwn = state.mine.isOwn) {
+let idsBefore: string[] = [];
+function followRename(decorations: Decorations | undefined, ids: string[]) {
+  const at = ids.length === idsBefore.length ? ids.findIndex((id, i) => id !== idsBefore[i]) : -1;
+  const [old, now] = [idsBefore[at], ids[at]];
+  idsBefore = ids;
+  if (!decorations || at < 0 || ids.includes(old) || !Object.hasOwn(decorations, old)) return decorations;
+  return Object.fromEntries(Object.entries(decorations).map(([id, kind]) => [id === old ? now : id, kind]));
+}
+
+export function draw({ source, title, focus, dir, paper, decorations: wanted }: OwnDrawing, isOwn = state.mine.isOwn) {
   const isSample = !source.trim();
   const isPhone = uprightPhone.matches;
-  const result = orRefuse(source, () => planOf(isSample ? exampleText() : source, { focus, dir, paper, prefer: isPhone ? "TD" : "", page: isPhone ? PHONE_PAGE : undefined }));
+  const result = orRefuse(source, () => planOf(isSample ? exampleText() : source, { focus, dir, paper, decorations: wanted, prefer: isPhone ? "TD" : "", page: isPhone ? PHONE_PAGE : undefined }));
+  const decorations = result.ok ? followRename(wanted, result.graph.nodes.map((n: { id: string }) => n.id)) : wanted;
+  if (decorations && result.ok) result.plan.decorations = decorations;
   const before = state.mine.isSample ? undefined : state.mine.plan;
   state.mine = {
-    source, title, focus, dir, paper, isOwn, isSample,
+    source, title, focus, dir, paper, decorations, isOwn, isSample,
     ...(result.ok ? { graph: result.graph, plan: result.plan } : { plan: before, error: result.error }),
   };
 }
 export const drawAgain = () => draw(state.mine);
 function drawOwn(drawing: OwnDrawing) {
   draw(drawing, true);
-  saveDiagram(drawing);
+  saveDiagram(state.mine);
 }
 
 let isCounted = false;
@@ -52,8 +64,8 @@ export function countDrawn() {
   count("draw");
 }
 
-function templateIn({ source, title, focus, dir, paper }: OwnDrawing) {
-  if (title || focus !== undefined || dir || paper) return undefined;
+function templateIn({ source, title, focus, dir, paper, decorations }: OwnDrawing) {
+  if (title || focus !== undefined || dir || paper || decorations) return undefined;
   return templates.find(({ zh, en }) => [zh.text, en.text].some((text) => textOf(text) === source));
 }
 export const openTemplateId = () => (isMine() && !state.isBorrowed && !state.mine.isOwn ? templateIn(state.mine)?.id : undefined);
@@ -117,10 +129,10 @@ export function swapWithLast() {
 const linesOf = (text: string) => new Set(text.split("\n").map((line) => line.trim()).filter(Boolean));
 export function useText(source: string) {
   setAside();
-  const { title, focus, dir, paper } = state.mine;
+  const { title, focus, dir, paper, decorations } = state.mine;
   const [old, now] = [linesOf(state.mine.source), linesOf(source)];
   const isEdited = [...now].filter((line) => old.has(line)).length * 2 > Math.max(old.size, now.size);
-  drawOwn({ source, paper, ...(isEdited ? { title, focus, dir } : { title: "" }) });
+  drawOwn({ source, paper, ...(isEdited ? { title, focus, dir, decorations } : { title: "" }) });
   countDrawn();
   Object.assign(state, { kind: "mine", isTextFromLink: false });
   claim();
@@ -133,6 +145,7 @@ export function typed(source: string, title: string) {
 }
 export function drawTyped() {
   drawAgain();
+  if (state.mine.isOwn) saveDiagram(state.mine);
   countDrawn();
   pictureChanged(true);
 }

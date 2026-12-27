@@ -9,6 +9,7 @@ import { diagramWords, drawSample } from "../../pictures";
 import { byId, closest } from "../dom";
 import { language, t } from "../language";
 import { openZoom } from "../zoom";
+import { isDecorating } from "./decoration-panel";
 import { titleOf } from "./diagram";
 import { openLayerOf } from "./materials-panel";
 import { saveDraft } from "./saved";
@@ -80,7 +81,7 @@ export function startPreview() {
     if (state.kind !== "mine" || state.mine.plan) openZoom(pictureNow("zoom"), state.recipe.wallColor);
   };
   stage().addEventListener("click", (e) => {
-    if (state.kind === "mine" && !state.mine.error && closest(e, "[data-node]")) return;
+    if (isDecorating() || (state.kind === "mine" && !state.mine.error && closest(e, "[data-node]"))) return;
     openLayerOf(closest(e, "[data-layer]")?.dataset.layer ?? "");
   });
 }

@@ -2,7 +2,8 @@ import { addAfter, rename } from "../../../../core/edit.js";
 import type { OwnDrawing } from "../../../../core/types";
 import { byId, closest, isTouch } from "../dom";
 import { t } from "../language";
-import { changeDiagram, exampleText, takeBack } from "./diagram";
+import { decorateBox, isDecorating } from "./decoration-panel";
+import { changeDiagram, takeBack, textNow } from "./diagram";
 import { boxOnStage, boxesOnStage } from "./preview";
 import { toKeep } from "./saved";
 import { boxNamed, isMine, onChange, onPictureChange, state } from "./state";
@@ -15,7 +16,6 @@ let timer = 0;
 
 const popup = () => byId("boxEdit");
 const field = () => byId<HTMLInputElement>("boxName");
-const textNow = () => (state.mine.isSample ? exampleText() : state.mine.source);
 
 function markBox() {
   for (const box of boxesOnStage()) box.classList.toggle("is-edited", box.dataset.node === editing?.id);
@@ -170,7 +170,12 @@ export function startBoxEditor() {
   byId("composerStage").addEventListener("keydown", moveOnStage);
   byId("composerStage").addEventListener("click", (e) => {
     const id = closest(e, "[data-node]")?.dataset.node;
-    if (id && isMine() && !state.mine.error) open(id, e.detail === 0 || !isTouch());
+    if (!id || !isMine() || state.mine.error) return;
+    if (!isDecorating()) open(id, e.detail === 0 || !isTouch());
+    else {
+      decorateBox(id);
+      if (e.detail === 0) focusBox(id);
+    }
   });
   document.addEventListener("pointerdown", (e) => {
     if (!editing || closest(e, "#boxEdit")) return;

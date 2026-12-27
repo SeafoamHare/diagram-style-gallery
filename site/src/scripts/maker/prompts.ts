@@ -1,11 +1,12 @@
 import { drawUrl } from "../../../../core/link.js";
 import { PARSE_ERRORS } from "../../../../core/parse/error.js";
 import { SITE } from "../../../../core/project.js";
+import { shortLabel } from "../../../../core/style/labels.js";
 import { buildPromptFromRecipe } from "../../../../core/style/prompt.js";
 import { promptForAI, specAddress } from "../ask-ai";
 import { isEnglish, language, t } from "../language";
 import { styleById } from "../own-styles";
-import { isMine, state } from "./state";
+import { boxNamed, isMine, state } from "./state";
 import { DEFAULT_STYLE, isPublicAsIs } from "./style";
 
 const REWRITE = {
@@ -24,10 +25,21 @@ export function linkErrorPrompt() {
     : `你給我的流程圖連結畫不出來。第 ${error.line} 行：${why}\n\n連結裡的文字是：\n\n${source.trim()}\n\n請修正後給我新的連結：${link}<文字>，文字要用 encodeURIComponent 編碼。`;
 }
 
+function recipePrompt() {
+  const { recipe, name, mine } = state;
+  const { focusMark: _key, endMarks: _ends, ...plain } = recipe;
+  const chosen = isMine() && !mine.error ? mine.decorations : undefined;
+  const text = buildPromptFromRecipe(chosen ? plain : recipe, name || t("自訂風格"), language());
+  const boxes = Object.entries(chosen ?? {}).flatMap(([id, kind]) => {
+    const words = boxNamed(id)?.lines[0];
+    return words ? [t("「{0}」放{1}", words, shortLabel("decoration", kind, language()))] : [];
+  });
+  return boxes.length ? `${text}\n${t("小裝飾只放在這些方塊的角上，不蓋到連線與文字：")}${boxes.join(isEnglish() ? ", " : "、")}` : text;
+}
 export function promptNow() {
-  const { baseId, recipe, name, mine } = state;
+  const { baseId, mine } = state;
   const styleId = isPublicAsIs() ? baseId : "";
-  return promptForAI(buildPromptFromRecipe(recipe, name || t("自訂風格"), language()), {
+  return promptForAI(recipePrompt(), {
     styleId,
     spec: styleById(styleId)?.builtIn && specAddress(styleId),
     content: !mine.isSample && isMine() ? mine.source : "",
