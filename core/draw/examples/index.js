@@ -1,4 +1,5 @@
 import { escapeHtml } from "../../text.js";
+import { renderTitleStrip } from "../header.js";
 import { renderArchitecture } from "./architecture.js";
 import { renderFlowchart } from "./flowchart.js";
 import { renderSequence } from "./sequence.js";
@@ -11,6 +12,21 @@ export function translateDiagram(markup, map) {
   return markup
     .replace(/>([^<>]*[\u4e00-\u9fff][^<>]*)</g, (m, text) => `>${swap(text)}<`)
     .replace(/(\s[\w-]+=")([^"]*[\u4e00-\u9fff][^"]*)"/g, (m, head, text) => `${head}${swap(text)}"`);
+}
+
+const FITTED = ["nameplate", "enamel"];
+
+/**
+ * @param {string} page
+ * @param {import("../../types.d.ts").Words} map
+ * @param {import("../../types.d.ts").Recipe} [recipe]
+ * @returns {string}
+ */
+export function translatePage(page, map, recipe) {
+  const translated = translateDiagram(page, map);
+  const title = map[page.match(/<h1><svg [^>]*aria-label="([^"]*)"/)?.[1] ?? ""];
+  if (!recipe || !title || !FITTED.includes(recipe.headerBar)) return translated;
+  return translated.replace(/<h1>[\s\S]*?<\/h1>/, () => `<h1>${renderTitleStrip(recipe, title)}</h1>`);
 }
 
 const EXAMPLES = { architecture: renderArchitecture, flowchart: renderFlowchart, sequence: renderSequence };

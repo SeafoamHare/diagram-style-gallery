@@ -1,5 +1,5 @@
 import { readdirSync } from "node:fs";
-import { renderExample, translateDiagram } from "../../core/draw/examples/index.js";
+import { renderExample, translatePage } from "../../core/draw/examples/index.js";
 import { buildStandaloneHTML, idPrefix, standaloneSVG } from "../../core/draw/file.js";
 import { renderUserDiagram } from "../../core/draw/diagram.js";
 import { decodeDraw, decodeRecipe } from "../../core/link.js";
@@ -22,7 +22,7 @@ export const texts = templates.flatMap((x) => ["zh", "en"].flatMap((lang) => [
   { key: `${x.id}.${lang}`, text: x[lang].text },
   { key: `${x.id}-2.${lang}`, text: x[lang].variant.text },
 ]));
-export const specimens = gallery.styles.flatMap((id) => readdirSync(new URL(`styles/${id}/specimens/`, CONTENT)).map((name) => ({ path: `specimens/${id}/${name}`, html: read(`styles/${id}/specimens/${name}`) })));
+export const specimens = gallery.styles.flatMap((id) => readdirSync(new URL(`styles/${id}/specimens/`, CONTENT)).map((name) => ({ path: `specimens/${id}/${name}`, recipe: styles.find((s) => s.id === id)?.recipe, html: read(`styles/${id}/specimens/${name}`) })));
 
 export function plan(text, options) {
   const res = planOf(text, options);
@@ -34,7 +34,7 @@ export const drawing = (recipe, planned) => standaloneSVG(renderUserDiagram(reci
 const examples = { zh: planExample(asText(example.zh)), en: planExample(asText(example.en)) };
 export const study = (kind, recipe, lang) => (kind === "everyday" ? drawing(recipe, examples[lang]) : standaloneSVG(renderExample(kind, recipe, idPrefix("contract", recipe), lang === "en" ? english : undefined)).text);
 export const webPage = (recipe, lang, title, mine) => buildStandaloneHTML("mine", recipe, { title, mine, lang });
-export const inEnglish = (page) => translateDiagram(page, english);
+export const inEnglish = ({ html, recipe }) => translatePage(html, english, recipe);
 
 const findable = all.filter((s) => s.recipe).map((s) => ({ id: s.id, words: searchWords(s.id, s, search) }));
 export function readLink(hash) {

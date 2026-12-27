@@ -48,7 +48,7 @@ async function promptOf(style: ShownStyle) {
 }
 async function svgOf({ style, diagram }: { style: ShownStyle; diagram: Diagram }, prefix: string) {
   if (style.recipe && isDrawn(style, diagram)) return drawSample(diagram, style.recipe, prefix, language());
-  return svgInPage(specimenIn(await specimenPage(style, diagram), language()));
+  return svgInPage(specimenIn(await specimenPage(style, diagram), language(), style));
 }
 
 export function showStyle(id: string, wanted: Diagram = chosenDiagram()) {
@@ -88,7 +88,7 @@ async function showSpecimen(stage: HTMLElement, style: ShownStyle, diagram: Diag
   }
   stage.innerHTML = pictureIn(style, diagram, "full", language());
   try {
-    const page = specimenIn(await specimenPage(style, diagram), language());
+    const page = specimenIn(await specimenPage(style, diagram), language(), style);
     if (isStill(style, diagram)) stage.innerHTML = `<iframe srcdoc="${escapeHtml(page)}" title="${title}"></iframe>`;
   } catch { }
 }
@@ -195,7 +195,7 @@ async function openSpecimen({ style, diagram }: { style: ShownStyle; diagram: Di
   const tab = window.open("", "_blank");
   if (!tab) return;
   try {
-    tab.location.href = isEnglish() ? URL.createObjectURL(new Blob([specimenIn(await specimenPage(style, diagram), language())], { type: "text/html" })) : address;
+    tab.location.href = isEnglish() ? URL.createObjectURL(new Blob([specimenIn(await specimenPage(style, diagram), language(), style)], { type: "text/html" })) : address;
   } catch { tab.location.href = address; }
 }
 function shareStyle({ style, diagram }: { style: ShownStyle; diagram: Diagram }) {

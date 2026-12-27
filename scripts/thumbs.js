@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderUserDiagram } from "../core/draw/diagram.js";
-import { translateDiagram } from "../core/draw/examples/index.js";
+import { translatePage } from "../core/draw/examples/index.js";
 import { standaloneSVG } from "../core/draw/file.js";
 import { GOOGLE_FONTS_LINK } from "../core/draw/fonts.js";
 import { planExample, planOf } from "../core/plan.js";
@@ -102,7 +102,7 @@ function specimenPictures({ id, recipe }) {
   return found.flatMap((diagram, i) => LANGS.filter((lang) => lang === "en" || !flags.includes("--en")).map((lang) => {
     const html = read("styles", id, "specimens", `${diagram}.html`);
     const path = `${homeOf(lang)}/${id}-${diagram}`;
-    return { html: lang === "en" ? translateDiagram(html, inEnglish) : html, files: [webp(`${path}.webp`), ...(!recipe && i === 0 ? [jpg(`${path}.jpg`)] : [])] };
+    return { html: lang === "en" ? translatePage(html, inEnglish, recipe) : html, files: [webp(`${path}.webp`), ...(!recipe && i === 0 ? [jpg(`${path}.jpg`)] : [])] };
   }));
 }
 const stylePictures = (style) => LANGS.map((lang) => {

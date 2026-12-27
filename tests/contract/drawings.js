@@ -36,7 +36,7 @@ export function drawings() {
     layouts[`${key}, on a phone`] = hash(drawing(blueprint, plan(text, { prefer: "TD", page: 380 })));
     layouts[`${key}, no key step`] = hash(drawing(blueprint, plan(text, { focus: "" })));
   }
-  seen["specimens in English"] = Object.fromEntries(specimens.map(({ path, html }) => [path, hash(inEnglish(html))]));
+  seen["specimens in English"] = Object.fromEntries(specimens.map((specimen) => [specimen.path, hash(inEnglish(specimen))]));
   seen["refused"] = Object.fromEntries(Object.entries(REFUSED).map(([key, text]) => [key, refusal(text)]));
   return seen;
 }
