@@ -1,4 +1,5 @@
 import { blendHex, hexToRgbStr, isDarkHex, legible, solidFace } from "../colour.js";
+import { renderExampleLink, renderStops } from "../connector.js";
 import { buildDefs } from "../defs.js";
 import { FONT_MONO, FONT_SANS } from "../fonts.js";
 import { getGlassMaskColor, renderGlassPane, renderLightOverlay, renderWall } from "../material.js";
@@ -43,9 +44,9 @@ export function renderSequence(r, p) {
 
   const msg = (x1, x2, y, col, marker, dash, lx, lw, text, maskBg) => {
     const wLine = marker.includes("accent") ? swAcc : sw;
-    const dAttr = dash ? ' stroke-dasharray="5,4"' : "";
+    const link = { points: [[x1, y], [x2, y]], color: col, width: wLine, dash: dash ? "5,4" : "", marker };
     return (
-      `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="${wLine}"${dAttr} marker-end="url(#${p}-${marker})"/>` +
+      renderExampleLink(r, p, link, 0.65) + renderStops(r, [link], 0.65) +
       `<rect x="${lx}" y="${y - 20}" width="${lw}" height="12" rx="${rxSmall}" fill="${maskBg}"/>` +
       `<text x="${lx + lw / 2}" y="${y - 11}" fill="${legible(col, maskBg)}" font-size="8" font-family="${FONT_MONO}" text-anchor="middle" letter-spacing="0.06em">${text}</text>`
     );
@@ -79,13 +80,13 @@ export function renderSequence(r, p) {
         <rect x="40" y="568" width="28" height="16" rx="${rxSmall}" fill="${maskGlass}" stroke="${altTabBorder}" stroke-width="1"/>
         <text x="54" y="579" fill="${r.mutedColor}" font-size="7" font-family="${FONT_MONO}" text-anchor="middle">ALT</text>
         <text x="76" y="580" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">條件分支</text>
-        <line x1="156" y1="576" x2="184" y2="576" stroke="${r.linkColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow-link)"/>
+        ${renderExampleLink(r, p, { points: [[156, 576], [184, 576]], color: r.linkColor, width: sw, marker: "arrow-link" }, 0.65)}
         <text x="192" y="580" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">同步呼叫</text>
-        <line x1="272" y1="576" x2="300" y2="576" stroke="${r.accentColor}" stroke-width="${swAcc}" marker-end="url(#${p}-arrow-accent)"/>
+        ${renderExampleLink(r, p, { points: [[272, 576], [300, 576]], color: r.accentColor, width: swAcc, marker: "arrow-accent" }, 0.65)}
         <text x="308" y="580" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">沙箱隔離執行</text>
-        <line x1="412" y1="576" x2="440" y2="576" stroke="${r.mutedColor}" stroke-width="${sw}" stroke-dasharray="5,4" marker-end="url(#${p}-arrow)"/>
+        ${renderExampleLink(r, p, { points: [[412, 576], [440, 576]], color: r.mutedColor, width: sw, dash: "5,4" }, 0.65)}
         <text x="448" y="580" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">同步回傳</text>
-        <line x1="528" y1="576" x2="556" y2="576" stroke="${r.mutedColor}" stroke-width="${sw}" stroke-dasharray="5,4" marker-end="url(#${p}-arrow-open)"/>
+        ${renderExampleLink(r, p, { points: [[528, 576], [556, 576]], color: r.mutedColor, width: sw, dash: "5,4", marker: "arrow-open" }, 0.65)}
         <text x="564" y="580" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">非同步推送</text>
         <rect x="656" y="570" width="8" height="12" fill="${actFill}" stroke="${r.mutedColor}" stroke-width="0.8"/>
         <text x="672" y="580" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">控制區間</text>

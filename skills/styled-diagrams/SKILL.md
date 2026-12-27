@@ -1,6 +1,6 @@
 ---
 name: styled-diagrams
-description: Draws flowcharts, architecture, sequence and state diagrams as good-looking SVG in one of 53 visual styles, from Mermaid or plain steps. Use when the user wants a diagram or flowchart, wants a Mermaid diagram to look better, or wants diagrams that match a brand colour, a README or a slide deck.
+description: Draws flowcharts, architecture, sequence and state diagrams as good-looking SVG in one of 46 visual styles, from Mermaid or plain steps. Use when the user wants a diagram or flowchart, wants a Mermaid diagram to look better, or wants diagrams that match a brand colour, a README or a slide deck.
 ---
 
 # Styled diagrams
@@ -56,43 +56,40 @@ Only when the diagram needs a layout of its own, read the style's spec at https:
 - 商務 專業 正式 公司 企業 business professional corporate formal: `blueprint`, `graphite`, `braun`, `swiss`, `default`, `mono-print`, `concrete-frosted`, `klein-blue`
 - 簡單 乾淨 簡潔 minimal simple clean plain: `blueprint`, `default`, `mono-print`, `braun`, `swiss`, `graphite`, `concrete`, `concrete-frosted`, `klein-blue`
 - 日式 日本 和風 日系 無印 japanese japan zen muji: `ukiyoe`, `concrete-wood`, `matcha`, `concrete-frosted`, `concrete-cedar`, `tokyo`
-- 霓虹 科技 科幻 駭客 賽博龐克 neon tech cyberpunk sci-fi hacker futuristic: `synthwave`, `crt`, `terminal`, `indigo-amber`, `blueprint-dark`, `concrete-shadow`, `hong-kong`, `tokyo`
+- 霓虹 科技 科幻 駭客 賽博龐克 neon tech cyberpunk sci-fi hacker futuristic: `synthwave`, `crt`, `terminal`, `indigo-amber`, `blueprint-dark`, `concrete-shadow`
 - 粉彩 柔和 溫柔 溫暖 pastel soft gentle cozy: `macaron`, `matcha`, `risograph`, `ukiyoe`, `default`, `concrete-wood`, `concrete-bronze`
-- 復古 懷舊 經典 vintage retro classic nostalgic: `seventies`, `memphis`, `deco-gold`, `crt`, `apollo`, `risograph`, `constructivism`, `ukiyoe`, `bauhaus`, `mondrian`, `shanghai`
+- 復古 懷舊 經典 vintage retro classic nostalgic: `seventies`, `memphis`, `deco-gold`, `crt`, `apollo`, `risograph`, `constructivism`, `ukiyoe`, `bauhaus`, `mondrian`
 - 手寫 塗鴉 草稿 白板 doodle handdrawn hand-drawn sketch whiteboard draft: `sketchy`, `full-dotted`, `homework-grid`
-- 彩色 鮮豔 繽紛 大膽 colorful colourful vivid bright bold: `memphis`, `seventies`, `riso-pink-green`, `macaron`, `klein-blue`, `swiss-red-poster`, `synthwave`, `mondrian`, `bauhaus`, `constructivism`, `risograph`, `singapore`
+- 彩色 鮮豔 繽紛 大膽 colorful colourful vivid bright bold: `memphis`, `seventies`, `riso-pink-green`, `macaron`, `klein-blue`, `swiss-red-poster`, `synthwave`, `mondrian`, `bauhaus`, `constructivism`, `risograph`
 - 灰階 單色 grayscale greyscale monochrome black and white: `mono-print`, `mono-print-dark`, `concrete`
 - 高級 質感 奢華 建築 elegant luxury premium architecture: `deco-gold`, `porcelain`, `concrete-atelier`, `concrete-shadow`, `concrete-fluted`, `concrete-bronze`, `concrete-clear`, `indigo-amber`, `graphite-dark`
-- 粉紅 粉色 pink: `memphis`, `riso-pink-green`, `macaron`, `synthwave`, `shanghai`
-- 紅色 紅 red: `swiss-red-poster`, `constructivism`, `mondrian`, `memphis`, `beijing`, `london`
-- 藍色 藍 blue: `klein-blue`, `porcelain`, `blueprint`, `blueprint-dark`, `indigo-amber`, `paris`, `sydney`, `tokyo`
-- 綠色 綠 green: `matcha`, `homework-grid`, `riso-pink-green`, `crt`, `singapore`, `hong-kong`
-- 黃色 橘色 橙色 yellow orange: `seventies`, `mondrian`, `indigo-amber`, `new-york`, `tokyo`, `dubai`
+- 粉紅 粉色 pink: `memphis`, `riso-pink-green`, `macaron`, `synthwave`
+- 紅色 紅 red: `swiss-red-poster`, `constructivism`, `mondrian`, `memphis`
+- 藍色 藍 blue: `klein-blue`, `porcelain`, `blueprint`, `blueprint-dark`, `indigo-amber`
+- 綠色 綠 green: `matcha`, `homework-grid`, `riso-pink-green`, `crt`
+- 黃色 橘色 橙色 yellow orange: `seventies`, `mondrian`, `indigo-amber`
 - 紫色 紫 purple violet: `synthwave`, `macaron`
 - 金色 黑金 gold golden: `deco-gold`, `indigo-amber`
-- 中國風 中式 東方 古風 chinese east asian china: `porcelain`, `ukiyoe`, `beijing`, `shanghai`
+- 中國風 中式 東方 古風 chinese east asian china: `porcelain`, `ukiyoe`
+- 城市 都市 旅行 旅遊 city cities urban travel trip: `london`, `tokyo`, `paris`
+- 倫敦 英國 英式 london uk british england: `london`
+- 東京 tokyo: `tokyo`
+- 巴黎 法國 法式 paris france french: `paris`, `deco-gold`
+- 地鐵 捷運 車站 鐵路 火車 metro subway underground tube railway train station: `london`, `tokyo`, `swiss`
 - 台灣 台式 小學 taiwan taiwanese: `homework-grid`, `concrete-fluted`
 - 七〇年代 70年代 70s 1970s seventies: `seventies`
 - 八〇年代 80年代 80s 1980s eighties: `memphis`, `synthwave`, `crt`
 - 裝飾藝術 婚禮 典禮 art deco wedding gatsby: `deco-gold`, `porcelain`
-- 聖誕 過年 新年 節慶 christmas new year festive holiday: `swiss-red-poster`, `deco-gold`, `beijing`
-- 城市 天際線 旅行 旅遊 地標 city cities skyline travel trip tourism landmark: `london`, `new-york`, `tokyo`, `paris`, `singapore`, `shanghai`, `hong-kong`, `beijing`, `dubai`, `sydney`
-- 英國 英倫 歐洲 britain british england europe: `london`, `paris`
-- 美國 曼哈頓 america american manhattan nyc: `new-york`
-- 法國 法式 浪漫 france french eiffel romantic: `paris`
-- 東南亞 南洋 熱帶 southeast tropical: `singapore`
-- 港式 粵式 cantonese: `hong-kong`
-- 中東 阿聯 沙漠 desert arab emirates: `dubai`
-- 澳洲 夏天 海邊 australia australian summer beach: `sydney`
+- 聖誕 過年 新年 節慶 christmas new year festive holiday: `swiss-red-poster`, `deco-gold`
 
 ## Pick by where it goes
 
-- Slides: `matcha`, `swiss`, `bauhaus`, `braun`, `graphite`, `indigo-amber`, `default-dark`, `blueprint-dark`, `mondrian`, `concrete-atelier`, `concrete-bronze`, `full-dotted`, `klein-blue`, `porcelain`, `synthwave`, `deco-gold`, `new-york`, `tokyo`, `london`
+- Slides: `matcha`, `swiss`, `bauhaus`, `braun`, `graphite`, `indigo-amber`, `default-dark`, `blueprint-dark`, `mondrian`, `concrete-atelier`, `concrete-bronze`, `full-dotted`, `klein-blue`, `porcelain`, `synthwave`, `deco-gold`, `london`, `tokyo`, `paris`
 - Reports & papers: `default`, `mono-print`, `blueprint`, `swiss`, `braun`, `graphite`, `concrete`, `concrete-clear`, `concrete-frosted`
-- Handbooks & notices: `matcha`, `blueprint`, `default`, `bauhaus`, `braun`, `swiss`, `sketchy`, `ukiyoe`, `concrete-wood`, `apollo`, `porcelain`, `homework-grid`, `sydney`
-- Technical docs: `blueprint`, `blueprint-dark`, `graphite`, `graphite-dark`, `terminal`, `default`, `mono-print`, `mono-print-dark`, `apollo`, `crt`
-- Teaching: `homework-grid`, `macaron`, `riso-pink-green`, `sketchy`, `bauhaus`, `risograph`, `matcha`, `mondrian`, `blueprint`, `full-dotted`, `sydney`
-- Posts & posters: `memphis`, `swiss-red-poster`, `riso-pink-green`, `macaron`, `klein-blue`, `seventies`, `synthwave`, `deco-gold`, `mondrian`, `constructivism`, `bauhaus`, `risograph`, `ukiyoe`, `crt`, `indigo-amber`, `sketchy`, `concrete-shadow`, `hong-kong`, `tokyo`, `paris`, `singapore`, `shanghai`, `beijing`, `dubai`, `new-york`, `london`, `sydney`
+- Handbooks & notices: `matcha`, `blueprint`, `default`, `bauhaus`, `braun`, `tokyo`, `london`, `swiss`, `sketchy`, `ukiyoe`, `concrete-wood`, `apollo`, `porcelain`, `homework-grid`
+- Technical docs: `blueprint`, `blueprint-dark`, `graphite`, `graphite-dark`, `terminal`, `default`, `mono-print`, `mono-print-dark`, `apollo`, `crt`, `london`
+- Teaching: `homework-grid`, `macaron`, `riso-pink-green`, `sketchy`, `bauhaus`, `risograph`, `matcha`, `mondrian`, `blueprint`, `full-dotted`, `tokyo`
+- Posts & posters: `memphis`, `swiss-red-poster`, `riso-pink-green`, `macaron`, `klein-blue`, `seventies`, `synthwave`, `deco-gold`, `london`, `tokyo`, `paris`, `mondrian`, `constructivism`, `bauhaus`, `risograph`, `ukiyoe`, `crt`, `indigo-amber`, `sketchy`, `concrete-shadow`
 - Printing: `mono-print`, `default`, `blueprint`, `apollo`, `braun`, `swiss`, `sketchy`, `concrete`, `riso-pink-green`
 
 ## Before you hand it over
@@ -146,13 +143,6 @@ Read the report: no errors, and no lines left out that belong to the diagram. If
 | `homework-grid` | light | Lesson handouts, class notices, nostalgic themes |
 | `swiss-red-poster` | dark | Posters, emergency procedures, bold announcements |
 | `deco-gold` | dark | Ceremony run-downs, bars and hotels, year-end galas |
-| `london` | light | UK trips, study-abroad guides, formal slides |
-| `new-york` | dark | Start-up and product decks, event schedules, dark pages |
-| `tokyo` | dark | Trips to Japan, anime and game projects, dark slides |
-| `paris` | light | Trips to France, patisseries and cafés, cultural events |
-| `singapore` | light | Trips to Southeast Asia, green and sustainability topics, relaxed slides |
-| `shanghai` | light | Beauty and fashion, bars and restaurants, vintage events |
-| `hong-kong` | dark | Hong Kong food, night events, film and music projects |
-| `beijing` | dark | Cultural events, holiday notices, history lessons |
-| `dubai` | light | Trips to the Middle East, property and architecture, premium events |
-| `sydney` | light | Trips to Australia, summer events, how-to guides |
+| `london` | light | Processes with many branches, user journeys, integration overviews |
+| `tokyo` | light | Step-by-step processes, transport and logistics, onboarding guides |
+| `paris` | light | Brand stories, travel and dining, exhibitions and events |

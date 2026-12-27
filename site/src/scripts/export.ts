@@ -106,7 +106,7 @@ export const saveHTML = (name: string, page: string) => saveFile(`${name}.html`,
 
 export function svgInPage(html: string) {
   const doc = new DOMParser().parseFromString(html, "text/html");
-  const [svg] = [...doc.querySelectorAll("svg")].sort((a, b) => b.outerHTML.length - a.outerHTML.length);
+  const svg = doc.querySelector("svg");
   if (!svg) throw new Error("no picture");
   if (svg.querySelector("[class]")) {
     const style = doc.createElementNS(SVG, "style");

@@ -1,10 +1,10 @@
-import { translateDiagram } from "../../../core/draw/examples/index.js";
+import { translatePage } from "../../../core/draw/examples/index.js";
 import diagramsInEnglish from "../../../content/i18n/diagrams.en.json";
 import type { Lang } from "../addresses";
 import type { Style } from "../styles";
 import { type Specimen, type SpecimenNode, readSpecimen } from "./specimen";
 
-export const specimenIn = (html: string, lang: Lang) => (lang === "en" ? translateDiagram(html, diagramsInEnglish) : html);
+export const specimenIn = (html: string, lang: Lang, { recipe }: Pick<Style, "recipe">) => (lang === "en" ? translatePage(html, diagramsInEnglish, recipe) : html);
 
 function firstFont(stack: string) {
   if (stack.startsWith("var(--font-mono")) return "Geist Mono";
@@ -53,4 +53,4 @@ export function shortPrompt(style: Style, lang: Lang, more: string[] = []) {
   ]).join("\n");
 }
 
-export const stylePrompt = (style: Style, lang: Lang, html: string) => shortPrompt(style, lang, details(readSpecimen(specimenIn(html, lang)), lang));
+export const stylePrompt = (style: Style, lang: Lang, html: string) => shortPrompt(style, lang, details(readSpecimen(specimenIn(html, lang, style)), lang));

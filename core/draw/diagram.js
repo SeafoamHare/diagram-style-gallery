@@ -1,12 +1,13 @@
 import { escapeHtml } from "../text.js";
 import { flowBody, sequenceBody } from "./body.js";
+import { isFineLine, renderConnector, renderStops, routeColours } from "./connector.js";
+import { decorationsOn } from "./decorations.js";
 import { buildDefs } from "./defs.js";
 import { FRAME_PAD, renderFrame } from "./frame.js";
 import { renderHeader } from "./header.js";
 import { handPath, roundedPath } from "./line.js";
 import { renderLightOverlay, renderWall } from "./material.js";
 import { renderDiamond, renderNodeBox } from "./node.js";
-import { renderSkyline, skylineHeight } from "./skyline.js";
 
 /**
  * @param {import("../types.d.ts").Recipe} r
@@ -19,19 +20,16 @@ export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio }) {
   const sw = Number(r.strokeWeight) || 1.1;
   const rxSmall = Math.min(r.nodeRadius, 2);
   const pad = FRAME_PAD[r.frame] || 0;
-  const footWith = (width) => (r.frame === "coordinates" && title ? 26 : skylineHeight(r.frame, width));
-  const heightWith = (heading) => Math.ceil(heading.height + pad * 2 + footWith(W) + Math.max(plan.height, 240 - pad * 2));
+  const foot = r.frame === "coordinates" && title ? 26 : 0;
+  const heightWith = (heading) => Math.ceil(heading.height + pad * 2 + foot + Math.max(plan.height, 240 - pad * 2));
   let W = Math.max(plan.width + pad * 2, plan.page || 640);
   let head = renderHeader(r, W, title || "");
   if (ratio && W < heightWith(head) * ratio) {
-    do {
-      W = Math.round(heightWith(head) * ratio);
-      head = renderHeader(r, W, title || "");
-    } while (W < Math.floor(heightWith(head) * ratio));
+    W = Math.round(heightWith(head) * ratio);
+    head = renderHeader(r, W, title || "");
   }
   const top = head.height;
   const H = Math.max(heightWith(head), ratio ? Math.round(W / ratio) : 0);
-  const foot = footWith(W);
   const dx = (W - plan.width) / 2;
   const dy = top + (H - foot - top - plan.height) / 2;
   const tone = { thick: ["accent", r.accentColor, sw + 0.3], dashed: ["", r.mutedColor, Math.max(0.95, sw - 0.1)], solid: ["link", r.linkColor, sw] };
@@ -49,7 +47,11 @@ export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio }) {
     }
     return `url(#${id})`;
   };
+  const routes = routeColours(r, plan.edges || []);
+  const colourOf = (e) => routes.get(e) || tone[e.kind][1];
+  const scale = plan.kind === "sequence" ? 0.65 : 1;
   const drawLink = (e) => {
+    if (!isFineLine(r)) return renderConnector(r, { ...e, color: colourOf(e), scale });
     const [, color, width] = tone[e.kind];
     return `<path d="${r.nodeStyle === "sketchy" ? handPath(e.points) : roundedPath(e.points, 8)}" fill="none" stroke="${color}" stroke-width="${+width.toFixed(2)}"` +
       `${e.kind === "dashed" ? ' stroke-dasharray="4,3"' : ""}${e.head ? ` marker-end="${markOf(e.kind, e.head)}"` : ""}${e.tail ? ` marker-start="${markOf(e.kind, e.tail)}"` : ""}/>`;
@@ -60,17 +62,20 @@ export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio }) {
     const rxOverride = n.shape === "pill" ? n.h / 2 : n.shape === "round" ? Math.max(r.nodeRadius, 8) : undefined;
     return renderNodeBox(r, p, { ...n, kind: NODE_KINDS[n.role], rxOverride });
   };
-  const body = plan.kind === "sequence" ? sequenceBody(r, p, plan, { tone, drawLink, drawNode }) : flowBody(r, p, plan, { tone, drawLink, drawNode });
+  const stops = (links) => renderStops(r, links, scale);
+  const decorations = decorationsOn(r, plan);
+  const [behind, inFront] = [true, false].map((side) => decorations.filter((one) => Boolean(one.isBehind) === side).map((one) => one.svg).join(""));
+  const body = plan.kind === "sequence" ? sequenceBody(r, p, plan, { tone, drawLink, drawNode, stops, behind }) : flowBody(r, p, plan, { colourOf, drawLink, drawNode, stops, behind });
 
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${p}-title"${alt.desc ? ` aria-describedby="${p}-desc"` : ""}>
         <title id="${p}-title">${escapeHtml(title || alt.title || "Diagram")}</title>${alt.desc ? `
         <desc id="${p}-desc">${escapeHtml(alt.desc)}</desc>` : ""}
         ${buildDefs(r, p)}${endMarks.size ? `<defs>${[...endMarks.values()].join("")}</defs>` : ""}
         ${renderWall(r, p)}
-        ${renderFrame(r, W, H, top, title)}${renderSkyline(r, p, W, H)}
+        ${renderFrame(r, W, H, top, title)}
         ${head.svg ? `<g data-layer="heading">${head.svg}</g>` : ""}
         <g transform="translate(${dx} ${dy})">
-        ${body}
+        ${body}${inFront}
         </g>
         ${r.lightMode !== "none" ? `<g transform="scale(${+(W / 960).toFixed(4)} ${+(H / 600).toFixed(4)})">${renderLightOverlay(r, p)}</g>` : ""}
       </svg>`;

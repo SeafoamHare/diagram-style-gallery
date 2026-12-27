@@ -1,7 +1,8 @@
 import { blendHex, hexToRgbStr, legible, solidFace } from "../colour.js";
+import { renderExampleLink, renderStops } from "../connector.js";
 import { buildDefs } from "../defs.js";
 import { FONT_MONO, FONT_SANS } from "../fonts.js";
-import { renderGlassPane, renderLightOverlay, renderWall } from "../material.js";
+import { isGround, renderGlassPane, renderLightOverlay, renderWall } from "../material.js";
 import { renderDiamond, renderNodeBox } from "../node.js";
 
 export function renderFlowchart(r, p) {
@@ -14,22 +15,25 @@ export function renderFlowchart(r, p) {
 
   const bgWall = `
         ${renderWall(r, p)}
-        ${r.glassType !== "none" ? renderGlassPane(r, p, 40, 10, 880, 14) : ""}`;
+        ${r.glassType !== "none" && !isGround(r) ? renderGlassPane(r, p, 40, 10, 880, 14) : ""}`;
 
+  const links = [
+    { points: [[480, 84], [480, 116]], color: r.mutedColor, width: sw },
+    { points: [[480, 168], [480, 204]], color: r.mutedColor, width: sw },
+    { points: [[384, 240], [288, 240]], color: r.accentColor, width: swAcc, marker: "arrow-accent" },
+    { points: [[480, 276], [480, 316]], color: r.mutedColor, width: sw },
+    { points: [[384, 352], [288, 352]], color: r.mutedColor, width: sw },
+    { points: [[480, 388], [480, 432]], color: r.accentColor, width: swAcc, marker: "arrow-accent" },
+    { points: [[576, 352], [672, 352]], color: r.mutedColor, width: sw },
+    { points: [[764, 388], [764, 460], [580, 460]], color: r.accentColor, width: swAcc, marker: "arrow-accent" },
+    { points: [[764, 316], [764, 264]], color: r.mutedColor, width: sw },
+    { points: [[764, 216], [764, 140], [580, 140]], color: r.mutedColor, width: swDash, dash: "4,3" },
+    { points: [[104, 352], [68, 352], [68, 152], [380, 152]], color: r.mutedColor, width: swDash, dash: "4,3" },
+    { points: [[380, 460], [44, 460], [44, 132], [380, 132]], color: r.mutedColor, width: swDash, dash: "4,3" },
+  ];
   const connectors = `
         <g data-layer="connectors" style="cursor:pointer">
-          <line x1="480" y1="84" x2="480" y2="116" stroke="${r.mutedColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow)"/>
-          <line x1="480" y1="168" x2="480" y2="204" stroke="${r.mutedColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow)"/>
-          <line x1="384" y1="240" x2="288" y2="240" stroke="${r.accentColor}" stroke-width="${swAcc}" marker-end="url(#${p}-arrow-accent)"/>
-          <line x1="480" y1="276" x2="480" y2="316" stroke="${r.mutedColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow)"/>
-          <line x1="384" y1="352" x2="288" y2="352" stroke="${r.mutedColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow)"/>
-          <line x1="480" y1="388" x2="480" y2="432" stroke="${r.accentColor}" stroke-width="${swAcc}" marker-end="url(#${p}-arrow-accent)"/>
-          <line x1="576" y1="352" x2="672" y2="352" stroke="${r.mutedColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow)"/>
-          <path d="M 764,388 V 452 Q 764,460 756,460 H 580" fill="none" stroke="${r.accentColor}" stroke-width="${swAcc}" marker-end="url(#${p}-arrow-accent)"/>
-          <line x1="764" y1="316" x2="764" y2="264" stroke="${r.mutedColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow)"/>
-          <path d="M 764,216 V 148 Q 764,140 756,140 H 580" fill="none" stroke="${r.mutedColor}" stroke-width="${swDash}" stroke-dasharray="4,3" marker-end="url(#${p}-arrow)"/>
-          <path d="M 104,352 H 76 Q 68,352 68,344 V 160 Q 68,152 76,152 H 380" fill="none" stroke="${r.mutedColor}" stroke-width="${swDash}" stroke-dasharray="4,3" marker-end="url(#${p}-arrow)"/>
-          <path d="M 380,460 H 52 Q 44,460 44,452 V 140 Q 44,132 52,132 H 380" fill="none" stroke="${r.mutedColor}" stroke-width="${swDash}" stroke-dasharray="4,3" marker-end="url(#${p}-arrow)"/>
+          ${links.map((link) => renderExampleLink(r, p, link)).join("\n          ")}
         </g>`;
 
   const flbl = (x, y, w, text, col) =>
@@ -60,6 +64,7 @@ export function renderFlowchart(r, p) {
   ].join("");
 
   const heroSwatch = solidFace(r, "hero") || r.nodeHeroFill;
+  const decisionSwatch = (r.nodeStyle === "station-sign" && solidFace(r, "sandbox")) || r.nodeSurface;
   const extSwatch = blendHex(r.nodeSurface, r.nodeSecondary, 0.55);
 
   const legend = `
@@ -69,15 +74,15 @@ export function renderFlowchart(r, p) {
         <text x="72" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">起點／終點</text>
         <rect x="160" y="556" width="24" height="12" rx="${rxSmall}" fill="${r.nodeSurface}" stroke="${r.inkColor}" stroke-width="1"/>
         <text x="192" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">執行步驟</text>
-        <polygon points="272,562 284,556 296,562 284,568" fill="${r.nodeSurface}" stroke="${r.inkColor}" stroke-width="1"/>
+        <polygon points="272,562 284,556 296,562 284,568" fill="${decisionSwatch}" stroke="${r.inkColor}" stroke-width="1"/>
         <text x="304" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">條件判斷</text>
         <rect x="384" y="556" width="16" height="12" rx="${rxSmall}" fill="${heroSwatch}" stroke="${r.accentColor}" stroke-width="1"/>
         <text x="408" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">焦點節點</text>
-        <line x1="488" y1="562" x2="516" y2="562" stroke="${r.accentColor}" stroke-width="${swAcc}" marker-end="url(#${p}-arrow-accent)"/>
+        ${renderExampleLink(r, p, { points: [[488, 562], [516, 562]], color: r.accentColor, width: swAcc, marker: "arrow-accent" })}
         <text x="524" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">放行／完成路徑</text>
-        <line x1="636" y1="562" x2="664" y2="562" stroke="${r.mutedColor}" stroke-width="${sw}" marker-end="url(#${p}-arrow)"/>
+        ${renderExampleLink(r, p, { points: [[636, 562], [664, 562]], color: r.mutedColor, width: sw })}
         <text x="672" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">一般分支</text>
-        <line x1="748" y1="562" x2="776" y2="562" stroke="${r.mutedColor}" stroke-width="${swDash}" stroke-dasharray="4,3" marker-end="url(#${p}-arrow)"/>
+        ${renderExampleLink(r, p, { points: [[748, 562], [776, 562]], color: r.mutedColor, width: swDash, dash: "4,3" })}
         <text x="784" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">回到下一輪 LLM</text>`;
 
   return `<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${p}-title ${p}-desc">
@@ -87,7 +92,7 @@ export function renderFlowchart(r, p) {
         ${bgWall}
         ${connectors}
         ${labels}
-        ${nodes}
+        ${nodes}${renderStops(r, links, 0.8)}
         ${legend}
         ${renderLightOverlay(r, p)}
       </svg>`;

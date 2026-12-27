@@ -3,10 +3,9 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderUserDiagram } from "../core/draw/diagram.js";
-import { translateDiagram } from "../core/draw/examples/index.js";
+import { translatePage } from "../core/draw/examples/index.js";
 import { standaloneSVG } from "../core/draw/file.js";
 import { GOOGLE_FONTS_LINK } from "../core/draw/fonts.js";
-import { isSkyline } from "../core/draw/skyline.js";
 import { planExample, planOf } from "../core/plan.js";
 import { sanitizeRecipe } from "../core/style/recipe.js";
 
@@ -22,7 +21,6 @@ const PUBLIC = fileURLToPath(new URL("../site/public", import.meta.url));
 const LANGS = ["zh", "en"];
 const SPECIMENS = ["architecture", "flowchart", "sequence"];
 const SCREEN = { width: 1120, height: 860 };
-const TALL_SCREEN = { width: 1440, height: 1106 };
 const THUMB = { width: 960, height: 737 };
 const CARD = { width: 1200, height: 630 };
 const CARD_STYLES = ["memphis", "porcelain", "synthwave", "seventies"];
@@ -104,7 +102,7 @@ function specimenPictures({ id, recipe }) {
   return found.flatMap((diagram, i) => LANGS.filter((lang) => lang === "en" || !flags.includes("--en")).map((lang) => {
     const html = read("styles", id, "specimens", `${diagram}.html`);
     const path = `${homeOf(lang)}/${id}-${diagram}`;
-    return { html: lang === "en" ? translateDiagram(html, inEnglish) : html, view: isSkyline(recipe?.frame) ? TALL_SCREEN : SCREEN, files: [webp(`${path}.webp`), ...(!recipe && i === 0 ? [jpg(`${path}.jpg`)] : [])] };
+    return { html: lang === "en" ? translatePage(html, inEnglish, recipe) : html, files: [webp(`${path}.webp`), ...(!recipe && i === 0 ? [jpg(`${path}.jpg`)] : [])] };
   }));
 }
 const stylePictures = (style) => LANGS.map((lang) => {

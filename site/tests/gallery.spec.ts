@@ -30,12 +30,12 @@ test("search, filters and the sample diagram", async ({ page }) => {
   await page.fill("#searchInput", "no such style");
   await expect(page.locator(".empty-state")).toBeVisible();
   await page.click("#btnResetFilters");
-  await expect(cards(page)).toHaveCount(55);
+  await expect(cards(page)).toHaveCount(48);
   await page.fill("#searchInput", "oscilloscope");
   await expect(cards(page)).toHaveCount(1);
   await page.fill("#searchInput", "");
 
-  for (const [word, id] of [["可愛", "sketchy"], ["商務", "blueprint"], ["japanese", "ukiyoe"], ["neon", "synthwave"], ["粉紅", "memphis"], ["台灣", "homework-grid"], ["70s", "seventies"], ["報告", "default"]]) {
+  for (const [word, id] of [["可愛", "sketchy"], ["商務", "blueprint"], ["japanese", "ukiyoe"], ["neon", "synthwave"], ["粉紅", "memphis"], ["台灣", "homework-grid"], ["70s", "seventies"], ["報告", "default"], ["城市", "london"], ["捷運", "tokyo"], ["french", "paris"]]) {
     await page.fill("#searchInput", word);
     await expect(page.locator(`[data-use="${id}"]`)).toBeVisible();
   }
@@ -46,7 +46,7 @@ test("search, filters and the sample diagram", async ({ page }) => {
   await page.selectOption("#useSelect", "all");
 
   await page.selectOption("#modeSelect", "dark");
-  await expect(cards(page)).not.toHaveCount(55);
+  await expect(cards(page)).not.toHaveCount(48);
   expect(await cards(page).count()).toBeGreaterThan(3);
   await page.selectOption("#modeSelect", "all");
   await page.selectOption("#diagramSelect", "sequence");
@@ -55,7 +55,7 @@ test("search, filters and the sample diagram", async ({ page }) => {
 
 test("the favourites button appears with the first favourite", async ({ page }) => {
   await page.goto("./");
-  await expect(cards(page)).toHaveCount(55);
+  await expect(cards(page)).toHaveCount(48);
   await expect(page.locator("#btnFavOnly")).toBeHidden();
   await page.hover(".card");
   await page.click(".card [data-fav]");
@@ -66,7 +66,7 @@ for (const value of ["5", "{}", "null", "not json"]) {
   test(`damaged stored favourites do no harm: ${value}`, async ({ page }) => {
     await page.addInitScript((v) => localStorage.setItem("dsg_favorites_v1", v), value);
     await page.goto("./");
-    await expect(cards(page)).toHaveCount(55);
+    await expect(cards(page)).toHaveCount(48);
   });
 }
 
@@ -102,25 +102,11 @@ test("a style's page shares, copies, downloads and leads to drawing", async ({ p
   await expect(detail(page)).toBeVisible();
 });
 
-for (const [id, height] of [["deco-gold", 600], ["tokyo", 728]] as const) {
-  test(`a heading drawn as its own picture is not taken for the diagram: ${id}`, async ({ page }) => {
-    await page.goto(`./#style/${id}/flowchart`);
-    expect(await copiedBy(page, () => page.click("#btnSideCopyPrompt"))).toContain(`960×${height} 畫布`);
-    await page.click("#sideMore summary");
-    const spec = await copiedBy(page, () => page.click("#btnSideSpec"));
-    expect(spec).toContain(`viewBox="0 0 960 ${height}"`);
-    expect(spec).toContain("## 可直接貼用的 SVG 定義");
-    expect(spec).not.toContain("頁面標題: —");
-    expect(spec.includes("## 天際線")).toBe(id === "tokyo");
-    expect((await downloadedBy(page, () => page.click("#btnSideSvg"))).text).toContain(`viewBox="0 0 960 ${height}"`);
-  });
-}
-
 test("the two halves of the site lead back to each other", async ({ page }) => {
   await page.goto("./#composer");
   await page.click("#btnModeGallery");
   await expect(page.locator("#btnModeComposer")).toBeFocused();
-  await expect(cards(page)).toHaveCount(55);
+  await expect(cards(page)).toHaveCount(48);
   await page.goBack();
   await expect(page.locator("#composerView")).toHaveClass(/active/);
 });
@@ -146,7 +132,7 @@ test("two tabs keep each other's favourites", async ({ page, context }) => {
     await tab.click(`[data-fav="${id}"]`);
   };
   await page.goto("./");
-  await expect(cards(page)).toHaveCount(55);
+  await expect(cards(page)).toHaveCount(48);
   const other = await context.newPage();
   await other.goto("./#style/mondrian");
   await expect(other.locator("#btnSideFav")).toHaveText("☆ 收藏");

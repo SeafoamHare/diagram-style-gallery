@@ -1,5 +1,5 @@
 import { ownStyleUrl, submissionUrl } from "../../../../core/link.js";
-import { sanitizeRecipe } from "../../../../core/style/recipe.js";
+import { sanitizeRecipe, withoutOptional } from "../../../../core/style/recipe.js";
 import { EXAMPLE_TEXT } from "../../pictures";
 import { siteAddress } from "../ask-ai";
 import { byId } from "../dom";
@@ -90,7 +90,7 @@ function importRecipe() {
   try {
     const pasted = JSON.parse(text);
     if (!pasted.wallColor || !pasted.inkColor) throw new Error("missing fields");
-    const { recipe, invalid } = sanitizeRecipe(pasted, state.recipe);
+    const { recipe, invalid } = sanitizeRecipe(pasted, pasted.nodeStyle ? withoutOptional(state.recipe) : state.recipe);
     if (invalid.length) {
       toast(t("未匯入，JSON 欄位值無效：{0}", invalid.join(", ")));
       return;

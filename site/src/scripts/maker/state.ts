@@ -36,6 +36,10 @@ export const state: State = {
 };
 export const isMine = () => state.kind === "mine";
 export const boxNamed = (id: string) => state.mine.graph?.nodes.find((n: { id: string }) => n.id === id);
+export function keptDecorations() {
+  const { decorations, graph } = state.mine;
+  return decorations && graph ? Object.fromEntries(Object.entries(decorations).filter(([id]) => boxNamed(id))) : decorations;
+}
 export const firstWords = (): string => state.mine.graph?.nodes[0].lines[0] ?? "";
 
 const onAll: (() => void)[] = [];

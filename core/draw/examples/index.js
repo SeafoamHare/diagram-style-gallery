@@ -1,5 +1,5 @@
 import { escapeHtml } from "../../text.js";
-import { renderSkyline, skylineHeight } from "../skyline.js";
+import { renderTitleStrip } from "../header.js";
 import { renderArchitecture } from "./architecture.js";
 import { renderFlowchart } from "./flowchart.js";
 import { renderSequence } from "./sequence.js";
@@ -14,11 +14,19 @@ export function translateDiagram(markup, map) {
     .replace(/(\s[\w-]+=")([^"]*[\u4e00-\u9fff][^"]*)"/g, (m, head, text) => `${head}${swap(text)}"`);
 }
 
-function withSkyline(markup, r, prefix) {
-  const foot = skylineHeight(r.frame, 960);
-  if (!foot) return markup;
-  return markup.replace('viewBox="0 0 960 600"', `viewBox="0 0 960 ${600 + foot}"`)
-    .replace(/<rect width="100%"[^>]*>(?![\s\S]*<rect width="100%")/, (wall) => `${wall}${renderSkyline(r, prefix, 960, 600 + foot)}`);
+const FITTED = ["nameplate", "enamel"];
+
+/**
+ * @param {string} page
+ * @param {import("../../types.d.ts").Words} map
+ * @param {import("../../types.d.ts").Recipe} [recipe]
+ * @returns {string}
+ */
+export function translatePage(page, map, recipe) {
+  const translated = translateDiagram(page, map);
+  const title = map[page.match(/<h1><svg [^>]*aria-label="([^"]*)"/)?.[1] ?? ""];
+  if (!recipe || !title || !FITTED.includes(recipe.headerBar)) return translated;
+  return translated.replace(/<h1>[\s\S]*?<\/h1>/, () => `<h1>${renderTitleStrip(recipe, title)}</h1>`);
 }
 
 const EXAMPLES = { architecture: renderArchitecture, flowchart: renderFlowchart, sequence: renderSequence };
@@ -31,7 +39,7 @@ const EXAMPLES = { architecture: renderArchitecture, flowchart: renderFlowchart,
  * @returns {string}
  */
 export function renderExample(kind, recipe, prefix, english) {
-  const markup = withSkyline(EXAMPLES[kind](recipe, prefix), recipe, prefix);
+  const markup = EXAMPLES[kind](recipe, prefix);
   return english ? translateDiagram(markup, english) : markup;
 }
 

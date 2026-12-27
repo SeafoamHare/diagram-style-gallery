@@ -1,5 +1,5 @@
 import { isDarkHex } from "../../../../core/draw/colour.js";
-import { isSkyline } from "../../../../core/draw/skyline.js";
+import { isGround } from "../../../../core/draw/material.js";
 import { optionsOf, shortLabel } from "../../../../core/style/labels.js";
 import type { Recipe } from "../../../../core/types";
 import { byId, closest, keepFocus } from "../dom";
@@ -26,6 +26,10 @@ const GLASSES: [id: string, label: string, preview: string][] = [
   ["frosted", "玉砂霧玻", "background:linear-gradient(135deg,rgba(255,255,255,0.88),rgba(232,232,226,0.65));border:1px solid rgba(90,94,98,0.35)"],
   ["clear", "超白清玻", "background:linear-gradient(135deg,rgba(210,238,238,0.55) 0 38%,rgba(255,255,255,0.85) 42% 50%,rgba(210,238,238,0.35) 54% 100%);border:1px solid rgba(24,88,97,0.55)"],
   ["smoked", "煙燻黑玻", "background:linear-gradient(135deg,rgba(34,42,46,0.62),rgba(18,22,26,0.42));border:1px solid rgba(180,205,212,0.45)"],
+  ["zone", "路網分區", "background:linear-gradient(90deg,#dfe4ea 0 48%,transparent 48% 52%,#dfe4ea 52%);border-radius:5px"],
+  ["market", "市場大棚", "background:radial-gradient(ellipse 9px 8px at 50% 100%,#bfd8e2 88%,#6b7683 90% 99%,transparent) 0 0/18px 8px repeat-x,linear-gradient(#dfe4ea,#dfe4ea) 0 8px/100% 100% no-repeat;border-radius:0 0 5px 5px"],
+  ["platform", "月台警戒線", "background:linear-gradient(0deg,transparent 0 3px,#ffd21f 3px 6px,#f6f8f7 6px);border:1px solid #7d8583"],
+  ["fence", "鐵柵圍欄", "background:repeating-linear-gradient(90deg,#22302c 0 1px,transparent 1px 6px) 0 0/100% 7px no-repeat,#f0e7d4;border:1px solid #22302c;border-top:0"],
 ];
 const LIGHTS: Choice[] = [["none", "無光束"], ["skylight", "斜射晨光"], ["dual-beam", "雙束天光"], ["gallery-cone", "藝廊頂光"]];
 const SHADOWS: Choice[] = [["none", "無陰影"], ["soft", "離牆軟陰影"], ["hard", "硬邊日照影"], ["riso", "Riso 錯版"]];
@@ -33,11 +37,12 @@ const HARDWARE: Choice[] = [["none", "無五金"], ["rail", "上下鋁框軌"], 
 const NODES: Choice[] = [
   ["gallery", "美術館掛畫"], ["shelf", "實木層板底"], ["wood-core", "檜木紋核心"], ["stripe", "左側模組條"],
   ["flat", "極簡扁平框"], ["solid-hero", "實心焦點塊"], ["color-block", "角色色塊"], ["sketchy", "手繪白板框"],
+  ["interchange", "轉乘站框"], ["station-sign", "站名牌"], ["balcony", "鐵欄杆陽台"],
 ];
 const CORNERS: Choice[] = [[0, "純直角 0px"], [2, "微倒角 2px"], [6, "柔圓角 6px"]];
 const STROKES: Choice[] = [[0.9, "極細 0.9"], [1.1, "標準 1.1"], [1.6, "粗線 1.6"], [2.1, "地鐵 2.1"]];
 const FONTS: Choice[] = [["sans", "現代無襯線"], ["serif", "編輯部襯線"], ["mono", "工程等寬"]];
-const LAYER_OF: Record<string, Layer> = { wall: "wall", glass: "glass", nodes: "nodes", connectors: "colors", heading: "colors", skyline: "colors" };
+const LAYER_OF: Record<string, Layer> = { wall: "wall", glass: "glass", nodes: "nodes", connectors: "colors", heading: "colors" };
 
 const opened = new Set<Layer>();
 let active: Layer | "" = "";
@@ -46,8 +51,7 @@ const short = (field: keyof Recipe, id: string) => shortLabel(field, id, languag
 const heading = (text: string, more = "") => `<div class="ctrl-label"${more}>${t(text)}</div>`;
 const pills = (field: keyof Recipe, choices: Choice[], more = "") => `<div class="pill-grid"${more}>${choices.map(([value, label]) =>
   `<button class="pill-choice ${(state.recipe[field] ?? "none") === value ? "active" : ""}" ${typeof value === "number" ? "data-num-field" : "data-field"}="${field}" data-val="${value}">${t(label)}</button>`).join("")}</div>`;
-const allOf = (field: "headerBar" | "frame"): Choice[] => optionsOf(field).map((id) => [id, short(field, id)]);
-const [skylines, frames] = [true, false].map((wanted) => () => allOf("frame").filter(([id]) => isSkyline(String(id)) === wanted));
+const allOf = (field: "headerBar" | "frame" | "lineStyle"): Choice[] => optionsOf(field).map((id) => [id, short(field, id)]);
 const tile = (isOn: boolean, data: string, preview: string, label: string) => `
   <button class="mat-tile ${isOn ? "active" : ""}" ${data}>
     <span class="mat-preview" style="${preview}"></span>
@@ -88,7 +92,7 @@ const lightBody = ({ lightMode, shadowMode }: Recipe) => `
 const glassBody = ({ glassType }: Recipe) => `
   <div class="mat-grid mat-grid-3">${GLASSES.map(([id, label, preview]) => tile(glassType === id, `data-glass-preset="${id}"`, preview, label)).join("")}</div>
   ${glassType === "none" ? "" : `${heading("玻璃著色")}${swatches("glassColor")}${slider("glassOpacity", "玻璃霧度", [0.08, 0.86, 0.02])}
-  ${heading("隔間五金樣式")}${pills("glassHardware", HARDWARE)}
+  ${isGround(state.recipe) ? "" : `${heading("隔間五金樣式")}${pills("glassHardware", HARDWARE)}`}
   ${heading("玻璃框／五金色彩")}${swatches("glassBorderColor")}`}`;
 const nodesBody = () => `
   ${heading("物件語彙與收邊工藝")}${pills("nodeStyle", NODES)}
@@ -106,10 +110,10 @@ const coloursBody = () => `
   ${heading("核心焦點主色")}${swatches("accentColor")}
   ${heading("遠端 API 連線色")}${swatches("linkColor")}
   ${heading("主墨文字色")}${swatches("inkColor")}
+  ${heading("連線樣式")}${pills("lineStyle", allOf("lineStyle"))}
   ${heading("連線線寬")}${pills("strokeWeight", STROKES)}
   ${heading("標題字體與頁首飾條")}${pills("titleFont", FONTS)}${pills("headerBar", allOf("headerBar"), ' style="margin-top:0.35rem"')}
-  ${heading("圖的外框")}${pills("frame", frames())}
-  ${heading("城市天際線")}${pills("frame", skylines())}`;
+  ${heading("圖的外框")}${pills("frame", allOf("frame"))}`;
 
 interface LayerView { id: Layer; name: string; summary(recipe: Recipe): string; body(recipe: Recipe): string }
 const LAYERS: LayerView[] = [

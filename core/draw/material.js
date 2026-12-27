@@ -1,8 +1,31 @@
 import { blendHex, clamp, hexToRgbStr, isDarkHex } from "./colour.js";
+import { glassArches, railing } from "./signs.js";
 
 export function renderWall(r, p) {
   return `<rect width="100%" height="100%" fill="${r.wallColor}" data-layer="wall" style="cursor:pointer"/>
         ${r.wallTexture !== "none" ? `<rect width="100%" height="100%" fill="url(#${p}-wall-tex)" data-layer="wall" style="cursor:pointer"/>` : ""}`;
+}
+
+const flatZone = (r, { x, y, w, h }, look) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" stroke="${r.wallColor}" stroke-width="2.5" ${look}/>`;
+const GROUNDS = {
+  zone: flatZone,
+  market: flatZone,
+  platform: (r, { x, y, w, h }, look) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" stroke="${r.glassBorderColor}" stroke-width="1.2" ${look}/>`
+    + `<path d="M${x + 5} ${y + h - 5.5}h${+(w - 10).toFixed(1)}" stroke="${r.trimColor}" stroke-width="4"/>`,
+  fence: (r, { x, y, w, h }, look) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" stroke="${r.glassBorderColor}" stroke-width="1.4" ${look}/>${railing({ x, y, w }, r.glassBorderColor)}`,
+};
+export const isGround = (r) => Object.hasOwn(GROUNDS, r.glassType);
+
+export function renderRoofs(r, groups) {
+  if (r.glassType !== "market") return "";
+  const holds = (a, b) => a !== b && b.x >= a.x && b.y >= a.y && b.x + b.w <= a.x + a.w && b.y + b.h <= a.y + a.h;
+  const look = {
+    glass: blendHex(r.glassColor, "#9fcfdc", 0.45),
+    shine: isDarkHex(r.wallColor) ? 0.2 : 0.6,
+    bar: blendHex(r.glassBorderColor, r.glassColor, 0.6),
+    rim: blendHex(r.glassBorderColor, r.glassColor, 0.45),
+  };
+  return groups.filter((g) => !groups.some((other) => holds(other, g))).map((g) => glassArches(g, look)).join("");
 }
 
 export function renderGlassPane(r, p, x, y, w, h) {
@@ -15,6 +38,7 @@ export function renderGlassPane(r, p, x, y, w, h) {
     const stroke = heavy ? r.inkColor : darkWall ? "rgba(255,255,255,0.14)" : "rgba(26,28,32,0.14)";
     return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${heavy ? r.strokeWeight : 0.9}" ${hit}/>`;
   }
+  if (isGround(r)) return GROUNDS[r.glassType](r, { x, y, w, h }, `fill="${getGlassMaskColor(r)}" ${hit}`);
   const borderRgb = hexToRgbStr(r.glassBorderColor);
   const stroke = `rgba(${borderRgb},0.42)`;
   const topHi = darkWall ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.85)";
@@ -62,6 +86,6 @@ export function renderLightOverlay(r, p) {
 
 export function getGlassMaskColor(r) {
   if (r.glassType === "none") return r.wallColor;
-  const factor = r.glassType === "clear" ? 0.38 : r.glassType === "bronze" || r.glassType === "smoked" ? 0.62 : 0.80;
+  const factor = isGround(r) ? 0.85 : r.glassType === "clear" ? 0.38 : r.glassType === "bronze" || r.glassType === "smoked" ? 0.62 : 0.80;
   return blendHex(r.wallColor, r.glassColor, clamp(r.glassOpacity * factor, 0.1, 0.9));
 }

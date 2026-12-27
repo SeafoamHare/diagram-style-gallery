@@ -59,7 +59,7 @@ test("a guide draws what is pasted into it, and copies a theme", async ({ page }
   await expect(page).toHaveURL(/#draw\/blueprint\//);
   await expect(boxes(page)).toHaveCount(2);
   await page.goto("./en/guides/mermaid-themes.html");
-  await expect(page.locator(".themes li")).toHaveCount(53);
+  await expect(page.locator(".themes li")).toHaveCount(46);
   expect(await copiedBy(page, () => page.locator("#memphis [data-copy]").click())).toContain('"theme":"base"');
   await expect(page.locator(".note")).toHaveText("Copied");
 });
@@ -68,7 +68,7 @@ test("the home page can be read before any script has run", async ({ browser, ba
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
   await page.goto("./");
-  await expect(page.locator(".card")).toHaveCount(56);
+  await expect(page.locator(".card")).toHaveCount(49);
   await expect(page.locator("#heroText")).toContainText("客戶下單");
   await page.click("#heroSamples a");
   await expect(page.locator("h1")).toHaveText("請假流程圖");
@@ -139,7 +139,7 @@ test("every address in the sitemap exists, and so does every link on the templat
   const here = (url: string) => url.replace(SITE, String(baseURL));
   const pages = [...sitemap.matchAll(/<loc>([^<]+)/g)].map(([, url]) => here(url));
   expect(pages.filter((p) => p.includes("templates/"))).toHaveLength(42);
-  expect(pages.filter((p) => p.includes("/en/styles/"))).toHaveLength(55);
+  expect(pages.filter((p) => p.includes("/en/styles/"))).toHaveLength(48);
   const targets = new Set(pages);
   await inTurn(pages.filter((p) => /templates|styles|guides/.test(p)), async (path) => {
     const html = await (await request.get(path)).text();
