@@ -23,7 +23,7 @@ const END = {
   },
 };
 
-const hangersIn = ({ nodes }) => nodes.filter((n) => n.shape === "pill" && !INNER.test(n.id));
+const hangersIn = ({ steps, nodes }) => nodes.filter((n) => (steps ? FLAT_TOPS.includes(n.shape) : n.shape === "pill") && !INNER.test(n.id));
 
 export function startOf(plan) {
   const { kind, edges = [] } = plan;
@@ -52,8 +52,13 @@ export function endOf(plan) {
   return ends.reduce((last, n) => (last && stepsTo(last.id) >= stepsTo(n.id) ? last : n), undefined);
 }
 
-function hang(node, side, { reach, draw }) {
-  const [round, turn] = [node.h / 2, (LEAN * Math.PI) / 180];
+function cornerOf(r, { shape, h }) {
+  if (shape === "pill") return h / 2;
+  return Math.min(h / 2, shape === "round" ? Math.max(r.nodeRadius, 8) : r.nodeRadius);
+}
+
+function hang(r, node, side, { reach, draw }) {
+  const [round, turn] = [cornerOf(r, node), (LEAN * Math.PI) / 180];
   const out = round * Math.sin(turn);
   const x = side === "left" ? node.x + round - out : node.x + node.w - round + out;
   const y = node.y + round - round * Math.cos(turn);
@@ -66,7 +71,7 @@ export function endsOf(r, plan) {
   const wanted = [[START[r.startMark], startOf, "left"], [END[r.endMark], endOf, "right"]];
   const hung = wanted.flatMap(([mark, find, side]) => {
     const node = mark && find(plan);
-    return node ? [hang(node, side, mark)] : [];
+    return node ? [hang(r, node, side, mark)] : [];
   });
   if (!hung.length) return [];
   const inks = (plan.edges || []).flatMap((e) => inkOf(r, e));

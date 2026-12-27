@@ -42,6 +42,14 @@ test("the hats hang where the whole diagram starts and ends, not on a loose box 
   assert.deepEqual(hatsOn("stateDiagram-v2\n state Order {\n [*] --> New\n New --> [*]\n }\n [*] --> Order\n Order --> [*]"), { left: "__start_0", right: "__end_0" });
 });
 
+test("plain steps start and end with a hat, whatever shape the last box has", () => {
+  assert.deepEqual(hatsOn("one\ntwo\nthree"), { left: "one", right: "three" });
+  assert.deepEqual(hatsOn("one\ntwo\nthree", { focus: "three" }), { left: "one", right: "three" });
+  assert.deepEqual(hatsOn("one\ntwo\nthree", { paper: "a4" }), { left: "one", right: "three" });
+  assert.deepEqual(hatsOn("one -> ok?\nok? -> early: no\nok? -> two: yes\ntwo -> three"), { left: "one", right: "three" });
+  assert.deepEqual(hatsOn("one -> two\ntwo -> one"), { left: "one" });
+});
+
 test("each marker is chosen on its own", () => {
   const both = "flowchart TD\n s([start]) --> a[one] --> e([end])";
   assert.deepEqual(hatsOn(both, { recipe: { ...LONDON, startMark: "none" } }), { right: "e" });
@@ -63,6 +71,7 @@ for (const recipe of [LONDON, TOKYO]) test(`the ${recipe.startMark} and ${recipe
     ...templates.flatMap((x) => [x.zh.text, x.en.text, x.zh.variant.text, x.en.variant.text]),
     ...["TD", "BT", "LR", "RL"].flatMap((way) => [3, 6].map((count) => crowd(count).replace("TD", way))),
     "flowchart TD\n s([start]) --> a[one]\n a --> s\n a -->|a long label| e([end])\n s --> e",
+    "one\ntwo\nthree", "one -> ok?\nok? -> two: yes\nok? -> three: no", "one -> four\ntwo -> four\nthree -> four\none -> five",
   ];
   let seen = 0;
   for (const text of texts) {
