@@ -1,5 +1,5 @@
-const f = (n) => +n.toFixed(1);
-const rect = (x, y, w, h, fill, more = "") => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${fill}"${more}/>`;
+export const f = (n) => +n.toFixed(1);
+export const rect = (x, y, w, h, fill, more = "") => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${fill}"${more}/>`;
 
 export const rivets = ({ x, y, w, h }, inset, size, fill) => [[x + inset, y + inset], [x + w - inset, y + inset], [x + inset, y + h - inset], [x + w - inset, y + h - inset]]
   .map(([cx, cy]) => `<circle cx="${f(cx)}" cy="${f(cy)}" r="${size}" fill="${fill}"/>`).join("");
@@ -112,4 +112,30 @@ export function railCar({ x, y }, { body, ink, glass, band }) {
     + `<path d="M1.4 11.6H38.6" stroke="${band}" stroke-width="2.6"/><path d="${pane(2.6, 3.6)}${pane(14.8, 7)}M31.4 3.8H34.8Q37 3.8 37.2 6V8.6H31.4Z" fill="${glass}"/>`
     + `<path d="${doors.map((dx) => `M${dx} 3.4h5.6v11.6h-5.6zM${f(dx + 2.8)} 3.4v11.6`).join("")}" fill="${body}" stroke="${ink}" stroke-width="0.7"/><path d="${doors.flatMap((dx) => [dx + 0.9, dx + 3.5]).map((dx) => `M${f(dx)} 4.8h1.2v3.6h-1.2z`).join("")}" fill="${glass}"/>`
     + `${[7.5, 13, 27, 32.5].map((cx) => `<circle cx="${cx}" cy="16.3" r="2" fill="${ink}"/>`).join("")}</g>`;
+}
+
+export const TAXI = { w: 40, h: 17.5 };
+export function taxi({ x, y }, { body, ink, glass, hub }) {
+  const squares = Array.from({ length: 13 }, (_, i) => `M${f(1.6 + i * 2.8)} ${i % 2 ? 9.6 : 8.2}h2.8v1.4h-2.8z`).join("");
+  return `<g transform="translate(${f(x)} ${f(y)})" style="pointer-events:none"><path d="M17 0.6H23V3H17Z" fill="${hub}" stroke="${ink}" stroke-width="0.8"/>`
+    + `<path d="M0.8 13.6V9.4Q0.8 7.6 3 7.4L8.6 7L12 3.6Q12.8 2.8 14 2.8H26Q27.2 2.8 28 3.6L31.4 7L36.4 7.8Q39.2 8.4 39.2 10.6V13.6Z" fill="${body}" stroke="${ink}" stroke-width="1.2" stroke-linejoin="round"/>`
+    + `<path d="M10.8 7L13.2 4.4H18.9V7ZM20.5 4.4H26L28.8 7H20.5Z" fill="${glass}"/><path d="${squares}" fill="${ink}"/>`
+    + `${[9.4, 30.6].map((cx) => `<circle cx="${cx}" cy="13.8" r="3.2" fill="${ink}"/><circle cx="${cx}" cy="13.8" r="1.2" fill="${hub}"/>`).join("")}</g>`;
+}
+
+export const TRAM = { w: 30, h: 26 };
+export function doubleDeckTram({ x, y }, { body, ink, glass, band }) {
+  const panes = (dy) => [3, 8.4, 13.8, 19.2].map((dx) => `M${dx} ${dy}h4v4.6h-4z`).join("");
+  return `<g transform="translate(${f(x)} ${f(y)})" style="pointer-events:none"><path d="M15 3.4L20.5 0.6" stroke="${ink}" stroke-width="1"/>`
+    + `<path d="M2 3.4H26.4Q28 3.4 28 5.2V22.4H1.4V4.4Q1.4 3.4 2 3.4Z" fill="${body}" stroke="${ink}" stroke-width="1.2" stroke-linejoin="round"/><path d="M1.6 12.4H27.8" stroke="${band}" stroke-width="1.8"/>`
+    + `<path d="${panes(5.8)}${panes(14.6)}M24.2 5.8H26.4V10.4H24.2ZM24.2 14.6H26.4V21.4H24.2Z" fill="${glass}"/><path d="M4 23.4H25.4" stroke="${ink}" stroke-width="2"/>`
+    + `${[9, 20.4].map((cx) => `<circle cx="${cx}" cy="23.6" r="2.2" fill="${ink}"/>`).join("")}</g>`;
+}
+
+export const FERRY = { w: 44, h: 19 };
+export function ferry({ x, y }, { hull, cabin, ink, glass, sea }) {
+  const panes = (from, count, dy) => Array.from({ length: count }, (_, i) => `M${f(from + i * 4.4)} ${dy}h2.8v2.4h-2.8z`).join("");
+  return `<g transform="translate(${f(x)} ${f(y)})" style="pointer-events:none"><path d="M20 0.8H25V4.4H20Z" fill="${hull}" stroke="${ink}" stroke-width="0.9"/><path d="M11 4.2H33V7.8H37.4V12H6.6V7.8H11Z" fill="${cabin}" stroke="${ink}" stroke-width="1" stroke-linejoin="round"/>`
+    + `<path d="${panes(12.8, 5, 5)}${panes(8.8, 6, 8.7)}" fill="${glass}"/><path d="M1.4 11.6H42.6L39.4 17H4.6Z" fill="${hull}" stroke="${ink}" stroke-width="1.1" stroke-linejoin="round"/>`
+    + `<path d="M0.6 17.8q2.7 -2.4 5.4 0t5.4 0t5.4 0t5.4 0t5.4 0t5.4 0t5.4 0t5.4 0" fill="none" stroke="${sea}" stroke-width="1.5"/></g>`;
 }

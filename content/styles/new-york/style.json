@@ -1,0 +1,58 @@
+{
+  "name": { "zh": "紐約・地鐵與街頭", "en": "New York · Subway & Street" },
+  "category": "city",
+  "mode": "dark",
+  "featured": false,
+  "added": "2026-12-27",
+  "tags": ["城市", "深色", "高對比"],
+  "inspiration": { "zh": "地鐵站的黑底白線指示牌與馬賽克牆磚、大道上的雙線標線、街上的黃色計程車", "en": "Black subway signs with a white line, mosaic station walls, the double lines painted on the avenues and the yellow cabs that queue along them" },
+  "summary": {
+    "zh": "方塊是地下鐵的黑色指示牌，上緣一道白線；重點方塊換成計程車黃，底部有棋盤格，上緣停一台小計程車。連線是馬路上的雙線標線，分組上緣是兩排馬賽克小方磚。深色底，底部是紐約天際線。",
+    "en": "Boxes are black subway signs with a white line near the top. The key box turns taxi yellow with checkers along the bottom and a small cab parked on it. Lines are the double markings of an avenue, and groups carry two rows of mosaic tiles. A New York skyline runs along the bottom of the dark page."
+  },
+  "bestFor": { "zh": "簡報投影、系統與維運流程、需要一眼看到重點的圖", "en": "Slides, system and operations flows, diagrams where one step must stand out" },
+  "spec": {
+    "zh": "柏油灰 #24282d，黑色牌面 #0d0e10，上緣一道 1.5px 白線；主角方塊實心黃 #f7c32e，底部兩排棋盤格，判斷菱形內側一圈黃線。連線寬 4.8px，是兩條平行實線，一般用路面白 #e9e6dc，重點路徑用黃；選用連線改單條虛線。分組上緣兩排 3.4px 的彩色小方磚。標題是整寬的地鐵站牌，右側三個色圓，不含字母或真實路線標誌。整張圖只有一台 40px 寬的黃色小計程車，停在第一個重點方塊上緣，不含標誌、文字或特定車款；旁邊有連線擋住就不畫。底邊一排 120px 高的灰色天際線，火炬和計程車帶黃。不要的話把底牆材質換成素面紙。",
+    "en": "Asphalt grey #24282d; black panels #0d0e10 with a 1.5px white line near the top. The key box is solid yellow #f7c32e with two rows of checkers, and decisions have a yellow line inside. Lines are 4.8px wide and made of two parallel strokes, in road white #e9e6dc, with the core path in yellow; optional links are a single dashed line. Groups carry two rows of 3.4px coloured tiles along the top. The title is a full-width subway board with three coloured discs and no letters or real route marks. There is one yellow 40px cab on the top edge of the first key box, with no logo, lettering or particular model; it is left out where a connector is in the way. A 120px grey skyline runs along the bottom edge, with the torch and the cab in yellow. Choose plain paper as the wall to leave it out."
+  },
+  "swatches": [
+    { "hex": "#24282d", "zh": "柏油灰", "en": "Asphalt" },
+    { "hex": "#0d0e10", "zh": "牌面黑", "en": "Sign black" },
+    { "hex": "#f7c32e", "zh": "計程車黃", "en": "Taxi yellow" },
+    { "hex": "#e9e6dc", "zh": "路面白", "en": "Road white" },
+    { "hex": "#5fa8e6", "zh": "磁磚藍", "en": "Tile blue" },
+    { "hex": "#f6f5f0", "zh": "字白", "en": "Lettering white" }
+  ],
+  "recipe": {
+    "wallTexture": "skyline-new-york",
+    "wallColor": "#24282d",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "mosaic",
+    "glassColor": "#3a4047",
+    "glassOpacity": 0.6,
+    "glassBorderColor": "#7b848d",
+    "glassHardware": "none",
+    "nodeStyle": "subway-sign",
+    "nodeSurface": "#0d0e10",
+    "nodeSecondary": "#181b1f",
+    "nodeHeroFill": "#3a3216",
+    "nodeRadius": 2,
+    "trimColor": "#5fa8e6",
+    "inkColor": "#f6f5f0",
+    "mutedColor": "#c3c8cc",
+    "accentColor": "#f7c32e",
+    "linkColor": "#e9e6dc",
+    "strokeWeight": 2,
+    "titleFont": "sans",
+    "eyebrowTag": "NEW YORK · SUBWAY",
+    "headerBar": "subway",
+    "frame": "none",
+    "lineStyle": "avenue",
+    "focusMark": "taxi"
+  }
+}

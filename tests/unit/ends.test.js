@@ -5,6 +5,7 @@ import { inkOf } from "../../core/draw/connector.js";
 import { decorationsOn } from "../../core/draw/decorations.js";
 import { planOf } from "../../core/plan.js";
 import { buildPromptFromRecipe } from "../../core/style/prompt.js";
+import { optionsOf } from "../../core/style/labels.js";
 import { recipeOf, templates } from "../content.js";
 import { tangles } from "../contract/extra.js";
 
@@ -81,7 +82,7 @@ for (const recipe of [LONDON, TOKYO]) test(`the ${recipe.endMarks} cover no conn
 test("markers keep clear of arrowheads and stops, however heavy the lines are", () => {
   let seen = 0;
   const plans = tangles.map((text) => planned(text.replaceAll("[(c)]", "([c])")));
-  for (const recipe of [LONDON, TOKYO]) for (const lineStyle of ["none", "metro", "rail", "iron"]) for (const strokeWeight of [1, 4]) {
+  for (const recipe of [LONDON, TOKYO]) for (const lineStyle of optionsOf("lineStyle")) for (const strokeWeight of [1, 4]) {
     const heavy = { ...recipe, lineStyle, strokeWeight };
     for (const plan of plans) {
       const inks = plan.edges.flatMap((e) => inkOf(heavy, e));

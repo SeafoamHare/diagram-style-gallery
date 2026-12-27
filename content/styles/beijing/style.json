@@ -1,0 +1,57 @@
+{
+  "name": { "zh": "北京・宮牆與琉璃瓦", "en": "Beijing · Palace Walls & Glazed Tiles" },
+  "category": "city",
+  "mode": "light",
+  "featured": false,
+  "added": "2026-12-27",
+  "tags": ["城市", "東方", "襯線"],
+  "inspiration": { "zh": "故宮的黃琉璃瓦、紅牆與門釘，殿前的藍底金字匾額，樑上描金的彩畫", "en": "The yellow glazed tiles, red walls and studded doors of the Forbidden City, the blue and gold plaques over its halls, and its gilded painted beams" },
+  "summary": {
+    "zh": "每個方塊都有一道黃琉璃瓦的屋簷，兩端微微翹起；重點方塊是釘著金色門釘的朱紅大門。連線是描金的漆線，分組上緣是一道蓋著瓦的宮牆，標題是藍底金框的匾額。底部是天壇、太和殿和長城的天際線。",
+    "en": "Every box has eaves of yellow glazed tiles with slightly raised ends, and the key box is a vermilion door with gold studs. Lines are gilded lacquer, groups sit under a palace wall topped with tiles, and the title is a blue plaque in a gold frame. A skyline with the Temple of Heaven, the Hall of Supreme Harmony and the Great Wall runs along the bottom."
+  },
+  "bestFor": { "zh": "文化與歷史主題、組織制度與審批流程、節慶活動", "en": "Culture and history, approvals and organisational rules, festive events" },
+  "spec": {
+    "zh": "漢白玉底 #f3f1ea，白色方塊配墨框 #2b2320，上緣一排 8px 高的黃琉璃瓦 #e0a92e，兩端各伸出 6px 並微微翹起；主角方塊實心朱紅 #a8322a，左右各一排金色門釘。連線寬 4.8px、直角轉彎，石青 #1f4e79 中間一道細金線，重點路徑用朱紅，選用連線改細虛線。分組細紅框，上緣一道紅牆蓋著瓦。標題是置中的匾額，石青牌面、金框、四角回紋，字為白色。底邊一排 120px 高的淡灰天際線，後面是長城的山稜，屋頂帶朱紅和石青；不要的話把底牆材質換成素面紙。",
+    "en": "White marble #f3f1ea; white boxes with ink outlines #2b2320 under an 8px row of yellow glazed tiles #e0a92e whose ends reach 6px out and turn up slightly. The key box is solid vermilion #a8322a with a row of gold studs on each side. Lines are 4.8px with square corners, azurite blue #1f4e79 with a fine gold line in the middle, the core path in vermilion, and thin dashes for optional links. Groups have a thin red outline and a tiled red wall along the top. The title is a centred plaque in azurite with a gold frame, fret corners and white lettering. A 120px pale grey skyline runs along the bottom edge, with the ridge of the Great Wall behind it and roofs in soft vermilion and blue. Choose plain paper as the wall to leave it out."
+  },
+  "swatches": [
+    { "hex": "#f3f1ea", "zh": "漢白玉", "en": "White marble" },
+    { "hex": "#e0a92e", "zh": "琉璃黃", "en": "Glazed yellow" },
+    { "hex": "#a8322a", "zh": "宮牆紅", "en": "Palace red" },
+    { "hex": "#1f4e79", "zh": "石青", "en": "Azurite" },
+    { "hex": "#fffdf7", "zh": "紙白", "en": "Paper white" },
+    { "hex": "#2b2320", "zh": "墨", "en": "Ink" }
+  ],
+  "recipe": {
+    "wallTexture": "skyline-beijing",
+    "wallColor": "#f3f1ea",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "palace-wall",
+    "glassColor": "#e4ddcd",
+    "glassOpacity": 0.6,
+    "glassBorderColor": "#a8322a",
+    "glassHardware": "none",
+    "nodeStyle": "palace-gate",
+    "nodeSurface": "#fffdf7",
+    "nodeSecondary": "#f1eadb",
+    "nodeHeroFill": "#f8e0d8",
+    "nodeRadius": 0,
+    "trimColor": "#e0a92e",
+    "inkColor": "#2b2320",
+    "mutedColor": "#59504a",
+    "accentColor": "#a8322a",
+    "linkColor": "#1f4e79",
+    "strokeWeight": 2,
+    "titleFont": "serif",
+    "eyebrowTag": "BEIJING · PALACE",
+    "headerBar": "plaque",
+    "frame": "none",
+    "lineStyle": "lacquer"
+  }
+}

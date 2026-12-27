@@ -1,0 +1,57 @@
+{
+  "name": { "zh": "新加坡・花磚店屋", "en": "Singapore · Tiled Shophouses" },
+  "category": "city",
+  "mode": "light",
+  "featured": false,
+  "added": "2026-12-27",
+  "tags": ["城市", "自然", "彩色"],
+  "inspiration": { "zh": "如切路店屋牆上的娘惹花磚、花園城市的樹籬與藤蔓、國花胡姬花的紫紅色", "en": "Peranakan tiles on the shophouses of Joo Chiat, the hedges and creepers of the garden city, and the magenta of its national orchid" },
+  "summary": {
+    "zh": "方塊底部是一排店屋牆上的娘惹花磚，重點方塊是胡姬花的紫紅色。連線是長著葉子的藤蔓，分組是一塊底邊有樹籬的花園，標題兩端各有一列花磚。底部是金沙酒店、擎天樹和魚尾獅的天際線。",
+    "en": "Boxes have a row of Peranakan tiles from the shophouses along the bottom, and the key box is orchid magenta. Lines are vines with leaves, groups are gardens with a hedge along the lower edge, and the title has a column of tiles at each end. A skyline with Marina Bay Sands, the supertrees and the Merlion runs along the bottom."
+  },
+  "bestFor": { "zh": "餐飲旅遊、環境與永續主題、活動流程與教學講義", "en": "Food and travel, environment and sustainability, event plans and handouts" },
+  "spec": {
+    "zh": "薄荷白 #f3f8f1，白色方塊配深綠框 #17352b，底部一排 9px 花磚，紫紅 #b8286f 與青綠 #2a9d8f 菱形交錯；主角方塊實心紫紅。連線是 2px 綠色細線 #2f7d55，左右交錯長出約 7px 的小葉子，選用連線改虛線。分組無框、圓角 10px，底邊兩層圓弧樹籬。標題是整寬白牌，左右各一列直式花磚，字置中。底邊一排 120px 高的淡綠灰天際線，擎天樹是綠色、店屋帶紫紅；不要的話把底牆材質換成素面紙。",
+    "en": "Mint white #f3f8f1; white boxes with dark green outlines #17352b and a 9px row of tiles along the bottom, magenta #b8286f and teal #2a9d8f diamonds in turn; the key box is solid magenta. Lines are 2px green #2f7d55 with 7px leaves on alternating sides, dashed for optional links. Groups have no outline, 10px corners and two layers of rounded hedge along the bottom. The title sits in the middle of a full-width white board with a column of tiles at each end. A 120px pale green-grey skyline runs along the bottom edge, with green supertrees and touches of magenta on the shophouses. Choose plain paper as the wall to leave it out."
+  },
+  "swatches": [
+    { "hex": "#f3f8f1", "zh": "薄荷白", "en": "Mint white" },
+    { "hex": "#ffffff", "zh": "磚面白", "en": "Tile white" },
+    { "hex": "#b8286f", "zh": "胡姬花紫紅", "en": "Orchid magenta" },
+    { "hex": "#2a9d8f", "zh": "花磚青", "en": "Tile teal" },
+    { "hex": "#2f7d55", "zh": "藤蔓綠", "en": "Vine green" },
+    { "hex": "#17352b", "zh": "深葉綠", "en": "Deep leaf" }
+  ],
+  "recipe": {
+    "wallTexture": "skyline-singapore",
+    "wallColor": "#f3f8f1",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "garden",
+    "glassColor": "#cfe8d3",
+    "glassOpacity": 0.6,
+    "glassBorderColor": "#2f7d55",
+    "glassHardware": "none",
+    "nodeStyle": "peranakan",
+    "nodeSurface": "#ffffff",
+    "nodeSecondary": "#eaf5ee",
+    "nodeHeroFill": "#fbe6f0",
+    "nodeRadius": 4,
+    "trimColor": "#2a9d8f",
+    "inkColor": "#17352b",
+    "mutedColor": "#3d574c",
+    "accentColor": "#b8286f",
+    "linkColor": "#2f7d55",
+    "strokeWeight": 2,
+    "titleFont": "sans",
+    "eyebrowTag": "SINGAPORE · SHOPHOUSE",
+    "headerBar": "tiled",
+    "frame": "none",
+    "lineStyle": "vine"
+  }
+}

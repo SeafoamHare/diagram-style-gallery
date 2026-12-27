@@ -1,0 +1,57 @@
+{
+  "name": { "zh": "上海・石庫門與外灘", "en": "Shanghai · Stone Gates & the Bund" },
+  "category": "city",
+  "mode": "light",
+  "featured": false,
+  "added": "2026-12-27",
+  "tags": ["城市", "典雅", "復古", "襯線"],
+  "inspiration": { "zh": "外灘的裝飾藝術建築、弄堂石庫門的石框與半圓拱花、1930 年代戲院的門牌", "en": "The art deco buildings of the Bund, the stone door frames and half-round pediments of the lane houses, and the cinema fronts of the 1930s" },
+  "summary": {
+    "zh": "方塊四角各切一階，內側一圈金線，是外灘老樓的裝飾藝術線條；重點方塊是胭脂紅。連線是直角的墨綠細線，轉角鑲一顆菱形；分組是石庫門，門楣正中有一片拱花；標題是戲院門牌。底部是外灘和東方明珠的天際線。",
+    "en": "Boxes have stepped corners and a fine gold line inside, after the art deco fronts of the Bund, and the key box is rouge. Lines are fine dark green with a diamond set in each corner, groups are stone gates with a pediment over the lintel, and the title is a cinema marquee. A skyline from the Bund to the Oriental Pearl runs along the bottom."
+  },
+  "bestFor": { "zh": "品牌與文化活動、展覽與典禮流程、正式簡報", "en": "Brand and cultural events, exhibitions and ceremonies, formal presentations" },
+  "spec": {
+    "zh": "米粉底 #f8efe6，象牙白方塊配墨框 #2d1c1f，四角切 4px 的階梯，內側一圈 0.9px 金線 #b98a3c；主角方塊實心胭脂紅 #9c2740，底部一個小尖拱。連線是 1.6px 的墨綠細線 #1f6059，轉角保持直角、鑲一顆空心菱形，箭頭後面多一道尖角。分組是細雙線石框 #6b4f45，上緣正中一個 9px 高、帶放射線的半圓拱花。標題是置中的階梯切角牌，兩側各三條流線。底邊一排 120px 高的米灰天際線，只有東方明珠的球和一座尖頂有顏色；不要的話把底牆材質換成素面紙。",
+    "en": "Powder cream #f8efe6; ivory boxes with ink outlines #2d1c1f, 4px stepped corners and a 0.9px gold line #b98a3c inside. The key box is solid rouge #9c2740 with a small peak at the bottom. Lines are 1.6px dark green #1f6059 with square corners, an open diamond in each and a second chevron behind the arrowhead. Groups are fine double stone frames #6b4f45 with a 9px half-round pediment and rays in the middle of the top edge. The title sits on a centred, stepped marquee with three speed lines on each side. A 120px cream-grey skyline runs along the bottom edge, with colour only on the spheres of the Oriental Pearl and one spire. Choose plain paper as the wall to leave it out."
+  },
+  "swatches": [
+    { "hex": "#f8efe6", "zh": "米粉", "en": "Powder cream" },
+    { "hex": "#fffaf3", "zh": "象牙白", "en": "Ivory" },
+    { "hex": "#9c2740", "zh": "胭脂紅", "en": "Rouge" },
+    { "hex": "#1f6059", "zh": "玉綠", "en": "Jade green" },
+    { "hex": "#b98a3c", "zh": "銅金", "en": "Brass gold" },
+    { "hex": "#6b4f45", "zh": "石框褐", "en": "Stone brown" }
+  ],
+  "recipe": {
+    "wallTexture": "skyline-shanghai",
+    "wallColor": "#f8efe6",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "stone-gate",
+    "glassColor": "#ead9c8",
+    "glassOpacity": 0.62,
+    "glassBorderColor": "#6b4f45",
+    "glassHardware": "none",
+    "nodeStyle": "stepped",
+    "nodeSurface": "#fffaf3",
+    "nodeSecondary": "#f3e6d8",
+    "nodeHeroFill": "#f7dcd9",
+    "nodeRadius": 0,
+    "trimColor": "#b98a3c",
+    "inkColor": "#2d1c1f",
+    "mutedColor": "#634a45",
+    "accentColor": "#9c2740",
+    "linkColor": "#1f6059",
+    "strokeWeight": 1.8,
+    "titleFont": "serif",
+    "eyebrowTag": "SHANGHAI · THE BUND",
+    "headerBar": "marquee",
+    "frame": "none",
+    "lineStyle": "inlay"
+  }
+}

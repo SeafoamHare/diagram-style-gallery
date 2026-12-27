@@ -11,6 +11,7 @@ import { LINE } from "../../core/text.js";
 import { recipeOf, templates } from "../content.js";
 import { tangles } from "../contract/extra.js";
 
+const LINES = optionsOf("lineStyle");
 const BLUEPRINT = recipeOf("blueprint");
 const LONDON = recipeOf("london");
 const SHAPES = "flowchart LR\n p([pill]) --> b[box]\n b --> d{ok?}\n d --> s[(store)]\n d --> h{{hex}}\n h --> r(round)";
@@ -52,7 +53,7 @@ test("no decoration touches a connector, a label, a name, another box or another
   texts.forEach((text, i) => {
     const first = planned(text);
     const decorations = Object.fromEntries(first.nodes.map((n, k) => [n.id, DECORATIONS[(i + k) % DECORATIONS.length]]));
-    const recipe = { ...LONDON, lineStyle: ["none", "metro", "rail", "iron"][i % 4], strokeWeight: [1, 4][i % 2] };
+    const recipe = { ...LONDON, lineStyle: LINES[i % LINES.length], strokeWeight: [1, 4][i % 2] };
     const plan = planned(text, { decorations });
     const links = [...(plan.edges || []), ...(plan.messages || [])];
     const drawn = decorationsOn(recipe, plan);

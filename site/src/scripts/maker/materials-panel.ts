@@ -31,6 +31,13 @@ const GLASSES: [id: string, label: string, preview: string][] = [
   ["market", "市場大棚", "background:radial-gradient(ellipse 9px 8px at 50% 100%,#bfd8e2 88%,#6b7683 90% 99%,transparent) 0 0/18px 8px repeat-x,linear-gradient(#dfe4ea,#dfe4ea) 0 8px/100% 100% no-repeat;border-radius:0 0 5px 5px"],
   ["platform", "月台警戒線", "background:linear-gradient(0deg,transparent 0 3px,#ffd21f 3px 6px,#f6f8f7 6px);border:1px solid #7d8583"],
   ["fence", "鐵柵圍欄", "background:repeating-linear-gradient(90deg,#22302c 0 1px,transparent 1px 6px) 0 0/100% 7px no-repeat,#f0e7d4;border:1px solid #22302c;border-top:0"],
+  ["mosaic", "地鐵馬賽克", "background:repeating-linear-gradient(90deg,#e9e6dc 0 4px,#24282d 4px 5px,#5fa8e6 5px 9px,#24282d 9px 10px) 0 0/100% 5px no-repeat,#3a4047;border:1px solid #7b848d"],
+  ["garden", "花園樹籬", "background:radial-gradient(ellipse 8px 7px at 50% 100%,#6fae8a 96%,transparent) 0 100%/14px 8px repeat-x,#d8ecdb;border-radius:5px"],
+  ["stone-gate", "石庫門", "background:radial-gradient(ellipse 14px 7px at 50% 100%,#d9c3af 82%,#6b4f45 84% 98%,transparent 100%) 50% 0/32px 7px no-repeat,linear-gradient(transparent 0 7px,#6b4f45 7px 9px,transparent 9px),linear-gradient(90deg,#6b4f45 0 1px,#ead9c8 1px 3px,#6b4f45 3px 4px,#ead9c8 4px calc(100% - 4px),#6b4f45 calc(100% - 4px) calc(100% - 3px),#ead9c8 calc(100% - 3px) calc(100% - 1px),#6b4f45 0) 0 9px/100% 100% no-repeat"],
+  ["scaffold", "竹棚", "background:repeating-linear-gradient(90deg,#b99a5b 0 15px,#5f4e2c 15px 16px) 0 4px/100% 3px no-repeat,repeating-linear-gradient(90deg,#b99a5b 0 15px,#5f4e2c 15px 16px) 0 calc(100% - 4px)/100% 3px no-repeat,linear-gradient(90deg,transparent 6px,#b99a5b 6px 9px,transparent 9px calc(100% - 9px),#b99a5b calc(100% - 9px) calc(100% - 6px),transparent calc(100% - 6px)),#1d2f33"],
+  ["palace-wall", "宮牆", "background:radial-gradient(circle at 50% 0,#e0a92e 3.4px,transparent 3.6px) 0 3px/7px 5px repeat-x,linear-gradient(#e0a92e 0 3px,#a8322a 3px 11px,#e4ddcd 11px);border:1px solid #a8322a;border-top:0"],
+  ["rug", "流蘇織毯", "background:repeating-linear-gradient(0deg,#9a3f2b 0 1px,transparent 1px 4px) 0 0/4px 100% no-repeat,repeating-linear-gradient(0deg,#9a3f2b 0 1px,transparent 1px 4px) 100% 0/4px 100% no-repeat,conic-gradient(from 135deg at 50% 0,#9a3f2b 90deg,transparent 0) 4px 100%/10px 5px repeat-x,linear-gradient(90deg,transparent 4px,#ecd3b0 4px calc(100% - 4px),transparent calc(100% - 4px))"],
+  ["bridge", "鋼拱橋", "background:radial-gradient(ellipse 50% 13px at 50% 14px,transparent 82%,#4a6273 84% 98%,transparent 100%) 0 0/100% 14px no-repeat,linear-gradient(transparent 0 13px,#4a6273 13px 15px,#c6e2ef 15px)"],
 ];
 const LIGHTS: Choice[] = [["none", "無光束"], ["skylight", "斜射晨光"], ["dual-beam", "雙束天光"], ["gallery-cone", "藝廊頂光"]];
 const SHADOWS: Choice[] = [["none", "無陰影"], ["soft", "離牆軟陰影"], ["hard", "硬邊日照影"], ["riso", "Riso 錯版"]];
@@ -39,6 +46,8 @@ const NODES: Choice[] = [
   ["gallery", "美術館掛畫"], ["shelf", "實木層板底"], ["wood-core", "檜木紋核心"], ["stripe", "左側模組條"],
   ["flat", "極簡扁平框"], ["solid-hero", "實心焦點塊"], ["color-block", "角色色塊"], ["sketchy", "手繪白板框"],
   ["interchange", "轉乘站框"], ["station-sign", "站名牌"], ["balcony", "鐵欄杆陽台"],
+  ["subway-sign", "地下鐵指示牌"], ["peranakan", "娘惹花磚"], ["stepped", "階梯切角框"], ["neon-sign", "霓虹招牌"],
+  ["palace-gate", "琉璃瓦屋簷"], ["lattice", "幾何窗花"], ["surf", "海浪"],
 ];
 const CORNERS: Choice[] = [[0, "純直角 0px"], [2, "微倒角 2px"], [6, "柔圓角 6px"]];
 const STROKES: Choice[] = [[0.9, "極細 0.9"], [1.1, "標準 1.1"], [1.6, "粗線 1.6"], [2.1, "地鐵 2.1"]];

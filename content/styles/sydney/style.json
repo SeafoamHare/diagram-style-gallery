@@ -1,0 +1,58 @@
+{
+  "name": { "zh": "雪梨・港灣與海浪", "en": "Sydney · Harbour & Surf" },
+  "category": "city",
+  "mode": "light",
+  "featured": false,
+  "added": "2026-12-27",
+  "tags": ["城市", "自然", "活潑"],
+  "inspiration": { "zh": "雪梨歌劇院的白色帆殼、港灣大橋的鋼拱、邦代海灘的浪與綠白渡輪", "en": "The white shells of the Opera House, the steel arch of the Harbour Bridge, the surf at Bondi and the green and cream ferries" },
+  "summary": {
+    "zh": "圓角方塊的底部有兩層海浪，重點方塊是帆船的橘紅色，上緣停一艘小渡輪。連線像船的航跡一樣起伏，分組上緣橫跨一座鋼拱橋，標題右邊是三片白色帆殼。底部是歌劇院和港灣大橋的天際線。",
+    "en": "Rounded boxes have two layers of surf along the bottom. The key box is sail red with a small ferry moored on it. Lines rise and fall like the wake of a boat, a steel arch bridge spans the top of every group, and three white shells stand beside the title. A skyline with the Opera House and the Harbour Bridge runs along the bottom."
+  },
+  "bestFor": { "zh": "旅遊與活動行程、教學講義、輕鬆的團隊流程", "en": "Travel and event plans, handouts, relaxed team processes" },
+  "spec": {
+    "zh": "晴空淺藍 #e8f4fa，白色圓角方塊配深藍框 #12303f，底部兩層約 9px 高的海浪；主角方塊實心橘紅 #c8402a，浪改用淡色。連線是 2.3px 的海藍波浪線 #14719e，上下起伏約 2px，轉角圓滑，選用連線改虛線。分組無框，上緣一座 10px 高的鋼桁拱橋 #4a6273，兩端各一座橋塔。標題右側三片白色帆殼，下方一道波浪線。整張圖只有一艘 44px 寬、綠身米白艙的小渡輪，停在第一個重點方塊上緣，不含標誌、文字或特定船型；旁邊有連線擋住就不畫。底邊一排 120px 高的藍灰天際線，旗子、風帆和燈塔帶橘紅；不要的話把底牆材質換成素面紙。",
+    "en": "Clear sky #e8f4fa; white rounded boxes with deep blue outlines #12303f and two layers of surf about 9px high along the bottom. The key box is solid sail red #c8402a with pale waves. Lines are 2.3px wavy strokes in harbour blue #14719e that rise and fall by about 2px, with smooth corners, dashed for optional links. Groups have no outline and carry a 10px steel truss arch #4a6273 along the top with a pylon at each end. Three white shells stand to the right of the title above a wavy line. There is one 44px ferry with a green hull and cream cabin on the top edge of the first key box, with no logo, lettering or particular model; it is left out where a connector is in the way. A 120px blue-grey skyline runs along the bottom edge, with the flags, a sail and the lighthouse in soft red. Choose plain paper as the wall to leave it out."
+  },
+  "swatches": [
+    { "hex": "#e8f4fa", "zh": "晴空藍", "en": "Clear sky" },
+    { "hex": "#ffffff", "zh": "帆殼白", "en": "Shell white" },
+    { "hex": "#c8402a", "zh": "風帆紅", "en": "Sail red" },
+    { "hex": "#14719e", "zh": "港灣藍", "en": "Harbour blue" },
+    { "hex": "#4a6273", "zh": "鋼橋灰", "en": "Bridge steel" },
+    { "hex": "#12303f", "zh": "深海藍", "en": "Deep sea" }
+  ],
+  "recipe": {
+    "wallTexture": "skyline-sydney",
+    "wallColor": "#e8f4fa",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "bridge",
+    "glassColor": "#c6e2ef",
+    "glassOpacity": 0.62,
+    "glassBorderColor": "#4a6273",
+    "glassHardware": "none",
+    "nodeStyle": "surf",
+    "nodeSurface": "#ffffff",
+    "nodeSecondary": "#eef7fb",
+    "nodeHeroFill": "#fde6df",
+    "nodeRadius": 10,
+    "trimColor": "#f2b134",
+    "inkColor": "#12303f",
+    "mutedColor": "#3f5a68",
+    "accentColor": "#c8402a",
+    "linkColor": "#14719e",
+    "strokeWeight": 2,
+    "titleFont": "sans",
+    "eyebrowTag": "SYDNEY · HARBOUR",
+    "headerBar": "sails",
+    "frame": "none",
+    "lineStyle": "wave",
+    "focusMark": "ferry"
+  }
+}

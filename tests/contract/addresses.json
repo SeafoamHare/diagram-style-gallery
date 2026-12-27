@@ -1,8 +1,8 @@
 {
  "index.html": {
   "lang": "zh-Hant",
-  "title": "免費流程圖產生器｜打字就能畫，46 套風格，免登入",
-  "description": "打幾行步驟或貼上 Mermaid，自動排成流程圖，套用藍圖、蒙德里安、清水模等 46 套風格，下載 PNG 或 SVG。免費、免登入。",
+  "title": "免費流程圖產生器｜打字就能畫，53 套風格，免登入",
+  "description": "打幾行步驟或貼上 Mermaid，自動排成流程圖，套用藍圖、蒙德里安、清水模等 53 套風格，下載 PNG 或 SVG。免費、免登入。",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/",
@@ -10,7 +10,7 @@
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/"
   ],
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/assets/og.png 1200x630",
-  "card": "r7nWMjvx5J"
+  "card": "4QTDRinlU3"
  },
  "templates.html": {
   "lang": "zh-Hant",
@@ -28,7 +28,7 @@
   "leads": "yf0A_WMoLV",
   "words": "xTlYCWhDFY"
  },
- "llms.txt": "g33rcvEBsB",
+ "llms.txt": "wVMMv-I1ZL",
  "sitemap.xml": [
   "https://seafoamhare.github.io/diagram-style-gallery/",
   "https://seafoamhare.github.io/diagram-style-gallery/en/",
@@ -38,6 +38,7 @@
   "https://seafoamhare.github.io/diagram-style-gallery/en/guides/mermaid-to-image.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/apollo.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/bauhaus.html",
+  "https://seafoamhare.github.io/diagram-style-gallery/en/styles/beijing.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/blueprint-dark.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/blueprint.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/braun.html",
@@ -57,11 +58,13 @@
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/deco-gold.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/default-dark.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/default.html",
+  "https://seafoamhare.github.io/diagram-style-gallery/en/styles/dubai.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/explore.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/full-dotted.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/graphite-dark.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/graphite.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/homework-grid.html",
+  "https://seafoamhare.github.io/diagram-style-gallery/en/styles/hong-kong.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/indigo-amber.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/klein-blue.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/london.html",
@@ -72,14 +75,18 @@
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/mono-print-dark.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/mono-print.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/motion.html",
+  "https://seafoamhare.github.io/diagram-style-gallery/en/styles/new-york.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/paris.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/porcelain.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/riso-pink-green.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/risograph.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/seventies.html",
+  "https://seafoamhare.github.io/diagram-style-gallery/en/styles/shanghai.html",
+  "https://seafoamhare.github.io/diagram-style-gallery/en/styles/singapore.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/sketchy.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/swiss-red-poster.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/swiss.html",
+  "https://seafoamhare.github.io/diagram-style-gallery/en/styles/sydney.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/synthwave.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/terminal.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/styles/tokyo.html",
@@ -112,6 +119,7 @@
   "https://seafoamhare.github.io/diagram-style-gallery/guides/mermaid-to-image.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/apollo.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/bauhaus.html",
+  "https://seafoamhare.github.io/diagram-style-gallery/styles/beijing.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/blueprint-dark.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/blueprint.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/braun.html",
@@ -131,11 +139,13 @@
   "https://seafoamhare.github.io/diagram-style-gallery/styles/deco-gold.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/default-dark.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/default.html",
+  "https://seafoamhare.github.io/diagram-style-gallery/styles/dubai.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/explore.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/full-dotted.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/graphite-dark.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/graphite.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/homework-grid.html",
+  "https://seafoamhare.github.io/diagram-style-gallery/styles/hong-kong.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/indigo-amber.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/klein-blue.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/london.html",
@@ -146,14 +156,18 @@
   "https://seafoamhare.github.io/diagram-style-gallery/styles/mono-print-dark.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/mono-print.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/motion.html",
+  "https://seafoamhare.github.io/diagram-style-gallery/styles/new-york.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/paris.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/porcelain.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/riso-pink-green.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/risograph.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/seventies.html",
+  "https://seafoamhare.github.io/diagram-style-gallery/styles/shanghai.html",
+  "https://seafoamhare.github.io/diagram-style-gallery/styles/singapore.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/sketchy.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/swiss-red-poster.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/swiss.html",
+  "https://seafoamhare.github.io/diagram-style-gallery/styles/sydney.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/synthwave.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/terminal.html",
   "https://seafoamhare.github.io/diagram-style-gallery/styles/tokyo.html",
@@ -193,7 +207,7 @@
  "en/guides/draw-with-ai.html": {
   "lang": "en",
   "title": "Get good-looking flowcharts from ChatGPT or Claude with one sentence",
-  "description": "Tell your AI about the process and it answers with a link. The link opens the finished picture in one of 46 styles, ready to change or download as PNG. Free, no sign-up.",
+  "description": "Tell your AI about the process and it answers with a link. The link opens the finished picture in one of 53 styles, ready to change or download as PNG. Free, no sign-up.",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/guides/draw-with-ai.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/guides/draw-with-ai.html",
@@ -201,10 +215,10 @@
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/guides/draw-with-ai.html"
   ],
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/assets/og-en.png 1200x630",
-  "card": "bQC84Jzc67",
+  "card": "DTGEUqPC-R",
   "anchors": "47DEQpj8HB",
   "leads": "sH4B1mBsNH",
-  "words": "BaCkf6P-DU"
+  "words": "US5S_9Ctue"
  },
  "en/guides/mermaid-in-readme.html": {
   "lang": "en",
@@ -224,8 +238,8 @@
  },
  "en/guides/mermaid-themes.html": {
   "lang": "en",
-  "title": "Mermaid themes: the same flowchart in 46 styles, side by side",
-  "description": "One flowchart drawn in 46 styles, so you can compare them fairly. Use a style for your own diagram, or copy its colours as a Mermaid theme for GitHub, Notion or Obsidian.",
+  "title": "Mermaid themes: the same flowchart in 53 styles, side by side",
+  "description": "One flowchart drawn in 53 styles, so you can compare them fairly. Use a style for your own diagram, or copy its colours as a Mermaid theme for GitHub, Notion or Obsidian.",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/guides/mermaid-themes.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/guides/mermaid-themes.html",
@@ -233,10 +247,10 @@
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/guides/mermaid-themes.html"
   ],
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/assets/og-en.png 1200x630",
-  "card": "RzEOxWIuwE",
-  "anchors": "YYWcp-CFkB",
-  "leads": "Orlexu4x2F",
-  "words": "ezJwHgD5lb"
+  "card": "OAZCqvpIYj",
+  "anchors": "0a5N56L3EA",
+  "leads": "R-ypsTlVOh",
+  "words": "ktbYFvDKOX"
  },
  "en/guides/mermaid-to-image.html": {
   "lang": "en",
@@ -256,7 +270,7 @@
  },
  "en/index.html": {
   "lang": "en",
-  "title": "Free flowchart maker with 46 Mermaid styles, no sign-up",
+  "title": "Free flowchart maker with 53 Mermaid styles, no sign-up",
   "description": "Turn plain steps or Mermaid flowcharts into styled diagrams: blueprint, Bauhaus, risograph and 30 more. Download PNG or SVG. Free, no account.",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/",
   "languages": [
@@ -265,7 +279,7 @@
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/"
   ],
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/assets/og-en.png 1200x630",
-  "card": "IjJepbGBBU"
+  "card": "Utbjr7Ujuc"
  },
  "en/styles/apollo.html": {
   "lang": "en",
@@ -434,8 +448,8 @@
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/concrete-fluted-everyday.jpg 960x737",
   "card": "VX2PHgVMYy",
   "anchors": "47DEQpj8HB",
-  "leads": "hwqBmwFHKh",
-  "words": "kM_0q7oRxu"
+  "leads": "4sUE6nDxfy",
+  "words": "CzzIxk41ux"
  },
  "en/styles/concrete-frosted.html": {
   "lang": "en",
@@ -1387,7 +1401,7 @@
  "guides/draw-with-ai.html": {
   "lang": "zh-Hant",
   "title": "讓 ChatGPT、Claude 畫出好看的流程圖：貼一句話就行",
-  "description": "跟 AI 說你的流程，它會給你一個連結，打開就是畫好的圖，有 46 種風格可以換，也能下載 PNG。免費、免登入。",
+  "description": "跟 AI 說你的流程，它會給你一個連結，打開就是畫好的圖，有 53 種風格可以換，也能下載 PNG。免費、免登入。",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/guides/draw-with-ai.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/guides/draw-with-ai.html",
@@ -1395,10 +1409,10 @@
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/guides/draw-with-ai.html"
   ],
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/assets/og.png 1200x630",
-  "card": "2BlqbdwwT9",
+  "card": "cGKpNpL7KC",
   "anchors": "47DEQpj8HB",
   "leads": "1gLAPwaiQI",
-  "words": "laDiwyjUng"
+  "words": "NeYSaY7fnW"
  },
  "guides/mermaid-in-readme.html": {
   "lang": "zh-Hant",
@@ -1418,8 +1432,8 @@
  },
  "guides/mermaid-themes.html": {
   "lang": "zh-Hant",
-  "title": "Mermaid 主題與美化：同一張流程圖，46 種樣子並排看",
-  "description": "同一張流程圖用 46 種風格畫出來，方便並排挑選。喜歡哪一套，可以直接套用下載，也可以把顏色複製成 Mermaid 主題，貼進 GitHub、Notion 或 Obsidian。",
+  "title": "Mermaid 主題與美化：同一張流程圖，53 種樣子並排看",
+  "description": "同一張流程圖用 53 種風格畫出來，方便並排挑選。喜歡哪一套，可以直接套用下載，也可以把顏色複製成 Mermaid 主題，貼進 GitHub、Notion 或 Obsidian。",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/guides/mermaid-themes.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/guides/mermaid-themes.html",
@@ -1427,10 +1441,10 @@
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/guides/mermaid-themes.html"
   ],
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/assets/og.png 1200x630",
-  "card": "i7PrPy4-q2",
-  "anchors": "YYWcp-CFkB",
-  "leads": "UaEa3hylbs",
-  "words": "QsKDQ9CpLF"
+  "card": "wJJbDaFyyi",
+  "anchors": "0a5N56L3EA",
+  "leads": "XKxrKIubVq",
+  "words": "xCbRPJEjRk"
  },
  "guides/mermaid-to-image.html": {
   "lang": "zh-Hant",
@@ -1882,8 +1896,8 @@
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/concrete-fluted-everyday.jpg 960x737",
   "card": "ZycmWN1PpK",
   "anchors": "47DEQpj8HB",
-  "leads": "pSP28UGIC2",
-  "words": "Rit9LJZoCP"
+  "leads": "SJeyYq3ghs",
+  "words": "x_niWiqnN1"
  },
  "styles/concrete-frosted.html": {
   "lang": "zh-Hant",
@@ -3340,7 +3354,7 @@
  "thumbs/ukiyoe-everyday.webp": "exists",
  "thumbs/ukiyoe-flowchart.webp": "exists",
  "thumbs/ukiyoe-sequence.webp": "exists",
- "skills/styled-diagrams/SKILL.md": "_h_mOZbUBj",
+ "skills/styled-diagrams/SKILL.md": "j8vcfUFqR1",
  "en/styles/london.html": {
   "lang": "en",
   "title": "London · Lines & Street Signs flowchart style for text or Mermaid",
@@ -3372,8 +3386,8 @@
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/paris-everyday.jpg 960x737",
   "card": "qKd1aUcBwO",
   "anchors": "47DEQpj8HB",
-  "leads": "yMng9ra2v4",
-  "words": "L-N7v-pp_O"
+  "leads": "jrdjAXst03",
+  "words": "WmlsYaGFg7"
  },
  "en/styles/tokyo.html": {
   "lang": "en",
@@ -3392,6 +3406,125 @@
   "leads": "iQQ7pU-ioJ",
   "words": "VEGMdG5j_f"
  },
+ "en/styles/beijing.html": {
+  "lang": "en",
+  "title": "Beijing · Palace Walls & Glazed Tiles flowchart style for text or Mermaid",
+  "description": "Draw flowcharts in the Beijing · Palace Walls & Glazed Tiles style from plain text or Mermaid. Download as PNG or SVG. Every box has eaves of yellow glazed tiles with slightly raised ends, and the key box is a vermilion door with gold studs. Lines are gilded lacquer, groups sit under a palace wall topped with tiles, and the title is a blue plaque in a gold frame. A skyline with the Temple of Heaven, the Hall of Supreme Harmony and the Great Wall runs along the bottom.",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/styles/beijing.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/beijing.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/beijing.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/beijing.html"
+  ],
+  "spec": "/diagram-style-gallery/profiles/beijing.en.md",
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/beijing-everyday.jpg 960x737",
+  "card": "VZoGYBf8ty",
+  "anchors": "47DEQpj8HB",
+  "leads": "yb2hawhiBO",
+  "words": "VcCYgblvGU"
+ },
+ "en/styles/dubai.html": {
+  "lang": "en",
+  "title": "Dubai · The Old Souk flowchart style for text or Mermaid",
+  "description": "Draw flowcharts in the Dubai · The Old Souk style from plain text or Mermaid. Download as PNG or SVG. Boxes have a strip of geometric latticework on each side, and the key box is the teal of the Gulf. Lines are strings of pearls, groups are fringed rugs with woven triangles along the bottom, and a row of eight-pointed stars runs above the title. A skyline with Burj Khalifa, Burj Al Arab and a camel runs along the bottom.",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/styles/dubai.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/dubai.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/dubai.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/dubai.html"
+  ],
+  "spec": "/diagram-style-gallery/profiles/dubai.en.md",
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/dubai-everyday.jpg 960x737",
+  "card": "wMX5MbjcWP",
+  "anchors": "47DEQpj8HB",
+  "leads": "kmeCn8ZgHr",
+  "words": "PnTEkw3b-Y"
+ },
+ "en/styles/hong-kong.html": {
+  "lang": "en",
+  "title": "Hong Kong · Neon & Bamboo flowchart style for text or Mermaid",
+  "description": "Draw flowcharts in the Hong Kong · Neon & Bamboo style from plain text or Mermaid. Download as PNG or SVG. Boxes are neon signs at night, outlined with a glowing turquoise tube. The key box has two pink tubes and a small double-deck tram parked on it. Lines are neon tubes too, groups are bamboo scaffolds lashed at the corners, and the title hangs from two rods. Victoria Harbour at night runs along the bottom.",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/styles/hong-kong.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/hong-kong.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/hong-kong.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/hong-kong.html"
+  ],
+  "spec": "/diagram-style-gallery/profiles/hong-kong.en.md",
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/hong-kong-everyday.jpg 960x737",
+  "card": "_COFhe8g8a",
+  "anchors": "47DEQpj8HB",
+  "leads": "A9Abhwwc8u",
+  "words": "8-M8wmZBAz"
+ },
+ "en/styles/new-york.html": {
+  "lang": "en",
+  "title": "New York · Subway & Street flowchart style for text or Mermaid",
+  "description": "Draw flowcharts in the New York · Subway & Street style from plain text or Mermaid. Download as PNG or SVG. Boxes are black subway signs with a white line near the top. The key box turns taxi yellow with checkers along the bottom and a small cab parked on it. Lines are the double markings of an avenue, and groups carry two rows of mosaic tiles. A New York skyline runs along the bottom of the dark page.",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/styles/new-york.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/new-york.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/new-york.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/new-york.html"
+  ],
+  "spec": "/diagram-style-gallery/profiles/new-york.en.md",
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/new-york-everyday.jpg 960x737",
+  "card": "ZBEMqnru1j",
+  "anchors": "47DEQpj8HB",
+  "leads": "9GuzKIu3lo",
+  "words": "9Cozrk-UCd"
+ },
+ "en/styles/shanghai.html": {
+  "lang": "en",
+  "title": "Shanghai · Stone Gates & the Bund flowchart style for text or Mermaid",
+  "description": "Draw flowcharts in the Shanghai · Stone Gates & the Bund style from plain text or Mermaid. Download as PNG or SVG. Boxes have stepped corners and a fine gold line inside, after the art deco fronts of the Bund, and the key box is rouge. Lines are fine dark green with a diamond set in each corner, groups are stone gates with a pediment over the lintel, and the title is a cinema marquee. A skyline from the Bund to the Oriental Pearl runs along the bottom.",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/styles/shanghai.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/shanghai.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/shanghai.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/shanghai.html"
+  ],
+  "spec": "/diagram-style-gallery/profiles/shanghai.en.md",
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/shanghai-everyday.jpg 960x737",
+  "card": "SYMOHPfuow",
+  "anchors": "47DEQpj8HB",
+  "leads": "qSSmep7Ohc",
+  "words": "Qs6SKGoHRb"
+ },
+ "en/styles/singapore.html": {
+  "lang": "en",
+  "title": "Singapore · Tiled Shophouses flowchart style for text or Mermaid",
+  "description": "Draw flowcharts in the Singapore · Tiled Shophouses style from plain text or Mermaid. Download as PNG or SVG. Boxes have a row of Peranakan tiles from the shophouses along the bottom, and the key box is orchid magenta. Lines are vines with leaves, groups are gardens with a hedge along the lower edge, and the title has a column of tiles at each end. A skyline with Marina Bay Sands, the supertrees and the Merlion runs along the bottom.",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/styles/singapore.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/singapore.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/singapore.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/singapore.html"
+  ],
+  "spec": "/diagram-style-gallery/profiles/singapore.en.md",
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/singapore-everyday.jpg 960x737",
+  "card": "YfxAnk6MmB",
+  "anchors": "47DEQpj8HB",
+  "leads": "dT4LCMphBe",
+  "words": "rlTqRKrh5T"
+ },
+ "en/styles/sydney.html": {
+  "lang": "en",
+  "title": "Sydney · Harbour & Surf flowchart style for text or Mermaid",
+  "description": "Draw flowcharts in the Sydney · Harbour & Surf style from plain text or Mermaid. Download as PNG or SVG. Rounded boxes have two layers of surf along the bottom. The key box is sail red with a small ferry moored on it. Lines rise and fall like the wake of a boat, a steel arch bridge spans the top of every group, and three white shells stand beside the title. A skyline with the Opera House and the Harbour Bridge runs along the bottom.",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/styles/sydney.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/sydney.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/sydney.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/sydney.html"
+  ],
+  "spec": "/diagram-style-gallery/profiles/sydney.en.md",
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/sydney-everyday.jpg 960x737",
+  "card": "ZR9Ar8JyiB",
+  "anchors": "47DEQpj8HB",
+  "leads": "KWxk4OIiLr",
+  "words": "vWLQT0XaK2"
+ },
  "profiles/london.en.md": "M4xG3_Yi-f",
  "profiles/london.json": "exists",
  "profiles/london.md": "d9qrE4Qugv",
@@ -3400,7 +3533,28 @@
  "profiles/paris.md": "iuEwfoXWae",
  "profiles/tokyo.en.md": "D6oVPyehzM",
  "profiles/tokyo.json": "exists",
+ "profiles/beijing.json": "exists",
+ "profiles/dubai.json": "exists",
+ "profiles/hong-kong.json": "exists",
+ "profiles/new-york.json": "exists",
+ "profiles/shanghai.json": "exists",
+ "profiles/singapore.json": "exists",
+ "profiles/sydney.json": "exists",
  "profiles/tokyo.md": "nQURnWZloz",
+ "profiles/beijing.en.md": "_8qZsUpAkf",
+ "profiles/beijing.md": "67eBth_oE_",
+ "profiles/dubai.en.md": "KSz5neSDny",
+ "profiles/dubai.md": "byyETy0myA",
+ "profiles/hong-kong.en.md": "C4lczfY6mG",
+ "profiles/hong-kong.md": "sZxj_yINgg",
+ "profiles/new-york.en.md": "N_FYKcUuNf",
+ "profiles/new-york.md": "5x1HD_2beT",
+ "profiles/shanghai.en.md": "QcYZrJEUOq",
+ "profiles/shanghai.md": "liEsmI4g7p",
+ "profiles/singapore.en.md": "FTuG1uhbFj",
+ "profiles/singapore.md": "ulMab7WJs2",
+ "profiles/sydney.en.md": "BD0bAn8KDH",
+ "profiles/sydney.md": "wRJla2UxA9",
  "specimens/london/architecture.html": "8BLth-PihN",
  "specimens/london/flowchart.html": "W3qTo1sLF4",
  "specimens/london/sequence.html": "jcwTBfnO88",
@@ -3410,6 +3564,27 @@
  "specimens/tokyo/architecture.html": "3CuIQh6ZVt",
  "specimens/tokyo/flowchart.html": "S0UHR7lk6J",
  "specimens/tokyo/sequence.html": "495stemwn3",
+ "specimens/beijing/architecture.html": "z4Ay8xtFRv",
+ "specimens/beijing/flowchart.html": "pkC4Kr43VF",
+ "specimens/beijing/sequence.html": "o5yWiTDHqe",
+ "specimens/dubai/architecture.html": "4TBo16F9TU",
+ "specimens/dubai/flowchart.html": "7M2dXwKDxq",
+ "specimens/dubai/sequence.html": "viXC_gqvj5",
+ "specimens/hong-kong/architecture.html": "8onmmir8tY",
+ "specimens/hong-kong/flowchart.html": "WxkJODFdKf",
+ "specimens/hong-kong/sequence.html": "VWCiaI03xY",
+ "specimens/new-york/architecture.html": "DEw1OO40uW",
+ "specimens/new-york/flowchart.html": "cuxcpTXAUP",
+ "specimens/new-york/sequence.html": "NFnRsJw0Sj",
+ "specimens/shanghai/architecture.html": "5GAPwnAyja",
+ "specimens/shanghai/flowchart.html": "g57zhYGYc-",
+ "specimens/shanghai/sequence.html": "dlyeuaDKJL",
+ "specimens/singapore/architecture.html": "GuIOIRc7o5",
+ "specimens/singapore/flowchart.html": "PoAnE8UFp6",
+ "specimens/singapore/sequence.html": "2UUIm3yySm",
+ "specimens/sydney/architecture.html": "PR7IiFNToK",
+ "specimens/sydney/flowchart.html": "uZL1tvnwf8",
+ "specimens/sydney/sequence.html": "EKpMUCKzt4",
  "styles/london.html": {
   "lang": "zh-Hant",
   "title": "倫敦・路網與街牌流程圖風格｜貼上文字就能套用",
@@ -3441,8 +3616,8 @@
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/paris-everyday.jpg 960x737",
   "card": "kfcGb2ogdp",
   "anchors": "47DEQpj8HB",
-  "leads": "_lGG_kHgn_",
-  "words": "uuFs23tlky"
+  "leads": "7Hv4BjMrGb",
+  "words": "WpMAtPU-rB"
  },
  "styles/tokyo.html": {
   "lang": "zh-Hant",
@@ -3461,6 +3636,125 @@
   "leads": "RFsXMMDTiy",
   "words": "lFW95LAhLq"
  },
+ "styles/beijing.html": {
+  "lang": "zh-Hant",
+  "title": "北京・宮牆與琉璃瓦流程圖風格｜貼上文字就能套用",
+  "description": "用「北京・宮牆與琉璃瓦」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。每個方塊都有一道黃琉璃瓦的屋簷，兩端微微翹起；重點方塊是釘著金色門釘的朱紅大門。連線是描金的漆線，分組上緣是一道蓋著瓦的宮牆，標題是藍底金框的匾額。底部是天壇、太和殿和長城的天際線。",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/styles/beijing.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/beijing.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/beijing.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/beijing.html"
+  ],
+  "spec": "/diagram-style-gallery/profiles/beijing.md",
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/beijing-everyday.jpg 960x737",
+  "card": "7W0RYAK5AV",
+  "anchors": "47DEQpj8HB",
+  "leads": "RQjzb2qYsg",
+  "words": "AErhtrCmgx"
+ },
+ "styles/dubai.html": {
+  "lang": "zh-Hant",
+  "title": "杜拜・老市集流程圖風格｜貼上文字就能套用",
+  "description": "用「杜拜・老市集」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。方塊左右各一道幾何窗花，重點方塊是海灣的青綠色。連線是一串珍珠，分組是左右有流蘇、底邊織著三角紋的地毯，標題上方一排八角星。底部是哈里發塔、帆船飯店和駱駝的天際線。",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/styles/dubai.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/dubai.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/dubai.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/dubai.html"
+  ],
+  "spec": "/diagram-style-gallery/profiles/dubai.md",
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/dubai-everyday.jpg 960x737",
+  "card": "lf2V353vY3",
+  "anchors": "47DEQpj8HB",
+  "leads": "vs_DMC_ZIb",
+  "words": "uBuV8TgrAW"
+ },
+ "styles/hong-kong.html": {
+  "lang": "zh-Hant",
+  "title": "香港・霓虹與竹棚流程圖風格｜貼上文字就能套用",
+  "description": "用「香港・霓虹與竹棚」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。方塊是夜裡的霓虹招牌，外框是發亮的青綠燈管；重點方塊換成桃紅雙管，上緣停一台雙層小電車。連線也是燈管，分組是四角用繩綁好的竹棚，標題吊在兩根桿子下面。底部是維多利亞港的夜景。",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/styles/hong-kong.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/hong-kong.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/hong-kong.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/hong-kong.html"
+  ],
+  "spec": "/diagram-style-gallery/profiles/hong-kong.md",
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/hong-kong-everyday.jpg 960x737",
+  "card": "vMAmD4nv2X",
+  "anchors": "47DEQpj8HB",
+  "leads": "idQBiSyWFX",
+  "words": "8mXwS_5k3h"
+ },
+ "styles/new-york.html": {
+  "lang": "zh-Hant",
+  "title": "紐約・地鐵與街頭流程圖風格｜貼上文字就能套用",
+  "description": "用「紐約・地鐵與街頭」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。方塊是地下鐵的黑色指示牌，上緣一道白線；重點方塊換成計程車黃，底部有棋盤格，上緣停一台小計程車。連線是馬路上的雙線標線，分組上緣是兩排馬賽克小方磚。深色底，底部是紐約天際線。",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/styles/new-york.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/new-york.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/new-york.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/new-york.html"
+  ],
+  "spec": "/diagram-style-gallery/profiles/new-york.md",
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/new-york-everyday.jpg 960x737",
+  "card": "OxiQp90yl3",
+  "anchors": "47DEQpj8HB",
+  "leads": "DHKXreBo6n",
+  "words": "-fOtjME0ll"
+ },
+ "styles/shanghai.html": {
+  "lang": "zh-Hant",
+  "title": "上海・石庫門與外灘流程圖風格｜貼上文字就能套用",
+  "description": "用「上海・石庫門與外灘」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。方塊四角各切一階，內側一圈金線，是外灘老樓的裝飾藝術線條；重點方塊是胭脂紅。連線是直角的墨綠細線，轉角鑲一顆菱形；分組是石庫門，門楣正中有一片拱花；標題是戲院門牌。底部是外灘和東方明珠的天際線。",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/styles/shanghai.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/shanghai.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/shanghai.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/shanghai.html"
+  ],
+  "spec": "/diagram-style-gallery/profiles/shanghai.md",
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/shanghai-everyday.jpg 960x737",
+  "card": "s9NygBL1Oj",
+  "anchors": "47DEQpj8HB",
+  "leads": "VoFAA-yhjI",
+  "words": "PUoqN7vTKo"
+ },
+ "styles/singapore.html": {
+  "lang": "zh-Hant",
+  "title": "新加坡・花磚店屋流程圖風格｜貼上文字就能套用",
+  "description": "用「新加坡・花磚店屋」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。方塊底部是一排店屋牆上的娘惹花磚，重點方塊是胡姬花的紫紅色。連線是長著葉子的藤蔓，分組是一塊底邊有樹籬的花園，標題兩端各有一列花磚。底部是金沙酒店、擎天樹和魚尾獅的天際線。",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/styles/singapore.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/singapore.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/singapore.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/singapore.html"
+  ],
+  "spec": "/diagram-style-gallery/profiles/singapore.md",
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/singapore-everyday.jpg 960x737",
+  "card": "ScSxYQhCgo",
+  "anchors": "47DEQpj8HB",
+  "leads": "qC9Gi6_IIo",
+  "words": "fWoaGlo9n_"
+ },
+ "styles/sydney.html": {
+  "lang": "zh-Hant",
+  "title": "雪梨・港灣與海浪流程圖風格｜貼上文字就能套用",
+  "description": "用「雪梨・港灣與海浪」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。圓角方塊的底部有兩層海浪，重點方塊是帆船的橘紅色，上緣停一艘小渡輪。連線像船的航跡一樣起伏，分組上緣橫跨一座鋼拱橋，標題右邊是三片白色帆殼。底部是歌劇院和港灣大橋的天際線。",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/styles/sydney.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/sydney.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/sydney.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/sydney.html"
+  ],
+  "spec": "/diagram-style-gallery/profiles/sydney.md",
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/sydney-everyday.jpg 960x737",
+  "card": "rxqc089lMq",
+  "anchors": "47DEQpj8HB",
+  "leads": "R3hUXKQIvF",
+  "words": "vJhOJsyA-t"
+ },
  "thumbs/en/london-architecture.webp": "exists",
  "thumbs/en/london-everyday.jpg": "exists",
  "thumbs/en/london-everyday.webp": "exists",
@@ -3473,9 +3767,44 @@
  "thumbs/en/paris-sequence.webp": "exists",
  "thumbs/en/tokyo-architecture.webp": "exists",
  "thumbs/en/tokyo-everyday.jpg": "exists",
+ "thumbs/en/beijing-everyday.jpg": "exists",
+ "thumbs/en/dubai-everyday.jpg": "exists",
+ "thumbs/en/hong-kong-everyday.jpg": "exists",
+ "thumbs/en/new-york-everyday.jpg": "exists",
+ "thumbs/en/shanghai-everyday.jpg": "exists",
+ "thumbs/en/singapore-everyday.jpg": "exists",
+ "thumbs/en/sydney-everyday.jpg": "exists",
  "thumbs/en/tokyo-everyday.webp": "exists",
  "thumbs/en/tokyo-flowchart.webp": "exists",
  "thumbs/en/tokyo-sequence.webp": "exists",
+ "thumbs/en/beijing-architecture.webp": "exists",
+ "thumbs/en/beijing-everyday.webp": "exists",
+ "thumbs/en/beijing-flowchart.webp": "exists",
+ "thumbs/en/beijing-sequence.webp": "exists",
+ "thumbs/en/dubai-architecture.webp": "exists",
+ "thumbs/en/dubai-everyday.webp": "exists",
+ "thumbs/en/dubai-flowchart.webp": "exists",
+ "thumbs/en/dubai-sequence.webp": "exists",
+ "thumbs/en/hong-kong-architecture.webp": "exists",
+ "thumbs/en/hong-kong-everyday.webp": "exists",
+ "thumbs/en/hong-kong-flowchart.webp": "exists",
+ "thumbs/en/hong-kong-sequence.webp": "exists",
+ "thumbs/en/new-york-architecture.webp": "exists",
+ "thumbs/en/new-york-everyday.webp": "exists",
+ "thumbs/en/new-york-flowchart.webp": "exists",
+ "thumbs/en/new-york-sequence.webp": "exists",
+ "thumbs/en/shanghai-architecture.webp": "exists",
+ "thumbs/en/shanghai-everyday.webp": "exists",
+ "thumbs/en/shanghai-flowchart.webp": "exists",
+ "thumbs/en/shanghai-sequence.webp": "exists",
+ "thumbs/en/singapore-architecture.webp": "exists",
+ "thumbs/en/singapore-everyday.webp": "exists",
+ "thumbs/en/singapore-flowchart.webp": "exists",
+ "thumbs/en/singapore-sequence.webp": "exists",
+ "thumbs/en/sydney-architecture.webp": "exists",
+ "thumbs/en/sydney-everyday.webp": "exists",
+ "thumbs/en/sydney-flowchart.webp": "exists",
+ "thumbs/en/sydney-sequence.webp": "exists",
  "thumbs/london-architecture.webp": "exists",
  "thumbs/london-everyday.jpg": "exists",
  "thumbs/london-everyday.webp": "exists",
@@ -3488,7 +3817,42 @@
  "thumbs/paris-sequence.webp": "exists",
  "thumbs/tokyo-architecture.webp": "exists",
  "thumbs/tokyo-everyday.jpg": "exists",
+ "thumbs/beijing-everyday.jpg": "exists",
+ "thumbs/dubai-everyday.jpg": "exists",
+ "thumbs/hong-kong-everyday.jpg": "exists",
+ "thumbs/new-york-everyday.jpg": "exists",
+ "thumbs/shanghai-everyday.jpg": "exists",
+ "thumbs/singapore-everyday.jpg": "exists",
+ "thumbs/sydney-everyday.jpg": "exists",
  "thumbs/tokyo-everyday.webp": "exists",
  "thumbs/tokyo-flowchart.webp": "exists",
- "thumbs/tokyo-sequence.webp": "exists"
+ "thumbs/tokyo-sequence.webp": "exists",
+ "thumbs/beijing-architecture.webp": "exists",
+ "thumbs/beijing-everyday.webp": "exists",
+ "thumbs/beijing-flowchart.webp": "exists",
+ "thumbs/beijing-sequence.webp": "exists",
+ "thumbs/dubai-architecture.webp": "exists",
+ "thumbs/dubai-everyday.webp": "exists",
+ "thumbs/dubai-flowchart.webp": "exists",
+ "thumbs/dubai-sequence.webp": "exists",
+ "thumbs/hong-kong-architecture.webp": "exists",
+ "thumbs/hong-kong-everyday.webp": "exists",
+ "thumbs/hong-kong-flowchart.webp": "exists",
+ "thumbs/hong-kong-sequence.webp": "exists",
+ "thumbs/new-york-architecture.webp": "exists",
+ "thumbs/new-york-everyday.webp": "exists",
+ "thumbs/new-york-flowchart.webp": "exists",
+ "thumbs/new-york-sequence.webp": "exists",
+ "thumbs/shanghai-architecture.webp": "exists",
+ "thumbs/shanghai-everyday.webp": "exists",
+ "thumbs/shanghai-flowchart.webp": "exists",
+ "thumbs/shanghai-sequence.webp": "exists",
+ "thumbs/singapore-architecture.webp": "exists",
+ "thumbs/singapore-everyday.webp": "exists",
+ "thumbs/singapore-flowchart.webp": "exists",
+ "thumbs/singapore-sequence.webp": "exists",
+ "thumbs/sydney-architecture.webp": "exists",
+ "thumbs/sydney-everyday.webp": "exists",
+ "thumbs/sydney-flowchart.webp": "exists",
+ "thumbs/sydney-sequence.webp": "exists"
 }

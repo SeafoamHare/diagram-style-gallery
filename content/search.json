@@ -23,7 +23,14 @@
         "deco-gold",
         "london",
         "tokyo",
-        "paris"
+        "paris",
+        "new-york",
+        "hong-kong",
+        "shanghai",
+        "beijing",
+        "dubai",
+        "sydney",
+        "singapore"
       ]
     },
     {
@@ -60,7 +67,8 @@
         "concrete-wood",
         "apollo",
         "porcelain",
-        "homework-grid"
+        "homework-grid",
+        "beijing"
       ]
     },
     {
@@ -78,7 +86,8 @@
         "mono-print-dark",
         "apollo",
         "crt",
-        "london"
+        "london",
+        "new-york"
       ]
     },
     {
@@ -96,7 +105,9 @@
         "mondrian",
         "blueprint",
         "full-dotted",
-        "tokyo"
+        "tokyo",
+        "singapore",
+        "sydney"
       ]
     },
     {
@@ -123,7 +134,14 @@
         "crt",
         "indigo-amber",
         "sketchy",
-        "concrete-shadow"
+        "concrete-shadow",
+        "hong-kong",
+        "new-york",
+        "singapore",
+        "shanghai",
+        "dubai",
+        "sydney",
+        "beijing"
       ]
     },
     {
@@ -144,7 +162,7 @@
     }
   ],
   "words": {
-    "可愛 活潑 年輕 有趣 cute playful fun kawaii": ["macaron", "memphis", "sketchy", "risograph", "matcha", "bauhaus"],
+    "可愛 活潑 年輕 有趣 cute playful fun kawaii": ["macaron", "memphis", "sketchy", "risograph", "matcha", "bauhaus", "sydney"],
     "商務 專業 正式 公司 企業 business professional corporate formal": ["blueprint", "graphite", "braun", "swiss", "default", "mono-print", "concrete-frosted", "klein-blue"],
     "簡單 乾淨 簡潔 minimal simple clean plain": [
       "blueprint",
@@ -158,7 +176,7 @@
       "klein-blue"
     ],
     "日式 日本 和風 日系 無印 japanese japan zen muji": ["ukiyoe", "concrete-wood", "matcha", "concrete-frosted", "concrete-cedar", "tokyo"],
-    "霓虹 科技 科幻 駭客 賽博龐克 neon tech cyberpunk sci-fi hacker futuristic": ["synthwave", "crt", "terminal", "indigo-amber", "blueprint-dark", "concrete-shadow"],
+    "霓虹 科技 科幻 駭客 賽博龐克 neon tech cyberpunk sci-fi hacker futuristic": ["synthwave", "crt", "terminal", "indigo-amber", "blueprint-dark", "concrete-shadow", "hong-kong"],
     "粉彩 柔和 溫柔 溫暖 pastel soft gentle cozy": ["macaron", "matcha", "risograph", "ukiyoe", "default", "concrete-wood", "concrete-bronze"],
     "復古 懷舊 經典 vintage retro classic nostalgic": [
       "seventies",
@@ -170,7 +188,8 @@
       "constructivism",
       "ukiyoe",
       "bauhaus",
-      "mondrian"
+      "mondrian",
+      "shanghai"
     ],
     "手寫 塗鴉 草稿 白板 doodle handdrawn hand-drawn sketch whiteboard draft": ["sketchy", "full-dotted", "homework-grid"],
     "彩色 鮮豔 繽紛 大膽 colorful colourful vivid bright bold": [
@@ -184,7 +203,8 @@
       "mondrian",
       "bauhaus",
       "constructivism",
-      "risograph"
+      "risograph",
+      "singapore"
     ],
     "灰階 單色 grayscale greyscale monochrome black and white": ["mono-print", "mono-print-dark", "concrete"],
     "高級 質感 奢華 建築 elegant luxury premium architecture": [
@@ -196,25 +216,33 @@
       "concrete-bronze",
       "concrete-clear",
       "indigo-amber",
-      "graphite-dark"
+      "graphite-dark",
+      "shanghai"
     ],
-    "粉紅 粉色 pink": ["memphis", "riso-pink-green", "macaron", "synthwave"],
-    "紅色 紅 red": ["swiss-red-poster", "constructivism", "mondrian", "memphis"],
-    "藍色 藍 blue": ["klein-blue", "porcelain", "blueprint", "blueprint-dark", "indigo-amber"],
-    "綠色 綠 green": ["matcha", "homework-grid", "riso-pink-green", "crt"],
-    "黃色 橘色 橙色 yellow orange": ["seventies", "mondrian", "indigo-amber"],
+    "粉紅 粉色 pink": ["memphis", "riso-pink-green", "macaron", "synthwave", "singapore", "hong-kong"],
+    "紅色 紅 red": ["swiss-red-poster", "constructivism", "mondrian", "memphis", "beijing", "shanghai"],
+    "藍色 藍 blue": ["klein-blue", "porcelain", "blueprint", "blueprint-dark", "indigo-amber", "sydney"],
+    "綠色 綠 green": ["matcha", "homework-grid", "riso-pink-green", "crt", "singapore"],
+    "黃色 橘色 橙色 yellow orange": ["seventies", "mondrian", "indigo-amber", "new-york", "beijing"],
     "紫色 紫 purple violet": ["synthwave", "macaron"],
-    "金色 黑金 gold golden": ["deco-gold", "indigo-amber"],
-    "中國風 中式 東方 古風 chinese east asian china": ["porcelain", "ukiyoe"],
-    "城市 都市 旅行 旅遊 city cities urban travel trip": ["london", "tokyo", "paris"],
+    "金色 黑金 gold golden": ["deco-gold", "indigo-amber", "beijing", "shanghai"],
+    "中國風 中式 東方 古風 chinese east asian china": ["porcelain", "ukiyoe", "beijing", "shanghai"],
+    "城市 都市 旅行 旅遊 city cities urban travel trip": ["london", "tokyo", "paris", "new-york", "singapore", "shanghai", "hong-kong", "beijing", "dubai", "sydney"],
     "倫敦 英國 英式 london uk british england": ["london"],
     "東京 tokyo": ["tokyo"],
     "巴黎 法國 法式 paris france french": ["paris", "deco-gold"],
-    "地鐵 捷運 車站 鐵路 火車 metro subway underground tube railway train station": ["london", "tokyo", "swiss"],
+    "紐約 美國 美式 曼哈頓 new york nyc manhattan usa american": ["new-york"],
+    "新加坡 南洋 熱帶 花園 singapore southeast asia tropical garden": ["singapore"],
+    "上海 外灘 shanghai bund": ["shanghai"],
+    "香港 港式 夜景 hong kong cantonese night": ["hong-kong"],
+    "北京 故宮 宮廷 beijing peking palace forbidden city": ["beijing"],
+    "杜拜 迪拜 中東 沙漠 阿拉伯 dubai emirates middle east desert arabian": ["dubai"],
+    "雪梨 悉尼 澳洲 海邊 夏天 sydney australia beach summer sea": ["sydney"],
+    "地鐵 捷運 車站 鐵路 火車 metro subway underground tube railway train station": ["london", "tokyo", "swiss", "new-york", "hong-kong"],
     "台灣 台式 小學 taiwan taiwanese": ["homework-grid", "concrete-fluted"],
     "七〇年代 70年代 70s 1970s seventies": ["seventies"],
     "八〇年代 80年代 80s 1980s eighties": ["memphis", "synthwave", "crt"],
-    "裝飾藝術 婚禮 典禮 art deco wedding gatsby": ["deco-gold", "porcelain"],
-    "聖誕 過年 新年 節慶 christmas new year festive holiday": ["swiss-red-poster", "deco-gold"]
+    "裝飾藝術 婚禮 典禮 art deco wedding gatsby": ["deco-gold", "porcelain", "shanghai"],
+    "聖誕 過年 新年 節慶 christmas new year festive holiday": ["swiss-red-poster", "deco-gold", "beijing"]
   }
 }

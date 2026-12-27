@@ -67,7 +67,14 @@
     "deco-gold",
     "london",
     "tokyo",
-    "paris"
+    "paris",
+    "new-york",
+    "singapore",
+    "shanghai",
+    "hong-kong",
+    "beijing",
+    "dubai",
+    "sydney"
   ],
   "templateGroups": [
     { "id": "work", "zh": "工作", "en": "Work" },

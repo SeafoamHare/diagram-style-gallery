@@ -310,6 +310,21 @@ test.describe("style, colour and highlight", () => {
     await expect.poll(() => markup(page)).toContain("-skyline");
   });
 
+  test("the materials of every city are in the panel, and can be put on another style", async ({ page }) => {
+    await page.goto("./#composer/mine/blueprint");
+    await page.click("#advanced > summary");
+    await page.click('[data-toggle-layer="glass"]');
+    await page.click('[data-toggle-layer="nodes"]');
+    for (const [group, box] of [["mosaic", "subway-sign"], ["garden", "peranakan"], ["stone-gate", "stepped"], ["scaffold", "neon-sign"], ["palace-wall", "palace-gate"], ["rug", "lattice"], ["bridge", "surf"]]) {
+      const before = await markup(page);
+      await page.click(`[data-glass-preset="${group}"]`);
+      await page.click(`[data-field="nodeStyle"][data-val="${box}"]`);
+      await expect(page.locator("[data-glass-preset].active")).toHaveAttribute("data-glass-preset", group);
+      await expect(page.locator('[data-field="nodeStyle"].active')).toHaveAttribute("data-val", box);
+      await expect.poll(() => markup(page)).not.toBe(before);
+    }
+  });
+
   test("a random style is always another one, and shuffled materials stay readable", async ({ page }) => {
     await page.goto("./#composer/mine/mondrian");
     await page.click("#btnLucky");

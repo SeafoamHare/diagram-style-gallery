@@ -1,0 +1,58 @@
+{
+  "name": { "zh": "香港・霓虹與竹棚", "en": "Hong Kong · Neon & Bamboo" },
+  "category": "city",
+  "mode": "dark",
+  "featured": false,
+  "added": "2026-12-27",
+  "tags": ["城市", "深色", "霓虹"],
+  "inspiration": { "zh": "彌敦道上的霓虹招牌、大樓外牆的竹棚、港島街上的雙層電車", "en": "Neon signs over Nathan Road, the bamboo scaffolding around buildings, and the double-deck trams of Hong Kong Island" },
+  "summary": {
+    "zh": "方塊是夜裡的霓虹招牌，外框是發亮的青綠燈管；重點方塊換成桃紅雙管，上緣停一台雙層小電車。連線也是燈管，分組是四角用繩綁好的竹棚，標題吊在兩根桿子下面。底部是維多利亞港的夜景。",
+    "en": "Boxes are neon signs at night, outlined with a glowing turquoise tube. The key box has two pink tubes and a small double-deck tram parked on it. Lines are neon tubes too, groups are bamboo scaffolds lashed at the corners, and the title hangs from two rods. Victoria Harbour at night runs along the bottom."
+  },
+  "bestFor": { "zh": "活動宣傳、社群貼文、深色簡報與夜間主題", "en": "Event promotion, social posts, dark slides and night-time themes" },
+  "spec": {
+    "zh": "夜色墨綠 #101a1f，牌面 #15242a，方塊外框是 1.8px 青綠燈管 #3fe0c0，外面一圈淡淡光暈、內側一圈細管；主角方塊用桃紅 #ff5c8a 雙管，底色 #3a1528。光暈是一道半透明粗線，不用模糊濾鏡。連線是 2.5px 燈管，中間一道近白色的芯，選用連線改成一段一段的。分組是竹竿 #b99a5b，四角出頭、綁成十字。標題吊在兩根桿子下，桃紅外管配青綠內管。整張圖只有一台 30px 寬的綠色雙層小電車，停在第一個重點方塊上緣，不含標誌、文字或特定車款；旁邊有連線擋住就不畫。底邊一排 120px 高的夜景天際線，天星小輪、招牌和紅帆船有顏色；不要的話把底牆材質換成素面紙。",
+    "en": "Night green #101a1f; panels #15242a outlined with a 1.8px turquoise tube #3fe0c0, a faint halo outside and a finer tube inside. The key box has two pink tubes #ff5c8a on #3a1528. The halo is a wide translucent stroke, not a blur filter. Lines are 2.5px tubes with a near-white core, broken into lengths for optional links. Groups are bamboo poles #b99a5b that run past the corners and are tied with crossed cord. The title hangs from two rods, with a pink tube outside and a turquoise one inside. There is one green 30px double-deck tram on the top edge of the first key box, with no logo, lettering or particular model; it is left out where a connector is in the way. A 120px night skyline runs along the bottom edge, with colour on the ferry, a street sign and the red-sailed junk. Choose plain paper as the wall to leave it out."
+  },
+  "swatches": [
+    { "hex": "#101a1f", "zh": "維港夜", "en": "Harbour night" },
+    { "hex": "#15242a", "zh": "牌面墨綠", "en": "Sign green" },
+    { "hex": "#3fe0c0", "zh": "霓虹青", "en": "Neon turquoise" },
+    { "hex": "#ff5c8a", "zh": "霓虹桃紅", "en": "Neon pink" },
+    { "hex": "#b99a5b", "zh": "竹竿黃", "en": "Bamboo" },
+    { "hex": "#1f7a55", "zh": "電車綠", "en": "Tram green" }
+  ],
+  "recipe": {
+    "wallTexture": "skyline-hong-kong",
+    "wallColor": "#101a1f",
+    "wallIntensity": 0.14,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "scaffold",
+    "glassColor": "#1d2f33",
+    "glassOpacity": 0.7,
+    "glassBorderColor": "#b99a5b",
+    "glassHardware": "none",
+    "nodeStyle": "neon-sign",
+    "nodeSurface": "#15242a",
+    "nodeSecondary": "#1c2f35",
+    "nodeHeroFill": "#3a1528",
+    "nodeRadius": 8,
+    "trimColor": "#ffd166",
+    "inkColor": "#f3f7f4",
+    "mutedColor": "#b9ccc9",
+    "accentColor": "#ff5c8a",
+    "linkColor": "#3fe0c0",
+    "strokeWeight": 2,
+    "titleFont": "sans",
+    "eyebrowTag": "HONG KONG · NEON",
+    "headerBar": "hanging",
+    "frame": "none",
+    "lineStyle": "neon",
+    "focusMark": "tram"
+  }
+}

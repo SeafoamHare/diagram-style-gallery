@@ -61,6 +61,12 @@ export const SOLID_FACES = {
   interchange: { hero: "accentColor" },
   "station-sign": { hero: "accentColor", input: "inkColor", sandbox: "trimColor" },
   balcony: { hero: "accentColor" },
+  "subway-sign": { hero: "accentColor" },
+  peranakan: { hero: "accentColor" },
+  stepped: { hero: "accentColor" },
+  "palace-gate": { hero: "accentColor" },
+  lattice: { hero: "accentColor" },
+  surf: { hero: "accentColor" },
 };
 
 export function solidFace(r, kind) {

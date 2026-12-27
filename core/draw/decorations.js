@@ -3,7 +3,7 @@ import { LINE } from "../text.js";
 import { adjustForContrast, blendHex, isDarkHex } from "./colour.js";
 import { inkOf } from "./connector.js";
 import { namesOf } from "./names.js";
-import { BUS, TRAIN, bowlerHat, cherryStamp, doubleDecker, flowerHat, punchedTicket, railCar } from "./signs.js";
+import { BUS, FERRY, TAXI, TRAIN, TRAM, bowlerHat, cherryStamp, doubleDeckTram, doubleDecker, ferry, flowerHat, punchedTicket, railCar, taxi } from "./signs.js";
 
 const LEAN = 36;
 const HALF_BRIM = 18;
@@ -21,6 +21,9 @@ const HANGING = {
 const PARKED = {
   bus: { ...BUS, draw: (r, at) => doubleDecker(at, { body: r.accentColor, ink: r.inkColor, glass: isDarkHex(r.accentColor) ? "#cfe3ec" : "#3d4f5c", hub: r.wallColor }) },
   train: { ...TRAIN, draw: (r, at) => railCar(at, { body: r.nodeSurface, ink: r.inkColor, glass: blendHex(r.inkColor, r.nodeSurface, 0.3), band: r.accentColor }) },
+  taxi: { ...TAXI, draw: (r, at) => taxi(at, { body: "#f7c32e", ink: isDarkHex(r.inkColor) ? r.inkColor : "#17191c", glass: "#dbe8ee", hub: "#f4f3ef" }) },
+  tram: { ...TRAM, draw: (r, at) => doubleDeckTram(at, { body: "#1f7a55", ink: isDarkHex(r.inkColor) ? r.inkColor : "#0b1114", glass: "#fdf0c4", band: "#f4f3ef" }) },
+  ferry: { ...FERRY, draw: (r, at) => ferry(at, { hull: "#1f6b4a", cabin: "#fbf3dc", ink: isDarkHex(r.inkColor) ? r.inkColor : "#17191c", glass: "#3d6f8c", sea: r.linkColor }) },
 };
 export const DECORATIONS = [...Object.keys(HANGING), ...Object.keys(PARKED)];
 

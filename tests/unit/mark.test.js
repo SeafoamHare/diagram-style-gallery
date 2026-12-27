@@ -6,6 +6,7 @@ import { inkOf } from "../../core/draw/connector.js";
 import { decodeRecipe, encodeRecipe } from "../../core/link.js";
 import { planOf } from "../../core/plan.js";
 import { buildPromptFromRecipe } from "../../core/style/prompt.js";
+import { optionsOf } from "../../core/style/labels.js";
 import { recipeOf, templates } from "../content.js";
 import { tangles } from "../contract/extra.js";
 
@@ -67,7 +68,7 @@ test("a bus keeps clear of the whole connector, however heavy it is", () => {
     const key = planned(text).nodes.find((n) => n.shape === "box");
     return key ? [planned(text, { focus: key.id })] : [];
   });
-  for (const lineStyle of ["none", "metro", "rail", "iron"]) for (const strokeWeight of [1, 4]) {
+  for (const lineStyle of optionsOf("lineStyle")) for (const strokeWeight of [1, 4]) {
     const recipe = { ...LONDON, lineStyle, strokeWeight };
     for (const plan of plans) {
       for (const bus of busesOn(plan, recipe)) {

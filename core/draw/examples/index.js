@@ -1,4 +1,5 @@
 import { escapeHtml } from "../../text.js";
+import { FITTED } from "../boards.js";
 import { renderTitleStrip } from "../header.js";
 import { renderSkyline, skylineHeight } from "../skyline.js";
 import { renderArchitecture } from "./architecture.js";
@@ -14,8 +15,6 @@ export function translateDiagram(markup, map) {
     .replace(/>([^<>]*[\u4e00-\u9fff][^<>]*)</g, (m, text) => `>${swap(text)}<`)
     .replace(/(\s[\w-]+=")([^"]*[\u4e00-\u9fff][^"]*)"/g, (m, head, text) => `${head}${swap(text)}"`);
 }
-
-const FITTED = ["nameplate", "enamel"];
 
 /**
  * @param {string} page
