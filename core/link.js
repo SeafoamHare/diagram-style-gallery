@@ -1,7 +1,6 @@
-import { isFineLine } from "./draw/connector.js";
 import { PAPERS } from "./paper.js";
 import { REPO, SITE } from "./project.js";
-import { sanitizeRecipe } from "./style/recipe.js";
+import { OPTIONAL_FIELDS, sanitizeRecipe } from "./style/recipe.js";
 
 /** @type {import("./types.d.ts").Shared["diagram"][]} */
 const DIAGRAMS = ["architecture", "flowchart", "sequence", "mine"];
@@ -12,9 +11,12 @@ export const LINK_KEYS = [
   "wallTexture", "wallColor", "wallIntensity", "lightMode", "lightColor", "lightOpacity", "shadowMode", "shadowStrength",
   "glassType", "glassColor", "glassOpacity", "glassBorderColor", "glassHardware", "nodeStyle", "nodeSurface", "nodeSecondary",
   "nodeHeroFill", "nodeRadius", "trimColor", "inkColor", "mutedColor", "accentColor", "linkColor", "strokeWeight",
-  "titleFont", "eyebrowTag", "headerBar", "frame", "lineStyle",
+  "titleFont", "eyebrowTag", "headerBar", "frame", "lineStyle", "focusMark",
 ];
-const valuesOf = (recipe) => LINK_KEYS.filter((key) => key !== "lineStyle" || !isFineLine(recipe)).map((key) => recipe[key]);
+function valuesOf(recipe) {
+  const isSent = (key) => !OPTIONAL_FIELDS.includes(key) || (recipe[key] || "none") !== "none";
+  return LINK_KEYS.filter((_, i) => LINK_KEYS.slice(i).some(isSent)).map((key) => (isSent(key) ? recipe[key] : null));
+}
 
 function toBase64Url(text) {
   let bin = "";

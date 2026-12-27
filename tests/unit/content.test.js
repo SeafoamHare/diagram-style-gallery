@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { GITHUB_HANDLE } from "../../core/link.js";
 import { evaluateRecipeContrast } from "../../core/style/contrast.js";
-import { RECIPE_FIELDS, sanitizeRecipe } from "../../core/style/recipe.js";
+import { OPTIONAL_FIELDS, RECIPE_FIELDS, sanitizeRecipe } from "../../core/style/recipe.js";
 
 const CONTENT = fileURLToPath(new URL("../../content", import.meta.url));
 const read = (...path) => readFileSync(join(CONTENT, ...path), "utf8");
@@ -49,7 +49,7 @@ for (const [id, style] of Object.entries(styles)) {
     assert.match(style.mode, /^(?:light|dark)$/);
     for (const swatch of style.swatches) { assert.match(swatch.hex, HEX); inBoth(swatch, swatch.hex); }
     if (style.recipe) {
-      assert.deepEqual(sorted(Object.keys(style.recipe).filter((key) => key !== "lineStyle")), sorted(Object.keys(styles.blueprint.recipe)));
+      assert.deepEqual(sorted(Object.keys(style.recipe).filter((key) => !OPTIONAL_FIELDS.includes(key))), sorted(Object.keys(styles.blueprint.recipe)));
       for (const [key, value] of Object.entries(style.recipe)) if (/Color$|^node(?:Surface|Secondary|HeroFill)$/.test(key)) assert.match(value, HEX, key);
     } else assert.ok(style.cssVars, "a style that cannot be drawn in needs cssVars");
 
@@ -100,7 +100,7 @@ function mistakesIn({ name, inspiration, author, recipe }) {
     author && !GITHUB_HANDLE.test(author) && '"author" is not a GitHub handle',
   ].filter(Boolean);
   if (!recipe || typeof recipe !== "object") return [...mistakes, '"recipe" is missing'];
-  const missing = RECIPE_KEYS.filter((key) => !["frame", "lineStyle"].includes(key) && !Object.hasOwn(recipe, key));
+  const missing = RECIPE_KEYS.filter((key) => !["frame", ...OPTIONAL_FIELDS].includes(key) && !Object.hasOwn(recipe, key));
   const unknown = Object.keys(recipe).filter((key) => !RECIPE_KEYS.includes(key));
   const { recipe: clean, invalid } = sanitizeRecipe(recipe, { frame: "none" });
   if (missing.length) mistakes.push(`the recipe is missing ${missing.join(", ")}`);

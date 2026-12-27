@@ -69,3 +69,12 @@ export function glassArches({ x, y, w }, { glass, shine, bar, rim }) {
     + `<path d="${each((cx) => [-0.55, 0, 0.55].map((share) => `M${f(cx)} ${f(y)}L${f(cx + share * half)} ${topAt(share)}`).join(""))}" stroke="${bar}" stroke-width="0.7"/>`
     + `<path d="${each((cx) => `M${curve(cx, -1, 1)}`)}" fill="none" stroke="${rim}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 }
+
+export const BUS = { w: 34, h: 22.5 };
+export function doubleDecker({ x, y }, { body, ink, glass, hub }) {
+  const pane = (dx, dy, h) => `M${f(x + dx)} ${f(y + dy)}h4.8v${h}h-4.8z`;
+  const row = (count, dy, h) => Array.from({ length: count }, (_, i) => pane(2.6 + i * 6, dy, h)).join("");
+  const wheels = (radius, fill) => [8, 22].map((dx) => `<circle cx="${f(x + dx)}" cy="${f(y + BUS.h - 3.4)}" r="${radius}" fill="${fill}"/>`).join("");
+  return `<g style="pointer-events:none"><rect x="${f(x)}" y="${f(y)}" width="${BUS.w}" height="19.5" rx="2.6" fill="${body}" stroke="${ink}" stroke-width="1.3"/>`
+    + `<path d="${row(5, 2.8, 4.6)}${row(4, 10, 4.2)}${pane(26.6, 10, 8)}" fill="${glass}"/>${wheels(3.4, ink)}${wheels(1.2, hub)}</g>`;
+}

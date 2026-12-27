@@ -1,5 +1,5 @@
 import { PAPERS } from "../../../../core/paper.js";
-import { sanitizeRecipe } from "../../../../core/style/recipe.js";
+import { sanitizeRecipe, withoutOptional } from "../../../../core/style/recipe.js";
 import type { OwnDrawing } from "../../../../core/types";
 import { BASE_RECIPE } from "../own-styles";
 import { KEYS, readJson, write } from "../storage";
@@ -50,10 +50,9 @@ export function readDraft(): Look | null {
   if (!saved?.recipe || typeof saved.recipe !== "object") return null;
   const { recipe, invalid } = sanitizeRecipe({ ...saved.recipe }, BASE_RECIPE);
   if (invalid.length) return null;
-  const { lineStyle: _, ...withoutLines } = recipe;
   const look: Look = {
     recipe,
-    original: saved.original ? sanitizeRecipe({ ...(saved.original as Raw) }, withoutLines).recipe : recipe,
+    original: saved.original ? sanitizeRecipe({ ...(saved.original as Raw) }, withoutOptional(recipe)).recipe : recipe,
     name: String(saved.name || ""),
     baseId: String(saved.baseId || ""),
     mainColor: /^#[\da-f]{6}$/i.test(String(saved.mainColor)) ? String(saved.mainColor) : "",

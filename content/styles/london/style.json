@@ -5,15 +5,15 @@
   "featured": false,
   "added": "2026-12-27",
   "tags": ["城市", "彩色", "高對比"],
-  "inspiration": { "zh": "1933 年 Harry Beck 的地鐵路網圖、倫敦街道名牌與柯芬園市場的玻璃拱頂", "en": "Harry Beck's 1933 Underground diagram, London street nameplates and the glass arches of Covent Garden market" },
+  "inspiration": { "zh": "1933 年 Harry Beck 的地鐵路網圖、倫敦街道名牌、柯芬園市場的玻璃拱頂與紅色雙層巴士", "en": "Harry Beck's 1933 Underground diagram, London street nameplates, the glass arches of Covent Garden market and red double-decker buses" },
   "summary": {
-    "zh": "每條分支是一條有顏色的路線，一路跟到會合處。方塊是轉乘站，分組是有一排玻璃小拱的市場大棚，標題是街道名牌，起點的角上掛一頂紳士帽。",
-    "en": "Every branch is a coloured line that you can follow until it meets the others. Boxes are interchanges, groups are market halls under a row of small glass arches, the title is a street nameplate, and a bowler hat hangs on the corner of the starting box."
+    "zh": "每條分支是一條有顏色的路線，一路跟到會合處。方塊是轉乘站，分組是有一排玻璃小拱的市場大棚，標題是街道名牌，起點的角上掛一頂紳士帽，重點方塊上停一台雙層巴士。",
+    "en": "Every branch is a coloured line that you can follow until it meets the others. Boxes are interchanges, groups are market halls under a row of small glass arches, the title is a street nameplate, a bowler hat hangs on the corner of the starting box, and a double-decker bus is parked on the key box."
   },
   "bestFor": { "zh": "分支多的流程、使用者旅程、系統串接總圖", "en": "Processes with many branches, user journeys, integration overviews" },
   "spec": {
-    "zh": "近白底 #fafaf7，方塊白底配 2.8px 墨框 #111318，主角方塊實心紅 #cf2027。連線粗 5px、45° 轉角，分支依序用藍 #1c3f94、紅 #cf2027、綠 #0b7a3b，起點是空心圓站。最外層分組上緣一排單數的玻璃小拱，高 9.5px，連線畫在拱的前面。整張圖只有一頂圓頂禮帽，掛在起點方塊左上角。",
-    "en": "Near-white #fafaf7; white boxes with 2.8px ink outlines #111318 and the key box in solid red #cf2027. Lines are 5px with 45° corners; branches take blue #1c3f94, red #cf2027 and green #0b7a3b in turn, each starting at an open ring. Outer groups carry an odd number of small glass arches, 9.5px high, with the lines drawn in front of them. A single bowler hat hangs on the top left of the starting box."
+    "zh": "近白底 #fafaf7，方塊白底配 2.8px 墨框 #111318，主角方塊實心紅 #cf2027。連線粗 5px、45° 轉角，分支依序用藍 #1c3f94、紅 #cf2027、綠 #0b7a3b，起點是空心圓站。最外層分組上緣一排單數的玻璃小拱，高 9.5px，連線畫在拱的前面。整張圖只有一頂圓頂禮帽，掛在起點方塊左上角；也只有一台 34px 寬的雙層小巴士，停在第一個重點方塊右上緣，不含標誌、文字或特定車款。",
+    "en": "Near-white #fafaf7; white boxes with 2.8px ink outlines #111318 and the key box in solid red #cf2027. Lines are 5px with 45° corners; branches take blue #1c3f94, red #cf2027 and green #0b7a3b in turn, each starting at an open ring. Outer groups carry an odd number of small glass arches, 9.5px high, with the lines drawn in front of them. A single bowler hat hangs on the top left of the starting box, and a single 34px double-decker bus stands on the top right edge of the first key box, with no logo, lettering or particular model."
   },
   "swatches": [
     { "hex": "#fafaf7", "zh": "紙白", "en": "Paper white" },
@@ -52,6 +52,7 @@
     "eyebrowTag": "LONDON · LINES",
     "headerBar": "nameplate",
     "frame": "bowler",
-    "lineStyle": "metro"
+    "lineStyle": "metro",
+    "focusMark": "bus"
   }
 }

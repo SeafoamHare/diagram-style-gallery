@@ -17,6 +17,7 @@ export const LABELS = {
     coordinates: "工程圖框（A–D、1–3 座標與底部標題欄）", bezel: "螢幕框（深色邊與圓角亮線）", window: "視窗邊", tactile: "導盲磚（底邊一排凸點磚）", bowler: "紳士帽（一頂圓頂禮帽，掛在起點左上角）",
   },
   lineStyle: { none: "細線與三角箭頭", metro: "路網粗線（45° 轉角，每條分支一個路線色，起點是空心圓站）", rail: "鐵道線（黑白相間的軌道符號，圓角轉彎）", iron: "鍛鐵線（細線配矛尖箭頭）" },
+  focusMark: { none: "無標記", bus: "雙層巴士（一台主色小巴士停在第一個重點方塊上緣，方正車身配兩排窗，不含標誌、文字或特定車款，並避開連線與文字）" },
 };
 
 const LABELS_EN = {
@@ -38,6 +39,7 @@ const LABELS_EN = {
     coordinates: "Drawing sheet (A–D and 1–3 marks, title block at the bottom)", bezel: "Screen bezel (dark edge, rounded glowing line)", window: "Window edge", tactile: "Tactile paving (a row of studded tiles along the bottom)", bowler: "Bowler hat (a single one, hung on the top left of the starting box)",
   },
   lineStyle: { none: "Fine lines with triangle arrowheads", metro: "Route lines (heavy, 45° corners, one line colour per branch, an open ring where each starts)", rail: "Railway lines (black-and-white track symbol, rounded corners)", iron: "Wrought iron (fine lines with spear-point arrowheads)" },
+  focusMark: { none: "No marker", bus: "Double-decker bus (one small bus in the accent colour on the top edge of the first key box: a plain boxy body with two rows of windows, no logo, lettering or particular model, clear of connectors and text)" },
 };
 
 /**

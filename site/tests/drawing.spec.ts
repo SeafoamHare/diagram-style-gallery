@@ -323,6 +323,29 @@ test.describe("style, colour and highlight", () => {
     await expect.poll(() => markup(page)).not.toBe(metro);
   });
 
+  test("a marker can be put on the key box of any style, travels in the address and can be taken off again", async ({ page }) => {
+    await page.goto("./#composer/mine/blueprint");
+    await source(page).fill("flowchart TD\n a[一] --> b[二]:::core");
+    await expect(boxes(page)).toHaveCount(2);
+    const plain = await markup(page);
+    const marker = (id: string) => page.locator(`[data-field="focusMark"][data-val="${id}"]`);
+    const openPanel = async () => {
+      await page.click("#advanced > summary");
+      await page.click('[data-toggle-layer="nodes"]');
+    };
+    await openPanel();
+    await expect(marker("none")).toHaveClass(/active/);
+    await marker("bus").click();
+    await expect.poll(() => markup(page)).not.toBe(plain);
+    const marked = await markup(page);
+    await page.reload();
+    await expect.poll(() => markup(page)).toBe(marked);
+    await openPanel();
+    await marker("none").click();
+    await expect(marker("none")).toHaveClass(/active/);
+    await expect.poll(() => markup(page)).not.toBe(marked);
+  });
+
   test("a box is renamed, highlighted and followed by another one on the picture itself", async ({ page }) => {
     await page.goto("./#composer");
     await source(page).fill("一 -> 二\n二 -> 三");

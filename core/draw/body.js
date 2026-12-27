@@ -3,11 +3,15 @@ import { blendHex, hexToRgbStr, isDarkHex, legible } from "./colour.js";
 import { isFineLine } from "./connector.js";
 import { FONT_MONO } from "./fonts.js";
 import { handLine } from "./line.js";
+import { renderFocusMark, spaceOf } from "./mark.js";
 import { getGlassMaskColor, renderGlassPane, renderRoofs } from "./material.js";
 
+const plateOf = ({ x, y, w, title }) => ({ x: x + 8, y: y + 8, w: Math.min(w - 16, [...title].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e7f ? 11.6 : 7.4), 0) + 14), h: 18 });
+const platesOf = (groups) => groups.filter((g) => g.title).map(plateOf);
+
 function zoneName(r, x, y, w, name) {
-  const tw = Math.min(w - 16, [...name].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e7f ? 11.6 : 7.4), 0) + 14);
-  return `<rect x="${x + 8}" y="${y + 8}" width="${tw}" height="18" rx="${Math.min(r.nodeRadius, 2)}" fill="${getGlassMaskColor(r)}"/>
+  const plate = plateOf({ x, y, w, title: name });
+  return `<rect x="${plate.x}" y="${plate.y}" width="${plate.w}" height="${plate.h}" rx="${Math.min(r.nodeRadius, 2)}" fill="${getGlassMaskColor(r)}"/>
         <text x="${x + 15}" y="${y + 21}" fill="${r.mutedColor}" font-size="${FONT.label}" font-weight="600" font-family="${FONT_MONO}" letter-spacing="0.06em">${escapeHtml(name)}</text>`;
 }
 
@@ -45,7 +49,7 @@ export function sequenceBody(r, p, plan, { tone, drawLink, drawNode, stops }) {
       : `${face} stroke="${r.mutedColor}" stroke-width="0.9"/>`;
     return `${edge}<path d="M${+(n.x + n.w - 10).toFixed(1)} ${n.y}v10h10" fill="none" stroke="${r.mutedColor}" stroke-width="0.9"/>${words(n.lines, +(n.x + n.w / 2).toFixed(1), n.y + 18, legible(r.inkColor, paper), "middle")}`;
   }).join("");
-  return `${groups}${renderRoofs(r, plan.groups)}
+  return `${groups}${renderRoofs(r, plan.groups)}${renderFocusMark(r, plan.nodes, platesOf(plan.groups))}
         ${blocks}
         ${lifelines}
         ${bars}
@@ -70,7 +74,8 @@ export function flowBody(r, p, plan, { colourOf, drawLink, drawNode, stops }) {
     `<rect x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="${Math.min(r.nodeRadius, 2)}" fill="${inGlass(l) ? maskGlass : r.wallColor}"/>` +
     `<text x="${l.x + l.w / 2}" y="${l.y + 13}" fill="${legible(color, inGlass(l) ? maskGlass : r.wallColor)}" font-size="${FONT.label}" font-family="${FONT_MONO}" text-anchor="middle">${escapeHtml(l.text)}</text>`
   ).join("\n        ");
-  return `${zones}${renderRoofs(r, plan.clusters)}
+  const taken = [...platesOf(plan.clusters), ...plan.edges.flatMap((e) => [...spaceOf(e.points), ...(e.label ? [e.label] : [])])];
+  return `${zones}${renderRoofs(r, plan.clusters)}${renderFocusMark(r, plan.nodes, taken)}
         <g data-layer="connectors" style="cursor:pointer">
           ${plan.edges.map(drawLink).join("\n          ")}
         </g>
