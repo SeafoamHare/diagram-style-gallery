@@ -25,6 +25,20 @@ test("everything is large enough for a finger and nothing runs off the side", as
   expect(await fitsWidth(page)).toBe(true);
 });
 
+test("the buttons under the picture fit on every phone, in both languages", async ({ page }) => {
+  for (const address of ["./#composer", "./en/#composer"]) {
+    await open(page, address);
+    for (const width of [320, 360, 375, 390]) {
+      await page.setViewportSize({ width, height: 700 });
+      await expect(picture(page)).toBeVisible();
+      expect(await fitsWidth(page), `${address} ${width}`).toBe(true);
+      expect(await page.locator("#btnCompPng").evaluate((b) => b.scrollWidth <= b.clientWidth), `${address} ${width}`).toBe(true);
+    }
+    await page.tap("#moreMenu > summary");
+    expect((await page.locator("#moreMenu .menu-list").boundingBox()).x).toBeGreaterThanOrEqual(0);
+  }
+});
+
 test("Back closes the enlarged picture first, then the style", async ({ page }) => {
   await page.goto("./");
   await page.locator(".stage-link").first().tap();
