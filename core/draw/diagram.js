@@ -1,5 +1,7 @@
 import { escapeHtml } from "../text.js";
 import { flowBody, sequenceBody } from "./body.js";
+import { isFineLine, renderConnector, renderStops, routeColours } from "./connector.js";
+import { decorationsOn } from "./decorations.js";
 import { buildDefs } from "./defs.js";
 import { FRAME_PAD, renderFrame } from "./frame.js";
 import { renderHeader } from "./header.js";
@@ -45,7 +47,11 @@ export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio }) {
     }
     return `url(#${id})`;
   };
+  const routes = routeColours(r, plan.edges || []);
+  const colourOf = (e) => routes.get(e) || tone[e.kind][1];
+  const scale = plan.kind === "sequence" ? 0.65 : 1;
   const drawLink = (e) => {
+    if (!isFineLine(r)) return renderConnector(r, { ...e, color: colourOf(e), scale });
     const [, color, width] = tone[e.kind];
     return `<path d="${r.nodeStyle === "sketchy" ? handPath(e.points) : roundedPath(e.points, 8)}" fill="none" stroke="${color}" stroke-width="${+width.toFixed(2)}"` +
       `${e.kind === "dashed" ? ' stroke-dasharray="4,3"' : ""}${e.head ? ` marker-end="${markOf(e.kind, e.head)}"` : ""}${e.tail ? ` marker-start="${markOf(e.kind, e.tail)}"` : ""}/>`;
@@ -56,7 +62,10 @@ export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio }) {
     const rxOverride = n.shape === "pill" ? n.h / 2 : n.shape === "round" ? Math.max(r.nodeRadius, 8) : undefined;
     return renderNodeBox(r, p, { ...n, kind: NODE_KINDS[n.role], rxOverride });
   };
-  const body = plan.kind === "sequence" ? sequenceBody(r, p, plan, { tone, drawLink, drawNode }) : flowBody(r, p, plan, { tone, drawLink, drawNode });
+  const stops = (links) => renderStops(r, links, scale);
+  const decorations = decorationsOn(r, plan);
+  const [behind, inFront] = [true, false].map((side) => decorations.filter((one) => Boolean(one.isBehind) === side).map((one) => one.svg).join(""));
+  const body = plan.kind === "sequence" ? sequenceBody(r, p, plan, { tone, drawLink, drawNode, stops, behind }) : flowBody(r, p, plan, { colourOf, drawLink, drawNode, stops, behind });
 
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${p}-title"${alt.desc ? ` aria-describedby="${p}-desc"` : ""}>
         <title id="${p}-title">${escapeHtml(title || alt.title || "Diagram")}</title>${alt.desc ? `
@@ -66,7 +75,7 @@ export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio }) {
         ${renderFrame(r, W, H, top, title)}
         ${head.svg ? `<g data-layer="heading">${head.svg}</g>` : ""}
         <g transform="translate(${dx} ${dy})">
-        ${body}
+        ${body}${inFront}
         </g>
         ${r.lightMode !== "none" ? `<g transform="scale(${+(W / 960).toFixed(4)} ${+(H / 600).toFixed(4)})">${renderLightOverlay(r, p)}</g>` : ""}
       </svg>`;

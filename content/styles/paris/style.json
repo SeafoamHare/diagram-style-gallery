@@ -1,0 +1,56 @@
+{
+  "name": { "zh": "巴黎・陽台與路牌", "en": "Paris · Balconies & Plaques" },
+  "category": "city",
+  "mode": "light",
+  "featured": false,
+  "added": "2026-12-27",
+  "tags": ["城市", "彩色", "溫暖"],
+  "inspiration": { "zh": "奧斯曼大樓的鐵欄杆陽台與巴黎藍底綠框的琺瑯路牌", "en": "The iron balconies of Haussmann buildings and Paris's blue-and-green enamel street plaques" },
+  "summary": {
+    "zh": "方塊是有石簷和鐵欄杆的陽台，連線是鍛鐵細線，分組圍著鐵柵。只有標題和重點掛上藍色琺瑯路牌。",
+    "en": "Boxes are balconies with a stone cornice and an iron railing, joined by wrought-iron lines, and groups stand behind iron fences. Only the title and the key step get a blue enamel plaque."
+  },
+  "bestFor": { "zh": "品牌故事、旅遊與餐飲、展覽與活動流程", "en": "Brand stories, travel and dining, exhibitions and events" },
+  "spec": {
+    "zh": "石灰岩底 #e9dfca，方塊米白 #fbf5e6，上緣石簷、下緣 9px 鐵欄杆 #22302c。標題與主角是琺瑯牌：藍 #1f3d8a、3.6px 綠框 #2f6b4c、內側細白線。連線為 1.6px 深綠 #2b5745，箭頭是矛尖。",
+    "en": "Limestone #e9dfca; cream boxes #fbf5e6 with a cornice on top and a 9px iron railing #22302c below. The title and the key box are enamel plaques: blue #1f3d8a, a 3.6px green rim #2f6b4c and a fine white inner line. Lines are 1.6px dark green #2b5745 with spear-point arrowheads."
+  },
+  "swatches": [
+    { "hex": "#e9dfca", "zh": "石灰岩", "en": "Limestone" },
+    { "hex": "#fbf5e6", "zh": "米白", "en": "Cream" },
+    { "hex": "#1f3d8a", "zh": "琺瑯藍", "en": "Enamel blue" },
+    { "hex": "#2f6b4c", "zh": "路牌綠", "en": "Plaque green" },
+    { "hex": "#22302c", "zh": "鑄鐵黑", "en": "Cast iron" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#e9dfca",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "fence",
+    "glassColor": "#f6eedd",
+    "glassOpacity": 0.6,
+    "glassBorderColor": "#22302c",
+    "glassHardware": "none",
+    "nodeStyle": "balcony",
+    "nodeSurface": "#fbf5e6",
+    "nodeSecondary": "#f0e5cb",
+    "nodeHeroFill": "#e4e9f5",
+    "nodeRadius": 0,
+    "trimColor": "#2f6b4c",
+    "inkColor": "#22302c",
+    "mutedColor": "#5a513f",
+    "accentColor": "#1f3d8a",
+    "linkColor": "#2b5745",
+    "strokeWeight": 1.6,
+    "titleFont": "sans",
+    "eyebrowTag": "PARIS · BALCONIES",
+    "headerBar": "enamel",
+    "frame": "none",
+    "lineStyle": "iron"
+  }
+}

@@ -68,11 +68,11 @@
   .composer-stage .comp-eyebrow { font-size: 0.55rem; }
   .maker-preview { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .preview-bar { display: contents; }
-  .preview-actions { order: 1; margin: 0; flex: 1 1 100%; position: sticky; bottom: 0; z-index: 20; padding: 0.5rem 0; background: var(--bg); }
+  .preview-actions { order: 1; margin: 0; flex: 1 1 100%; flex-wrap: wrap; position: sticky; bottom: 0; z-index: 20; padding: 0.5rem 0; background: var(--bg); }
   .menu-list { top: auto; bottom: calc(100% + 0.35rem); }
   .comp-svg-box.is-mine svg { max-height: none; }
   .preview-actions .btn { min-height: 48px; }
-  #btnCompPng { order: -1; flex: 1; }
+  #btnCompPng { order: -1; flex: 1 0 auto; }
   .preview-foot { order: 2; flex: 1 1 100%; }
   .star-ask { order: 3; flex: 1 1 100%; }
   .star-ask:has(p:not([hidden])) { order: 0; position: sticky; bottom: 63px; z-index: 19; padding-top: 0.5rem; background: var(--bg); }
@@ -95,6 +95,9 @@
   .site-header { column-gap: 0.8rem; }
   .brand-title { flex: 1 1 0; min-width: min-content; font-size: 1rem; }
   .header-actions { gap: 0.4rem; }
+  .preview-actions { gap: 0.35rem; }
+  .preview-actions .btn { padding-inline: 0.45rem; }
+  #moreMenu { margin-left: auto; }
   #headerGithub span { display: none; }
   .filter-row { flex-wrap: wrap; }
   .filter-row .search-box { flex: 1 1 100%; }

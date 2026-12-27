@@ -140,7 +140,7 @@ const snippets: Section = (style, specimen, say) => [
 const SECTIONS = [about, fastestWay, craft, colour, skeleton, layout, manyBoxes, nodes, connectors, type, snippets];
 
 export function specMarkdown(style: Style, lang: Lang) {
-  const specimen = readSpecimen(specimenIn(specimenHtml(style), lang));
+  const specimen = readSpecimen(specimenIn(specimenHtml(style), lang, style));
   const say: Say = (zh, en) => (lang === "en" ? en : zh);
   return `${SECTIONS.flatMap((section) => section(style, specimen, say, lang)).join("\n").trimEnd()}\n`;
 }

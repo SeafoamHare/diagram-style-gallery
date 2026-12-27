@@ -108,6 +108,12 @@ const t = (zh: string) => say(Astro.props.lang, zh);
           </div>
         </div>
         <div class="adv-row">
+          <span class="ctrl-label">{t("小裝飾")}</span>
+          <button class="btn btn-sm" id="btnNoDecorations" hidden></button>
+        </div>
+        <div class="decorations" id="decorations" role="group" aria-label={t("小裝飾")}></div>
+        <p class="color-note" id="decorationNote" role="status"></p>
+        <div class="adv-row">
           <span class="ctrl-label">{t("五層材質")}</span>
           <button class="btn btn-sm" id="btnCompShuffle" title={t("只換沒有鎖定的層")}>{t("隨機混搭")}</button>
         </div>

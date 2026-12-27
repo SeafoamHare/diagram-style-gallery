@@ -5,6 +5,7 @@ import { onOwnStylesChange, reloadOwnStyles, styleById } from "../own-styles";
 import { type Maker, updateAddress } from "../router";
 import { KEYS } from "../storage";
 import { startBoxEditor } from "./box-editor";
+import { startDecorationPanel } from "./decoration-panel";
 import { drawAgain, loadDiagrams, onPhoneTurned, openTemplateId, readsAsDiagram, reloadOlder, useTemplate, useText } from "./diagram";
 import { startKeeping } from "./keep-style";
 import { openDrawLink, openRecipeLink } from "./links";
@@ -64,6 +65,7 @@ export function startMaker(): Maker {
   startBoxEditor();
   startTextPanel();
   startStylePanel();
+  startDecorationPanel();
   startMaterialsPanel();
   startExampleSwitch();
   startTakeAway();

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Turn 執行與工具權限判定流程</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #e9ecea;
+      --color-ink: #1b1d1f;
+      --color-muted: #474d4b;
+      --color-accent: #15803d;
+      --font-sans: 'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.45rem;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    h1 + svg { border: 1px solid rgba(24,26,28,0.16); }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">FLOWCHART · TOKYO · PLATFORM</p>
+    <div class="diagram-container">
+      <h1><svg viewBox="0 0 960 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Agent Turn 執行與工具權限判定流程"><rect x="0.8" y="20" width="958.4" height="72" fill="#ffffff" rx="2" stroke="#1b1d1f" stroke-width="1.6"/><path d="M1.6 71H936L948.6 78L936 85H1.6Z" fill="#15803d"/><rect x="468.1" y="71" width="14" height="14" fill="#1b1d1f"/><text x="480" y="52" fill="#1b1d1f" font-size="24" font-weight="700" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle" letter-spacing="0.06em">Agent Turn 執行與工具權限判定流程</text></svg></h1>
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="custom-flowchart-title custom-flowchart-desc">
+        <title id="custom-flowchart-title">Agent Turn 執行與工具權限判定流程</title>
+        <desc id="custom-flowchart-desc">流程圖展示單一 Agent Turn 如何壓縮、呼叫 LLM、依 Policy 規則放行或詢問使用者核准，並循環回寫直到輸出最終回覆。</desc>
+        <defs>
+          <marker id="custom-flowchart-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+            <polygon points="0 0, 8 3, 0 6" fill="#474d4b"/>
+          </marker>
+          <marker id="custom-flowchart-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+            <polygon points="0 0, 8 3, 0 6" fill="#15803d"/>
+          </marker>
+          <marker id="custom-flowchart-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+            <polygon points="0 0, 8 3, 0 6" fill="#1b1d1f"/>
+          </marker>
+          <marker id="custom-flowchart-arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+            <polyline points="0 0, 8 3, 0 6" fill="none" stroke="#474d4b" stroke-width="1.2"/>
+          </marker>
+        </defs>
+        
+        <rect width="100%" height="100%" fill="#e9ecea"/>
+        
+        
+        
+        <g>
+          <path d="M 480,84 L 480,108" fill="none" stroke="#474d4b" stroke-width="4.5" stroke-linejoin="round"/><path d="M 480,84 L 480,108" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="8,8" stroke-dashoffset="-3"/><polygon points="480,116 474.4,107 485.6,107" fill="#474d4b"/>
+          <path d="M 480,168 L 480,196" fill="none" stroke="#474d4b" stroke-width="4.5" stroke-linejoin="round"/><path d="M 480,168 L 480,196" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="8,8" stroke-dashoffset="-3"/><polygon points="480,204 474.4,195 485.6,195" fill="#474d4b"/>
+          <path d="M 384,240 L 296,240" fill="none" stroke="#15803d" stroke-width="4.5" stroke-linejoin="round"/><path d="M 384,240 L 296,240" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="8,8" stroke-dashoffset="-3"/><polygon points="288,240 297,234.4 297,245.6" fill="#15803d"/>
+          <path d="M 480,276 L 480,308" fill="none" stroke="#474d4b" stroke-width="4.5" stroke-linejoin="round"/><path d="M 480,276 L 480,308" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="8,8" stroke-dashoffset="-3"/><polygon points="480,316 474.4,307 485.6,307" fill="#474d4b"/>
+          <path d="M 384,352 L 296,352" fill="none" stroke="#474d4b" stroke-width="4.5" stroke-linejoin="round"/><path d="M 384,352 L 296,352" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="8,8" stroke-dashoffset="-3"/><polygon points="288,352 297,346.4 297,357.6" fill="#474d4b"/>
+          <path d="M 480,388 L 480,424" fill="none" stroke="#15803d" stroke-width="4.5" stroke-linejoin="round"/><path d="M 480,388 L 480,424" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="8,8" stroke-dashoffset="-3"/><polygon points="480,432 474.4,423 485.6,423" fill="#15803d"/>
+          <path d="M 576,352 L 664,352" fill="none" stroke="#474d4b" stroke-width="4.5" stroke-linejoin="round"/><path d="M 576,352 L 664,352" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="8,8" stroke-dashoffset="-3"/><polygon points="672,352 663,357.6 663,346.4" fill="#474d4b"/>
+          <path d="M 764,388 L 764,450 Q 764,460 754,460 L 588,460" fill="none" stroke="#15803d" stroke-width="4.5" stroke-linejoin="round"/><path d="M 764,388 L 764,450 Q 764,460 754,460 L 588,460" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="8,8" stroke-dashoffset="-3"/><polygon points="580,460 589,454.4 589,465.6" fill="#15803d"/>
+          <path d="M 764,316 L 764,272" fill="none" stroke="#474d4b" stroke-width="4.5" stroke-linejoin="round"/><path d="M 764,316 L 764,272" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="8,8" stroke-dashoffset="-3"/><polygon points="764,264 769.6,273 758.4,273" fill="#474d4b"/>
+          <path d="M 764,216 L 764,150 Q 764,140 754,140 L 588,140" fill="none" stroke="#474d4b" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6,5"/><polygon points="580,140 589,134.4 589,145.6" fill="#474d4b"/>
+          <path d="M 104,352 L 78,352 Q 68,352 68,342 L 68,162 Q 68,152 78,152 L 372,152" fill="none" stroke="#474d4b" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6,5"/><polygon points="380,152 371,157.6 371,146.4" fill="#474d4b"/>
+          <path d="M 380,460 L 54,460 Q 44,460 44,450 L 44,142 Q 44,132 54,132 L 372,132" fill="none" stroke="#474d4b" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6,5"/><polygon points="380,132 371,137.6 371,126.4" fill="#474d4b"/>
+        </g>
+        <rect x="324" y="216" width="28" height="16" rx="2" fill="#e9ecea"/><text x="338" y="228" fill="#156534" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">否</text>
+        <rect x="488" y="288" width="28" height="16" rx="2" fill="#e9ecea"/><text x="502" y="300" fill="#474d4b" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">是</text>
+        <rect x="316" y="328" width="40" height="16" rx="2" fill="#e9ecea"/><text x="336" y="340" fill="#474d4b" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">拒絕</text>
+        <rect x="488" y="400" width="40" height="16" rx="2" fill="#e9ecea"/><text x="508" y="412" fill="#156534" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">放行</text>
+        <rect x="604" y="328" width="40" height="16" rx="2" fill="#e9ecea"/><text x="624" y="340" fill="#474d4b" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">詢問</text>
+        <rect x="772" y="412" width="40" height="16" rx="2" fill="#e9ecea"/><text x="792" y="424" fill="#156534" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">核准</text>
+        <rect x="772" y="280" width="76" height="16" rx="2" fill="#e9ecea"/><text x="810" y="292" fill="#474d4b" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">拒絕／逾時</text>
+        <rect x="640" y="116" width="64" height="16" rx="2" fill="#e9ecea"/><text x="672" y="128" fill="#474d4b" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">寫回錯誤</text>
+        <rect x="164" y="436" width="64" height="16" rx="2" fill="#e9ecea"/><text x="196" y="448" fill="#474d4b" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">寫回結果</text>
+        
+        <g>
+          <rect x="388" y="40" width="184" height="44" rx="20" fill="#e9ecea"/>
+          <rect x="388" y="40" width="184" height="44" rx="20" fill="#f6f7f6" stroke="rgba(27,29,31,0.42)" stroke-width="1.4"/>
+          
+          <text x="480" y="66" fill="#1b1d1f" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">收到使用者訊息</text>
+        </g>
+        <g>
+          <rect x="380" y="116" width="200" height="52" rx="2" fill="#e9ecea"/>
+          <rect x="380" y="116" width="200" height="52" rx="2" fill="#ffffff" stroke="#1b1d1f" stroke-width="1.4"/>
+          <path d="M381.2 157.5H569.7L576 161L569.7 164.5H381.2Z" fill="#15803d"/><rect x="475.1" y="157.5" width="7" height="7" fill="#1b1d1f"/>
+          <text x="480" y="135" fill="#1b1d1f" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">壓縮檢查並呼叫 LLM</text><text x="480" y="149" fill="#474d4b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">compact · llm.complete</text>
+        </g>
+        <g>
+          <polygon points="480,204 576,240 480,276 384,240" fill="#e9ecea"/>
+          <polygon points="480,204 576,240 480,276 384,240" fill="#ffd21f" stroke="#1b1d1f" stroke-width="1.4"/>
+          <text x="480" y="244" fill="#141517" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">需要呼叫工具？</text>
+        </g>
+        <g>
+          <rect x="104" y="216" width="184" height="48" rx="20" fill="#e9ecea"/>
+          <rect x="104" y="216" width="184" height="48" rx="20" fill="#15803d" stroke="#1b1d1f" stroke-width="1.4"/>
+          
+          <text x="196" y="238" fill="#f9f8f4" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">輸出最終回覆</text><text x="196" y="252" fill="#ffffff" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">turn.finished</text>
+        </g>
+        <g>
+          <polygon points="480,316 576,352 480,388 384,352" fill="#e9ecea"/>
+          <polygon points="480,316 576,352 480,388 384,352" fill="#15803d" stroke="#1b1d1f" stroke-width="1.4"/>
+          <text x="480" y="356" fill="#f9f8f4" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">Policy 權限判定</text>
+        </g>
+        <g>
+          <rect x="104" y="328" width="184" height="48" rx="2" fill="#e9ecea"/>
+          <rect x="104" y="328" width="184" height="48" rx="2" fill="#ffffff" stroke="#1b1d1f" stroke-width="1.4"/>
+          <path d="M105.2 365.5H277.7L284 369L277.7 372.5H105.2Z" fill="#15803d"/><rect x="191.1" y="365.5" width="7" height="7" fill="#1b1d1f"/>
+          <text x="196" y="345" fill="#1b1d1f" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">回傳規則拒絕錯誤</text><text x="196" y="359" fill="#474d4b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">is_error · deny rule</text>
+        </g>
+        <g>
+          <polygon points="764,316 856,352 764,388 672,352" fill="#e9ecea"/>
+          <polygon points="764,316 856,352 764,388 672,352" fill="#ffd21f" stroke="#1b1d1f" stroke-width="1.4"/>
+          <text x="764" y="356" fill="#141517" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">使用者核准？</text>
+        </g>
+        <g>
+          <rect x="672" y="216" width="184" height="48" rx="2" fill="#e9ecea"/>
+          <rect x="672" y="216" width="184" height="48" rx="2" fill="#ffffff" stroke="#1b1d1f" stroke-width="1.4"/>
+          <path d="M673.2 253.5H845.7L852 257L845.7 260.5H673.2Z" fill="#15803d"/><rect x="759.1" y="253.5" width="7" height="7" fill="#1b1d1f"/>
+          <text x="764" y="233" fill="#1b1d1f" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">回傳拒絕／逾時錯誤</text><text x="764" y="247" fill="#474d4b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">is_error · deny / timeout</text>
+        </g>
+        <g>
+          <rect x="380" y="432" width="200" height="56" rx="2" fill="#e9ecea"/>
+          <rect x="380" y="432" width="200" height="56" rx="2" fill="#ffffff" stroke="#1b1d1f" stroke-width="1.4"/>
+          <path d="M381.2 477.5H569.7L576 481L569.7 484.5H381.2Z" fill="#15803d"/><rect x="475.1" y="477.5" width="7" height="7" fill="#1b1d1f"/>
+          <text x="480" y="453" fill="#1b1d1f" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif" text-anchor="middle">執行工具並寫回結果</text><text x="480" y="467" fill="#474d4b" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Local / Sandbox Pod</text>
+        </g>
+        
+        <line x1="40" y1="524" x2="920" y2="524" stroke="rgba(27,29,31,0.14)" stroke-width="0.8"/>
+        <text x="40" y="540" fill="#474d4b" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND · SHAPE CARRIES TYPE</text>
+        <rect x="40" y="556" width="24" height="12" rx="6" fill="#f6f7f6" stroke="rgba(27,29,31,0.42)" stroke-width="1"/>
+        <text x="72" y="566" fill="#474d4b" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">起點／終點</text>
+        <rect x="160" y="556" width="24" height="12" rx="2" fill="#ffffff" stroke="#1b1d1f" stroke-width="1"/>
+        <text x="192" y="566" fill="#474d4b" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">執行步驟</text>
+        <polygon points="272,562 284,556 296,562 284,568" fill="#ffd21f" stroke="#1b1d1f" stroke-width="1"/>
+        <text x="304" y="566" fill="#474d4b" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">條件判斷</text>
+        <rect x="384" y="556" width="16" height="12" rx="2" fill="#15803d" stroke="#15803d" stroke-width="1"/>
+        <text x="408" y="566" fill="#474d4b" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">焦點節點</text>
+        <path d="M 488,562 L 508,562" fill="none" stroke="#15803d" stroke-width="4.5" stroke-linejoin="round"/><path d="M 488,562 L 508,562" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="8,8" stroke-dashoffset="-3"/><polygon points="516,562 507,567.6 507,556.4" fill="#15803d"/>
+        <text x="524" y="566" fill="#474d4b" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">放行／完成路徑</text>
+        <path d="M 636,562 L 656,562" fill="none" stroke="#474d4b" stroke-width="4.5" stroke-linejoin="round"/><path d="M 636,562 L 656,562" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="8,8" stroke-dashoffset="-3"/><polygon points="664,562 655,567.6 655,556.4" fill="#474d4b"/>
+        <text x="672" y="566" fill="#474d4b" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">一般分支</text>
+        <path d="M 748,562 L 768,562" fill="none" stroke="#474d4b" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6,5"/><polygon points="776,562 767,567.6 767,556.4" fill="#474d4b"/>
+        <text x="784" y="566" fill="#474d4b" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif">回到下一輪 LLM</text>
+        
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

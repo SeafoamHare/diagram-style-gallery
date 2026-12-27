@@ -1,5 +1,6 @@
+import { readDecorations } from "../../../../core/draw/decorations.js";
 import { PAPERS } from "../../../../core/paper.js";
-import { sanitizeRecipe } from "../../../../core/style/recipe.js";
+import { sanitizeRecipe, withoutOptional } from "../../../../core/style/recipe.js";
 import type { OwnDrawing } from "../../../../core/types";
 import { BASE_RECIPE } from "../own-styles";
 import { KEYS, readJson, write } from "../storage";
@@ -9,12 +10,13 @@ const MOST_OLDER = 10;
 type Raw = Record<string, unknown>;
 const isDrawing = (value: unknown): value is Raw & { source: string } => typeof (value as Raw | null)?.source === "string";
 
-export const toKeep = ({ source, title, focus, dir, paper }: Raw & { source: string } | OwnDrawing): OwnDrawing => ({
+export const toKeep = ({ source, title, focus, dir, paper, decorations }: Raw & { source: string } | OwnDrawing): OwnDrawing => ({
   source,
   title: String(title || ""),
   focus: typeof focus === "string" ? focus : undefined,
   dir: typeof dir === "string" && /^(?:LR|TD)$/.test(dir) ? dir : undefined,
   paper: typeof paper === "string" && Object.hasOwn(PAPERS, paper) ? paper : undefined,
+  decorations: readDecorations(decorations),
 });
 
 let savedDiagram = "";
@@ -52,7 +54,7 @@ export function readDraft(): Look | null {
   if (invalid.length) return null;
   const look: Look = {
     recipe,
-    original: sanitizeRecipe({ ...(saved.original as Raw | undefined) }, recipe).recipe,
+    original: saved.original ? sanitizeRecipe({ ...(saved.original as Raw) }, withoutOptional(recipe)).recipe : recipe,
     name: String(saved.name || ""),
     baseId: String(saved.baseId || ""),
     mainColor: /^#[\da-f]{6}$/i.test(String(saved.mainColor)) ? String(saved.mainColor) : "",

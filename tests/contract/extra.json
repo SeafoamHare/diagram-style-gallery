@@ -625,7 +625,25 @@
   "false 3.77",
   "false 1.06",
   "false 1.57",
-  "false 1.39"
+  "false 1.39",
+  "false 1.75",
+  "false 1.05",
+  "false 1.21",
+  "true 7.90",
+  "false 1.58",
+  "false 1.56",
+  "false 1.10",
+  "false 1.47",
+  "false 1.05",
+  "false 1.20",
+  "false 1.01",
+  "false 1.03",
+  "false 1.17",
+  "false 1.66",
+  "false 1.15",
+  "false 1.03",
+  "false 1.13",
+  "false 1.89"
  ],
  "contrast mended": [
   "iY-xKLqwkI",
@@ -885,7 +903,25 @@
   "i6hVxIAqJ8",
   "imOtfHqskT",
   "oTa0ZqfTPN",
-  "g0UdGi2Dd4"
+  "g0UdGi2Dd4",
+  "5Nhr9SvzIU",
+  "BYOiquuPkq",
+  "dgRqZ7wq8b",
+  "gn7vcaFmxu",
+  "8n0IK9BsS-",
+  "q4OYOswV_1",
+  "pmVs0kxWUM",
+  "livUYdpe3N",
+  "uURJLWl5tC",
+  "dlwuWRpqaa",
+  "8oAckH6Ud6",
+  "Q0tbN2CgaZ",
+  "tRideJON8f",
+  "UlVVS20Lcb",
+  "7N1v8BVTfb",
+  "BNZuXd1CX7",
+  "qt57PTUYIT",
+  "QWJTT3yclw"
  ],
  "materials": [
   "CONCRETE · FLUTED GLASS · GALLERY FRAME",
@@ -930,7 +966,10 @@
   "PLAIN PAPER · COLOUR BLOCKS",
   "ENGINEERING GRID · SKETCH",
   "PLAIN PAPER · SOLID FOCUS",
-  "PLAIN PAPER · SOLID FOCUS"
+  "PLAIN PAPER · SOLID FOCUS",
+  "PLAIN PAPER · MARKET HALL · INTERCHANGE",
+  "PLAIN PAPER · PLATFORM · STATION SIGN",
+  "PLAIN PAPER · IRON FENCE · BALCONY FRONT"
  ],
  "short names": [
   "素面純紙",
@@ -975,6 +1014,14 @@
   "Low-iron clear glass",
   "暗色煙燻玻璃",
   "Dark smoked glass",
+  "路網分區",
+  "Map zones",
+  "市場大棚",
+  "Market hall",
+  "月台",
+  "Platform",
+  "鐵柵圍欄",
+  "Iron fence",
   "無五金",
   "none",
   "上下細鋁框軌道",
@@ -997,6 +1044,12 @@
   "Solid colour blocks by role with heavy outlines",
   "手繪白板位移抖動筆觸",
   "Hand-drawn whiteboard wobble",
+  "轉乘站框",
+  "Interchange",
+  "站名牌",
+  "Station sign",
+  "陽台立面",
+  "Balcony front",
   "現代無襯線",
   "Modern sans",
   "編輯部襯線",
@@ -1027,6 +1080,12 @@
   "Seal",
   "圓方三角",
   "Circle, square, triangle",
+  "街道名牌",
+  "Street nameplate",
+  "月台站名牌",
+  "Platform sign",
+  "琺瑯路牌",
+  "Enamel plaque",
   "三顆按鈕點",
   "Three button dots",
   "路線標",
@@ -1048,7 +1107,29 @@
   "螢幕框",
   "Screen bezel",
   "視窗邊",
-  "Window edge"
+  "Window edge",
+  "導盲磚",
+  "Tactile paving",
+  "細線與三角箭頭",
+  "Fine lines with triangle arrowheads",
+  "路網粗線",
+  "Route lines",
+  "鐵道線",
+  "Railway lines",
+  "鍛鐵線",
+  "Wrought iron",
+  "無標記",
+  "No marker",
+  "雙層巴士",
+  "Double-decker bus",
+  "小電車",
+  "Railway car",
+  "無標記",
+  "No markers",
+  "一對帽子",
+  "Pair of hats",
+  "車票與紀念章",
+  "Ticket and stamp"
  ],
  "headings": [
   "PBitn8mLYi",
@@ -1093,7 +1174,10 @@
   "HpGMVzFLUV",
   "XfqW8IKDIM",
   "NDF6kTWEIW",
-  "tFtWsCh_hu"
+  "tFtWsCh_hu",
+  "W2gr_6a08e",
+  "yenV_BVbYX",
+  "cBp_xfzNBe"
  ],
  "example titles": [
   {
@@ -1164,7 +1248,10 @@
   "nixK7Ecyfm",
   "bOlRRc-iD5",
   "kYVfgGD3rm",
-  "lIhFhuk5HQ"
+  "lIhFhuk5HQ",
+  "o2wAZeLr97",
+  "F4NkLUmZn3",
+  "jR5H8GU4A6"
  ],
  "advice for AI": [
   "MaV7JKqs1_",
@@ -1209,7 +1296,10 @@
   "MDvpuwaZNX",
   "eEKcfddMaH",
   "PG8TQkmoWF",
-  "ezp4y_VvDL"
+  "ezp4y_VvDL",
+  "MINvKVfFQL",
+  "ncmZpu1Ndb",
+  "qN9y03CNYD"
  ],
  "own styles": [
   "wBiFkUEu3w",
@@ -1254,6 +1344,9 @@
   "g2mf1xVWOZ",
   "JioYO2HXJh",
   "08hKv2Y0f4",
-  "fri3dRxsUB"
+  "fri3dRxsUB",
+  "QowhLMHtq5",
+  "aHMJG8_UMi",
+  "_jjLiwHGs8"
  ]
 }

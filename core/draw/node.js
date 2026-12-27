@@ -3,6 +3,7 @@ import { FONT, LINE, escapeHtml } from "../text.js";
 import { blendHex, hexToRgbStr, isDarkHex, legible, onSolid, solidFace } from "./colour.js";
 import { FONT_MONO, FONT_SANS } from "./fonts.js";
 import { handLine, handOutline } from "./line.js";
+import { balcony, enamelRim, stationBand } from "./signs.js";
 
 function renderTextBlock({ x, y, w, h, titleLines, subLines }, titleFill, subFill, bodyFont) {
   const cx = x + w / 2;
@@ -19,11 +20,15 @@ function renderTextBlock({ x, y, w, h, titleLines, subLines }, titleFill, subFil
   return out.join("");
 }
 
+export const OUTLINE = { interchange: 2.8, "station-sign": 1.4, balcony: 1.2 };
+export const PLAQUE_RIM = 3.6;
+
 const nodeRef = (n) => (n && n.id !== undefined ? ` data-node="${escapeHtml(n.id)}"` : "");
 
 export function renderNodeBox(r, p, opts) {
   const { x, y, w, h, kind, tag, title, sub } = opts;
-  const rx = opts.rxOverride !== undefined ? opts.rxOverride : r.nodeRadius;
+  const wantedRx = opts.rxOverride !== undefined ? opts.rxOverride : r.nodeRadius;
+  const rx = r.nodeStyle === "balcony" && wantedRx < 16 ? 0 : wantedRx;
   const inkRgb = hexToRgbStr(r.inkColor);
   const accRgb = hexToRgbStr(r.accentColor);
   const fxAttr = r.shadowMode !== "none" ? ` filter="url(#${p}-node-fx)"` : "";
@@ -66,6 +71,9 @@ export function renderNodeBox(r, p, opts) {
   if (solid) fill = solid;
   if (solid || r.nodeStyle === "color-block") stroke = r.inkColor;
   if (r.nodeStyle === "color-block") strokeW = Math.max(sw, r.strokeWeight);
+  if (OUTLINE[r.nodeStyle]) strokeW = isDashed ? Math.min(2, OUTLINE[r.nodeStyle]) : OUTLINE[r.nodeStyle];
+  if (r.nodeStyle === "interchange" && kind === "input") stroke = r.inkColor;
+  if (r.nodeStyle === "balcony" && isHero) [stroke, strokeW] = [r.trimColor, PLAQUE_RIM];
 
   const rev = solid && onSolid(solid);
   const accented = kind === "hero" || kind === "sandbox";
@@ -75,6 +83,8 @@ export function renderNodeBox(r, p, opts) {
   const tagStroke = rev ? rev.line : accented ? `rgba(${accRgb},0.50)` : `rgba(${inkRgb},0.28)`;
 
   let trim = "";
+  let lift = 0;
+  const isTight = tag && h <= 56;
   const isPill = rx >= 16;
   const [ry, hx] = [CYL_RY, HEX_INSET];
   let outline = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"`;
@@ -107,14 +117,29 @@ export function renderNodeBox(r, p, opts) {
         const barCol = isHero ? r.accentColor : (kind === "input" ? r.linkColor : r.trimColor);
         trim = `<line x1="${x + 2.5}" y1="${y + 1}" x2="${x + 2.5}" y2="${y + h - 1}" stroke="${barCol}" stroke-width="4.5"/>`;
       }
+    } else if (r.nodeStyle === "station-sign") {
+      const inset = Math.max(0.7, rx * 0.6);
+      const [strip, spot] = isHero ? [rev.title, r.inkColor] : [r.accentColor, solid ? rev.title : r.inkColor];
+      const thick = isTight ? 4 : 7;
+      trim = stationBand({ x: x + inset, y: y + h - thick - 3.5, w: w - inset - 4 }, thick, strip, spot);
+      lift = tag && !isTight && h < 90 ? 8 : 5;
+    } else if (r.nodeStyle === "balcony" && isHero) {
+      trim = enamelRim(opts, titleFill, !tag);
+      lift = isTight ? 4 : 0;
+    } else if (r.nodeStyle === "balcony") {
+      trim = balcony(opts, isTight ? 5 : 9, { stone: r.nodeSecondary, moulding: r.mutedColor, iron: r.inkColor });
+      lift = tag && !isTight && h < 90 ? 7 : 4;
     }
+  }
+  if (r.nodeStyle === "balcony" && isPill && !isHero && !isDashed) {
+    trim = `<rect x="${x + 3.5}" y="${y + 3.5}" width="${w - 7}" height="${h - 7}" rx="${Math.max(0, rx - 3.5)}" fill="none" stroke="${stroke}" stroke-width="0.7"/>`;
   }
 
   const bodyFont = r.titleFont === "mono" ? FONT_MONO : FONT_SANS;
   const cx = x + w / 2;
   let textMarkup = "";
   if (opts.titleLines) {
-    textMarkup = renderTextBlock(lid ? { ...opts, y: y + ry } : opts, titleFill, subFill, bodyFont);
+    textMarkup = renderTextBlock({ ...opts, y: y + (lid ? ry : 0) - lift }, titleFill, subFill, bodyFont);
   } else if (tag) {
     const tagW = Math.max(28, tag.length * 5.6 + 10);
     const tagY = h <= 56 ? y + 4 : y + 8;
@@ -124,12 +149,12 @@ export function renderNodeBox(r, p, opts) {
 
   if (opts.titleLines) {
   } else if (sub) {
-    const titleY = tag ? (h >= 90 ? y + 48 : h <= 56 ? y + 32 : y + 40) : (y + h / 2 - 2);
+    const titleY = (tag ? (h >= 90 ? y + 48 : h <= 56 ? y + 32 : y + 40) : (y + h / 2 - 2)) - lift;
     const subY = titleY + (h >= 90 ? 20 : h <= 56 ? 14 : 16);
     textMarkup += `<text x="${cx}" y="${titleY}" fill="${titleFill}" font-size="12" font-weight="600" font-family="${bodyFont}" text-anchor="middle">${title}</text>`;
     textMarkup += `<text x="${cx}" y="${subY}" fill="${subFill}" font-size="9" font-family="${FONT_MONO}" text-anchor="middle">${sub}</text>`;
   } else {
-    textMarkup += `<text x="${cx}" y="${y + h / 2 + 4}" fill="${titleFill}" font-size="12" font-weight="600" font-family="${bodyFont}" text-anchor="middle">${title}</text>`;
+    textMarkup += `<text x="${cx}" y="${y + h / 2 + 4 - lift}" fill="${titleFill}" font-size="12" font-weight="600" font-family="${bodyFont}" text-anchor="middle">${title}</text>`;
   }
 
   return `
@@ -150,9 +175,11 @@ export function renderDiamond(r, p, cx, cy, rxHalf, ryHalf, label, isHero, block
   const fill = solid || isHero
     ? solid || (r.nodeStyle === "wood-core" ? `url(#${p}-wood-grain)` : r.nodeHeroFill)
     : r.nodeSurface;
-  const stroke = isHero && !solid ? r.accentColor : r.inkColor;
+  const isPlaque = r.nodeStyle === "balcony" && isHero;
+  const stroke = isPlaque ? r.trimColor : isHero && !solid ? r.accentColor : r.inkColor;
   const txtFill = solid ? onSolid(solid).title : r.inkColor;
-  const sw = isHero ? Math.max(1.2, r.strokeWeight + 0.15) : Math.max(1, r.strokeWeight);
+  const sw = isPlaque ? PLAQUE_RIM : OUTLINE[r.nodeStyle] || (isHero ? Math.max(1.2, r.strokeWeight + 0.15) : Math.max(1, r.strokeWeight));
+  const inner = r.nodeStyle === "balcony" ? `<polygon points="${cx},${cy - ryHalf + 5} ${cx + rxHalf - 10},${cy} ${cx},${cy + ryHalf - 5} ${cx - rxHalf + 10},${cy}" fill="none" stroke="${isHero ? txtFill : stroke}" stroke-width="0.8"/>` : "";
   const bodyFont = r.titleFont === "mono" ? FONT_MONO : FONT_SANS;
 
   return `
@@ -160,7 +187,7 @@ export function renderDiamond(r, p, cx, cy, rxHalf, ryHalf, label, isHero, block
           <polygon points="${pts}" fill="${r.wallColor}"${fxAttr}/>
           ${r.nodeStyle === "sketchy"
           ? `<polygon points="${pts}" fill="${fill}"/>${isHero ? `<polygon points="${pts}" fill="url(#${p}-hatch)"/>` : ""}<path d="${handLine([[cx, cy - ryHalf], [cx + rxHalf, cy], [cx, cy + ryHalf], [cx - rxHalf, cy]], true, cx * 7 + cy * 13)}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round"/>`
-          : `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`}
+          : `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>${inner}`}
           ${block
           ? renderTextBlock(block, txtFill, solid ? txtFill : r.mutedColor, bodyFont)
           : `<text x="${cx}" y="${cy + 4}" fill="${txtFill}" font-size="12" font-weight="600" font-family="${bodyFont}" text-anchor="middle">${label}</text>`}

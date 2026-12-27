@@ -303,6 +303,125 @@ test.describe("style, colour and highlight", () => {
     }
   });
 
+  test("a line style can be put on any style, travels in the address and can be taken off again", async ({ page }) => {
+    await page.goto("./#composer/mine/blueprint");
+    await source(page).fill("一 -> 二\n一 -> 三");
+    await expect(boxes(page)).toHaveCount(3);
+    const plain = await markup(page);
+    await page.click("#advanced > summary");
+    await page.click('[data-toggle-layer="colors"]');
+    await expect(page.locator('[data-field="lineStyle"].active')).toHaveAttribute("data-val", "none");
+    await page.click('[data-field="lineStyle"][data-val="metro"]');
+    await expect.poll(() => markup(page)).not.toBe(plain);
+    const metro = await markup(page);
+    await page.reload();
+    await expect.poll(() => markup(page)).toBe(metro);
+    await page.click("#advanced > summary");
+    await page.click('[data-toggle-layer="colors"]');
+    await page.click('[data-field="lineStyle"][data-val="none"]');
+    await expect(page.locator('[data-field="lineStyle"].active')).toHaveAttribute("data-val", "none");
+    await expect.poll(() => markup(page)).not.toBe(metro);
+  });
+
+  test("a decoration is picked like a colour and put on any box, swapped, taken off and put back", async ({ page }) => {
+    await page.goto("./#composer/mine/blueprint");
+    await source(page).fill("一 -> 二？\n二？ -> 三：是\n二？ -> 四：否");
+    await expect(page.locator('#composerStage [data-node="四"]')).toBeVisible();
+    const plain = await markup(page);
+    const kept = async () => JSON.parse(await stored(page, "dsg_my_diagram_v1")).decorations;
+    const pick = (kind: string) => page.click(`#decorations [data-decoration="${kind}"]`);
+    const box = (id: string) => page.click(`#composerStage [data-node="${id}"]`);
+    await page.click("#advanced > summary");
+    await expect(page.locator("#btnNoDecorations")).toBeHidden();
+    await pick("bus");
+    await expect(page.locator("#decorationNote")).toContainText("雙層巴士");
+    await box("二？");
+    await box("三");
+    await pick("bowler");
+    await box("三");
+    await box("一");
+    await expect(page.locator("#boxEdit")).toBeHidden();
+    await expect.poll(kept).toEqual({ "二？": "bus", 三: "bowler", 一: "bowler" });
+    await box("一");
+    await expect.poll(kept).toEqual({ "二？": "bus", 三: "bowler" });
+    const chosen = await markup(page);
+    expect(chosen).not.toBe(plain);
+    await page.click("#btnNoDecorations");
+    await expect.poll(() => markup(page)).toBe(plain);
+    await page.click("#btnNoDecorations");
+    await expect.poll(() => markup(page)).toBe(chosen);
+    await pick("none");
+    await box("二？");
+    await expect.poll(kept).toEqual({ 三: "bowler" });
+    await page.keyboard.press("Escape");
+    await box("三");
+    await expect(page.locator("#boxEdit")).toBeVisible();
+  });
+
+  test("decorations follow their box when it is renamed, and stay after a style change, a reload and in a shared link", async ({ page }) => {
+    await page.goto("./#composer/mine/blueprint");
+    await source(page).fill("一\n二\n三");
+    await expect(page.locator('#composerStage [data-node="三"]')).toBeVisible();
+    const kept = async () => JSON.parse(await stored(page, "dsg_my_diagram_v1")).decorations;
+    await page.click("#advanced > summary");
+    await page.click('#decorations [data-decoration="train"]');
+    await page.focus('#composerStage [data-node][tabindex="0"]');
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Enter");
+    await expect.poll(kept).toEqual({ 二: "train" });
+    await expect(page.locator('#composerStage [data-node="二"]')).toBeFocused();
+    await page.keyboard.press("Escape");
+    await source(page).fill("一\n第二步\n三");
+    await expect.poll(kept).toEqual({ 第二步: "train" });
+    await boxes(page).nth(1).click();
+    await page.fill("#boxName", "檢查");
+    await page.keyboard.press("Enter");
+    await expect.poll(kept).toEqual({ 檢查: "train" });
+    await page.click('#decorations [data-decoration="bus"]');
+    await page.click('#composerStage [data-node="三"]');
+    await expect.poll(kept).toEqual({ 檢查: "train", 三: "bus" });
+    await page.keyboard.press("Escape");
+    await source(page).fill("一\n檢查");
+    await expect(boxes(page)).toHaveCount(2);
+    await page.locator('[data-pick="memphis"]').first().click();
+    const chosen = await markup(page);
+    expect(chosen).toContain("M2 0.8H35.4");
+    await page.reload();
+    await expect.poll(() => markup(page)).toBe(chosen);
+    await page.evaluate(() => { navigator.share = undefined as never; navigator.clipboard.writeText = async (text) => { document.title = text; }; });
+    await page.click("#btnCompShare");
+    await expect(page).toHaveTitle(/#r\//);
+    const [address = ""] = (await page.title()).match(/#r\/\S+/) ?? [];
+    const shared = Buffer.from(address.slice(3), "base64url").toString();
+    expect(shared).toContain('{"檢查":"train"}');
+    expect(shared).not.toContain("三");
+    await page.evaluate(() => localStorage.clear());
+    await page.goto(`./${address}`);
+    await page.reload();
+    await expect.poll(() => markup(page)).toBe(chosen);
+  });
+
+  test("a style may come with decorations, and each of them can be changed or taken off", async ({ page }) => {
+    await page.goto("./#composer/mine/london");
+    await source(page).fill("flowchart LR\n s([開始]) --> a[檢查]:::core\n a --> e([結束])");
+    await expect(page.locator('#composerStage [data-node="e"]')).toBeVisible();
+    const opening = await markup(page);
+    const kept = async () => JSON.parse(await stored(page, "dsg_my_diagram_v1")).decorations;
+    expect(await kept()).toBeUndefined();
+    await page.click("#advanced > summary");
+    await page.click('#decorations [data-decoration="stamp"]');
+    await page.click('#composerStage [data-node="e"]');
+    await expect.poll(kept).toEqual({ s: "bowler", a: "bus", e: "stamp" });
+    await page.click('#decorations [data-decoration="flower-hat"]');
+    await page.click('#composerStage [data-node="e"]');
+    await expect.poll(() => markup(page)).toBe(opening);
+    await page.click("#btnNoDecorations");
+    await expect.poll(kept).toEqual({});
+    await page.reload();
+    await expect(boxes(page)).toHaveCount(3);
+    expect(await markup(page)).not.toContain('width="34" height="19.5"');
+  });
+
   test("a box is renamed, highlighted and followed by another one on the picture itself", async ({ page }) => {
     await page.goto("./#composer");
     await source(page).fill("一 -> 二\n二 -> 三");
