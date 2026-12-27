@@ -15,7 +15,7 @@ const all = gallery.styles.map((id) => ({ id, ...json(`styles/${id}/style.json`)
 export const styles = all.filter((s) => s.recipe).map((s) => ({ id: s.id, name: s.name.zh, recipe: s.recipe }));
 export const BASE_RECIPE = styles.find((s) => s.id === "concrete-fluted").recipe;
 export const OPTIONS = Object.fromEntries(
-  ["wallTexture", "lightMode", "shadowMode", "glassType", "glassHardware", "nodeStyle", "titleFont", "headerBar", "frame", "lineStyle", "startMark", "focusMark", "endMark"].map((group) => [group, optionsOf(group)]),
+  ["wallTexture", "lightMode", "shadowMode", "glassType", "glassHardware", "nodeStyle", "titleFont", "headerBar", "frame", "lineStyle", "focusMark", "endMarks"].map((group) => [group, optionsOf(group)]),
 );
 export const PAPERS = Object.keys(papers);
 export const texts = templates.flatMap((x) => ["zh", "en"].flatMap((lang) => [

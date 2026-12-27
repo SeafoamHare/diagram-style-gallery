@@ -6,7 +6,6 @@ import { type Maker, updateAddress } from "../router";
 import { KEYS } from "../storage";
 import { startBoxEditor } from "./box-editor";
 import { drawAgain, loadDiagrams, onPhoneTurned, openTemplateId, readsAsDiagram, reloadOlder, useTemplate, useText } from "./diagram";
-import { startExtrasPanel } from "./extras-panel";
 import { startKeeping } from "./keep-style";
 import { openDrawLink, openRecipeLink } from "./links";
 import { startMaterialsPanel } from "./materials-panel";
@@ -65,7 +64,6 @@ export function startMaker(): Maker {
   startBoxEditor();
   startTextPanel();
   startStylePanel();
-  startExtrasPanel();
   startMaterialsPanel();
   startExampleSwitch();
   startTakeAway();

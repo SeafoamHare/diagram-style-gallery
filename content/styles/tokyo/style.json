@@ -7,13 +7,13 @@
   "tags": ["城市", "彩色", "高對比"],
   "inspiration": { "zh": "日本車站的站名牌、地圖上的鐵道符號、黃色導盲磚、硬紙車票與車站紀念章", "en": "Japanese station signs, the railway symbol on maps, yellow tactile paving, card tickets and station stamps" },
   "summary": {
-    "zh": "方塊是站名牌，底部色帶指向下一站；連線是地圖上的黑白鐵道，判斷用警示黃，圖的底邊鋪一排導盲磚。起點掛一張剪過的車票，重點方塊上停一節小電車，終點蓋一枚櫻花紀念章。",
-    "en": "Boxes are station signs whose bands point to the next stop. Lines are the black-and-white railways of a map, decisions are warning yellow, and a row of tactile paving runs along the bottom. A punched ticket hangs on the starting box, a small railway car stops on the key box and the last box gets a cherry blossom stamp."
+    "zh": "方塊是站名牌，底部色帶指向下一站；連線是地圖上的黑白鐵道，判斷用警示黃，圖的底邊鋪一排導盲磚。起點掛一張剪過的車票，重點方塊上停一節小電車，最後的結束蓋一枚櫻花紀念章。",
+    "en": "Boxes are station signs whose bands point to the next stop. Lines are the black-and-white railways of a map, decisions are warning yellow, and a row of tactile paving runs along the bottom. A punched ticket hangs on the starting box, a small railway car stops on the key box and the last end box gets a cherry blossom stamp."
   },
   "bestFor": { "zh": "有固定順序的流程、交通與物流、新人上手指南", "en": "Step-by-step processes, transport and logistics, onboarding guides" },
   "spec": {
-    "zh": "月台灰 #e9ecea，白色站名牌配墨框 #1b1d1f 與 7px 綠色帶 #15803d，主角方塊實心綠。連線是 5.6px 黑白相間的鐵道線，判斷菱形實心黃 #ffd21f。整張圖只有一張硬紙車票，掛在起點方塊左上角；一節 40px 寬的白色小電車，停在第一個重點方塊右上緣；一枚直徑 26px 的朱紅 #c8402f 櫻花圓章，蓋在終點方塊的右上角。三樣都不含標誌、文字或特定車款。",
-    "en": "Platform grey #e9ecea; white station signs with ink outlines #1b1d1f and a 7px green band #15803d, the key box in solid green. Lines are 5.6px black-and-white railway tracks and decisions are solid yellow #ffd21f. There is one card ticket on the top left of the starting box, one white 40px railway car on the top right edge of the first key box, and one round 26px cherry blossom stamp in vermilion #c8402f on the top right of the last box, with no logo, lettering or particular model."
+    "zh": "月台灰 #e9ecea，白色站名牌配墨框 #1b1d1f 與 7px 綠色帶 #15803d，主角方塊實心綠。連線是 5.6px 黑白相間的鐵道線，判斷菱形實心黃 #ffd21f。整張圖只有一張硬紙車票，掛在起點方塊左上角；一節 40px 寬的白色小電車，停在第一個重點方塊右上緣；一枚直徑 26px 的朱紅 #c8402f 櫻花圓章，蓋在最後一個結束的右上角。三樣都不含標誌、文字或特定車款。",
+    "en": "Platform grey #e9ecea; white station signs with ink outlines #1b1d1f and a 7px green band #15803d, the key box in solid green. Lines are 5.6px black-and-white railway tracks and decisions are solid yellow #ffd21f. There is one card ticket on the top left of the starting box, one white 40px railway car on the top right edge of the first key box, and one round 26px cherry blossom stamp in vermilion #c8402f on the top right of the last end box, with no logo, lettering or particular model."
   },
   "swatches": [
     { "hex": "#e9ecea", "zh": "月台灰", "en": "Platform grey" },
@@ -53,8 +53,7 @@
     "headerBar": "platform",
     "frame": "tactile",
     "lineStyle": "rail",
-    "startMark": "ticket",
     "focusMark": "train",
-    "endMark": "stamp"
+    "endMarks": "ticket"
   }
 }

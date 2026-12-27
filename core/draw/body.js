@@ -1,11 +1,14 @@
 import { FONT, escapeHtml, textWidth } from "../text.js";
 import { blendHex, hexToRgbStr, isDarkHex, legible } from "./colour.js";
 import { inkOf } from "./connector.js";
+import { endsOf } from "./ends.js";
 import { FONT_MONO } from "./fonts.js";
 import { handLine } from "./line.js";
 import { renderFocusMark } from "./mark.js";
 import { getGlassMaskColor, renderGlassPane, renderRoofs } from "./material.js";
 import { namesOf, renderName } from "./names.js";
+
+const endBoxes = (r, plan) => endsOf(r, plan).map((end) => end.box);
 
 export function sequenceBody(r, p, plan, { tone, drawLink, drawNode, stops }) {
   const glass = getGlassMaskColor(r);
@@ -42,7 +45,7 @@ export function sequenceBody(r, p, plan, { tone, drawLink, drawNode, stops }) {
       : `${face} stroke="${r.mutedColor}" stroke-width="0.9"/>`;
     return `${edge}<path d="M${+(n.x + n.w - 10).toFixed(1)} ${n.y}v10h10" fill="none" stroke="${r.mutedColor}" stroke-width="0.9"/>${words(n.lines, +(n.x + n.w / 2).toFixed(1), n.y + 18, legible(r.inkColor, paper), "middle")}`;
   }).join("");
-  return `${groups}${renderRoofs(r, plan.groups)}${renderFocusMark(r, plan, titles.flat())}
+  return `${groups}${renderRoofs(r, plan.groups)}${renderFocusMark(r, plan.nodes, [...titles.flat(), ...endBoxes(r, plan)])}
         ${blocks}
         ${lifelines}
         ${bars}
@@ -66,8 +69,8 @@ export function flowBody(r, p, plan, { colourOf, drawLink, drawNode, stops }) {
     `<rect x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="${Math.min(r.nodeRadius, 2)}" fill="${inGlass(l) ? maskGlass : r.wallColor}"/>` +
     `<text x="${l.x + l.w / 2}" y="${l.y + 13}" fill="${legible(color, inGlass(l) ? maskGlass : r.wallColor)}" font-size="${FONT.label}" font-family="${FONT_MONO}" text-anchor="middle">${escapeHtml(l.text)}</text>`
   ).join("\n        ");
-  const taken = [...names.flat(), ...plan.edges.flatMap((e) => [...inkOf(r, e), ...(e.label ? [e.label] : [])])];
-  return `${zones}${renderRoofs(r, plan.clusters)}${renderFocusMark(r, plan, taken)}
+  const taken = [...names.flat(), ...endBoxes(r, plan), ...plan.edges.flatMap((e) => [...inkOf(r, e), ...(e.label ? [e.label] : [])])];
+  return `${zones}${renderRoofs(r, plan.clusters)}${renderFocusMark(r, plan.nodes, taken)}
         <g data-layer="connectors" style="cursor:pointer">
           ${plan.edges.map(drawLink).join("\n          ")}
         </g>

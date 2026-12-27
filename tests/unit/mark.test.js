@@ -100,12 +100,11 @@ test("a marker travels in a link with or without a line style, and other links s
   assert.deepEqual(decodeRecipe(code(marked), {}).recipe, marked);
   assert.deepEqual(decodeRecipe(code(LONDON), {}).recipe, LONDON);
   assert.equal(values(marked).length, 30);
-  const ended = { ...blueprint, endMark: "stamp" };
+  const ended = { ...blueprint, endMarks: "ticket" };
   assert.deepEqual(decodeRecipe(code(ended), {}).recipe, ended);
   assert.deepEqual(decodeRecipe(code(TOKYO), {}).recipe, TOKYO);
-  assert.equal(values(ended).length, 32);
-  assert.equal(values({ ...blueprint, startMark: "ticket" }).length, 31);
-  assert.equal(code({ ...blueprint, startMark: "none", endMark: "none" }), code(blueprint));
+  assert.equal(values(ended).length, 31);
+  assert.equal(code({ ...blueprint, endMarks: "none" }), code(blueprint));
   assert.equal(values({ ...blueprint, lineStyle: "metro" }).length, 29);
   assert.equal(code({ ...blueprint, focusMark: "none" }), code(blueprint));
 });
