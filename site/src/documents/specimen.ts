@@ -103,7 +103,9 @@ function readExcerpts(drawn: string) {
 function readPage(html: string) {
   const css = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n");
   const heading = first(css, /\bh1\s*\{([^}]*)\}/, 1);
-  const property = (name: string) => first(heading, new RegExp(`${name}:\\s*([^;]+);`), 1).trim();
+  const drawnTitle = [...first(html, /<h1\b[\s\S]*?<\/h1>/).matchAll(/<text\b[^>]*>/g)].map(([tag]) => attributesOf(tag))
+    .sort((a, b) => Number(b["font-size"]) - Number(a["font-size"]))[0] ?? {};
+  const property = (name: string) => first(heading, new RegExp(`${name}:\\s*([^;]+);`), 1).trim() || (drawnTitle[name] ?? "");
   const body = html.slice(html.indexOf("<body"), html.indexOf("<svg")).replace(/<!--[\s\S]*?-->/g, "");
   const isUsed = (selector: string) => {
     const name = first(selector, /\.([\w-]+)/, 1);
@@ -111,7 +113,7 @@ function readPage(html: string) {
   };
   const rule = (selector: string) => oneLine(first(css, new RegExp(`(?:^|\\n)\\s*${selector.replace(".", "\\.")}\\s*\\{[^}]*\\}`)));
   return {
-    title: { font: property("font-family"), size: property("font-size"), weight: property("font-weight"), spacing: property("letter-spacing") },
+    title: { font: property("font-family"), size: property("font-size").replace(/^\d+$/, "$&px"), weight: property("font-weight"), spacing: property("letter-spacing") },
     css: ["body", ".frame", ".eyebrow", "h1", ".diagram-container", "svg"].map(rule).filter(Boolean),
     fontVars: [...css.matchAll(/(--font-[\w-]+):\s*([^;]+);/g)].map((m) => `${m[1]}: ${m[2].trim()};`),
     fonts: first(html, /https:\/\/fonts\.googleapis\.com\/css2[^"]*/).replace(/&amp;/g, "&"),
@@ -124,7 +126,8 @@ function readPage(html: string) {
 }
 
 export function readSpecimen(html: string): Specimen {
-  const svg = first(html, /<svg\b[\s\S]*?<\/svg>/).replace(/<!--[\s\S]*?-->/g, "");
+  const pictures = html.match(/<svg\b[\s\S]*?<\/svg>/g) ?? [""];
+  const svg = pictures.reduce((a, b) => (b.length > a.length ? b : a)).replace(/<!--[\s\S]*?-->/g, "");
   const drawn = svg.replace(/<defs>[\s\S]*?<\/defs>/, "");
   return {
     viewBox: first(svg, /viewBox="([^"]+)"/, 1) || "0 0 960 600",
