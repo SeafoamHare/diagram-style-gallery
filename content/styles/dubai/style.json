@@ -1,0 +1,55 @@
+{
+  "name": { "zh": "杜拜・沙漠日光", "en": "Dubai Desert Sun" },
+  "category": "city",
+  "mode": "light",
+  "featured": false,
+  "added": "2026-12-27",
+  "tags": ["城市", "中東", "阿聯", "杜拜", "沙漠"],
+  "inspiration": { "zh": "沙漠的陽光，和波斯灣邊的玻璃高樓", "en": "Desert sun, and glass towers beside the Gulf" },
+  "summary": {
+    "zh": "沙金底加一道斜陽和硬邊影子，重點用海灣青。底部有哈里發塔、帆船飯店、沙丘和一隻駱駝。",
+    "en": "Golden sand with a shaft of sun and hard shadows, and Gulf teal for what matters. Burj Khalifa, Burj Al Arab, dunes and a camel stand along the bottom."
+  },
+  "bestFor": { "zh": "中東行程、房地產與建築、高級活動", "en": "Trips to the Middle East, property and architecture, premium events" },
+  "spec": {
+    "zh": "沙金底 #eed3a4 加一道斜射日光，4×5px 硬邊陰影，判斷和主角方塊為海灣青 #0c6470 實心反白字，起點與文字深棕 #3b2511，連線銅棕 #9a5410 1.4px，圓角 2px，底部赭石 #a77a45 天際線與沙丘。",
+    "en": "Golden sand #eed3a4 with a slanted shaft of sun and hard 4×5px shadows; decisions and the key box in solid Gulf teal #0c6470 with reversed text, start box and text in dark brown #3b2511, 1.4px copper #9a5410 connectors, 2px corners, and an ochre #a77a45 skyline with dunes."
+  },
+  "swatches": [
+    { "hex": "#eed3a4", "zh": "沙金", "en": "Golden sand" },
+    { "hex": "#fdf3df", "zh": "暖白", "en": "Warm white" },
+    { "hex": "#0c6470", "zh": "海灣青", "en": "Gulf teal" },
+    { "hex": "#9a5410", "zh": "銅棕", "en": "Copper" },
+    { "hex": "#a77a45", "zh": "赭石", "en": "Ochre" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#eed3a4",
+    "wallIntensity": 0.12,
+    "lightMode": "skylight",
+    "lightColor": "#fff6dc",
+    "lightOpacity": 0.22,
+    "shadowMode": "hard",
+    "shadowStrength": 0.14,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#111111",
+    "glassHardware": "none",
+    "nodeStyle": "solid-hero",
+    "nodeSurface": "#fdf3df",
+    "nodeSecondary": "#e4c38c",
+    "nodeHeroFill": "#0c6470",
+    "nodeRadius": 2,
+    "trimColor": "#a77a45",
+    "inkColor": "#3b2511",
+    "mutedColor": "#5f4323",
+    "accentColor": "#0c6470",
+    "linkColor": "#9a5410",
+    "strokeWeight": 1.4,
+    "titleFont": "sans",
+    "eyebrowTag": "DUBAI · 25.2°N 55.3°E",
+    "headerBar": "light-slit",
+    "frame": "skyline-dubai"
+  }
+}

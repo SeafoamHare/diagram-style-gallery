@@ -1,0 +1,55 @@
+{
+  "name": { "zh": "紐約・計程車黃", "en": "New York Cab Yellow" },
+  "category": "city",
+  "mode": "dark",
+  "featured": true,
+  "added": "2026-12-27",
+  "tags": ["城市", "美國", "紐約", "曼哈頓", "深色"],
+  "inspiration": { "zh": "黑底白字的地鐵站牌，和曼哈頓夜裡的黃色計程車", "en": "Black subway signs with white type, and yellow cabs in Manhattan at night" },
+  "summary": {
+    "zh": "像地鐵站牌的黑底白線，重點用計程車黃。底部有自由女神、布魯克林大橋和帝國大廈。",
+    "en": "Black with white lines like a subway sign, and cab yellow for what matters. The Statue of Liberty, Brooklyn Bridge and the Empire State Building stand along the bottom."
+  },
+  "bestFor": { "zh": "新創與產品簡報、活動行程、深色頁面", "en": "Start-up and product decks, event schedules, dark pages" },
+  "spec": {
+    "zh": "站牌黑 #17181b，白色 2.1px 粗線，標題上方一條白線，判斷和主角方塊為計程車黃 #f7c325 實心配黑字，直角無陰影，底部鋼灰 #6d727c 天際線。",
+    "en": "Sign black #17181b with 2.1px white lines and a white rule above the title; decisions and the key box in solid cab yellow #f7c325 with black text, square corners, no shadow, and a steel #6d727c skyline."
+  },
+  "swatches": [
+    { "hex": "#17181b", "zh": "站牌黑", "en": "Sign black" },
+    { "hex": "#25272c", "zh": "暗面", "en": "Dark panel" },
+    { "hex": "#f7c325", "zh": "計程車黃", "en": "Cab yellow" },
+    { "hex": "#ffffff", "zh": "純白", "en": "White" },
+    { "hex": "#6d727c", "zh": "鋼灰", "en": "Steel" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#17181b",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#111111",
+    "glassHardware": "none",
+    "nodeStyle": "solid-hero",
+    "nodeSurface": "#25272c",
+    "nodeSecondary": "#1f2125",
+    "nodeHeroFill": "#f7c325",
+    "nodeRadius": 0,
+    "trimColor": "#6d727c",
+    "inkColor": "#ffffff",
+    "mutedColor": "#c3c7ce",
+    "accentColor": "#f7c325",
+    "linkColor": "#ffffff",
+    "strokeWeight": 2.1,
+    "titleFont": "sans",
+    "eyebrowTag": "NEW YORK · 40.7°N 74.0°W",
+    "headerBar": "rule",
+    "frame": "skyline-new-york"
+  }
+}

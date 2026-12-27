@@ -118,10 +118,18 @@ function flowExcerpt(recipe: Recipe, defs: string) {
     if (name === "marker-end" && arrow) return ` marker-end="url(#${arrow})"`;
     return name === "fill" ? ' fill="none"' : "";
   };
-  return text.slice(text.indexOf('<g transform="translate(')).replace("</svg>", "").replace(/^[ ]{8}/gm, "").replace(/\n\s*\n/g, "\n").trim()
+  return text.slice(text.lastIndexOf('<g transform="translate(')).replace("</svg>", "").replace(/^[ ]{8}/gm, "").replace(/\n\s*\n/g, "\n").trim()
     .replace(/ (filter|marker-end|fill)="url\(#x-([\w-]+)\)"/g, pointAt)
     .replace(/(\d+\.\d{2})\d+/g, "$1");
 }
+
+const skyline: Section = (style, specimen, say) => (!specimen.skyline ? [] : [
+  `## ${say("天際線", "Skyline")}`, "",
+  say(
+    `從[標本的原始碼](${SITE}${specimenPath(style.id, style.specimens[0])})整段複製 \`<g id="${specimen.skyline}">\`，不要自己重畫。它寬 960px，貼齊畫布底邊，上面留給流程圖。畫布更寬時，把地標平均分開，後排房子和地面接到滿。`,
+    `Copy the whole \`<g id="${specimen.skyline}">\` from [the source of the specimen](${SITE}${specimenPath(style.id, style.specimens[0])}) instead of redrawing it. It is 960px wide and sits on the bottom edge of the canvas, with the diagram above it. On a wider canvas, space the landmarks evenly and continue the back row and the ground to both edges.`,
+  ), "",
+]);
 
 const snippets: Section = (style, specimen, say) => [
   ...(specimen.furniture.length ? [`## ${say("圖框外的裝飾（CSS）", "Page furniture around the drawing (CSS)")}`, "", ...block("css", specimen.furniture)] : []),
@@ -137,7 +145,7 @@ const snippets: Section = (style, specimen, say) => [
   ...(specimen.interactive ? [say("> 這套風格的重點是互動行為，請直接參考官方標本的原始碼。", "> The point of this style is its interaction. Read the specimen source for the script."), ""] : []),
 ];
 
-const SECTIONS = [about, fastestWay, craft, colour, skeleton, layout, manyBoxes, nodes, connectors, type, snippets];
+const SECTIONS = [about, fastestWay, craft, colour, skeleton, layout, manyBoxes, nodes, connectors, type, skyline, snippets];
 
 export function specMarkdown(style: Style, lang: Lang) {
   const specimen = readSpecimen(specimenIn(specimenHtml(style), lang));

@@ -6,6 +6,7 @@ import { renderHeader } from "./header.js";
 import { handPath, roundedPath } from "./line.js";
 import { renderLightOverlay, renderWall } from "./material.js";
 import { renderDiamond, renderNodeBox } from "./node.js";
+import { renderSkyline, skylineHeight } from "./skyline.js";
 
 /**
  * @param {import("../types.d.ts").Recipe} r
@@ -18,16 +19,19 @@ export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio }) {
   const sw = Number(r.strokeWeight) || 1.1;
   const rxSmall = Math.min(r.nodeRadius, 2);
   const pad = FRAME_PAD[r.frame] || 0;
-  const foot = r.frame === "coordinates" && title ? 26 : 0;
-  const heightWith = (heading) => Math.ceil(heading.height + pad * 2 + foot + Math.max(plan.height, 240 - pad * 2));
+  const footWith = (width) => (r.frame === "coordinates" && title ? 26 : skylineHeight(r.frame, width));
+  const heightWith = (heading) => Math.ceil(heading.height + pad * 2 + footWith(W) + Math.max(plan.height, 240 - pad * 2));
   let W = Math.max(plan.width + pad * 2, plan.page || 640);
   let head = renderHeader(r, W, title || "");
   if (ratio && W < heightWith(head) * ratio) {
-    W = Math.round(heightWith(head) * ratio);
-    head = renderHeader(r, W, title || "");
+    do {
+      W = Math.round(heightWith(head) * ratio);
+      head = renderHeader(r, W, title || "");
+    } while (W < Math.floor(heightWith(head) * ratio));
   }
   const top = head.height;
   const H = Math.max(heightWith(head), ratio ? Math.round(W / ratio) : 0);
+  const foot = footWith(W);
   const dx = (W - plan.width) / 2;
   const dy = top + (H - foot - top - plan.height) / 2;
   const tone = { thick: ["accent", r.accentColor, sw + 0.3], dashed: ["", r.mutedColor, Math.max(0.95, sw - 0.1)], solid: ["link", r.linkColor, sw] };
@@ -63,7 +67,7 @@ export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio }) {
         <desc id="${p}-desc">${escapeHtml(alt.desc)}</desc>` : ""}
         ${buildDefs(r, p)}${endMarks.size ? `<defs>${[...endMarks.values()].join("")}</defs>` : ""}
         ${renderWall(r, p)}
-        ${renderFrame(r, W, H, top, title)}
+        ${renderFrame(r, W, H, top, title)}${renderSkyline(r, p, W, H)}
         ${head.svg ? `<g data-layer="heading">${head.svg}</g>` : ""}
         <g transform="translate(${dx} ${dy})">
         ${body}

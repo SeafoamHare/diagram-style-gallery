@@ -1,0 +1,55 @@
+{
+  "name": { "zh": "香港・維港霓虹", "en": "Hong Kong Harbour Neon" },
+  "category": "city",
+  "mode": "dark",
+  "featured": true,
+  "added": "2026-12-27",
+  "tags": ["城市", "香港", "維多利亞港", "霓虹", "深色"],
+  "inspiration": { "zh": "維多利亞港的夜景、街上的霓虹招牌和紅帆船", "en": "Victoria Harbour at night, neon street signs and red-sailed junks" },
+  "summary": {
+    "zh": "墨綠夜色配霓虹綠連線，重點用霓虹紅框。底部有天星小輪、中銀大廈、叮叮車和紅帆船。",
+    "en": "A dark green night with neon-green connectors and a neon-red outline for what matters. The Star Ferry, the Bank of China Tower, a tram and a red-sailed junk stand along the bottom."
+  },
+  "bestFor": { "zh": "港式餐飲、夜間活動、電影與音樂企劃", "en": "Hong Kong food, night events, film and music projects" },
+  "spec": {
+    "zh": "墨綠夜底 #0b1d1f，方塊 #12302f 配細框，主角方塊暗紅 #4a1626 配霓虹紅 #ff4f6d 框，連線霓虹綠 #3fe6b4 1.6px，圓角 6px，標題右側三顆圓點，底部青灰綠 #3f7370 天際線。",
+    "en": "Dark green night #0b1d1f with thinly outlined panels in #12302f; the key box in dark red #4a1626 with a neon-red #ff4f6d outline, 1.6px neon-green #3fe6b4 connectors, 6px corners, three dots beside the title, and a grey-teal #3f7370 skyline."
+  },
+  "swatches": [
+    { "hex": "#0b1d1f", "zh": "墨綠夜", "en": "Night green" },
+    { "hex": "#12302f", "zh": "暗綠面", "en": "Green panel" },
+    { "hex": "#ff4f6d", "zh": "霓虹紅", "en": "Neon red" },
+    { "hex": "#3fe6b4", "zh": "霓虹綠", "en": "Neon green" },
+    { "hex": "#3f7370", "zh": "青灰綠", "en": "Grey teal" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#0b1d1f",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#111111",
+    "glassHardware": "none",
+    "nodeStyle": "flat",
+    "nodeSurface": "#12302f",
+    "nodeSecondary": "#0f2727",
+    "nodeHeroFill": "#4a1626",
+    "nodeRadius": 6,
+    "trimColor": "#3f7370",
+    "inkColor": "#eafff6",
+    "mutedColor": "#a3cfc5",
+    "accentColor": "#ff4f6d",
+    "linkColor": "#3fe6b4",
+    "strokeWeight": 1.6,
+    "titleFont": "sans",
+    "eyebrowTag": "HONG KONG · 22.3°N 114.2°E",
+    "headerBar": "dots",
+    "frame": "skyline-hong-kong"
+  }
+}

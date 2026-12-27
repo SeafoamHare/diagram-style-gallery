@@ -1,4 +1,5 @@
 import { isDarkHex } from "../../../../core/draw/colour.js";
+import { isSkyline } from "../../../../core/draw/skyline.js";
 import { optionsOf, shortLabel } from "../../../../core/style/labels.js";
 import type { Recipe } from "../../../../core/types";
 import { byId, closest, keepFocus } from "../dom";
@@ -36,7 +37,7 @@ const NODES: Choice[] = [
 const CORNERS: Choice[] = [[0, "純直角 0px"], [2, "微倒角 2px"], [6, "柔圓角 6px"]];
 const STROKES: Choice[] = [[0.9, "極細 0.9"], [1.1, "標準 1.1"], [1.6, "粗線 1.6"], [2.1, "地鐵 2.1"]];
 const FONTS: Choice[] = [["sans", "現代無襯線"], ["serif", "編輯部襯線"], ["mono", "工程等寬"]];
-const LAYER_OF: Record<string, Layer> = { wall: "wall", glass: "glass", nodes: "nodes", connectors: "colors", heading: "colors" };
+const LAYER_OF: Record<string, Layer> = { wall: "wall", glass: "glass", nodes: "nodes", connectors: "colors", heading: "colors", skyline: "colors" };
 
 const opened = new Set<Layer>();
 let active: Layer | "" = "";
@@ -46,6 +47,7 @@ const heading = (text: string, more = "") => `<div class="ctrl-label"${more}>${t
 const pills = (field: keyof Recipe, choices: Choice[], more = "") => `<div class="pill-grid"${more}>${choices.map(([value, label]) =>
   `<button class="pill-choice ${(state.recipe[field] ?? "none") === value ? "active" : ""}" ${typeof value === "number" ? "data-num-field" : "data-field"}="${field}" data-val="${value}">${t(label)}</button>`).join("")}</div>`;
 const allOf = (field: "headerBar" | "frame"): Choice[] => optionsOf(field).map((id) => [id, short(field, id)]);
+const [skylines, frames] = [true, false].map((wanted) => () => allOf("frame").filter(([id]) => isSkyline(String(id)) === wanted));
 const tile = (isOn: boolean, data: string, preview: string, label: string) => `
   <button class="mat-tile ${isOn ? "active" : ""}" ${data}>
     <span class="mat-preview" style="${preview}"></span>
@@ -106,7 +108,8 @@ const coloursBody = () => `
   ${heading("主墨文字色")}${swatches("inkColor")}
   ${heading("連線線寬")}${pills("strokeWeight", STROKES)}
   ${heading("標題字體與頁首飾條")}${pills("titleFont", FONTS)}${pills("headerBar", allOf("headerBar"), ' style="margin-top:0.35rem"')}
-  ${heading("圖的外框")}${pills("frame", allOf("frame"))}`;
+  ${heading("圖的外框")}${pills("frame", frames())}
+  ${heading("城市天際線")}${pills("frame", skylines())}`;
 
 interface LayerView { id: Layer; name: string; summary(recipe: Recipe): string; body(recipe: Recipe): string }
 const LAYERS: LayerView[] = [

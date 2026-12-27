@@ -1,0 +1,55 @@
+{
+  "name": { "zh": "雪梨・港灣晴天", "en": "Sydney Harbour Blue" },
+  "category": "city",
+  "mode": "light",
+  "featured": false,
+  "added": "2026-12-27",
+  "tags": ["城市", "澳洲", "雪梨", "歌劇院"],
+  "inspiration": { "zh": "晴天的雪梨港、歌劇院的白色船帆和紅色風帆", "en": "Sydney Harbour on a clear day: the white shells of the Opera House and red sails" },
+  "summary": {
+    "zh": "晴空淺藍配白方塊和大圓角，重點用風帆橘紅，影子像正午的太陽。底部有歌劇院、港灣大橋和渡輪。",
+    "en": "Clear sky blue with white rounded boxes, sail red for what matters and midday shadows. The Opera House, the Harbour Bridge and a ferry stand along the bottom."
+  },
+  "bestFor": { "zh": "澳洲行程、暑期活動、說明手冊", "en": "Trips to Australia, summer events, how-to guides" },
+  "spec": {
+    "zh": "晴空藍底 #cfe8f6，白方塊、圓角 14px、4×5px 硬邊陰影，判斷和主角方塊為風帆紅 #c9401c 實心反白字，起點與文字深海藍 #0d3252，連線港灣藍 #0f5f9c 1.6px，底部海藍 #4c87ad 天際線。",
+    "en": "Sky blue #cfe8f6 with white boxes, 14px corners and hard 4×5px shadows; decisions and the key box in solid sail red #c9401c with reversed text, start box and text in deep sea blue #0d3252, 1.6px harbour-blue #0f5f9c connectors, and an ocean-blue #4c87ad skyline."
+  },
+  "swatches": [
+    { "hex": "#cfe8f6", "zh": "晴空藍", "en": "Sky blue" },
+    { "hex": "#ffffff", "zh": "純白", "en": "White" },
+    { "hex": "#c9401c", "zh": "風帆紅", "en": "Sail red" },
+    { "hex": "#0f5f9c", "zh": "港灣藍", "en": "Harbour blue" },
+    { "hex": "#0d3252", "zh": "深海藍", "en": "Deep sea blue" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#cfe8f6",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "hard",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#111111",
+    "glassHardware": "none",
+    "nodeStyle": "solid-hero",
+    "nodeSurface": "#ffffff",
+    "nodeSecondary": "#b9dcef",
+    "nodeHeroFill": "#c9401c",
+    "nodeRadius": 14,
+    "trimColor": "#4c87ad",
+    "inkColor": "#0d3252",
+    "mutedColor": "#2c5474",
+    "accentColor": "#c9401c",
+    "linkColor": "#0f5f9c",
+    "strokeWeight": 1.6,
+    "titleFont": "sans",
+    "eyebrowTag": "SYDNEY · 33.9°S 151.2°E",
+    "headerBar": "none",
+    "frame": "skyline-sydney"
+  }
+}

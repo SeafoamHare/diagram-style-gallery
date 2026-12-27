@@ -1,0 +1,55 @@
+{
+  "name": { "zh": "東京・鐵塔夜景", "en": "Tokyo Tower at Night" },
+  "category": "city",
+  "mode": "dark",
+  "featured": true,
+  "added": "2026-12-27",
+  "tags": ["城市", "日本", "東京", "富士山", "深色"],
+  "inspiration": { "zh": "點燈後的東京鐵塔，和山手線的綠色", "en": "Tokyo Tower lit up at night, and the green of the Yamanote line" },
+  "summary": {
+    "zh": "深藍夜空配鐵塔橘，連線是電車綠，右上角一方小印。底部有富士山、鳥居、晴空塔和新幹線。",
+    "en": "A deep blue night with tower orange, train-green connectors and a small seal. Mount Fuji, a torii, Skytree and a bullet train run along the bottom."
+  },
+  "bestFor": { "zh": "日本行程、動漫與遊戲企劃、深色簡報", "en": "Trips to Japan, anime and game projects, dark slides" },
+  "spec": {
+    "zh": "夜藍底 #141b3a，方塊 #1f2850，判斷和主角方塊為鐵塔橘 #ff6b3d 實心配黑字，連線電車綠 #a5d86e 1.6px，圓角 4px，右上角印章，底部藍紫 #5a6aa8 天際線與富士山。",
+    "en": "Night blue #141b3a with panels in #1f2850; decisions and the key box in solid tower orange #ff6b3d with black text, 1.6px train-green #a5d86e connectors, 4px corners, a seal at the top right, and a periwinkle #5a6aa8 skyline with Mount Fuji."
+  },
+  "swatches": [
+    { "hex": "#141b3a", "zh": "夜藍", "en": "Night blue" },
+    { "hex": "#1f2850", "zh": "深藍面", "en": "Blue panel" },
+    { "hex": "#ff6b3d", "zh": "鐵塔橘", "en": "Tower orange" },
+    { "hex": "#a5d86e", "zh": "電車綠", "en": "Train green" },
+    { "hex": "#5a6aa8", "zh": "藍紫", "en": "Periwinkle" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#141b3a",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#111111",
+    "glassHardware": "none",
+    "nodeStyle": "solid-hero",
+    "nodeSurface": "#1f2850",
+    "nodeSecondary": "#1a2246",
+    "nodeHeroFill": "#5a2a33",
+    "nodeRadius": 4,
+    "trimColor": "#5a6aa8",
+    "inkColor": "#f3f1ff",
+    "mutedColor": "#b9c0e6",
+    "accentColor": "#ff6b3d",
+    "linkColor": "#a5d86e",
+    "strokeWeight": 1.6,
+    "titleFont": "sans",
+    "eyebrowTag": "TOKYO · 35.7°N 139.7°E",
+    "headerBar": "seal",
+    "frame": "skyline-tokyo"
+  }
+}

@@ -1,6 +1,7 @@
 {
   "categories": [
     { "id": "all", "label": "全部風格", "en": "All" },
+    { "id": "city", "label": "城市天際線", "en": "City Skylines" },
     { "id": "color", "label": "彩色與生活", "en": "Colour & Everyday" },
     { "id": "concrete", "label": "清水模建築專題", "en": "Concrete Series" },
     { "id": "presets", "label": "經典技術預設", "en": "Core Presets" },
@@ -63,7 +64,17 @@
     "seventies",
     "homework-grid",
     "swiss-red-poster",
-    "deco-gold"
+    "deco-gold",
+    "london",
+    "new-york",
+    "tokyo",
+    "paris",
+    "singapore",
+    "shanghai",
+    "hong-kong",
+    "beijing",
+    "dubai",
+    "sydney"
   ],
   "templateGroups": [
     { "id": "work", "zh": "工作", "en": "Work" },

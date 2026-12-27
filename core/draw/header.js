@@ -1,8 +1,11 @@
 import { escapeHtml, wrapText } from "../text.js";
 import { blendHex, legible } from "./colour.js";
 import { FONT_MONO, FONT_SANS, FONT_SERIF } from "./fonts.js";
+import { isSkyline } from "./skyline.js";
 
-export function renderHeader(r, W, title, x = { none: 36, bezel: 38 }[r.frame || "none"] || 20) {
+const insetOf = (frame) => (isSkyline(frame) ? 36 : { none: 36, bezel: 38 }[frame] || 20);
+
+export function renderHeader(r, W, title, x = insetOf(r.frame || "none")) {
   const kind = r.headerBar || "rule";
   const w = W - x * 2;
   const font = r.titleFont === "serif" ? FONT_SERIF : r.titleFont === "mono" ? FONT_MONO : FONT_SANS;

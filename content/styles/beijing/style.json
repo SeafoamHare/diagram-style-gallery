@@ -1,0 +1,55 @@
+{
+  "name": { "zh": "北京・宮牆紅", "en": "Beijing Palace Red" },
+  "category": "city",
+  "mode": "dark",
+  "featured": false,
+  "added": "2026-12-27",
+  "tags": ["城市", "中國", "北京", "故宮", "東方"],
+  "inspiration": { "zh": "故宮的紅牆、黃琉璃瓦和漢白玉台階", "en": "The Forbidden City: red walls, yellow glazed tiles and white marble steps" },
+  "summary": {
+    "zh": "整面宮牆紅，重點用琉璃黃，右上角一方小印。底部有天壇、太和殿和遠處的長城，也有鳥巢和央視大樓。",
+    "en": "A wall of palace red with glazed yellow for what matters and a small seal. The Temple of Heaven, the Forbidden City and the Great Wall stand along the bottom, next to the Bird's Nest and the CCTV tower."
+  },
+  "bestFor": { "zh": "文化活動、年節公告、歷史教材", "en": "Cultural events, holiday notices, history lessons" },
+  "spec": {
+    "zh": "宮牆紅 #a13026，方塊暗紅 #7d2019 配米白細框，判斷和主角方塊為琉璃黃 #f3b72f 實心配黑字，連線淡青 #b9e4da 1.6px，直角無陰影，標題用襯線體，右上角印章，底部深赭 #46100d 天際線。",
+    "en": "Palace red #a13026 with dark red #7d2019 boxes in thin cream outlines; decisions and the key box in solid glazed yellow #f3b72f with black text, 1.6px pale celadon #b9e4da connectors, square corners, no shadow, serif title, a seal at the top right, and a dark maroon #46100d skyline."
+  },
+  "swatches": [
+    { "hex": "#a13026", "zh": "宮牆紅", "en": "Palace red" },
+    { "hex": "#7d2019", "zh": "暗紅", "en": "Dark red" },
+    { "hex": "#f3b72f", "zh": "琉璃黃", "en": "Glazed yellow" },
+    { "hex": "#b9e4da", "zh": "淡青", "en": "Pale celadon" },
+    { "hex": "#fff1d6", "zh": "米白", "en": "Cream" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#a13026",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#111111",
+    "glassHardware": "none",
+    "nodeStyle": "solid-hero",
+    "nodeSurface": "#7d2019",
+    "nodeSecondary": "#6d1a15",
+    "nodeHeroFill": "#f3b72f",
+    "nodeRadius": 0,
+    "trimColor": "#46100d",
+    "inkColor": "#fff1d6",
+    "mutedColor": "#f6d3b0",
+    "accentColor": "#f3b72f",
+    "linkColor": "#b9e4da",
+    "strokeWeight": 1.6,
+    "titleFont": "serif",
+    "eyebrowTag": "BEIJING · 39.9°N 116.4°E",
+    "headerBar": "seal",
+    "frame": "skyline-beijing"
+  }
+}

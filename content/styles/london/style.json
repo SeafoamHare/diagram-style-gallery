@@ -1,0 +1,55 @@
+{
+  "name": { "zh": "倫敦・霧灰巴士紅", "en": "London Fog & Bus Red" },
+  "category": "city",
+  "mode": "light",
+  "featured": true,
+  "added": "2026-12-27",
+  "tags": ["城市", "英國", "倫敦", "大笨鐘"],
+  "inspiration": { "zh": "泰晤士河畔的陰天、雙層巴士和地鐵路線圖", "en": "Grey days on the Thames, double-decker buses and the Tube map" },
+  "summary": {
+    "zh": "霧灰底、深藍粗線，重點用巴士紅。底部是大笨鐘、塔橋和倫敦眼，還有一台紅巴士開過。",
+    "en": "Fog grey with bold navy lines and bus red for what matters. Big Ben, Tower Bridge and the London Eye stand along the bottom, and a red bus drives past."
+  },
+  "bestFor": { "zh": "英國行程、留遊學說明、正式簡報", "en": "UK trips, study-abroad guides, formal slides" },
+  "spec": {
+    "zh": "霧灰底 #e9ebee，深藍 #14264b 的 2.1px 粗線與起點，判斷和主角方塊為巴士紅 #c8102e 實心，圓角 6px，標題用襯線體，右上角三個路線色標，底部石板灰 #5d6b82 天際線。",
+    "en": "Fog grey #e9ebee with 2.1px navy #14264b lines and start box; decisions and the key box in solid bus red #c8102e, 6px corners, serif title, three route tags at the top right and a slate #5d6b82 skyline."
+  },
+  "swatches": [
+    { "hex": "#e9ebee", "zh": "霧灰", "en": "Fog grey" },
+    { "hex": "#ffffff", "zh": "純白", "en": "White" },
+    { "hex": "#c8102e", "zh": "巴士紅", "en": "Bus red" },
+    { "hex": "#14264b", "zh": "深藍", "en": "Navy" },
+    { "hex": "#5d6b82", "zh": "石板灰", "en": "Slate" }
+  ],
+  "recipe": {
+    "wallTexture": "none",
+    "wallColor": "#e9ebee",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "none",
+    "glassColor": "#ffffff",
+    "glassOpacity": 0.3,
+    "glassBorderColor": "#111111",
+    "glassHardware": "none",
+    "nodeStyle": "solid-hero",
+    "nodeSurface": "#ffffff",
+    "nodeSecondary": "#dfe3e9",
+    "nodeHeroFill": "#c8102e",
+    "nodeRadius": 6,
+    "trimColor": "#5d6b82",
+    "inkColor": "#14264b",
+    "mutedColor": "#44526b",
+    "accentColor": "#c8102e",
+    "linkColor": "#14264b",
+    "strokeWeight": 2.1,
+    "titleFont": "serif",
+    "eyebrowTag": "LONDON · 51.5°N 0.1°W",
+    "headerBar": "tags",
+    "frame": "skyline-london"
+  }
+}
