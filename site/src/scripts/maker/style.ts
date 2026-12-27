@@ -1,12 +1,12 @@
 import { autoFixContrast } from "../../../../core/style/contrast.js";
+import { encodeRecipe } from "../../../../core/link.js";
 import { materialEyebrow } from "../../../../core/style/labels.js";
 import { withMainColor } from "../../../../core/style/recipe.js";
 import type { Recipe } from "../../../../core/types";
 import { drawableStyle } from "../../styles";
-import { language, t } from "../language";
-import { allStyles, ownStyles, publicRecipe, saveOwnStyle, styleById } from "../own-styles";
-import { inShownOrder } from "../shown-styles";
-import { toast } from "../toast";
+import { language } from "../language";
+import { allStyles, ownStyles, publicRecipe, styleById } from "../own-styles";
+import { inShownOrder, publicStyles } from "../shown-styles";
 import { claim } from "./diagram";
 import { readDraft } from "./saved";
 import { type Look, changed, state } from "./state";
@@ -92,22 +92,8 @@ export function pickAnyStyle() {
 }
 
 export const isPublicAsIs = () => Boolean(publicRecipe(state.baseId)) && JSON.stringify(state.recipe) === JSON.stringify(state.original);
-export const isChanged = () => !isPublicAsIs();
-
-export function saveAsOwn(isNew: boolean) {
-  const editing = isNew ? undefined : ownStyles().find((s) => s.id === state.editingId);
-  const stem = state.name && !state.editingId ? t("我的 {0}", state.name) : state.name || t("我的風格");
-  let name = editing?.name.zh ?? stem;
-  for (let n = 2; !editing && ownStyles().some((s) => s.name.zh === name); n++) name = `${stem} ${n}`;
-  const id = editing?.id ?? `custom-${Date.now().toString(36)}`;
-  if (!saveOwnStyle(id, name, { ...state.recipe })) {
-    toast(t("儲存失敗：瀏覽器空間不足或已停用儲存，請先用「複製 JSON」備份"));
-    return;
-  }
-  Object.assign(state, { editingId: id, name, baseId: id, original: { ...state.recipe }, mainColor: "", isBorrowed: false });
-  changed();
-  toast(t(editing ? "已更新「{0}」✓" : "已存成「{0}」，在所有風格的最前面", name));
-}
+export const codeOf = (recipe: Recipe, name = "") => encodeRecipe({ name, diagram: "mine", recipe });
+export const isChanged = () => !publicStyles.some(({ recipe }) => recipe && codeOf(recipe) === codeOf(state.recipe));
 
 export function followOwnStyles() {
   if (!state.editingId) return;

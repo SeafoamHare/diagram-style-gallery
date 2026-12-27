@@ -73,7 +73,7 @@ const t = (zh: string) => say(Astro.props.lang, zh);
     <label><span>{t("風格名稱")}</span><input type="text" id="submitName" maxlength="40" /></label>
     <label><span>{t("靈感來源，一句話")}</span><input type="text" id="submitInspiration" maxlength="120" placeholder={t("例如：夜市招牌的黃底紅字")} /></label>
     <p class="form-error" id="submitError" role="alert"></p>
-    <p class="form-aside">{t("沒有 GitHub 帳號？")}<button type="button" class="btn btn-sm" id="btnSubmitLink">{t("複製風格連結")}</button> {t("傳給朋友，他們打開就能用你的風格畫圖。")}</p>
+    <p class="form-aside">{t("沒有 GitHub 帳號？")}<button type="button" class="btn btn-sm" id="btnSubmitLink">{t("複製風格連結")}</button> {t("自己留著或傳給朋友，打開就能用這套風格畫圖。")}</p>
     <div class="form-actions">
       <button type="button" class="btn" id="btnSubmitCancel">{t("取消")}</button>
       <button class="btn btn-primary" value="send">{t("前往 GitHub 送出")}</button>

@@ -1,11 +1,14 @@
 import { ownStyleUrl, submissionUrl } from "../../../../core/link.js";
 import { sanitizeRecipe } from "../../../../core/style/recipe.js";
 import { EXAMPLE_TEXT } from "../../pictures";
+import { siteAddress } from "../ask-ai";
 import { byId } from "../dom";
 import { language, t } from "../language";
-import { copyText, toast } from "../toast";
-import { onChange, state } from "./state";
-import { isChanged, loadStyle, saveAsOwn } from "./style";
+import { ownStyles, saveOwnStyle } from "../own-styles";
+import { publicStyles } from "../shown-styles";
+import { copyText, offer, shareLink, toast } from "../toast";
+import { changed, onChange, state } from "./state";
+import { codeOf, isChanged, loadStyle, pickStyle } from "./style";
 
 const dialog = () => byId<HTMLDialogElement>("submitDialog");
 const nameField = () => byId<HTMLInputElement>("submitName");
@@ -17,7 +20,7 @@ function open() {
     byId<HTMLDetailsElement>("advanced").open = true;
     return;
   }
-  if (!nameField().value && state.editingId) nameField().value = state.name;
+  if (!nameField().value && state.editingId) nameField().value = state.name.slice(0, nameField().maxLength);
   byId("submitError").textContent = "";
   dialog().showModal();
 }
@@ -35,6 +38,50 @@ function send(e: Event) {
 function copyLink() {
   const name = nameField().value.trim() || state.name || t("自訂風格");
   void copyText(ownStyleUrl(name, recipeNamed(name), EXAMPLE_TEXT[language()]), t("風格連結"));
+}
+
+const isPublicName = (name: string) => publicStyles.some((s) => s.name.zh === name || s.name.en === name);
+
+const shareWithSelf = (id: string) => ({
+  label: t("分享給自己"),
+  run() {
+    const style = ownStyles().find((s) => s.id === id);
+    if (!style?.recipe) return;
+    const name = style.name.zh;
+    void shareLink(`${siteAddress()}#r/${codeOf(style.recipe, name)}`, name, t("已複製連結，貼到聊天或筆記裡留著"));
+  },
+});
+const submitToAll = (id: string) => ({
+  label: t("投稿給大家"),
+  run() {
+    if (!ownStyles().some((s) => s.id === id)) return;
+    if (state.editingId !== id) pickStyle(id);
+    nameField().value = "";
+    open();
+  },
+});
+
+function saveAsOwn(isNew: boolean) {
+  const editing = isNew ? undefined : ownStyles().find((s) => s.id === state.editingId);
+  const stem = isPublicName(state.name) && !state.editingId ? t("我的 {0}", state.name) : state.name || t("我的風格");
+  let name = editing?.name.zh ?? stem;
+  for (let n = 2; !editing && ownStyles().some((s) => s.name.zh === name); n++) name = `${stem} ${n}`;
+  const id = editing?.id ?? `custom-${Date.now().toString(36)}`;
+  if (!saveOwnStyle(id, name, { ...state.recipe })) {
+    toast(t("沒有存成功，先按「分享連結」留一份"));
+    return;
+  }
+  Object.assign(state, { editingId: id, name, baseId: id, original: { ...state.recipe }, mainColor: "", isBorrowed: false });
+  changed();
+  if (editing?.recipe && codeOf(editing.recipe) === codeOf(state.recipe)) {
+    toast(t("已更新「{0}」✓", name));
+    return;
+  }
+  offer({
+    title: t(editing ? "已更新，但隨時可能會消失" : "已存好，但隨時可能會消失"),
+    detail: t("喜歡的話，記得分享給自己，或投稿給大家。"),
+    choices: [shareWithSelf(id), submitToAll(id)],
+  });
 }
 
 function importRecipe() {

@@ -24,7 +24,7 @@ const t = (zh: string) => say(Astro.props.lang, zh);
       <details class="mine-help">
         <summary>{t("寫法說明")}</summary>
         <p>{t("一行一個步驟，或用 -> 連起來。結尾加「？」會變成判斷。「有貨？ -> 出貨：有」會在線上寫「有」。")}</p>
-        <p>{t("編號清單、Excel 表格、Mermaid 的流程圖、時序圖和狀態圖、整段 AI 回覆都可以直接貼。「如果有貨就出貨，否則通知客戶」會畫成兩條路。內容只存在你的瀏覽器。")}</p>
+        <p>{t("編號清單、Excel 表格、Mermaid 的流程圖、時序圖和狀態圖、整段 AI 回覆都可以直接貼。「如果有貨就出貨，否則通知客戶」會畫成兩條路。你的內容不會上傳。")}</p>
         <p>{t("內容還是一段文章？先請你用的 AI 整理成步驟，再把它的回覆整段貼回來。")}</p>
         <button class="btn btn-sm" id="btnMineRewrite">{t("複製「請整理成步驟」給 AI")}</button>
       </details>
