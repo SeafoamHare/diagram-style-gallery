@@ -1,25 +1,79 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { renderHat } from "../../core/draw/frame.js";
+import { renderUserDiagram } from "../../core/draw/diagram.js";
+import { hatsOf, renderHats } from "../../core/draw/hats.js";
 import { planOf } from "../../core/plan.js";
-import { recipeOf } from "../content.js";
+import { buildPromptFromRecipe } from "../../core/style/prompt.js";
+import { recipeOf, templates } from "../content.js";
 
 const LONDON = recipeOf("london");
-const PLACE = /translate\(([\d.-]+) ([\d.-]+)\)/g;
-const hatsOn = (text, recipe = LONDON) => {
-  const { plan } = planOf(text);
-  const hats = [...renderHat(recipe, plan).matchAll(PLACE)].map(([, x, y]) => [Number(x), Number(y)]);
-  return hats.map(([x, y]) => plan.nodes.find((n) => x > n.x && x < n.x + n.w / 2 && y >= n.y && y < n.y + n.h / 2)?.id);
+const LEAN = /rotate\((-?36)\)/g;
+const BUS = /<rect x="[\d.-]+" y="[\d.-]+" width="34" height="19.5"/g;
+const planned = (text, options) => planOf(text, options).plan;
+const hatsOn = (text, { recipe = LONDON, ...options } = {}) => {
+  const plan = planned(text, options);
+  const hats = hatsOf(recipe, plan);
+  assert.deepEqual([...renderHats(recipe, plan).matchAll(LEAN)].map(([, lean]) => Number(lean)), hats.map((hat) => hat.lean));
+  return Object.fromEntries(hats.map(({ side, node }) => [side, node.id]));
 };
+const meets = (a, b, room = 0) => a.x < b.x + b.w + room && a.x + a.w > b.x - room && a.y < b.y + b.h + room && a.y + a.h > b.y - room;
 
-test("one hat hangs on the top left of where a diagram starts", () => {
-  assert.deepEqual(hatsOn("flowchart TD\n a[one] --> b\n s([start]) --> a\n t([also]) --> a\n b --> e([end])"), ["s"]);
-  assert.deepEqual(hatsOn("flowchart LR\n s([start]) --> a[one]\n a --> e([end])\n a --> s"), ["s"]);
-  assert.deepEqual(hatsOn("sequenceDiagram\n participant W as web\n actor U as user\n actor V as other\n U->>W: hi\n W->>V: hi"), ["U"]);
+test("a bowler hangs on the top left of where a diagram starts", () => {
+  assert.deepEqual(hatsOn("flowchart TD\n a[one] --> b\n s([start]) --> a\n t([also]) --> a"), { left: "s" });
+  assert.deepEqual(hatsOn("flowchart LR\n s([start]) --> a[one]\n a --> s"), { left: "s" });
+  assert.deepEqual(hatsOn("sequenceDiagram\n participant W as web\n actor U as user\n actor V as other\n U->>W: hi\n W->>V: hi"), { left: "U" });
 });
 
-test("no hat covers the name of a group, or hangs where nothing starts", () => {
-  assert.deepEqual(hatsOn("flowchart TD\n subgraph shop\n s([start]) --> a[one]\n end\n a --> b"), []);
-  assert.deepEqual(hatsOn("flowchart TD\n a[one] --> b[two]"), []);
-  assert.deepEqual(hatsOn("flowchart TD\n s([start]) --> a[one]", { ...LONDON, frame: "none" }), []);
+test("a flowered hat hangs on the last end box, whichever way the diagram runs", () => {
+  for (const way of ["TD", "BT", "LR", "RL"]) {
+    assert.deepEqual(hatsOn(`flowchart ${way}\n s([start]) --> b{ok?}\n b -->|no| x([sent back])\n b -->|yes| c[one] --> e([end])`), { left: "s", right: "e" }, way);
+  }
+  const long = `flowchart LR\n s([start])${Array.from({ length: 9 }, (_, i) => ` --> n${i}[step number ${i}]`).join("")} --> e([end])\n n6 --> x([early])`;
+  assert.deepEqual(hatsOn(long, { paper: "a4" }), { left: "s", right: "e" });
+  assert.deepEqual(hatsOn("stateDiagram-v2\n [*] --> A\n A --> B\n B --> A\n B --> [*]"), { left: "__start_0", right: "__end_0" });
+  assert.deepEqual(hatsOn("flowchart TD\n s([start]) --> a[one]\n a --> d[(store)]"), { left: "s" });
+});
+
+test("no hat hangs in a group, or where nothing starts or ends", () => {
+  assert.deepEqual(hatsOn("flowchart TD\n subgraph shop\n s([start]) --> a[one] --> e([end])\n end\n a --> b"), {});
+  assert.deepEqual(hatsOn("flowchart TD\n a[one] --> b[two]"), {});
+  assert.deepEqual(hatsOn("flowchart TD\n s([start]) --> e([end])", { recipe: { ...LONDON, frame: "none" } }), {});
+});
+
+test("the hats cover no connector, label, group or other box, and stay on the page", () => {
+  const crowd = (count) => `flowchart TD\n${Array.from({ length: count }, (_, i) => ` n${i}[box ${i}] --> e([end])`).join("\n")}`;
+  const texts = [
+    ...templates.flatMap((x) => [x.zh.text, x.en.text, x.zh.variant.text, x.en.variant.text]),
+    ...["TD", "BT", "LR", "RL"].flatMap((way) => [3, 6].map((count) => crowd(count).replace("TD", way))),
+    "flowchart TD\n s([start]) --> a[one]\n a --> s\n a -->|a long label| e([end])\n s --> e",
+  ];
+  let seen = 0;
+  for (const text of texts) {
+    const plan = planned(text);
+    for (const { node, box } of hatsOf(LONDON, plan)) {
+      seen++;
+      assert.ok(box.x >= 0 && box.y >= 0 && box.x + box.w <= plan.width && box.y + box.h <= plan.height, text);
+      for (const e of plan.edges || []) {
+        e.points.slice(1).forEach(([x2, y2], i) => {
+          const [x1, y1] = e.points[i];
+          assert.ok(!meets(box, { x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1), h: Math.abs(y2 - y1) }, 2.5), text);
+        });
+        if (e.label) assert.ok(!meets(box, e.label), text);
+      }
+      for (const o of [...plan.nodes.filter((n) => n !== node), ...(plan.clusters || []), ...(plan.groups || [])]) assert.ok(!meets(box, o), text);
+    }
+  }
+  assert.ok(seen > 15, `${seen}`);
+  assert.deepEqual(hatsOn(crowd(3)), { right: "e" });
+});
+
+test("an end box that is also the key box keeps its hat and gets no bus", () => {
+  const svg = renderUserDiagram(LONDON, "t", { plan: planned("flowchart TD\n s([start]) --> a[one] --> e([end]):::core"), title: "" });
+  assert.deepEqual([...svg.matchAll(LEAN)].map(([, lean]) => lean), ["-36", "36"]);
+  assert.equal([...svg.matchAll(BUS)].length, 0);
+});
+
+test("the prompt describes both hats", () => {
+  assert.match(buildPromptFromRecipe(LONDON, "London", "en"), /Pair of hats \(a bowler .* flower-trimmed hat .* last end box/);
+  assert.match(buildPromptFromRecipe(LONDON, "倫敦", "zh"), /一對帽子（圓頂禮帽.*花飾禮帽/);
 });

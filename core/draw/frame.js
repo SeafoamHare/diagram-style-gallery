@@ -1,21 +1,9 @@
 import { escapeHtml, wrapText } from "../text.js";
 import { blendHex } from "./colour.js";
 import { FONT_MONO } from "./fonts.js";
-import { bowlerHat, tactileStrip } from "./signs.js";
+import { tactileStrip } from "./signs.js";
 
 export const FRAME_PAD = { none: 0, line: 14, heavy: 14, double: 18, corners: 16, coordinates: 26, bezel: 22, window: 14, tactile: 12 };
-
-function startOf({ kind, nodes, edges = [] }) {
-  const pills = nodes.filter((n) => n.shape === "pill");
-  if (kind === "sequence") return pills[0];
-  return pills.find((n) => !edges.some((e) => e.to === n.id)) || pills.find((n) => edges.some((e) => e.from === n.id));
-}
-
-export function renderHat(r, plan) {
-  const start = r.frame === "bowler" && startOf(plan);
-  const isIn = (g) => start.x >= g.x && start.x < g.x + g.w && start.y >= g.y && start.y < g.y + g.h;
-  return start && ![...(plan.clusters || []), ...(plan.groups || [])].some(isIn) ? bowlerHat(start, r.inkColor, blendHex(r.inkColor, r.wallColor, 0.55), r.wallColor) : "";
-}
 
 export function renderFrame(r, W, H, y, title) {
   const kind = r.frame || "none";

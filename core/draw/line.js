@@ -90,3 +90,8 @@ export function handPath(points) {
   }
   return d;
 }
+
+export const piecesOf = (points) => points.slice(1).map(([x2, y2], i) => {
+  const [x1, y1] = points[i];
+  return { x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1), h: Math.abs(y2 - y1) };
+});

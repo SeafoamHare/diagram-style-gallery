@@ -346,6 +346,18 @@ test.describe("style, colour and highlight", () => {
     await expect.poll(() => markup(page)).not.toBe(marked);
   });
 
+  test("a pair of hats can be put on the first and last box of any style", async ({ page }) => {
+    await page.goto("./#composer/mine/blueprint");
+    await source(page).fill("flowchart TD\n a([一]) --> b[二]\n b --> c([三])");
+    await expect(boxes(page)).toHaveCount(3);
+    const hats = async () => [...(await markup(page)).matchAll(/rotate\((-?36)\)/g)].map(([, lean]) => lean);
+    expect(await hats()).toEqual([]);
+    await page.click("#advanced > summary");
+    await page.click('[data-toggle-layer="colors"]');
+    await page.locator('[data-field="frame"][data-val="hats"]').click();
+    await expect.poll(hats).toEqual(["-36", "36"]);
+  });
+
   test("a box is renamed, highlighted and followed by another one on the picture itself", async ({ page }) => {
     await page.goto("./#composer");
     await source(page).fill("一 -> 二\n二 -> 三");

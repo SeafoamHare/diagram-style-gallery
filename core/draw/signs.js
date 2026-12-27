@@ -45,14 +45,25 @@ export function tactileStrip(W, H, thick, tile, ink) {
   return rect(0, y, W, thick, tile) + `<path d="${joints}" stroke="${ink}" stroke-opacity="0.25" stroke-width="0.8"/><path d="${dots.join("")}" stroke="${ink}" stroke-opacity="0.28" stroke-width="3.6" stroke-linecap="round"/>`;
 }
 
-export function bowlerHat({ x, y, h }, ink, band, wall) {
-  const [lean, round] = [36, h / 2];
-  const turn = (lean * Math.PI) / 180;
+function hat({ x, y, lean }, felt, wall, trim) {
+  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${lean})" style="pointer-events:none">`
+    + `<path d="${felt.shape}" fill="${wall}" stroke="${wall}" stroke-width="4" stroke-linejoin="round"/><path d="${felt.shape}" fill="${felt.ink}" stroke="${felt.ink}" stroke-width="0.8" stroke-linejoin="round"/>`
+    + `${trim}</g>`;
+}
+
+export function bowlerHat(place, ink, band, wall) {
   const crown = "M-10.4 -2.6V-6.4C-10.4 -11.6 -6.4 -14 0 -14S10.4 -11.6 10.4 -6.4V-2.6Z";
   const brim = "M-16.6 -5C-14.8 -0.4 -9 -0.6 0 -0.6S14.8 -0.4 16.6 -5C12.6 -2.9 9 -3.4 0 -3.4S-12.6 -2.9 -16.6 -5Z";
-  return `<g transform="translate(${f(x + round - round * Math.sin(turn))} ${f(y + round - round * Math.cos(turn))}) rotate(${-lean})" style="pointer-events:none">`
-    + `<path d="${crown}${brim}" fill="${wall}" stroke="${wall}" stroke-width="4" stroke-linejoin="round"/><path d="${crown}${brim}" fill="${ink}" stroke="${ink}" stroke-width="0.8" stroke-linejoin="round"/>`
-    + `<path d="M-10.4 -5.2H10.4" stroke="${band}" stroke-width="1.1"/></g>`;
+  return hat(place, { shape: `${crown}${brim}`, ink }, wall, `<path d="M-10.4 -5.2H10.4" stroke="${band}" stroke-width="1.1"/>`);
+}
+
+export function flowerHat(place, ink, band, bloom, wall) {
+  const crown = "M-9 -4.4C-9.2 -8 -9 -11 -8 -13C-6.8 -15.6 -3.6 -16.4 0 -16.4S6.8 -15.6 8 -13C9 -11 9.2 -8 9 -4.4Z";
+  const brim = "M-17.4 -7.6C-15.6 -5 -9.6 -4.6 0 -4.6S13 -4.2 18.4 0.8C13.4 0 8 -0.4 0 -0.4S-15.4 -0.6 -17.4 -7.6Z";
+  const flower = (cx, cy, size) => [0, 72, 144, 216, 288].map((a) => (a * Math.PI) / 180)
+    .map((a) => `<circle cx="${f(cx + size * Math.cos(a))}" cy="${f(cy + size * Math.sin(a))}" r="${f(size * 0.86)}" fill="${bloom}"/>`).join("")
+    + `<circle cx="${cx}" cy="${cy}" r="${f(size * 0.6)}" fill="${ink}"/>`;
+  return hat(place, { shape: `${crown}${brim}`, ink }, wall, `<path d="M-9 -6.4C-4 -5.8 4 -5.8 9 -6.4" fill="none" stroke="${band}" stroke-width="1.5"/>${flower(-7.2, -8, 2.1)}${flower(-3, -6.2, 1.5)}`);
 }
 
 export function glassArches({ x, y, w }, { glass, shine, bar, rim }) {

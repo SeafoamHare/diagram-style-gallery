@@ -28,7 +28,7 @@
   "leads": "yf0A_WMoLV",
   "words": "xTlYCWhDFY"
  },
- "llms.txt": "3gCLRga1jh",
+ "llms.txt": "JGuWiyffAN",
  "sitemap.xml": [
   "https://seafoamhare.github.io/diagram-style-gallery/",
   "https://seafoamhare.github.io/diagram-style-gallery/en/",
@@ -3344,7 +3344,7 @@
  "en/styles/london.html": {
   "lang": "en",
   "title": "London · Lines & Street Signs flowchart style for text or Mermaid",
-  "description": "Draw flowcharts in the London · Lines & Street Signs style from plain text or Mermaid. Download as PNG or SVG. Every branch is a coloured line that you can follow until it meets the others. Boxes are interchanges, groups are market halls under a row of small glass arches, the title is a street nameplate, a bowler hat hangs on the corner of the starting box, and a double-decker bus is parked on the key box.",
+  "description": "Draw flowcharts in the London · Lines & Street Signs style from plain text or Mermaid. Download as PNG or SVG. Every branch is a coloured line that you can follow until it meets the others. Boxes are interchanges, groups are market halls under a row of small glass arches, the title is a street nameplate, a bowler hat hangs on the corner of the starting box and a flower-trimmed one on the last end box, and a double-decker bus is parked on the key box.",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/styles/london.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/london.html",
@@ -3353,10 +3353,10 @@
   ],
   "spec": "/diagram-style-gallery/profiles/london.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/london-everyday.jpg 960x737",
-  "card": "EfmWgsz2W_",
+  "card": "0BhU6TxTU-",
   "anchors": "47DEQpj8HB",
   "leads": "lxSoANCnjw",
-  "words": "EhXs9tcsYh"
+  "words": "IfqOeBqeMa"
  },
  "en/styles/paris.html": {
   "lang": "en",
@@ -3392,9 +3392,9 @@
   "leads": "iQQ7pU-ioJ",
   "words": "siRMpFDdCp"
  },
- "profiles/london.en.md": "w4EJy0J2h_",
+ "profiles/london.en.md": "yuQ7ENq4YO",
  "profiles/london.json": "exists",
- "profiles/london.md": "BSvPyjHgWc",
+ "profiles/london.md": "Vo9Nqc3C-T",
  "profiles/paris.en.md": "M36AyR5WPO",
  "profiles/paris.json": "exists",
  "profiles/paris.md": "U7naplocJK",
@@ -3413,7 +3413,7 @@
  "styles/london.html": {
   "lang": "zh-Hant",
   "title": "倫敦・路網與街牌流程圖風格｜貼上文字就能套用",
-  "description": "用「倫敦・路網與街牌」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。每條分支是一條有顏色的路線，一路跟到會合處。方塊是轉乘站，分組是有一排玻璃小拱的市場大棚，標題是街道名牌，起點的角上掛一頂紳士帽，重點方塊上停一台雙層巴士。",
+  "description": "用「倫敦・路網與街牌」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。每條分支是一條有顏色的路線，一路跟到會合處。方塊是轉乘站，分組是有一排玻璃小拱的市場大棚，標題是街道名牌，起點的角上掛一頂紳士帽，最後的結束掛一頂花飾禮帽，重點方塊上停一台雙層巴士。",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/styles/london.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/london.html",
@@ -3422,10 +3422,10 @@
   ],
   "spec": "/diagram-style-gallery/profiles/london.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/london-everyday.jpg 960x737",
-  "card": "x_6CaX3gu3",
+  "card": "Gel-Zr52pM",
   "anchors": "47DEQpj8HB",
   "leads": "39gFcVSWcZ",
-  "words": "HBSuJLO_ET"
+  "words": "I2sTb3M1UW"
  },
  "styles/paris.html": {
   "lang": "zh-Hant",
