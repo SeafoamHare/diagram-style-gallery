@@ -96,6 +96,12 @@ const t = (zh: string) => say(Astro.props.lang, zh);
       <div class="look-head"><h2>{t("主色")}</h2></div>
       <div class="c-swatch-row" id="mainColor"></div>
       <p class="color-note" id="colorNote" role="status"></p>
+      <div class="look-head">
+        <h2>{t("小裝飾")}</h2>
+        <button class="btn btn-sm" id="btnNoExtras" hidden>{t("全部拿掉")}</button>
+      </div>
+      <div class="extras" id="extras"></div>
+      <p class="color-note" id="extrasNote" role="status"></p>
       <details class="advanced" id="advanced">
         <summary>{t("進階設定")}</summary>
         <div class="adv-row">

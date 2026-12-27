@@ -51,7 +51,7 @@ const short = (field: keyof Recipe, id: string) => shortLabel(field, id, languag
 const heading = (text: string, more = "") => `<div class="ctrl-label"${more}>${t(text)}</div>`;
 const pills = (field: keyof Recipe, choices: Choice[], more = "") => `<div class="pill-grid"${more}>${choices.map(([value, label]) =>
   `<button class="pill-choice ${(state.recipe[field] ?? "none") === value ? "active" : ""}" ${typeof value === "number" ? "data-num-field" : "data-field"}="${field}" data-val="${value}">${t(label)}</button>`).join("")}</div>`;
-const allOf = (field: "headerBar" | "frame" | "lineStyle" | "focusMark" | "endMarks"): Choice[] => optionsOf(field).map((id) => [id, short(field, id)]);
+const allOf = (field: "headerBar" | "frame" | "lineStyle"): Choice[] => optionsOf(field).map((id) => [id, short(field, id)]);
 const tile = (isOn: boolean, data: string, preview: string, label: string) => `
   <button class="mat-tile ${isOn ? "active" : ""}" ${data}>
     <span class="mat-preview" style="${preview}"></span>
@@ -99,9 +99,7 @@ const nodesBody = () => `
   ${heading("主物件表面色（避免被牆吃掉）")}${swatches("nodeSurface")}
   ${heading("核心主件面色")}${swatches("nodeHeroFill")}
   ${heading("層板／模組條／收邊色")}${swatches("trimColor")}
-  ${heading("導角造型")}${pills("nodeRadius", CORNERS)}
-  ${heading("重點標記")}${pills("focusMark", allOf("focusMark"))}
-  ${heading("起點與終點標記")}${pills("endMarks", allOf("endMarks"))}`;
+  ${heading("導角造型")}${pills("nodeRadius", CORNERS)}`;
 const coloursBody = () => `
   ${heading("建築策展主題配色組合")}
   <div class="pair-grid">${PAIRS.map(({ name, accent, link }, i) => `

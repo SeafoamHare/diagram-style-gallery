@@ -19,8 +19,9 @@ export const RECIPE_FIELDS = {
   headerBar: oneOf(Object.keys(LABELS.headerBar)),
   frame: oneOf(Object.keys(LABELS.frame)),
   lineStyle: oneOf(Object.keys(LABELS.lineStyle)),
+  startMark: oneOf(Object.keys(LABELS.startMark)),
   focusMark: oneOf(Object.keys(LABELS.focusMark)),
-  endMarks: oneOf(Object.keys(LABELS.endMarks)),
+  endMark: oneOf(Object.keys(LABELS.endMark)),
   wallIntensity: inRange(0.02, 0.35),
   lightOpacity: inRange(0.04, 0.55),
   shadowStrength: inRange(0.04, 0.45),
@@ -34,13 +35,13 @@ for (const key of [
   "nodeHeroFill", "trimColor", "inkColor", "mutedColor", "accentColor", "linkColor",
 ]) RECIPE_FIELDS[key] = hexColor;
 
-export const OPTIONAL_FIELDS = ["lineStyle", "focusMark", "endMarks"];
+export const OPTIONAL_FIELDS = ["lineStyle", "focusMark", "startMark", "endMark"];
 
 /**
  * @param {import("../types.d.ts").Recipe} recipe
  * @returns {import("../types.d.ts").Recipe}
  */
-export function withoutOptional({ lineStyle: _line, focusMark: _mark, endMarks: _ends, ...rest }) {
+export function withoutOptional({ lineStyle: _line, focusMark: _key, startMark: _start, endMark: _end, ...rest }) {
   return rest;
 }
 

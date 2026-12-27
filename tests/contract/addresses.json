@@ -28,7 +28,7 @@
   "leads": "yf0A_WMoLV",
   "words": "xTlYCWhDFY"
  },
- "llms.txt": "hf9xEbtK0I",
+ "llms.txt": "oAiI_2JOB5",
  "sitemap.xml": [
   "https://seafoamhare.github.io/diagram-style-gallery/",
   "https://seafoamhare.github.io/diagram-style-gallery/en/",
@@ -3344,7 +3344,7 @@
  "en/styles/london.html": {
   "lang": "en",
   "title": "London · Lines & Street Signs flowchart style for text or Mermaid",
-  "description": "Draw flowcharts in the London · Lines & Street Signs style from plain text or Mermaid. Download as PNG or SVG. Every branch is a coloured line that you can follow until it meets the others. Boxes are interchanges, groups are market halls under a row of small glass arches, the title is a street nameplate, a bowler hat hangs on the corner of the starting box and a flower-trimmed one on the last end box, and a double-decker bus is parked on the key box.",
+  "description": "Draw flowcharts in the London · Lines & Street Signs style from plain text or Mermaid. Download as PNG or SVG. Every branch is a coloured line that you can follow until it meets the others. Boxes are interchanges, groups are market halls under a row of small glass arches, the title is a street nameplate, a bowler hat hangs on the corner of the starting box and a flower-trimmed one on the last box, and a double-decker bus is parked on the key box.",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/styles/london.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/london.html",
@@ -3353,10 +3353,10 @@
   ],
   "spec": "/diagram-style-gallery/profiles/london.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/london-everyday.jpg 960x737",
-  "card": "0BhU6TxTU-",
+  "card": "rr9Zixx6zV",
   "anchors": "47DEQpj8HB",
   "leads": "lxSoANCnjw",
-  "words": "IfqOeBqeMa"
+  "words": "wEZSAfiQIP"
  },
  "en/styles/paris.html": {
   "lang": "en",
@@ -3378,7 +3378,7 @@
  "en/styles/tokyo.html": {
   "lang": "en",
   "title": "Tokyo · Station Platform flowchart style for text or Mermaid",
-  "description": "Draw flowcharts in the Tokyo · Station Platform style from plain text or Mermaid. Download as PNG or SVG. Boxes are station signs whose bands point to the next stop. Lines are the black-and-white railways of a map, decisions are warning yellow, and a row of tactile paving runs along the bottom. A punched ticket hangs on the starting box, a small railway car stops on the key box and the last end box gets a cherry blossom stamp.",
+  "description": "Draw flowcharts in the Tokyo · Station Platform style from plain text or Mermaid. Download as PNG or SVG. Boxes are station signs whose bands point to the next stop. Lines are the black-and-white railways of a map, decisions are warning yellow, and a row of tactile paving runs along the bottom. A punched ticket hangs on the starting box, a small railway car stops on the key box and the last box gets a cherry blossom stamp.",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/styles/tokyo.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/tokyo.html",
@@ -3387,20 +3387,20 @@
   ],
   "spec": "/diagram-style-gallery/profiles/tokyo.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/tokyo-everyday.jpg 960x737",
-  "card": "s9frrzq8nT",
+  "card": "qF7oS566C7",
   "anchors": "47DEQpj8HB",
   "leads": "iQQ7pU-ioJ",
-  "words": "kWubdTJpmh"
+  "words": "Ts8kMnWCJD"
  },
- "profiles/london.en.md": "yuQ7ENq4YO",
+ "profiles/london.en.md": "9Rku_3qOue",
  "profiles/london.json": "exists",
- "profiles/london.md": "Vo9Nqc3C-T",
+ "profiles/london.md": "OqDw9zASZA",
  "profiles/paris.en.md": "M36AyR5WPO",
  "profiles/paris.json": "exists",
  "profiles/paris.md": "U7naplocJK",
- "profiles/tokyo.en.md": "nbOIo10gsi",
+ "profiles/tokyo.en.md": "xCcYJ6WVjt",
  "profiles/tokyo.json": "exists",
- "profiles/tokyo.md": "Z9cceR5FmG",
+ "profiles/tokyo.md": "yR41FQYEUQ",
  "specimens/london/architecture.html": "4GOTdxIuhc",
  "specimens/london/flowchart.html": "2XjSY8NvUW",
  "specimens/london/sequence.html": "oQG8OCJGtE",
@@ -3413,7 +3413,7 @@
  "styles/london.html": {
   "lang": "zh-Hant",
   "title": "倫敦・路網與街牌流程圖風格｜貼上文字就能套用",
-  "description": "用「倫敦・路網與街牌」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。每條分支是一條有顏色的路線，一路跟到會合處。方塊是轉乘站，分組是有一排玻璃小拱的市場大棚，標題是街道名牌，起點的角上掛一頂紳士帽，最後的結束掛一頂花飾禮帽，重點方塊上停一台雙層巴士。",
+  "description": "用「倫敦・路網與街牌」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。每條分支是一條有顏色的路線，一路跟到會合處。方塊是轉乘站，分組是有一排玻璃小拱的市場大棚，標題是街道名牌，起點的角上掛一頂紳士帽，終點掛一頂花飾禮帽，重點方塊上停一台雙層巴士。",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/styles/london.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/london.html",
@@ -3422,10 +3422,10 @@
   ],
   "spec": "/diagram-style-gallery/profiles/london.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/london-everyday.jpg 960x737",
-  "card": "Gel-Zr52pM",
+  "card": "m8S2_4GO-N",
   "anchors": "47DEQpj8HB",
   "leads": "39gFcVSWcZ",
-  "words": "I2sTb3M1UW"
+  "words": "NJBDMffZPT"
  },
  "styles/paris.html": {
   "lang": "zh-Hant",
@@ -3447,7 +3447,7 @@
  "styles/tokyo.html": {
   "lang": "zh-Hant",
   "title": "東京・車站月台流程圖風格｜貼上文字就能套用",
-  "description": "用「東京・車站月台」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。方塊是站名牌，底部色帶指向下一站；連線是地圖上的黑白鐵道，判斷用警示黃，圖的底邊鋪一排導盲磚。起點掛一張剪過的車票，重點方塊上停一節小電車，最後的結束蓋一枚櫻花紀念章。",
+  "description": "用「東京・車站月台」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。方塊是站名牌，底部色帶指向下一站；連線是地圖上的黑白鐵道，判斷用警示黃，圖的底邊鋪一排導盲磚。起點掛一張剪過的車票，重點方塊上停一節小電車，終點蓋一枚櫻花紀念章。",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/styles/tokyo.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/tokyo.html",
@@ -3456,10 +3456,10 @@
   ],
   "spec": "/diagram-style-gallery/profiles/tokyo.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/tokyo-everyday.jpg 960x737",
-  "card": "BZK7DeuGcy",
+  "card": "s2ibj9YICQ",
   "anchors": "47DEQpj8HB",
   "leads": "RFsXMMDTiy",
-  "words": "zshIfB41kC"
+  "words": "olu_yxaOt-"
  },
  "thumbs/en/london-architecture.webp": "exists",
  "thumbs/en/london-everyday.jpg": "exists",

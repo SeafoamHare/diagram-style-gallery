@@ -42,13 +42,22 @@ test("the hats hang where the whole diagram starts and ends, not on a loose box 
   assert.deepEqual(hatsOn("stateDiagram-v2\n state Order {\n [*] --> New\n New --> [*]\n }\n [*] --> Order\n Order --> [*]"), { left: "__start_0", right: "__end_0" });
 });
 
+test("each marker is chosen on its own", () => {
+  const both = "flowchart TD\n s([start]) --> a[one] --> e([end])";
+  assert.deepEqual(hatsOn(both, { recipe: { ...LONDON, startMark: "none" } }), { right: "e" });
+  assert.deepEqual(hatsOn(both, { recipe: { ...LONDON, endMark: "none" } }), { left: "s" });
+  const mixed = renderEnds({ ...recipeOf("blueprint"), startMark: "ticket", endMark: "flower-hat" }, planned(both));
+  assert.equal([...mixed.matchAll(/rotate\(-22\)/g)].length, 1);
+  assert.deepEqual([...mixed.matchAll(LEAN)].map(([, lean]) => lean), ["36"]);
+});
+
 test("no hat hangs in a group, or where nothing starts or ends", () => {
   assert.deepEqual(hatsOn("flowchart TD\n subgraph shop\n s([start]) --> a[one] --> e([end])\n end\n a --> b"), {});
   assert.deepEqual(hatsOn("flowchart TD\n a[one] --> b[two]"), {});
-  assert.deepEqual(hatsOn("flowchart TD\n s([start]) --> e([end])", { recipe: { ...LONDON, endMarks: "none" } }), {});
+  assert.deepEqual(hatsOn("flowchart TD\n s([start]) --> e([end])", { recipe: { ...LONDON, startMark: "none", endMark: "none" } }), {});
 });
 
-for (const recipe of [LONDON, TOKYO]) test(`the ${recipe.endMarks} cover no connector, label, group or other box, and stay on the page`, () => {
+for (const recipe of [LONDON, TOKYO]) test(`the ${recipe.startMark} and ${recipe.endMark} cover no connector, label, group or other box, and stay on the page`, () => {
   const crowd = (count) => `flowchart TD\n${Array.from({ length: count }, (_, i) => ` n${i}[box ${i}] --> e([end])`).join("\n")}`;
   const texts = [
     ...templates.flatMap((x) => [x.zh.text, x.en.text, x.zh.variant.text, x.en.variant.text]),
@@ -109,10 +118,10 @@ test("a ticket hangs on the first box and a stamp on the last one", () => {
   assert.doesNotMatch(marks, /<text|NaN|undefined/);
 });
 
-test("the prompt describes the markers at both ends only where there are any", () => {
-  assert.match(buildPromptFromRecipe(TOKYO, "Tokyo", "en"), /Ticket and stamp .*no lettering or logo/);
-  assert.match(buildPromptFromRecipe(TOKYO, "東京", "zh"), /車票與紀念章（.*不含文字或標誌/);
-  assert.doesNotMatch(buildPromptFromRecipe(recipeOf("blueprint"), "x", "en"), /start and the end/i);
-  assert.match(buildPromptFromRecipe(LONDON, "London", "en"), /Pair of hats \(a bowler .* flower-trimmed hat .* last end box/);
-  assert.match(buildPromptFromRecipe(LONDON, "倫敦", "zh"), /一對帽子（圓頂禮帽.*花飾禮帽/);
+test("the prompt describes each marker at the ends only where there is one", () => {
+  assert.match(buildPromptFromRecipe(TOKYO, "Tokyo", "en"), /On the starting box: Punched ticket .*On the last box: Cherry blossom stamp .*no lettering or logo/);
+  assert.match(buildPromptFromRecipe(TOKYO, "東京", "zh"), /起點方塊上：車票（.*最後一步上：紀念章（.*不含文字或標誌/);
+  assert.doesNotMatch(buildPromptFromRecipe(recipeOf("blueprint"), "x", "en"), /starting box|last box/i);
+  assert.match(buildPromptFromRecipe(LONDON, "London", "en"), /Bowler hat \(.*Flowered hat \(.* last box/);
+  assert.match(buildPromptFromRecipe(LONDON, "倫敦", "zh"), /圓頂禮帽（.*花飾禮帽（/);
 });

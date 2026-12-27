@@ -398,6 +398,10 @@
 .hex-input { width: 6.2rem; padding: 0.35rem 0.5rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--bg); font: 0.8rem var(--font-mono); }
 .color-note { font-size: 0.8rem; color: var(--muted); }
 .color-note:empty { display: none; }
+.extras { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.45rem 0.7rem; }
+.extra-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; row-gap: 0.25rem; }
+.extra-row .ctrl-label { margin: 0; }
+.extra-row .color-note { grid-column: 2; }
 
 .advanced > summary, .side-more > summary { cursor: pointer; padding: 0.6rem 0; font-size: 0.86rem; color: var(--muted); border-top: 1px solid var(--line); }
 .advanced > * + * { margin-top: 0.7rem; }

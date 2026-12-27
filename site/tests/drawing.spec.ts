@@ -323,44 +323,49 @@ test.describe("style, colour and highlight", () => {
     await expect.poll(() => markup(page)).not.toBe(metro);
   });
 
-  test("a marker can be put on the key box of any style, travels in the address and can be taken off again", async ({ page }) => {
+  test("decorations are chosen one by one on any style, travel in the address and come off together", async ({ page }) => {
     await page.goto("./#composer/mine/blueprint");
-    await source(page).fill("flowchart TD\n a[一] --> b[二]:::core");
-    await expect(boxes(page)).toHaveCount(2);
+    await source(page).fill("flowchart TD\n a([一]) --> b[二] --> c([三])");
+    await expect(boxes(page)).toHaveCount(3);
     const plain = await markup(page);
-    const marker = (id: string) => page.locator(`[data-field="focusMark"][data-val="${id}"]`);
-    const openPanel = async () => {
-      await page.click("#advanced > summary");
-      await page.click('[data-toggle-layer="nodes"]');
-    };
-    await openPanel();
-    await expect(marker("none")).toHaveClass(/active/);
-    await marker("bus").click();
-    await expect.poll(() => markup(page)).not.toBe(plain);
-    const marked = await markup(page);
+    const drawn = () => page.locator("#composerStage [data-extra]").evaluateAll((all) => all.map((x) => (x as SVGElement).dataset.extra).sort());
+    const choice = (field: string, id: string) => page.locator(`[data-extra-field="${field}"][data-val="${id}"]`);
+    await expect(page.locator("#btnNoExtras")).toBeHidden();
+    await expect(page.locator('#extras [aria-pressed="true"]')).toHaveCount(3);
+    await choice("startMark", "ticket").click();
+    await expect.poll(drawn).toEqual(["start"]);
+    await expect(choice("startMark", "ticket")).toBeFocused();
+    await choice("endMark", "flower-hat").click();
+    await expect.poll(drawn).toEqual(["end", "start"]);
+    await choice("startMark", "none").click();
+    await expect.poll(drawn).toEqual(["end"]);
+    const chosen = await markup(page);
     await page.reload();
-    await expect.poll(() => markup(page)).toBe(marked);
-    await openPanel();
-    await marker("none").click();
-    await expect(marker("none")).toHaveClass(/active/);
-    await expect.poll(() => markup(page)).not.toBe(marked);
+    await expect.poll(() => markup(page)).toBe(chosen);
+    await page.click("#btnNoExtras");
+    await expect.poll(() => markup(page)).toBe(plain);
+    await expect(page.locator("#btnNoExtras")).toBeHidden();
+    await page.click("#btnCompUndo");
+    await expect.poll(() => markup(page)).toBe(chosen);
   });
 
-  test("markers can be put on the first and last box of any style", async ({ page }) => {
-    await page.goto("./#composer/mine/blueprint");
-    await source(page).fill("flowchart TD\n a([一]) --> b[二]\n b --> c([三])");
+  test("a decoration that is chosen but not drawn says why", async ({ page }) => {
+    await page.goto("./#composer/mine/london");
+    const note = (field: string) => page.locator(`[data-extra-note="${field}"]`);
+    await source(page).fill("flowchart TD\n a([一]) --> b[二] --> c([三])");
     await expect(boxes(page)).toHaveCount(3);
-    const found = async (mark: RegExp) => [...(await markup(page)).matchAll(mark)].map(([, lean]) => lean);
-    const hats = () => found(/rotate\((-?36)\)/g);
-    const ticket = () => found(/rotate\((-22)\)/g);
-    expect(await hats()).toEqual([]);
-    await page.click("#advanced > summary");
-    await page.click('[data-toggle-layer="nodes"]');
-    await page.locator('[data-field="endMarks"][data-val="hats"]').click();
-    await expect.poll(hats).toEqual(["-36", "36"]);
-    await page.locator('[data-field="endMarks"][data-val="ticket"]').click();
-    await expect.poll(ticket).toEqual(["-22"]);
-    expect(await hats()).toEqual([]);
+    await expect(note("startMark")).toBeEmpty();
+    await expect(note("endMark")).toBeEmpty();
+    await expect(note("focusMark")).toContainText("標成重點");
+    await boxes(page).nth(1).click();
+    await page.click("#btnBoxFocus");
+    await expect(page.locator('#composerStage [data-extra="focus"]')).toHaveCount(1);
+    await expect(note("focusMark")).toBeEmpty();
+    await source(page).fill("flowchart LR\n a[一] --> b[二]:::core");
+    await expect(note("startMark")).toContainText("([開始])");
+    await expect(note("endMark")).toContainText("([結束])");
+    await page.locator('[data-extra-field="startMark"][data-val="none"]').click();
+    await expect(note("startMark")).toBeEmpty();
   });
 
   test("a box is renamed, highlighted and followed by another one on the picture itself", async ({ page }) => {

@@ -17,8 +17,9 @@ export const LABELS = {
     coordinates: "工程圖框（A–D、1–3 座標與底部標題欄）", bezel: "螢幕框（深色邊與圓角亮線）", window: "視窗邊", tactile: "導盲磚（底邊一排凸點磚）",
   },
   lineStyle: { none: "細線與三角箭頭", metro: "路網粗線（45° 轉角，每條分支一個路線色，起點是空心圓站）", rail: "鐵道線（黑白相間的軌道符號，圓角轉彎）", iron: "鍛鐵線（細線配矛尖箭頭）" },
-  focusMark: { none: "無標記", bus: "雙層巴士（一台主色小巴士停在第一個重點方塊上緣，方正車身配兩排窗，不含標誌、文字或特定車款，並避開連線與文字）", train: "小電車（一節白色電車配主色色帶，停在第一個重點方塊上緣，兩扇車門，不含標誌、文字或特定車款，並避開連線與文字）" },
-  endMarks: { none: "無標記", hats: "一對帽子（圓頂禮帽掛在起點左上角，同墨色的花飾禮帽掛在最後一個結束的右上角，各一頂，並避開連線與文字）", ticket: "車票與紀念章（剪過票的硬紙車票掛在起點左上角，朱紅色櫻花圓章蓋在最後一個結束的右上角，各一個，不含文字或標誌，並避開連線與文字）" },
+  startMark: { none: "不加", bowler: "圓頂禮帽（一頂墨色紳士帽，掛在起點方塊左上角，並避開連線與文字）", ticket: "車票（一張剪過票的硬紙車票，掛在起點方塊左上角，不含文字或標誌，並避開連線與文字）" },
+  focusMark: { none: "不加", bus: "雙層巴士（一台主色小巴士停在第一個重點方塊上緣，方正車身配兩排窗，不含標誌、文字或特定車款，並避開連線與文字）", train: "小電車（一節白色電車配主色色帶，停在第一個重點方塊上緣，兩扇車門，不含標誌、文字或特定車款，並避開連線與文字）" },
+  endMark: { none: "不加", "flower-hat": "花飾禮帽（一頂墨色寬簷禮帽，帽簷一側上翻、配一小簇花，掛在最後一步的右上角，並避開連線與文字）", stamp: "紀念章（一枚朱紅色櫻花圓章，蓋在最後一步的右上角，不含文字或標誌，並避開連線與文字）" },
 };
 
 const LABELS_EN = {
@@ -40,8 +41,9 @@ const LABELS_EN = {
     coordinates: "Drawing sheet (A–D and 1–3 marks, title block at the bottom)", bezel: "Screen bezel (dark edge, rounded glowing line)", window: "Window edge", tactile: "Tactile paving (a row of studded tiles along the bottom)",
   },
   lineStyle: { none: "Fine lines with triangle arrowheads", metro: "Route lines (heavy, 45° corners, one line colour per branch, an open ring where each starts)", rail: "Railway lines (black-and-white track symbol, rounded corners)", iron: "Wrought iron (fine lines with spear-point arrowheads)" },
-  focusMark: { none: "No marker", bus: "Double-decker bus (one small bus in the accent colour on the top edge of the first key box: a plain boxy body with two rows of windows, no logo, lettering or particular model, clear of connectors and text)", train: "Railway car (one small white car with a band in the accent colour on the top edge of the first key box: two doors, no logo, lettering or particular model, clear of connectors and text)" },
-  endMarks: { none: "No markers", hats: "Pair of hats (a bowler on the top left of the starting box and a flower-trimmed hat in the same ink on the top right of the last end box, one of each, clear of connectors and text)", ticket: "Ticket and stamp (a punched card ticket on the top left of the starting box and a round vermilion cherry blossom stamp on the top right of the last end box, one of each, no lettering or logo, clear of connectors and text)" },
+  startMark: { none: "None", bowler: "Bowler hat (one hat in ink on the top left of the starting box, clear of connectors and text)", ticket: "Punched ticket (one card ticket on the top left of the starting box, no lettering or logo, clear of connectors and text)" },
+  focusMark: { none: "None", bus: "Double-decker bus (one small bus in the accent colour on the top edge of the first key box: a plain boxy body with two rows of windows, no logo, lettering or particular model, clear of connectors and text)", train: "Railway car (one small white car with a band in the accent colour on the top edge of the first key box: two doors, no logo, lettering or particular model, clear of connectors and text)" },
+  endMark: { none: "None", "flower-hat": "Flowered hat (one wide-brimmed hat in ink, its brim turned up on one side, with a small cluster of flowers, on the top right of the last box, clear of connectors and text)", stamp: "Cherry blossom stamp (one round vermilion stamp on the top right of the last box, no lettering or logo, clear of connectors and text)" },
 };
 
 /**
