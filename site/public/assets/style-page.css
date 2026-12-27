@@ -13,6 +13,9 @@ header p { max-width: 68ch; }
 .from { margin-top: 0.4rem; color: var(--muted); }
 pre + .after { margin-top: 0.7rem; }
 section > p + pre { margin-top: 0.6rem; }
+.story { scroll-margin-top: 1rem; }
+.story p { max-width: 68ch; }
+.story p + p { margin-top: 0.8rem; }
 nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; margin-top: 1.2rem; }
 .cta { padding: 0.65rem 1.2rem; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; }
 .cta:hover { background: transparent; color: var(--ink); }

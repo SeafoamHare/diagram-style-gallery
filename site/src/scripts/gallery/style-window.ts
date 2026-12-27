@@ -146,6 +146,7 @@ export function renderSidebar() {
       <p class="side-text"><strong style="color:var(--ink)">${escapeHtml(style.inspiration[language()])}</strong></p>
       <p class="side-text">${escapeHtml(style.summary[language()])}</p>
       <p class="side-text"><strong>${t("適用情境：")}</strong>${escapeHtml(style.bestFor[language()])}</p>
+      ${style.builtIn?.hasStory ? `<p class="side-text"><a href="${localIn(language(), stylePath(style.id))}#story">${t("設計理念")}</a></p>` : ""}
       ${maker && `<p class="side-text">${maker}</p>`}
       ${creditOf(style)}
     </div>

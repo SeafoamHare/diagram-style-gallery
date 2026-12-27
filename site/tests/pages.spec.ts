@@ -10,6 +10,18 @@ test("a style's page copies a colour, the description for an AI and the Mermaid 
   await expect(page.locator(".note")).toHaveText("已複製");
 });
 
+test("a style can tell the thinking behind it, and its window leads there", async ({ page }) => {
+  await page.goto("./#style/singapore/everyday");
+  await page.locator("#inspectorSidebar").getByRole("link", { name: "設計理念" }).click();
+  await expect(page).toHaveURL(/\/styles\/singapore\.html#story$/);
+  await expect(page.locator("#story")).toBeInViewport();
+  await expect(page.locator("#story p")).toHaveCount(3);
+  await page.getByRole("link", { name: "English" }).click();
+  await expect(page.locator("#story h2")).toHaveText("Design notes");
+  await page.goto("./styles/matcha.html");
+  await expect(page.locator("#story")).toHaveCount(0);
+});
+
 test("a guide passes on what is pasted into it, and copies a theme", async ({ page }) => {
   const answer = "Sure! Here it is:\n```mermaid\nflowchart TD\n  A[寫好 100%] --> B[貼上]\n```";
   await page.goto("./guides/mermaid-to-image.html");
@@ -38,7 +50,7 @@ test("templates lead from the list to a page of their own and to the other langu
 
 test("pages fit a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const path of ["styles/crt.html", "en/templates.html", "templates/returns.html", "guides/mermaid-in-readme.html"]) {
+  for (const path of ["styles/crt.html", "en/styles/dubai.html", "en/templates.html", "templates/returns.html", "guides/mermaid-in-readme.html"]) {
     await page.goto(`./${path}`);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(390);
   }

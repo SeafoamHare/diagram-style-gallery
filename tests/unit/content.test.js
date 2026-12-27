@@ -64,6 +64,15 @@ for (const [id, style] of Object.entries(styles)) {
   });
 }
 
+test("a story has the same number of paragraphs in both languages", () => {
+  for (const id of Object.keys(styles).filter((id) => existsSync(join(CONTENT, "styles", id, "story.json")))) {
+    const story = json("styles", id, "story.json");
+    assert.deepEqual(sorted(Object.keys(story)), ["en", "zh"], id);
+    for (const lang of ["zh", "en"]) assert.ok(Array.isArray(story[lang]) && isText(story[lang]) && story[lang].every(isText), `${id} › ${lang}`);
+    assert.equal(story.zh.length, story.en.length, id);
+  }
+});
+
 test("search words name styles that exist", () => {
   const { uses, words } = json("search.json");
   for (const [where, ids] of [...uses.map((u) => [u.id, u.styles]), ...Object.entries(words)]) {
