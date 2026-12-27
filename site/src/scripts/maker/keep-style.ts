@@ -1,6 +1,5 @@
-import { encodeRecipe, ownStyleUrl, submissionUrl } from "../../../../core/link.js";
+import { ownStyleUrl, submissionUrl } from "../../../../core/link.js";
 import { sanitizeRecipe } from "../../../../core/style/recipe.js";
-import type { Recipe } from "../../../../core/types";
 import { EXAMPLE_TEXT } from "../../pictures";
 import { siteAddress } from "../ask-ai";
 import { byId } from "../dom";
@@ -9,7 +8,7 @@ import { ownStyles, saveOwnStyle } from "../own-styles";
 import { publicStyles } from "../shown-styles";
 import { copyText, offer, shareLink, toast } from "../toast";
 import { changed, onChange, state } from "./state";
-import { isChanged, loadStyle, pickStyle } from "./style";
+import { codeOf, isChanged, loadStyle, pickStyle } from "./style";
 
 const dialog = () => byId<HTMLDialogElement>("submitDialog");
 const nameField = () => byId<HTMLInputElement>("submitName");
@@ -21,7 +20,7 @@ function open() {
     byId<HTMLDetailsElement>("advanced").open = true;
     return;
   }
-  if (!nameField().value && state.editingId) nameField().value = state.name;
+  if (!nameField().value && state.editingId) nameField().value = state.name.slice(0, nameField().maxLength);
   byId("submitError").textContent = "";
   dialog().showModal();
 }
@@ -42,7 +41,6 @@ function copyLink() {
 }
 
 const isPublicName = (name: string) => publicStyles.some((s) => s.name.zh === name || s.name.en === name);
-const codeOf = (recipe: Recipe, name = "") => encodeRecipe({ name, diagram: "mine", recipe });
 
 const shareWithSelf = (id: string) => ({
   label: t("分享給自己"),
@@ -58,7 +56,7 @@ const submitToAll = (id: string) => ({
   run() {
     if (!ownStyles().some((s) => s.id === id)) return;
     if (state.editingId !== id) pickStyle(id);
-    nameField().value = state.name;
+    nameField().value = "";
     open();
   },
 });

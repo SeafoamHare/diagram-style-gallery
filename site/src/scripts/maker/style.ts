@@ -1,11 +1,12 @@
 import { autoFixContrast } from "../../../../core/style/contrast.js";
+import { encodeRecipe } from "../../../../core/link.js";
 import { materialEyebrow } from "../../../../core/style/labels.js";
 import { withMainColor } from "../../../../core/style/recipe.js";
 import type { Recipe } from "../../../../core/types";
 import { drawableStyle } from "../../styles";
 import { language } from "../language";
 import { allStyles, ownStyles, publicRecipe, styleById } from "../own-styles";
-import { inShownOrder } from "../shown-styles";
+import { inShownOrder, publicStyles } from "../shown-styles";
 import { claim } from "./diagram";
 import { readDraft } from "./saved";
 import { type Look, changed, state } from "./state";
@@ -91,7 +92,8 @@ export function pickAnyStyle() {
 }
 
 export const isPublicAsIs = () => Boolean(publicRecipe(state.baseId)) && JSON.stringify(state.recipe) === JSON.stringify(state.original);
-export const isChanged = () => !isPublicAsIs();
+export const codeOf = (recipe: Recipe, name = "") => encodeRecipe({ name, diagram: "mine", recipe });
+export const isChanged = () => !publicStyles.some(({ recipe }) => recipe && codeOf(recipe) === codeOf(state.recipe));
 
 export function followOwnStyles() {
   if (!state.editingId) return;

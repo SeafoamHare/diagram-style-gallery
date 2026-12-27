@@ -39,6 +39,7 @@ test("own styles are saved, renamed and deleted", async ({ page }) => {
 
 test("the menu works by keyboard and gives the focus back", async ({ page }) => {
   await page.goto("./#composer");
+  await page.click('#mainColor [data-main="#5b3fa8"]');
   await page.focus("#moreMenu > summary");
   await page.keyboard.press("Enter");
   for (let i = 0; i < 5; i++) await page.keyboard.press("Tab");
@@ -104,6 +105,17 @@ test("an update brings the reminder back only when the style has changed", async
   await fromMenu(page, "#btnCompSave");
   await expect(toast(page)).toContainText("已更新，但");
   await expect(toast(page).locator(".btn")).toHaveText(["分享給自己", "投稿給大家"]);
+});
+
+test("a gallery style that was saved unchanged is not submitted again", async ({ page }) => {
+  await page.goto("./#composer/mine/braun");
+  await fromMenu(page, "#btnCompSave");
+  await toast(page).getByRole("button", { name: "投稿給大家" }).click();
+  await expect(toast(page)).toContainText("和圖鑑裡的一樣");
+  await expect(dialog(page)).toBeHidden();
+  await page.click('#mainColor [data-main="#5b3fa8"]');
+  await fromMenu(page, "#btnCompSubmit");
+  await expect(dialog(page)).toBeVisible();
 });
 
 test("only a changed style with a name can be submitted", async ({ page }) => {

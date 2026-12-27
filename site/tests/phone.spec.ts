@@ -124,6 +124,7 @@ test("the reminder after saving covers neither the header nor the buttons below"
   for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 1000, height: 700 }]) {
     const page = await visitor({ viewport });
     await page.goto("./#composer/mine/braun");
+    await page.click('#mainColor [data-main="#5b3fa8"]');
     await fromMenu(page, "#btnCompSave");
     const reminder = page.locator(".toast-offer.show");
     await expect(reminder).toBeVisible();

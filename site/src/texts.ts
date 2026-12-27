@@ -58,7 +58,7 @@ export const SUBMIT_GUIDE = {
       "按「{0}」裡的「{1}」，取個名字，寫一句靈感來源，再到 GitHub 送出。",
     ],
     accepted: "我們會收錄和現有風格明顯不同、文字清楚的作品，並以 MIT 授權釋出。",
-    account: "投稿需要 GitHub 帳號。還沒有的話，可以先{0}。你改的風格會留在這個瀏覽器，註冊好再回來送出。",
+    account: "投稿需要 GitHub 帳號。還沒有的話，可以先{0}。你改的風格隨時可能會消失，註冊前先按「分享連結」留一份。",
     signUp: "免費註冊",
   },
   en: {
@@ -68,7 +68,7 @@ export const SUBMIT_GUIDE = {
       "Choose “{1}” under “{0}”, give it a name and one sentence about what inspired it, then send it on GitHub.",
     ],
     accepted: "We accept styles that look clearly different from the ones here and are easy to read. They are released under the MIT licence.",
-    account: "You need a GitHub account to submit. If you do not have one yet, {0}. Your style stays in this browser, so you can come back and send it.",
+    account: "You need a GitHub account to submit. If you do not have one yet, {0}. Your style could disappear at any time, so press “Share link” and keep a copy first.",
     signUp: "sign up for free",
   },
 };
