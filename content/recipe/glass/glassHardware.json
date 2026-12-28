@@ -1,7 +1,7 @@
 {
   "anyOf": [
-    { "const": "none", "zh": "無五金", "en": "none" },
-    { "const": "rail", "zh": "上下細鋁框軌道", "en": "thin aluminium rails top and bottom" },
-    { "const": "pins", "zh": "四角點支式不鏽鋼五金角釘", "en": "round stainless fixings at the four corners" }
+    { "const": "none", "zh": "無五金", "en": "none", "menu": { "zh": "無五金", "en": "None" } },
+    { "const": "rail", "zh": "上下細鋁框軌道", "en": "thin aluminium rails top and bottom", "menu": { "zh": "上下鋁框軌", "en": "Top/bottom rails" } },
+    { "const": "pins", "zh": "四角點支式不鏽鋼五金角釘", "en": "round stainless fixings at the four corners", "menu": { "zh": "點支角釘", "en": "Corner pins" } }
   ]
 }

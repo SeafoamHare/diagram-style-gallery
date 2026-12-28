@@ -296,37 +296,65 @@ export const MATERIALS = {
     "none": {
       "zh": "素面純紙",
       "en": "Plain paper",
-      "eyebrow": "PLAIN PAPER"
+      "eyebrow": "PLAIN PAPER",
+      "menu": {
+        "zh": "素面紙",
+        "en": "Plain"
+      }
     },
     "pcone": {
       "zh": "P-cone 模板清水模（192×120 分割縫＋六孔拉桿孔）",
       "en": "Tie-hole concrete (192×120 formwork joints, six tie holes per panel)",
-      "eyebrow": "CONCRETE"
+      "eyebrow": "CONCRETE",
+      "menu": {
+        "zh": "P-cone 清水模",
+        "en": "Tie-hole concrete"
+      }
     },
     "cedar": {
       "zh": "水平杉板紋板模清水模",
       "en": "Horizontal board-formed concrete",
-      "eyebrow": "CEDAR CONCRETE"
+      "eyebrow": "CEDAR CONCRETE",
+      "menu": {
+        "zh": "杉板紋板模",
+        "en": "Board-formed"
+      }
     },
     "grid": {
       "zh": "40px 工程製圖格線",
       "en": "40px engineering grid",
-      "eyebrow": "ENGINEERING GRID"
+      "eyebrow": "ENGINEERING GRID",
+      "menu": {
+        "zh": "工程格線",
+        "en": "Grid"
+      }
     },
     "dots": {
       "zh": "20px 點陣工作紙",
       "en": "20px dot grid",
-      "eyebrow": "DOT GRID"
+      "eyebrow": "DOT GRID",
+      "menu": {
+        "zh": "點陣紙",
+        "en": "Dots"
+      }
     },
     "washi": {
       "zh": "纖維紋理和紙",
       "en": "Washi paper with fibre texture",
-      "eyebrow": "WASHI"
+      "eyebrow": "WASHI",
+      "menu": {
+        "zh": "和紙纖維",
+        "en": "Washi"
+      }
     },
     "crt": {
       "zh": "CRT 示波器刻度格線與掃描線",
       "en": "CRT graticule with scan lines",
-      "eyebrow": "CRT"
+      "eyebrow": "CRT",
+      "menu": {
+        "zh": "CRT 掃描",
+        "en": "CRT"
+      }
     },
     "skyline-london": {
       "zh": "倫敦天際線（底邊整排剪影，高 120px：碎片大廈、倫敦塔橋、大笨鐘、倫敦眼、聖保羅大教堂）",
@@ -387,150 +415,348 @@ export const MATERIALS = {
   "lightMode": {
     "none": {
       "zh": "無額外光束",
-      "en": "No light beam"
+      "en": "No light beam",
+      "menu": {
+        "zh": "無光束",
+        "en": "No beam"
+      }
     },
     "skylight": {
       "zh": "單道斜射晨光柱（光之教堂風）",
-      "en": "One slanted shaft of morning light"
+      "en": "One slanted shaft of morning light",
+      "menu": {
+        "zh": "斜射晨光",
+        "en": "Morning light"
+      }
     },
     "dual-beam": {
       "zh": "雙束 35° 斜射天光",
-      "en": "Two 35° beams of daylight"
+      "en": "Two 35° beams of daylight",
+      "menu": {
+        "zh": "雙束天光",
+        "en": "Twin skylights"
+      }
     },
     "gallery-cone": {
       "zh": "藝廊斜射頂光",
-      "en": "Slanted gallery top light"
+      "en": "Slanted gallery top light",
+      "menu": {
+        "zh": "藝廊頂光",
+        "en": "Gallery light"
+      }
     }
   },
   "shadowMode": {
     "none": {
       "zh": "扁平無陰影",
-      "en": "Flat, no shadow"
+      "en": "Flat, no shadow",
+      "menu": {
+        "zh": "無陰影",
+        "en": "No shadow"
+      }
     },
     "soft": {
       "zh": "柔和離牆微浮雕陰影（如掛畫懸浮）",
-      "en": "Soft wall-lift shadow, like a hung picture"
+      "en": "Soft wall-lift shadow, like a hung picture",
+      "menu": {
+        "zh": "離牆軟陰影",
+        "en": "Soft lift"
+      }
     },
     "hard": {
       "zh": "4×5px 硬邊日照建築陰影",
-      "en": "Hard 4×5px sunlight shadow"
+      "en": "Hard 4×5px sunlight shadow",
+      "menu": {
+        "zh": "硬邊日照影",
+        "en": "Hard sun"
+      }
     },
     "riso": {
       "zh": "4px Risograph 錯版色塊位移",
-      "en": "4px risograph misregistration"
+      "en": "4px risograph misregistration",
+      "menu": {
+        "zh": "Riso 錯版",
+        "en": "Riso offset"
+      }
     }
   },
   "glassType": {
     "none": {
       "zh": "極簡細線隔間（無玻璃）",
       "en": "Hairline zones, no glass",
-      "eyebrow": ""
+      "eyebrow": "",
+      "menu": {
+        "zh": "無玻璃細線",
+        "en": "No glass"
+      }
     },
     "fluted": {
       "zh": "垂直條紋長虹壓花玻璃",
       "en": "Vertically fluted glass",
-      "eyebrow": "FLUTED GLASS"
+      "eyebrow": "FLUTED GLASS",
+      "menu": {
+        "zh": "長虹玻璃",
+        "en": "Fluted glass"
+      },
+      "look": {
+        "glassColor": "#e4eceb",
+        "glassOpacity": 0.54,
+        "glassBorderColor": "#2d3033",
+        "glassHardware": "rail"
+      }
     },
     "bronze": {
       "zh": "暖煙燻茶色玻璃",
       "en": "Warm smoked tea glass",
-      "eyebrow": "TEA GLASS"
+      "eyebrow": "TEA GLASS",
+      "menu": {
+        "zh": "茶色玻璃",
+        "en": "Tea glass"
+      },
+      "look": {
+        "glassColor": "#7a5b3e",
+        "glassOpacity": 0.34,
+        "glassBorderColor": "#684a2e",
+        "glassHardware": "none"
+      }
     },
     "frosted": {
       "zh": "柔霧噴砂玉砂玻璃",
       "en": "Soft acid-etched glass",
-      "eyebrow": "FROSTED GLASS"
+      "eyebrow": "FROSTED GLASS",
+      "menu": {
+        "zh": "玉砂霧玻",
+        "en": "Frosted"
+      },
+      "look": {
+        "glassColor": "#f8f8f5",
+        "glassOpacity": 0.62,
+        "glassBorderColor": "#606468",
+        "glassHardware": "none"
+      }
     },
     "clear": {
       "zh": "高透低鐵超白清玻璃",
       "en": "Low-iron clear glass",
-      "eyebrow": "CLEAR GLASS"
+      "eyebrow": "CLEAR GLASS",
+      "menu": {
+        "zh": "超白清玻",
+        "en": "Clear"
+      },
+      "look": {
+        "glassColor": "#d6ecec",
+        "glassOpacity": 0.5,
+        "glassBorderColor": "#185861",
+        "glassHardware": "pins"
+      }
     },
     "smoked": {
       "zh": "暗色煙燻玻璃",
       "en": "Dark smoked glass",
-      "eyebrow": "SMOKED GLASS"
+      "eyebrow": "SMOKED GLASS",
+      "menu": {
+        "zh": "煙燻黑玻",
+        "en": "Smoked"
+      },
+      "look": {
+        "glassColor": "#2a3940",
+        "glassOpacity": 0.28,
+        "glassBorderColor": "#b8d4da",
+        "glassHardware": "none"
+      }
     },
     "zone": {
       "zh": "路網分區（無框淡色塊，區與區之間留 2.5px 縫）",
       "en": "Map zones (flat tint without an outline, 2.5px gap between zones)",
-      "eyebrow": "MAP ZONES"
+      "eyebrow": "MAP ZONES",
+      "look": {
+        "glassColor": "#d9dfe7",
+        "glassOpacity": 0.8,
+        "glassBorderColor": "#2d3033",
+        "glassHardware": "none"
+      }
     },
     "market": {
       "zh": "市場大棚（無框淡色塊，上緣一排扇形窗的玻璃小拱，連線畫在拱的前面）",
       "en": "Market hall (flat tint without an outline, a row of small glass arches with fan windows along the top, connectors drawn in front of them)",
-      "eyebrow": "MARKET HALL"
+      "eyebrow": "MARKET HALL",
+      "look": {
+        "glassColor": "#d9dfe7",
+        "glassOpacity": 0.8,
+        "glassBorderColor": "#2d3033",
+        "glassHardware": "none"
+      }
     },
     "platform": {
       "zh": "月台（細框，底邊一道 4px 警戒線）",
       "en": "Platform (thin outline, a 4px warning line along the bottom edge)",
-      "eyebrow": "PLATFORM"
+      "eyebrow": "PLATFORM",
+      "menu": {
+        "zh": "月台警戒線",
+        "en": "Platform line"
+      },
+      "look": {
+        "glassColor": "#ffffff",
+        "glassOpacity": 0.55,
+        "glassBorderColor": "#606468",
+        "glassHardware": "none"
+      }
     },
     "fence": {
       "zh": "鐵柵圍欄（細鐵框，上緣一排矛尖）",
       "en": "Iron fence (thin iron outline, a row of spear points along the top)",
-      "eyebrow": "IRON FENCE"
+      "eyebrow": "IRON FENCE",
+      "look": {
+        "glassColor": "#f6eedd",
+        "glassOpacity": 0.6,
+        "glassBorderColor": "#2d3033",
+        "glassHardware": "none"
+      }
     },
     "mosaic": {
       "zh": "地鐵馬賽克（細框，上緣兩排彩色小方磚）",
       "en": "Mosaic (thin outline, two rows of small coloured tiles along the top)",
-      "eyebrow": "MOSAIC"
+      "eyebrow": "MOSAIC",
+      "menu": {
+        "zh": "地鐵馬賽克",
+        "en": "Subway mosaic"
+      },
+      "look": {
+        "glassColor": "#d9dfe7",
+        "glassOpacity": 0.6,
+        "glassBorderColor": "#606468",
+        "glassHardware": "none"
+      }
     },
     "garden": {
       "zh": "花園（無框淡色塊，底邊兩層圓弧樹籬）",
       "en": "Garden (flat tint without an outline, two layers of rounded hedge along the bottom)",
-      "eyebrow": "GARDEN"
+      "eyebrow": "GARDEN",
+      "menu": {
+        "zh": "花園樹籬",
+        "en": "Garden hedge"
+      },
+      "look": {
+        "glassColor": "#cfe8d3",
+        "glassOpacity": 0.6,
+        "glassBorderColor": "#2f7d55",
+        "glassHardware": "none"
+      }
     },
     "stone-gate": {
       "zh": "石庫門（細雙線石框，門楣正中一個帶放射線的半圓拱花）",
       "en": "Stone gate (fine double stone outline, a half-round pediment with rays in the middle of the lintel)",
-      "eyebrow": "STONE GATE"
+      "eyebrow": "STONE GATE",
+      "look": {
+        "glassColor": "#ead9c8",
+        "glassOpacity": 0.62,
+        "glassBorderColor": "#6b4f45",
+        "glassHardware": "none"
+      }
     },
     "scaffold": {
       "zh": "竹棚（四邊是出頭的竹竿，有竹節，四角用繩綁成十字）",
       "en": "Bamboo scaffold (jointed bamboo poles that run past each corner, lashed together with crossed ties)",
-      "eyebrow": "BAMBOO SCAFFOLD"
+      "eyebrow": "BAMBOO SCAFFOLD",
+      "look": {
+        "glassColor": "#ece3cf",
+        "glassOpacity": 0.6,
+        "glassBorderColor": "#b99a5b",
+        "glassHardware": "none"
+      }
     },
     "palace-wall": {
       "zh": "宮牆（細框，上緣一道紅牆壓著一排瓦）",
       "en": "Palace wall (thin outline, a red wall under a row of roof tiles along the top)",
-      "eyebrow": "PALACE WALL"
+      "eyebrow": "PALACE WALL",
+      "look": {
+        "glassColor": "#e4ddcd",
+        "glassOpacity": 0.6,
+        "glassBorderColor": "#a8322a",
+        "glassHardware": "none"
+      }
     },
     "rug": {
       "zh": "織毯（左右兩邊流蘇，底邊一排兩色三角織紋）",
       "en": "Woven rug (fringe on the left and right, a row of two-colour triangles along the bottom)",
-      "eyebrow": "WOVEN RUG"
+      "eyebrow": "WOVEN RUG",
+      "menu": {
+        "zh": "流蘇織毯",
+        "en": "Fringed rug"
+      },
+      "look": {
+        "glassColor": "#ecd3b0",
+        "glassOpacity": 0.62,
+        "glassBorderColor": "#9a3f2b",
+        "glassHardware": "none"
+      }
     },
     "bridge": {
       "zh": "拱橋（上緣橫跨一座鋼桁拱橋，兩端各一座橋塔）",
       "en": "Arch bridge (a steel truss arch spans the top, with a pylon at each end)",
-      "eyebrow": "ARCH BRIDGE"
+      "eyebrow": "ARCH BRIDGE",
+      "menu": {
+        "zh": "鋼拱橋",
+        "en": "Arch bridge"
+      },
+      "look": {
+        "glassColor": "#c6e2ef",
+        "glassOpacity": 0.62,
+        "glassBorderColor": "#4a6273",
+        "glassHardware": "none"
+      }
     },
     "arcade": {
       "zh": "騎樓（上緣一排紅磚小拱，左右各一道磚柱）",
       "en": "Brick arcade (a row of small red brick arches along the top, a brick pier on the left and right)",
-      "eyebrow": "BRICK ARCADE"
+      "eyebrow": "BRICK ARCADE",
+      "menu": {
+        "zh": "紅磚騎樓",
+        "en": "Brick arcade"
+      },
+      "look": {
+        "glassColor": "#ead2c4",
+        "glassOpacity": 0.5,
+        "glassBorderColor": "#b65c40",
+        "glassHardware": "none"
+      }
     }
   },
   "glassHardware": {
     "none": {
       "zh": "無五金",
-      "en": "none"
+      "en": "none",
+      "menu": {
+        "zh": "無五金",
+        "en": "None"
+      }
     },
     "rail": {
       "zh": "上下細鋁框軌道",
-      "en": "thin aluminium rails top and bottom"
+      "en": "thin aluminium rails top and bottom",
+      "menu": {
+        "zh": "上下鋁框軌",
+        "en": "Top/bottom rails"
+      }
     },
     "pins": {
       "zh": "四角點支式不鏽鋼五金角釘",
-      "en": "round stainless fixings at the four corners"
+      "en": "round stainless fixings at the four corners",
+      "menu": {
+        "zh": "點支角釘",
+        "en": "Corner pins"
+      }
     }
   },
   "nodeStyle": {
     "flat": {
       "zh": "簡約扁平細框",
       "en": "Flat with a thin outline",
-      "eyebrow": "HAIRLINE FRAME"
+      "eyebrow": "HAIRLINE FRAME",
+      "menu": {
+        "zh": "極簡扁平框",
+        "en": "Flat"
+      }
     },
     "gallery": {
       "zh": "美術館掛畫（主焦點附 4px 雙線畫框內襯與微浮雕）",
@@ -540,32 +766,56 @@ export const MATERIALS = {
     "shelf": {
       "zh": "極簡家具（底部 2.4px 實木／石材層板收邊）",
       "en": "Minimal furniture (2.4px solid wood or stone bottom edge)",
-      "eyebrow": "WOOD SHELF"
+      "eyebrow": "WOOD SHELF",
+      "menu": {
+        "zh": "實木層板底",
+        "en": "Wood shelf"
+      }
     },
     "stripe": {
       "zh": "包浩斯左側 4.5px 原色模組條",
       "en": "Bauhaus module bar, 4.5px on the left edge",
-      "eyebrow": "MODULE BAR"
+      "eyebrow": "MODULE BAR",
+      "menu": {
+        "zh": "左側模組條",
+        "en": "Module bar"
+      }
     },
     "wood-core": {
       "zh": "淡檜木直紋核心塊＋左側實木條",
       "en": "Straight-grain hinoki core with a solid-wood left bar",
-      "eyebrow": "HINOKI CORE"
+      "eyebrow": "HINOKI CORE",
+      "menu": {
+        "zh": "檜木紋核心",
+        "en": "Hinoki core"
+      }
     },
     "solid-hero": {
       "zh": "實心飽和色塊主焦點反白字",
       "en": "Solid saturated focal block with reversed text",
-      "eyebrow": "SOLID FOCUS"
+      "eyebrow": "SOLID FOCUS",
+      "menu": {
+        "zh": "實心焦點塊",
+        "en": "Solid focus"
+      }
     },
     "color-block": {
       "zh": "依角色上色的實心色塊與粗外框",
       "en": "Solid colour blocks by role with heavy outlines",
-      "eyebrow": "COLOUR BLOCKS"
+      "eyebrow": "COLOUR BLOCKS",
+      "menu": {
+        "zh": "角色色塊",
+        "en": "Colour blocks"
+      }
     },
     "sketchy": {
       "zh": "手繪白板位移抖動筆觸",
       "en": "Hand-drawn whiteboard wobble",
-      "eyebrow": "SKETCH"
+      "eyebrow": "SKETCH",
+      "menu": {
+        "zh": "手繪白板框",
+        "en": "Sketchy"
+      }
     },
     "interchange": {
       "zh": "轉乘站框（2.8px 粗墨框白底，主焦點實心反白）",
@@ -580,7 +830,11 @@ export const MATERIALS = {
     "balcony": {
       "zh": "陽台立面（上緣石簷、底部鐵欄杆，主焦點是包邊琺瑯牌）",
       "en": "Balcony front (stone cornice on top, iron railing along the bottom; the focal node is a rimmed enamel plaque)",
-      "eyebrow": "BALCONY FRONT"
+      "eyebrow": "BALCONY FRONT",
+      "menu": {
+        "zh": "鐵欄杆陽台",
+        "en": "Iron balcony"
+      }
     },
     "subway-sign": {
       "zh": "地下鐵指示牌（深色牌面，上緣一道 1.5px 白線，主焦點是黃色實心牌、底部兩排棋盤格）",
@@ -676,15 +930,27 @@ export const MATERIALS = {
   "titleFont": {
     "sans": {
       "zh": "現代無襯線（Geist / Noto Sans TC）",
-      "en": "Modern sans (Geist / Noto Sans TC)"
+      "en": "Modern sans (Geist / Noto Sans TC)",
+      "menu": {
+        "zh": "現代無襯線",
+        "en": "Sans"
+      }
     },
     "serif": {
       "zh": "編輯部襯線（Instrument Serif / Noto Serif TC）",
-      "en": "Editorial serif (Instrument Serif / Noto Serif TC)"
+      "en": "Editorial serif (Instrument Serif / Noto Serif TC)",
+      "menu": {
+        "zh": "編輯部襯線",
+        "en": "Serif"
+      }
     },
     "mono": {
       "zh": "工程等寬（Geist Mono）",
-      "en": "Engineering mono (Geist Mono)"
+      "en": "Engineering mono (Geist Mono)",
+      "menu": {
+        "zh": "工程等寬",
+        "en": "Mono"
+      }
     }
   },
   "headerBar": {

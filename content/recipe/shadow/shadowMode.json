@@ -1,8 +1,8 @@
 {
   "anyOf": [
-    { "const": "none", "zh": "扁平無陰影", "en": "Flat, no shadow" },
-    { "const": "soft", "zh": "柔和離牆微浮雕陰影（如掛畫懸浮）", "en": "Soft wall-lift shadow, like a hung picture" },
-    { "const": "hard", "zh": "4×5px 硬邊日照建築陰影", "en": "Hard 4×5px sunlight shadow" },
-    { "const": "riso", "zh": "4px Risograph 錯版色塊位移", "en": "4px risograph misregistration" }
+    { "const": "none", "zh": "扁平無陰影", "en": "Flat, no shadow", "menu": { "zh": "無陰影", "en": "No shadow" } },
+    { "const": "soft", "zh": "柔和離牆微浮雕陰影（如掛畫懸浮）", "en": "Soft wall-lift shadow, like a hung picture", "menu": { "zh": "離牆軟陰影", "en": "Soft lift" } },
+    { "const": "hard", "zh": "4×5px 硬邊日照建築陰影", "en": "Hard 4×5px sunlight shadow", "menu": { "zh": "硬邊日照影", "en": "Hard sun" } },
+    { "const": "riso", "zh": "4px Risograph 錯版色塊位移", "en": "4px risograph misregistration", "menu": { "zh": "Riso 錯版", "en": "Riso offset" } }
   ]
 }

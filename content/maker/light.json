@@ -1,0 +1,8 @@
+{
+  "lightColor": [
+    { "hex": "#fff9e8", "zh": "暖晨光", "en": "Warm morning" },
+    { "hex": "#ffffff", "zh": "純白光", "en": "Pure white" },
+    { "hex": "#f6d5a0", "zh": "藝廊琥珀", "en": "Gallery amber" },
+    { "hex": "#d8f0f6", "zh": "冷月光", "en": "Cool moonlight" }
+  ]
+}

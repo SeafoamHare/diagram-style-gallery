@@ -28,17 +28,15 @@ for (const field of Object.keys(RECIPE.properties).filter((key) => RECIPE.proper
   });
 }
 
-const PANEL = "site/src/scripts/maker/materials-panel.ts";
-const MENUS = { wallTexture: "WALLS", lightMode: "LIGHTS", shadowMode: "SHADOWS", glassType: "GLASSES", glassHardware: "HARDWARE", nodeStyle: "NODES", titleFont: "FONTS" };
+const PREVIEWS = "site/src/css/home/materials.css";
 
-test("the menus that the site writes out offer every option", () => {
-  const panel = readFileSync(new URL(`../../${PANEL}`, import.meta.url), "utf8");
-  for (const [field, menu] of Object.entries(MENUS)) {
-    const [, rows] = panel.match(new RegExp(`^const ${menu}: [^=]*= \\[(.*?)\\];$`, "ms"));
-    const offered = [...rows.matchAll(/\["([\w-]+)", "/g)].map(([, id]) => id);
-    const options = optionsOf(field).filter((id) => !isSkyline(id));
-    const [missing, unknown] = [options.filter((id) => !offered.includes(id)), offered.filter((id) => !options.includes(id))];
-    assert.deepEqual(missing, [], `${menu} in ${PANEL} lacks ${missing.join(", ")}`);
-    assert.deepEqual(unknown, [], `${menu} in ${PANEL} has ${unknown.join(", ")}, which ${field} does not`);
+test("every wall and glass has a preview in the menu", () => {
+  const css = readFileSync(new URL(`../../${PREVIEWS}`, import.meta.url), "utf8");
+  for (const [field, attribute] of [["wallTexture", "data-val"], ["glassType", "data-glass-preset"]]) {
+    const shown = [...css.matchAll(new RegExp(`^\\[${attribute}="([^"]+)"\\] \\.mat-preview \\{`, "gm"))].map(([, id]) => id);
+    const wanted = optionsOf(field).filter((id) => !(field === "wallTexture" && (id === "none" || isSkyline(id))));
+    const [missing, unknown] = [wanted.filter((id) => !shown.includes(id)), shown.filter((id) => !wanted.includes(id))];
+    assert.deepEqual(missing, [], `${PREVIEWS} has no preview of ${missing.join(", ")}`);
+    assert.deepEqual(unknown, [], `${PREVIEWS} has a preview of ${unknown.join(", ")}, which is not an option of ${field}`);
   }
 });

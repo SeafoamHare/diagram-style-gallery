@@ -12,7 +12,7 @@ Turns text and a style into a picture. The site and the command both use it, so 
 | `layout/` | places boxes and lines. `flow.js` lists the steps of a flowchart in order, one file each |
 | `plan.js` | text in, placed boxes and lines out: `parse` and `layout` together, with page shapes and the key step |
 | `draw/` | draws a plan in a style. `file.js` makes it a file of its own, `examples/` has the three sample diagrams |
-| `style/` | checks a recipe, mends its contrast, describes it to an AI, finds a style by a rough name. `generated.js` holds the options, limits and names from `content/recipe/` and `content/decorations.json`; `npm run generate` writes it |
+| `style/` | checks a recipe, mends its contrast, describes it to an AI, finds a style by a rough name. `generated.js` holds the options, limits, names and glass looks from `content/recipe/` and `content/decorations.json`; `npm run generate` writes it |
 | `link.js` | share links. Links that people saved have to keep working |
 | `edit.js` | renames or adds a box by changing the text |
 
@@ -30,7 +30,7 @@ Languages, texts and styles are passed in by the caller, who reads them from `co
 | `layout/` | 排方塊和線。`flow.js` 依序列出流程圖的排版步驟，一步一個檔案 |
 | `plan.js` | 輸入文字，得到排好的方塊和線：合併 `parse` 和 `layout`，並處理版面形狀和重點步驟 |
 | `draw/` | 用一套風格畫出排好的圖。`file.js` 做成獨立的檔案，`examples/` 是三張範例圖 |
-| `style/` | 檢查風格設定、修正對比、寫成給 AI 的說明、用大概的名稱找風格。`generated.js` 是 `content/recipe/` 和 `content/decorations.json` 裡的選項、上下限和名稱，由 `npm run generate` 產生 |
+| `style/` | 檢查風格設定、修正對比、寫成給 AI 的說明、用大概的名稱找風格。`generated.js` 是 `content/recipe/` 和 `content/decorations.json` 裡的選項、上下限、名稱和玻璃的預設外觀，由 `npm run generate` 產生 |
 | `link.js` | 分享連結。別人存下來的連結必須一直能用 |
 | `edit.js` | 改寫文字來替方塊改名或新增方塊 |
 

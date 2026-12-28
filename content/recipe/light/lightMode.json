@@ -1,8 +1,8 @@
 {
   "anyOf": [
-    { "const": "none", "zh": "無額外光束", "en": "No light beam" },
-    { "const": "skylight", "zh": "單道斜射晨光柱（光之教堂風）", "en": "One slanted shaft of morning light" },
-    { "const": "dual-beam", "zh": "雙束 35° 斜射天光", "en": "Two 35° beams of daylight" },
-    { "const": "gallery-cone", "zh": "藝廊斜射頂光", "en": "Slanted gallery top light" }
+    { "const": "none", "zh": "無額外光束", "en": "No light beam", "menu": { "zh": "無光束", "en": "No beam" } },
+    { "const": "skylight", "zh": "單道斜射晨光柱（光之教堂風）", "en": "One slanted shaft of morning light", "menu": { "zh": "斜射晨光", "en": "Morning light" } },
+    { "const": "dual-beam", "zh": "雙束 35° 斜射天光", "en": "Two 35° beams of daylight", "menu": { "zh": "雙束天光", "en": "Twin skylights" } },
+    { "const": "gallery-cone", "zh": "藝廊斜射頂光", "en": "Slanted gallery top light", "menu": { "zh": "藝廊頂光", "en": "Gallery light" } }
   ]
 }
