@@ -48,10 +48,12 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `home.templates` | the templates on the home page | the first 6 |
 | `gallery.mix` | which category has its turn when styles of all categories are listed. Write one twice to show it more often | each has one turn |
 | `shareCard.styles` | the 4 styles in the picture that a shared link shows | the first 4 |
+| `demo.styles` | the 6 styles that the animation at the top of the READMEs changes through, in order. Neighbours that look alike make the changes smooth | the first 6 |
 
 - "The first" takes one from each category or group in turn, so that they are not all alike.
 - When a style or template is removed, another takes its place. `npm test` mentions an id that is gone, but does not fail.
 - After a change to `shareCard.styles` or to `home.card` in `i18n/pages.json`, take the share picture again: `node scripts/thumbs.js --everyday`.
+- After a change to `demo.styles`, to `example.json` or to how those styles look, record the animation again: `node scripts/demo.js`. It needs ffmpeg, and `--frames 3,9` takes pictures at those seconds to look at first.
 
 ## 內容
 
@@ -101,7 +103,9 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `home.templates` | 首頁列出的範本 | 前 6 份 |
 | `gallery.mix` | 一起列出所有分類的風格時，各分類輪流的順序。寫兩次就會出現得比較頻繁 | 每類輪一次 |
 | `shareCard.styles` | 分享連結時顯示的圖片要放哪 4 套風格 | 前 4 套 |
+| `demo.styles` | README 最上面的動畫依序換過哪 6 套風格。相鄰的兩套越像，換起來越順 | 前 6 套 |
 
 - 「前幾個」是從各分類輪流取，所以不會都是同一類。
 - 移除風格或範本後，會由其他的補上。`npm test` 會提醒哪個代號已經不存在，但不會失敗。
 - 改了 `shareCard.styles` 或 `i18n/pages.json` 的 `home.card` 後，要重拍分享預覽圖：`node scripts/thumbs.js --everyday`。
+- 改了 `demo.styles`、`example.json` 或這幾套風格的樣子後，要重錄動畫：`node scripts/demo.js`。需要 ffmpeg；加上 `--frames 3,9` 會先拍下那幾秒的畫面，方便檢查。

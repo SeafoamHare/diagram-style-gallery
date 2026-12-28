@@ -9,5 +9,8 @@
   },
   "shareCard": {
     "styles": ["memphis", "porcelain", "synthwave", "seventies"]
+  },
+  "demo": {
+    "styles": ["blueprint", "porcelain", "memphis", "paris", "synthwave", "sketchy"]
   }
 }
