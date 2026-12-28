@@ -48,12 +48,13 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `home.templates` | the templates on the home page | the first 6 |
 | `gallery.mix` | which category has its turn when styles of all categories are listed. Write one twice to show it more often | each has one turn |
 | `shareCard.styles` | the 4 styles in the picture that a shared link shows | the first 4 |
-| `demo.styles` | the 6 styles that the animation at the top of the READMEs changes through, in order, before it flicks through 10 more. Neighbours that look alike make the changes smooth | the first 6 |
+| `demo.styles` | the styles in the animation at the top of the READMEs: the first while typing, the second where "Surprise me" lands, the last fills the screen at the end. The ones between are flicked through, with more from the gallery, 17 in all | the first 17 |
+| `demo.mainColor`, `demo.mix`, `demo.decoration` | what the animation does in the advanced settings: the main colour it picks, what "Shuffle" gives (any recipe fields) and the decoration it puts on the first box | the last main colour, no change, the first decoration |
 
 - "The first" takes one from each category or group in turn, so that they are not all alike.
 - When a style or template is removed, another takes its place. `npm test` mentions an id that is gone, but does not fail.
 - After a change to `shareCard.styles` or to `home.card` in `i18n/pages.json`, take the share picture again: `node scripts/thumbs.js --everyday`.
-- After a change to `demo.styles`, to `example.json` or to how those styles look, record the animation again: `node scripts/demo.js`. It needs ffmpeg, and `--frames 3,9` takes pictures at those seconds to look at first, and says when each part begins.
+- After a change to `demo`, to `example.json` or to how those styles look, record the animation again: `node scripts/demo.js`. It needs ffmpeg, and `--frames 3,9` takes pictures at those seconds to look at first, and says when each part begins.
 
 ## 內容
 
@@ -103,9 +104,10 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `home.templates` | 首頁列出的範本 | 前 6 份 |
 | `gallery.mix` | 一起列出所有分類的風格時，各分類輪流的順序。寫兩次就會出現得比較頻繁 | 每類輪一次 |
 | `shareCard.styles` | 分享連結時顯示的圖片要放哪 4 套風格 | 前 4 套 |
-| `demo.styles` | README 最上面的動畫依序換過哪 6 套風格，之後再快速翻過 10 套。相鄰的兩套越像，換起來越順 | 前 6 套 |
+| `demo.styles` | README 最上面的動畫用到的風格：第一套是打字時的，第二套是「隨便換一套」換到的，最後一套在結尾放大到整個畫面。中間的會快速翻過，不夠的從圖鑑補上，總共 17 套 | 前 17 套 |
+| `demo.mainColor`、`demo.mix`、`demo.decoration` | 動畫在進階設定裡做的事：選哪個主色、「隨機混搭」換成什麼（可寫任何配方欄位）、在第一個方塊放哪個小裝飾 | 最後一個主色、不換、第一個小裝飾 |
 
 - 「前幾個」是從各分類輪流取，所以不會都是同一類。
 - 移除風格或範本後，會由其他的補上。`npm test` 會提醒哪個代號已經不存在，但不會失敗。
 - 改了 `shareCard.styles` 或 `i18n/pages.json` 的 `home.card` 後，要重拍分享預覽圖：`node scripts/thumbs.js --everyday`。
-- 改了 `demo.styles`、`example.json` 或這幾套風格的樣子後，要重錄動畫：`node scripts/demo.js`。需要 ffmpeg；加上 `--frames 3,9` 會先拍下那幾秒的畫面，方便檢查，也會列出每一段從第幾秒開始。
+- 改了 `demo`、`example.json` 或這幾套風格的樣子後，要重錄動畫：`node scripts/demo.js`。需要 ffmpeg；加上 `--frames 3,9` 會先拍下那幾秒的畫面，方便檢查，也會列出每一段從第幾秒開始。

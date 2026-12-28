@@ -11,6 +11,9 @@
     "styles": ["memphis", "porcelain", "synthwave", "seventies"]
   },
   "demo": {
-    "styles": ["blueprint", "porcelain", "memphis", "paris", "synthwave", "sketchy"]
+    "styles": ["blueprint", "tokyo", "porcelain", "paris", "synthwave", "sketchy", "mondrian", "london", "memphis"],
+    "mainColor": "#b4530a",
+    "mix": { "wallTexture": "grid", "wallColor": "#efe5cf", "lightMode": "gallery-cone", "shadowMode": "riso", "glassType": "bronze", "nodeStyle": "solid-hero", "nodeRadius": 0, "titleFont": "serif", "headerBar": "shapes" },
+    "decoration": "bowler"
   }
 }

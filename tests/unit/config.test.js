@@ -1,13 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { choose, inTurn } from "../../core/choose.js";
+import { optionsOf } from "../../core/style/labels.js";
 import { OPTIONAL_FIELDS, RECIPE_FIELDS, sanitizeRecipe } from "../../core/style/recipe.js";
 import { config, gallery, json, templates } from "../content.js";
 import { mistakesAgainst } from "../schema.js";
 
 const list = { type: "array", items: { type: "string" } };
 const group = (properties) => ({ type: "object", properties, additionalProperties: false });
-const CONFIG = group({ defaultStyle: { type: "string" }, home: group({ styles: list, templates: list }), gallery: group({ mix: list }), shareCard: group({ styles: list }), demo: group({ styles: list }) });
+const CONFIG = group({ defaultStyle: { type: "string" }, home: group({ styles: list, templates: list }), gallery: group({ mix: list }), shareCard: group({ styles: list }), demo: group({ styles: list, mainColor: { type: "string" }, mix: { type: "object" }, decoration: { type: "string" } }) });
 
 const drawable = gallery.styles.map((id) => ({ id, ...json(`styles/${id}/style.json`) })).filter((style) => style.recipe);
 const families = gallery.categories.map(({ id }) => id);
@@ -19,7 +20,7 @@ const chosen = (styles, texts, settings) => ({
   "home.styles": idsOf(choose(stylesInTurn(styles, settings), 5, settings.home?.styles)),
   "home.templates": idsOf(choose(inTurn(texts, (template) => template.group, groups), 6, settings.home?.templates)),
   "shareCard.styles": idsOf(choose(stylesInTurn(styles, settings), 4, settings.shareCard?.styles)),
-  "demo.styles": idsOf(choose(stylesInTurn(styles, settings), 6, settings.demo?.styles)),
+  "demo.styles": idsOf(choose(stylesInTurn(styles, settings), 17, settings.demo?.styles)),
 });
 
 test("config.json only holds settings that something reads", () => {
@@ -53,7 +54,7 @@ test("an id that is gone from config.json is mentioned and does no harm", (t) =>
 });
 
 test("whichever style or template is removed, others take its place", () => {
-  const full = { "defaultStyle": 1, "home.styles": 5, "home.templates": 6, "shareCard.styles": 4, "demo.styles": 6 };
+  const full = { "defaultStyle": 1, "home.styles": 5, "home.templates": 6, "shareCard.styles": 4, "demo.styles": 17 };
   const check = (styles, texts, settings, gone) => {
     for (const [setting, ids] of Object.entries(chosen(styles, texts, settings))) {
       assert.equal(new Set(ids).size, full[setting], `${setting} without ${gone}`);
@@ -85,4 +86,11 @@ test("base-recipe.json completes every recipe", () => {
   const base = json("base-recipe.json");
   assert.deepEqual(Object.keys(RECIPE_FIELDS).filter((key) => !OPTIONAL_FIELDS.includes(key) && !Object.hasOwn(base, key)), []);
   assert.deepEqual(sanitizeRecipe(base, {}), { recipe: base, invalid: [] });
+});
+
+test("the animation's own colour, mix and decoration are ones the maker offers", () => {
+  const { mainColor, mix = {}, decoration } = config.demo ?? {};
+  if (mainColor) assert.ok(json("maker/colour.json").mainColor.some(({ hex }) => hex === mainColor), mainColor);
+  assert.deepEqual(sanitizeRecipe(mix, {}).invalid, []);
+  if (decoration) assert.ok(optionsOf("decoration").includes(decoration), decoration);
 });
