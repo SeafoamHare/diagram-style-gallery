@@ -62,13 +62,14 @@ const cardCss = "width:1200px;height:630px;overflow:hidden;background:#f4f3ef;co
 const everyday = ({ id, recipe }, lang) => renderUserDiagram(recipe, `og-${id}`, examples[lang]);
 
 function siteCard(lang) {
-  const { heading, lead } = pages[lang].home;
+  const { heading, lead } = pages[lang].home.card;
+  const lines = (text) => text.replaceAll("\n", "<br>");
   const pictures = cardStyles.map((style) => `<b>${everyday(style, lang)}</b>`).join("");
   return sheet(`
     body{${cardCss}padding:0 0 0 56px;display:grid;grid-template-columns:430px 1fr;gap:44px;align-items:center}
-    section{text-wrap:balance;word-break:keep-all}h1{font-size:${lang === "zh" ? 50 : 45}px;line-height:1.25;letter-spacing:-.02em;font-weight:700}p{margin-top:24px;font-size:23px;line-height:1.6;color:#4b4e54}small{display:block;margin-top:34px;font-size:20px;color:#1d4d57;font-weight:600}
+    h1{font-size:${lang === "zh" ? 50 : 45}px;line-height:1.25;letter-spacing:-.02em;font-weight:700}p{margin-top:24px;font-size:23px;line-height:1.6;color:#4b4e54}small{display:block;margin-top:34px;font-size:20px;color:#1d4d57;font-weight:600}
     div{display:grid;grid-template-columns:392px 392px;gap:18px}b{display:block;font-weight:400;height:301px;border-radius:10px;overflow:hidden;box-shadow:0 6px 22px rgba(20,22,26,.16)}`,
-  `<section><h1>${heading}</h1><p>${lead.replace("{0}", drawable.length)}</p><small>Diagram Style Gallery</small></section><div>${pictures}</div>`);
+  `<section><h1>${lines(heading)}</h1><p>${lines(lead.replace("{0}", drawable.length))}</p><small>Diagram Style Gallery</small></section><div>${pictures}</div>`);
 }
 function templateCard({ text, w, h }, lang, heading) {
   const isWide = w / h > 1.6;
