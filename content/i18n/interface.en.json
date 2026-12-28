@@ -207,6 +207,7 @@
   "取消": "Cancel",
   "已鎖定（混搭時不變更）": "Locked (shuffle skips it)",
   "未鎖定": "Unlocked",
+  "按鎖頭鎖住一層，隨機混搭時就不會換到它": "Lock a layer with its padlock and shuffling leaves it alone",
   "自訂任意顏色": "Pick any colour",
   "底牆材質": "Wall",
   "空間光影": "Light & shadow",
