@@ -6,7 +6,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 
 | File | What it holds |
 |---|---|
-| `gallery.json` | the order of styles, templates and guides, the categories, and whose work the styles are adapted from |
+| `gallery.json` | the order of styles, templates and guides, the categories, the names of the four sample diagrams, and whose work the styles are adapted from |
 | `styles/<id>/style.json` | a style: its texts in both languages, its colours, and its `recipe`, the settings it is drawn with |
 | `base-recipe.json` | the settings that complete a `recipe` with gaps, such as one from an old link. Changing it changes pictures that people have shared |
 | `style.schema.json` | what a `style.json` may hold, as [JSON Schema](https://json-schema.org). `colour.schema.json` is the form of a colour |
@@ -56,7 +56,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 
 | 檔案 | 放什麼 |
 |---|---|
-| `gallery.json` | 風格、範本、教學的順序，分類，以及改作風格的來源 |
+| `gallery.json` | 風格、範本、教學的順序，分類，四種樣本圖的名稱，以及改作風格的來源 |
 | `styles/<代號>/style.json` | 一套風格：中英文說明、顏色，以及畫圖用的設定 `recipe` |
 | `base-recipe.json` | 用來補齊 `recipe` 缺少的設定，例如舊連結。改了它，別人分享過的圖就會變樣 |
 | `style.schema.json` | `style.json` 可以寫什麼，用 [JSON Schema](https://json-schema.org) 表示。`colour.schema.json` 是顏色的格式 |

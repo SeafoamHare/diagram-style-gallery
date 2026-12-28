@@ -39,6 +39,12 @@ test("gallery.json lists every style, template and guide once", () => {
   for (const id of [...gallery.styles, ...gallery.templates, ...gallery.guides]) assert.match(id, ID);
 });
 
+test("every kind of diagram has one name in each language", () => {
+  assert.deepEqual(sorted(gallery.diagrams.map(({ id }) => id)), ["architecture", "everyday", "flowchart", "sequence"]);
+  for (const diagram of gallery.diagrams) inBoth(diagram, `gallery.json › ${diagram.id}`);
+  for (const lang of ["zh", "en"]) assert.equal(new Set(gallery.diagrams.map((diagram) => diagram[lang])).size, gallery.diagrams.length, lang);
+});
+
 for (const [id, style] of Object.entries(styles)) {
   test(`the style ${id} is complete`, () => {
     assert.deepEqual(mistakesAgainst(style, STYLE), []);

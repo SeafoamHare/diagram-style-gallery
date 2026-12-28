@@ -1,12 +1,11 @@
 import { escapeHtml } from "../../../../core/text.js";
 import { type Lang, localIn, templatePath } from "../../addresses";
 import { say } from "../../interface";
-import { type Diagram, categories, uses } from "../../styles";
+import { DIAGRAMS, type Diagram, categories, diagramName, uses } from "../../styles";
 import { homeTemplates } from "../../templates";
 import { type ShownStyle, homeStyles } from "../shown-styles";
 import { pictureIn } from "../style-picture";
 
-const SHORT_NAME: Record<Diagram, string> = { everyday: "日常", architecture: "架構", flowchart: "流程", sequence: "時序" };
 
 export const heroStyleButtons = (current: string, lang: Lang) => homeStyles.map(({ id, name, swatches, builtIn, recipe }) => {
   const accent = builtIn?.colours["--color-accent"] ?? recipe?.accentColor;
@@ -34,6 +33,7 @@ export const categoryTabs = (all: ShownStyle[], current: string, lang: Lang) => 
   return `<button class="cat-tab ${isOn ? "active" : ""}" aria-pressed="${isOn}" data-cat="${id}">${say(lang, label)}<span class="n">${count}</span></button>`;
 }).join("");
 export const useOptions = (lang: Lang) => [{ id: "all", label: "用途不限" }, ...uses].map((use) => `<option value="${use.id}">${say(lang, use.label)}</option>`).join("");
+export const diagramOptions = (lang: Lang) => DIAGRAMS.map((d) => `<option value="${d}">${say(lang, "看{0}", diagramName(d, lang))}</option>`).join("");
 
 const byline = (author: string, lang: Lang) => `<a class="card-author" href="https://github.com/${author}" target="_blank" rel="noopener">${say(lang, "由 {0} 投稿", `@${author}`)}</a>`;
 export const makerOf = ({ author }: ShownStyle, lang: Lang) => (author ? byline(author, lang) : "");
@@ -45,7 +45,7 @@ export function card(style: ShownStyle, lang: Lang, { index = 0, diagram = "ever
   const { id, origin, diagrams } = style;
   const shown = diagrams.includes(diagram) ? diagram : diagrams[0];
   const badge = origin === "built-in" ? "" : `<span class="pill pill-custom">${t(origin === "own" ? "自訂" : "社群")}</span>`;
-  const only = shown === diagram ? "" : `<span class="pill pill-note">${t("僅 {0}", diagrams.map((d) => t(SHORT_NAME[d])).join("/"))}</span>`;
+  const only = shown === diagram ? "" : `<span class="pill pill-note">${t("僅 {0}", diagrams.map((d) => diagramName(d, lang)).join("/"))}</span>`;
   const favourite = t(isFavourite ? "取消收藏" : "加入收藏");
   return `<article class="card ${isCompared ? "in-compare" : ""}">
 <div class="card-stage">

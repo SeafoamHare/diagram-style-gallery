@@ -2,7 +2,7 @@
 import { type Lang, localIn } from "../addresses";
 import { say } from "../interface";
 import { EXAMPLE_TEXT } from "../pictures";
-import { card, categoryTabs, heroStyleButtons, heroTemplates, inviteCard, useOptions } from "../scripts/gallery/cards";
+import { card, categoryTabs, diagramOptions, heroStyleButtons, heroTemplates, inviteCard, useOptions } from "../scripts/gallery/cards";
 import { homeStyles, inShownOrder, publicStyles } from "../scripts/shown-styles";
 import { pictureIn } from "../scripts/style-picture";
 
@@ -48,12 +48,7 @@ const cards = inShownOrder(publicStyles).map((style, index) => card(style, lang,
             <option value="light">{t("淺色")}</option>
             <option value="dark">{t("深色")}</option>
           </select>
-          <select class="comp-select" id="diagramSelect" aria-label={t("示範圖")}>
-            <option value="everyday">{t("看日常流程")}</option>
-            <option value="architecture">{t("看架構圖")}</option>
-            <option value="flowchart">{t("看流程圖")}</option>
-            <option value="sequence">{t("看時序圖")}</option>
-          </select>
+          <select class="comp-select" id="diagramSelect" aria-label={t("示範圖")} set:html={diagramOptions(lang)}></select>
         </div>
       </div>
       <p class="result-meta" id="resultMeta" role="status"></p>

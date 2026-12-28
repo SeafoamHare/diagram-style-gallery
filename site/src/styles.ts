@@ -45,8 +45,9 @@ const submittedFiles = import.meta.glob<Omit<SubmittedStyle, "id">>(["../../cont
 const specimenPaths = Object.keys(import.meta.glob("../../content/styles/*/specimens/*.html"));
 const storyPaths = Object.keys(import.meta.glob("../../content/styles/*/story.json"));
 
-export const SPECIMENS: Specimen[] = ["architecture", "flowchart", "sequence"];
-export const DIAGRAMS: Diagram[] = ["everyday", ...SPECIMENS];
+export const DIAGRAMS = galleryFile.diagrams.map(({ id }) => id as Diagram);
+export const SPECIMENS = DIAGRAMS.filter((diagram) => diagram !== "everyday");
+export const diagramName = (diagram: Diagram, lang: Lang) => galleryFile.diagrams.find(({ id }) => id === diagram)?.[lang] ?? diagram;
 const sources: Record<string, Omit<Source, "name">> = galleryFile.sources;
 
 const coloursOf = ({ cssVars, recipe }: StyleFile) => cssVars ?? (recipe ? {

@@ -21,7 +21,6 @@ const USAGE = `Usage: node scripts/thumbs.js [style ids...] [--everyday | --temp
 const CONTENT = fileURLToPath(new URL("../content", import.meta.url));
 const PUBLIC = fileURLToPath(new URL("../site/public", import.meta.url));
 const LANGS = ["zh", "en"];
-const SPECIMENS = ["architecture", "flowchart", "sequence"];
 const SCREEN = { width: 1120, height: 860 };
 const TALL_SCREEN = { width: 1440, height: 1106 };
 const THUMB = { width: 960, height: 737 };
@@ -40,6 +39,7 @@ const isPicked = ({ id }) => !ids.length || ids.includes(id);
 const isWanted = (group) => !flags.includes("--templates") && (group === "everyday" || !flags.includes("--everyday"));
 
 const gallery = json("gallery.json");
+const specimens = gallery.diagrams.map(({ id }) => id).filter((id) => id !== "everyday");
 const inEnglish = json("i18n", "diagrams.en.json");
 const example = json("example.json");
 const examples = Object.fromEntries(LANGS.map((lang) => [lang, planExample(textOf(example[lang]))]));
@@ -103,7 +103,7 @@ function templatePictures(id, lang) {
   ];
 }
 function specimenPictures({ id, recipe }) {
-  const found = SPECIMENS.filter((diagram) => existsSync(join(CONTENT, "styles", id, "specimens", `${diagram}.html`)));
+  const found = specimens.filter((diagram) => existsSync(join(CONTENT, "styles", id, "specimens", `${diagram}.html`)));
   return found.flatMap((diagram, i) => LANGS.filter((lang) => lang === "en" || !flags.includes("--en")).map((lang) => {
     const html = read("styles", id, "specimens", `${diagram}.html`);
     const path = `${homeOf(lang)}/${id}-${diagram}`;

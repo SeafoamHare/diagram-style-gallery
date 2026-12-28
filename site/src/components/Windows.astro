@@ -2,12 +2,14 @@
 import type { Lang } from "../addresses";
 import { say } from "../interface";
 import { submitGuide } from "../scripts/submit-guide";
+import { DIAGRAMS, diagramName } from "../styles";
 
 interface Props {
   lang: Lang;
 }
 
-const t = (zh: string) => say(Astro.props.lang, zh);
+const { lang } = Astro.props;
+const t = (zh: string) => say(lang, zh);
 ---
 <div class="compare-dock" id="compareDock" role="region" aria-label={t("對比清單")} data-bg>
   <div class="dock-chips" id="dockChips"></div>
@@ -45,10 +47,7 @@ const t = (zh: string) => say(Astro.props.lang, zh);
       <div class="modal-title-group">
         <h2 class="modal-title">{t("風格對比")}</h2>
         <div class="diagram-switch" id="compareDiagramSwitch">
-          <button data-cmp-diag="everyday">{t("日常流程圖")}</button>
-          <button data-cmp-diag="architecture">{t("系統架構圖")}</button>
-          <button data-cmp-diag="flowchart">{t("Agent 流程圖")}</button>
-          <button data-cmp-diag="sequence">{t("工具時序圖")}</button>
+          {DIAGRAMS.map((diagram) => <button data-cmp-diag={diagram}>{diagramName(diagram, lang)}</button>)}
         </div>
       </div>
       <div class="modal-controls">
@@ -63,7 +62,7 @@ const t = (zh: string) => say(Astro.props.lang, zh);
 </div>
 
 <dialog class="form-dialog" id="submitGuide" aria-labelledby="submitGuideHeading">
-  <form method="dialog" id="submitGuideText" data-raw set:html={submitGuide(Astro.props.lang)} />
+  <form method="dialog" id="submitGuideText" data-raw set:html={submitGuide(lang)} />
 </dialog>
 
 <dialog class="form-dialog" id="submitDialog" aria-labelledby="submitHeading">

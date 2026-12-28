@@ -10,7 +10,12 @@
     { "id": "interactive", "label": "特殊技法與互動", "en": "Special & Interactive" },
     { "id": "custom", "label": "客製氛圍配色", "en": "Custom Moods" }
   ],
-  "diagramLabels": { "everyday": "日常流程圖", "architecture": "系統架構圖", "flowchart": "Agent 流程圖", "sequence": "工具時序圖" },
+  "diagrams": [
+    { "id": "everyday", "zh": "日常流程圖", "en": "Everyday process" },
+    { "id": "architecture", "zh": "系統架構圖", "en": "Architecture" },
+    { "id": "flowchart", "zh": "流程圖", "en": "Flowchart" },
+    { "id": "sequence", "zh": "時序圖", "en": "Sequence" }
+  ],
   "sources": {
     "diagram-design": {
       "url": "https://github.com/cathrynlavery/diagram-design",
