@@ -87,6 +87,25 @@ test("a big diagram does not open on an empty corner", async ({ page }) => {
   }))).toBe(true);
 });
 
+test("the star is asked for when a link was shared, not when the share sheet was closed", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.shareTries = 0;
+    navigator.share = async () => {
+      window.shareTries = (window.shareTries ?? 0) + 1;
+      if (!window.willShare) throw new DOMException("closed", "AbortError");
+    };
+  });
+  await page.goto("./#composer");
+  await source(page).fill("報名\n付款");
+  await expect(boxes(page)).toHaveCount(2);
+  await page.tap("#btnCompShare");
+  await expect.poll(() => page.evaluate(() => window.shareTries)).toBe(1);
+  await expect(page.locator("#starAsk")).toBeHidden();
+  await page.evaluate(() => { window.willShare = true; });
+  await page.tap("#btnCompShare");
+  await expect(page.locator("#starAsk")).toBeVisible();
+});
+
 test("the picture goes to the phone's share sheet", async ({ page }) => {
   await page.addInitScript(() => {
     navigator.canShare = () => true;

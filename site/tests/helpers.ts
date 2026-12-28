@@ -5,7 +5,7 @@ import { SITE } from "../../core/project.js";
 export { expect, SITE };
 
 declare global {
-  interface Window { copied: string; opened?: string; sharedFile?: [string, number]; told?: string }
+  interface Window { copied: string; opened?: string; sharedFile?: [string, number]; shareTries?: number; told?: string; willShare?: boolean }
 }
 
 async function prepare(context: BrowserContext, problems: string[]) {

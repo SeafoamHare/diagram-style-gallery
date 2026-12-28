@@ -36,6 +36,9 @@ function isBlocked() {
 
 function taken(event: string) {
   count(event);
+  askForStar();
+}
+function askForStar() {
   if (read(KEYS.starAsked) || !write(KEYS.starAsked, "1")) return;
   byId("starAskText").textContent = t(isChanged() ? "這套風格是你調出來的，要不要放進圖鑑？" : "覺得好用嗎？傳給也要畫流程圖的人。");
   byId("btnAskSubmit").hidden = !isChanged();
@@ -103,7 +106,7 @@ function shareNow() {
     return;
   }
   const code = encodeRecipe({ name, diagram: kind, recipe, mine: { ...mine, decorations: keptDecorations(), dir: mine.graph?.auto ? mine.graph.direction : "" } });
-  void shareLink(`${siteAddress()}#r/${code}`, (isMine() && (titleOf() || firstWords())) || name || t("自訂風格"));
+  void shareLink(`${siteAddress()}#r/${code}`, (isMine() && (titleOf() || firstWords())) || name || t("自訂風格")).then((isShared) => isShared && askForStar());
   count("share-link");
 }
 function copyTheme() {

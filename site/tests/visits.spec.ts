@@ -1,5 +1,5 @@
 import type { Locator, Page } from "playwright/test";
-import { SITE, boxes, downloadedBy, expect, open, picture, source, stored, test } from "./helpers";
+import { SITE, boxes, copiedBy, downloadedBy, expect, open, picture, source, stored, test } from "./helpers";
 
 async function online(page: Page, baseURL: string) {
   const sent: URLSearchParams[] = [];
@@ -91,6 +91,14 @@ test("the star is asked for once, after the first picture", async ({ page }) => 
   await expect(page.locator("#toast")).toContainText("已下載");
   await expect(page.locator("#starAsk")).toBeHidden();
   expect(await stored(page, "dsg_star_asked_v1")).toBe("1");
+});
+
+test("copying the link to a diagram asks for the star, too", async ({ page }) => {
+  await page.goto("./#composer");
+  await source(page).fill("報名\n付款");
+  await expect(boxes(page)).toHaveCount(2);
+  await copiedBy(page, () => page.click("#btnCompShare"));
+  await expect(page.locator("#starAsk")).toBeVisible();
 });
 
 test("everything works when a blocker removes the counting", async ({ page }) => {

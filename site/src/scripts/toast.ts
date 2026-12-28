@@ -53,8 +53,11 @@ export function offer({ title, detail, choices }: Offer) {
 }
 
 export async function copyText(text: string, what: string, done = t("已複製 {0}", what)) {
-  toast((await copy(text)) ? done : t("複製失敗，請手動選取"));
+  const isCopied = await copy(text);
+  toast(isCopied ? done : t("複製失敗，請手動選取"));
+  return isCopied;
 }
 export async function shareLink(url: string, title: string, done?: string) {
-  if (!(await shareSheet({ title, url }))) await copyText(url, t("連結"), done);
+  const shared = await shareSheet({ title, url });
+  return shared ? shared === true : copyText(url, t("連結"), done);
 }
