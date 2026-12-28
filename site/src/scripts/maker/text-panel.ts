@@ -1,8 +1,9 @@
 import { rename } from "../../../../core/edit.js";
-import { PARSE_ERRORS } from "../../../../core/parse/error.js";
 import { isWholeDiagram } from "../../../../core/parse/source.js";
 import { FONT, escapeHtml } from "../../../../core/text.js";
 import type { OwnDrawing } from "../../../../core/types";
+import { ERRORS } from "../../errors";
+import { media, papers } from "../../papers";
 import { templateGroups, templates } from "../../templates";
 import { byId } from "../dom";
 import { language, t } from "../language";
@@ -15,7 +16,6 @@ import { isMine, onChange, onPictureChange, pictureChanged, state } from "./stat
 
 const FLIPPED: Record<string, string> = { LR: "TD", RL: "TD", TD: "LR", TB: "LR", BT: "LR" };
 const HELPED_BY_AI = ["unsupported", "wish", "boxart", "compare"];
-const PAGE_WIDTH: Record<string, number> = { a4: 595, "a4-wide": 842, "16:9": 960 };
 const field = () => byId<HTMLTextAreaElement>("mineSource");
 const title = () => byId<HTMLInputElement>("mineTitle");
 const isBrokenLink = () => state.isTextFromLink && state.mine.error !== undefined && state.mine.error.code !== "empty";
@@ -62,11 +62,12 @@ export function selectLine(line: number) {
 
 function tooSmall() {
   const { paper = "", plan, error } = state.mine;
-  const width = PAGE_WIDTH[paper];
-  if (!width || error) return "";
-  const points = Math.round((FONT.title * width) / Math.max(plan.width, plan.height * plan.ratio, plan.page));
-  if (points >= (paper === "16:9" ? 12 : 7)) return "";
-  return t(paper === "16:9" ? "放到投影片上字只有 {0} 級，建議拆成兩張" : "印在 A4 上字只有 {0} 級，建議拆成兩張", points);
+  const print = papers.find(({ id }) => id === paper)?.print;
+  if (!print || error) return "";
+  const { smallest, warning } = media[print.medium];
+  const points = Math.round((FONT.title * print.width) / Math.max(plan.width, plan.height * plan.ratio, plan.page));
+  if (points >= smallest) return "";
+  return t(warning.zh, points);
 }
 
 function button(text: string, onclick: () => void) {
@@ -77,7 +78,7 @@ function renderStatus() {
   const { source, graph, error, isSample } = state.mine;
   status.classList.toggle("error", Boolean(error));
   if (error) {
-    const why = t(PARSE_ERRORS[error.code as keyof typeof PARSE_ERRORS], error.detail ?? "");
+    const why = t(ERRORS[error.code].zh, error.detail ?? "");
     if (error.code === "empty") status.textContent = why;
     else status.replaceChildren(button(t("第 {0} 行：{1}", error.line, why), () => selectLine(error.line)));
     return;

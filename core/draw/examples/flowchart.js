@@ -5,7 +5,7 @@ import { FONT_MONO, FONT_SANS } from "../fonts.js";
 import { isGround, renderGlassPane, renderLightOverlay, renderWall } from "../material.js";
 import { renderDiamond, renderNodeBox } from "../node.js";
 
-export function renderFlowchart(r, p) {
+export function renderFlowchart(r, p, title) {
   const sw = Number(r.strokeWeight) || 1.1;
   const swAcc = +(sw + 0.3).toFixed(2);
   const swDash = Math.max(0.95, +(sw - 0.1).toFixed(2));
@@ -86,7 +86,7 @@ export function renderFlowchart(r, p) {
         <text x="784" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">回到下一輪 LLM</text>`;
 
   return `<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${p}-title ${p}-desc">
-        <title id="${p}-title">Agent Turn 執行與工具權限判定流程</title>
+        <title id="${p}-title">${title}</title>
         <desc id="${p}-desc">流程圖展示單一 Agent Turn 如何壓縮、呼叫 LLM、依 Policy 規則放行或詢問使用者核准，並循環回寫直到輸出最終回覆。</desc>
         ${buildDefs(r, p)}
         ${bgWall}

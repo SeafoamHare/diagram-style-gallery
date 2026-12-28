@@ -5,7 +5,7 @@ import { FONT_MONO, FONT_SANS } from "../fonts.js";
 import { getGlassMaskColor, renderGlassPane, renderLightOverlay, renderWall } from "../material.js";
 import { renderNodeBox } from "../node.js";
 
-export function renderSequence(r, p) {
+export function renderSequence(r, p, title) {
   const sw = Number(r.strokeWeight) || 1.1;
   const swAcc = +(sw + 0.3).toFixed(2);
   const inkRgb = hexToRgbStr(r.inkColor);
@@ -94,7 +94,7 @@ export function renderSequence(r, p) {
         <text x="776" y="580" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">隔離沙箱</text>`;
 
   return `<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${p}-title ${p}-desc">
-        <title id="${p}-title">工具核准與沙箱執行時序</title>
+        <title id="${p}-title">${title}</title>
         <desc id="${p}-desc">時序圖展示 hare CLI/TUI 發起對話後，hare-core 呼叫 LLM、請求使用者核准，於 ALT 區分核准後沙箱執行或拒絕回報，最終結束回合。</desc>
         ${buildDefs(r, p)}
         ${bgWall}

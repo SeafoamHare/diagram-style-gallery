@@ -46,7 +46,7 @@ const EXAMPLES = { architecture: renderArchitecture, flowchart: renderFlowchart,
  * @returns {string}
  */
 export function renderExample(kind, recipe, prefix, english) {
-  const markup = withSkyline(EXAMPLES[kind](recipe, prefix), recipe, prefix);
+  const markup = withSkyline(EXAMPLES[kind](recipe, prefix, DIAGRAM_META[kind].title), recipe, prefix);
   return english ? translateDiagram(markup, english) : markup;
 }
 

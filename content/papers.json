@@ -1,0 +1,13 @@
+{
+  "media": {
+    "slide": { "smallest": 12, "warning": { "zh": "放到投影片上字只有 {0} 級，建議拆成兩張", "en": "On a slide the words are only {0} pt. Better split it in two" } },
+    "a4": { "smallest": 7, "warning": { "zh": "印在 A4 上字只有 {0} 級，建議拆成兩張", "en": "Printed on A4 the words are only {0} pt. Better split it in two" } }
+  },
+  "papers": [
+    { "id": "16:9", "ratio": [16, 9], "least": 880, "name": { "zh": "簡報 16:9", "en": "Slide 16:9" }, "print": { "medium": "slide", "width": 960 } },
+    { "id": "a4", "ratio": [210, 297], "least": 600, "name": { "zh": "A4 直式", "en": "A4 portrait" }, "print": { "medium": "a4", "width": 595 } },
+    { "id": "a4-wide", "ratio": [297, 210], "least": 840, "name": { "zh": "A4 橫式", "en": "A4 landscape" }, "print": { "medium": "a4", "width": 842 } },
+    { "id": "1:1", "ratio": [1, 1], "least": 600, "name": { "zh": "方形貼文", "en": "Square post" } },
+    { "id": "9:16", "ratio": [9, 16], "least": 420, "name": { "zh": "限動 9:16", "en": "Story 9:16" } }
+  ]
+}
