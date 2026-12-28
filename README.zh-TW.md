@@ -4,7 +4,7 @@
 
 打幾行步驟或貼上 Mermaid，從 54 套風格挑一套，下載好看的流程圖。也能交給 AI 或用指令出圖。免費、免登入、無浮水印。
 
-[![打幾行步驟、用進階設定改成自己的風格、翻過一套套風格](.github/assets/demo.zh.webp)](https://seafoamhare.github.io/diagram-style-gallery/#composer)
+[![同一段 Mermaid 換上四套風格](site/public/assets/restyle.webp)](https://seafoamhare.github.io/diagram-style-gallery/#composer/mine/mondrian)
 
 ## 最快的用法
 
@@ -27,8 +27,6 @@ npx skills add SeafoamHare/diagram-style-gallery
 支援 Claude Code、Cursor、Codex 等能用 skill 的工具。Claude Code 也可以裝成 plugin：`/plugin install styled-diagrams --marketplace SeafoamHare/diagram-style-gallery`。裝好後說「幫我畫退貨流程圖」，它就會挑風格並產生 SVG。只能聊天的 AI 請看[給 AI agent](#給-ai-agent)。
 
 ## 可以做什麼
-
-[![同一段 Mermaid 換上四套風格](site/public/assets/restyle.webp)](https://seafoamhare.github.io/diagram-style-gallery/#composer/mine/mondrian)
 
 - **[挑風格](https://seafoamhare.github.io/diagram-style-gallery/)**：每套風格畫的都是同一張流程，方便比較。可以用「可愛」「商務」「日式」這類字搜尋，或依用途篩選（簡報、報告、手冊、列印…），也能收藏、並排或疊圖對比。
 - **[畫你的圖](https://seafoamhare.github.io/diagram-style-gallery/#composer)**：自動排版並套用風格，下載 PNG、SVG 或 HTML，也能直接複製圖片貼到簡報。內容只留在你的瀏覽器，除非你主動分享連結。

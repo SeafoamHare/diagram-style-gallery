@@ -9,11 +9,5 @@
   },
   "shareCard": {
     "styles": ["memphis", "porcelain", "synthwave", "seventies"]
-  },
-  "demo": {
-    "styles": ["blueprint", "tokyo", "porcelain", "paris", "synthwave", "sketchy", "mondrian", "london", "memphis"],
-    "wallTexture": "skyline-taipei",
-    "wallColor": "#d5f0e2",
-    "decoration": "bowler"
   }
 }
