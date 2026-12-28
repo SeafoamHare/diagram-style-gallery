@@ -2,6 +2,7 @@
 import { REPO } from "../../../core/project.js";
 import type { Lang } from "../addresses";
 import { say } from "../interface";
+import { papers } from "../papers";
 import { SPECIMENS, diagramName } from "../styles";
 
 interface Props {
@@ -38,11 +39,7 @@ const t = (zh: string) => say(lang, zh);
         <button class="btn btn-sm" id="btnMineFlip">{t("⇄ 換方向")}</button>
         <select class="comp-select" id="minePaper" aria-label={t("版面")}>
           <option value="">{t("版面自動")}</option>
-          <option value="16:9">{t("簡報 16:9")}</option>
-          <option value="a4">{t("A4 直式")}</option>
-          <option value="a4-wide">{t("A4 橫式")}</option>
-          <option value="1:1">{t("方形貼文")}</option>
-          <option value="9:16">{t("限動 9:16")}</option>
+          {papers.map(({ id, name }) => <option value={id}>{name[lang]}</option>)}
         </select>
         <div class="preview-actions">
           <button class="btn" id="btnCompShare">{t("分享連結")}</button>

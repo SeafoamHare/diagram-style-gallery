@@ -14,6 +14,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `maker/<part>.json` | the colours and sizes that the site suggests for that part, under the same name as in `recipe/` |
 | `maker/tone.json`, `maker/shuffle.json` | what changes along when the wall turns light or dark, and what a shuffle may draw. Write a choice twice to draw it more often |
 | `decorations.json` | the names of the decorations, which are chosen for a picture and are not part of a style |
+| `papers.json` | the page shapes, such as a 16:9 slide: their sides, least width and names. `print` is the width in points of one that is printed, and `media` when to warn that its words are too small. Their ids are in links that people have shared |
 | `styles/<id>/specimens/` | the sample diagrams of the style |
 | `styles/<id>/story.json` | optional: why the style looks the way it does, one paragraph in each item, and the sources of its facts, shown on its page |
 | `templates/<id>.json` | a flowchart template: the steps, the text of its page and a second version |
@@ -65,6 +66,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `maker/<部位>.json` | 網站為這個部位建議的顏色和尺寸，檔名和 `recipe/` 的資料夾相同 |
 | `maker/tone.json`、`maker/shuffle.json` | 牆面換成淺色或深色時要跟著換的顏色，以及「混搭」可以抽到的選項。同一個選項寫兩次，抽到的機會就比較高 |
 | `decorations.json` | 裝飾的名稱。裝飾是每張圖各自選的，不屬於風格 |
+| `papers.json` | 版面，例如 16:9 簡報：長寬比例、最窄寬度和名稱。`print` 是印出來的版面寬幾點，`media` 是字小到多少要提醒。代號寫在別人分享過的連結裡 |
 | `styles/<代號>/specimens/` | 這套風格的樣本圖 |
 | `styles/<代號>/story.json` | 選填：這套風格的設計理念，一項一段，加上背景資料的來源，顯示在它的頁面上 |
 | `templates/<代號>.json` | 一份流程圖範本：步驟、頁面文字和另一個版本 |
