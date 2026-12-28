@@ -4,7 +4,7 @@
 
 Type a few steps or paste Mermaid, pick one of 54 styles, download a polished flowchart. Your AI agent or your terminal can do it too. Free, no sign-up, no watermark.
 
-[![Typing a few steps, changing through six styles and downloading the PNG](.github/assets/demo.en.webp)](https://seafoamhare.github.io/diagram-style-gallery/en/#composer)
+[![Typing a few steps, trying style after style and downloading the PNG](.github/assets/demo.en.webp)](https://seafoamhare.github.io/diagram-style-gallery/en/#composer)
 
 ## The quickest way
 

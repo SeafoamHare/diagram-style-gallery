@@ -4,7 +4,7 @@
 
 打幾行步驟或貼上 Mermaid，從 54 套風格挑一套，下載好看的流程圖。也能交給 AI 或用指令出圖。免費、免登入、無浮水印。
 
-[![打幾行步驟、換過六套風格、下載 PNG](.github/assets/demo.zh.webp)](https://seafoamhare.github.io/diagram-style-gallery/#composer)
+[![打幾行步驟、一套套換風格、下載 PNG](.github/assets/demo.zh.webp)](https://seafoamhare.github.io/diagram-style-gallery/#composer)
 
 ## 最快的用法
 
