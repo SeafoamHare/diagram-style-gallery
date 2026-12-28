@@ -4,7 +4,7 @@
 
 Type a few steps or paste Mermaid, pick one of 54 styles, download a polished flowchart. Your AI agent or your terminal can do it too. Free, no sign-up, no watermark.
 
-[![One Mermaid diagram in four styles](site/public/assets/restyle.webp)](https://seafoamhare.github.io/diagram-style-gallery/en/#composer/mine/mondrian)
+[![Typing a few steps, trying six styles and downloading the PNG](site/public/assets/demo.en.webp)](https://seafoamhare.github.io/diagram-style-gallery/en/#composer)
 
 ## The quickest way
 
@@ -27,6 +27,8 @@ npx skills add SeafoamHare/diagram-style-gallery
 Works with Claude Code, Cursor, Codex and other tools that support skills. In Claude Code you can also install it as a plugin: `/plugin install styled-diagrams --marketplace SeafoamHare/diagram-style-gallery`. Then ask for "a flowchart of our returns process", and it picks a style and writes the SVG. For assistants that can only chat, see [For AI agents](#for-ai-agents).
 
 ## What you can do
+
+[![One Mermaid diagram in four styles](site/public/assets/restyle.webp)](https://seafoamhare.github.io/diagram-style-gallery/en/#composer/mine/mondrian)
 
 - **[Pick a style](https://seafoamhare.github.io/diagram-style-gallery/en/)**: every style draws the same process, so you can compare them fairly. Search with words such as "cute", "corporate" or "retro", filter by use (slides, reports, handbooks, printing), save, or compare side by side.
 - **[Draw your diagram](https://seafoamhare.github.io/diagram-style-gallery/en/#composer)**: it is laid out and styled for you. Download PNG, SVG or HTML, or copy the picture straight into your slides. Your text stays in your browser unless you share a link.
