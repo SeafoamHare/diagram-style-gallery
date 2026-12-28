@@ -139,6 +139,7 @@
   opacity: 0.55;
   transition: all 0.12s;
 }
+.lock-btn svg { display: block; width: 15px; height: 15px; }
 .lock-btn:hover { background: var(--bg-subtle); opacity: 1; }
 .lock-btn.locked { opacity: 1; background: var(--accent-bg); }
 .chev { color: var(--soft); font-size: 0.8rem; width: 14px; text-align: center; }
@@ -303,7 +304,7 @@
 .pair-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; border: 1px solid rgba(128,128,128,0.25); }
 .export-row-sub {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.4rem;
 }
 
@@ -401,7 +402,22 @@
 .color-note:empty { display: none; }
 
 .advanced > summary, .side-more > summary { cursor: pointer; padding: 0.6rem 0; font-size: 0.86rem; color: var(--muted); border-top: 1px solid var(--line); }
-.advanced > * + * { margin-top: 0.7rem; }
+.advanced > summary { font-size: 0.92rem; font-weight: 600; color: var(--ink); }
+.adv-section { display: grid; gap: 0.6rem; padding: 0.9rem 0; }
+.adv-section + .adv-section { border-top: 1px solid var(--line); }
+.adv-title { font-size: 0.86rem; font-weight: 600; }
+.lock-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-bg);
+  color: var(--ink);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.lock-hint svg { flex: none; display: block; width: 16px; height: 16px; color: var(--accent); }
 .adv-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
 .adv-row .diagram-switch button { white-space: nowrap; }
 .decorations { display: grid; grid-template-columns: repeat(auto-fit, minmax(42px, 1fr)); gap: 0.4rem; }
