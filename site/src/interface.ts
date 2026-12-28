@@ -1,9 +1,12 @@
 import interfaceInEnglish from "../../content/i18n/interface.en.json";
 import type { Lang } from "./addresses";
 import { type Both, DIAGRAMS, diagramName } from "./styles";
+import { HOME } from "./texts";
 
 export const ENGLISH: Record<string, string> = {
-  ...interfaceInEnglish, ...Object.fromEntries(DIAGRAMS.map((diagram) => [diagramName(diagram, "zh"), diagramName(diagram, "en")])),
+  ...interfaceInEnglish,
+  ...Object.fromEntries(DIAGRAMS.map((diagram) => [diagramName(diagram, "zh"), diagramName(diagram, "en")])),
+  [HOME.zh.title]: HOME.en.title, [HOME.zh.heading]: HOME.en.heading, [HOME.zh.lead]: HOME.en.lead,
 };
 
 export function say(lang: Lang, zh: string, ...values: (string | number)[]) {

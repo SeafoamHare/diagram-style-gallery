@@ -105,7 +105,20 @@ test("templates and guides are complete in both languages", () => {
 });
 
 test("no translation is empty", () => {
-  for (const name of jsonIn("i18n")) for (const [zh, en] of Object.entries(json("i18n", `${name}.json`))) assert.ok(isText(en), `${name}: ${zh}`);
+  for (const name of jsonIn("i18n").filter((name) => name.endsWith(".en"))) for (const [zh, en] of Object.entries(json("i18n", `${name}.json`))) assert.ok(isText(en), `${name}: ${zh}`);
+});
+
+test("the texts of the pages say the same in both languages", () => {
+  const { zh, en } = json("i18n", "pages.json");
+  const textsIn = (part, where) => (typeof part === "string" ? [[where, part]] : Object.entries(part).flatMap(([key, value]) => textsIn(value, `${where} › ${key}`)));
+  const slots = (text) => sorted(text.match(/\{\d\}/g) ?? []);
+  const [chinese, english] = [zh, en].map((side) => textsIn(side, "pages.json"));
+  assert.deepEqual(chinese.map(([where]) => where), english.map(([where]) => where));
+  chinese.forEach(([where, text], i) => {
+    assert.ok(isText(text) && isText(english[i][1]), where);
+    assert.deepEqual(slots(text), slots(english[i][1]), where);
+    assert.doesNotMatch(text + english[i][1], /\d styles|\d 套/, `${where} counts the styles by hand`);
+  });
 });
 
 function mistakesIn({ name, inspiration, author, recipe }) {

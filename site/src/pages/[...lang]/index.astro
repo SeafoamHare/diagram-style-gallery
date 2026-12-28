@@ -10,17 +10,17 @@ import { say } from "../../interface";
 import Page from "../../layouts/Page.astro";
 import { publicStyles } from "../../scripts/shown-styles";
 import { KEYS } from "../../scripts/storage";
-import { LANGUAGE_NAME, NAME, TEXTS } from "../../texts";
+import { HOME, LANGUAGE_NAME, NAME } from "../../texts";
 import "../../css/home/index.css";
 
 export const getStaticPaths = () => ROUTES.map(({ prefix, lang }) => ({ params: { lang: prefix }, props: { lang } }));
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { lang } = Astro.props;
-const { title, description, card } = TEXTS[lang].home;
+const { title, description, heading, lead } = HOME[lang];
 const t = (zh: string) => say(lang, zh);
 ---
-<Page lang={lang} path="" title={title} description={description} card={card} view="gallery">
+<Page lang={lang} path="" title={title} description={description} card={{ title: heading, description: lead }} view="gallery">
   <Fragment slot="head">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

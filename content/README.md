@@ -21,7 +21,8 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `community/<id>.json` | a style that someone submitted |
 | `search.json` | which styles suit a use or a mood, best first |
 | `example.json` | the process that every style is shown with |
-| `i18n/` | English for the interface and for the sample diagrams, by the Chinese text |
+| `i18n/pages.json` | the texts of the pages in both languages. Those of the home page are also shown when it is shared and in its share picture. `{0}` is filled in, such as the number of styles |
+| `i18n/*.en.json` | English for the interface and for the sample diagrams, by the Chinese text |
 
 - To add a style, make its folder and put its id in `gallery.json`. If it suits a use or a mood, add it to `search.json`.
 - To remove a style, delete its folder and its line in `gallery.json`. `npm test` lists every file that still names it.
@@ -48,7 +49,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 
 - "The first" takes one from each category or group in turn, so that they are not all alike.
 - When a style or template is removed, another takes its place. `npm test` mentions an id that is gone, but does not fail.
-- After a change that affects `shareCard.styles`, take the picture again: `node scripts/thumbs.js --everyday`.
+- After a change to `shareCard.styles` or to the heading and lead of the home page, take the share picture again: `node scripts/thumbs.js --everyday`.
 
 ## 內容
 
@@ -71,7 +72,8 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `community/<代號>.json` | 別人投稿的風格 |
 | `search.json` | 哪些風格適合某種用途或氣氛，最適合的排最前面 |
 | `example.json` | 每套風格都用來展示的那個流程 |
-| `i18n/` | 介面和樣本圖的英文，用中文原文對照 |
+| `i18n/pages.json` | 各頁的中英文文字。首頁的標題和說明也用在分享資訊和分享預覽圖。`{0}` 會自動填入，例如風格的數量 |
+| `i18n/*.en.json` | 介面和樣本圖的英文，用中文原文對照 |
 
 - 新增風格時，建立它的資料夾，再把代號加進 `gallery.json`。適合某種用途或氣氛的話，也加進 `search.json`。
 - 移除風格時，刪掉它的資料夾和 `gallery.json` 裡的那一行。`npm test` 會列出還寫著它的所有檔案。
@@ -98,4 +100,4 @@ What the site and the command draw with. Written by hand, one place for each fac
 
 - 「前幾個」是從各分類輪流取，所以不會都是同一類。
 - 移除風格或範本後，會由其他的補上。`npm test` 會提醒哪個代號已經不存在，但不會失敗。
-- 改動會影響 `shareCard.styles` 時，要重拍圖片：`node scripts/thumbs.js --everyday`。
+- 改了 `shareCard.styles` 或首頁的標題和說明後，要重拍分享預覽圖：`node scripts/thumbs.js --everyday`。

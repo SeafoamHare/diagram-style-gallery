@@ -5,6 +5,7 @@ import { EXAMPLE_TEXT } from "../pictures";
 import { card, categoryTabs, diagramOptions, heroStyleButtons, heroTemplates, inviteCard, useOptions } from "../scripts/gallery/cards";
 import { homeStyles, inShownOrder, publicStyles } from "../scripts/shown-styles";
 import { pictureIn } from "../scripts/style-picture";
+import { HOME } from "../texts";
 
 interface Props {
   lang: Lang;
@@ -18,8 +19,8 @@ const cards = inShownOrder(publicStyles).map((style, index) => card(style, lang,
 <div id="galleryView" class="view-section active" data-bg>
   <section class="hero" aria-labelledby="heroTitle">
     <div class="hero-copy">
-      <h1 id="heroTitle">{t("幾行字，變成好看的流程圖")}</h1>
-      <p>{t("打幾行步驟或貼上 Mermaid，從 54 套風格挑一套，下載 PNG 或 SVG。免費、免登入、無浮水印。")}</p>
+      <h1 id="heroTitle">{HOME[lang].heading}</h1>
+      <p>{HOME[lang].lead}</p>
       <button class="btn btn-accent btn-lg" id="btnModeComposer">{t("✎ 畫我的圖")}</button>
       <p class="hero-or">{t("或從範本開始改")}</p>
       <div class="chips" id="heroSamples" set:html={heroTemplates(lang)}></div>

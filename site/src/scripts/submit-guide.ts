@@ -1,9 +1,9 @@
 import type { Lang } from "../addresses";
 import { say } from "../interface";
-import { SUBMIT_GUIDE, fill } from "../texts";
+import { TEXTS, fill } from "../texts";
 
 export function submitGuide(lang: Lang) {
-  const { heading, steps, accepted, account, signUp } = SUBMIT_GUIDE[lang];
+  const { heading, steps, accepted, account, signUp } = TEXTS[lang].submit;
   const label = (zh: string) => say(lang, zh);
   const [change, send] = steps;
   return `<h2 id="submitGuideHeading">${heading}</h2>
