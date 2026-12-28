@@ -35,6 +35,20 @@ Works with Claude Code, Cursor, Codex and other tools that support skills. In Cl
 - **Share**: each style has its own URL. Your changes and your diagram travel inside the link.
 - **Hand it to AI**: an assistant that can write Mermaid can give you the finished picture, with a command or a single link. Each style also has a full spec with sizes, type, line weights and paste-ready SVG definitions.
 
+## See it in use
+
+**Type, pick a style, download.** One step per line, and the picture grows as you type.
+
+[![Typing a few steps, picking a style and downloading the PNG](.github/assets/videos/type.en.webp)](https://seafoamhare.github.io/diagram-style-gallery/en/#composer)
+
+**Make the style your own.** In "Advanced settings", put decorations on boxes, then pick a city skyline and a wall colour.
+
+[![Putting decorations on two boxes, then picking a city skyline and a wall colour](.github/assets/videos/decorate.en.webp)](https://seafoamhare.github.io/diagram-style-gallery/en/#composer)
+
+**Change it on the picture.** Click a box to rename it, highlight it or add the next step.
+
+[![Renaming a box, highlighting it and adding a step after another](.github/assets/videos/edit.en.webp)](https://seafoamhare.github.io/diagram-style-gallery/en/#composer)
+
 ## Draw from the command line
 
 No web page and no Chromium needed, only Node 20 or later. This replaces the Mermaid in a README with pictures for light and dark mode, and folds the source away under each:

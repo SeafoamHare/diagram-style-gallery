@@ -35,6 +35,20 @@ npx skills add SeafoamHare/diagram-style-gallery
 - **分享**：每套風格有自己的網址，你改過的風格與你的圖會編進連結，對方打開就是同一套。
 - **交給 AI**：AI 只要寫出 Mermaid，就能用指令或一條連結給你畫好的圖。每套風格也有完整規格，含尺寸、字級、線寬與可貼用的 SVG 定義。
 
+## 看怎麼用
+
+**打字、選風格、下載。** 一行一個步驟，邊打圖就邊長出來。
+
+[![打幾行步驟、選一套風格、下載 PNG](.github/assets/videos/type.zh.webp)](https://seafoamhare.github.io/diagram-style-gallery/#composer)
+
+**改成自己的風格。** 在「進階設定」把小裝飾放到方塊上，再選城市天際線和底牆色彩。
+
+[![在兩個方塊放上小裝飾，再選城市天際線和底牆色彩](.github/assets/videos/decorate.zh.webp)](https://seafoamhare.github.io/diagram-style-gallery/#composer)
+
+**直接在圖上改。** 點方塊就能改字、標成重點，或加下一步。
+
+[![把方塊改名、標成重點，再在另一個方塊後面加一步](.github/assets/videos/edit.zh.webp)](https://seafoamhare.github.io/diagram-style-gallery/#composer)
+
 ## 用指令出圖
 
 不開網頁也能畫，只需要 Node 20 以上，不用安裝 Chromium。這行指令把 README 裡的 Mermaid 換成淺色和深色兩版圖，原始碼收在圖下面：

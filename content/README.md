@@ -22,6 +22,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `community/<id>.json` | a style that someone submitted |
 | `search.json` | which styles suit a use or a mood, best first |
 | `example.json` | the process that every style is shown with |
+| `videos.json` | what the videos in the READMEs click: the style picked after typing, the skyline, wall colour and decorations, and the boxes renamed and added. A box is counted from 0 in `example.json` |
 | `i18n/pages.json` | the texts of the pages in both languages. Those of the home page are also shown when it is shared. `card` is the text of a share picture, where a line break starts a new line. `{0}` is filled in, such as the number of styles, and `{0-3}` is that number less 3 |
 | `i18n/errors.json` | why a text cannot be drawn, in both languages, by the code that `core/parse/` gives. `{0}` is the part of the text in question |
 | `i18n/*.en.json` | English for the interface and for the sample diagrams, by the Chinese text |
@@ -52,6 +53,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 - "The first" takes one from each category or group in turn, so that they are not all alike.
 - When a style or template is removed, another takes its place. `npm test` mentions an id that is gone, but does not fail.
 - After a change to `shareCard.styles` or to `home.card` in `i18n/pages.json`, take the share picture again: `node scripts/thumbs.js --everyday`.
+- After a change to `videos.json`, `example.json` or the maker, record the videos again: `npm run build --prefix site`, then `node scripts/record.js`. It needs ffmpeg. Name a video, such as `edit`, to record only that one.
 
 ## 內容
 
@@ -75,6 +77,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `community/<代號>.json` | 別人投稿的風格 |
 | `search.json` | 哪些風格適合某種用途或氣氛，最適合的排最前面 |
 | `example.json` | 每套風格都用來展示的那個流程 |
+| `videos.json` | README 的操作影片要點什麼：打完字選的風格，天際線、底牆色彩和小裝飾，以及要改名和加在後面的方塊。方塊照 `example.json` 的順序，從 0 開始數 |
 | `i18n/pages.json` | 各頁的中英文文字。首頁的標題和說明也用在分享資訊。`card` 是分享預覽圖上的文字，換行就是圖上的換行。`{0}` 會自動填入，例如風格的數量；`{0-3}` 是這個數字減 3 |
 | `i18n/errors.json` | 文字畫不出來的原因，中英文都有，用 `core/parse/` 回報的代號對照。`{0}` 是出問題的那段文字 |
 | `i18n/*.en.json` | 介面和樣本圖的英文，用中文原文對照 |
@@ -105,3 +108,4 @@ What the site and the command draw with. Written by hand, one place for each fac
 - 「前幾個」是從各分類輪流取，所以不會都是同一類。
 - 移除風格或範本後，會由其他的補上。`npm test` 會提醒哪個代號已經不存在，但不會失敗。
 - 改了 `shareCard.styles` 或 `i18n/pages.json` 的 `home.card` 後，要重拍分享預覽圖：`node scripts/thumbs.js --everyday`。
+- 改了 `videos.json`、`example.json` 或做圖的介面後，要重錄操作影片：先 `npm run build --prefix site`，再 `node scripts/record.js`。需要 ffmpeg。只要重錄一支，就寫它的名字，例如 `edit`。

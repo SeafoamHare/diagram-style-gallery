@@ -1,0 +1,17 @@
+{
+  "type": {
+    "style": "memphis"
+  },
+  "decorate": {
+    "wallTexture": "skyline-taipei",
+    "wallColor": "#d5f0e2",
+    "decorations": [
+      { "box": 0, "kind": "bowler" },
+      { "box": 5, "kind": "bus" }
+    ]
+  },
+  "edit": {
+    "rename": { "box": 2, "zh": "撿貨並貼標", "en": "Pick and label" },
+    "next": { "box": 4, "zh": "通知客戶", "en": "Tell the customer" }
+  }
+}
