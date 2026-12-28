@@ -28,7 +28,8 @@ export function categoriesOf(all: ShownStyle[]) {
 }
 
 export const categoryTabs = (all: ShownStyle[], current: string, lang: Lang) => categoriesOf(all).map(({ id, label }) => {
-  const count = id === "all" ? all.length : all.filter((s) => s.category === id).length;
+  const drawable = all.filter((s) => s.recipe);
+  const count = id === "all" ? drawable.length : drawable.filter((s) => s.category === id).length;
   const isOn = current === id;
   return `<button class="cat-tab ${isOn ? "active" : ""}" aria-pressed="${isOn}" data-cat="${id}">${say(lang, label)}<span class="n">${count}</span></button>`;
 }).join("");
@@ -42,15 +43,16 @@ export interface CardState { index?: number; diagram?: Diagram; isFavourite?: bo
 
 export function card(style: ShownStyle, lang: Lang, { index = 0, diagram = "everyday", isFavourite = false, isCompared = false }: CardState = {}) {
   const t = (zh: string, ...values: (string | number)[]) => say(lang, zh, ...values);
-  const { id, origin, diagrams } = style;
+  const { id, origin, diagrams, recipe } = style;
   const shown = diagrams.includes(diagram) ? diagram : diagrams[0];
   const badge = origin === "built-in" ? "" : `<span class="pill pill-custom">${t(origin === "own" ? "自訂" : "社群")}</span>`;
   const only = shown === diagram ? "" : `<span class="pill pill-note">${t("僅 {0}", diagrams.map((d) => diagramName(d, lang)).join("/"))}</span>`;
+  const demo = recipe ? "" : `<span class="pill pill-note">${t("示範頁")}</span>`;
   const favourite = t(isFavourite ? "取消收藏" : "加入收藏");
   return `<article class="card ${isCompared ? "in-compare" : ""}">
 <div class="card-stage">
 <a class="stage-link" href="#style/${id}/${shown}" data-open-id="${id}" data-open-diag="${shown}">${pictureIn(style, shown, "card", lang, index < 3)}</a>
-<div class="stage-badges">${badge}${only}</div>
+<div class="stage-badges">${badge}${demo}${only}</div>
 <div class="stage-quick">
 <button class="icon-btn ${isFavourite ? "fav-on" : ""}" data-fav="${id}" aria-pressed="${isFavourite}" title="${favourite}" aria-label="${favourite}">${isFavourite ? "★" : "☆"}</button>
 <button class="icon-btn ${isCompared ? "cmp-on" : ""}" data-cmp="${id}" aria-pressed="${isCompared}" title="${t("加入並排對比（最多 4 套）")}">${t(isCompared ? "✓ 對比中" : "＋ 對比")}</button>

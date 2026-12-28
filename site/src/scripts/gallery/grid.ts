@@ -47,8 +47,9 @@ export function renderGrid() {
   onlyFavourites.ariaPressed = String(filters.isOnlyFavourites);
 
   const found = foundStyles();
-  const total = allStyles().length;
-  byId("resultMeta").textContent = found.length === total ? "" : t("顯示 {0} / {1} 套風格", found.length, total);
+  const drawable = (all: ShownStyle[]) => all.filter((s) => s.recipe).length;
+  const total = drawable(allStyles());
+  byId("resultMeta").textContent = found.length === allStyles().length ? "" : t("顯示 {0} / {1} 套風格", drawable(found), total);
   const { category, mode, use, query, isOnlyFavourites } = filters;
   const hasInvitation = !query && !isOnlyFavourites && mode === "all" && use === "all" && /^(?:all|community)$/.test(category);
   if (!found.length) {
