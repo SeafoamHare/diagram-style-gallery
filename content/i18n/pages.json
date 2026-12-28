@@ -63,7 +63,7 @@
     "copyFailed": "Copying failed. Select the text by hand.",
     "home": {
       "title": "Free flowchart maker with {0} Mermaid styles, no sign-up",
-      "description": "Turn plain steps or Mermaid flowcharts into diagrams in one of {0} styles, such as blueprint, Bauhaus and risograph. Download PNG or SVG. Free, no account.",
+      "description": "Turn plain steps or Mermaid flowcharts into styled diagrams: blueprint, Bauhaus, risograph and more. Download PNG or SVG. Free, no account.",
       "heading": "Turn a few lines of text into a polished flowchart",
       "lead": "Type steps or paste Mermaid, pick one of {0} styles, download PNG or SVG. Free, no sign-up, no watermark."
     },
