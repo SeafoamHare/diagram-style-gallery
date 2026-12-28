@@ -12,7 +12,7 @@
   ],
   "diagrams": [
     { "id": "everyday", "zh": "日常流程圖", "en": "Everyday process" },
-    { "id": "architecture", "zh": "系統架構圖", "en": "Architecture" },
+    { "id": "architecture", "zh": "架構圖", "en": "Architecture" },
     { "id": "flowchart", "zh": "流程圖", "en": "Flowchart" },
     { "id": "sequence", "zh": "時序圖", "en": "Sequence" }
   ],
