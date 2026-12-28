@@ -2,7 +2,6 @@
   "name": { "zh": "CRT 螢光示波器", "en": "Oscilloscope · P31 Phosphor Glass" },
   "category": "industrial",
   "mode": "dark",
-  "featured": false,
   "tags": ["工業", "儀器", "深色", "紋理"],
   "inspiration": { "zh": "實驗室 P31 綠磷光體陰極射線示波器", "en": "A lab oscilloscope with a P31 green phosphor tube" },
   "summary": {

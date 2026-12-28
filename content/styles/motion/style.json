@@ -2,7 +2,6 @@
   "name": { "zh": "動態流動演示（Motion）", "en": "Animated Flow & Sequence Playback" },
   "category": "interactive",
   "mode": "light",
-  "featured": false,
   "basedOn": "diagram-design",
   "tags": ["互動", "動畫"],
   "inspiration": { "zh": "逐步引導式動畫流程與時序圖", "en": "Step-by-step animated flows and sequences" },

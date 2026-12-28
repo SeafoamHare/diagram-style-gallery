@@ -2,7 +2,6 @@
   "name": { "zh": "蒙德里安風格派", "en": "De Stijl · Neo-Plasticism" },
   "category": "art",
   "mode": "light",
-  "featured": true,
   "tags": ["藝術", "幾何", "高對比"],
   "inspiration": { "zh": "荷蘭風格派 De Stijl（蒙德里安三原色正交構成）", "en": "De Stijl: Mondrian's primary-colour grid" },
   "summary": {

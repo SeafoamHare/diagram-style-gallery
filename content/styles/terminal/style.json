@@ -2,7 +2,6 @@
   "name": { "zh": "終端機 ASCII 面板", "en": "CLI Terminal / TUI Box Drawing" },
   "category": "interactive",
   "mode": "dark",
-  "featured": false,
   "basedOn": "diagram-design",
   "tags": ["終端", "深色", "極簡"],
   "inspiration": { "zh": "現代 CLI / TUI 終端機視窗介面", "en": "Modern CLI and TUI windows" },

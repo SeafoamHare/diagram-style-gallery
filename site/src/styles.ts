@@ -16,7 +16,6 @@ interface StyleFile {
   name: Both;
   category: string;
   mode: "light" | "dark";
-  featured: boolean;
   added?: string;
   basedOn?: string;
   tags: string[];

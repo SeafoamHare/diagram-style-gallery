@@ -2,7 +2,6 @@
   "name": { "zh": "工程藍圖（深）", "en": "Blueprint · Dark Preset" },
   "category": "presets",
   "mode": "dark",
-  "featured": false,
   "basedOn": "diagram-design",
   "tags": ["工程", "預設", "深色"],
   "inspiration": { "zh": "深海藍圖夜覽模式", "en": "Reading a deep-sea blueprint at night" },

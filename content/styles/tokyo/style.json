@@ -2,7 +2,6 @@
   "name": { "zh": "東京・車站月台", "en": "Tokyo · Station Platform" },
   "category": "city",
   "mode": "light",
-  "featured": false,
   "added": "2026-12-27",
   "tags": ["城市", "彩色", "高對比"],
   "inspiration": { "zh": "日本車站的站名牌、地圖上的鐵道符號、黃色導盲磚、硬紙車票與車站紀念章", "en": "Japanese station signs, the railway symbol on maps, yellow tactile paving, card tickets and station stamps" },

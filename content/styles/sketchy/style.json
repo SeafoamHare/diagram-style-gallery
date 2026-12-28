@@ -2,7 +2,6 @@
   "name": { "zh": "手繪白板風（Sketchy）", "en": "Hand-Drawn Whiteboard Filter" },
   "category": "interactive",
   "mode": "light",
-  "featured": false,
   "basedOn": "diagram-design",
   "tags": ["手繪", "紋理"],
   "inspiration": { "zh": "Excalidraw / 團隊白板草圖手感", "en": "Excalidraw and team whiteboard sketches" },
