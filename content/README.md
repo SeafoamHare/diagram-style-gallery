@@ -8,6 +8,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 |---|---|
 | `gallery.json` | the order of styles, templates and guides, the categories, and whose work the styles are adapted from |
 | `styles/<id>/style.json` | a style: its texts in both languages, its colours, and its `recipe`, the settings it is drawn with |
+| `base-recipe.json` | the settings that complete a `recipe` with gaps, such as one from an old link. Changing it changes pictures that people have shared |
 | `style.schema.json` | what a `style.json` may hold, as [JSON Schema](https://json-schema.org). `colour.schema.json` is the form of a colour |
 | `recipe/<part>/` | what a `recipe` may hold, one folder for each part of the picture: `schema.json` has its fields and limits, and `<field>.json` the options of a field with their names in both languages. `menu` is a shorter name for the menu of the site, and `look` what a glass starts with |
 | `maker/<part>.json` | the colours and sizes that the site suggests for that part, under the same name as in `recipe/` |
@@ -23,6 +24,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `i18n/` | English for the interface and for the sample diagrams, by the Chinese text |
 
 - To add a style, make its folder and put its id in `gallery.json`. If it suits a use or a mood, add it to `search.json`.
+- To remove a style, delete its folder and its line in `gallery.json`. `npm test` lists every file that still names it.
 - To find a setting of a style, look for the file or field with its name: `"nodeStyle": "shelf"` is in `recipe/node/nodeStyle.json`.
 - To add an option to a `recipe`, put it in the file of its field, run `npm run generate` and draw it in `core/draw/`. The menus of the site list it by themselves. A wall or a glass also needs a preview in `site/src/css/home/materials.css`. A shuffle only draws what is in `maker/shuffle.json`.
 - A text of several lines is a list with one line in each item.
@@ -32,6 +34,22 @@ What the site and the command draw with. Written by hand, one place for each fac
 
 `npm test` checks all of this.
 
+## Settings
+
+[`config.json`](../config.json) in the main folder holds choices, not content. Every one of them may be left out.
+
+| Setting | What it chooses | Without it |
+|---|---|---|
+| `defaultStyle` | the style used when none is given, in the command and on the site | the first style |
+| `home.styles` | the styles to try on the home page, the first one shown at the start | the first 5 |
+| `home.templates` | the templates on the home page | the first 6 |
+| `gallery.mix` | which category has its turn when styles of all categories are listed. Write one twice to show it more often | each has one turn |
+| `shareCard.styles` | the 4 styles in the picture that a shared link shows | the first 4 |
+
+- "The first" takes one from each category or group in turn, so that they are not all alike.
+- When a style or template is removed, another takes its place. `npm test` mentions an id that is gone, but does not fail.
+- After a change that affects `shareCard.styles`, take the picture again: `node scripts/thumbs.js --everyday`.
+
 ## 內容
 
 網站和指令要用的內容。全部手寫，每件事只寫在一個地方，不放程式。
@@ -40,6 +58,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 |---|---|
 | `gallery.json` | 風格、範本、教學的順序，分類，以及改作風格的來源 |
 | `styles/<代號>/style.json` | 一套風格：中英文說明、顏色，以及畫圖用的設定 `recipe` |
+| `base-recipe.json` | 用來補齊 `recipe` 缺少的設定，例如舊連結。改了它，別人分享過的圖就會變樣 |
 | `style.schema.json` | `style.json` 可以寫什麼，用 [JSON Schema](https://json-schema.org) 表示。`colour.schema.json` 是顏色的格式 |
 | `recipe/<部位>/` | `recipe` 可以寫什麼，圖上的每個部位一個資料夾：`schema.json` 是欄位和上下限，`<欄位>.json` 是該欄位的選項和中英文名稱。`menu` 是網站選單用的短名稱，`look` 是選了這種玻璃時的預設外觀 |
 | `maker/<部位>.json` | 網站為這個部位建議的顏色和尺寸，檔名和 `recipe/` 的資料夾相同 |
@@ -55,6 +74,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `i18n/` | 介面和樣本圖的英文，用中文原文對照 |
 
 - 新增風格時，建立它的資料夾，再把代號加進 `gallery.json`。適合某種用途或氣氛的話，也加進 `search.json`。
+- 移除風格時，刪掉它的資料夾和 `gallery.json` 裡的那一行。`npm test` 會列出還寫著它的所有檔案。
 - 要找風格的某個設定，就找同名的檔案或欄位：`"nodeStyle": "shelf"` 在 `recipe/node/nodeStyle.json`。
 - 為 `recipe` 新增選項時，先寫進該欄位的檔案，執行 `npm run generate`，再到 `core/draw/` 寫畫法。網站的選單會自動列出它。牆面和玻璃還要在 `site/src/css/home/materials.css` 加上預覽圖樣。「混搭」只會抽到 `maker/shuffle.json` 裡的選項。
 - 多行文字寫成清單，一項一行。
@@ -63,3 +83,19 @@ What the site and the command draw with. Written by hand, one place for each fac
 - 給 AI 的說明、圖的清單和總數不寫在這裡，因為都能從其他內容得出。
 
 以上都由 `npm test` 檢查。
+
+### 設定
+
+最外層的 [`config.json`](../config.json) 放的是挑選結果，不是內容。每一項都可以不寫。
+
+| 設定 | 選什麼 | 不寫的話 |
+|---|---|---|
+| `defaultStyle` | 沒有指定風格時用哪一套，指令和網站共用 | 第一套 |
+| `home.styles` | 首頁可以試的風格，第一套就是一開始顯示的 | 前 5 套 |
+| `home.templates` | 首頁列出的範本 | 前 6 份 |
+| `gallery.mix` | 一起列出所有分類的風格時，各分類輪流的順序。寫兩次就會出現得比較頻繁 | 每類輪一次 |
+| `shareCard.styles` | 分享連結時顯示的圖片要放哪 4 套風格 | 前 4 套 |
+
+- 「前幾個」是從各分類輪流取，所以不會都是同一類。
+- 移除風格或範本後，會由其他的補上。`npm test` 會提醒哪個代號已經不存在，但不會失敗。
+- 改動會影響 `shareCard.styles` 時，要重拍圖片：`node scripts/thumbs.js --everyday`。

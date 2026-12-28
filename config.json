@@ -1,0 +1,13 @@
+{
+  "defaultStyle": "blueprint",
+  "home": {
+    "styles": ["porcelain", "blueprint", "memphis", "sketchy", "synthwave"],
+    "templates": ["leave-request", "returns", "onboarding", "research", "experiment", "order-system"]
+  },
+  "gallery": {
+    "mix": ["color", "art", "city", "color", "concrete", "city", "color", "industrial", "custom", "color", "presets", "interactive"]
+  },
+  "shareCard": {
+    "styles": ["memphis", "porcelain", "synthwave", "seventies"]
+  }
+}

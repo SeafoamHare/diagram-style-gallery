@@ -1,7 +1,9 @@
+import { choose } from "../../../core/choose.js";
 import { isDarkHex } from "../../../core/draw/colour.js";
 import { GITHUB_HANDLE } from "../../../core/link.js";
 import { shortLabel } from "../../../core/style/labels.js";
 import type { Recipe } from "../../../core/types";
+import { config } from "../config";
 import { inBoth, say } from "../interface";
 import { type Both, type Diagram, type Style, type Swatch, DIAGRAMS, interleave, styles, submittedStyles, uses, wordsToFind } from "../styles";
 
@@ -70,5 +72,6 @@ const submitted = submittedStyles.map((style): ShownStyle => ({
 }));
 
 export const publicStyles = [...builtInStyles, ...submitted];
+export const homeStyles = choose([...interleave(builtInStyles.filter((s) => s.recipe)), ...submitted], 5, config.home?.styles);
 export const isDrawn = (style: ShownStyle, diagram: Diagram) => style.origin !== "built-in" || diagram === "everyday";
 export const inShownOrder = (all: ShownStyle[]) => [...interleave(all.filter((s) => s.recipe)), ...all.filter((s) => !s.recipe)];

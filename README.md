@@ -128,6 +128,7 @@ The official site uses [GoatCounter](https://www.goatcounter.com) to count, anon
 ```text
 core/       turns text and a style into a picture. No dependencies, no browser, no files
 cli/        the command, on top of core/
+config.json which styles and templates the home page shows, and other choices
 content/    styles, templates, guides, submitted styles and translations
 site/       the website, built with Astro. The only folder with dependencies
 skills/     the skill that AI tools install, made from the site

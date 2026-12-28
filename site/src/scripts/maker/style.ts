@@ -3,7 +3,7 @@ import { encodeRecipe } from "../../../../core/link.js";
 import { materialEyebrow } from "../../../../core/style/labels.js";
 import { withMainColor } from "../../../../core/style/recipe.js";
 import type { Recipe } from "../../../../core/types";
-import { drawableStyle } from "../../styles";
+import { defaultStyle } from "../../styles";
 import { language } from "../language";
 import { allStyles, ownStyles, publicRecipe, styleById } from "../own-styles";
 import { inShownOrder, publicStyles } from "../shown-styles";
@@ -11,8 +11,6 @@ import { claim } from "./diagram";
 import { readDraft } from "./saved";
 import { type Look, changed, state } from "./state";
 
-export const DEFAULT_STYLE = "blueprint";
-const PLAIN_STYLE = "default";
 const MOST_STEPS = 40;
 
 const past: Look[] = [];
@@ -78,8 +76,7 @@ export function loadStyle({ recipe, name = "", baseId = "", editingId = null, ke
 export function styleToDraw(id: string) {
   const style = styleById(id);
   if (style?.recipe) return { recipe: style.recipe, origin: style.origin, baseId: id, name: style.name[language()] };
-  const { recipe, name } = drawableStyle(PLAIN_STYLE);
-  return { recipe, origin: "built-in", baseId: PLAIN_STYLE, name: name[language()] };
+  return { recipe: defaultStyle.recipe, origin: "built-in", baseId: defaultStyle.id, name: defaultStyle.name[language()] };
 }
 export function pickStyle(id: string) {
   const { recipe, name, baseId, origin } = styleToDraw(id);
@@ -109,6 +106,6 @@ export function restoreStyle() {
 }
 export function loadStartStyle() {
   if (restoreStyle()) return;
-  const { recipe, name, baseId } = styleToDraw(DEFAULT_STYLE);
+  const { recipe, name, baseId } = styleToDraw(defaultStyle.id);
   Object.assign(state, { recipe: { ...recipe }, original: { ...recipe }, name, baseId });
 }

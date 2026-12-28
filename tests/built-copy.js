@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
-const COPIED = ["core", "content", "LICENSES", "site/src", "site/astro.config.mjs", "site/package.json", "site/tsconfig.json"];
+const COPIED = ["config.json", "core", "content", "LICENSES", "site/src", "site/astro.config.mjs", "site/package.json", "site/tsconfig.json"];
 const LINKED = ["site/node_modules", "site/public"];
 
 /**

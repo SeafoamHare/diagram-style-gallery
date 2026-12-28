@@ -1,10 +1,10 @@
+import baseRecipe from "../../../content/base-recipe.json";
 import { sanitizeRecipe } from "../../../core/style/recipe.js";
 import type { Recipe } from "../../../core/types";
-import { drawableStyle } from "../styles";
 import { type MadeStyle, type ShownStyle, madeStyle, publicStyles } from "./shown-styles";
 import { KEYS, readJson, write } from "./storage";
 
-export const BASE_RECIPE = drawableStyle("concrete-fluted").recipe;
+export const BASE_RECIPE = baseRecipe as Recipe;
 type SavedStyle = MadeStyle & { savedAt?: string };
 
 const isSaved = (entry: unknown): entry is SavedStyle => {

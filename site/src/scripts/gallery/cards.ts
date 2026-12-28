@@ -2,22 +2,18 @@ import { escapeHtml } from "../../../../core/text.js";
 import { type Lang, localIn, templatePath } from "../../addresses";
 import { say } from "../../interface";
 import { type Diagram, categories, uses } from "../../styles";
-import { templates } from "../../templates";
-import type { ShownStyle } from "../shown-styles";
+import { homeTemplates } from "../../templates";
+import { type ShownStyle, homeStyles } from "../shown-styles";
 import { pictureIn } from "../style-picture";
 
-export const HERO_STYLES = ["porcelain", "blueprint", "memphis", "sketchy", "synthwave"];
-const HERO_TEMPLATES = ["leave-request", "returns", "onboarding", "research", "experiment", "order-system"];
 const SHORT_NAME: Record<Diagram, string> = { everyday: "日常", architecture: "架構", flowchart: "流程", sequence: "時序" };
 
-export const heroStyleButtons = (all: ShownStyle[], current: string, lang: Lang) => HERO_STYLES.flatMap((id) => {
-  const style = all.find((s) => s.id === id);
-  if (!style?.recipe) return [];
-  const accent = style.builtIn?.colours["--color-accent"] ?? style.recipe.accentColor;
-  return `<button data-hero="${id}" aria-pressed="${id === current}" class="${id === current ? "active" : ""}"><i style="background:linear-gradient(135deg, ${style.swatches[0].hex} 50%, ${accent} 50%)"></i>${escapeHtml(style.name[lang].split(/ · |（| × | \/ /)[0])}</button>`;
+export const heroStyleButtons = (current: string, lang: Lang) => homeStyles.map(({ id, name, swatches, builtIn, recipe }) => {
+  const accent = builtIn?.colours["--color-accent"] ?? recipe?.accentColor;
+  return `<button data-hero="${id}" aria-pressed="${id === current}" class="${id === current ? "active" : ""}"><i style="background:linear-gradient(135deg, ${swatches[0].hex} 50%, ${accent} 50%)"></i>${escapeHtml(name[lang].split(/ · |（| × | \/ /)[0])}</button>`;
 }).join("");
 
-export const heroTemplates = (lang: Lang) => HERO_TEMPLATES.flatMap((id) => templates.filter((x) => x.id === id))
+export const heroTemplates = (lang: Lang) => homeTemplates
   .map((x) => `<a class="chip" href="${localIn(lang, templatePath(x.id))}" data-sample="${x.id}">${escapeHtml(x[lang].name)}</a>`).join("")
   + `<a class="chip" href="${localIn(lang, "templates.html")}">${say(lang, "全部範本")} →</a>`;
 

@@ -1,9 +1,11 @@
+import { choose, inTurn } from "../../core/choose.js";
 import { searchWords } from "../../core/style/find.js";
 import { sanitizeRecipe } from "../../core/style/recipe.js";
 import type { Recipe } from "../../core/types";
 import galleryFile from "../../content/gallery.json";
 import search from "../../content/search.json";
 import type { Lang } from "./addresses";
+import { config } from "./config";
 
 export type Both<T = string> = Record<Lang, T>;
 export type Specimen = "architecture" | "flowchart" | "sequence";
@@ -83,10 +85,5 @@ export const moodStyles: Record<string, string[]> = search.words;
 export const wordsToFind = (style: Style) => searchWords(style.id, style, search);
 export const adaptedFrom = Object.entries(sources).map(([name, source]) => ({ name, ...source, count: styles.filter((s) => s.basedOn === name).length }));
 
-const FAMILY_ORDER = ["color", "art", "city", "color", "concrete", "city", "color", "industrial", "custom", "color", "presets", "interactive"];
-export function interleave<T extends { category: string }>(all: T[]) {
-  const rest = Map.groupBy(all, (s) => s.category);
-  const mixed: T[] = [];
-  while (FAMILY_ORDER.some((family) => rest.get(family)?.length)) for (const family of FAMILY_ORDER) mixed.push(...(rest.get(family)?.splice(0, 1) ?? []));
-  return [...all.filter((s) => !FAMILY_ORDER.includes(s.category)), ...mixed];
-}
+export const interleave = <T extends { category: string }>(all: T[]) => inTurn(all, (style) => style.category, categories.map(({ id }) => id), config.gallery?.mix);
+export const defaultStyle = choose(interleave(drawableStyles), 1, [config.defaultStyle ?? ""])[0];

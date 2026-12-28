@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { choose, inTurn } from "../core/choose.js";
 import { renderUserDiagram } from "../core/draw/diagram.js";
 import { translatePage } from "../core/draw/examples/index.js";
 import { standaloneSVG } from "../core/draw/file.js";
@@ -25,7 +26,6 @@ const SCREEN = { width: 1120, height: 860 };
 const TALL_SCREEN = { width: 1440, height: 1106 };
 const THUMB = { width: 960, height: 737 };
 const CARD = { width: 1200, height: 630 };
-const CARD_STYLES = ["memphis", "porcelain", "synthwave", "seventies"];
 
 const args = process.argv.slice(2);
 const flags = args.filter((arg) => arg.startsWith("--"));
@@ -43,8 +43,11 @@ const gallery = json("gallery.json");
 const inEnglish = json("i18n", "diagrams.en.json");
 const example = json("example.json");
 const examples = Object.fromEntries(LANGS.map((lang) => [lang, planExample(textOf(example[lang]))]));
-const styles = gallery.styles.map((id) => ({ id, recipe: json("styles", id, "style.json").recipe }));
+const config = json("../config.json");
+const styles = gallery.styles.map((id) => ({ id, ...json("styles", id, "style.json") }));
 const drawable = styles.filter((style) => style.recipe);
+const inMix = inTurn(drawable, (style) => style.category, gallery.categories.map(({ id }) => id), config.gallery?.mix);
+const cardStyles = choose(inMix, 4, config.shareCard?.styles).slice(0, 4);
 const submitted = readdirSync(join(CONTENT, "community")).filter((name) => /^[^_].*\.json$/.test(name))
   .map((name) => ({ id: name.slice(0, -".json".length), recipe: sanitizeRecipe(json("community", name).recipe, { frame: "none" }).recipe }));
 const unknown = ids.filter((id) => ![...styles, ...submitted].some((style) => style.id === id));
@@ -65,7 +68,7 @@ const FREE = { zh: "免費範本，打字就能改", en: "Free template. Edit it
 
 function siteCard(lang) {
   const [title, text] = PROMISE[lang];
-  const pictures = CARD_STYLES.map((id) => `<b>${everyday({ id, recipe: recipeOf(id) }, lang)}</b>`).join("");
+  const pictures = cardStyles.map((style) => `<b>${everyday(style, lang)}</b>`).join("");
   return sheet(`
     body{${cardCss}padding:0 0 0 56px;display:grid;grid-template-columns:430px 1fr;gap:44px;align-items:center}
     h1{font-size:${lang === "zh" ? 50 : 45}px;line-height:1.25;letter-spacing:-.02em;font-weight:700}p{margin-top:24px;font-size:23px;line-height:1.6;color:#4b4e54}small{display:block;margin-top:34px;font-size:20px;color:#1d4d57;font-weight:600}
