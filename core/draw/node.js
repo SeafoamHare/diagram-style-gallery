@@ -21,7 +21,7 @@ function renderTextBlock({ x, y, w, h, titleLines, subLines }, titleFill, subFil
   return out.join("");
 }
 
-export const OUTLINE = { interchange: 2.8, "station-sign": 1.4, balcony: 1.2, "subway-sign": 1.2, peranakan: 1.4, stepped: 1.4, "neon-sign": 1.8, "palace-gate": 1.4, lattice: 1.4, surf: 1.4, "hall-roof": 1.4 };
+export const OUTLINE = { interchange: 2.8, "station-sign": 1.4, balcony: 1.2, "subway-sign": 1.2, peranakan: 1.4, stepped: 1.4, "neon-sign": 1.8, "palace-gate": 1.4, lattice: 1.4, surf: 1.4, "boba-cup": 1.4 };
 export const PLAQUE_RIM = 3.6;
 
 const nodeRef = (n) => (n && n.id !== undefined ? ` data-node="${escapeHtml(n.id)}"` : "");

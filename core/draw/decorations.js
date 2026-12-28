@@ -4,7 +4,7 @@ import { adjustForContrast, blendHex, isDarkHex } from "./colour.js";
 import { inkOf } from "./connector.js";
 import { FACES } from "./faces.js";
 import { namesOf } from "./names.js";
-import { BUS, FERRY, TAXI, TEA, TRAIN, TRAM, bowlerHat, bubbleTea, cherryStamp, doubleDeckTram, doubleDecker, ferry, flowerHat, punchedTicket, railCar, taxi } from "./signs.js";
+import { BIKE, BUS, FERRY, TAXI, TEA, STEAMER, TRAIN, TRAM, bowlerHat, bubbleTea, cherryStamp, doubleDeckTram, doubleDecker, ferry, flowerHat, punchedTicket, railCar, shareBike, soupDumplings, taxi } from "./signs.js";
 
 const LEAN = 36;
 const HALF_BRIM = 18;
@@ -26,6 +26,8 @@ const PARKED = {
   tram: { ...TRAM, draw: (r, at) => doubleDeckTram(at, { body: "#1f7a55", ink: isDarkHex(r.inkColor) ? r.inkColor : "#0b1114", glass: "#fdf0c4", band: "#f4f3ef" }) },
   ferry: { ...FERRY, draw: (r, at) => ferry(at, { hull: "#1f6b4a", cabin: "#fbf3dc", ink: isDarkHex(r.inkColor) ? r.inkColor : "#17191c", glass: "#3d6f8c", sea: r.linkColor }) },
   "bubble-tea": { ...TEA, draw: (r, at) => bubbleTea(at, { tea: "#c98f5e", milk: "#f3dfc3", pearl: "#2b1a14", ink: isDarkHex(r.inkColor) ? r.inkColor : "#17191c", straw: r.accentColor, glass: "#f4f3ef" }) },
+  "share-bike": { ...BIKE, draw: (r, at) => shareBike(at, { body: "#f6c52f", ink: isDarkHex(r.inkColor) ? r.inkColor : "#17191c", tyre: r.inkColor }) },
+  "soup-dumplings": { ...STEAMER, draw: (r, at) => soupDumplings(at, { cane: "#d9a765", dark: "#7c5128", dough: "#fbf3e4", ink: isDarkHex(r.inkColor) ? r.inkColor : "#17191c", steam: r.inkColor }) },
 };
 export const DECORATIONS = [...Object.keys(HANGING), ...Object.keys(PARKED)];
 
@@ -56,7 +58,7 @@ function endOf({ kind, nodes, edges = [] }) {
   return ends.reduce((last, n) => (last && stepsTo(last.id) >= stepsTo(n.id) ? last : n), undefined);
 }
 
-const PAIRS = { hats: ["bowler", "flower-hat"], ticket: ["ticket", "stamp"] };
+const PAIRS = { hats: ["bowler", "flower-hat"], ticket: ["ticket", "stamp"], "share-bike": ["share-bike"] };
 function openingSet(r, plan) {
   const [first, last] = PAIRS[r.endMarks] || [];
   const key = PARKED[r.focusMark] && plan.nodes.find((n) => n.role === "core" && FLAT_TOPS.includes(n.shape));
@@ -115,7 +117,7 @@ function hungOn(r, node, kind, side) {
   const svg = isHome ? draw(r, hook) : `<g transform="matrix(-1 0 0 1 ${+(hook.x * 2).toFixed(1)} 0)">${draw(r, { ...hook, lean: -hook.lean })}</g>`;
   return { ...hook, side, box: at(hook, space), svg };
 }
-const seatOf = (r, { shape }) => (["box", "round"].includes(shape) && FACES[r.nodeStyle]?.seat) || 0;
+const strawOn = (r, { shape }, side) => (["box", "round"].includes(shape) && FACES[r.nodeStyle]?.straw?.[side]) || 0;
 
 function parkedOn(r, node, kind, side) {
   const { w, h, draw } = PARKED[kind];
@@ -124,8 +126,8 @@ function parkedOn(r, node, kind, side) {
     const place = { x: x - w / 2, y: y - h - 1.4 };
     return { side, box: at({ x, y }, turned({ x: -w / 2, y: -h - 1.4, w, h }, lean)), svg: `<g transform="rotate(${+lean.toFixed(1)} ${+x.toFixed(1)} ${+y.toFixed(1)})">${draw(r, place)}</g>` };
   }
-  const inset = node.shape === "pill" ? node.h / 2 - 6 : node.shape === "hex" ? HEX_INSET + 4 : 8;
-  const place = { x: side === "left" ? node.x + inset : node.x + node.w - inset - w, y: node.y - h - 1.4 + (node.shape === "store" ? 2 : 0) + seatOf(r, node) };
+  const inset = node.shape === "pill" ? node.h / 2 - 6 : node.shape === "hex" ? HEX_INSET + 4 : 8 + strawOn(r, node, side);
+  const place = { x: side === "left" ? node.x + inset : node.x + node.w - inset - w, y: node.y - h - 1.4 + (node.shape === "store" ? 2 : 0) };
   return { side, isBehind: true, isRoomy: place.x >= node.x && place.x + w <= node.x + node.w, box: { ...place, w, h }, svg: draw(r, place) };
 }
 function stuckBelow(r, node, kind, side) {

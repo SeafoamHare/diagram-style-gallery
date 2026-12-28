@@ -1012,12 +1012,12 @@
   "BHvo_NvtdI",
   "mHuR0tMxrM",
   "UP0KuzjtyI",
-  "g_gz4fqTEY",
-  "9BzIvbuJGc",
-  "Ddv0_j1obH",
-  "M2GCT2ZaIO",
-  "wKM2Wk3pGI",
-  "dbFHzHMqzH"
+  "dlqZci3Cmm",
+  "1Tr8CpIRYk",
+  "UxCFmKacPq",
+  "Hm1DBt2nIJ",
+  "L0Q7O1vFjD",
+  "rLQbm7mED9"
  ],
  "materials": [
   "CONCRETE · FLUTED GLASS · GALLERY FRAME",
@@ -1073,7 +1073,7 @@
   "BEIJING SKYLINE · PALACE WALL · GLAZED EAVES",
   "DUBAI SKYLINE · WOVEN RUG · LATTICE SCREEN",
   "SYDNEY SKYLINE · ARCH BRIDGE · SURF",
-  "TAIPEI SKYLINE · BRICK ARCADE · HALL ROOF"
+  "TAIPEI SKYLINE · BRICK ARCADE · BUBBLE TEA CUP"
  ],
  "short names": [
   "素面純紙",
@@ -1206,8 +1206,8 @@
   "Lattice screen",
   "海浪",
   "Surf",
-  "藍瓦屋頂",
-  "Hall roof",
+  "珍珠奶茶杯",
+  "Bubble tea cup",
   "現代無襯線",
   "Modern sans",
   "編輯部襯線",
@@ -1322,12 +1322,16 @@
   "Ferry",
   "珍珠奶茶",
   "Bubble tea",
+  "小籠包",
+  "Soup dumplings",
   "無標記",
   "No markers",
   "一對帽子",
   "Pair of hats",
   "車票與紀念章",
-  "Ticket and stamp"
+  "Ticket and stamp",
+  "公共自行車",
+  "Shared bicycle"
  ],
  "headings": [
   "PBitn8mLYi",
@@ -1465,7 +1469,7 @@
   "R2Toz9lsOQ",
   "J-Fz51oelw",
   "98Q5AI0cvs",
-  "K9DwthXTLM"
+  "bOFam2IvKC"
  ],
  "advice for AI": [
   "MaV7JKqs1_",
@@ -1577,6 +1581,6 @@
   "kgBvleaj7A",
   "ZgX3KFCrrc",
   "85ApHiMVmp",
-  "U4s9pRLhPW"
+  "HqV8fKgCcQ"
  ]
 }

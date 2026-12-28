@@ -147,3 +147,22 @@ export function bubbleTea({ x, y }, { tea, milk, pearl, ink, straw, glass }) {
     + `<path d="M1.8 9.6H17.2L15 27.6Q14.9 28.4 14 28.4H5Q4.1 28.4 4 27.6Z" fill="${tea}"/><path d="M2.4 13.6L1.9 9.6H17.1L16.6 13.6Q12 15.8 9.5 13.8T2.4 13.6Z" fill="${milk}"/><path d="${pearls}" stroke="${pearl}" stroke-width="2.9" stroke-linecap="round"/>`
     + `<path d="M1.8 9.6H17.2L15 27.6Q14.9 28.4 14 28.4H5Q4.1 28.4 4 27.6Z" fill="none" stroke="${ink}" stroke-width="1.2" stroke-linejoin="round"/><path d="M0.8 7.4H18.2V9.8H0.8Z" fill="${glass}" stroke="${ink}" stroke-width="1" stroke-linejoin="round"/></g>`;
 }
+
+export const BIKE = { w: 36, h: 24 };
+export function shareBike({ x, y }, { body, ink, tyre }) {
+  const frame = "M8 16.6L13.6 7.4M13 10.6Q17 16.8 20 16.4Q23.4 15.6 25.6 5.4L28.4 16.6M8 16.6L19.4 16.6";
+  const guards = "M2 14.4A6.6 6.6 0 0 1 13.4 13.2M22.9 13.4A6.6 6.6 0 0 1 32.6 11.8";
+  return `<g transform="translate(${f(x)} ${f(y)})" fill="none" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none">`
+    + `<path d="M8 11.4a5.4 5.4 0 1 0 0.01 0ZM28.4 11.4a5.4 5.4 0 1 0 0.01 0Z" stroke="${tyre}" stroke-width="1.7"/><path d="M8 12.6V21M3.8 16.8H12.2M28.4 12.6V21M24.2 16.8H32.6" stroke="${tyre}" stroke-opacity="0.5" stroke-width="0.6"/>`
+    + `<path d="${frame}${guards}" stroke="${ink}" stroke-width="3.6"/><path d="${frame}${guards}" stroke="${body}" stroke-width="2.1"/>`
+    + `<path d="M10.4 6.2H16.6" stroke="${tyre}" stroke-width="2.6"/><path d="M25.8 5.6L24.8 2.6L21.8 2.2" stroke="${tyre}" stroke-width="1.6"/>`
+    + `<path d="M27.2 3.6H34.6L33.4 9.2H28.4Z" fill="${body}" stroke="${ink}" stroke-width="0.9"/><path d="M29.7 4.2L30 8.6M32.1 4.2L31.8 8.6" stroke="${ink}" stroke-width="0.7"/><circle cx="19.6" cy="16.6" r="1.9" fill="${tyre}"/></g>`;
+}
+
+export const STEAMER = { w: 30.4, h: 20.8 };
+export function soupDumplings({ x, y }, { cane, dark, dough, ink, steam }) {
+  const bun = (cx, top) => `<path d="M${cx - 6.2} 16.4Q${cx - 6.6} ${top + 3.6} ${cx - 1} ${top + 1.2}Q${cx} ${top - 0.6} ${cx + 1} ${top + 1.2}Q${cx + 6.6} ${top + 3.6} ${cx + 6.2} 16.4Z" fill="${dough}" stroke="${ink}" stroke-width="0.9" stroke-linejoin="round"/><path d="M${cx - 0.9} ${top + 1.6}Q${cx - 3.6} ${top + 3} ${cx - 3.8} ${top + 5.6}M${cx} ${top + 1.6}V${top + 5.4}M${cx + 0.9} ${top + 1.6}Q${cx + 3.6} ${top + 3} ${cx + 3.8} ${top + 5.6}" fill="none" stroke="${dark}" stroke-width="0.7" stroke-linecap="round"/>`;
+  const slats = Array.from({ length: 8 }, (_, i) => `M${f(5.4 + i * 3.9)} 17.6V23`).join("");
+  return `<g transform="translate(${f(x)} ${f(y)}) scale(0.8)" style="pointer-events:none"><path d="M12.4 5.2q-1.8 -1.4 0 -2.6t0 -2M25.6 5.2q-1.8 -1.4 0 -2.6t0 -2" fill="none" stroke="${steam}" stroke-opacity="0.6" stroke-width="1.1" stroke-linecap="round"/>`
+    + `${bun(9.4, 7.6)}${bun(28.6, 7.6)}${bun(19, 6.2)}<path d="M1.4 14.8H36.6V24Q36.6 25.4 35 25.4H3Q1.4 25.4 1.4 24Z" fill="${cane}" stroke="${ink}" stroke-width="1.1" stroke-linejoin="round"/><path d="${slats}" stroke="${dark}" stroke-opacity="0.6" stroke-width="0.7"/><path d="M1.8 17.2H36.2M1.8 23.2H36.2" stroke="${dark}" stroke-width="0.9"/></g>`;
+}

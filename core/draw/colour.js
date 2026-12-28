@@ -69,7 +69,7 @@ export const SOLID_FACES = {
   "palace-gate": { hero: "accentColor" },
   lattice: { hero: "accentColor" },
   surf: { hero: "accentColor" },
-  "hall-roof": { hero: "accentColor" },
+  "boba-cup": { hero: "trimColor" },
 };
 
 export function solidFace(r, kind) {

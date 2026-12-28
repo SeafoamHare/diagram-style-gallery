@@ -315,7 +315,7 @@ test.describe("style, colour and highlight", () => {
     await page.click("#advanced > summary");
     await page.click('[data-toggle-layer="glass"]');
     await page.click('[data-toggle-layer="nodes"]');
-    for (const [group, box] of [["mosaic", "subway-sign"], ["garden", "peranakan"], ["stone-gate", "stepped"], ["scaffold", "neon-sign"], ["palace-wall", "palace-gate"], ["rug", "lattice"], ["bridge", "surf"], ["arcade", "hall-roof"]]) {
+    for (const [group, box] of [["mosaic", "subway-sign"], ["garden", "peranakan"], ["stone-gate", "stepped"], ["scaffold", "neon-sign"], ["palace-wall", "palace-gate"], ["rug", "lattice"], ["bridge", "surf"], ["arcade", "boba-cup"]]) {
       const before = await markup(page);
       await page.click(`[data-glass-preset="${group}"]`);
       await page.click(`[data-field="nodeStyle"][data-val="${box}"]`);

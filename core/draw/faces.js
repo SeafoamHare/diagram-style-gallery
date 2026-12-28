@@ -1,4 +1,4 @@
-import { blendHex, isDarkHex, lampOf } from "./colour.js";
+import { blendHex, isDarkHex } from "./colour.js";
 import { f, rect } from "./signs.js";
 
 const inside = ({ x, y, w, h }, by) => ({ x: x + by, y: y + by, w: w - by * 2, h: h - by * 2 });
@@ -74,38 +74,38 @@ function surfBand(box, thick, rx, fill) {
   return `<path d="${from}${crest}${thick < round ? "" : `V${f(y + h - round)}`}A${f(round)} ${f(round)} 0 0 1 ${f(x + w - round)} ${f(y + h)}H${f(x + round)}A${f(round)} ${f(round)} 0 0 1 ${f(x + bite)} ${f(thick < round ? top : y + h - corner)}Z" fill="${fill}"/>`;
 }
 
-const roofOver = ({ tag, h }) => (tag && h <= 56 ? 4.8 : tag ? 7.4 : 22);
+const CUP_LID = 5;
+const cupLean = ({ h }) => Math.min(4, h * 0.05);
 
-function hallPath(box) {
+function cupPath(box) {
   const { x, y, w, h } = box;
-  const eave = y + roofOver(box) * 0.9;
-  return `M${f(x)} ${f(eave)}H${f(x + w * 0.27)}V${f(y + 0.7)}H${f(x + w * 0.73)}V${f(eave)}H${f(x + w)}V${f(y + h)}H${f(x)}Z`;
+  const [lean, round] = [cupLean(box), Math.min(12, h * 0.2)];
+  const side = lean * (1 - round / h);
+  return `M${f(x)} ${f(y + 0.7)}H${f(x + w)}L${f(x + w - side)} ${f(y + h - round)}Q${f(x + w - lean)} ${f(y + h)} ${f(x + w - lean - round)} ${f(y + h)}H${f(x + lean + round)}Q${f(x + lean)} ${f(y + h)} ${f(x + side)} ${f(y + h - round)}Z`;
 }
 
-function hallRoof(box, { tile, line, wall, gold }) {
-  const { x, y, w } = box;
-  const thick = roofOver(box);
-  const isSmall = thick < 10;
-  const middle = x + w / 2;
-  const lip = isSmall ? 0.7 : 1.6;
-  const slope = ({ top, low, crown, eave }) => {
-    const bend = eave - (eave - crown) * 0.55;
-    const dip = top + (low - top) * 0.8;
-    return `M${f(middle - crown)} ${f(top)}H${f(middle + crown)}Q${f(middle + bend)} ${f(dip)} ${f(middle + eave)} ${f(low - lip)}L${f(middle + eave - 2.4)} ${f(low)}H${f(middle - eave + 2.4)}L${f(middle - eave)} ${f(low - lip)}Q${f(middle - bend)} ${f(dip)} ${f(middle - crown)} ${f(top)}Z`;
-  };
-  const down = ({ top, low, crown, eave }, share) => `M${f(middle + crown * share)} ${f(top + 0.8)}L${f(middle + (eave - 3) * share)} ${f(low - 0.6)}`;
-  const [under, over] = [y + thick * 0.37, y + thick * 0.68];
-  const layers = [{ top: y, low: under, crown: w * 0.25, eave: w / 2 + 1 }, { top: over, low: y + thick, crown: w / 2 - 5, eave: w / 2 + 6 }];
-  const ribs = cells(w, 9).slice(1).map(({ at }) => (at / w) * 2 - 1);
-  const lines = (shares) => layers.map((layer) => shares.map((share) => down(layer, share)).join("")).join("");
-  const board = blendHex(tile, "#0b1030", 0.6);
-  return rect(x + 5, under - 0.4, w - 10, over - under + 0.8, wall)
-    + `<path d="${layers.map(slope).join("")}" fill="${tile}" stroke="${line}" stroke-width="${isSmall ? 0.4 : 0.7}" stroke-linejoin="round"/>`
-    + (isSmall ? "" : `<path d="${lines(ribs)}" stroke="${line}" stroke-opacity="0.35" stroke-width="0.7"/><path d="${lines([-0.42, 0.42])}" stroke="${line}" stroke-width="1.5"/>`)
-    + (isSmall
-      ? rect(middle - 6, under - 0.4, 12, over - under + 0.8, board)
-      : rect(middle - 11, under - 1.2, 22, over - under + 2.4, board, ` rx="1" stroke="${gold}" stroke-width="1.2"`))
-    + rect(middle - w * 0.25 - 1, y - 0.7, w * 0.5 + 2, isSmall ? 1.1 : 1.5, gold);
+function milkTea(box, { milk, pearl, shine, lid, line, straw, isTight, tag }) {
+  const { x, y, w, h } = box;
+  const [lean, round] = [cupLean(box), Math.min(12, h * 0.2)];
+  const size = isTight ? 1.9 : tag ? 2.4 : 3.1;
+  const shallow = isTight || tag;
+  const thick = isTight ? 3 : CUP_LID;
+  const drips = cells(w - 3, 26).map(({ size: long, i }) => {
+    const deep = [6, 3.4, 7.2, 4.6][i % 4];
+    return `c${f(-long * 0.22)} 0 ${f(-long * 0.28)} ${deep} ${f(-long * 0.5)} ${deep}s${f(-long * 0.28)} ${-deep} ${f(-long * 0.5)} ${-deep}`;
+  }).join("");
+  const from = x + lean + round * 0.75;
+  const row = cells(w - (from - x) * 2, size * 2.7).map(({ at, size: step, i }) => [from + at + step / 2, y + h - size - 1.8 - [0, 0.7, 0.2, 1][i % 4], i]);
+  const edge = Math.max(2, Math.floor(row.length * (isTight ? 0.12 : 0.2)));
+  const base = shallow ? row.filter(([, , i]) => i < edge || i >= row.length - edge) : row;
+  const heap = [...base, ...base.filter(([, , i]) => (shallow ? i < edge - 1 && !(i % 2) || i >= row.length - edge && i < row.length - 1 && (row.length - i) % 2 === 0 : i % 5 === 1 && i < row.length - 1)).map(([cx, cy, i]) => [cx + size * 1.35, cy - size * 1.75, i])];
+  const dots = (dx, dy) => heap.map(([cx, cy]) => `M${f(cx + dx)} ${f(cy + dy)}h0`).join("");
+  const mouth = x + w - 19;
+  const poke = `M${f(mouth)} ${f(y + 1)}L${f(mouth + 3.4)} ${f(y - 8)}`;
+  return (shallow ? "" : `<path d="M${f(x + w - 1.5)} ${f(y + thick - 1)}${drips}Z" fill="${milk}"/>`)
+    + `<path d="${dots(0, 0)}" stroke="${pearl}" stroke-width="${f(size * 2)}" stroke-linecap="round"/><path d="${dots(-size * 0.35, -size * 0.35)}" stroke="${shine}" stroke-opacity="0.55" stroke-width="${f(size * 0.55)}" stroke-linecap="round"/>`
+    + (isTight ? "" : `<path d="${poke}" stroke="${line}" stroke-width="5.6"/><path d="${poke}" stroke="${straw}" stroke-width="3.8"/>`)
+    + rect(x - 3, y - 0.4, w + 6, thick, lid, ` rx="${f(thick * 0.4)}" stroke="${line}" stroke-width="0.8"`);
 }
 
 const liftOver = ({ h }, isTight, tag) => (isTight ? 3 : tag && h < 90 ? 8 : 5);
@@ -181,14 +181,17 @@ export const FACES = {
     },
     rim: (r, { ink, isHero }) => (isHero ? ink : blendHex(r.nodeSurface, r.linkColor, isDarkHex(r.nodeSurface) ? 0.7 : 0.6)),
   },
-  "hall-roof": {
-    corner: 0,
-    outline: hallPath,
-    seat: 5.6,
-    trim: (box, { r, isTight, tag }) => ({
-      svg: hallRoof(box, { tile: r.trimColor, line: isDarkHex(r.inkColor) ? r.inkColor : r.wallColor, wall: isDarkHex(r.inkColor) ? r.nodeSurface : r.inkColor, gold: lampOf(r) }),
-      lift: isTight ? -1 : tag ? -2 : -10,
-    }),
+  "boba-cup": {
+    outline: cupPath,
+    straw: { left: -5, right: 20 },
+    trim: (box, { r, isHero, isTight, tag }) => {
+      const isLight = isDarkHex(r.inkColor);
+      const face = isHero ? r.trimColor : r.nodeSurface;
+      return {
+        svg: milkTea(box, { milk: blendHex(face, isLight && !isHero ? r.trimColor : "#fbeeda", isHero ? 0.6 : 0.36), pearl: "#1c1013", shine: "#f6dcc0", lid: isLight ? r.nodeSurface : r.inkColor, line: isLight ? r.inkColor : r.wallColor, straw: r.accentColor, isTight, tag }),
+        lift: isTight ? 1 : tag ? 0 : 2,
+      };
+    },
     rim: (r) => r.trimColor,
     pill: (box, { r, rx }) => rounded(box, 3.4, rx, `stroke="${r.trimColor}" stroke-width="1.3"`),
   },
