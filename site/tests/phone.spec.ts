@@ -25,6 +25,14 @@ test("everything is large enough for a finger and nothing runs off the side", as
   expect(await fitsWidth(page)).toBe(true);
 });
 
+test("the first screen shows a finished picture and the button to make one, in both languages", async ({ page }) => {
+  for (const address of ["./", "./en/"]) {
+    await page.goto(address);
+    await expect(page.locator("#heroPic")).toBeInViewport({ ratio: 1 });
+    await expect(page.locator("#btnModeComposer")).toBeInViewport({ ratio: 1 });
+  }
+});
+
 test("the buttons under the picture fit on every phone, in both languages", async ({ page }) => {
   for (const address of ["./#composer", "./en/#composer"]) {
     await open(page, address);
