@@ -1,0 +1,16 @@
+{
+  "empty": { "zh": "還沒有內容", "en": "Nothing here yet" },
+  "unsupported": { "zh": "這裡還不會畫 {0}，可以請 AI 照這個風格畫", "en": "{0} cannot be drawn here yet. An AI can draw it in this style" },
+  "syntax": { "zh": "看不懂「{0}」", "en": "Could not read “{0}”" },
+  "unclosed": { "zh": "括號或引號沒有收尾：「{0}」", "en": "Unclosed bracket or quote: “{0}”" },
+  "dangling": { "zh": "連線後面缺少節點：「{0}」", "en": "The link has no target node: “{0}”" },
+  "end": { "zh": "多了一個 end", "en": "Unexpected end" },
+  "noend": { "zh": "subgraph「{0}」缺少 end", "en": "subgraph “{0}” has no end" },
+  "noblockend": { "zh": "「{0}」沒有收尾", "en": "“{0}” is never closed" },
+  "inside": { "zh": "不能連到包住自己的 subgraph「{0}」", "en": "a box cannot link to the subgraph it is in: “{0}”" },
+  "toobig": { "zh": "圖太大（{0}），請拆成幾張", "en": "The diagram is too large ({0}). Split it into several." },
+  "wish": { "zh": "這裡不會自己想內容，請選一個範本來改，或請 AI 列出步驟再貼上", "en": "This page does not make up content. Start from a template, or ask an AI to list the steps and paste them here" },
+  "compare": { "zh": "這看起來是比較表，不是有先後的流程，畫成流程圖會讓人誤會", "en": "This looks like a comparison table, not steps in order. A flowchart of it would mislead" },
+  "boxart": { "zh": "這是用符號拼出來的圖，方塊並排時讀不出誰連到誰，可以請 AI 改寫成步驟", "en": "This is a picture made of characters. With boxes side by side, the links cannot be read. An AI can rewrite it as steps" },
+  "picture": { "zh": "這是 SVG 圖檔的內容，請貼上原本的步驟或 Mermaid", "en": "This is the content of an SVG file. Paste the original steps or Mermaid instead" }
+}

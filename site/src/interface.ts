@@ -1,5 +1,6 @@
 import interfaceInEnglish from "../../content/i18n/interface.en.json";
 import type { Lang } from "./addresses";
+import { ERRORS } from "./errors";
 import { media, papers } from "./papers";
 import { type Both, DIAGRAMS, diagramName } from "./styles";
 import { HOME } from "./texts";
@@ -10,6 +11,7 @@ export const ENGLISH: Record<string, string> = {
   [HOME.zh.title]: HOME.en.title, [HOME.zh.heading]: HOME.en.heading, [HOME.zh.lead]: HOME.en.lead,
   ...Object.fromEntries(papers.map(({ name }) => [name.zh, name.en])),
   ...Object.fromEntries(Object.values(media).map(({ warning }) => [warning.zh, warning.en])),
+  ...Object.fromEntries(Object.values(ERRORS).map(({ zh, en }) => [zh, en])),
 };
 
 export function say(lang: Lang, zh: string, ...values: (string | number)[]) {

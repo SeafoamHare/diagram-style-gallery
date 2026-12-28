@@ -1,8 +1,8 @@
 import { rename } from "../../../../core/edit.js";
-import { PARSE_ERRORS } from "../../../../core/parse/error.js";
 import { isWholeDiagram } from "../../../../core/parse/source.js";
 import { FONT, escapeHtml } from "../../../../core/text.js";
 import type { OwnDrawing } from "../../../../core/types";
+import { ERRORS } from "../../errors";
 import { media, papers } from "../../papers";
 import { templateGroups, templates } from "../../templates";
 import { byId } from "../dom";
@@ -78,7 +78,7 @@ function renderStatus() {
   const { source, graph, error, isSample } = state.mine;
   status.classList.toggle("error", Boolean(error));
   if (error) {
-    const why = t(PARSE_ERRORS[error.code as keyof typeof PARSE_ERRORS], error.detail ?? "");
+    const why = t(ERRORS[error.code].zh, error.detail ?? "");
     if (error.code === "empty") status.textContent = why;
     else status.replaceChildren(button(t("第 {0} 行：{1}", error.line, why), () => selectLine(error.line)));
     return;

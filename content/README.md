@@ -23,6 +23,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `search.json` | which styles suit a use or a mood, best first |
 | `example.json` | the process that every style is shown with |
 | `i18n/pages.json` | the texts of the pages in both languages. Those of the home page are also shown when it is shared. `card` is the text of a share picture, where a line break starts a new line. `{0}` is filled in, such as the number of styles, and `{0-3}` is that number less 3 |
+| `i18n/errors.json` | why a text cannot be drawn, in both languages, by the code that `core/parse/` gives. `{0}` is the part of the text in question |
 | `i18n/*.en.json` | English for the interface and for the sample diagrams, by the Chinese text |
 
 - To add a style, make its folder and put its id in `gallery.json`. If it suits a use or a mood, add it to `search.json`.
@@ -75,6 +76,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `search.json` | 哪些風格適合某種用途或氣氛，最適合的排最前面 |
 | `example.json` | 每套風格都用來展示的那個流程 |
 | `i18n/pages.json` | 各頁的中英文文字。首頁的標題和說明也用在分享資訊。`card` 是分享預覽圖上的文字，換行就是圖上的換行。`{0}` 會自動填入，例如風格的數量；`{0-3}` 是這個數字減 3 |
+| `i18n/errors.json` | 文字畫不出來的原因，中英文都有，用 `core/parse/` 回報的代號對照。`{0}` 是出問題的那段文字 |
 | `i18n/*.en.json` | 介面和樣本圖的英文，用中文原文對照 |
 
 - 新增風格時，建立它的資料夾，再把代號加進 `gallery.json`。適合某種用途或氣氛的話，也加進 `search.json`。

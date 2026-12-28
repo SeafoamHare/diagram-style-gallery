@@ -9,7 +9,7 @@
   "repository": "github:SeafoamHare/diagram-style-gallery",
   "engines": { "node": ">=20" },
   "bin": "cli/index.js",
-  "files": ["core", "cli", "config.json", "content/gallery.json", "content/base-recipe.json", "content/styles/*/style.json", "content/community", "content/i18n/interface.en.json", "LICENSES"],
+  "files": ["core", "cli", "config.json", "content/gallery.json", "content/base-recipe.json", "content/styles/*/style.json", "content/community", "content/i18n/errors.json", "LICENSES"],
   "scripts": {
     "generate": "node scripts/style-data.js && node scripts/paper-data.js",
     "test": "node --test tests/unit/*.test.js",

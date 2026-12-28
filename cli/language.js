@@ -1,15 +1,14 @@
-import { PARSE_ERRORS } from "../core/parse/error.js";
 import { readJson } from "./content.js";
 
 const chinese = /^zh/i.test(process.env.LC_ALL || process.env.LC_MESSAGES || process.env.LANG || "");
-const english = chinese ? {} : readJson("i18n/interface.en.json");
+const errors = readJson("i18n/errors.json");
 
 export const LANG = chinese ? "zh" : "en";
 export const say = (zh, en) => (chinese ? zh : en);
 
 export function explain({ code, detail }) {
-  const zh = PARSE_ERRORS[code];
-  return (english[zh] || zh).replace("{0}", () => detail ?? "{0}");
+  const { zh, en } = errors[code];
+  return say(zh, en).replace("{0}", () => detail ?? "{0}");
 }
 
 export class UsageError extends Error {}

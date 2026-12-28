@@ -1,8 +1,8 @@
 import { drawUrl } from "../../../../core/link.js";
-import { PARSE_ERRORS } from "../../../../core/parse/error.js";
 import { SITE } from "../../../../core/project.js";
 import { shortLabel } from "../../../../core/style/labels.js";
 import { buildPromptFromRecipe } from "../../../../core/style/prompt.js";
+import { ERRORS } from "../../errors";
 import { defaultStyle } from "../../styles";
 import { promptForAI, specAddress } from "../ask-ai";
 import { isEnglish, language, t } from "../language";
@@ -19,7 +19,7 @@ export const rewritePrompt = () => `${REWRITE[language()]}\n\n${state.mine.isSam
 export function linkErrorPrompt() {
   const { source, error } = state.mine;
   if (!error) return "";
-  const why = t(PARSE_ERRORS[error.code as keyof typeof PARSE_ERRORS], error.detail ?? "");
+  const why = t(ERRORS[error.code].zh, error.detail ?? "");
   const link = drawUrl(SITE, state.baseId || defaultStyle.id, "");
   return isEnglish()
     ? `The diagram link you gave me cannot be drawn. Line ${error.line}: ${why}\n\nThe text in it was:\n\n${source.trim()}\n\nPlease correct it and give me a new link: ${link}<text>, with the text encoded as encodeURIComponent does.`
