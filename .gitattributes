@@ -1,3 +1,4 @@
 tests/contract/*.json     linguist-generated
 site/package-lock.json    linguist-generated
 skills/**/SKILL.md        linguist-generated
+core/style/generated.js   linguist-generated
