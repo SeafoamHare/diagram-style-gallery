@@ -93,6 +93,10 @@ const coloursBody = () => `
   ${heading("標題字體與頁首飾條")}${pills("titleFont")}${pills("headerBar", ' style="margin-top:0.35rem"')}
   ${heading("圖的外框")}${pills("frame")}`;
 
+const padlock = (shackle: string) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${shackle}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
+const LOCKED = padlock("M8 11V8a4 4 0 0 1 8 0v3");
+const UNLOCKED = padlock("M8 11V8a4 4 0 0 1 7.5-2");
+
 interface LayerView { id: Layer; name: string; summary(recipe: Recipe): string; body(recipe: Recipe): string }
 const LAYERS: LayerView[] = [
   { id: "wall", name: "底牆材質", body: wallBody, summary: (r) => `${short("wallTexture", r.wallTexture)} · ${r.wallColor}` },
@@ -115,7 +119,7 @@ function layerCard({ id, name, summary, body }: LayerView, index: number) {
           </div>
         </div>
         <div class="layer-head-right">
-          <button class="lock-btn ${isLocked(id) ? "locked" : ""}" data-lock="${id}" title="${t(isLocked(id) ? "已鎖定（混搭時不變更）" : "未鎖定")}">${isLocked(id) ? "🔒" : "🔓"}</button>
+          <button class="lock-btn ${isLocked(id) ? "locked" : ""}" data-lock="${id}" title="${t(isLocked(id) ? "已鎖定（混搭時不變更）" : "未鎖定")}" aria-label="${t(isLocked(id) ? "已鎖定（混搭時不變更）" : "未鎖定")}" aria-pressed="${isLocked(id)}">${isLocked(id) ? LOCKED : UNLOCKED}</button>
           <span class="chev">${isOpen ? "▾" : "▸"}</span>
         </div>
       </div>

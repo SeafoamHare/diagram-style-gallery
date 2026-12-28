@@ -139,6 +139,7 @@
   opacity: 0.55;
   transition: all 0.12s;
 }
+.lock-btn svg { display: block; width: 15px; height: 15px; }
 .lock-btn:hover { background: var(--bg-subtle); opacity: 1; }
 .lock-btn.locked { opacity: 1; background: var(--accent-bg); }
 .chev { color: var(--soft); font-size: 0.8rem; width: 14px; text-align: center; }
