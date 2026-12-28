@@ -49,7 +49,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `gallery.mix` | which category has its turn when styles of all categories are listed. Write one twice to show it more often | each has one turn |
 | `shareCard.styles` | the 4 styles in the picture that a shared link shows | the first 4 |
 | `demo.styles` | the styles in the animation at the top of the READMEs: the first while typing, the second where "Surprise me" lands, the last fills the screen at the end. The ones between are flicked through, with more from the gallery, 17 in all | the first 17 |
-| `demo.mainColor`, `demo.mix`, `demo.decoration` | what the animation does in the advanced settings: the main colour it picks, what "Shuffle" gives (any recipe fields) and the decoration it puts on the first box | the last main colour, no change, the first decoration |
+| `demo.wallTexture`, `demo.wallColor`, `demo.decoration` | what the animation clicks in the advanced settings: a city skyline and a wall colour in the wall layer, and the decoration it puts on the first box | the first of each |
 
 - "The first" takes one from each category or group in turn, so that they are not all alike.
 - When a style or template is removed, another takes its place. `npm test` mentions an id that is gone, but does not fail.
@@ -105,7 +105,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `gallery.mix` | 一起列出所有分類的風格時，各分類輪流的順序。寫兩次就會出現得比較頻繁 | 每類輪一次 |
 | `shareCard.styles` | 分享連結時顯示的圖片要放哪 4 套風格 | 前 4 套 |
 | `demo.styles` | README 最上面的動畫用到的風格：第一套是打字時的，第二套是「隨便換一套」換到的，最後一套在結尾放大到整個畫面。中間的會快速翻過，不夠的從圖鑑補上，總共 17 套 | 前 17 套 |
-| `demo.mainColor`、`demo.mix`、`demo.decoration` | 動畫在進階設定裡做的事：選哪個主色、「隨機混搭」換成什麼（可寫任何配方欄位）、在第一個方塊放哪個小裝飾 | 最後一個主色、不換、第一個小裝飾 |
+| `demo.wallTexture`、`demo.wallColor`、`demo.decoration` | 動畫在進階設定裡點的東西：底牆材質裡的城市天際線和底牆色彩，以及放在第一個方塊上的小裝飾 | 各自的第一個 |
 
 - 「前幾個」是從各分類輪流取，所以不會都是同一類。
 - 移除風格或範本後，會由其他的補上。`npm test` 會提醒哪個代號已經不存在，但不會失敗。

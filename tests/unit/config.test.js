@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { choose, inTurn } from "../../core/choose.js";
+import { isSkyline } from "../../core/draw/skyline.js";
 import { optionsOf } from "../../core/style/labels.js";
 import { OPTIONAL_FIELDS, RECIPE_FIELDS, sanitizeRecipe } from "../../core/style/recipe.js";
 import { config, gallery, json, templates } from "../content.js";
@@ -8,7 +9,7 @@ import { mistakesAgainst } from "../schema.js";
 
 const list = { type: "array", items: { type: "string" } };
 const group = (properties) => ({ type: "object", properties, additionalProperties: false });
-const CONFIG = group({ defaultStyle: { type: "string" }, home: group({ styles: list, templates: list }), gallery: group({ mix: list }), shareCard: group({ styles: list }), demo: group({ styles: list, mainColor: { type: "string" }, mix: { type: "object" }, decoration: { type: "string" } }) });
+const CONFIG = group({ defaultStyle: { type: "string" }, home: group({ styles: list, templates: list }), gallery: group({ mix: list }), shareCard: group({ styles: list }), demo: group({ styles: list, wallTexture: { type: "string" }, wallColor: { type: "string" }, decoration: { type: "string" } }) });
 
 const drawable = gallery.styles.map((id) => ({ id, ...json(`styles/${id}/style.json`) })).filter((style) => style.recipe);
 const families = gallery.categories.map(({ id }) => id);
@@ -88,9 +89,9 @@ test("base-recipe.json completes every recipe", () => {
   assert.deepEqual(sanitizeRecipe(base, {}), { recipe: base, invalid: [] });
 });
 
-test("the animation's own colour, mix and decoration are ones the maker offers", () => {
-  const { mainColor, mix = {}, decoration } = config.demo ?? {};
-  if (mainColor) assert.ok(json("maker/colour.json").mainColor.some(({ hex }) => hex === mainColor), mainColor);
-  assert.deepEqual(sanitizeRecipe(mix, {}).invalid, []);
+test("the wall and decoration the animation picks are ones the maker offers", () => {
+  const { wallTexture, wallColor, decoration } = config.demo ?? {};
+  if (wallTexture) assert.ok(isSkyline(wallTexture), wallTexture);
+  if (wallColor) assert.ok(json("maker/wall.json").wallColor.some(({ hex }) => hex === wallColor), wallColor);
   if (decoration) assert.ok(optionsOf("decoration").includes(decoration), decoration);
 });
