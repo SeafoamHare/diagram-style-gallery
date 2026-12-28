@@ -5,7 +5,7 @@ import { FONT_MONO, FONT_SANS } from "../fonts.js";
 import { getGlassMaskColor, renderGlassPane, renderLightOverlay, renderRoofs, renderWall } from "../material.js";
 import { renderNodeBox } from "../node.js";
 
-export function renderArchitecture(r, p) {
+export function renderArchitecture(r, p, title) {
   const sw = Number(r.strokeWeight) || 1.1;
   const swAcc = +(sw + 0.3).toFixed(2);
   const swDash = Math.max(0.95, +(sw - 0.1).toFixed(2));
@@ -98,7 +98,7 @@ export function renderArchitecture(r, p) {
         <text x="808" y="566" fill="${r.mutedColor}" font-size="12" font-weight="500" font-family="${bodyFont}">本機／選用</text>`;
 
   return `<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${p}-title ${p}-desc">
-        <title id="${p}-title">hare_code 系統架構：決策與執行分離</title>
+        <title id="${p}-title">${title}</title>
         <desc id="${p}-desc">系統架構圖展示 hare chat 與 tui 透過本機 TCP 或遠端 Envoy Gateway 連入 hare-core，由核心引擎持有金鑰與權限決策，並將不可信指令隔離至沙箱 Pod 執行。</desc>
         ${buildDefs(r, p)}
         ${bgWall}
