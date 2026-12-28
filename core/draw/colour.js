@@ -55,12 +55,21 @@ export function adjustForContrast(fgHex, bgHex, targetRatio) {
 
 export const legible = (color, bg) => adjustForContrast(color, bg, 5.6);
 
+export const lampOf = (r) => blendHex(r.accentColor, "#ffe39a", 0.75);
+
 export const SOLID_FACES = {
   "solid-hero": { hero: "accentColor", input: "inkColor" },
   "color-block": { hero: "accentColor", input: "linkColor", sandbox: "trimColor" },
   interchange: { hero: "accentColor" },
   "station-sign": { hero: "accentColor", input: "inkColor", sandbox: "trimColor" },
   balcony: { hero: "accentColor" },
+  "subway-sign": { hero: "accentColor" },
+  peranakan: { hero: "accentColor" },
+  stepped: { hero: "accentColor" },
+  "palace-gate": { hero: "accentColor" },
+  lattice: { hero: "accentColor" },
+  surf: { hero: "accentColor" },
+  "boba-cup": { hero: "trimColor" },
 };
 
 export function solidFace(r, kind) {

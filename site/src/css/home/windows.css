@@ -187,6 +187,7 @@
 .palette-name { font-size: 0.74rem; font-weight: 500; line-height: 1.2; }
 .palette-hex { font-family: var(--font-mono); font-size: 0.68rem; color: var(--soft); }
 .side-text + .side-text { margin-top: 0.4rem; }
+.side-text a { text-underline-offset: 3px; text-decoration: underline; }
 .side-more .side-pair { padding-bottom: 0.5rem; }
 .side-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
 .side-section .btn-ghost { margin-top: 0.4rem; padding-left: 0.2rem; }

@@ -1,0 +1,57 @@
+{
+  "name": { "zh": "杜拜・老市集", "en": "Dubai · The Old Souk" },
+  "category": "city",
+  "mode": "light",
+  "featured": false,
+  "added": "2026-12-27",
+  "tags": ["城市", "幾何", "溫暖"],
+  "inspiration": { "zh": "老城風塔與窗上的幾何格柵、貝都因人的流蘇織毯、波斯灣採珠人的珍珠", "en": "The geometric window screens of the old quarter, the fringed rugs of Bedouin weavers, and the pearls once dived for in the Gulf" },
+  "summary": {
+    "zh": "方塊左右各一道幾何窗花，重點方塊是海灣的青綠色。連線是一串珍珠，分組是左右有流蘇、底邊織著三角紋的地毯，標題上方一排八角星。底部是哈里發塔、帆船飯店和駱駝的天際線。",
+    "en": "Boxes have a strip of geometric latticework on each side, and the key box is the teal of the Gulf. Lines are strings of pearls, groups are fringed rugs with woven triangles along the bottom, and a row of eight-pointed stars runs above the title. A skyline with Burj Khalifa, Burj Al Arab and a camel runs along the bottom."
+  },
+  "bestFor": { "zh": "旅遊與零售、供應鏈與採購流程、溫暖色調的簡報", "en": "Travel and retail, supply chains and purchasing, warm-toned slides" },
+  "spec": {
+    "zh": "沙色底 #f6e9d3，米白方塊配深褐框 #33251a，左右各一道 6px 寬的菱格窗花 #c98a3a；主角方塊實心青綠 #0f7373，窗花改用白線。連線是 1.2px 細線 #9a5a1c，每 9px 串一顆約 5px 的白色珍珠，選用連線的珍珠間隔加倍。分組是織毯：赭紅框 #9a3f2b、左右 5px 流蘇，底邊一排兩色三角織紋。標題上方一條青綠飾帶，排著銅金色八角星。底邊一排 120px 高的沙褐天際線，後面是沙丘；不要的話把底牆材質換成素面紙。",
+    "en": "Sand #f6e9d3; off-white boxes with dark brown outlines #33251a and a 6px strip of diamond latticework #c98a3a on each side. The key box is solid teal #0f7373 with white latticework. Lines are 1.2px #9a5a1c with a 5px white pearl every 9px, spaced twice as far apart for optional links. Groups are rugs: a red ochre outline #9a3f2b, 5px fringe on the left and right, and a row of two-colour woven triangles along the bottom. A teal band of brass eight-pointed stars runs above the title. A 120px sandy brown skyline runs along the bottom edge with dunes behind it. Choose plain paper as the wall to leave it out."
+  },
+  "swatches": [
+    { "hex": "#f6e9d3", "zh": "沙色", "en": "Sand" },
+    { "hex": "#fffaf0", "zh": "灰泥白", "en": "Plaster white" },
+    { "hex": "#0f7373", "zh": "海灣青", "en": "Gulf teal" },
+    { "hex": "#c98a3a", "zh": "銅金", "en": "Brass" },
+    { "hex": "#9a3f2b", "zh": "織毯赭紅", "en": "Rug red" },
+    { "hex": "#9a5a1c", "zh": "椰棗褐", "en": "Date brown" }
+  ],
+  "recipe": {
+    "wallTexture": "skyline-dubai",
+    "wallColor": "#f6e9d3",
+    "wallIntensity": 0.12,
+    "lightMode": "none",
+    "lightColor": "#ffffff",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "rug",
+    "glassColor": "#ecd3b0",
+    "glassOpacity": 0.62,
+    "glassBorderColor": "#9a3f2b",
+    "glassHardware": "none",
+    "nodeStyle": "lattice",
+    "nodeSurface": "#fffaf0",
+    "nodeSecondary": "#f8ecd6",
+    "nodeHeroFill": "#d9f0ee",
+    "nodeRadius": 2,
+    "trimColor": "#c98a3a",
+    "inkColor": "#33251a",
+    "mutedColor": "#634c37",
+    "accentColor": "#0f7373",
+    "linkColor": "#9a5a1c",
+    "strokeWeight": 2,
+    "titleFont": "sans",
+    "eyebrowTag": "DUBAI · OLD SOUK",
+    "headerBar": "stars",
+    "frame": "none",
+    "lineStyle": "pearls"
+  }
+}

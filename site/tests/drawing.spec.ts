@@ -292,6 +292,39 @@ test.describe("style, colour and highlight", () => {
     expect(Number(await slider.inputValue())).toBeCloseTo(start);
   });
 
+  test("a city style starts with a skyline that can be changed, faded or taken away", async ({ page }) => {
+    await page.goto("./#composer/mine/tokyo");
+    await expect.poll(() => markup(page)).toContain("-skyline");
+    const before = await markup(page);
+    await page.click("#advanced > summary");
+    await page.click('[data-toggle-layer="wall"]');
+    await expect(page.locator('[data-val="skyline-tokyo"]')).toHaveClass(/active/);
+    await expect(page.locator(".mat-grid-cities svg")).toHaveCount(11);
+    await expect(page.locator("#layer-wall")).toContainText("天際線深淺");
+    await page.click('[data-val="skyline-sydney"]');
+    await expect.poll(() => markup(page)).not.toBe(before);
+    await page.click('[data-field="wallTexture"][data-val="none"]');
+    await expect.poll(() => markup(page)).not.toContain("-skyline");
+    await expect(page.locator("#layer-wall")).not.toContainText("天際線深淺");
+    await page.click('[data-val="skyline-tokyo"]');
+    await expect.poll(() => markup(page)).toContain("-skyline");
+  });
+
+  test("the materials of every city are in the panel, and can be put on another style", async ({ page }) => {
+    await page.goto("./#composer/mine/blueprint");
+    await page.click("#advanced > summary");
+    await page.click('[data-toggle-layer="glass"]');
+    await page.click('[data-toggle-layer="nodes"]');
+    for (const [group, box] of [["mosaic", "subway-sign"], ["garden", "peranakan"], ["stone-gate", "stepped"], ["scaffold", "neon-sign"], ["palace-wall", "palace-gate"], ["rug", "lattice"], ["bridge", "surf"], ["arcade", "boba-cup"]]) {
+      const before = await markup(page);
+      await page.click(`[data-glass-preset="${group}"]`);
+      await page.click(`[data-field="nodeStyle"][data-val="${box}"]`);
+      await expect(page.locator("[data-glass-preset].active")).toHaveAttribute("data-glass-preset", group);
+      await expect(page.locator('[data-field="nodeStyle"].active')).toHaveAttribute("data-val", box);
+      await expect.poll(() => markup(page)).not.toBe(before);
+    }
+  });
+
   test("a random style is always another one, and shuffled materials stay readable", async ({ page }) => {
     await page.goto("./#composer/mine/mondrian");
     await page.click("#btnLucky");

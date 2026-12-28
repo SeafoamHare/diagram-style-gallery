@@ -51,6 +51,14 @@ const GLASS_LOOKS: Record<string, Partial<Recipe>> = {
   market: { glassColor: "#d9dfe7", glassOpacity: 0.8, glassBorderColor: "#2d3033", glassHardware: "none" },
   platform: { glassColor: "#ffffff", glassOpacity: 0.55, glassBorderColor: "#606468", glassHardware: "none" },
   fence: { glassColor: "#f6eedd", glassOpacity: 0.6, glassBorderColor: "#2d3033", glassHardware: "none" },
+  mosaic: { glassColor: "#d9dfe7", glassOpacity: 0.6, glassBorderColor: "#606468", glassHardware: "none" },
+  garden: { glassColor: "#cfe8d3", glassOpacity: 0.6, glassBorderColor: "#2f7d55", glassHardware: "none" },
+  "stone-gate": { glassColor: "#ead9c8", glassOpacity: 0.62, glassBorderColor: "#6b4f45", glassHardware: "none" },
+  scaffold: { glassColor: "#ece3cf", glassOpacity: 0.6, glassBorderColor: "#b99a5b", glassHardware: "none" },
+  "palace-wall": { glassColor: "#e4ddcd", glassOpacity: 0.6, glassBorderColor: "#a8322a", glassHardware: "none" },
+  rug: { glassColor: "#ecd3b0", glassOpacity: 0.62, glassBorderColor: "#9a3f2b", glassHardware: "none" },
+  bridge: { glassColor: "#c6e2ef", glassOpacity: 0.62, glassBorderColor: "#4a6273", glassHardware: "none" },
+  arcade: { glassColor: "#ead2c4", glassOpacity: 0.5, glassBorderColor: "#b65c40", glassHardware: "none" },
 };
 const NIGHT_GLASS = { glassColor: "#cde6eb", glassOpacity: 0.12 };
 export const chooseGlass = (glassType: string) => changeRecipe({ glassType, ...GLASS_LOOKS[glassType] });

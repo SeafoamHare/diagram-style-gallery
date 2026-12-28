@@ -165,6 +165,8 @@
   margin-top: 0.4rem;
 }
 .mat-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mat-grid-cities .mat-preview { height: 44px; overflow: hidden; }
+.mat-preview svg { display: block; width: 100%; height: 100%; }
 .mat-tile {
   display: flex;
   flex-direction: column;

@@ -5,6 +5,7 @@ import { HTML_LANG, type Lang, OTHER, local, localIn, specPath, specimenPath, st
 import { stylePrompt } from "../documents/prompt";
 import { specimenHtml } from "../gallery";
 import Article from "../layouts/Article.astro";
+import { storyOf } from "../stories";
 import type { Style } from "../styles";
 import { LANGUAGE_NAME, NAME, TEXTS, fill } from "../texts";
 
@@ -20,6 +21,7 @@ const { copy, share, style: text, diagrams } = TEXTS[lang];
 const { id, recipe, source, colours } = style;
 const name = style.name[lang];
 const shown = style.diagrams;
+const story = storyOf(id);
 const inGallery = (diagram: string) => localIn(lang, `#style/${id}/${diagram}`);
 const larger = (diagram: string) => {
   const specimen = lang === "zh" && style.specimens.find((name) => name === diagram);
@@ -55,6 +57,16 @@ const larger = (diagram: string) => {
       <figcaption>{diagrams[diagram]}</figcaption>
     </figure>
   ))}
+  {story && (
+    <section id="story" class="story">
+      <h2>{text.story}</h2>
+      {story[lang].map((paragraph) => <p>{paragraph}</p>)}
+      <h3>{text.sources}</h3>
+      <ul>
+        {story.sources.map(({ publisher, title, url }) => <li>{publisher}{lang === "zh" ? "：" : ": "}<a href={url}>{title}</a></li>)}
+      </ul>
+    </section>
+  )}
   <section>
     <h2>{text.palette}</h2>
     <ul class="palette">

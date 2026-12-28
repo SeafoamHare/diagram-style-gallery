@@ -6,14 +6,14 @@ export const LANGUAGE_NAME: Record<Lang, string> = { zh: "中文", en: "English"
 const zh = {
   copy: "複製", share: "分享", copied: "已複製", copyFailed: "複製失敗，請手動選取",
   home: {
-    title: "免費流程圖產生器｜打字就能畫，46 套風格，免登入",
-    description: "打幾行步驟或貼上 Mermaid，自動排成流程圖，套用藍圖、蒙德里安、清水模等 46 套風格，下載 PNG 或 SVG。免費、免登入。",
-    card: { title: "幾行字，變成好看的流程圖", description: "打幾行步驟或貼上 Mermaid，從 46 套風格挑一套，下載 PNG 或 SVG。免費、免登入、無浮水印。" },
+    title: "免費流程圖產生器｜打字就能畫，54 套風格，免登入",
+    description: "打幾行步驟或貼上 Mermaid，自動排成流程圖，套用藍圖、蒙德里安、清水模等 54 套風格，下載 PNG 或 SVG。免費、免登入。",
+    card: { title: "幾行字，變成好看的流程圖", description: "打幾行步驟或貼上 Mermaid，從 54 套風格挑一套，下載 PNG 或 SVG。免費、免登入、無浮水印。" },
   },
   style: {
     title: "{0}流程圖風格｜貼上文字就能套用", described: "用「{0}」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。",
     picture: "{0}：{1}", from: "靈感：", draw: "用這套畫我的圖", open: "在圖鑑開啟", spec: "完整規格",
-    palette: "色票", copyHex: "複製 {0}", prompt: "給 AI 的說明", theme: "Mermaid 主題",
+    story: "設計理念", sources: "參考來源", palette: "色票", copyHex: "複製 {0}", prompt: "給 AI 的說明", theme: "Mermaid 主題",
     themeText: "GitHub、Notion 這類直接顯示 Mermaid 的地方，把這一行貼在圖的最前面，就會換成這套的顏色。", credit: "來源",
   },
   diagrams: { everyday: "日常流程圖", architecture: "系統架構圖", flowchart: "流程圖", sequence: "時序圖" },
@@ -29,14 +29,14 @@ const zh = {
 const en: typeof zh = {
   copy: "Copy", share: "Share", copied: "Copied", copyFailed: "Copying failed. Select the text by hand.",
   home: {
-    title: "Free flowchart maker with 46 Mermaid styles, no sign-up",
+    title: "Free flowchart maker with 54 Mermaid styles, no sign-up",
     description: "Turn plain steps or Mermaid flowcharts into styled diagrams: blueprint, Bauhaus, risograph and 30 more. Download PNG or SVG. Free, no account.",
-    card: { title: "Turn a few lines of text into a polished flowchart", description: "Type steps or paste Mermaid, pick one of 46 styles, download PNG or SVG. Free, no sign-up, no watermark." },
+    card: { title: "Turn a few lines of text into a polished flowchart", description: "Type steps or paste Mermaid, pick one of 54 styles, download PNG or SVG. Free, no sign-up, no watermark." },
   },
   style: {
     title: "{0} flowchart style for text or Mermaid", described: "Draw flowcharts in the {0} style from plain text or Mermaid. Download as PNG or SVG. ",
     picture: "{0}: {1}", from: "Inspired by: ", draw: "Use this for my diagram", open: "Open in gallery", spec: "Full spec",
-    palette: "Palette", copyHex: "Copy {0}", prompt: "Prompt for your AI", theme: "Mermaid theme",
+    story: "Design notes", sources: "Sources", palette: "Palette", copyHex: "Copy {0}", prompt: "Prompt for your AI", theme: "Mermaid theme",
     themeText: "Where Mermaid is shown as it is, such as GitHub and Notion, put this line before the diagram to give it the colours of this style.", credit: "Credit",
   },
   diagrams: { everyday: "Everyday process", architecture: "Architecture", flowchart: "Flowchart", sequence: "Sequence" },

@@ -1,0 +1,59 @@
+{
+  "name": { "zh": "台北・夜市與高樓", "en": "Taipei · Night Market & Tower" },
+  "category": "city",
+  "mode": "dark",
+  "featured": false,
+  "added": "2026-12-28",
+  "tags": ["城市", "深色", "溫暖"],
+  "inspiration": { "zh": "夜市的珍珠奶茶、一籠小籠包、路邊的公共自行車、迪化街的騎樓與元宵的燈籠", "en": "Bubble tea from the night market, a steamer of soup dumplings, the city's shared bicycles, the covered arcades of Dihua Street and the lanterns of the Lantern Festival" },
+  "summary": {
+    "zh": "方塊是一杯珍珠奶茶：上面有杯蓋和吸管，杯底沉著珍珠；重點方塊是奶茶色，上面放一籠小籠包。起點停著一台公共自行車。連線是一節一節的竹子，分組是紅磚騎樓，標題上方掛著一串燈籠。深藍夜色，底部是北門到貓空纜車的天際線。",
+    "en": "Each box is a cup of bubble tea with a lid, a straw and pearls at the bottom. The key box is the colour of milk tea and has a small steamer of soup dumplings on it, and a shared bicycle is parked on the start. Lines are jointed bamboo, groups are red brick arcades, and a string of lanterns hangs above the title. A skyline from the North Gate to the Maokong Gondola runs along the bottom of the dark blue page."
+  },
+  "bestFor": { "zh": "餐飲與活動企劃、社群貼文、深色簡報", "en": "Food and event planning, social posts, dark slides" },
+  "spec": {
+    "zh": "夜色深藍 #20233f，方塊是紅茶色 #55393a，外框 1.4px 米白 #f8f1e4，杯身往下每邊收窄約 3px，下方兩角是大圓角。上緣一道 5px 高的米白杯蓋，兩端各伸出 3px；右上插一根 4px 寬的燈籠橘 #ff8f5a 吸管，露出約 8px。蓋下有一排奶白色波紋，杯底一排直徑約 6px 的深色珍珠；有小標籤的方塊只在左右兩角放珍珠，讓出文字。主角方塊實心奶茶色 #e3ae78。連線是竹綠 #6fd0a8，寬 3.8px、圓角轉彎，每隔約 15px 一道竹節，中間一道較深的細線；選用連線改成一段一段、沒有竹節。分組上緣是一排 9px 高的紅磚小拱 #b65c40，左右各一道 4px 磚柱。標題上方一條垂繩，橘、黃兩色圓燈籠交錯，光暈是半透明的圓，不用模糊濾鏡。起點上緣停一台 36px 寬的黃色自行車，第一個重點方塊上放一籠 30px 寬、冒著熱氣的小籠包，各只有一個，不含標誌或文字；旁邊有連線擋住就不畫。底邊一排 120px 高的灰紫天際線，後面是一道山稜，台北 101 是綠色，紅樓、圓山大飯店和機車帶橘色；不要的話把底牆材質換成素面紙。",
+    "en": "Night blue #20233f; boxes are black tea brown #55393a with a 1.4px cream outline #f8f1e4, sides that narrow by about 3px each towards the base, and large round lower corners. A 5px cream lid runs along the upper edge and reaches 3px out at each end. A 4px straw in lantern orange #ff8f5a stands at the upper right and shows for about 8px. There is a milky ripple under the lid and a row of dark pearls, about 6px across, at the bottom; boxes with a small tag keep pearls in the two corners only, to leave room for the text. The key box is solid milk tea #e3ae78. Lines are bamboo green #6fd0a8, 3.8px with rounded corners, a bamboo joint about every 15px and a finer, darker streak in the middle; optional links are broken into lengths without joints. Groups carry a 9px row of small red brick arches #b65c40 along the top and a 4px brick pier on each side. Round lanterns in orange and yellow take turns on a slack cord above the title; their glow is a translucent circle, not a blur filter. One 36px yellow bicycle is parked on the start and one 30px steamer of soup dumplings sits on the first key box, with no logo or lettering; either is left out where a connector is in the way. A 120px grey-violet skyline runs along the bottom edge with a mountain ridge behind it. Taipei 101 is green, and the Red House, the Grand Hotel and the scooter have touches of orange. Choose plain paper as the wall to leave it out."
+  },
+  "swatches": [
+    { "hex": "#20233f", "zh": "夜色藍", "en": "Night blue" },
+    { "hex": "#55393a", "zh": "紅茶色", "en": "Black tea" },
+    { "hex": "#ff8f5a", "zh": "燈籠橘", "en": "Lantern orange" },
+    { "hex": "#6fd0a8", "zh": "竹綠", "en": "Bamboo green" },
+    { "hex": "#e3ae78", "zh": "奶茶色", "en": "Milk tea" },
+    { "hex": "#b65c40", "zh": "磚紅", "en": "Brick red" }
+  ],
+  "recipe": {
+    "wallTexture": "skyline-taipei",
+    "wallColor": "#20233f",
+    "wallIntensity": 0.14,
+    "lightMode": "none",
+    "lightColor": "#ffe2b0",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "arcade",
+    "glassColor": "#8d86c4",
+    "glassOpacity": 0.14,
+    "glassBorderColor": "#b65c40",
+    "glassHardware": "none",
+    "nodeStyle": "boba-cup",
+    "nodeSurface": "#55393a",
+    "nodeSecondary": "#292d50",
+    "nodeHeroFill": "#5a3a3c",
+    "nodeRadius": 0,
+    "trimColor": "#e3ae78",
+    "inkColor": "#f8f1e4",
+    "mutedColor": "#bdbcd8",
+    "accentColor": "#ff8f5a",
+    "linkColor": "#6fd0a8",
+    "strokeWeight": 2,
+    "titleFont": "sans",
+    "eyebrowTag": "TAIPEI · NIGHT",
+    "headerBar": "lanterns",
+    "frame": "none",
+    "lineStyle": "bamboo",
+    "focusMark": "soup-dumplings",
+    "endMarks": "share-bike"
+  }
+}

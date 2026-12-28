@@ -1,6 +1,7 @@
 import { CYL_RY, HEX_INSET } from "../layout/shape.js";
 import { FONT, LINE, escapeHtml } from "../text.js";
 import { blendHex, hexToRgbStr, isDarkHex, legible, onSolid, solidFace } from "./colour.js";
+import { FACES } from "./faces.js";
 import { FONT_MONO, FONT_SANS } from "./fonts.js";
 import { handLine, handOutline } from "./line.js";
 import { balcony, enamelRim, stationBand } from "./signs.js";
@@ -20,7 +21,7 @@ function renderTextBlock({ x, y, w, h, titleLines, subLines }, titleFill, subFil
   return out.join("");
 }
 
-export const OUTLINE = { interchange: 2.8, "station-sign": 1.4, balcony: 1.2 };
+export const OUTLINE = { interchange: 2.8, "station-sign": 1.4, balcony: 1.2, "subway-sign": 1.2, peranakan: 1.4, stepped: 1.4, "neon-sign": 1.8, "palace-gate": 1.4, lattice: 1.4, surf: 1.4, "boba-cup": 1.4 };
 export const PLAQUE_RIM = 3.6;
 
 const nodeRef = (n) => (n && n.id !== undefined ? ` data-node="${escapeHtml(n.id)}"` : "");
@@ -28,7 +29,9 @@ const nodeRef = (n) => (n && n.id !== undefined ? ` data-node="${escapeHtml(n.id
 export function renderNodeBox(r, p, opts) {
   const { x, y, w, h, kind, tag, title, sub } = opts;
   const wantedRx = opts.rxOverride !== undefined ? opts.rxOverride : r.nodeRadius;
-  const rx = r.nodeStyle === "balcony" && wantedRx < 16 ? 0 : wantedRx;
+  const face = FACES[r.nodeStyle];
+  const sharpest = r.nodeStyle === "balcony" ? 0 : face?.corner ?? Infinity;
+  const rx = wantedRx < 16 ? Math.min(wantedRx, sharpest) : wantedRx;
   const inkRgb = hexToRgbStr(r.inkColor);
   const accRgb = hexToRgbStr(r.accentColor);
   const fxAttr = r.shadowMode !== "none" ? ` filter="url(#${p}-node-fx)"` : "";
@@ -74,6 +77,7 @@ export function renderNodeBox(r, p, opts) {
   if (OUTLINE[r.nodeStyle]) strokeW = isDashed ? Math.min(2, OUTLINE[r.nodeStyle]) : OUTLINE[r.nodeStyle];
   if (r.nodeStyle === "interchange" && kind === "input") stroke = r.inkColor;
   if (r.nodeStyle === "balcony" && isHero) [stroke, strokeW] = [r.trimColor, PLAQUE_RIM];
+  if (face?.edge && !isDashed) stroke = face.edge(r, isHero);
 
   const rev = solid && onSolid(solid);
   const accented = kind === "hero" || kind === "sandbox";
@@ -94,6 +98,11 @@ export function renderNodeBox(r, p, opts) {
     lid = `<path d="M${x} ${y + ry}A${w / 2} ${ry} 0 0 0 ${x + w} ${y + ry}" fill="none" stroke="${stroke}" stroke-width="${strokeW}"${dash}/>`;
   } else if (opts.shape === "hex") {
     outline = `<polygon points="${x + hx},${y} ${x + w - hx},${y} ${x + w},${y + h / 2} ${x + w - hx},${y + h} ${x + hx},${y + h} ${x},${y + h / 2}"`;
+  } else if (face && !isDashed) {
+    const look = { r, ink: titleFill, stroke, rx: Math.min(rx, h / 2), isHero, isTight, tag };
+    if (isPill) trim = face.pill?.(opts, look) ?? "";
+    else ({ svg: trim, lift } = face.trim(opts, look));
+    if (!isPill && face.outline) outline = `<path d="${face.outline(opts)}"`;
   } else if (!isPill && !isDashed) {
     if (r.nodeStyle === "gallery") {
       if (isHero) {
@@ -176,10 +185,12 @@ export function renderDiamond(r, p, cx, cy, rxHalf, ryHalf, label, isHero, block
     ? solid || (r.nodeStyle === "wood-core" ? `url(#${p}-wood-grain)` : r.nodeHeroFill)
     : r.nodeSurface;
   const isPlaque = r.nodeStyle === "balcony" && isHero;
-  const stroke = isPlaque ? r.trimColor : isHero && !solid ? r.accentColor : r.inkColor;
+  const face = FACES[r.nodeStyle];
+  const stroke = isPlaque ? r.trimColor : face?.edge ? face.edge(r, isHero) : isHero && !solid ? r.accentColor : r.inkColor;
   const txtFill = solid ? onSolid(solid).title : r.inkColor;
   const sw = isPlaque ? PLAQUE_RIM : OUTLINE[r.nodeStyle] || (isHero ? Math.max(1.2, r.strokeWeight + 0.15) : Math.max(1, r.strokeWeight));
-  const inner = r.nodeStyle === "balcony" ? `<polygon points="${cx},${cy - ryHalf + 5} ${cx + rxHalf - 10},${cy} ${cx},${cy + ryHalf - 5} ${cx - rxHalf + 10},${cy}" fill="none" stroke="${isHero ? txtFill : stroke}" stroke-width="0.8"/>` : "";
+  const rim = face ? face.rim(r, { ink: txtFill, stroke, isHero }) : r.nodeStyle === "balcony" ? (isHero ? txtFill : stroke) : "";
+  const inner = rim ? `<polygon points="${cx},${cy - ryHalf + 5} ${cx + rxHalf - 10},${cy} ${cx},${cy + ryHalf - 5} ${cx - rxHalf + 10},${cy}" fill="none" stroke="${rim}" stroke-width="${face ? 1.1 : 0.8}"/>` : "";
   const bodyFont = r.titleFont === "mono" ? FONT_MONO : FONT_SANS;
 
   return `

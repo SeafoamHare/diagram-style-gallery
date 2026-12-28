@@ -1,4 +1,5 @@
 import { escapeHtml, textWidth, wrapText } from "../text.js";
+import { BOARDS, lanternString, sailShells, starBand, waveLine } from "./boards.js";
 import { blendHex, legible, onSolid } from "./colour.js";
 import { FONT_MONO, FONT_SANS, FONT_SERIF } from "./fonts.js";
 import { enamelRim, nameplateRim, stationBand } from "./signs.js";
@@ -7,7 +8,7 @@ export function renderHeader(r, W, title, x = { none: 36, bezel: 38, tactile: 36
   const kind = r.headerBar || "rule";
   const w = W - x * 2;
   const font = r.titleFont === "serif" ? FONT_SERIF : r.titleFont === "mono" ? FONT_MONO : FONT_SANS;
-  const bold = ["poster", "shapes", "primaries", "tags", "window", "nameplate", "platform", "enamel"].includes(kind);
+  const bold = ["poster", "shapes", "primaries", "tags", "window", "nameplate", "platform", "enamel", ...Object.keys(BOARDS)].includes(kind);
   const weight = r.titleFont === "serif" ? 400 : bold ? 700 : 500;
   const em = r.titleFont === "mono" ? 0.62 : bold ? 0.6 : 0.58;
   const rect = (rx, ry, rw, rh, fill, more = "") => `<rect x="${+rx.toFixed(1)}" y="${ry}" width="${+rw.toFixed(1)}" height="${rh}" fill="${fill}"${more}/>`;
@@ -72,6 +73,18 @@ export function renderHeader(r, W, title, x = { none: 36, bezel: 38, tactile: 36
     };
   }
 
+  if (BOARDS[kind]) {
+    const { room, draw, isEven } = BOARDS[kind];
+    const lines = isEven ? wrapEvenly(room) : wrap(room);
+    if (!lines.length) return { height: 0, svg: "" };
+    const size = sizeOf(lines, room);
+    return draw(r, { x, w }, {
+      rows: lines.length,
+      wide: Math.min(widest(lines), w - room),
+      at: (tx, first, fill, anchor = "middle") => write(lines, +tx.toFixed(1), first, fill, size).replaceAll("<text ", `<text text-anchor="${anchor}" `),
+    });
+  }
+
   const right = x + w;
   const mark = {
     seal: () => {
@@ -83,13 +96,14 @@ export function renderHeader(r, W, title, x = { none: 36, bezel: 38, tactile: 36
       + rect(right - 48, 34, 18, 18, r.linkColor, ` stroke="${r.inkColor}" stroke-width="1.5"`)
       + `<polygon points="${right - 11},33 ${right},53 ${right - 22},53" fill="${r.trimColor}"/>`],
     dots: () => [60, [r.accentColor, r.linkColor, r.inkColor].map((c, i) => `<circle cx="${right - 37 + i * 16}" cy="43" r="4.6" fill="${c}"/>`).join("")],
+    sails: () => [96, sailShells(r, right, 55)],
     tags: () => [92, [r.accentColor, r.trimColor, r.inkColor].map((c, i) => rect(right - 82 + i * 28, 37, 26, 12, c, ' rx="2"')).join("")],
   }[kind];
   if (mark) {
     const [room, svg] = mark();
     const lines = wrap(room);
     const bottom = 52 + Math.max(0, lines.length - 1) * 30 + 16;
-    const under = kind === "shapes" ? rect(x, bottom, w, 2, r.inkColor) : kind === "dots" ? rect(x, bottom, w, 1, r.inkColor, ' fill-opacity="0.2"') : "";
+    const under = kind === "sails" ? waveLine(r, x, bottom - 4, w) : kind === "shapes" ? rect(x, bottom, w, 2, r.inkColor) : kind === "dots" ? rect(x, bottom, w, 1, r.inkColor, ' fill-opacity="0.2"') : "";
     const over = kind === "tags" ? rect(x, 16, w, 5, r.inkColor) : "";
     return { height: bottom + (under ? 2 : 0), svg: over + svg + under + write(lines, x, 52, r.inkColor) };
   }
@@ -115,6 +129,8 @@ export function renderHeader(r, W, title, x = { none: 36, bezel: 38, tactile: 36
       for (let i = 0; i < w - 4; i += 11) slats.push(`M${+(x + i + 2.5).toFixed(1)} 24v8`);
       return rect(x, 24, w, 8, r.accentColor, ' fill-opacity="0.16"') + `<path d="${slats.join("")}" stroke="${r.accentColor}" stroke-width="5"/>` + rect(x, 32, w, 1.5, r.accentColor);
     }],
+    lanterns: [21, () => lanternString(r, x, 16, w)],
+    stars: [15, () => starBand(r, x, 24, w, 15)],
     clear: [6, () => rect(x, 24, w, 5, r.accentColor, ' fill-opacity="0.2"') + rect(x + w * 0.3, 24, w * 0.25, 5, "#ffffff", ' fill-opacity="0.75"') + rect(x, 29, w, 1.5, r.accentColor)],
   };
   const [thick, draw] = bars[kind] || bars.rule;

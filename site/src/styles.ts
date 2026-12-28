@@ -33,6 +33,7 @@ export interface Style extends StyleFile {
   specimens: Specimen[];
   diagrams: Diagram[];
   source?: Source;
+  hasStory: boolean;
 }
 export type DrawableStyle = Style & { recipe: Recipe };
 export interface SubmittedStyle { id: string; name: string; inspiration: string; author?: string; recipe: Recipe }
@@ -40,6 +41,7 @@ export interface SubmittedStyle { id: string; name: string; inspiration: string;
 const styleFiles = import.meta.glob<StyleFile>("../../content/styles/*/style.json", { eager: true, import: "default" });
 const submittedFiles = import.meta.glob<Omit<SubmittedStyle, "id">>(["../../content/community/*.json", "!**/_*"], { eager: true, import: "default" });
 const specimenPaths = Object.keys(import.meta.glob("../../content/styles/*/specimens/*.html"));
+const storyPaths = Object.keys(import.meta.glob("../../content/styles/*/story.json"));
 
 export const SPECIMENS: Specimen[] = ["architecture", "flowchart", "sequence"];
 export const DIAGRAMS: Diagram[] = ["everyday", ...SPECIMENS];
@@ -56,6 +58,7 @@ export const styles: Style[] = galleryFile.styles.map((id) => {
     ...file,
     id,
     specimens,
+    hasStory: storyPaths.includes(`../../content/styles/${id}/story.json`),
     colours: coloursOf(file),
     diagrams: [...(file.recipe ? ["everyday" as const] : []), ...specimens],
     ...(file.basedOn && { source: { name: file.basedOn, ...sources[file.basedOn] } }),
@@ -80,7 +83,7 @@ export const moodStyles: Record<string, string[]> = search.words;
 export const wordsToFind = (style: Style) => searchWords(style.id, style, search);
 export const adaptedFrom = Object.entries(sources).map(([name, source]) => ({ name, ...source, count: styles.filter((s) => s.basedOn === name).length }));
 
-const FAMILY_ORDER = ["color", "art", "city", "color", "concrete", "color", "industrial", "custom", "color", "presets", "interactive"];
+const FAMILY_ORDER = ["color", "art", "city", "color", "concrete", "city", "color", "industrial", "custom", "color", "presets", "interactive"];
 export function interleave<T extends { category: string }>(all: T[]) {
   const rest = Map.groupBy(all, (s) => s.category);
   const mixed: T[] = [];

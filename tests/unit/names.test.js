@@ -4,6 +4,7 @@ import { inkOf } from "../../core/draw/connector.js";
 import { renderUserDiagram } from "../../core/draw/diagram.js";
 import { namesOf } from "../../core/draw/names.js";
 import { planOf } from "../../core/plan.js";
+import { optionsOf } from "../../core/style/labels.js";
 import { recipeOf, templates } from "../content.js";
 
 const LONDON = recipeOf("london");
@@ -13,7 +14,7 @@ const partsOf = (text, recipe = LONDON) => namesOf(recipe, planned(text))[0].map
 const lettersOf = (text) => text.replaceAll(/\s/g, "");
 
 test("a group name with a heavy connector running through it is written on both sides of it", () => {
-  for (const lineStyle of ["metro", "rail", "iron"]) {
+  for (const lineStyle of optionsOf("lineStyle").filter((id) => id !== "none")) {
     const recipe = { ...LONDON, lineStyle };
     const plan = planned(into("倉庫管理與配送中心"));
     const [plates] = namesOf(recipe, plan);

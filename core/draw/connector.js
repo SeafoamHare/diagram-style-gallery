@@ -1,5 +1,6 @@
 import { adjustForContrast } from "./colour.js";
 import { bevelledPath, piecesOf, roundedPath } from "./line.js";
+import { STRANDS } from "./strands.js";
 
 const f = (n) => +n.toFixed(1);
 export const isFineLine = (r) => !r.lineStyle || r.lineStyle === "none";
@@ -7,10 +8,11 @@ export const isFineLine = (r) => !r.lineStyle || r.lineStyle === "none";
 const LINES = {
   metro: { weight: 2.5, path: (points) => bevelledPath(points, 10), dash: "7,5" },
   rail: { weight: 2.8, path: (points) => roundedPath(points, 10), dash: "6,5" },
-  iron: { weight: 1, path: (points) => roundedPath(points, 14), dash: "5,4" },
+  iron: { weight: 1, path: (points) => roundedPath(points, 14), dash: "5,4", head: 4.6, long: 2.9 },
+  ...STRANDS,
 };
 
-const headSize = (r, width) => (r.lineStyle === "iron" ? 4.6 : width);
+const headSize = (r, width) => LINES[r.lineStyle].head ?? width;
 export const lineWidth = (r) => r.strokeWeight * LINES[r.lineStyle].weight;
 
 /**
@@ -20,9 +22,9 @@ export const lineWidth = (r) => r.strokeWeight * LINES[r.lineStyle].weight;
  */
 export function inkOf(r, { points, head, tail }) {
   const isFine = isFineLine(r);
-  const half = isFine ? r.strokeWeight / 2 + 0.2 : lineWidth(r) * 0.7;
+  const half = isFine ? r.strokeWeight / 2 + 0.2 : lineWidth(r) * (LINES[r.lineStyle].reach ?? 0.7);
   const size = isFine ? r.strokeWeight + 0.3 : headSize(r, lineWidth(r));
-  const [long, side] = isFine ? [size * 7, size * 3] : [size * (r.lineStyle === "iron" ? 2.9 : 2.1), size * 1.25];
+  const [long, side] = isFine ? [size * 7, size * 3] : [size * (LINES[r.lineStyle].long ?? 2.1), size * 1.25];
   const tip = (before, end) => {
     const [[ax, ay], [x, y]] = [before, end];
     const [bx, by] = [x - Math.sign(x - ax) * long, y - Math.sign(y - ay) * long];
@@ -58,10 +60,16 @@ function spearHead(end, size, color) {
   return { cut: size * 1.6, svg: `<polygon points="${end.at(0)} ${end.at(size * 2.1, size * 0.95)} ${end.at(size * 1.6)} ${end.at(size * 2.1, -size * 0.95)}" fill="${color}"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(size * 0.42)}" fill="${color}"/>` };
 }
 
+function doubledHead(end, size, color) {
+  const plain = HEADS.arrow(end, size, color);
+  return { ...plain, svg: `${plain.svg}<polyline points="${end.at(size * 3.5, size * 1.05)} ${end.at(size * 2.4)} ${end.at(size * 3.5, -size * 1.05)}" fill="none" stroke="${color}" stroke-width="${f(size * 0.3)}"/>` };
+}
+const OWN_ARROWS = { iron: spearHead, inlay: doubledHead };
+
 function capEnd(points, kind, r, size, color) {
   if (!kind) return { points, svg: "" };
   const end = endOf(points);
-  const { cut, svg } = kind === "arrow" && r.lineStyle === "iron" ? spearHead(end, size, color) : HEADS[kind](end, size, color, r.wallColor);
+  const { cut, svg } = kind === "arrow" && OWN_ARROWS[r.lineStyle] ? OWN_ARROWS[r.lineStyle](end, size, color) : HEADS[kind](end, size, color, r.wallColor);
   return { points: [...points.slice(0, -1), end.point(Math.min(cut, end.length - 0.5))], svg };
 }
 
@@ -71,12 +79,14 @@ function capEnd(points, kind, r, size, color) {
  * @returns {string}
  */
 export function renderConnector(r, { points, color, kind = "solid", head = "", tail = "", scale = 1 }) {
-  const { path, dash } = LINES[r.lineStyle];
-  const full = lineWidth(r) * (r.lineStyle === "iron" ? 1 : scale);
+  const { path, dash, head: fixedHead, draw } = LINES[r.lineStyle];
+  const full = lineWidth(r) * (fixedHead ? 1 : scale);
   const size = headSize(r, full);
   const front = capEnd(points, head, r, size, color);
   const back = capEnd([...front.points].reverse(), tail, r, size, color);
-  const d = path([...back.points].reverse());
+  const middle = [...back.points].reverse();
+  const d = path(middle, scale);
+  if (draw) return draw({ d, points: middle, width: kind === "thick" ? full * 1.35 : full, color, kind, r, scale }) + front.svg + back.svg;
   const stroke = (width, ink, more = "") => `<path d="${d}" fill="none" stroke="${ink}" stroke-width="${f(width)}" stroke-linejoin="round"${more}/>`;
   const line = kind === "dashed" ? stroke(r.lineStyle === "iron" ? full : full * 0.5, color, ` stroke-dasharray="${dash}"`)
     : r.lineStyle === "rail" ? stroke(full, color) + stroke(full - 2.2, r.nodeSurface, ' stroke-dasharray="8,8" stroke-dashoffset="-3"')
