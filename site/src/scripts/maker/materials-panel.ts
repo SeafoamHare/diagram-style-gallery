@@ -48,7 +48,7 @@ const NODES: Choice[] = [
   ["flat", "極簡扁平框"], ["solid-hero", "實心焦點塊"], ["color-block", "角色色塊"], ["sketchy", "手繪白板框"],
   ["interchange", "轉乘站框"], ["station-sign", "站名牌"], ["balcony", "鐵欄杆陽台"],
   ["subway-sign", "地下鐵指示牌"], ["peranakan", "娘惹花磚"], ["stepped", "階梯切角框"], ["neon-sign", "霓虹招牌"],
-  ["palace-gate", "琉璃瓦屋簷"], ["lattice", "幾何窗花"], ["surf", "海浪"], ["tower-tier", "高樓斗形層"],
+  ["palace-gate", "琉璃瓦屋簷"], ["lattice", "幾何窗花"], ["surf", "海浪"], ["hall-roof", "藍瓦屋頂"],
 ];
 const CORNERS: Choice[] = [[0, "純直角 0px"], [2, "微倒角 2px"], [6, "柔圓角 6px"]];
 const STROKES: Choice[] = [[0.9, "極細 0.9"], [1.1, "標準 1.1"], [1.6, "粗線 1.6"], [2.1, "地鐵 2.1"]];

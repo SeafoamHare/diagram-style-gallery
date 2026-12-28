@@ -86,6 +86,6 @@ export function arcade(r, box, look) {
   const arches = bays.map(({ at, size }) => `M${f(x + 4 + at)} ${f(y + 1)}V${f(y - 1)}A${f((size - 4) / 2)} 6.2 0 0 1 ${f(x + at + size)} ${f(y - 1)}V${f(y + 1)}Z`).join("");
   const keys = bays.map(({ at, size }) => `M${f(x + 2 + at + size / 2 - 1.5)} ${f(y - 9)}h3l-0.7 3h-1.6z`).join("");
   const courses = [x - 2, x + w - 2].flatMap((left) => evenly(h, 5).slice(1).map(({ at }) => `M${f(left)} ${f(y + at)}h4`)).join("");
-  return plain(box, look, "") + rect(x - 2, y - 9, w + 4, 10, brick) + `<path d="${arches}" fill="${blendHex(r.wallColor, r.glassColor, r.glassOpacity)}"/><path d="${keys}" fill="${r.trimColor}"/>`
+  return plain(box, look, "") + rect(x - 2, y - 9, w + 4, 10, brick) + `<path d="${arches}" fill="${blendHex(r.wallColor, r.glassColor, r.glassOpacity)}"/><path d="${keys}" fill="${blendHex(r.glassBorderColor, "#ffffff", 0.7)}"/>`
     + rect(x - 2, y, 4, h, brick) + rect(x + w - 2, y, 4, h, brick) + lines(courses, joint, 0.8) + rect(x - 4, y + h - 1, w + 8, 2.4, brick);
 }

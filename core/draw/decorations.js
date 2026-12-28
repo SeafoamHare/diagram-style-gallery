@@ -2,6 +2,7 @@ import { CYL_RY, HEX_INSET } from "../layout/shape.js";
 import { LINE } from "../text.js";
 import { adjustForContrast, blendHex, isDarkHex } from "./colour.js";
 import { inkOf } from "./connector.js";
+import { FACES } from "./faces.js";
 import { namesOf } from "./names.js";
 import { BUS, FERRY, TAXI, TEA, TRAIN, TRAM, bowlerHat, bubbleTea, cherryStamp, doubleDeckTram, doubleDecker, ferry, flowerHat, punchedTicket, railCar, taxi } from "./signs.js";
 
@@ -114,6 +115,8 @@ function hungOn(r, node, kind, side) {
   const svg = isHome ? draw(r, hook) : `<g transform="matrix(-1 0 0 1 ${+(hook.x * 2).toFixed(1)} 0)">${draw(r, { ...hook, lean: -hook.lean })}</g>`;
   return { ...hook, side, box: at(hook, space), svg };
 }
+const seatOf = (r, { shape }) => (["box", "round"].includes(shape) && FACES[r.nodeStyle]?.seat) || 0;
+
 function parkedOn(r, node, kind, side) {
   const { w, h, draw } = PARKED[kind];
   if (node.shape === "diamond") {
@@ -122,7 +125,7 @@ function parkedOn(r, node, kind, side) {
     return { side, box: at({ x, y }, turned({ x: -w / 2, y: -h - 1.4, w, h }, lean)), svg: `<g transform="rotate(${+lean.toFixed(1)} ${+x.toFixed(1)} ${+y.toFixed(1)})">${draw(r, place)}</g>` };
   }
   const inset = node.shape === "pill" ? node.h / 2 - 6 : node.shape === "hex" ? HEX_INSET + 4 : 8;
-  const place = { x: side === "left" ? node.x + inset : node.x + node.w - inset - w, y: node.y - h - 1.4 + (node.shape === "store" ? 2 : 0) };
+  const place = { x: side === "left" ? node.x + inset : node.x + node.w - inset - w, y: node.y - h - 1.4 + (node.shape === "store" ? 2 : 0) + seatOf(r, node) };
   return { side, isBehind: true, isRoomy: place.x >= node.x && place.x + w <= node.x + node.w, box: { ...place, w, h }, svg: draw(r, place) };
 }
 function stuckBelow(r, node, kind, side) {

@@ -28,7 +28,7 @@
   "leads": "yf0A_WMoLV",
   "words": "xTlYCWhDFY"
  },
- "llms.txt": "s14VrN2jYs",
+ "llms.txt": "LY2RDfkmrP",
  "sitemap.xml": [
   "https://seafoamhare.github.io/diagram-style-gallery/",
   "https://seafoamhare.github.io/diagram-style-gallery/en/",
@@ -252,7 +252,7 @@
   "card": "0K-J_6O3_i",
   "anchors": "P4I5y0PRzD",
   "leads": "5eFTlQu-Zs",
-  "words": "Omn4K_3HOe"
+  "words": "HvK2mdWVFw"
  },
  "en/guides/mermaid-to-image.html": {
   "lang": "en",
@@ -1446,7 +1446,7 @@
   "card": "guVNKhwHkF",
   "anchors": "P4I5y0PRzD",
   "leads": "uM6W6OaC0p",
-  "words": "giexEHkyLl"
+  "words": "JhorvoV2gE"
  },
  "guides/mermaid-to-image.html": {
   "lang": "zh-Hant",
@@ -3356,7 +3356,7 @@
  "thumbs/ukiyoe-everyday.webp": "exists",
  "thumbs/ukiyoe-flowchart.webp": "exists",
  "thumbs/ukiyoe-sequence.webp": "exists",
- "skills/styled-diagrams/SKILL.md": "r25t9CPWPJ",
+ "skills/styled-diagrams/SKILL.md": "JzHiHfSI4A",
  "en/styles/london.html": {
   "lang": "en",
   "title": "London · Lines & Street Signs flowchart style for text or Mermaid",
@@ -3530,7 +3530,7 @@
  "en/styles/taipei.html": {
   "lang": "en",
   "title": "Taipei · Night Market & Tower flowchart style for text or Mermaid",
-  "description": "Draw flowcharts in the Taipei · Night Market & Tower style from plain text or Mermaid. Download as PNG or SVG. Boxes are single tiers of Taipei 101, wider at the top, with a flared glass ledge along the upper edge. The key box is lantern orange with a small cup of bubble tea on it. Lines are jointed bamboo, groups are red brick arcades, and a string of lanterns hangs above the title. A skyline from the North Gate to the Maokong Gondola runs along the bottom of the dark blue page.",
+  "description": "Draw flowcharts in the Taipei · Night Market & Tower style from plain text or Mermaid. Download as PNG or SVG. Boxes are white-lined halls under the roof of Chiang Kai-shek Memorial Hall: two layers of blue tiles, a white band between them and a small plaque in the middle. The key box is lantern orange, with a small cup of bubble tea on its eave. Lines are jointed bamboo, groups are red brick arcades, and a string of lanterns hangs above the title. A skyline from the North Gate to the Maokong Gondola runs along the bottom of the dark blue page.",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/styles/taipei.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/taipei.html",
@@ -3539,10 +3539,10 @@
   ],
   "spec": "/diagram-style-gallery/profiles/taipei.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/taipei-everyday.jpg 960x737",
-  "card": "dAhZc-V_ht",
+  "card": "cHnpwOXRch",
   "anchors": "xHg2Hmhpry",
-  "leads": "PAjt2bweGN",
-  "words": "1lZnlPdukY"
+  "leads": "gyFCtHhLkO",
+  "words": "K-_7594UbN"
  },
  "profiles/london.en.md": "M4xG3_Yi-f",
  "profiles/london.json": "exists",
@@ -3575,8 +3575,8 @@
  "profiles/singapore.md": "ulMab7WJs2",
  "profiles/sydney.en.md": "BD0bAn8KDH",
  "profiles/sydney.md": "wRJla2UxA9",
- "profiles/taipei.en.md": "Yhi-Dye2CB",
- "profiles/taipei.md": "2t31WcrGHN",
+ "profiles/taipei.en.md": "gwSaJ-_ZQb",
+ "profiles/taipei.md": "4rbQsKo4qg",
  "specimens/london/architecture.html": "8BLth-PihN",
  "specimens/london/flowchart.html": "W3qTo1sLF4",
  "specimens/london/sequence.html": "jcwTBfnO88",
@@ -3607,9 +3607,9 @@
  "specimens/sydney/architecture.html": "PR7IiFNToK",
  "specimens/sydney/flowchart.html": "uZL1tvnwf8",
  "specimens/sydney/sequence.html": "EKpMUCKzt4",
- "specimens/taipei/architecture.html": "KF6fnqNMbO",
- "specimens/taipei/flowchart.html": "Yu1lllCMnw",
- "specimens/taipei/sequence.html": "riGED3di9q",
+ "specimens/taipei/architecture.html": "0iBGNGciWo",
+ "specimens/taipei/flowchart.html": "83M6rfEeSh",
+ "specimens/taipei/sequence.html": "L7rTJdwjU6",
  "styles/london.html": {
   "lang": "zh-Hant",
   "title": "倫敦・路網與街牌流程圖風格｜貼上文字就能套用",
@@ -3783,7 +3783,7 @@
  "styles/taipei.html": {
   "lang": "zh-Hant",
   "title": "台北・夜市與高樓流程圖風格｜貼上文字就能套用",
-  "description": "用「台北・夜市與高樓」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。方塊是台北 101 的一節樓層，上寬下窄，上緣一道向外張開的玻璃簷；重點方塊是燈籠橘，上緣放一杯小珍珠奶茶。連線是一節一節的竹子，分組是紅磚騎樓，標題上方掛著一串燈籠。深藍夜色，底部是北門到貓空纜車的天際線。",
+  "description": "用「台北・夜市與高樓」風格畫流程圖：貼上文字或 Mermaid 就能套用，下載 PNG 或 SVG。方塊是白框的廳堂，上面蓋著中正紀念堂的藍白雙層屋頂，正中掛一塊小牌匾；重點方塊是燈籠橘，屋簷上放一杯小珍珠奶茶。連線是一節一節的竹子，分組是紅磚騎樓，標題上方掛著一串燈籠。深藍夜色，底部是北門到貓空纜車的天際線。",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/styles/taipei.html",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/styles/taipei.html",
@@ -3792,10 +3792,10 @@
   ],
   "spec": "/diagram-style-gallery/profiles/taipei.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/taipei-everyday.jpg 960x737",
-  "card": "7VsrIf7nuU",
+  "card": "W1A9FkDTLH",
   "anchors": "xHg2Hmhpry",
-  "leads": "rLDse8cRVk",
-  "words": "FkFCjG_RpH"
+  "leads": "o2Ih5mRD1G",
+  "words": "VALCvxV448"
  },
  "thumbs/en/london-architecture.webp": "exists",
  "thumbs/en/london-everyday.jpg": "exists",

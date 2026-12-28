@@ -1,4 +1,4 @@
-import { blendHex, onSolid } from "./colour.js";
+import { blendHex, lampOf, onSolid } from "./colour.js";
 import { steppedPath, tileStrip, waves } from "./faces.js";
 import { f, rect } from "./signs.js";
 
@@ -96,7 +96,7 @@ export function lanternString(r, x, y, w) {
   const cord = `M${f(x)} ${y}${`q${f(wide / 2)} 11 ${f(wide)} 0`.repeat(swags)}`;
   const lamps = Array.from({ length: swags * each }, (_, i) => {
     const share = ((i % each) + 0.5) / each;
-    return { cx: x + wide * (Math.floor(i / each) + share), top: y + 22 * share * (1 - share), color: i % 2 ? r.trimColor : r.accentColor };
+    return { cx: x + wide * (Math.floor(i / each) + share), top: y + 22 * share * (1 - share), color: i % 2 ? lampOf(r) : r.accentColor };
   });
   const lamp = ({ cx, top, color }) => {
     const line = blendHex(color, "#000000", 0.32);

@@ -1,4 +1,4 @@
-import { blendHex, isDarkHex } from "./colour.js";
+import { blendHex, isDarkHex, lampOf } from "./colour.js";
 import { f, rect } from "./signs.js";
 
 const inside = ({ x, y, w, h }, by) => ({ x: x + by, y: y + by, w: w - by * 2, h: h - by * 2 });
@@ -74,13 +74,38 @@ function surfBand(box, thick, rx, fill) {
   return `<path d="${from}${crest}${thick < round ? "" : `V${f(y + h - round)}`}A${f(round)} ${f(round)} 0 0 1 ${f(x + w - round)} ${f(y + h)}H${f(x + round)}A${f(round)} ${f(round)} 0 0 1 ${f(x + bite)} ${f(thick < round ? top : y + h - corner)}Z" fill="${fill}"/>`;
 }
 
-const tierPath = ({ x, y, w, h }, lean = 2.5) => `M${f(x - lean)} ${f(y)}H${f(x + w + lean)}L${f(x + w - lean)} ${f(y + h)}H${f(x + lean)}Z`;
+const roofOver = ({ tag, h }) => (tag && h <= 56 ? 4.8 : tag ? 7.4 : 22);
 
-function glassLedge({ x, y, w }, thick, { glass, line, light }) {
-  const from = x - 5;
-  const panes = cells(w + 10, 9).slice(1).map(({ at }) => `M${f(from + at)} ${f(y + 0.8)}v${f(thick - 0.8)}`).join("");
-  return `<path d="M${f(from)} ${f(y)}H${f(x + w + 5)}L${f(x + w + 1.6)} ${f(y + thick)}H${f(x - 1.6)}Z" fill="${glass}" stroke="${line}" stroke-width="0.8" stroke-linejoin="round"/>`
-    + `<path d="${panes}" stroke="${line}" stroke-opacity="0.45" stroke-width="0.8"/>${rect(from - 1, y - 0.7, w + 12, 1.6, light)}`;
+function hallPath(box) {
+  const { x, y, w, h } = box;
+  const eave = y + roofOver(box) * 0.9;
+  return `M${f(x)} ${f(eave)}H${f(x + w * 0.27)}V${f(y + 0.7)}H${f(x + w * 0.73)}V${f(eave)}H${f(x + w)}V${f(y + h)}H${f(x)}Z`;
+}
+
+function hallRoof(box, { tile, line, wall, gold }) {
+  const { x, y, w } = box;
+  const thick = roofOver(box);
+  const isSmall = thick < 10;
+  const middle = x + w / 2;
+  const lip = isSmall ? 0.7 : 1.6;
+  const slope = ({ top, low, crown, eave }) => {
+    const bend = eave - (eave - crown) * 0.55;
+    const dip = top + (low - top) * 0.8;
+    return `M${f(middle - crown)} ${f(top)}H${f(middle + crown)}Q${f(middle + bend)} ${f(dip)} ${f(middle + eave)} ${f(low - lip)}L${f(middle + eave - 2.4)} ${f(low)}H${f(middle - eave + 2.4)}L${f(middle - eave)} ${f(low - lip)}Q${f(middle - bend)} ${f(dip)} ${f(middle - crown)} ${f(top)}Z`;
+  };
+  const down = ({ top, low, crown, eave }, share) => `M${f(middle + crown * share)} ${f(top + 0.8)}L${f(middle + (eave - 3) * share)} ${f(low - 0.6)}`;
+  const [under, over] = [y + thick * 0.37, y + thick * 0.68];
+  const layers = [{ top: y, low: under, crown: w * 0.25, eave: w / 2 + 1 }, { top: over, low: y + thick, crown: w / 2 - 5, eave: w / 2 + 6 }];
+  const ribs = cells(w, 9).slice(1).map(({ at }) => (at / w) * 2 - 1);
+  const lines = (shares) => layers.map((layer) => shares.map((share) => down(layer, share)).join("")).join("");
+  const board = blendHex(tile, "#0b1030", 0.6);
+  return rect(x + 5, under - 0.4, w - 10, over - under + 0.8, wall)
+    + `<path d="${layers.map(slope).join("")}" fill="${tile}" stroke="${line}" stroke-width="${isSmall ? 0.4 : 0.7}" stroke-linejoin="round"/>`
+    + (isSmall ? "" : `<path d="${lines(ribs)}" stroke="${line}" stroke-opacity="0.35" stroke-width="0.7"/><path d="${lines([-0.42, 0.42])}" stroke="${line}" stroke-width="1.5"/>`)
+    + (isSmall
+      ? rect(middle - 6, under - 0.4, 12, over - under + 0.8, board)
+      : rect(middle - 11, under - 1.2, 22, over - under + 2.4, board, ` rx="1" stroke="${gold}" stroke-width="1.2"`))
+    + rect(middle - w * 0.25 - 1, y - 0.7, w * 0.5 + 2, isSmall ? 1.1 : 1.5, gold);
 }
 
 const liftOver = ({ h }, isTight, tag) => (isTight ? 3 : tag && h < 90 ? 8 : 5);
@@ -156,15 +181,15 @@ export const FACES = {
     },
     rim: (r, { ink, isHero }) => (isHero ? ink : blendHex(r.nodeSurface, r.linkColor, isDarkHex(r.nodeSurface) ? 0.7 : 0.6)),
   },
-  "tower-tier": {
+  "hall-roof": {
     corner: 0,
-    edge: (r, isHero) => (isHero ? r.trimColor : r.linkColor),
-    outline: (box) => tierPath(box),
+    outline: hallPath,
+    seat: 5.6,
     trim: (box, { r, isTight, tag }) => ({
-      svg: glassLedge(box, isTight ? 3.6 : 6.4, { glass: r.linkColor, line: isDarkHex(r.inkColor) ? r.inkColor : r.wallColor, light: r.trimColor }),
-      lift: tag ? 0 : -2.5,
+      svg: hallRoof(box, { tile: r.trimColor, line: isDarkHex(r.inkColor) ? r.inkColor : r.wallColor, wall: isDarkHex(r.inkColor) ? r.nodeSurface : r.inkColor, gold: lampOf(r) }),
+      lift: isTight ? -1 : tag ? -2 : -10,
     }),
-    rim: (r, { ink, isHero }) => (isHero ? ink : r.linkColor),
-    pill: (box, { r, ink, rx, isHero }) => rounded(box, 3.4, rx, `stroke="${isHero ? ink : r.linkColor}" stroke-width="1"`),
+    rim: (r) => r.trimColor,
+    pill: (box, { r, rx }) => rounded(box, 3.4, rx, `stroke="${r.trimColor}" stroke-width="1.3"`),
   },
 };

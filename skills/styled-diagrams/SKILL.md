@@ -82,7 +82,7 @@ Only when the diagram needs a layout of its own, read the style's spec at https:
 - 北京 故宮 宮廷 beijing peking palace forbidden city: `beijing`
 - 杜拜 迪拜 中東 沙漠 阿拉伯 dubai emirates middle east desert arabian: `dubai`
 - 雪梨 悉尼 澳洲 海邊 夏天 sydney australia beach summer sea: `sydney`
-- 台北 臺北 夜市 珍珠奶茶 燈籠 taipei night market bubble tea lantern: `taipei`
+- 台北 臺北 夜市 中正紀念堂 珍珠奶茶 燈籠 taipei memorial hall night market bubble tea lantern: `taipei`
 - 地鐵 捷運 車站 鐵路 火車 metro subway underground tube railway train station: `london`, `tokyo`, `swiss`, `new-york`, `hong-kong`
 - 台灣 台式 小學 taiwan taiwanese: `homework-grid`, `concrete-fluted`, `taipei`
 - 七〇年代 70年代 70s 1970s seventies: `seventies`
