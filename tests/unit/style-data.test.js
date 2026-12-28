@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import { TARGET, decorations, styleData, styleSchema } from "../../scripts/style-data.js";
-import { CONTENT, json, recipeOf } from "../content.js";
+import { CONTENT, json, read, recipeOf } from "../content.js";
 import { mistakesAgainst } from "../schema.js";
 
 const schema = styleSchema();
@@ -22,6 +22,22 @@ test("recipe/schema.json lists every folder, and a folder holds its fields and n
   for (const [folder, { properties }] of elements) {
     const chosen = Object.keys(properties).filter((field) => properties[field].$ref === `${field}.json`);
     assert.deepEqual(sorted(readdirSync(new URL(`recipe/${folder}/`, CONTENT)).filter((name) => name.endsWith(".json"))), sorted(["schema.json", ...chosen.map((field) => `${field}.json`)]), folder);
+  }
+});
+
+test("a schema refers only to what is below it, so that parts do not depend on each other", () => {
+  const colour = "colour.schema.json";
+  const mayUse = {
+    "style.schema.json": ["recipe/schema.json", colour],
+    "recipe/schema.json": folders.map((folder) => `recipe/${folder}/schema.json`),
+    ...Object.fromEntries(elements.map(([folder, { properties }]) => [`recipe/${folder}/schema.json`, [colour, ...Object.keys(properties).map((field) => `recipe/${folder}/${field}.json`)]])),
+  };
+  const files = readdirSync(CONTENT, { recursive: true }).map((path) => path.replaceAll("\\", "/")).filter((path) => /^recipe\/.*\.json$|schema\.json$|^decorations\.json$/.test(path));
+  assert.ok(Object.keys(mayUse).every((file) => files.includes(file)));
+  for (const file of files) {
+    const used = [...read(file).matchAll(/"\$ref": *"([^"#]+)/g)].map(([, ref]) => new URL(ref, new URL(file, CONTENT)).href.replace(CONTENT.href, ""));
+    const wrong = used.filter((other) => !mayUse[file]?.includes(other));
+    assert.deepEqual(wrong, [], `${file} may not refer to ${wrong.join(", ")}`);
   }
 });
 
@@ -70,7 +86,7 @@ test("a style with a mistake is refused with a reason", () => {
     [{ ...good, spec: { zh: "抹茶", en: " " } }, /^spec › en is " ", which does not match/],
     [{ ...good, swatches: [good.swatches[0], { ...good.swatches[1], hex: "white" }] }, /^swatches › 2 › hex is "white"/],
     [{ ...good, recipe: unframed }, /^recipe has no "frame"$/],
-    [withRecipe({ nodeStyle: "wood" }), /^recipe › nodeStyle is "wood", not one of flat, /],
+    [withRecipe({ nodeStyle: "wood" }), /^recipe › nodeStyle is "wood", not one of .*\bshelf\b/],
     [withRecipe({ nodeRadius: 99 }), /^recipe › nodeRadius is 99, above 24$/],
     [withRecipe({ wallIntensity: 0 }), /^recipe › wallIntensity is 0, below 0.02$/],
     [withRecipe({ accentColor: "#263" }), /^recipe › accentColor is "#263"/],
