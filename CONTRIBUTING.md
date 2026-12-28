@@ -83,7 +83,7 @@ To release:
 
 1. Change both version numbers in one commit, `chore: release v1.1.0`, and merge it into `main`.
 2. When the checks on `main` pass, tag that commit `v1.1.0`. Never move this tag.
-3. Write a GitHub Release for the tag. Put breaking changes and changed pictures first. There is no `CHANGELOG.md`.
+3. Write a GitHub Release for the tag. Put breaking changes and changed pictures first. There is no `CHANGELOG.md`. Publishing the Release puts the version on npm (`.github/workflows/publish.yml`).
 4. Move the tag `v1` to the new version, so that people who use `@v1` get it. After a breaking change, make a new tag, `v2`, and leave `v1` where it is.
 
 ## 參與開發
@@ -169,5 +169,5 @@ feat(cli)!: rename --out to --output
 
 1. 用一個 commit `chore: release v1.1.0` 同時更新兩處版本號，合併到 `main`。
 2. `main` 的檢查全過後，在該 commit 打上 tag `v1.1.0`。這個 tag 之後不再移動。
-3. 為 tag 寫一份 GitHub Release，先列不相容的改動和圖的變化。不另外維護 `CHANGELOG.md`。
+3. 為 tag 寫一份 GitHub Release，先列不相容的改動和圖的變化。不另外維護 `CHANGELOG.md`。Release 發布後會自動上傳到 npm（`.github/workflows/publish.yml`）。
 4. 把 tag `v1` 移到新版本，讓使用 `@v1` 的人自動更新。有不相容的改動時改開新的 `v2`，`v1` 留在原地。
