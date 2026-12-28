@@ -1,5 +1,5 @@
 import { escapeHtml, textWidth, wrapText } from "../text.js";
-import { BOARDS, sailShells, starBand, waveLine } from "./boards.js";
+import { BOARDS, lanternString, sailShells, starBand, waveLine } from "./boards.js";
 import { blendHex, legible, onSolid } from "./colour.js";
 import { FONT_MONO, FONT_SANS, FONT_SERIF } from "./fonts.js";
 import { enamelRim, nameplateRim, stationBand } from "./signs.js";
@@ -129,6 +129,7 @@ export function renderHeader(r, W, title, x = { none: 36, bezel: 38, tactile: 36
       for (let i = 0; i < w - 4; i += 11) slats.push(`M${+(x + i + 2.5).toFixed(1)} 24v8`);
       return rect(x, 24, w, 8, r.accentColor, ' fill-opacity="0.16"') + `<path d="${slats.join("")}" stroke="${r.accentColor}" stroke-width="5"/>` + rect(x, 32, w, 1.5, r.accentColor);
     }],
+    lanterns: [21, () => lanternString(r, x, 16, w)],
     stars: [15, () => starBand(r, x, 24, w, 15)],
     clear: [6, () => rect(x, 24, w, 5, r.accentColor, ' fill-opacity="0.2"') + rect(x + w * 0.3, 24, w * 0.25, 5, "#ffffff", ' fill-opacity="0.75"') + rect(x, 29, w, 1.5, r.accentColor)],
   };

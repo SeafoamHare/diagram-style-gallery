@@ -30,7 +30,7 @@ test("search, filters and the sample diagram", async ({ page }) => {
   await page.fill("#searchInput", "no such style");
   await expect(page.locator(".empty-state")).toBeVisible();
   await page.click("#btnResetFilters");
-  await expect(cards(page)).toHaveCount(55);
+  await expect(cards(page)).toHaveCount(56);
   await page.fill("#searchInput", "oscilloscope");
   await expect(cards(page)).toHaveCount(1);
   await page.fill("#searchInput", "");
@@ -46,7 +46,7 @@ test("search, filters and the sample diagram", async ({ page }) => {
   await page.selectOption("#useSelect", "all");
 
   await page.selectOption("#modeSelect", "dark");
-  await expect(cards(page)).not.toHaveCount(55);
+  await expect(cards(page)).not.toHaveCount(56);
   expect(await cards(page).count()).toBeGreaterThan(3);
   await page.selectOption("#modeSelect", "all");
   await page.selectOption("#diagramSelect", "sequence");
@@ -55,7 +55,7 @@ test("search, filters and the sample diagram", async ({ page }) => {
 
 test("the favourites button appears with the first favourite", async ({ page }) => {
   await page.goto("./");
-  await expect(cards(page)).toHaveCount(55);
+  await expect(cards(page)).toHaveCount(56);
   await expect(page.locator("#btnFavOnly")).toBeHidden();
   await page.hover(".card");
   await page.click(".card [data-fav]");
@@ -66,7 +66,7 @@ for (const value of ["5", "{}", "null", "not json"]) {
   test(`damaged stored favourites do no harm: ${value}`, async ({ page }) => {
     await page.addInitScript((v) => localStorage.setItem("dsg_favorites_v1", v), value);
     await page.goto("./");
-    await expect(cards(page)).toHaveCount(55);
+    await expect(cards(page)).toHaveCount(56);
   });
 }
 
@@ -118,7 +118,7 @@ test("the two halves of the site lead back to each other", async ({ page }) => {
   await page.goto("./#composer");
   await page.click("#btnModeGallery");
   await expect(page.locator("#btnModeComposer")).toBeFocused();
-  await expect(cards(page)).toHaveCount(55);
+  await expect(cards(page)).toHaveCount(56);
   await page.goBack();
   await expect(page.locator("#composerView")).toHaveClass(/active/);
 });
@@ -144,7 +144,7 @@ test("two tabs keep each other's favourites", async ({ page, context }) => {
     await tab.click(`[data-fav="${id}"]`);
   };
   await page.goto("./");
-  await expect(cards(page)).toHaveCount(55);
+  await expect(cards(page)).toHaveCount(56);
   const other = await context.newPage();
   await other.goto("./#style/mondrian");
   await expect(other.locator("#btnSideFav")).toHaveText("☆ 收藏");

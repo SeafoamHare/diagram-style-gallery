@@ -444,6 +444,74 @@ const sydney = {
   ],
 };
 
+const towerTiers = times(8, (i) => `M14.5 ${-26 - i * 8}L12 ${-34 - i * 8}H32L29.5 ${-26 - i * 8}z`);
+const taipei = {
+  distance: {
+    width: 640,
+    path: "M0 0C40 -14 70 -46 118 -50C150 -52 168 -30 200 -34C236 -40 262 -78 318 -80C372 -82 392 -46 430 -42C470 -38 498 -62 540 -58C584 -54 612 -16 640 0z",
+  },
+  row: { width: 206, height: 20, path: "h12v-8h4v-4h7v4h9v14h14v-12h16v-6h5v6h13v10h10v-16h18v5h12v13h14v-9h5v-5h8v5h11v7h12v-13h18v11h12v-2h6z" },
+  landmarks: [
+    {
+      width: 58,
+      main: "M7 0v-25h44v25zM5 -25h48v-3H5zM1 -45Q9 -43 14 -53H44Q49 -43 57 -45L51 -39H7zM13 -53Q16 -56 14 -58Q29 -52 44 -58Q42 -56 45 -53z",
+      accent: "M11 -39v11h36v-11z",
+      gap: `M23.5 0v-10a5.5 5.5 0 0 1 11 0v10z${disc(20, -33.5, 2)}${disc(38, -33.5, 2)}M26.4 -36h5.2v5h-5.2z`,
+      seam: "M8 -8h14M36 -8h14M8 -16h14M36 -16h14M14 -47h30",
+    },
+    {
+      width: 56,
+      accent: "M5 0v-26h46v26z",
+      main: "M1 -26L15 -41H41L55 -26zM20 -41v-7h16v7zM17 -48L28 -58L39 -48zM27.4 -64h1.2v7h-1.2z",
+      light: "M5 -14h46v2H5zM5 -24h46v2H5z",
+      gap: [9, 17, 33, 41].map((x) => `M${x} -3v-5a3 3 0 0 1 6 0v5zM${x + 1} -16v-4h4v4z`).join("") + "M24.5 0v-7a3.5 3.5 0 0 1 7 0v7z",
+      seam: "M15 -41L12 -26M23 -41L22 -26M33 -41L34 -26M41 -41L44 -26",
+    },
+    {
+      width: 84,
+      line: wheel(42, -60, 33, 12).line,
+      accent: aroundWheel(42, -60, 33.6, 12, (x, y) => disc(x, y, 2.3)),
+      main: `${disc(42, -60, 3.4)}M2 0v-20h80v20zM10 -20v-5h22v5z`,
+      gap: grid(7, -15, 10, 2, [4.4, 3.6], [7.3, 6.4]),
+    },
+    {
+      width: 44,
+      link: `M6 0L13.5 -26H30.5L38 0z${towerTiers}M15 -90h14v-6H15zM17.5 -96h9v-6h-9z`,
+      main: "M20 -102h4v-5h-4zM21.3 -107h1.4v-13h-1.4z",
+      seam: `${times(9, (i) => `M12 ${-26 - i * 8}h20`)}M18.5 -4L19.5 -24M25.5 -4L24.5 -24`,
+      light: `${disc(22, -28.5, 2.4)}M12 -34h20v-1H12zM12 -58h20v-1H12zM12 -90h20v-1H12z`,
+    },
+    {
+      width: 28,
+      main: "M3 0v-66h22v66zM5 -66v-6h18v6zM5 -72L14 -88L23 -72zM13.4 -96h1.2v9h-1.2z",
+      gap: grid(6, -60, 4, 8, [2.6, 3.6], [4.5, 7]),
+    },
+    {
+      width: 118,
+      light: "M14 -5v-38h90v38z",
+      main: "M4 0v-6h110V0zM22 -57v-6h74v6z",
+      accentLine: times(11, (i) => `M${18 + i * 8.2} -6v-36`),
+      line: "M14 -14h90M14 -23h90M14 -32h90",
+      accent: "M4 -46Q12 -45 17 -57H101Q106 -45 114 -46L109 -41H9zM12 -65Q21 -64 27 -80H91Q97 -64 106 -65L101 -60H17z",
+      seam: "M20 -50h78M29 -73h60",
+    },
+    {
+      width: 104,
+      main: "M0 0Q14 -13 30 -9Q48 -22 70 -12Q88 -15 104 0zM18 -8h3.4v-52H18zM80 -10h3.4v-64H80zM12 -61h15.4v2.6H12zM74 -75h15.4v2.6H74z",
+      line: "M0 -52L14 -60Q48 -52 76 -74L104 -82M14 -60h12M76 -74h12M36 -61v6M58 -66v6",
+      accent: "M30.5 -55h11v7.4a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2zM52.5 -60h11v7.4a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2z",
+      gap: "M32.5 -53h7v3.6h-7zM54.5 -58h7v3.6h-7z",
+    },
+    {
+      width: 40,
+      main: `${disc(8, -5, 5)}${disc(32, -5, 5)}M29.6 -5L25 -25h-4v-2h5.6L31.8 -5zM6 -18h14v-3.4H6z`,
+      accent: "M3 -9Q4 -17 10 -17.6H20Q21 -10 25 -9.6L23.6 -22Q28 -20 29.6 -9L27 -5H14Q12 -11 3 -9z",
+      gap: disc(8, -5, 2) + disc(32, -5, 2),
+      light: disc(26.6, -20.6, 1.8),
+    },
+  ],
+};
+
 export const CITIES = {
   "skyline-london": london,
   "skyline-new-york": newYork,
@@ -455,4 +523,5 @@ export const CITIES = {
   "skyline-beijing": beijing,
   "skyline-dubai": dubai,
   "skyline-sydney": sydney,
+  "skyline-taipei": taipei,
 };

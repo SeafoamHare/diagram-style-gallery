@@ -16,7 +16,7 @@ const FLAWED = /NaN|undefined|Infinity/;
 const SHAPES = "flowchart TD\n subgraph shop\n p([pill]) --> b[box<br/>more]:::core\n b --> d{ok?}\n end\n d -->|yes| s[(store)]\n d -.-> h{{hex}}\n h ==> r(round):::sandbox\n s --> p";
 
 test("no two cities share a box, a line, a group or a title", () => {
-  assert.equal(CITIES.length, 10);
+  assert.equal(CITIES.length, 11);
   for (const field of ["nodeStyle", "lineStyle", "glassType", "headerBar", "wallTexture"]) {
     assert.equal(new Set(CITIES.map((id) => recipeOf(id)[field])).size, CITIES.length, field);
   }

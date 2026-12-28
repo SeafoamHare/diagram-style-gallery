@@ -1,0 +1,58 @@
+{
+  "name": { "zh": "台北・夜市與高樓", "en": "Taipei · Night Market & Tower" },
+  "category": "city",
+  "mode": "dark",
+  "featured": false,
+  "added": "2026-12-28",
+  "tags": ["城市", "深色", "溫暖"],
+  "inspiration": { "zh": "台北 101 一節一節往外張開的樓層、迪化街的騎樓、元宵的燈籠與夜市的珍珠奶茶", "en": "The flared tiers of Taipei 101, the covered arcades of Dihua Street, the lanterns of the Lantern Festival and bubble tea from the night market" },
+  "summary": {
+    "zh": "方塊是台北 101 的一節樓層，上寬下窄，上緣一道向外張開的玻璃簷；重點方塊是燈籠橘，上緣放一杯小珍珠奶茶。連線是一節一節的竹子，分組是紅磚騎樓，標題上方掛著一串燈籠。深藍夜色，底部是北門到貓空纜車的天際線。",
+    "en": "Boxes are single tiers of Taipei 101, wider at the top, with a flared glass ledge along the upper edge. The key box is lantern orange with a small cup of bubble tea on it. Lines are jointed bamboo, groups are red brick arcades, and a string of lanterns hangs above the title. A skyline from the North Gate to the Maokong Gondola runs along the bottom of the dark blue page."
+  },
+  "bestFor": { "zh": "餐飲與活動企劃、社群貼文、深色簡報", "en": "Food and event planning, social posts, dark slides" },
+  "spec": {
+    "zh": "夜色深藍 #20233f，方塊底色 #30345c，外框是 1.4px 玻璃綠 #6fd0a8，上邊比下邊寬 10px；上緣一道 6px 高的玻璃簷，兩端各伸出 5px、有直向窗格，頂上壓一條燈光黃 #ffd27a。主角方塊實心燈籠橘 #ff8f5a，外框改燈光黃。連線寬 3.8px、圓角轉彎，每隔約 15px 一道竹節，中間一道較深的細線；選用連線改成一段一段、沒有竹節。分組上緣是一排 9px 高的紅磚小拱 #b65c40，左右各一道 4px 磚柱。標題上方一條垂繩，橘、黃兩色圓燈籠交錯，光暈是半透明的圓，不用模糊濾鏡。整張圖只有一杯 19px 寬的珍珠奶茶，放在第一個重點方塊上緣，不含標誌或文字；旁邊有連線擋住就不畫。底邊一排 120px 高的灰紫天際線，後面是一道山稜，台北 101 是綠色，紅樓、圓山大飯店和機車帶橘色；不要的話把底牆材質換成素面紙。",
+    "en": "Night blue #20233f; boxes #30345c with a 1.4px glass green outline #6fd0a8, 10px wider at the top than at the bottom. A 6px glass ledge with upright panes runs along the upper edge, reaches 5px out at each end and is topped by a line of lamp yellow #ffd27a. The key box is solid lantern orange #ff8f5a with a lamp yellow outline. Lines are 3.8px with rounded corners, a bamboo joint about every 15px and a finer, darker streak in the middle; optional links are broken into lengths without joints. Groups carry a 9px row of small red brick arches #b65c40 along the top and a 4px brick pier on each side. Round lanterns in orange and yellow take turns on a slack cord above the title; their glow is a translucent circle, not a blur filter. There is one 19px cup of bubble tea on the top edge of the first key box, with no logo or lettering; it is left out where a connector is in the way. A 120px grey-violet skyline runs along the bottom edge with a mountain ridge behind it. Taipei 101 is green, and the Red House, the Grand Hotel and the scooter have touches of orange. Choose plain paper as the wall to leave it out."
+  },
+  "swatches": [
+    { "hex": "#20233f", "zh": "夜色藍", "en": "Night blue" },
+    { "hex": "#30345c", "zh": "樓面藍", "en": "Tower blue" },
+    { "hex": "#ff8f5a", "zh": "燈籠橘", "en": "Lantern orange" },
+    { "hex": "#6fd0a8", "zh": "玻璃綠", "en": "Glass green" },
+    { "hex": "#ffd27a", "zh": "燈光黃", "en": "Lamp yellow" },
+    { "hex": "#b65c40", "zh": "磚紅", "en": "Brick red" }
+  ],
+  "recipe": {
+    "wallTexture": "skyline-taipei",
+    "wallColor": "#20233f",
+    "wallIntensity": 0.14,
+    "lightMode": "none",
+    "lightColor": "#ffe2b0",
+    "lightOpacity": 0.15,
+    "shadowMode": "none",
+    "shadowStrength": 0.12,
+    "glassType": "arcade",
+    "glassColor": "#8d86c4",
+    "glassOpacity": 0.14,
+    "glassBorderColor": "#b65c40",
+    "glassHardware": "none",
+    "nodeStyle": "tower-tier",
+    "nodeSurface": "#30345c",
+    "nodeSecondary": "#292d50",
+    "nodeHeroFill": "#5a3a3c",
+    "nodeRadius": 0,
+    "trimColor": "#ffd27a",
+    "inkColor": "#f8f1e4",
+    "mutedColor": "#bdbcd8",
+    "accentColor": "#ff8f5a",
+    "linkColor": "#6fd0a8",
+    "strokeWeight": 2,
+    "titleFont": "sans",
+    "eyebrowTag": "TAIPEI · NIGHT",
+    "headerBar": "lanterns",
+    "frame": "none",
+    "lineStyle": "bamboo",
+    "focusMark": "bubble-tea"
+  }
+}

@@ -3,7 +3,7 @@ import { LINE } from "../text.js";
 import { adjustForContrast, blendHex, isDarkHex } from "./colour.js";
 import { inkOf } from "./connector.js";
 import { namesOf } from "./names.js";
-import { BUS, FERRY, TAXI, TRAIN, TRAM, bowlerHat, cherryStamp, doubleDeckTram, doubleDecker, ferry, flowerHat, punchedTicket, railCar, taxi } from "./signs.js";
+import { BUS, FERRY, TAXI, TEA, TRAIN, TRAM, bowlerHat, bubbleTea, cherryStamp, doubleDeckTram, doubleDecker, ferry, flowerHat, punchedTicket, railCar, taxi } from "./signs.js";
 
 const LEAN = 36;
 const HALF_BRIM = 18;
@@ -24,6 +24,7 @@ const PARKED = {
   taxi: { ...TAXI, draw: (r, at) => taxi(at, { body: "#f7c32e", ink: isDarkHex(r.inkColor) ? r.inkColor : "#17191c", glass: "#dbe8ee", hub: "#f4f3ef" }) },
   tram: { ...TRAM, draw: (r, at) => doubleDeckTram(at, { body: "#1f7a55", ink: isDarkHex(r.inkColor) ? r.inkColor : "#0b1114", glass: "#fdf0c4", band: "#f4f3ef" }) },
   ferry: { ...FERRY, draw: (r, at) => ferry(at, { hull: "#1f6b4a", cabin: "#fbf3dc", ink: isDarkHex(r.inkColor) ? r.inkColor : "#17191c", glass: "#3d6f8c", sea: r.linkColor }) },
+  "bubble-tea": { ...TEA, draw: (r, at) => bubbleTea(at, { tea: "#c98f5e", milk: "#f3dfc3", pearl: "#2b1a14", ink: isDarkHex(r.inkColor) ? r.inkColor : "#17191c", straw: r.accentColor, glass: "#f4f3ef" }) },
 };
 export const DECORATIONS = [...Object.keys(HANGING), ...Object.keys(PARKED)];
 

@@ -1,5 +1,5 @@
 import { blendHex, clamp, hexToRgbStr, isDarkHex } from "./colour.js";
-import { garden, harbourBridge, mosaic, palaceWall, rug, scaffold, stoneGate } from "./grounds.js";
+import { arcade, garden, harbourBridge, mosaic, palaceWall, rug, scaffold, stoneGate } from "./grounds.js";
 import { glassArches, railing } from "./signs.js";
 import { isSkyline } from "./skyline.js";
 
@@ -17,7 +17,7 @@ const GROUNDS = {
   platform: (r, { x, y, w, h }, look) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" stroke="${r.glassBorderColor}" stroke-width="1.2" ${look}/>`
     + `<path d="M${x + 5} ${y + h - 5.5}h${+(w - 10).toFixed(1)}" stroke="${r.trimColor}" stroke-width="4"/>`,
   fence: (r, { x, y, w, h }, look) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" stroke="${r.glassBorderColor}" stroke-width="1.4" ${look}/>${railing({ x, y, w }, r.glassBorderColor)}`,
-  mosaic, garden, "stone-gate": stoneGate, scaffold, "palace-wall": palaceWall, rug, bridge: harbourBridge,
+  mosaic, garden, "stone-gate": stoneGate, scaffold, "palace-wall": palaceWall, rug, bridge: harbourBridge, arcade,
 };
 export const isGround = (r) => Object.hasOwn(GROUNDS, r.glassType);
 

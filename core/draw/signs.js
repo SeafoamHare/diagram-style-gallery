@@ -139,3 +139,11 @@ export function ferry({ x, y }, { hull, cabin, ink, glass, sea }) {
     + `<path d="${panes(12.8, 5, 5)}${panes(8.8, 6, 8.7)}" fill="${glass}"/><path d="M1.4 11.6H42.6L39.4 17H4.6Z" fill="${hull}" stroke="${ink}" stroke-width="1.1" stroke-linejoin="round"/>`
     + `<path d="M0.6 17.8q2.7 -2.4 5.4 0t5.4 0t5.4 0t5.4 0t5.4 0t5.4 0t5.4 0t5.4 0" fill="none" stroke="${sea}" stroke-width="1.5"/></g>`;
 }
+
+export const TEA = { w: 19, h: 29 };
+export function bubbleTea({ x, y }, { tea, milk, pearl, ink, straw, glass }) {
+  const pearls = [[6.6, 25], [9.6, 25.4], [12.4, 24.9], [5.9, 22.3], [8.8, 22.7], [11.7, 22.2], [13.4, 22.6]].map(([cx, cy]) => `M${cx} ${cy}h0`).join("");
+  return `<g transform="translate(${f(x)} ${f(y)})" style="pointer-events:none"><path d="M9.2 9L12.4 0.8" stroke="${ink}" stroke-width="3.6" stroke-linecap="round"/><path d="M9.2 9L12.4 0.8" stroke="${straw}" stroke-width="1.9" stroke-linecap="round"/>`
+    + `<path d="M1.8 9.6H17.2L15 27.6Q14.9 28.4 14 28.4H5Q4.1 28.4 4 27.6Z" fill="${tea}"/><path d="M2.4 13.6L1.9 9.6H17.1L16.6 13.6Q12 15.8 9.5 13.8T2.4 13.6Z" fill="${milk}"/><path d="${pearls}" stroke="${pearl}" stroke-width="2.9" stroke-linecap="round"/>`
+    + `<path d="M1.8 9.6H17.2L15 27.6Q14.9 28.4 14 28.4H5Q4.1 28.4 4 27.6Z" fill="none" stroke="${ink}" stroke-width="1.2" stroke-linejoin="round"/><path d="M0.8 7.4H18.2V9.8H0.8Z" fill="${glass}" stroke="${ink}" stroke-width="1" stroke-linejoin="round"/></g>`;
+}

@@ -34,7 +34,7 @@ test("a guide passes on what is pasted into it, and copies a theme", async ({ pa
   expect(decodeURIComponent(new URL(page.url()).hash)).toBe(`#draw/blueprint/${answer}`);
 
   await page.goto("./en/guides/mermaid-themes.html");
-  await expect(page.locator(".themes li")).toHaveCount(53);
+  await expect(page.locator(".themes li")).toHaveCount(54);
   expect(await copiedBy(page, () => page.locator("#memphis [data-copy]").click())).toContain('"theme":"base"');
   await expect(page.locator(".note")).toHaveText("Copied");
 });
@@ -60,7 +60,7 @@ test("pages fit a phone", async ({ page }) => {
 test("every address in the sitemap exists, and so does every link on those pages", async ({ request, baseURL }) => {
   const base = String(baseURL);
   const pages = [...(await (await request.get("./sitemap.xml")).text()).matchAll(/<loc>([^<]+)/g)].map(([, url]) => url.replace(SITE, base));
-  expect(pages).toHaveLength(164);
+  expect(pages).toHaveLength(166);
   const targets = new Set(pages);
   const each = async (urls: string[], work: (url: string) => Promise<void>) => { while (urls.length) await Promise.all(urls.splice(0, 16).map(work)); };
   await each([...pages], async (url) => {

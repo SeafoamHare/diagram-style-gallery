@@ -38,6 +38,7 @@ const GLASSES: [id: string, label: string, preview: string][] = [
   ["palace-wall", "宮牆", "background:radial-gradient(circle at 50% 0,#e0a92e 3.4px,transparent 3.6px) 0 3px/7px 5px repeat-x,linear-gradient(#e0a92e 0 3px,#a8322a 3px 11px,#e4ddcd 11px);border:1px solid #a8322a;border-top:0"],
   ["rug", "流蘇織毯", "background:repeating-linear-gradient(0deg,#9a3f2b 0 1px,transparent 1px 4px) 0 0/4px 100% no-repeat,repeating-linear-gradient(0deg,#9a3f2b 0 1px,transparent 1px 4px) 100% 0/4px 100% no-repeat,conic-gradient(from 135deg at 50% 0,#9a3f2b 90deg,transparent 0) 4px 100%/10px 5px repeat-x,linear-gradient(90deg,transparent 4px,#ecd3b0 4px calc(100% - 4px),transparent calc(100% - 4px))"],
   ["bridge", "鋼拱橋", "background:radial-gradient(ellipse 50% 13px at 50% 14px,transparent 82%,#4a6273 84% 98%,transparent 100%) 0 0/100% 14px no-repeat,linear-gradient(transparent 0 13px,#4a6273 13px 15px,#c6e2ef 15px)"],
+  ["arcade", "紅磚騎樓", "background:radial-gradient(ellipse 7px 6px at 50% 100%,#43466a 94%,transparent) 2px 3px/18px 7px repeat-x,linear-gradient(90deg,#b65c40 0 4px,transparent 4px calc(100% - 4px),#b65c40 calc(100% - 4px)),linear-gradient(#b65c40 0 10px,#43466a 10px)"],
 ];
 const LIGHTS: Choice[] = [["none", "無光束"], ["skylight", "斜射晨光"], ["dual-beam", "雙束天光"], ["gallery-cone", "藝廊頂光"]];
 const SHADOWS: Choice[] = [["none", "無陰影"], ["soft", "離牆軟陰影"], ["hard", "硬邊日照影"], ["riso", "Riso 錯版"]];
@@ -47,7 +48,7 @@ const NODES: Choice[] = [
   ["flat", "極簡扁平框"], ["solid-hero", "實心焦點塊"], ["color-block", "角色色塊"], ["sketchy", "手繪白板框"],
   ["interchange", "轉乘站框"], ["station-sign", "站名牌"], ["balcony", "鐵欄杆陽台"],
   ["subway-sign", "地下鐵指示牌"], ["peranakan", "娘惹花磚"], ["stepped", "階梯切角框"], ["neon-sign", "霓虹招牌"],
-  ["palace-gate", "琉璃瓦屋簷"], ["lattice", "幾何窗花"], ["surf", "海浪"],
+  ["palace-gate", "琉璃瓦屋簷"], ["lattice", "幾何窗花"], ["surf", "海浪"], ["tower-tier", "高樓斗形層"],
 ];
 const CORNERS: Choice[] = [[0, "純直角 0px"], [2, "微倒角 2px"], [6, "柔圓角 6px"]];
 const STROKES: Choice[] = [[0.9, "極細 0.9"], [1.1, "標準 1.1"], [1.6, "粗線 1.6"], [2.1, "地鐵 2.1"]];

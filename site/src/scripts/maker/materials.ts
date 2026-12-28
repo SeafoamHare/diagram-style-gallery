@@ -58,6 +58,7 @@ const GLASS_LOOKS: Record<string, Partial<Recipe>> = {
   "palace-wall": { glassColor: "#e4ddcd", glassOpacity: 0.6, glassBorderColor: "#a8322a", glassHardware: "none" },
   rug: { glassColor: "#ecd3b0", glassOpacity: 0.62, glassBorderColor: "#9a3f2b", glassHardware: "none" },
   bridge: { glassColor: "#c6e2ef", glassOpacity: 0.62, glassBorderColor: "#4a6273", glassHardware: "none" },
+  arcade: { glassColor: "#ead2c4", glassOpacity: 0.5, glassBorderColor: "#b65c40", glassHardware: "none" },
 };
 const NIGHT_GLASS = { glassColor: "#cde6eb", glassOpacity: 0.12 };
 export const chooseGlass = (glassType: string) => changeRecipe({ glassType, ...GLASS_LOOKS[glassType] });

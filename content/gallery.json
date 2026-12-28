@@ -74,7 +74,8 @@
     "hong-kong",
     "beijing",
     "dubai",
-    "sydney"
+    "sydney",
+    "taipei"
   ],
   "templateGroups": [
     { "id": "work", "zh": "工作", "en": "Work" },

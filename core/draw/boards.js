@@ -89,3 +89,20 @@ export function sailShells(r, right, bottom) {
   const shell = (dx, wide, tall) => `M${f(right - dx)} ${bottom}C${f(right - dx + 1)} ${f(bottom - tall * 0.6)} ${f(right - dx + wide * 0.45)} ${f(bottom - tall)} ${f(right - dx + wide)} ${f(bottom - tall)}C${f(right - dx + wide * 0.8)} ${f(bottom - tall * 0.6)} ${f(right - dx + wide * 0.75)} ${f(bottom - tall * 0.3)} ${f(right - dx + wide * 0.8)} ${bottom}Z`;
   return `<path d="${shell(76, 26, 22)}${shell(56, 34, 33)}${shell(26, 24, 20)}" fill="${r.nodeSurface}" stroke="${r.inkColor}" stroke-width="1.5" stroke-linejoin="round"/>` + rect(right - 78, bottom, 78, 3, r.accentColor);
 }
+
+export function lanternString(r, x, y, w) {
+  const swags = Math.max(2, Math.round(w / 190));
+  const [wide, each] = [w / swags, 4];
+  const cord = `M${f(x)} ${y}${`q${f(wide / 2)} 11 ${f(wide)} 0`.repeat(swags)}`;
+  const lamps = Array.from({ length: swags * each }, (_, i) => {
+    const share = ((i % each) + 0.5) / each;
+    return { cx: x + wide * (Math.floor(i / each) + share), top: y + 22 * share * (1 - share), color: i % 2 ? r.trimColor : r.accentColor };
+  });
+  const lamp = ({ cx, top, color }) => {
+    const line = blendHex(color, "#000000", 0.32);
+    return `<circle cx="${f(cx)}" cy="${f(top + 9)}" r="12" fill="${color}" fill-opacity="0.16"/><path d="M${f(cx)} ${f(top)}v4M${f(cx)} ${f(top + 15)}v5.4" stroke="${color}" stroke-width="1.2"/>`
+      + `<ellipse cx="${f(cx)}" cy="${f(top + 9.2)}" rx="7.4" ry="6" fill="${color}"/><path d="M${f(cx)} ${f(top + 3.4)}v11.6M${f(cx - 1)} ${f(top + 3.4)}q-5.4 5.8 0 11.6M${f(cx + 1)} ${f(top + 3.4)}q5.4 5.8 0 11.6" fill="none" stroke="${line}" stroke-width="0.7"/>`
+      + rect(cx - 3, top + 2.4, 6, 1.8, line) + rect(cx - 3, top + 14.2, 6, 1.8, line);
+  };
+  return `<path d="${cord}" fill="none" stroke="${r.mutedColor}" stroke-width="1.2"/>${lamps.map(lamp).join("")}`;
+}

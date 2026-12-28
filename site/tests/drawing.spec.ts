@@ -299,7 +299,7 @@ test.describe("style, colour and highlight", () => {
     await page.click("#advanced > summary");
     await page.click('[data-toggle-layer="wall"]');
     await expect(page.locator('[data-val="skyline-tokyo"]')).toHaveClass(/active/);
-    await expect(page.locator(".mat-grid-cities svg")).toHaveCount(10);
+    await expect(page.locator(".mat-grid-cities svg")).toHaveCount(11);
     await expect(page.locator("#layer-wall")).toContainText("天際線深淺");
     await page.click('[data-val="skyline-sydney"]');
     await expect.poll(() => markup(page)).not.toBe(before);
@@ -315,7 +315,7 @@ test.describe("style, colour and highlight", () => {
     await page.click("#advanced > summary");
     await page.click('[data-toggle-layer="glass"]');
     await page.click('[data-toggle-layer="nodes"]');
-    for (const [group, box] of [["mosaic", "subway-sign"], ["garden", "peranakan"], ["stone-gate", "stepped"], ["scaffold", "neon-sign"], ["palace-wall", "palace-gate"], ["rug", "lattice"], ["bridge", "surf"]]) {
+    for (const [group, box] of [["mosaic", "subway-sign"], ["garden", "peranakan"], ["stone-gate", "stepped"], ["scaffold", "neon-sign"], ["palace-wall", "palace-gate"], ["rug", "lattice"], ["bridge", "surf"], ["arcade", "tower-tier"]]) {
       const before = await markup(page);
       await page.click(`[data-glass-preset="${group}"]`);
       await page.click(`[data-field="nodeStyle"][data-val="${box}"]`);

@@ -74,6 +74,15 @@ function surfBand(box, thick, rx, fill) {
   return `<path d="${from}${crest}${thick < round ? "" : `V${f(y + h - round)}`}A${f(round)} ${f(round)} 0 0 1 ${f(x + w - round)} ${f(y + h)}H${f(x + round)}A${f(round)} ${f(round)} 0 0 1 ${f(x + bite)} ${f(thick < round ? top : y + h - corner)}Z" fill="${fill}"/>`;
 }
 
+const tierPath = ({ x, y, w, h }, lean = 2.5) => `M${f(x - lean)} ${f(y)}H${f(x + w + lean)}L${f(x + w - lean)} ${f(y + h)}H${f(x + lean)}Z`;
+
+function glassLedge({ x, y, w }, thick, { glass, line, light }) {
+  const from = x - 5;
+  const panes = cells(w + 10, 9).slice(1).map(({ at }) => `M${f(from + at)} ${f(y + 0.8)}v${f(thick - 0.8)}`).join("");
+  return `<path d="M${f(from)} ${f(y)}H${f(x + w + 5)}L${f(x + w + 1.6)} ${f(y + thick)}H${f(x - 1.6)}Z" fill="${glass}" stroke="${line}" stroke-width="0.8" stroke-linejoin="round"/>`
+    + `<path d="${panes}" stroke="${line}" stroke-opacity="0.45" stroke-width="0.8"/>${rect(from - 1, y - 0.7, w + 12, 1.6, light)}`;
+}
+
 const liftOver = ({ h }, isTight, tag) => (isTight ? 3 : tag && h < 90 ? 8 : 5);
 const halo = (color, width) => `stroke="${color}" stroke-opacity="0.2" stroke-width="${width}"`;
 
@@ -146,5 +155,16 @@ export const FACES = {
       };
     },
     rim: (r, { ink, isHero }) => (isHero ? ink : blendHex(r.nodeSurface, r.linkColor, isDarkHex(r.nodeSurface) ? 0.7 : 0.6)),
+  },
+  "tower-tier": {
+    corner: 0,
+    edge: (r, isHero) => (isHero ? r.trimColor : r.linkColor),
+    outline: (box) => tierPath(box),
+    trim: (box, { r, isTight, tag }) => ({
+      svg: glassLedge(box, isTight ? 3.6 : 6.4, { glass: r.linkColor, line: isDarkHex(r.inkColor) ? r.inkColor : r.wallColor, light: r.trimColor }),
+      lift: tag ? 0 : -2.5,
+    }),
+    rim: (r, { ink, isHero }) => (isHero ? ink : r.linkColor),
+    pill: (box, { r, ink, rx, isHero }) => rounded(box, 3.4, rx, `stroke="${isHero ? ink : r.linkColor}" stroke-width="1"`),
   },
 };

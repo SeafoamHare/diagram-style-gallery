@@ -78,3 +78,14 @@ export function harbourBridge(r, box, look) {
   const pylons = [x + 4, x + w - 12].map((at) => rect(at, y - 7, 8, 8, blendHex(r.wallColor, line, 0.45))).join("");
   return plain(box, look, `rx="2" stroke="${r.wallColor}" stroke-width="2.5"`) + pylons + lines(arch(9), line, 1.3) + lines(arch(5.6), line, 0.9) + lines(web, line, 0.6) + lines(hangers, line, 0.6) + rect(x, y - 1, w, 2.4, line);
 }
+
+export function arcade(r, box, look) {
+  const { x, y, w, h } = box;
+  const [brick, joint] = [r.glassBorderColor, blendHex(r.glassBorderColor, r.wallColor, 0.5)];
+  const bays = evenly(w - 4, 27);
+  const arches = bays.map(({ at, size }) => `M${f(x + 4 + at)} ${f(y + 1)}V${f(y - 1)}A${f((size - 4) / 2)} 6.2 0 0 1 ${f(x + at + size)} ${f(y - 1)}V${f(y + 1)}Z`).join("");
+  const keys = bays.map(({ at, size }) => `M${f(x + 2 + at + size / 2 - 1.5)} ${f(y - 9)}h3l-0.7 3h-1.6z`).join("");
+  const courses = [x - 2, x + w - 2].flatMap((left) => evenly(h, 5).slice(1).map(({ at }) => `M${f(left)} ${f(y + at)}h4`)).join("");
+  return plain(box, look, "") + rect(x - 2, y - 9, w + 4, 10, brick) + `<path d="${arches}" fill="${blendHex(r.wallColor, r.glassColor, r.glassOpacity)}"/><path d="${keys}" fill="${r.trimColor}"/>`
+    + rect(x - 2, y, 4, h, brick) + rect(x + w - 2, y, 4, h, brick) + lines(courses, joint, 0.8) + rect(x - 4, y + h - 1, w + 8, 2.4, brick);
+}

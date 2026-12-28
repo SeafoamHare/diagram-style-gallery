@@ -6,7 +6,7 @@ const GROUND = 8;
 const LEAST_GAP = 8;
 const ICONS = {
   "skyline-london": [3, 5], "skyline-new-york": [3, 6], "skyline-tokyo": [3, 5], "skyline-paris": [2, 4], "skyline-singapore": [2, 4],
-  "skyline-shanghai": [3, 7], "skyline-hong-kong": [1, 5], "skyline-beijing": [2, 4], "skyline-dubai": [1, 3], "skyline-sydney": [3, 4],
+  "skyline-shanghai": [3, 7], "skyline-hong-kong": [1, 5], "skyline-beijing": [2, 4], "skyline-dubai": [1, 3], "skyline-sydney": [3, 4], "skyline-taipei": [3, 5],
 };
 const INSIDE = {
   line: { side: 20, below: 20 }, heavy: { side: 20, below: 20 }, double: { side: 25, below: 25 }, corners: { side: 20, below: 20 },

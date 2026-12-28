@@ -2,7 +2,7 @@
 
 [中文](README.zh-TW.md) · **[Open the site](https://seafoamhare.github.io/diagram-style-gallery/en/)**
 
-Type a few steps or paste Mermaid, pick one of 53 styles, download a polished flowchart. Your AI agent or your terminal can do it too. Free, no sign-up, no watermark.
+Type a few steps or paste Mermaid, pick one of 54 styles, download a polished flowchart. Your AI agent or your terminal can do it too. Free, no sign-up, no watermark.
 
 [![One Mermaid diagram in four styles](site/public/assets/restyle.webp)](https://seafoamhare.github.io/diagram-style-gallery/en/#composer/mine/mondrian)
 
@@ -115,7 +115,7 @@ Read https://seafoamhare.github.io/diagram-style-gallery/llms.txt, pick a style 
 
 - Automatic layout covers plain steps and Mermaid `flowchart`, `sequenceDiagram` and `stateDiagram`, up to 80 nodes and 160 links. Other kinds (class, ER, Gantt and so on) are not supported yet.
 - Mermaid `style` and `classDef` lines are ignored, because the style decides the look. A `class` named `external`, `db`, `cache`, `user` and so on maps to a node role. Subgraphs can be nested, and a link can point at a whole subgraph.
-- "Interactive Click-to-Inspect" and "Animated Flow" are demonstration pages and cannot be applied to your diagram, which leaves 53 styles to draw in.
+- "Interactive Click-to-Inspect" and "Animated Flow" are demonstration pages and cannot be applied to your diagram, which leaves 54 styles to draw in.
 - Exported SVGs do not embed fonts and fall back to system fonts where Geist is missing. PNGs embed them.
 - The source of an exported SVG has one comment with this site's address. It never shows in the picture, and you can delete it.
 

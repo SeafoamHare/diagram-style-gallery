@@ -685,7 +685,13 @@
   "false 1.04",
   "false 1.57",
   "false 1.02",
-  "true 5.46"
+  "true 5.46",
+  "false 1.90",
+  "false 1.03",
+  "false 1.04",
+  "false 1.41",
+  "false 1.19",
+  "false 4.19"
  ],
  "contrast mended": [
   "iY-xKLqwkI",
@@ -1005,7 +1011,13 @@
   "GfJbYw4OVA",
   "BHvo_NvtdI",
   "mHuR0tMxrM",
-  "UP0KuzjtyI"
+  "UP0KuzjtyI",
+  "tgt192DkN1",
+  "st-z3dlhb5",
+  "Ys0WbRTbYQ",
+  "Qhg_gz1Chw",
+  "TqvX-n6hKD",
+  "50zls0kSoP"
  ],
  "materials": [
   "CONCRETE · FLUTED GLASS · GALLERY FRAME",
@@ -1060,7 +1072,8 @@
   "HONG KONG SKYLINE · BAMBOO SCAFFOLD · NEON SIGN",
   "BEIJING SKYLINE · PALACE WALL · GLAZED EAVES",
   "DUBAI SKYLINE · WOVEN RUG · LATTICE SCREEN",
-  "SYDNEY SKYLINE · ARCH BRIDGE · SURF"
+  "SYDNEY SKYLINE · ARCH BRIDGE · SURF",
+  "TAIPEI SKYLINE · BRICK ARCADE · TOWER TIER"
  ],
  "short names": [
   "素面純紙",
@@ -1097,6 +1110,8 @@
   "Dubai skyline",
   "雪梨天際線",
   "Sydney skyline",
+  "台北天際線",
+  "Taipei skyline",
   "無額外光束",
   "No light beam",
   "單道斜射晨光柱",
@@ -1147,6 +1162,8 @@
   "Woven rug",
   "拱橋",
   "Arch bridge",
+  "騎樓",
+  "Brick arcade",
   "無五金",
   "none",
   "上下細鋁框軌道",
@@ -1189,6 +1206,8 @@
   "Lattice screen",
   "海浪",
   "Surf",
+  "高樓斗形層",
+  "Tower tier",
   "現代無襯線",
   "Modern sans",
   "編輯部襯線",
@@ -1239,6 +1258,8 @@
   "Star band",
   "船帆貝殼",
   "Sail shells",
+  "燈籠串",
+  "Lantern string",
   "三顆按鈕點",
   "Three button dots",
   "路線標",
@@ -1285,6 +1306,8 @@
   "String of pearls",
   "波浪線",
   "Wavy line",
+  "竹節線",
+  "Bamboo cane",
   "無標記",
   "No marker",
   "雙層巴士",
@@ -1297,6 +1320,8 @@
   "Double-deck tram",
   "渡輪",
   "Ferry",
+  "珍珠奶茶",
+  "Bubble tea",
   "無標記",
   "No markers",
   "一對帽子",
@@ -1357,7 +1382,8 @@
   "Drk3xTciF4",
   "pJQCjdmn_q",
   "Mgm8uopm_P",
-  "AzKlvtqL4X"
+  "AzKlvtqL4X",
+  "PCElsB8E-J"
  ],
  "example titles": [
   {
@@ -1438,7 +1464,8 @@
   "VFDwFCK2M_",
   "R2Toz9lsOQ",
   "J-Fz51oelw",
-  "98Q5AI0cvs"
+  "98Q5AI0cvs",
+  "QCEGk9kq8b"
  ],
  "advice for AI": [
   "MaV7JKqs1_",
@@ -1493,7 +1520,8 @@
   "vukF41m2WL",
   "EJqzsVloud",
   "AaGeOh7v4y",
-  "Q3aXrmj1Ts"
+  "Q3aXrmj1Ts",
+  "PXrPOKQSdo"
  ],
  "own styles": [
   "wBiFkUEu3w",
@@ -1548,6 +1576,7 @@
   "xIy0u2vKEO",
   "kgBvleaj7A",
   "ZgX3KFCrrc",
-  "85ApHiMVmp"
+  "85ApHiMVmp",
+  "03vExorg1Y"
  ]
 }

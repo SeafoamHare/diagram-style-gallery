@@ -43,6 +43,14 @@ function jointsOn(points, size) {
   return points.slice(1, -1).filter((_, i) => Math.min(legs[i].length, legs[i + 1].length) > size * 5).map(([x, y]) => `M${f(x)} ${f(y - size)}L${f(x + size)} ${f(y)}L${f(x)} ${f(y + size)}L${f(x - size)} ${f(y)}Z`).join("");
 }
 
+function canesOn(points, side, scale) {
+  return legsOf(points).map(({ length, at }) => {
+    const room = length - 20;
+    const count = Math.floor(room / (15 * scale));
+    return Array.from({ length: Math.max(0, count) }, (_, i) => 10 + (room * (i + 0.5)) / count).map((along) => `M${spot(at(along, side))}L${spot(at(along, -side))}`).join("");
+  }).join("");
+}
+
 export const STRANDS = {
   avenue: {
     weight: 2.4, reach: 0.7, path: curved(10),
@@ -78,5 +86,10 @@ export const STRANDS = {
   wave: {
     weight: 1.15, head: 4.8, reach: 2.2, path: (points, scale) => wavyPath(points, 2.2 * scale),
     draw: ({ d, width, color, kind }) => draw(d, width, color, kind === "dashed" ? ' stroke-dasharray="6,4"' : ""),
+  },
+  bamboo: {
+    weight: 1.9, reach: 1.3, path: curved(9),
+    draw: ({ d, points, width, color, kind, r, scale }) => (kind === "dashed" ? draw(d, width * 0.62, color, ' stroke-dasharray="10,5"')
+      : draw(d, width, color) + draw(d, width * 0.26, blendHex(color, r.wallColor, 0.45)) + draw(canesOn(points, width * 0.92, scale), Math.max(2.4, width * 0.72), color) + draw(canesOn(points, width * 0.92, scale), 1, blendHex(color, r.wallColor, 0.75))),
   },
 };
