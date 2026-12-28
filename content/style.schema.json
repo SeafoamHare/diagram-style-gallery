@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A style of the Diagram Style Gallery",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "category", "mode", "featured", "tags", "inspiration", "summary", "bestFor", "spec", "swatches"],
+  "anyOf": [{ "required": ["recipe"] }, { "required": ["cssVars"] }],
+  "properties": {
+    "name": { "$ref": "#/$defs/both" },
+    "category": { "$ref": "#/$defs/text" },
+    "mode": { "enum": ["light", "dark"] },
+    "featured": { "type": "boolean" },
+    "added": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "basedOn": { "$ref": "#/$defs/text" },
+    "tags": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "inspiration": { "$ref": "#/$defs/both" },
+    "summary": { "$ref": "#/$defs/both" },
+    "bestFor": { "$ref": "#/$defs/both" },
+    "spec": { "$ref": "#/$defs/both" },
+    "swatches": { "type": "array", "items": { "$ref": "#/$defs/swatch" } },
+    "cssVars": { "type": "object", "additionalProperties": { "$ref": "#/$defs/text" } },
+    "recipe": { "$ref": "recipe/schema.json" }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "both": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zh", "en"],
+      "properties": {
+        "zh": { "$ref": "#/$defs/text" },
+        "en": { "$ref": "#/$defs/text" }
+      }
+    },
+    "swatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hex", "zh", "en"],
+      "properties": {
+        "hex": { "$ref": "colour.schema.json" },
+        "zh": { "$ref": "#/$defs/text" },
+        "en": { "$ref": "#/$defs/text" }
+      }
+    }
+  }
+}

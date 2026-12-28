@@ -1,0 +1,12 @@
+{
+  "light": {
+    "glass": { "glassType": "fluted" },
+    "nodes": { "nodeSurface": "#faf9f5", "nodeSecondary": "#f1f0eb", "nodeHeroFill": "#faf4ea", "trimColor": "#cfc9be" },
+    "colors": { "inkColor": "#1c1d1f", "mutedColor": "#404347", "accentColor": "#85421a", "linkColor": "#27475e" }
+  },
+  "dark": {
+    "glass": { "glassType": "smoked", "glassColor": "#cde6eb", "glassOpacity": 0.12 },
+    "nodes": { "trimColor": "#636870" },
+    "colors": { "inkColor": "#eeede9", "mutedColor": "#b6b9be", "accentColor": "#e2a45c", "linkColor": "#7ac0cc" }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "anyOf": [
+    { "const": "none", "zh": "無標記", "en": "No markers" },
+    { "const": "hats", "zh": "一對帽子（圓頂禮帽掛在起點左上角，同墨色的花飾禮帽掛在最後一個結束的右上角，各一頂，並避開連線與文字）", "en": "Pair of hats (a bowler on the top left of the starting box and a flower-trimmed hat in the same ink on the top right of the last end box, one of each, clear of connectors and text)" },
+    { "const": "ticket", "zh": "車票與紀念章（剪過票的硬紙車票掛在起點左上角，朱紅色櫻花圓章蓋在最後一個結束的右上角，各一個，不含文字或標誌，並避開連線與文字）", "en": "Ticket and stamp (a punched card ticket on the top left of the starting box and a round vermilion cherry blossom stamp on the top right of the last end box, one of each, no lettering or logo, clear of connectors and text)" },
+    { "const": "share-bike", "zh": "公共自行車（一台前面有籃子的黃色自行車停在起點上緣，只放一台，不含標誌或文字，並避開連線與文字）", "en": "Shared bicycle (one yellow bicycle with a front basket on the top edge of the starting box, no logo or lettering, clear of connectors and text)" }
+  ]
+}

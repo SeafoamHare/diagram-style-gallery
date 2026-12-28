@@ -1,0 +1,7 @@
+{
+  "required": [],
+  "properties": {
+    "focusMark": { "$ref": "focusMark.json" },
+    "endMarks": { "$ref": "endMarks.json" }
+  }
+}

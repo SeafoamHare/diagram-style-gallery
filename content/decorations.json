@@ -1,0 +1,17 @@
+{
+  "anyOf": [
+    { "const": "none", "zh": "不加", "en": "None" },
+    { "const": "bowler", "zh": "圓頂禮帽", "en": "Bowler hat" },
+    { "const": "flower-hat", "zh": "花飾禮帽", "en": "Flowered hat" },
+    { "const": "bus", "zh": "雙層巴士", "en": "Double-decker bus" },
+    { "const": "train", "zh": "小電車", "en": "Railway car" },
+    { "const": "ticket", "zh": "車票", "en": "Punched ticket" },
+    { "const": "taxi", "zh": "計程車", "en": "Taxi" },
+    { "const": "tram", "zh": "雙層電車", "en": "Double-deck tram" },
+    { "const": "ferry", "zh": "渡輪", "en": "Ferry" },
+    { "const": "bubble-tea", "zh": "珍珠奶茶", "en": "Bubble tea" },
+    { "const": "share-bike", "zh": "公共自行車", "en": "Shared bicycle" },
+    { "const": "soup-dumplings", "zh": "小籠包", "en": "Soup dumplings" },
+    { "const": "stamp", "zh": "櫻花章", "en": "Cherry blossom stamp" }
+  ]
+}

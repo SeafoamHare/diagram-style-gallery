@@ -1,0 +1,8 @@
+{
+  "required": ["titleFont", "headerBar", "eyebrowTag"],
+  "properties": {
+    "titleFont": { "$ref": "titleFont.json" },
+    "headerBar": { "$ref": "headerBar.json" },
+    "eyebrowTag": { "type": "string", "maxLength": 80 }
+  }
+}

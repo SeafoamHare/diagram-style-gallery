@@ -10,6 +10,8 @@ export interface Recipe {
   strokeWeight: number; titleFont: string; eyebrowTag: string; headerBar: string; frame?: string; lineStyle?: string; focusMark?: string; endMarks?: string;
 }
 
+export interface RecipeField { type?: string; enum?: string[]; minimum?: number; maximum?: number; maxLength?: number; pattern?: string }
+
 export type Decorations = Record<string, string>;
 export interface PlanOptions { focus?: string; dir?: string; prefer?: string; page?: number; paper?: string; decorations?: Decorations }
 export interface Planned { ok: boolean; graph?: any; plan?: any; error?: { line: number; code: string; detail?: string } }

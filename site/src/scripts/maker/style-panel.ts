@@ -2,13 +2,9 @@ import { escapeHtml } from "../../../../core/text.js";
 import { byId, closest } from "../dom";
 import { language, t } from "../language";
 import { smallPicture } from "../style-picture";
+import { MAIN_COLOURS, nameOf } from "./choices";
 import { changed, onChange, onPictureChange, pictureChanged, state } from "./state";
 import { canRedo, canUndo, pickAnyStyle, pickStyle, pickerStyles, redo, remember, setMainColour, undo } from "./style";
-
-const COLOURS = [
-  { name: "藍", hex: "#1b4f9c" }, { name: "綠", hex: "#2f6b47" },
-  { name: "橘", hex: "#b4530a" }, { name: "紅", hex: "#b3261e" }, { name: "紫", hex: "#5b3fa8" },
-];
 
 let listed = "";
 let revealed = "";
@@ -44,9 +40,9 @@ function renderPicker() {
 
 function renderColours() {
   const on = state.mainColor.toLowerCase();
-  const isOwnColour = Boolean(on) && !COLOURS.some(({ hex }) => hex === on);
-  const swatches = COLOURS.map(({ name, hex }) =>
-    `<button class="c-swatch ${hex === on ? "selected" : ""}" style="background:${hex}" data-main="${hex}" aria-pressed="${hex === on}" title="${t(name)}" aria-label="${t(name)}"></button>`);
+  const isOwnColour = Boolean(on) && !MAIN_COLOURS.some(({ hex }) => hex === on);
+  const swatches = MAIN_COLOURS.map(({ hex, ...names }) =>
+    `<button class="c-swatch ${hex === on ? "selected" : ""}" style="background:${hex}" data-main="${hex}" aria-pressed="${hex === on}" title="${nameOf(names)}" aria-label="${nameOf(names)}"></button>`);
   byId("mainColor").innerHTML = `
     <button class="btn btn-sm ${on ? "" : "active"}" data-main="" aria-pressed="${!on}">${t("原色")}</button>
     ${swatches.join("")}

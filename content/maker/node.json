@@ -1,0 +1,23 @@
+{
+  "nodeRadius": [
+    { "value": 0, "zh": "純直角 0px", "en": "Square 0px" },
+    { "value": 2, "zh": "微倒角 2px", "en": "Slight 2px" },
+    { "value": 6, "zh": "柔圓角 6px", "en": "Soft 6px" }
+  ],
+  "nodeSurface": [
+    { "hex": "#ffffff", "zh": "藝廊純白", "en": "Gallery white" },
+    { "hex": "#faf9f5", "zh": "暖灰泥白", "en": "Plaster white" },
+    { "hex": "#f1efe9", "zh": "淺石灰", "en": "Pale limestone" },
+    { "hex": "#f4f8f8", "zh": "礦物冷白", "en": "Mineral white" },
+    { "hex": "#24272a", "zh": "暗石面", "en": "Dark stone" },
+    { "hex": "#17223d", "zh": "深夜靛面", "en": "Indigo face" }
+  ],
+  "nodeHeroFill": [
+    { "hex": "#faf4ea", "zh": "棉紙白", "en": "Cotton white" },
+    { "hex": "#f5ebd9", "zh": "淡檜木", "en": "Pale hinoki" },
+    { "hex": "#f1f7f7", "zh": "冰青白", "en": "Ice white" },
+    { "hex": "#e6effa", "zh": "柔藍底", "en": "Soft blue" },
+    { "hex": "#2f271e", "zh": "暗木面", "en": "Dark wood" },
+    { "hex": "#182c4e", "zh": "深海面", "en": "Deep sea" }
+  ]
+}

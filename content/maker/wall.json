@@ -1,0 +1,18 @@
+{
+  "wallColor": [
+    { "hex": "#dad9d4", "zh": "純清水模", "en": "Plain concrete" },
+    { "hex": "#ddd9d0", "zh": "暖灰泥", "en": "Warm plaster" },
+    { "hex": "#d6dbdc", "zh": "冷銀灰", "en": "Cool silver" },
+    { "hex": "#f7f5ee", "zh": "象牙紙", "en": "Ivory paper" },
+    { "hex": "#f4f7fb", "zh": "藍圖淡藍", "en": "Blueprint pale" },
+    { "hex": "#efe5cf", "zh": "泛黃海報", "en": "Aged poster" },
+    { "hex": "#1b1d1f", "zh": "玄武黑模", "en": "Basalt" },
+    { "hex": "#0f1629", "zh": "深夜靛藍", "en": "Midnight indigo" },
+    { "hex": "#ffd9e8", "zh": "櫻花粉", "en": "Cherry pink" },
+    { "hex": "#fdf0b5", "zh": "檸檬奶", "en": "Lemon cream" },
+    { "hex": "#d5f0e2", "zh": "薄荷", "en": "Mint" },
+    { "hex": "#cfe4fb", "zh": "晴空藍", "en": "Sky blue" },
+    { "hex": "#0a2fa8", "zh": "群青藍", "en": "Ultramarine" },
+    { "hex": "#1a0b2e", "zh": "夜紫", "en": "Night violet" }
+  ]
+}

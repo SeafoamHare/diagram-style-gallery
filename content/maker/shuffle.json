@@ -1,0 +1,33 @@
+{
+  "any": {
+    "wallTexture": ["pcone", "pcone", "cedar", "none", "dots", "grid", "washi"],
+    "wallIntensity": { "minimum": 0.1, "maximum": 0.18 },
+    "lightMode": ["none", "skylight", "dual-beam", "gallery-cone"],
+    "shadowMode": ["soft", "hard", "none", "riso"],
+    "nodeStyle": ["gallery", "shelf", "wood-core", "stripe", "flat", "solid-hero", "color-block"],
+    "nodeRadius": [0, 0, 2, 6],
+    "titleFont": ["sans", "sans", "serif", "mono"],
+    "headerBar": ["rule", "rule", "none", "shapes", "primaries", "seal"]
+  },
+  "light": {
+    "lightColor": ["#fff9e8", "#ffffff"],
+    "lightOpacity": [0.26],
+    "shadowStrength": [0.13],
+    "glassType": ["fluted", "bronze", "frosted", "clear", "none"],
+    "nodeSurface": ["#ffffff", "#faf9f5", "#f9fafa"],
+    "nodeSecondary": ["#f1f0eb", "#eff2f1", "#f3f2ee"],
+    "trimColor": ["#9c6d42", "#cfc9be", "#8d9698", "#7b3d16"]
+  },
+  "dark": {
+    "lightColor": ["#f6d5a0"],
+    "lightOpacity": [0.13],
+    "shadowStrength": [0.34],
+    "glassType": ["smoked", "none"],
+    "accentColor": ["#e2a45c", "#e8a838", "#6ba4ff", "#86f5ac"],
+    "linkColor": ["#7ac0cc", "#67c1d6", "#7ec8e3"]
+  },
+  "headerBarWith": {
+    "glassType": { "fluted": "fluted", "bronze": "bronze", "clear": "clear" },
+    "nodeStyle": { "wood-core": "wood" }
+  }
+}

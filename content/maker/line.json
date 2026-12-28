@@ -1,0 +1,16 @@
+{
+  "strokeWeight": [
+    { "value": 0.9, "zh": "極細 0.9", "en": "Hairline 0.9" },
+    { "value": 1.1, "zh": "標準 1.1", "en": "Regular 1.1" },
+    { "value": 1.6, "zh": "粗線 1.6", "en": "Bold 1.6" },
+    { "value": 2.1, "zh": "地鐵 2.1", "en": "Transit 2.1" }
+  ],
+  "linkColor": [
+    { "hex": "#27475e", "zh": "板岩藍", "en": "Slate blue" },
+    { "hex": "#224668", "zh": "鋼鐵藍", "en": "Steel blue" },
+    { "hex": "#2c4c48", "zh": "氧化青", "en": "Oxide teal" },
+    { "hex": "#7a5230", "zh": "焙茶棕", "en": "Hojicha brown" },
+    { "hex": "#7ac0cc", "zh": "月光青", "en": "Moonlight teal" },
+    { "hex": "#184799", "zh": "原色藍", "en": "Primary blue" }
+  ]
+}

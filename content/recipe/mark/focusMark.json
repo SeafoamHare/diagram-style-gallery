@@ -1,0 +1,12 @@
+{
+  "anyOf": [
+    { "const": "none", "zh": "無標記", "en": "No marker" },
+    { "const": "bus", "zh": "雙層巴士（一台主色小巴士停在第一個重點方塊上緣，方正車身配兩排窗，不含標誌、文字或特定車款，並避開連線與文字）", "en": "Double-decker bus (one small bus in the accent colour on the top edge of the first key box: a plain boxy body with two rows of windows, no logo, lettering or particular model, clear of connectors and text)" },
+    { "const": "train", "zh": "小電車（一節白色電車配主色色帶，停在第一個重點方塊上緣，兩扇車門，不含標誌、文字或特定車款，並避開連線與文字）", "en": "Railway car (one small white car with a band in the accent colour on the top edge of the first key box: two doors, no logo, lettering or particular model, clear of connectors and text)" },
+    { "const": "taxi", "zh": "計程車（一台黃色小計程車停在第一個重點方塊上緣，車身一排棋盤格，不含標誌、文字或特定車款，並避開連線與文字）", "en": "Taxi (one small yellow cab on the top edge of the first key box: a row of checkers along its side, no logo, lettering or particular model, clear of connectors and text)" },
+    { "const": "tram", "zh": "雙層電車（一台綠色窄身雙層小電車停在第一個重點方塊上緣，兩排窗，不含標誌、文字或特定車款，並避開連線與文字）", "en": "Double-deck tram (one small, narrow green tram on the top edge of the first key box: two rows of windows, no logo, lettering or particular model, clear of connectors and text)" },
+    { "const": "ferry", "zh": "渡輪（一艘綠身米白艙的小渡輪停在第一個重點方塊上緣，船下一道波浪，不含標誌、文字或特定船型，並避開連線與文字）", "en": "Ferry (one small ferry with a green hull and a cream cabin on the top edge of the first key box: a wave below it, no logo, lettering or particular model, clear of connectors and text)" },
+    { "const": "bubble-tea", "zh": "珍珠奶茶（一杯小珍珠奶茶放在第一個重點方塊上緣，杯底一層珍珠、插一根吸管，不含標誌或文字，並避開連線與文字）", "en": "Bubble tea (one small cup on the top edge of the first key box: pearls at the bottom and a straw, no logo or lettering, clear of connectors and text)" },
+    { "const": "soup-dumplings", "zh": "小籠包（一籠冒著熱氣的小籠包放在第一個重點方塊上緣，竹蒸籠裡三顆、頂上捏出摺子，不含標誌或文字，並避開連線與文字）", "en": "Soup dumplings (one small bamboo steamer on the top edge of the first key box: three pleated dumplings with a little steam, no logo or lettering, clear of connectors and text)" }
+  ]
+}

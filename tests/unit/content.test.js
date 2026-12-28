@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 import { GITHUB_HANDLE } from "../../core/link.js";
 import { evaluateRecipeContrast } from "../../core/style/contrast.js";
 import { OPTIONAL_FIELDS, RECIPE_FIELDS, sanitizeRecipe } from "../../core/style/recipe.js";
+import { styleSchema } from "../../scripts/style-data.js";
+import { mistakesAgainst } from "../schema.js";
 
 const CONTENT = fileURLToPath(new URL("../../content", import.meta.url));
 const read = (...path) => readFileSync(join(CONTENT, ...path), "utf8");
@@ -17,10 +19,9 @@ const gallery = json("gallery.json");
 const styles = Object.fromEntries(readdirSync(join(CONTENT, "styles")).map((id) => [id, json("styles", id, "style.json")]));
 const drawable = Object.keys(styles).filter((id) => styles[id].recipe);
 const RECIPE_KEYS = Object.keys(RECIPE_FIELDS);
-const HEX = /^#[\da-f]{6}$/i;
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-const STYLE_FIELDS = ["name", "category", "mode", "featured", "added", "basedOn", "tags", "inspiration", "summary", "bestFor", "spec", "swatches", "cssVars", "recipe"];
+const STYLE = styleSchema();
 
 const isText = (value) => (Array.isArray(value) ? value.length > 0 && value.every((v) => typeof v === "string") : typeof value === "string" && value.trim() !== "");
 const inBoth = (value, where) => { for (const lang of ["zh", "en"]) assert.ok(isText(value?.[lang]), `${where} has no "${lang}"`); };
@@ -40,18 +41,8 @@ test("gallery.json lists every style, template and guide once", () => {
 
 for (const [id, style] of Object.entries(styles)) {
   test(`the style ${id} is complete`, () => {
-    assert.deepEqual(Object.keys(style).filter((field) => !STYLE_FIELDS.includes(field)), [], "unknown fields");
-    for (const field of ["name", "inspiration", "summary", "bestFor", "spec"]) {
-      inBoth(style[field], field);
-      assert.equal(Object.keys(style[field]).length, 2, `${field} is only for "zh" and "en"`);
-    }
+    assert.deepEqual(mistakesAgainst(style, STYLE), []);
     assert.ok(gallery.categories.some((c) => c.id === style.category), `unknown category ${style.category}`);
-    assert.match(style.mode, /^(?:light|dark)$/);
-    for (const swatch of style.swatches) { assert.match(swatch.hex, HEX); inBoth(swatch, swatch.hex); }
-    if (style.recipe) {
-      assert.deepEqual(sorted(Object.keys(style.recipe).filter((key) => !OPTIONAL_FIELDS.includes(key))), sorted(Object.keys(styles.blueprint.recipe)));
-      for (const [key, value] of Object.entries(style.recipe)) if (/Color$|^node(?:Surface|Secondary|HeroFill)$/.test(key)) assert.match(value, HEX, key);
-    } else assert.ok(style.cssVars, "a style that cannot be drawn in needs cssVars");
 
     const specimens = readdirSync(join(CONTENT, "styles", id, "specimens"));
     assert.ok(specimens.length);

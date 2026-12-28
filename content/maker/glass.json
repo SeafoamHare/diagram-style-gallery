@@ -1,0 +1,17 @@
+{
+  "glassColor": [
+    { "hex": "#dff0ef", "zh": "低鐵冰青", "en": "Low-iron ice" },
+    { "hex": "#7a5b3e", "zh": "暖煙茶玻", "en": "Smoked tea" },
+    { "hex": "#f8f8f5", "zh": "乳白玉砂", "en": "Milky frost" },
+    { "hex": "#cbd2d6", "zh": "冷霧灰玻", "en": "Cool fog" },
+    { "hex": "#c89962", "zh": "琥珀暖玻", "en": "Amber glass" },
+    { "hex": "#2a3940", "zh": "煙燻青黑", "en": "Smoked teal" }
+  ],
+  "glassBorderColor": [
+    { "hex": "#2d3033", "zh": "霧黑鋁", "en": "Matte black aluminium" },
+    { "hex": "#684a2e", "zh": "古銅棕", "en": "Bronze" },
+    { "hex": "#185861", "zh": "低鐵青", "en": "Low-iron teal" },
+    { "hex": "#606468", "zh": "陽極銀", "en": "Anodised silver" },
+    { "hex": "#b8d4da", "zh": "月銀白", "en": "Moon silver" }
+  ]
+}

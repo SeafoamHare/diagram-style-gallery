@@ -1,0 +1,130 @@
+[data-field="wallTexture"] .mat-preview { background: var(--sw-bg); }
+[data-val="pcone"] .mat-preview {
+  background:
+    radial-gradient(circle, var(--sw-ink) 1.4px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(90deg, var(--sw-line) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--sw-bg);
+}
+[data-val="cedar"] .mat-preview {
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0 7px, var(--sw-line) 7px 8px, rgba(25, 25, 24, 0.04) 8px 15px, var(--sw-line) 15px 16px),
+    var(--sw-bg);
+}
+[data-val="grid"] .mat-preview {
+  background:
+    linear-gradient(var(--sw-line) 1px, transparent 1px) 0 0 / 10px 10px,
+    linear-gradient(90deg, var(--sw-line) 1px, transparent 1px) 0 0 / 10px 10px,
+    var(--sw-bg);
+}
+[data-val="dots"] .mat-preview {
+  background:
+    radial-gradient(circle, var(--sw-ink) 1px, transparent 1.1px) 0 0 / 8px 8px,
+    var(--sw-bg);
+}
+[data-val="washi"] .mat-preview {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 5px, var(--sw-line) 5px 6px, transparent 6px 11px),
+    var(--sw-bg);
+}
+[data-val="crt"] .mat-preview {
+  background:
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0 2px, transparent 2px 4px),
+    var(--sw-bg);
+}
+
+[data-glass-preset="none"] .mat-preview {
+  border: 1px dashed rgba(30, 32, 36, 0.35);
+  background: transparent;
+}
+[data-glass-preset="fluted"] .mat-preview {
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0 2px, rgba(210, 220, 220, 0.6) 2px 4px, rgba(35, 45, 50, 0.22) 4px 5px);
+  border-top: 2px solid #2b2e31;
+  border-bottom: 2px solid #2b2e31;
+}
+[data-glass-preset="bronze"] .mat-preview {
+  background: linear-gradient(135deg, rgba(139, 105, 72, 0.52), rgba(105, 77, 52, 0.28));
+  border: 1px solid rgba(104, 74, 46, 0.55);
+}
+[data-glass-preset="frosted"] .mat-preview {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(232, 232, 226, 0.65));
+  border: 1px solid rgba(90, 94, 98, 0.35);
+}
+[data-glass-preset="clear"] .mat-preview {
+  background: linear-gradient(135deg, rgba(210, 238, 238, 0.55) 0 38%, rgba(255, 255, 255, 0.85) 42% 50%, rgba(210, 238, 238, 0.35) 54% 100%);
+  border: 1px solid rgba(24, 88, 97, 0.55);
+}
+[data-glass-preset="smoked"] .mat-preview {
+  background: linear-gradient(135deg, rgba(34, 42, 46, 0.62), rgba(18, 22, 26, 0.42));
+  border: 1px solid rgba(180, 205, 212, 0.45);
+}
+[data-glass-preset="zone"] .mat-preview {
+  background: linear-gradient(90deg, #dfe4ea 0 48%, transparent 48% 52%, #dfe4ea 52%);
+  border-radius: 5px;
+}
+[data-glass-preset="market"] .mat-preview {
+  background:
+    radial-gradient(ellipse 9px 8px at 50% 100%, #bfd8e2 88%, #6b7683 90% 99%, transparent) 0 0 / 18px 8px repeat-x,
+    linear-gradient(#dfe4ea, #dfe4ea) 0 8px / 100% 100% no-repeat;
+  border-radius: 0 0 5px 5px;
+}
+[data-glass-preset="platform"] .mat-preview {
+  background: linear-gradient(0deg, transparent 0 3px, #ffd21f 3px 6px, #f6f8f7 6px);
+  border: 1px solid #7d8583;
+}
+[data-glass-preset="fence"] .mat-preview {
+  background:
+    repeating-linear-gradient(90deg, #22302c 0 1px, transparent 1px 6px) 0 0 / 100% 7px no-repeat,
+    #f0e7d4;
+  border: 1px solid #22302c;
+  border-top: 0;
+}
+[data-glass-preset="mosaic"] .mat-preview {
+  background:
+    repeating-linear-gradient(90deg, #e9e6dc 0 4px, #24282d 4px 5px, #5fa8e6 5px 9px, #24282d 9px 10px) 0 0 / 100% 5px no-repeat,
+    #3a4047;
+  border: 1px solid #7b848d;
+}
+[data-glass-preset="garden"] .mat-preview {
+  background:
+    radial-gradient(ellipse 8px 7px at 50% 100%, #6fae8a 96%, transparent) 0 100% / 14px 8px repeat-x,
+    #d8ecdb;
+  border-radius: 5px;
+}
+[data-glass-preset="stone-gate"] .mat-preview {
+  background:
+    radial-gradient(ellipse 14px 7px at 50% 100%, #d9c3af 82%, #6b4f45 84% 98%, transparent 100%) 50% 0 / 32px 7px no-repeat,
+    linear-gradient(transparent 0 7px, #6b4f45 7px 9px, transparent 9px),
+    linear-gradient(90deg, #6b4f45 0 1px, #ead9c8 1px 3px, #6b4f45 3px 4px, #ead9c8 4px calc(100% - 4px), #6b4f45 calc(100% - 4px) calc(100% - 3px), #ead9c8 calc(100% - 3px) calc(100% - 1px), #6b4f45 0) 0 9px / 100% 100% no-repeat;
+}
+[data-glass-preset="scaffold"] .mat-preview {
+  background:
+    repeating-linear-gradient(90deg, #b99a5b 0 15px, #5f4e2c 15px 16px) 0 4px / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, #b99a5b 0 15px, #5f4e2c 15px 16px) 0 calc(100% - 4px) / 100% 3px no-repeat,
+    linear-gradient(90deg, transparent 6px, #b99a5b 6px 9px, transparent 9px calc(100% - 9px), #b99a5b calc(100% - 9px) calc(100% - 6px), transparent calc(100% - 6px)),
+    #1d2f33;
+}
+[data-glass-preset="palace-wall"] .mat-preview {
+  background:
+    radial-gradient(circle at 50% 0, #e0a92e 3.4px, transparent 3.6px) 0 3px / 7px 5px repeat-x,
+    linear-gradient(#e0a92e 0 3px, #a8322a 3px 11px, #e4ddcd 11px);
+  border: 1px solid #a8322a;
+  border-top: 0;
+}
+[data-glass-preset="rug"] .mat-preview {
+  background:
+    repeating-linear-gradient(0deg, #9a3f2b 0 1px, transparent 1px 4px) 0 0 / 4px 100% no-repeat,
+    repeating-linear-gradient(0deg, #9a3f2b 0 1px, transparent 1px 4px) 100% 0 / 4px 100% no-repeat,
+    conic-gradient(from 135deg at 50% 0, #9a3f2b 90deg, transparent 0) 4px 100% / 10px 5px repeat-x,
+    linear-gradient(90deg, transparent 4px, #ecd3b0 4px calc(100% - 4px), transparent calc(100% - 4px));
+}
+[data-glass-preset="bridge"] .mat-preview {
+  background:
+    radial-gradient(ellipse 50% 13px at 50% 14px, transparent 82%, #4a6273 84% 98%, transparent 100%) 0 0 / 100% 14px no-repeat,
+    linear-gradient(transparent 0 13px, #4a6273 13px 15px, #c6e2ef 15px);
+}
+[data-glass-preset="arcade"] .mat-preview {
+  background:
+    radial-gradient(ellipse 7px 6px at 50% 100%, #43466a 94%, transparent) 2px 3px / 18px 7px repeat-x,
+    linear-gradient(90deg, #b65c40 0 4px, transparent 4px calc(100% - 4px), #b65c40 calc(100% - 4px)),
+    linear-gradient(#b65c40 0 10px, #43466a 10px);
+}

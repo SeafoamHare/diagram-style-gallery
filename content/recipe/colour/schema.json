@@ -1,0 +1,9 @@
+{
+  "required": ["inkColor", "mutedColor", "accentColor", "trimColor"],
+  "properties": {
+    "inkColor": { "$ref": "../../colour.schema.json" },
+    "mutedColor": { "$ref": "../../colour.schema.json" },
+    "accentColor": { "$ref": "../../colour.schema.json" },
+    "trimColor": { "$ref": "../../colour.schema.json" }
+  }
+}

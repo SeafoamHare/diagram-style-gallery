@@ -1,0 +1,10 @@
+{
+  "required": ["glassType", "glassHardware", "glassColor", "glassBorderColor", "glassOpacity"],
+  "properties": {
+    "glassType": { "$ref": "glassType.json" },
+    "glassHardware": { "$ref": "glassHardware.json" },
+    "glassColor": { "$ref": "../../colour.schema.json" },
+    "glassBorderColor": { "$ref": "../../colour.schema.json" },
+    "glassOpacity": { "type": "number", "minimum": 0.08, "maximum": 0.92 }
+  }
+}

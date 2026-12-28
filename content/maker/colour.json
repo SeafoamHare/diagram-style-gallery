@@ -1,0 +1,41 @@
+{
+  "mainColor": [
+    { "hex": "#1b4f9c", "zh": "藍", "en": "Blue" },
+    { "hex": "#2f6b47", "zh": "綠", "en": "Green" },
+    { "hex": "#b4530a", "zh": "橘", "en": "Orange" },
+    { "hex": "#b3261e", "zh": "紅", "en": "Red" },
+    { "hex": "#5b3fa8", "zh": "紫", "en": "Purple" }
+  ],
+  "trimColor": [
+    { "hex": "#9c6d42", "zh": "暖橡木", "en": "Warm oak" },
+    { "hex": "#7b3d16", "zh": "深胡桃", "en": "Dark walnut" },
+    { "hex": "#cfc9be", "zh": "淺鋁灰", "en": "Pale aluminium" },
+    { "hex": "#2c6870", "zh": "氧化青鋼", "en": "Oxide teal" },
+    { "hex": "#d9a404", "zh": "包浩斯黃", "en": "Bauhaus yellow" },
+    { "hex": "#26282b", "zh": "霧黑鐵", "en": "Matte black iron" }
+  ],
+  "accentColor": [
+    { "hex": "#85421a", "zh": "胡桃褐", "en": "Walnut" },
+    { "hex": "#185861", "zh": "氧化青", "en": "Oxide teal" },
+    { "hex": "#9e3b20", "zh": "耐候鏽", "en": "Rust" },
+    { "hex": "#1b4f9c", "zh": "工程藍", "en": "Engineering blue" },
+    { "hex": "#2f6b47", "zh": "抹茶綠", "en": "Matcha green" },
+    { "hex": "#e2a45c", "zh": "琥珀金", "en": "Amber gold" }
+  ],
+  "inkColor": [
+    { "hex": "#1c1d1f", "zh": "炭墨", "en": "Charcoal" },
+    { "hex": "#1a2744", "zh": "藏青", "en": "Navy" },
+    { "hex": "#1f2e24", "zh": "墨松", "en": "Dark pine" },
+    { "hex": "#1d4499", "zh": "鈷藍", "en": "Cobalt" },
+    { "hex": "#eeede9", "zh": "石灰白", "en": "Limestone" },
+    { "hex": "#86f5ac", "zh": "磷光綠", "en": "Phosphor green" }
+  ],
+  "pairs": [
+    { "zh": "胡桃 × 板岩藍", "en": "Walnut × slate blue", "accentColor": "#85421a", "linkColor": "#27475e", "nodeHeroFill": "#faf4ea" },
+    { "zh": "玻璃青 × 鋼鐵藍", "en": "Glass teal × steel blue", "accentColor": "#185861", "linkColor": "#224668", "nodeHeroFill": "#f0f7f7" },
+    { "zh": "耐候鏽 × 冷鋼藍", "en": "Rust × cold steel", "accentColor": "#9e3b20", "linkColor": "#2a435c", "nodeHeroFill": "#f9f1ee" },
+    { "zh": "抹茶綠 × 焙茶棕", "en": "Matcha × hojicha", "accentColor": "#2f6b47", "linkColor": "#7a5230", "nodeHeroFill": "#edf4ef" },
+    { "zh": "琥珀金 × 月光青", "en": "Amber × moonlight", "accentColor": "#e2a45c", "linkColor": "#7ac0cc", "nodeHeroFill": "#2f271e" },
+    { "zh": "風格紅 × 鈷藍", "en": "De Stijl red × cobalt", "accentColor": "#c21e26", "linkColor": "#184799", "nodeHeroFill": "#fbefef" }
+  ]
+}
