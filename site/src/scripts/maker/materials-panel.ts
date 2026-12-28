@@ -7,6 +7,7 @@ import { byId, closest, keepFocus } from "../dom";
 import { language, t } from "../language";
 import { COLOURS, type ColourField, PAIRS, SIZES, limitsOf, nameOf } from "./choices";
 import { claim } from "./diagram";
+import { LOCKED, UNLOCKED } from "./padlock";
 import { type Layer, chooseColour, chooseGlass, choosePair, colourWith, isLocked, shuffle, toggleLock } from "./materials";
 import { changed, onChange, pictureChanged, state } from "./state";
 import { changeRecipe, recipeWith, remember } from "./style";
@@ -115,7 +116,7 @@ function layerCard({ id, name, summary, body }: LayerView, index: number) {
           </div>
         </div>
         <div class="layer-head-right">
-          <button class="lock-btn ${isLocked(id) ? "locked" : ""}" data-lock="${id}" title="${t(isLocked(id) ? "已鎖定（混搭時不變更）" : "未鎖定")}">${isLocked(id) ? "🔒" : "🔓"}</button>
+          <button class="lock-btn ${isLocked(id) ? "locked" : ""}" data-lock="${id}" title="${t(isLocked(id) ? "已鎖定（混搭時不變更）" : "未鎖定")}" aria-label="${t(isLocked(id) ? "已鎖定（混搭時不變更）" : "未鎖定")}" aria-pressed="${isLocked(id)}">${isLocked(id) ? LOCKED : UNLOCKED}</button>
           <span class="chev">${isOpen ? "▾" : "▸"}</span>
         </div>
       </div>
