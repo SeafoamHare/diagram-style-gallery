@@ -3,11 +3,12 @@ import { PARSE_ERRORS } from "../../../../core/parse/error.js";
 import { SITE } from "../../../../core/project.js";
 import { shortLabel } from "../../../../core/style/labels.js";
 import { buildPromptFromRecipe } from "../../../../core/style/prompt.js";
+import { defaultStyle } from "../../styles";
 import { promptForAI, specAddress } from "../ask-ai";
 import { isEnglish, language, t } from "../language";
 import { styleById } from "../own-styles";
 import { boxNamed, isMine, state } from "./state";
-import { DEFAULT_STYLE, isPublicAsIs } from "./style";
+import { isPublicAsIs } from "./style";
 
 const REWRITE = {
   zh: "請把下面的內容整理成流程步驟，只回覆步驟，不要說明。\n格式：\n- 第一行寫標題，用冒號結尾。\n- 之後一行一條連線：「步驟A -> 步驟B」。\n- 判斷用「？」結尾，每個答案各寫一行：「有庫存？ -> 出貨：有」「有庫存？ -> 通知客戶：沒有」。\n- 每個步驟 12 字以內；同一個步驟每次都用一樣的名字。\n- 不要加原文沒有的步驟。",
@@ -19,7 +20,7 @@ export function linkErrorPrompt() {
   const { source, error } = state.mine;
   if (!error) return "";
   const why = t(PARSE_ERRORS[error.code as keyof typeof PARSE_ERRORS], error.detail ?? "");
-  const link = drawUrl(SITE, state.baseId || DEFAULT_STYLE, "");
+  const link = drawUrl(SITE, state.baseId || defaultStyle.id, "");
   return isEnglish()
     ? `The diagram link you gave me cannot be drawn. Line ${error.line}: ${why}\n\nThe text in it was:\n\n${source.trim()}\n\nPlease correct it and give me a new link: ${link}<text>, with the text encoded as encodeURIComponent does.`
     : `你給我的流程圖連結畫不出來。第 ${error.line} 行：${why}\n\n連結裡的文字是：\n\n${source.trim()}\n\n請修正後給我新的連結：${link}<文字>，文字要用 encodeURIComponent 編碼。`;

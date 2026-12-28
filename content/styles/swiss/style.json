@@ -2,7 +2,6 @@
   "name": { "zh": "瑞士國際主義地鐵圖", "en": "Swiss International · Transit System" },
   "category": "industrial",
   "mode": "light",
-  "featured": false,
   "tags": ["工業", "高對比", "極簡"],
   "inspiration": { "zh": "Massimo Vignelli 紐約地鐵圖與瑞士國際排印風格", "en": "Vignelli's New York subway map and Swiss typography" },
   "summary": {

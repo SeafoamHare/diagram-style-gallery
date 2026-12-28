@@ -2,7 +2,6 @@
   "name": { "zh": "石墨銅色（淺）", "en": "Graphite Copper · Light Preset" },
   "category": "presets",
   "mode": "light",
-  "featured": false,
   "basedOn": "diagram-design",
   "tags": ["金屬", "預設", "極簡"],
   "inspiration": { "zh": "精密製圖石墨筆芯與氧化紅銅", "en": "Drafting graphite and oxidised copper" },

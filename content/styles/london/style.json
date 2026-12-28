@@ -2,7 +2,6 @@
   "name": { "zh": "倫敦・路網與街牌", "en": "London · Lines & Street Signs" },
   "category": "city",
   "mode": "light",
-  "featured": false,
   "added": "2026-12-27",
   "tags": ["城市", "彩色", "高對比"],
   "inspiration": { "zh": "1933 年 Harry Beck 的地鐵路網圖、倫敦街道名牌、柯芬園市場的玻璃拱頂與紅色雙層巴士", "en": "Harry Beck's 1933 Underground diagram, London street nameplates, the glass arches of Covent Garden market and red double-decker buses" },

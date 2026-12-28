@@ -2,7 +2,6 @@
   "name": { "zh": "黑白印刷（淺）", "en": "Mono-Print · Light Preset" },
   "category": "presets",
   "mode": "light",
-  "featured": false,
   "basedOn": "diagram-design",
   "tags": ["單色", "印刷", "預設"],
   "inspiration": { "zh": "黑白雷射影印與經典教科書圖版", "en": "Laser copies and textbook plates" },

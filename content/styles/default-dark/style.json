@@ -2,7 +2,6 @@
   "name": { "zh": "編輯部深炭紙（深）", "en": "Default Editorial · Dark Preset" },
   "category": "presets",
   "mode": "dark",
-  "featured": false,
   "basedOn": "diagram-design",
   "tags": ["編輯部", "預設", "深色", "襯線"],
   "inspiration": { "zh": "深夜書房精裝出版風", "en": "A hardback edition in a late-night study" },

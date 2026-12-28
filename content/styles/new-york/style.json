@@ -2,7 +2,6 @@
   "name": { "zh": "紐約・地鐵與街頭", "en": "New York · Subway & Street" },
   "category": "city",
   "mode": "dark",
-  "featured": false,
   "added": "2026-12-27",
   "tags": ["城市", "深色", "高對比"],
   "inspiration": { "zh": "地鐵站的黑底白線指示牌與馬賽克牆磚、大道上的雙線標線、街上的黃色計程車", "en": "Black subway signs with a white line, mosaic station walls, the double lines painted on the avenues and the yellow cabs that queue along them" },

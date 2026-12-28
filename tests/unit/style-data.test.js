@@ -100,7 +100,7 @@ test("a style with a mistake is refused with a reason", () => {
     [neither, /^it has no "recipe", or it has no "cssVars"$/],
     [{ ...good, sparkle: 1 }, /^sparkle is an unknown field$/],
     [{ ...good, mode: "dim" }, /^mode is "dim", not one of light, dark$/],
-    [{ ...good, featured: "no" }, /^featured is not of type boolean$/],
+    [{ ...good, tags: "綠色" }, /^tags is not of type array$/],
     [{ ...good, name: { zh: "抹茶" } }, /^name has no "en"$/],
     [{ ...good, spec: { zh: "抹茶", en: " " } }, /^spec › en is " ", which does not match/],
     [{ ...good, swatches: [good.swatches[0], { ...good.swatches[1], hex: "white" }] }, /^swatches › 2 › hex is "white"/],

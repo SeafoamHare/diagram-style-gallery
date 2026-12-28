@@ -1,12 +1,9 @@
-import galleryFile from "../../../content/gallery.json";
 import { escapeHtml } from "../../../core/text.js";
 import { type Lang, local, thumbPath } from "../addresses";
-import { say } from "../interface";
 import { drawSample } from "../pictures";
-import type { Diagram } from "../styles";
+import { type Diagram, diagramName } from "../styles";
 import { type ShownStyle, isDrawn } from "./shown-styles";
 
-export const diagramName = (diagram: Diagram, lang: Lang) => say(lang, galleryFile.diagramLabels[diagram]);
 const drawn = (style: ShownStyle, diagram: Diagram, prefix: string, lang: Lang, tag: "div" | "span") => {
   if (!style.recipe) throw new Error(`"${style.id}" cannot be drawn`);
   return `<${tag} class="custom-svg-thumb${diagram === "everyday" ? " is-whole" : ""}" style="background:${style.recipe.wallColor}">${drawSample(diagram, style.recipe, prefix, lang)}</${tag}>`;

@@ -1,4 +1,6 @@
 import galleryFile from "../../content/gallery.json";
+import { choose, inTurn } from "../../core/choose.js";
+import { config } from "./config";
 import type { Both } from "./styles";
 
 export type Text = string | string[];
@@ -17,4 +19,5 @@ const templateFiles = import.meta.glob<TemplateFile>("../../content/templates/*.
 
 export const templates: Template[] = galleryFile.templates.map((id) => ({ ...templateFiles[`../../content/templates/${id}.json`], id }));
 export const templateGroups = galleryFile.templateGroups;
+export const homeTemplates = choose(inTurn(templates, (template) => template.group, templateGroups.map(({ id }) => id)), 6, config.home?.templates);
 export const textOf = (text: Text) => (Array.isArray(text) ? text.join("\n") : text);

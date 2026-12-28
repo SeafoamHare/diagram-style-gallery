@@ -2,7 +2,6 @@
   "name": { "zh": "Risograph 雙色油印", "en": "Risograph · 2-Ink Cobalt & Coral" },
   "category": "art",
   "mode": "light",
-  "featured": true,
   "tags": ["藝術", "印刷", "紋理", "襯線"],
   "inspiration": { "zh": "獨立出版孔版雙色油印（鈷藍＋珊瑚紅錯版套印）", "en": "Indie two-ink risograph printing, slightly out of register" },
   "summary": {

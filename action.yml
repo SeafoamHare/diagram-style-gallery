@@ -8,8 +8,8 @@ inputs:
     description: Files and folders, separated by spaces or line breaks. A .md file has its Mermaid blocks drawn; a folder is searched for .mmd files.
     default: README.md
   style:
-    description: A style id. See the list with --list, or on https://seafoamhare.github.io/diagram-style-gallery/
-    default: blueprint
+    description: A style id. Without one, the default of the command is used. See the list with --list, or on https://seafoamhare.github.io/diagram-style-gallery/
+    default: ""
   dark:
     description: Also draw a version in this style for readers in dark mode.
     default: ""
@@ -39,7 +39,8 @@ runs:
         CHECK: ${{ inputs.check }}
       run: |
         read -r -d '' -a files <<< "$FILES" || true
-        options=(--style "$STYLE")
+        options=()
+        if [ -n "$STYLE" ]; then options+=(--style "$STYLE"); fi
         if [ -n "$DARK" ]; then options+=(--dark "$DARK"); fi
         if [ -n "$PAGE" ]; then options+=(--page "$PAGE"); fi
         if [ -n "$OUT" ]; then options+=(--out "$OUT"); fi

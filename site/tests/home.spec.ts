@@ -1,3 +1,5 @@
+import type { Page } from "playwright/test";
+import { config, gallery, recipeOf, templates } from "../../tests/content.js";
 import { SITE, boxes, copiedBy, expect, open, picture, source, styleInUse, test } from "./helpers";
 
 async function inTurn(items: Iterable<string>, visit: (path: string) => Promise<void>) {
@@ -5,17 +7,27 @@ async function inTurn(items: Iterable<string>, visit: (path: string) => Promise<
   await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await visit(queue.shift() ?? ""); }));
 }
 
+async function firstTemplate(page: Page) {
+  const id = await page.locator("[data-sample]").first().getAttribute("data-sample");
+  return templates.find((template) => template.id === id) ?? templates[0];
+}
+
 test("the home page shows the text and the picture it becomes, in several styles", async ({ page }) => {
   await page.goto("./");
   await expect(page).toHaveTitle(/流程圖產生器/);
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator("#heroText")).toContainText("客戶下單 -> 哪裡有貨？");
-  await expect(page.locator("#heroPic img")).toHaveAttribute("src", /porcelain-everyday/);
-  await page.click('[data-hero="synthwave"]');
-  await expect(page.locator("#heroPic img")).toHaveAttribute("src", /synthwave-everyday/);
-  await expect(page.locator('[data-hero="synthwave"]')).toBeFocused();
+  const styles = await page.locator("[data-hero]").evaluateAll((all) => all.map((button) => button.getAttribute("data-hero")));
+  const wanted = (config.home?.styles ?? []).filter((id: string) => gallery.styles.includes(id) && recipeOf(id));
+  expect(styles.slice(0, wanted.length)).toEqual(wanted);
+  expect(styles.length).toBeGreaterThanOrEqual(5);
+  const [first, last] = [styles[0], styles[styles.length - 1]];
+  await expect(page.locator("#heroPic img")).toHaveAttribute("src", new RegExp(`/${first}-everyday`));
+  await page.click(`[data-hero="${last}"]`);
+  await expect(page.locator("#heroPic img")).toHaveAttribute("src", new RegExp(`/${last}-everyday`));
+  await expect(page.locator(`[data-hero="${last}"]`)).toBeFocused();
   await page.click("#heroPic");
-  await expect(page).toHaveURL(/#style\/synthwave\/everyday$/);
+  await expect(page).toHaveURL(new RegExp(`#style/${last}/everyday$`));
   await expect(page.locator("#inspectorStageWrap svg")).toContainText("包裝出貨");
 });
 
@@ -24,10 +36,11 @@ test("a template can be changed at once and never costs the visitor their own te
   await source(page).fill("我的第一步\n我的第二步");
   await expect(picture(page)).toContainText("我的第二步");
   await page.click("#btnModeGallery");
-  await page.click('[data-sample="returns"]');
-  await expect(page).toHaveURL(/#template\/returns$/);
-  await expect(source(page)).toHaveValue(/客人提出退貨/);
-  await expect(boxes(page)).toHaveCount(7);
+  const template = await firstTemplate(page);
+  await page.click(`[data-sample="${template.id}"]`);
+  await expect(page).toHaveURL(new RegExp(`#template/${template.id}$`));
+  await expect(source(page)).toHaveValue(template.zh.text);
+  await expect(picture(page)).not.toContainText("我的第二步");
   await page.selectOption("#mineSample", "login");
   await expect(picture(page)).toContainText("會員登入");
   await page.click("#btnMineRestore");
@@ -70,8 +83,9 @@ test("the home page can be read before any script has run", async ({ browser, ba
   await page.goto("./");
   await expect(page.locator(".card")).toHaveCount(57);
   await expect(page.locator("#heroText")).toContainText("客戶下單");
+  const template = await firstTemplate(page);
   await page.click("#heroSamples a");
-  await expect(page.locator("h1")).toHaveText("請假流程圖");
+  await expect(page.locator("h1")).toHaveText(template.zh.page.heading);
   await page.goto("./");
   await page.click("#btnLang");
   await expect(page.locator("h1")).toHaveText(/polished flowchart/);

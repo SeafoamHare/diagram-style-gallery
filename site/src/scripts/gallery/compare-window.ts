@@ -1,11 +1,11 @@
 import { escapeHtml } from "../../../../core/text.js";
-import type { Diagram } from "../../styles";
+import { type Diagram, diagramName } from "../../styles";
 import { siteAddress } from "../ask-ai";
 import { byId, closest } from "../dom";
 import { language, t } from "../language";
 import { address, leaveWindow, updateAddress } from "../router";
 import type { ShownStyle } from "../shown-styles";
-import { diagramName, pictureIn } from "../style-picture";
+import { pictureIn } from "../style-picture";
 import { shareLink } from "../toast";
 import { compareOnly, comparedStyles, knownOf } from "./compared";
 import { chosenDiagram } from "./grid";

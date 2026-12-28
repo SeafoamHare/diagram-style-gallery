@@ -2,7 +2,6 @@
   "name": { "zh": "工程藍圖（淺）", "en": "Blueprint · Light Preset" },
   "category": "presets",
   "mode": "light",
-  "featured": true,
   "basedOn": "diagram-design",
   "tags": ["工程", "預設", "極簡"],
   "inspiration": { "zh": "傳統建築工程藍圖與系統白皮書", "en": "Classic engineering blueprints and system white papers" },

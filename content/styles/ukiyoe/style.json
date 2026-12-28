@@ -2,7 +2,6 @@
   "name": { "zh": "浮世繪和紙版畫", "en": "Ukiyo-e · Washi Woodblock Print" },
   "category": "art",
   "mode": "light",
-  "featured": false,
   "tags": ["藝術", "印刷", "紋理", "襯線"],
   "inspiration": { "zh": "江戶木版浮世繪・藍染與朱紅落款印章", "en": "Edo woodblock prints: indigo dye and a vermilion seal" },
   "summary": {

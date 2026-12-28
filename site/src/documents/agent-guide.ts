@@ -3,7 +3,7 @@ import { COMMAND, REPO, SITE } from "../../../core/project.js";
 import interfaceInEnglish from "../../../content/i18n/interface.en.json";
 import { address, guidePath, specPath } from "../addresses";
 import { guides } from "../gallery";
-import { adaptedFrom, drawableStyles, moods, styles, uses } from "../styles";
+import { adaptedFrom, defaultStyle, drawableStyles, moods, styles, uses } from "../styles";
 
 const inEnglish: Record<string, string> = interfaceInEnglish;
 const EXAMPLE = "flowchart TD\n  start([Order arrives]) --> stock{In stock?}\n  stock -->|yes| ship[Pack and ship]:::core\n  stock -->|no| wait[Tell the customer]";
@@ -37,11 +37,11 @@ Write Mermaid: \`flowchart\`, \`sequenceDiagram\` or \`stateDiagram-v2\`. Class,
 
 <text> is the Mermaid text, or plain steps such as "A -> B", percent-encoded as encodeURIComponent does (line breaks are %0A, spaces %20). The page opens with the finished picture and PNG and SVG downloads. Example:
 
-    ${SITE}#draw/blueprint/${encodeURIComponent(EXAMPLE).replace(/\(/g, "%28").replace(/\)/g, "%29")}
+    ${SITE}#draw/${defaultStyle.id}/${encodeURIComponent(EXAMPLE).replace(/\(/g, "%28").replace(/\)/g, "%29")}
 
 Inside a Markdown link, encode parentheses too: %28 and %29. Leave a space after the link. Chinese and other letters may stay as they are; %, # and line breaks may not.
 
-Add a page shape after the style for slides and paper: \`#draw/blueprint@16:9/<text>\`, \`#draw/blueprint@a4/<text>\`.
+Add a page shape after the style for slides and paper: \`#draw/${defaultStyle.id}@16:9/<text>\`, \`#draw/${defaultStyle.id}@a4/<text>\`.
 
 Text after # stays in the browser and is not sent to the server.
 

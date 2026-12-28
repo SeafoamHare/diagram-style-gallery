@@ -5,6 +5,7 @@ export const read = (path) => readFileSync(new URL(path, CONTENT), "utf8");
 export const json = (path) => JSON.parse(read(path));
 export const asText = (value) => (Array.isArray(value) ? value.join("\n") : value);
 
+export const config = json("../config.json");
 export const gallery = json("gallery.json");
 export const recipeOf = (id) => json(`styles/${id}/style.json`).recipe;
 export const example = json("example.json");

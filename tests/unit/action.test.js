@@ -20,13 +20,13 @@ function given(values) {
 test("every input of the action reaches the command", () => {
   assert.deepEqual(inputs.map(({ name }) => name), ["files", "style", "dark", "page", "out", "write", "check"]);
   for (const { name } of inputs) assert.match(steps, new RegExp(`${name.toUpperCase()}: \\$\\{\\{ inputs\\.${name} \\}\\}`), name);
-  assert.deepEqual(given({}), ["/action/cli/index.js", "README.md", "--style", "blueprint"]);
+  assert.deepEqual(given({}), ["/action/cli/index.js", "README.md"]);
   assert.deepEqual(given({ files: "README.md docs", style: "swiss", dark: "crt", page: "a4", out: "my pictures", write: "true", check: "true" }),
     ["/action/cli/index.js", "README.md", "docs", "--style", "swiss", "--dark", "crt", "--page", "a4", "--out", "my pictures", "--write", "--check"]);
 });
 
 test("files may be on lines of their own", () => {
-  assert.deepEqual(given({ files: "README.md\ndocs  more\n" }), ["/action/cli/index.js", "README.md", "docs", "more", "--style", "blueprint"]);
+  assert.deepEqual(given({ files: "README.md\ndocs  more\n" }), ["/action/cli/index.js", "README.md", "docs", "more"]);
 });
 
 test("what someone puts into an input is not run", () => {

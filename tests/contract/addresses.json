@@ -273,7 +273,7 @@
  "en/index.html": {
   "lang": "en",
   "title": "Free flowchart maker with 54 Mermaid styles, no sign-up",
-  "description": "Turn plain steps or Mermaid flowcharts into styled diagrams: blueprint, Bauhaus, risograph and 30 more. Download PNG or SVG. Free, no account.",
+  "description": "Turn plain steps or Mermaid flowcharts into styled diagrams: blueprint, Bauhaus, risograph and 51 more. Download PNG or SVG. Free, no account.",
   "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/",
   "languages": [
    "en https://seafoamhare.github.io/diagram-style-gallery/en/",
@@ -1746,7 +1746,7 @@
   "card": "XQj7OqOxDX",
   "anchors": "47DEQpj8HB",
   "leads": "dH0PZDRnRJ",
-  "words": "aSvKKgu6lT"
+  "words": "VqdatFbDbi"
  },
  "styles/bauhaus.html": {
   "lang": "zh-Hant",
@@ -1763,7 +1763,7 @@
   "card": "_E6LiOYU7o",
   "anchors": "47DEQpj8HB",
   "leads": "H7HMwTKXly",
-  "words": "zig8Rpg56h"
+  "words": "DWRyUK34Ez"
  },
  "styles/blueprint-dark.html": {
   "lang": "zh-Hant",
@@ -1780,7 +1780,7 @@
   "card": "fIMXlqB3RF",
   "anchors": "47DEQpj8HB",
   "leads": "IyNfIj-5r4",
-  "words": "s0s-Jjhhgc"
+  "words": "PMmdsn_J05"
  },
  "styles/blueprint.html": {
   "lang": "zh-Hant",
@@ -1797,7 +1797,7 @@
   "card": "bG7Qz2maY5",
   "anchors": "47DEQpj8HB",
   "leads": "CMmxWUtvGC",
-  "words": "9nR9Bwf_ri"
+  "words": "G5UV88RcJQ"
  },
  "styles/braun.html": {
   "lang": "zh-Hant",
@@ -1814,7 +1814,7 @@
   "card": "o9Msohq7T7",
   "anchors": "47DEQpj8HB",
   "leads": "g74gaM8RuZ",
-  "words": "omCS4fUhj9"
+  "words": "5EOUmBdvkP"
  },
  "styles/concrete-atelier.html": {
   "lang": "zh-Hant",
@@ -1831,7 +1831,7 @@
   "card": "CUHux4re0u",
   "anchors": "47DEQpj8HB",
   "leads": "CfuyA7p0nM",
-  "words": "asRH3vu97V"
+  "words": "FcCSS3iXt-"
  },
  "styles/concrete-bronze.html": {
   "lang": "zh-Hant",
@@ -1848,7 +1848,7 @@
   "card": "BOEZGlbdFt",
   "anchors": "47DEQpj8HB",
   "leads": "83fuDQ8Qgq",
-  "words": "N6Ych8V-fq"
+  "words": "ZiYLRr4hKd"
  },
  "styles/concrete-cedar.html": {
   "lang": "zh-Hant",
@@ -1865,7 +1865,7 @@
   "card": "X6ZUTiBuwG",
   "anchors": "47DEQpj8HB",
   "leads": "c6W160OUIm",
-  "words": "4UZ7w6ZCI5"
+  "words": "bUFqVxmxmx"
  },
  "styles/concrete-clear.html": {
   "lang": "zh-Hant",
@@ -1882,7 +1882,7 @@
   "card": "0dn9ozi2nb",
   "anchors": "47DEQpj8HB",
   "leads": "VEb3v0kY9r",
-  "words": "uJ9595YPC3"
+  "words": "EE7AegPtDq"
  },
  "styles/concrete-fluted.html": {
   "lang": "zh-Hant",
@@ -1899,7 +1899,7 @@
   "card": "ZycmWN1PpK",
   "anchors": "47DEQpj8HB",
   "leads": "PXYtFqhHoG",
-  "words": "QBBQRoklEP"
+  "words": "ztBeBAOkwZ"
  },
  "styles/concrete-frosted.html": {
   "lang": "zh-Hant",
@@ -1916,7 +1916,7 @@
   "card": "GtM-_siY7Q",
   "anchors": "47DEQpj8HB",
   "leads": "6vE3c72Wt6",
-  "words": "1Ei-q30lph"
+  "words": "2Y61sXR5Z6"
  },
  "styles/concrete-glass.html": {
   "lang": "zh-Hant",
@@ -1933,7 +1933,7 @@
   "card": "eWjM8Jro69",
   "anchors": "47DEQpj8HB",
   "leads": "GC8DG1St86",
-  "words": "gzFNr2ZGCu"
+  "words": "fLjsNl8zSU"
  },
  "styles/concrete-light.html": {
   "lang": "zh-Hant",
@@ -1950,7 +1950,7 @@
   "card": "i8xGvmgwjJ",
   "anchors": "47DEQpj8HB",
   "leads": "x1NM6E8NGs",
-  "words": "yyCjkTL6-5"
+  "words": "Xi6QBXUDOu"
  },
  "styles/concrete-shadow.html": {
   "lang": "zh-Hant",
@@ -1967,7 +1967,7 @@
   "card": "x277A2IEf0",
   "anchors": "47DEQpj8HB",
   "leads": "GoNUtnEFcj",
-  "words": "7jA1t7QC3s"
+  "words": "jYFpNGM7fF"
  },
  "styles/concrete-wood.html": {
   "lang": "zh-Hant",
@@ -1984,7 +1984,7 @@
   "card": "0YDmD3j5wy",
   "anchors": "47DEQpj8HB",
   "leads": "7hXllCW52o",
-  "words": "XfkTX9HQHE"
+  "words": "9HHkwOFDAm"
  },
  "styles/concrete.html": {
   "lang": "zh-Hant",
@@ -2001,7 +2001,7 @@
   "card": "_0KM4soD4N",
   "anchors": "47DEQpj8HB",
   "leads": "YspuPB74Yh",
-  "words": "HUieEXFXCK"
+  "words": "v1p-M0CRj-"
  },
  "styles/constructivism.html": {
   "lang": "zh-Hant",
@@ -2018,7 +2018,7 @@
   "card": "H4DqUyEstr",
   "anchors": "47DEQpj8HB",
   "leads": "-cXwsln5TQ",
-  "words": "PsAF71UUD2"
+  "words": "1OAma6hDdt"
  },
  "styles/crt.html": {
   "lang": "zh-Hant",
@@ -2035,7 +2035,7 @@
   "card": "1UMAL4j_O-",
   "anchors": "47DEQpj8HB",
   "leads": "2ZPjqfXypr",
-  "words": "zEJwQWOU2Y"
+  "words": "WGamIQN4W9"
  },
  "styles/deco-gold.html": {
   "lang": "zh-Hant",
@@ -2052,7 +2052,7 @@
   "card": "e9K18mqlT2",
   "anchors": "47DEQpj8HB",
   "leads": "pg1Yh8P82p",
-  "words": "HAHxg0EltR"
+  "words": "xhlZgBrFho"
  },
  "styles/default-dark.html": {
   "lang": "zh-Hant",
@@ -2069,7 +2069,7 @@
   "card": "mQEhpn1rrl",
   "anchors": "47DEQpj8HB",
   "leads": "F7_C5x3ohw",
-  "words": "D6pijXfPnJ"
+  "words": "NrmHUCCJMm"
  },
  "styles/default.html": {
   "lang": "zh-Hant",
@@ -2086,7 +2086,7 @@
   "card": "tMbm9MYw1p",
   "anchors": "47DEQpj8HB",
   "leads": "ysgSIIehtX",
-  "words": "asCm7zKevU"
+  "words": "fVAFMACfoB"
  },
  "styles/explore.html": {
   "lang": "zh-Hant",
@@ -2103,7 +2103,7 @@
   "card": "K9RdprXE5m",
   "anchors": "47DEQpj8HB",
   "leads": "EFX5qbGptq",
-  "words": "orIW-K7KOt"
+  "words": "A8Bk2Jh52G"
  },
  "styles/full-dotted.html": {
   "lang": "zh-Hant",
@@ -2120,7 +2120,7 @@
   "card": "YfJKTwdspl",
   "anchors": "47DEQpj8HB",
   "leads": "8mtjPYntar",
-  "words": "KalLWd6n3_"
+  "words": "l7gJjhh-Iy"
  },
  "styles/graphite-dark.html": {
   "lang": "zh-Hant",
@@ -2137,7 +2137,7 @@
   "card": "nsGYLsdSjA",
   "anchors": "47DEQpj8HB",
   "leads": "s33RaTePs8",
-  "words": "fPdr69hS2K"
+  "words": "KCFMi9xlQK"
  },
  "styles/graphite.html": {
   "lang": "zh-Hant",
@@ -2154,7 +2154,7 @@
   "card": "SQRKiFtUf8",
   "anchors": "47DEQpj8HB",
   "leads": "UIw8IxrFwp",
-  "words": "I7dGc_DNa7"
+  "words": "AcYcoDAl9E"
  },
  "styles/homework-grid.html": {
   "lang": "zh-Hant",
@@ -2171,7 +2171,7 @@
   "card": "BbltAah-DK",
   "anchors": "47DEQpj8HB",
   "leads": "Q3-zoJbLMI",
-  "words": "y4vr3a7YsG"
+  "words": "u7KECDNtl3"
  },
  "styles/indigo-amber.html": {
   "lang": "zh-Hant",
@@ -2188,7 +2188,7 @@
   "card": "2982rcnO37",
   "anchors": "47DEQpj8HB",
   "leads": "l5u7XB8_wT",
-  "words": "RKaG7U1wdJ"
+  "words": "5nUkquYvGX"
  },
  "styles/klein-blue.html": {
   "lang": "zh-Hant",
@@ -2205,7 +2205,7 @@
   "card": "z4u6Q2tJVs",
   "anchors": "47DEQpj8HB",
   "leads": "iVbnYCmxWz",
-  "words": "YVATjBmsr9"
+  "words": "OtqTeq5zfw"
  },
  "styles/macaron.html": {
   "lang": "zh-Hant",
@@ -2222,7 +2222,7 @@
   "card": "jNxMW53KTu",
   "anchors": "47DEQpj8HB",
   "leads": "nuSZUlbUpM",
-  "words": "JrY1lT-aQk"
+  "words": "MdAvj2ySCi"
  },
  "styles/matcha.html": {
   "lang": "zh-Hant",
@@ -2239,7 +2239,7 @@
   "card": "hyOFLQwYn6",
   "anchors": "47DEQpj8HB",
   "leads": "BpN4A-rUPi",
-  "words": "krsAFP8HDP"
+  "words": "mfO6XQtafE"
  },
  "styles/memphis.html": {
   "lang": "zh-Hant",
@@ -2256,7 +2256,7 @@
   "card": "KWOvRe6BhJ",
   "anchors": "47DEQpj8HB",
   "leads": "OpT9fmiqTH",
-  "words": "XFs6FZ3tWM"
+  "words": "IPPpUwHyLP"
  },
  "styles/mondrian.html": {
   "lang": "zh-Hant",
@@ -2273,7 +2273,7 @@
   "card": "yeHmU-VJGO",
   "anchors": "47DEQpj8HB",
   "leads": "ZS5uRPU2fx",
-  "words": "4PsTP1hMFd"
+  "words": "wH5iz4XDmE"
  },
  "styles/mono-print-dark.html": {
   "lang": "zh-Hant",
@@ -2290,7 +2290,7 @@
   "card": "rk3N3ogzz2",
   "anchors": "47DEQpj8HB",
   "leads": "tX_M0Y5dQc",
-  "words": "4vYt6iAjwQ"
+  "words": "VpIMFORquH"
  },
  "styles/mono-print.html": {
   "lang": "zh-Hant",
@@ -2307,7 +2307,7 @@
   "card": "xsNZui7MBs",
   "anchors": "47DEQpj8HB",
   "leads": "AhJ_7ioJWQ",
-  "words": "XHTwXGJErQ"
+  "words": "wIDOhe9k11"
  },
  "styles/motion.html": {
   "lang": "zh-Hant",
@@ -2341,7 +2341,7 @@
   "card": "T0T4u1WrlE",
   "anchors": "47DEQpj8HB",
   "leads": "90V3AcrEb-",
-  "words": "MZwcR4D7uR"
+  "words": "6g7SjRLLjN"
  },
  "styles/riso-pink-green.html": {
   "lang": "zh-Hant",
@@ -2358,7 +2358,7 @@
   "card": "HFCPJDjMuR",
   "anchors": "47DEQpj8HB",
   "leads": "wz3Qo_0Ivi",
-  "words": "Zk447vd5kf"
+  "words": "Ug98BA_ibS"
  },
  "styles/risograph.html": {
   "lang": "zh-Hant",
@@ -2375,7 +2375,7 @@
   "card": "lilnyN8RO8",
   "anchors": "47DEQpj8HB",
   "leads": "S0n9jEfSCP",
-  "words": "2koIax2JNS"
+  "words": "KvDk7z9ONA"
  },
  "styles/seventies.html": {
   "lang": "zh-Hant",
@@ -2392,7 +2392,7 @@
   "card": "Z1Q3n1A9OD",
   "anchors": "47DEQpj8HB",
   "leads": "InCfGwyIUj",
-  "words": "2QC-Udj_u2"
+  "words": "b5EIpQC0wy"
  },
  "styles/sketchy.html": {
   "lang": "zh-Hant",
@@ -2409,7 +2409,7 @@
   "card": "2xN5dOt8w2",
   "anchors": "47DEQpj8HB",
   "leads": "lqc5R7NtlY",
-  "words": "wOsjKu5Eq3"
+  "words": "At8i2JWb9o"
  },
  "styles/swiss-red-poster.html": {
   "lang": "zh-Hant",
@@ -2426,7 +2426,7 @@
   "card": "yculnyfeEW",
   "anchors": "47DEQpj8HB",
   "leads": "tXcUiPmZg2",
-  "words": "ekvzLU3wtj"
+  "words": "0dm8-uj7FD"
  },
  "styles/swiss.html": {
   "lang": "zh-Hant",
@@ -2443,7 +2443,7 @@
   "card": "hBDMOkDwb5",
   "anchors": "47DEQpj8HB",
   "leads": "wb49MwO5Lj",
-  "words": "kEuH9_k6jg"
+  "words": "HkIJU9HTlW"
  },
  "styles/synthwave.html": {
   "lang": "zh-Hant",
@@ -2460,7 +2460,7 @@
   "card": "TUGoCenZ5A",
   "anchors": "47DEQpj8HB",
   "leads": "tgxIkbSgKZ",
-  "words": "mL8UKOrpMg"
+  "words": "Dkcr7JOzS-"
  },
  "styles/terminal.html": {
   "lang": "zh-Hant",
@@ -2477,7 +2477,7 @@
   "card": "Xr1B3KWRjb",
   "anchors": "47DEQpj8HB",
   "leads": "7zqjV51T_f",
-  "words": "hDmVPnfOH-"
+  "words": "5WBM5LnZyu"
  },
  "styles/ukiyoe.html": {
   "lang": "zh-Hant",
@@ -2494,7 +2494,7 @@
   "card": "a5pNG25Qwa",
   "anchors": "47DEQpj8HB",
   "leads": "2hhxD3KZIC",
-  "words": "MgOLdIFoOJ"
+  "words": "wq2NhfxHVl"
  },
  "templates/complaints.html": {
   "lang": "zh-Hant",
@@ -3625,7 +3625,7 @@
   "card": "QW-Wjvu4mD",
   "anchors": "xHg2Hmhpry",
   "leads": "p7udonWHuU",
-  "words": "dQd2-SXiuZ"
+  "words": "voi6W7VSRl"
  },
  "styles/paris.html": {
   "lang": "zh-Hant",
@@ -3642,7 +3642,7 @@
   "card": "kfcGb2ogdp",
   "anchors": "xHg2Hmhpry",
   "leads": "qg3rEC7IWI",
-  "words": "TBSxvwjDWi"
+  "words": "T1DWA6Vb77"
  },
  "styles/tokyo.html": {
   "lang": "zh-Hant",
@@ -3659,7 +3659,7 @@
   "card": "qnrrkF0iJH",
   "anchors": "xHg2Hmhpry",
   "leads": "p6QoQ-kiqk",
-  "words": "45PB2PSue2"
+  "words": "SbeUGy7_n9"
  },
  "styles/beijing.html": {
   "lang": "zh-Hant",
@@ -3676,7 +3676,7 @@
   "card": "7W0RYAK5AV",
   "anchors": "xHg2Hmhpry",
   "leads": "hnK7_fq3UK",
-  "words": "at6C49Yp5-"
+  "words": "pK8qelz6Pr"
  },
  "styles/dubai.html": {
   "lang": "zh-Hant",
@@ -3693,7 +3693,7 @@
   "card": "lf2V353vY3",
   "anchors": "xHg2Hmhpry",
   "leads": "pYW8riHYwc",
-  "words": "JXUEVw0pbU"
+  "words": "y5BJx7jK-o"
  },
  "styles/hong-kong.html": {
   "lang": "zh-Hant",
@@ -3710,7 +3710,7 @@
   "card": "vMAmD4nv2X",
   "anchors": "xHg2Hmhpry",
   "leads": "TDEc_FM5Sz",
-  "words": "hmMwQgbnp9"
+  "words": "hTWZ8ptp1U"
  },
  "styles/new-york.html": {
   "lang": "zh-Hant",
@@ -3727,7 +3727,7 @@
   "card": "OxiQp90yl3",
   "anchors": "xHg2Hmhpry",
   "leads": "sT6s40seIu",
-  "words": "qI7sXxv2Qm"
+  "words": "NKqVN9rVUo"
  },
  "styles/shanghai.html": {
   "lang": "zh-Hant",
@@ -3744,7 +3744,7 @@
   "card": "s9NygBL1Oj",
   "anchors": "xHg2Hmhpry",
   "leads": "9T9S5edBB3",
-  "words": "SyeuakIv_4"
+  "words": "QK7t_rGvN0"
  },
  "styles/singapore.html": {
   "lang": "zh-Hant",
@@ -3761,7 +3761,7 @@
   "card": "ScSxYQhCgo",
   "anchors": "xHg2Hmhpry",
   "leads": "4nNilV4JXO",
-  "words": "_kZGQKCO3N"
+  "words": "-8kcub4vmQ"
  },
  "styles/sydney.html": {
   "lang": "zh-Hant",
@@ -3778,7 +3778,7 @@
   "card": "rxqc089lMq",
   "anchors": "xHg2Hmhpry",
   "leads": "Nc26d2R2_U",
-  "words": "6qW7QJt9Ja"
+  "words": "d3BfGPFZk1"
  },
  "styles/taipei.html": {
   "lang": "zh-Hant",
@@ -3795,7 +3795,7 @@
   "card": "JQQ8KjN-gm",
   "anchors": "xHg2Hmhpry",
   "leads": "tDlKH0bsCz",
-  "words": "Jwola_O1Er"
+  "words": "3DFtN0tgzc"
  },
  "thumbs/en/london-architecture.webp": "exists",
  "thumbs/en/london-everyday.jpg": "exists",

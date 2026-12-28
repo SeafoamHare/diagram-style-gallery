@@ -2,7 +2,6 @@
   "name": { "zh": "暗室天光清水模", "en": "Nocturnal Concrete · Gallery Skylight" },
   "category": "concrete",
   "mode": "dark",
-  "featured": true,
   "tags": ["清水模", "光影", "玻璃", "木作", "深色"],
   "inspiration": { "zh": "Peter Zumthor 瓦爾斯溫泉 × 深夜混凝土藝廊", "en": "Zumthor's Therme Vals × a concrete gallery at night" },
   "summary": {

@@ -128,6 +128,7 @@ jobs:
 ```text
 core/       把文字和風格變成圖。沒有相依套件，不碰瀏覽器，也不讀寫檔案
 cli/        指令，建立在 core/ 之上
+config.json 首頁展示哪些風格和範本，以及其他挑選
 content/    風格、範本、教學、投稿和翻譯
 site/       用 Astro 建置的網站，只有這個資料夾有相依套件
 skills/     給 AI 工具安裝的 skill，由網站產生

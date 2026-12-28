@@ -2,7 +2,6 @@
   "name": { "zh": "互動點擊展開（Explore）", "en": "Interactive Click-to-Inspect Architecture" },
   "category": "interactive",
   "mode": "light",
-  "featured": true,
   "basedOn": "diagram-design",
   "tags": ["互動", "架構"],
   "inspiration": { "zh": "互動式技術導覽文件（內建零依賴點擊檢視面板）", "en": "Interactive technical tours with a built-in inspector" },

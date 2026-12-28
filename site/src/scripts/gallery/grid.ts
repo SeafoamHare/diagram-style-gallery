@@ -4,7 +4,7 @@ import { byId, closest, keepFocus } from "../dom";
 import { isAsWritten, language, t } from "../language";
 import { allStyles, ownStyles } from "../own-styles";
 import { type ShownStyle, inShownOrder } from "../shown-styles";
-import { card, categoriesOf, categoryTabs, inviteCard, useOptions } from "./cards";
+import { card, categoriesOf, categoryTabs, diagramOptions, inviteCard, useOptions } from "./cards";
 import { isCompared } from "./compared";
 import { favouriteCount, isFavourite } from "./favourites";
 
@@ -76,6 +76,7 @@ export function renderFilters() {
   byId("useSelect").innerHTML = useOptions(language());
   byId<HTMLSelectElement>("useSelect").value = filters.use;
   byId<HTMLSelectElement>("modeSelect").value = filters.mode;
+  byId("diagramSelect").innerHTML = diagramOptions(language());
   byId<HTMLSelectElement>("diagramSelect").value = diagram;
 }
 

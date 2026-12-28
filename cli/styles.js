@@ -1,17 +1,17 @@
 import { readFileSync } from "node:fs";
+import { choose, inTurn } from "../core/choose.js";
 import { isDarkHex } from "../core/draw/colour.js";
 import { decodeRecipe } from "../core/link.js";
 import { sanitizeRecipe, withMainColor } from "../core/style/recipe.js";
-import { readJson, submitted } from "./content.js";
+import { config, readJson, submitted } from "./content.js";
 import { LANG, say, wrong } from "./language.js";
 
-export const DEFAULT_STYLE = "blueprint";
-const BASE_STYLE = "concrete-fluted";
+const { categories, styles } = readJson("gallery.json");
+const drawable = styles.map((id) => ({ id, ...readJson(`styles/${id}/style.json`) })).filter((style) => style.recipe);
+const inMix = inTurn(drawable, (style) => style.category, categories.map(({ id }) => id), config.gallery?.mix);
+export const DEFAULT_STYLE = choose(inMix, 1, [config.defaultStyle])[0].id;
 
-const builtIn = readJson("gallery.json").styles
-  .map((id) => ({ id, ...readJson(`styles/${id}/style.json`) }))
-  .filter((style) => style.recipe)
-  .map(({ id, mode, name, recipe }) => ({ id, mode, name: name[LANG], label: name[LANG], recipe }));
+const builtIn = drawable.map(({ id, mode, name, recipe }) => ({ id, mode, name: name[LANG], label: name[LANG], recipe }));
 const community = submitted().map(({ id, name, author, recipe }) => ({
   id, mode: isDarkHex(recipe.wallColor) ? "dark" : "light", name, label: author ? `${name} (@${author})` : name, recipe: sanitizeRecipe(recipe, { frame: "none" }).recipe,
 }));
@@ -30,7 +30,7 @@ function fromFile(path, base) {
 }
 
 export function readStyle(value) {
-  const base = all.find((style) => style.id === BASE_STYLE).recipe;
+  const base = readJson("base-recipe.json");
   const link = value.match(/#r\/([\w-]+)/);
   if (link) {
     const shared = decodeRecipe(link[1], base);

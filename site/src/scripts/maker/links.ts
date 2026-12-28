@@ -1,7 +1,7 @@
 import { decodeDraw, decodeRecipe } from "../../../../core/link.js";
 import { findStyleId } from "../../../../core/style/find.js";
 import type { Shared } from "../../../../core/types";
-import { moodStyles } from "../../styles";
+import { defaultStyle, moodStyles } from "../../styles";
 import { t } from "../language";
 import { BASE_RECIPE } from "../own-styles";
 import { updateAddress } from "../router";
@@ -9,7 +9,7 @@ import { publicStyles } from "../shown-styles";
 import { toast } from "../toast";
 import { showBorrowed } from "./diagram";
 import { changed, state } from "./state";
-import { DEFAULT_STYLE, loadStyle, pickStyle, styleToDraw } from "./style";
+import { loadStyle, pickStyle, styleToDraw } from "./style";
 
 function openShared({ name, diagram, recipe, mine }: Shared, baseId = "") {
   if (mine) {
@@ -32,7 +32,7 @@ export function openDrawLink(hash: string) {
   const { styleId: asked, source, paper } = decodeDraw(hash);
   const styleId = findStyleId(asked, drawable, moodStyles);
   if (source.trim()) {
-    const { recipe, name, baseId } = styleToDraw(styleId || DEFAULT_STYLE);
+    const { recipe, name, baseId } = styleToDraw(styleId || defaultStyle.id);
     openShared({ name, recipe, diagram: "mine", mine: { source, title: "", paper } }, baseId);
     if (asked && !styleId) toast(t("找不到連結中的風格"));
     return;

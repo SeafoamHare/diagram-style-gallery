@@ -10,7 +10,7 @@ import { recipeOf } from "../content.js";
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const copy = mkdtempSync(join(tmpdir(), "dsg-submitted-"));
 after(() => rmSync(copy, { recursive: true }));
-for (const path of ["package.json", "core", "cli", "content"]) cpSync(join(ROOT, path), join(copy, path), { recursive: true, filter: (from) => basename(from) !== "specimens" });
+for (const path of ["package.json", "config.json", "core", "cli", "content"]) cpSync(join(ROOT, path), join(copy, path), { recursive: true, filter: (from) => basename(from) !== "specimens" });
 const run = (...args) => spawnSync(process.execPath, [join(copy, "cli/index.js"), ...args], { encoding: "utf8", env: { PATH: process.env.PATH, LC_ALL: "C" } });
 
 test("the command draws in a style that someone submitted", () => {

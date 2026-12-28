@@ -39,6 +39,12 @@ test("gallery.json lists every style, template and guide once", () => {
   for (const id of [...gallery.styles, ...gallery.templates, ...gallery.guides]) assert.match(id, ID);
 });
 
+test("every kind of diagram has one name in each language", () => {
+  assert.deepEqual(sorted(gallery.diagrams.map(({ id }) => id)), ["architecture", "everyday", "flowchart", "sequence"]);
+  for (const diagram of gallery.diagrams) inBoth(diagram, `gallery.json › ${diagram.id}`);
+  for (const lang of ["zh", "en"]) assert.equal(new Set(gallery.diagrams.map((diagram) => diagram[lang])).size, gallery.diagrams.length, lang);
+});
+
 for (const [id, style] of Object.entries(styles)) {
   test(`the style ${id} is complete`, () => {
     assert.deepEqual(mistakesAgainst(style, STYLE), []);
@@ -69,32 +75,50 @@ test("a story has the same number of paragraphs in both languages and names its 
   }
 });
 
-test("search words name styles that exist", () => {
-  const { uses, words } = json("search.json");
-  for (const [where, ids] of [...uses.map((u) => [u.id, u.styles]), ...Object.entries(words)]) {
-    assert.deepEqual(ids.filter((id) => !styles[id]), [], where);
-    assert.equal(new Set(ids).size, ids.length, `${where} names a style twice`);
-  }
+const searched = ({ uses, words }) => [...uses.map((use) => [use.id, use.styles]), ...Object.entries(words)];
+
+test("every style that another file names exists", () => {
+  const named = [
+    ...searched(json("search.json")).flatMap(([, ids]) => ids.filter((id) => !styles[id]).map((id) => [id, "search.json"])),
+    ...["templates", "guides"].flatMap((folder) => jsonIn(folder).map((name) => [json(folder, `${name}.json`).style, `${folder}/${name}.json`])).filter(([id]) => !drawable.includes(id)),
+  ];
+  const gone = [...new Set(named.map(([id]) => id))].map((id) => `${id}: ${[...new Set(named.filter(([other]) => other === id).map(([, file]) => `content/${file}`))].join(", ")}`);
+  assert.deepEqual(gone, [], `These styles do not exist or cannot be drawn in, and are still named in:\n  ${gone.join("\n  ")}`);
+});
+
+test("search words name a style once", () => {
+  for (const [where, ids] of searched(json("search.json"))) assert.equal(new Set(ids).size, ids.length, `${where} names a style twice`);
 });
 
 test("templates and guides are complete in both languages", () => {
   const groups = gallery.templateGroups.map((g) => g.id);
   for (const id of gallery.templates) {
     const template = json("templates", `${id}.json`);
-    assert.ok(drawable.includes(template.style), `${id}: ${template.style}`);
     assert.ok(groups.includes(template.group), `${id}: ${template.group}`);
     sameShape(template.zh, template.en, id);
   }
   for (const id of gallery.guides) {
     const guide = json("guides", `${id}.json`);
-    assert.ok(drawable.includes(guide.style), `${id}: ${guide.style}`);
     sameShape(guide.zh, guide.en, id);
   }
   inBoth(json("example.json"), "example.json");
 });
 
 test("no translation is empty", () => {
-  for (const name of jsonIn("i18n")) for (const [zh, en] of Object.entries(json("i18n", `${name}.json`))) assert.ok(isText(en), `${name}: ${zh}`);
+  for (const name of jsonIn("i18n").filter((name) => name.endsWith(".en"))) for (const [zh, en] of Object.entries(json("i18n", `${name}.json`))) assert.ok(isText(en), `${name}: ${zh}`);
+});
+
+test("the texts of the pages say the same in both languages", () => {
+  const { zh, en } = json("i18n", "pages.json");
+  const textsIn = (part, where) => (typeof part === "string" ? [[where, part]] : Object.entries(part).flatMap(([key, value]) => textsIn(value, `${where} › ${key}`)));
+  const slots = (text) => sorted(text.match(/\{\d/g) ?? []);
+  const [chinese, english] = [zh, en].map((side) => textsIn(side, "pages.json"));
+  assert.deepEqual(chinese.map(([where]) => where), english.map(([where]) => where));
+  chinese.forEach(([where, text], i) => {
+    assert.ok(isText(text) && isText(english[i][1]), where);
+    assert.deepEqual(slots(text), slots(english[i][1]), where);
+    assert.doesNotMatch(text + english[i][1], /\d styles|\d 套/, `${where} counts the styles by hand`);
+  });
 });
 
 function mistakesIn({ name, inspiration, author, recipe }) {

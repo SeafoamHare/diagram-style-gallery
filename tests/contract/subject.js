@@ -13,7 +13,7 @@ const search = json("search.json");
 const english = json("i18n/diagrams.en.json");
 const all = gallery.styles.map((id) => ({ id, ...json(`styles/${id}/style.json`) }));
 export const styles = all.filter((s) => s.recipe).map((s) => ({ id: s.id, name: s.name.zh, recipe: s.recipe }));
-export const BASE_RECIPE = styles.find((s) => s.id === "concrete-fluted").recipe;
+export const BASE_RECIPE = json("base-recipe.json");
 export const OPTIONS = Object.fromEntries(
   ["wallTexture", "lightMode", "shadowMode", "glassType", "glassHardware", "nodeStyle", "titleFont", "headerBar", "frame", "lineStyle", "focusMark", "endMarks"].map((group) => [group, optionsOf(group)]),
 );

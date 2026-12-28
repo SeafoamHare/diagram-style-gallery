@@ -2,7 +2,6 @@
   "name": { "zh": "NASA 阿波羅技術手冊", "en": "Apollo Flight Manual Schematic" },
   "category": "industrial",
   "mode": "light",
-  "featured": true,
   "tags": ["工業", "工程", "航太", "紋理"],
   "inspiration": { "zh": "1969 Apollo 太空飛行系統技術手冊圖紙", "en": "1969 Apollo flight-system manuals" },
   "summary": {

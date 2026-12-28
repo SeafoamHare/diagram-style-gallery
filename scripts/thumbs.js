@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { choose, inTurn } from "../core/choose.js";
 import { renderUserDiagram } from "../core/draw/diagram.js";
 import { translatePage } from "../core/draw/examples/index.js";
 import { standaloneSVG } from "../core/draw/file.js";
@@ -20,12 +21,10 @@ const USAGE = `Usage: node scripts/thumbs.js [style ids...] [--everyday | --temp
 const CONTENT = fileURLToPath(new URL("../content", import.meta.url));
 const PUBLIC = fileURLToPath(new URL("../site/public", import.meta.url));
 const LANGS = ["zh", "en"];
-const SPECIMENS = ["architecture", "flowchart", "sequence"];
 const SCREEN = { width: 1120, height: 860 };
 const TALL_SCREEN = { width: 1440, height: 1106 };
 const THUMB = { width: 960, height: 737 };
 const CARD = { width: 1200, height: 630 };
-const CARD_STYLES = ["memphis", "porcelain", "synthwave", "seventies"];
 
 const args = process.argv.slice(2);
 const flags = args.filter((arg) => arg.startsWith("--"));
@@ -40,11 +39,16 @@ const isPicked = ({ id }) => !ids.length || ids.includes(id);
 const isWanted = (group) => !flags.includes("--templates") && (group === "everyday" || !flags.includes("--everyday"));
 
 const gallery = json("gallery.json");
+const specimens = gallery.diagrams.map(({ id }) => id).filter((id) => id !== "everyday");
 const inEnglish = json("i18n", "diagrams.en.json");
+const pages = json("i18n", "pages.json");
 const example = json("example.json");
 const examples = Object.fromEntries(LANGS.map((lang) => [lang, planExample(textOf(example[lang]))]));
-const styles = gallery.styles.map((id) => ({ id, recipe: json("styles", id, "style.json").recipe }));
+const config = json("../config.json");
+const styles = gallery.styles.map((id) => ({ id, ...json("styles", id, "style.json") }));
 const drawable = styles.filter((style) => style.recipe);
+const inMix = inTurn(drawable, (style) => style.category, gallery.categories.map(({ id }) => id), config.gallery?.mix);
+const cardStyles = choose(inMix, 4, config.shareCard?.styles).slice(0, 4);
 const submitted = readdirSync(join(CONTENT, "community")).filter((name) => /^[^_].*\.json$/.test(name))
   .map((name) => ({ id: name.slice(0, -".json".length), recipe: sanitizeRecipe(json("community", name).recipe, { frame: "none" }).recipe }));
 const unknown = ids.filter((id) => ![...styles, ...submitted].some((style) => style.id === id));
@@ -57,20 +61,15 @@ const filled = ({ width, height }, svg) => sheet(`body{width:${width}px;height:$
 const cardCss = "width:1200px;height:630px;overflow:hidden;background:#f4f3ef;color:#17181a;font-family:Geist,'Noto Sans TC',sans-serif;";
 const everyday = ({ id, recipe }, lang) => renderUserDiagram(recipe, `og-${id}`, examples[lang]);
 
-const PROMISE = {
-  zh: ["幾行字，<br>變成好看的流程圖", `打字或貼上 Mermaid，${drawable.length} 套風格<br>免費、免登入、無浮水印`],
-  en: ["A few lines of text,<br>a polished flowchart", `Type steps or paste Mermaid. ${drawable.length} styles.<br>Free, no sign-up, no watermark.`],
-};
-const FREE = { zh: "免費範本，打字就能改", en: "Free template. Edit it as text." };
-
 function siteCard(lang) {
-  const [title, text] = PROMISE[lang];
-  const pictures = CARD_STYLES.map((id) => `<b>${everyday({ id, recipe: recipeOf(id) }, lang)}</b>`).join("");
+  const { heading, lead } = pages[lang].home.card;
+  const lines = (text) => text.replaceAll("\n", "<br>");
+  const pictures = cardStyles.map((style) => `<b>${everyday(style, lang)}</b>`).join("");
   return sheet(`
     body{${cardCss}padding:0 0 0 56px;display:grid;grid-template-columns:430px 1fr;gap:44px;align-items:center}
     h1{font-size:${lang === "zh" ? 50 : 45}px;line-height:1.25;letter-spacing:-.02em;font-weight:700}p{margin-top:24px;font-size:23px;line-height:1.6;color:#4b4e54}small{display:block;margin-top:34px;font-size:20px;color:#1d4d57;font-weight:600}
     div{display:grid;grid-template-columns:392px 392px;gap:18px}b{display:block;font-weight:400;height:301px;border-radius:10px;overflow:hidden;box-shadow:0 6px 22px rgba(20,22,26,.16)}`,
-  `<section><h1>${title}</h1><p>${text}</p><small>Diagram Style Gallery</small></section><div>${pictures}</div>`);
+  `<section><h1>${lines(heading)}</h1><p>${lines(lead.replace("{0}", drawable.length))}</p><small>Diagram Style Gallery</small></section><div>${pictures}</div>`);
 }
 function templateCard({ text, w, h }, lang, heading) {
   const isWide = w / h > 1.6;
@@ -79,7 +78,7 @@ function templateCard({ text, w, h }, lang, heading) {
     body{${cardCss}padding:44px 56px;display:flex;gap:${isWide ? 30 : 48}px;${isWide ? "flex-direction:column" : "align-items:center;justify-content:space-between"}}
     h1{font-size:${isWide ? 46 : 50}px;line-height:1.25;letter-spacing:-.02em;font-weight:700}p{margin-top:${isWide ? 6 : 20}px;font-size:23px;color:#4b4e54}
     div{flex:none;width:${Math.round(w * scale)}px;height:${Math.round(h * scale)}px;border-radius:10px;overflow:hidden;box-shadow:0 6px 22px rgba(20,22,26,.16);${isWide ? "margin:auto" : ""}}`,
-  `<section><h1>${heading}</h1><p>${FREE[lang]}</p></section><div>${text}</div>`);
+  `<section><h1>${heading}</h1><p>${pages[lang].templates.card}</p></section><div>${text}</div>`);
 }
 
 const webp = (path) => ({ path, type: "image/webp", size: THUMB });
@@ -100,7 +99,7 @@ function templatePictures(id, lang) {
   ];
 }
 function specimenPictures({ id, recipe }) {
-  const found = SPECIMENS.filter((diagram) => existsSync(join(CONTENT, "styles", id, "specimens", `${diagram}.html`)));
+  const found = specimens.filter((diagram) => existsSync(join(CONTENT, "styles", id, "specimens", `${diagram}.html`)));
   return found.flatMap((diagram, i) => LANGS.filter((lang) => lang === "en" || !flags.includes("--en")).map((lang) => {
     const html = read("styles", id, "specimens", `${diagram}.html`);
     const path = `${homeOf(lang)}/${id}-${diagram}`;

@@ -6,7 +6,7 @@ import { stylePrompt } from "../documents/prompt";
 import { specimenHtml } from "../gallery";
 import Article from "../layouts/Article.astro";
 import { storyOf } from "../stories";
-import type { Style } from "../styles";
+import { type Style, diagramName } from "../styles";
 import { LANGUAGE_NAME, NAME, TEXTS, fill } from "../texts";
 
 interface Props {
@@ -17,7 +17,7 @@ interface Props {
 }
 
 const { style, previous, next, lang } = Astro.props;
-const { copy, share, style: text, diagrams } = TEXTS[lang];
+const { copy, share, style: text } = TEXTS[lang];
 const { id, recipe, source, colours } = style;
 const name = style.name[lang];
 const shown = style.diagrams;
@@ -53,8 +53,8 @@ const larger = (diagram: string) => {
   </Fragment>
   {shown.map((diagram, i) => (
     <figure>
-      <a href={larger(diagram)}><img src={local(thumbPath(lang, `${id}-${diagram}.webp`))} width="960" height="737" alt={fill(text.picture, name, diagrams[diagram])} {...(i === 0 ? { fetchpriority: "high" } : { loading: "lazy" })} /></a>
-      <figcaption>{diagrams[diagram]}</figcaption>
+      <a href={larger(diagram)}><img src={local(thumbPath(lang, `${id}-${diagram}.webp`))} width="960" height="737" alt={fill(text.picture, name, diagramName(diagram, lang))} {...(i === 0 ? { fetchpriority: "high" } : { loading: "lazy" })} /></a>
+      <figcaption>{diagramName(diagram, lang)}</figcaption>
     </figure>
   ))}
   {story && (

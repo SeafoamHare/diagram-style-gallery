@@ -30,8 +30,8 @@ function kindOf(file, name) {
 const MAY_USE = {
   core: ["core"],
   cli: ["cli", "core", "content", "node"],
-  site: ["site", "core", "content", "tests", "node", "package"],
-  "site/src": ["site", "core", "content", "node", "package"],
+  site: ["site", "core", "content", "config.json", "tests", "node", "package"],
+  "site/src": ["site", "core", "content", "config.json", "node", "package"],
 };
 
 for (const [folder, allowed] of Object.entries(MAY_USE)) {
