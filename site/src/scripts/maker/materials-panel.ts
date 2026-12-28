@@ -5,7 +5,6 @@ import { menuLabel, optionsOf, shortLabel } from "../../../../core/style/labels.
 import type { Recipe } from "../../../../core/types";
 import { byId, closest, keepFocus } from "../dom";
 import { language, t } from "../language";
-import { toast } from "../toast";
 import { COLOURS, type ColourField, PAIRS, SIZES, limitsOf, nameOf } from "./choices";
 import { claim } from "./diagram";
 import { type Layer, chooseColour, chooseGlass, choosePair, colourWith, isLocked, shuffle, toggleLock } from "./materials";
@@ -194,8 +193,9 @@ export function startMaterialsPanel() {
   advanced.querySelector("summary")?.addEventListener("click", () => {
     if (advanced.open || isLockExplained) return;
     isLockExplained = true;
-    toast(t("按鎖頭鎖住一層，隨機混搭時就不會換到它"), 4000);
+    byId("lockNote").textContent = t("按鎖頭鎖住一層，隨機混搭時就不會換到它");
   });
+  advanced.addEventListener("toggle", () => { if (!advanced.open) byId("lockNote").textContent = ""; });
   onChange(render);
   drawer.addEventListener("click", (e) => {
     for (const [selector, run] of ON_CLICK) {
