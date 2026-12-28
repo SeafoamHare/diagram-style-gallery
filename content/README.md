@@ -8,8 +8,9 @@ What the site and the command draw with. Written by hand, one place for each fac
 |---|---|
 | `gallery.json` | the order of styles, templates and guides, the categories, and whose work the styles are adapted from |
 | `styles/<id>/style.json` | a style: its texts in both languages, its colours, and its `recipe`, the settings it is drawn with |
-| `style.schema.json` | what a `style.json` may hold, as [JSON Schema](https://json-schema.org): its fields, and the options and limits of a `recipe` |
-| `materials.json` | what each option of a `recipe` and each decoration is called, in both languages |
+| `style.schema.json` | what a `style.json` may hold, as [JSON Schema](https://json-schema.org). `colour.schema.json` is the form of a colour |
+| `recipe/<part>/` | what a `recipe` may hold, one folder for each part of the picture: `schema.json` has its fields and limits, and `<field>.json` the options of a field with their names in both languages |
+| `decorations.json` | the names of the decorations, which are chosen for a picture and are not part of a style |
 | `styles/<id>/specimens/` | the sample diagrams of the style |
 | `styles/<id>/story.json` | optional: why the style looks the way it does, one paragraph in each item, and the sources of its facts, shown on its page |
 | `templates/<id>.json` | a flowchart template: the steps, the text of its page and a second version |
@@ -20,7 +21,8 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `i18n/` | English for the interface and for the sample diagrams, by the Chinese text |
 
 - To add a style, make its folder and put its id in `gallery.json`. If it suits a use or a mood, add it to `search.json`.
-- To add an option to a `recipe`, put it in `style.schema.json`, name it in `materials.json`, run `npm run generate` and draw it in `core/draw/`. Some menus of the site list their options in `site/src/scripts/maker/materials-panel.ts`, so add it there too.
+- To find a setting of a style, look for the file or field with its name: `"nodeStyle": "shelf"` is in `recipe/node/nodeStyle.json`.
+- To add an option to a `recipe`, put it in the file of its field, run `npm run generate` and draw it in `core/draw/`. Some menus of the site list their options in `site/src/scripts/maker/materials-panel.ts`, so add it there too.
 - A text of several lines is a list with one line in each item.
 - A style without a `recipe` is only shown and cannot be drawn in.
 - `cssVars` is only there when it differs from the four colours in the `recipe`.
@@ -36,8 +38,9 @@ What the site and the command draw with. Written by hand, one place for each fac
 |---|---|
 | `gallery.json` | 風格、範本、教學的順序，分類，以及改作風格的來源 |
 | `styles/<代號>/style.json` | 一套風格：中英文說明、顏色，以及畫圖用的設定 `recipe` |
-| `style.schema.json` | `style.json` 可以寫什麼，用 [JSON Schema](https://json-schema.org) 表示：有哪些欄位，以及 `recipe` 的選項和上下限 |
-| `materials.json` | `recipe` 每個選項和每種裝飾的中英文名稱 |
+| `style.schema.json` | `style.json` 可以寫什麼，用 [JSON Schema](https://json-schema.org) 表示。`colour.schema.json` 是顏色的格式 |
+| `recipe/<部位>/` | `recipe` 可以寫什麼，圖上的每個部位一個資料夾：`schema.json` 是欄位和上下限，`<欄位>.json` 是該欄位的選項和中英文名稱 |
+| `decorations.json` | 裝飾的名稱。裝飾是每張圖各自選的，不屬於風格 |
 | `styles/<代號>/specimens/` | 這套風格的樣本圖 |
 | `styles/<代號>/story.json` | 選填：這套風格的設計理念，一項一段，加上背景資料的來源，顯示在它的頁面上 |
 | `templates/<代號>.json` | 一份流程圖範本：步驟、頁面文字和另一個版本 |
@@ -48,7 +51,8 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `i18n/` | 介面和樣本圖的英文，用中文原文對照 |
 
 - 新增風格時，建立它的資料夾，再把代號加進 `gallery.json`。適合某種用途或氣氛的話，也加進 `search.json`。
-- 為 `recipe` 新增選項時，先寫進 `style.schema.json`，在 `materials.json` 取名，執行 `npm run generate`，再到 `core/draw/` 寫畫法。網站有些選單的選項列在 `site/src/scripts/maker/materials-panel.ts`，那裡也要加。
+- 要找風格的某個設定，就找同名的檔案或欄位：`"nodeStyle": "shelf"` 在 `recipe/node/nodeStyle.json`。
+- 為 `recipe` 新增選項時，先寫進該欄位的檔案，執行 `npm run generate`，再到 `core/draw/` 寫畫法。網站有些選單的選項列在 `site/src/scripts/maker/materials-panel.ts`，那裡也要加。
 - 多行文字寫成清單，一項一行。
 - 沒有 `recipe` 的風格只供展示，不能拿來畫圖。
 - `cssVars` 只有在和 `recipe` 的四個顏色不同時才寫。

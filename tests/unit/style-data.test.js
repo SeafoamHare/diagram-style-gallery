@@ -1,45 +1,54 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
-import { TARGET, styleData } from "../../scripts/style-data.js";
-import { json, recipeOf } from "../content.js";
+import { TARGET, decorations, styleData, styleSchema } from "../../scripts/style-data.js";
+import { CONTENT, json, recipeOf } from "../content.js";
 import { mistakesAgainst } from "../schema.js";
 
-const schema = json("style.schema.json");
-const materials = json("materials.json");
-const { recipe } = schema.definitions;
+const schema = styleSchema();
+const index = json("recipe/schema.json");
+const folders = index.allOf.map(({ $ref }) => $ref.replace(/\/schema\.json$/, ""));
+const elements = folders.map((folder) => [folder, json(`recipe/${folder}/schema.json`)]);
+const fields = schema.properties.recipe.allOf.flatMap(({ properties }) => Object.entries(properties));
 const sorted = (list) => [...list].sort();
-const optionsIn = (fields) => Object.fromEntries(Object.entries(fields).filter(([, field]) => field.enum).map(([key, field]) => [key, field.enum]));
 
 test("core/ draws with the data in content/", () => {
-  assert.ok(readFileSync(TARGET, "utf8").replace(/\r\n/g, "\n") === styleData(), 'Run "npm run generate" after a change to style.schema.json or materials.json.');
+  assert.ok(readFileSync(TARGET, "utf8").replace(/\r\n/g, "\n") === styleData(), 'Run "npm run generate" after a change to content/recipe/ or content/decorations.json.');
 });
 
-test("every option of a recipe has a name, and every name is an option", () => {
-  const { decoration, ...named } = Object.fromEntries(Object.entries(materials).map(([group, options]) => [group, Object.keys(options)]));
-  assert.ok(decoration.length);
-  assert.deepEqual(named, optionsIn(recipe.properties));
+test("recipe/schema.json lists every folder, and a folder holds its fields and nothing else", () => {
+  const inside = readdirSync(new URL("recipe/", CONTENT), { withFileTypes: true });
+  assert.deepEqual(sorted(folders), sorted(inside.filter((entry) => entry.isDirectory()).map((entry) => entry.name)));
+  for (const [folder, { properties }] of elements) {
+    const chosen = Object.keys(properties).filter((field) => properties[field].$ref === `${field}.json`);
+    assert.deepEqual(sorted(readdirSync(new URL(`recipe/${folder}/`, CONTENT)).filter((name) => name.endsWith(".json"))), sorted(["schema.json", ...chosen.map((field) => `${field}.json`)]), folder);
+  }
 });
 
-test("a name is in both languages, and walls, glass and boxes have an eyebrow", () => {
-  for (const [group, options] of Object.entries(materials)) {
-    const fields = ["wallTexture", "glassType", "nodeStyle"].includes(group) ? ["zh", "en", "eyebrow"] : ["zh", "en"];
-    for (const [id, names] of Object.entries(options)) {
-      assert.deepEqual(Object.keys(names), fields, `${group} › ${id}`);
-      for (const lang of ["zh", "en"]) assert.match(names[lang], /\S/, `${group} › ${id} › ${lang}`);
+test("a field is in one folder only, and what a folder requires is one of its fields", () => {
+  const names = fields.map(([field]) => field);
+  assert.equal(new Set(names).size, names.length);
+  for (const [folder, { required, properties }] of elements) assert.deepEqual(required.filter((field) => !properties[field]), [], folder);
+});
+
+test("an option has an id of its own and names in both languages, and walls, glass and boxes have an eyebrow", () => {
+  for (const [field, { anyOf }] of [...fields.filter(([, rule]) => rule.anyOf), ["decoration", decorations()]]) {
+    const parts = ["wallTexture", "glassType", "nodeStyle"].includes(field) ? ["const", "zh", "en", "eyebrow"] : ["const", "zh", "en"];
+    assert.equal(new Set(anyOf.map((option) => option.const)).size, anyOf.length, field);
+    for (const option of anyOf) {
+      assert.deepEqual(Object.keys(option), parts, `${field} › ${option.const}`);
+      for (const lang of ["zh", "en"]) assert.match(option[lang], /\S/, `${field} › ${option.const} › ${lang}`);
     }
   }
 });
 
 test("the only pattern in a recipe is that of a colour", () => {
-  for (const [key, field] of Object.entries(recipe.properties)) {
-    assert.equal(field.pattern, undefined, key);
-    if (field.$ref) assert.equal(field.$ref, "#/definitions/colour", key);
-  }
+  const { pattern } = json("colour.schema.json");
+  for (const [field, rule] of fields) if (rule.pattern) assert.equal(rule.pattern, pattern, field);
 });
 
 test("the types have the fields of the schema", () => {
-  for (const [file, name, { properties }] of [["core/types.d.ts", "Recipe", recipe], ["site/src/styles.ts", "StyleFile", schema]]) {
+  for (const [file, name, properties] of [["core/types.d.ts", "Recipe", Object.fromEntries(fields)], ["site/src/styles.ts", "StyleFile", schema.properties]]) {
     const [, body] = readFileSync(new URL(`../../${file}`, import.meta.url), "utf8").match(new RegExp(`interface ${name} \\{([^}]*)\\}`));
     assert.deepEqual(sorted([...body.matchAll(/(\w+)\??:/g)].map(([, field]) => field)), sorted(Object.keys(properties)), `${file} › ${name}`);
   }

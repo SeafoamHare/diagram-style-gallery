@@ -1,36 +1,35 @@
 {
-  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "A style of the Diagram Style Gallery",
   "type": "object",
   "additionalProperties": false,
   "required": ["name", "category", "mode", "featured", "tags", "inspiration", "summary", "bestFor", "spec", "swatches"],
   "anyOf": [{ "required": ["recipe"] }, { "required": ["cssVars"] }],
   "properties": {
-    "name": { "$ref": "#/definitions/both" },
-    "category": { "$ref": "#/definitions/text" },
+    "name": { "$ref": "#/$defs/both" },
+    "category": { "$ref": "#/$defs/text" },
     "mode": { "enum": ["light", "dark"] },
     "featured": { "type": "boolean" },
     "added": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
-    "basedOn": { "$ref": "#/definitions/text" },
-    "tags": { "type": "array", "items": { "$ref": "#/definitions/text" } },
-    "inspiration": { "$ref": "#/definitions/both" },
-    "summary": { "$ref": "#/definitions/both" },
-    "bestFor": { "$ref": "#/definitions/both" },
-    "spec": { "$ref": "#/definitions/both" },
-    "swatches": { "type": "array", "items": { "$ref": "#/definitions/swatch" } },
-    "cssVars": { "type": "object", "additionalProperties": { "$ref": "#/definitions/text" } },
-    "recipe": { "$ref": "#/definitions/recipe" }
+    "basedOn": { "$ref": "#/$defs/text" },
+    "tags": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "inspiration": { "$ref": "#/$defs/both" },
+    "summary": { "$ref": "#/$defs/both" },
+    "bestFor": { "$ref": "#/$defs/both" },
+    "spec": { "$ref": "#/$defs/both" },
+    "swatches": { "type": "array", "items": { "$ref": "#/$defs/swatch" } },
+    "cssVars": { "type": "object", "additionalProperties": { "$ref": "#/$defs/text" } },
+    "recipe": { "$ref": "recipe/schema.json" }
   },
-  "definitions": {
+  "$defs": {
     "text": { "type": "string", "pattern": "\\S" },
-    "colour": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
     "both": {
       "type": "object",
       "additionalProperties": false,
       "required": ["zh", "en"],
       "properties": {
-        "zh": { "$ref": "#/definitions/text" },
-        "en": { "$ref": "#/definitions/text" }
+        "zh": { "$ref": "#/$defs/text" },
+        "en": { "$ref": "#/$defs/text" }
       }
     },
     "swatch": {
@@ -38,52 +37,9 @@
       "additionalProperties": false,
       "required": ["hex", "zh", "en"],
       "properties": {
-        "hex": { "$ref": "#/definitions/colour" },
-        "zh": { "$ref": "#/definitions/text" },
-        "en": { "$ref": "#/definitions/text" }
-      }
-    },
-    "recipe": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "wallTexture", "lightMode", "shadowMode", "glassType", "glassHardware", "nodeStyle", "titleFont",
-        "headerBar", "frame", "wallIntensity", "lightOpacity", "shadowStrength", "glassOpacity", "nodeRadius",
-        "strokeWeight", "eyebrowTag", "wallColor", "lightColor", "glassColor", "glassBorderColor", "nodeSurface",
-        "nodeSecondary", "nodeHeroFill", "trimColor", "inkColor", "mutedColor", "accentColor", "linkColor"
-      ],
-      "properties": {
-        "wallTexture": { "enum": ["none", "pcone", "cedar", "grid", "dots", "washi", "crt", "skyline-london", "skyline-new-york", "skyline-tokyo", "skyline-paris", "skyline-singapore", "skyline-shanghai", "skyline-hong-kong", "skyline-beijing", "skyline-dubai", "skyline-sydney", "skyline-taipei"] },
-        "lightMode": { "enum": ["none", "skylight", "dual-beam", "gallery-cone"] },
-        "shadowMode": { "enum": ["none", "soft", "hard", "riso"] },
-        "glassType": { "enum": ["none", "fluted", "bronze", "frosted", "clear", "smoked", "zone", "market", "platform", "fence", "mosaic", "garden", "stone-gate", "scaffold", "palace-wall", "rug", "bridge", "arcade"] },
-        "glassHardware": { "enum": ["none", "rail", "pins"] },
-        "nodeStyle": { "enum": ["flat", "gallery", "shelf", "stripe", "wood-core", "solid-hero", "color-block", "sketchy", "interchange", "station-sign", "balcony", "subway-sign", "peranakan", "stepped", "neon-sign", "palace-gate", "lattice", "surf", "boba-cup"] },
-        "titleFont": { "enum": ["sans", "serif", "mono"] },
-        "headerBar": { "enum": ["none", "rule", "fluted", "bronze", "triad", "light-slit", "wood", "clear", "primaries", "poster", "seal", "shapes", "nameplate", "platform", "enamel", "subway", "tiled", "marquee", "hanging", "plaque", "stars", "sails", "lanterns", "dots", "tags", "window"] },
-        "frame": { "enum": ["none", "line", "heavy", "double", "corners", "coordinates", "bezel", "window", "tactile"] },
-        "lineStyle": { "enum": ["none", "metro", "rail", "iron", "avenue", "vine", "inlay", "neon", "lacquer", "pearls", "wave", "bamboo"] },
-        "focusMark": { "enum": ["none", "bus", "train", "taxi", "tram", "ferry", "bubble-tea", "soup-dumplings"] },
-        "endMarks": { "enum": ["none", "hats", "ticket", "share-bike"] },
-        "wallIntensity": { "type": "number", "minimum": 0.02, "maximum": 0.35 },
-        "lightOpacity": { "type": "number", "minimum": 0.04, "maximum": 0.55 },
-        "shadowStrength": { "type": "number", "minimum": 0.04, "maximum": 0.45 },
-        "glassOpacity": { "type": "number", "minimum": 0.08, "maximum": 0.92 },
-        "nodeRadius": { "type": "number", "minimum": 0, "maximum": 24 },
-        "strokeWeight": { "type": "number", "minimum": 0.5, "maximum": 4 },
-        "eyebrowTag": { "type": "string", "maxLength": 80 },
-        "wallColor": { "$ref": "#/definitions/colour" },
-        "lightColor": { "$ref": "#/definitions/colour" },
-        "glassColor": { "$ref": "#/definitions/colour" },
-        "glassBorderColor": { "$ref": "#/definitions/colour" },
-        "nodeSurface": { "$ref": "#/definitions/colour" },
-        "nodeSecondary": { "$ref": "#/definitions/colour" },
-        "nodeHeroFill": { "$ref": "#/definitions/colour" },
-        "trimColor": { "$ref": "#/definitions/colour" },
-        "inkColor": { "$ref": "#/definitions/colour" },
-        "mutedColor": { "$ref": "#/definitions/colour" },
-        "accentColor": { "$ref": "#/definitions/colour" },
-        "linkColor": { "$ref": "#/definitions/colour" }
+        "hex": { "$ref": "colour.schema.json" },
+        "zh": { "$ref": "#/$defs/text" },
+        "en": { "$ref": "#/$defs/text" }
       }
     }
   }

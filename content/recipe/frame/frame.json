@@ -1,0 +1,13 @@
+{
+  "anyOf": [
+    { "const": "none", "zh": "無外框", "en": "No frame" },
+    { "const": "line", "zh": "細框", "en": "Thin frame" },
+    { "const": "heavy", "zh": "粗墨框（2px）", "en": "Heavy frame (2px ink)" },
+    { "const": "double", "zh": "雙線框（2px 加內側 0.8px）", "en": "Double frame (2px plus 0.8px inside)" },
+    { "const": "corners", "zh": "切角框（2px 墨框，右上紅色三角、左下墨色三角）", "en": "Cut corners (2px ink frame, red triangle top right, ink triangle bottom left)" },
+    { "const": "coordinates", "zh": "工程圖框（A–D、1–3 座標與底部標題欄）", "en": "Drawing sheet (A–D and 1–3 marks, title block at the bottom)" },
+    { "const": "bezel", "zh": "螢幕框（深色邊與圓角亮線）", "en": "Screen bezel (dark edge, rounded glowing line)" },
+    { "const": "window", "zh": "視窗邊", "en": "Window edge" },
+    { "const": "tactile", "zh": "導盲磚（底邊一排凸點磚）", "en": "Tactile paving (a row of studded tiles along the bottom)" }
+  ]
+}

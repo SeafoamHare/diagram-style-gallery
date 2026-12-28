@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { GITHUB_HANDLE } from "../../core/link.js";
 import { evaluateRecipeContrast } from "../../core/style/contrast.js";
 import { OPTIONAL_FIELDS, RECIPE_FIELDS, sanitizeRecipe } from "../../core/style/recipe.js";
+import { styleSchema } from "../../scripts/style-data.js";
 import { mistakesAgainst } from "../schema.js";
 
 const CONTENT = fileURLToPath(new URL("../../content", import.meta.url));
@@ -20,7 +21,7 @@ const drawable = Object.keys(styles).filter((id) => styles[id].recipe);
 const RECIPE_KEYS = Object.keys(RECIPE_FIELDS);
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-const STYLE = json("style.schema.json");
+const STYLE = styleSchema();
 
 const isText = (value) => (Array.isArray(value) ? value.length > 0 && value.every((v) => typeof v === "string") : typeof value === "string" && value.trim() !== "");
 const inBoth = (value, where) => { for (const lang of ["zh", "en"]) assert.ok(isText(value?.[lang]), `${where} has no "${lang}"`); };

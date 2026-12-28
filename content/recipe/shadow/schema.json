@@ -1,0 +1,7 @@
+{
+  "required": ["shadowMode", "shadowStrength"],
+  "properties": {
+    "shadowMode": { "$ref": "shadowMode.json" },
+    "shadowStrength": { "type": "number", "minimum": 0.04, "maximum": 0.45 }
+  }
+}

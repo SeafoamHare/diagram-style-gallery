@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "unevaluatedProperties": false,
+  "allOf": [
+    { "$ref": "wall/schema.json" },
+    { "$ref": "light/schema.json" },
+    { "$ref": "shadow/schema.json" },
+    { "$ref": "glass/schema.json" },
+    { "$ref": "node/schema.json" },
+    { "$ref": "line/schema.json" },
+    { "$ref": "title/schema.json" },
+    { "$ref": "frame/schema.json" },
+    { "$ref": "mark/schema.json" },
+    { "$ref": "colour/schema.json" }
+  ]
+}

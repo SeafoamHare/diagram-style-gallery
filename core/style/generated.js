@@ -1,33 +1,33 @@
 export const RECIPE = {
   "required": [
     "wallTexture",
+    "wallColor",
+    "wallIntensity",
     "lightMode",
+    "lightColor",
+    "lightOpacity",
     "shadowMode",
+    "shadowStrength",
     "glassType",
     "glassHardware",
-    "nodeStyle",
-    "titleFont",
-    "headerBar",
-    "frame",
-    "wallIntensity",
-    "lightOpacity",
-    "shadowStrength",
-    "glassOpacity",
-    "nodeRadius",
-    "strokeWeight",
-    "eyebrowTag",
-    "wallColor",
-    "lightColor",
     "glassColor",
     "glassBorderColor",
+    "glassOpacity",
+    "nodeStyle",
     "nodeSurface",
     "nodeSecondary",
     "nodeHeroFill",
-    "trimColor",
+    "nodeRadius",
+    "linkColor",
+    "strokeWeight",
+    "titleFont",
+    "headerBar",
+    "eyebrowTag",
+    "frame",
     "inkColor",
     "mutedColor",
     "accentColor",
-    "linkColor"
+    "trimColor"
   ],
   "properties": {
     "wallTexture": {
@@ -52,6 +52,15 @@ export const RECIPE = {
         "skyline-taipei"
       ]
     },
+    "wallColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "wallIntensity": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 0.35
+    },
     "lightMode": {
       "enum": [
         "none",
@@ -60,6 +69,15 @@ export const RECIPE = {
         "gallery-cone"
       ]
     },
+    "lightColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "lightOpacity": {
+      "type": "number",
+      "minimum": 0.04,
+      "maximum": 0.55
+    },
     "shadowMode": {
       "enum": [
         "none",
@@ -67,6 +85,11 @@ export const RECIPE = {
         "hard",
         "riso"
       ]
+    },
+    "shadowStrength": {
+      "type": "number",
+      "minimum": 0.04,
+      "maximum": 0.45
     },
     "glassType": {
       "enum": [
@@ -97,6 +120,19 @@ export const RECIPE = {
         "pins"
       ]
     },
+    "glassColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "glassBorderColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "glassOpacity": {
+      "type": "number",
+      "minimum": 0.08,
+      "maximum": 0.92
+    },
     "nodeStyle": {
       "enum": [
         "flat",
@@ -119,6 +155,48 @@ export const RECIPE = {
         "surf",
         "boba-cup"
       ]
+    },
+    "nodeSurface": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "nodeSecondary": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "nodeHeroFill": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "nodeRadius": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 24
+    },
+    "lineStyle": {
+      "enum": [
+        "none",
+        "metro",
+        "rail",
+        "iron",
+        "avenue",
+        "vine",
+        "inlay",
+        "neon",
+        "lacquer",
+        "pearls",
+        "wave",
+        "bamboo"
+      ]
+    },
+    "linkColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "strokeWeight": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 4
     },
     "titleFont": {
       "enum": [
@@ -157,6 +235,10 @@ export const RECIPE = {
         "window"
       ]
     },
+    "eyebrowTag": {
+      "type": "string",
+      "maxLength": 80
+    },
     "frame": {
       "enum": [
         "none",
@@ -168,22 +250,6 @@ export const RECIPE = {
         "bezel",
         "window",
         "tactile"
-      ]
-    },
-    "lineStyle": {
-      "enum": [
-        "none",
-        "metro",
-        "rail",
-        "iron",
-        "avenue",
-        "vine",
-        "inlay",
-        "neon",
-        "lacquer",
-        "pearls",
-        "wave",
-        "bamboo"
       ]
     },
     "focusMark": {
@@ -206,72 +272,6 @@ export const RECIPE = {
         "share-bike"
       ]
     },
-    "wallIntensity": {
-      "type": "number",
-      "minimum": 0.02,
-      "maximum": 0.35
-    },
-    "lightOpacity": {
-      "type": "number",
-      "minimum": 0.04,
-      "maximum": 0.55
-    },
-    "shadowStrength": {
-      "type": "number",
-      "minimum": 0.04,
-      "maximum": 0.45
-    },
-    "glassOpacity": {
-      "type": "number",
-      "minimum": 0.08,
-      "maximum": 0.92
-    },
-    "nodeRadius": {
-      "type": "number",
-      "minimum": 0,
-      "maximum": 24
-    },
-    "strokeWeight": {
-      "type": "number",
-      "minimum": 0.5,
-      "maximum": 4
-    },
-    "eyebrowTag": {
-      "type": "string",
-      "maxLength": 80
-    },
-    "wallColor": {
-      "type": "string",
-      "pattern": "^#[0-9a-fA-F]{6}$"
-    },
-    "lightColor": {
-      "type": "string",
-      "pattern": "^#[0-9a-fA-F]{6}$"
-    },
-    "glassColor": {
-      "type": "string",
-      "pattern": "^#[0-9a-fA-F]{6}$"
-    },
-    "glassBorderColor": {
-      "type": "string",
-      "pattern": "^#[0-9a-fA-F]{6}$"
-    },
-    "nodeSurface": {
-      "type": "string",
-      "pattern": "^#[0-9a-fA-F]{6}$"
-    },
-    "nodeSecondary": {
-      "type": "string",
-      "pattern": "^#[0-9a-fA-F]{6}$"
-    },
-    "nodeHeroFill": {
-      "type": "string",
-      "pattern": "^#[0-9a-fA-F]{6}$"
-    },
-    "trimColor": {
-      "type": "string",
-      "pattern": "^#[0-9a-fA-F]{6}$"
-    },
     "inkColor": {
       "type": "string",
       "pattern": "^#[0-9a-fA-F]{6}$"
@@ -284,7 +284,7 @@ export const RECIPE = {
       "type": "string",
       "pattern": "^#[0-9a-fA-F]{6}$"
     },
-    "linkColor": {
+    "trimColor": {
       "type": "string",
       "pattern": "^#[0-9a-fA-F]{6}$"
     }
@@ -623,6 +623,56 @@ export const MATERIALS = {
       "eyebrow": "BUBBLE TEA CUP"
     }
   },
+  "lineStyle": {
+    "none": {
+      "zh": "細線與三角箭頭",
+      "en": "Fine lines with triangle arrowheads"
+    },
+    "metro": {
+      "zh": "路網粗線（45° 轉角，每條分支一個路線色，起點是空心圓站）",
+      "en": "Route lines (heavy, 45° corners, one line colour per branch, an open ring where each starts)"
+    },
+    "rail": {
+      "zh": "鐵道線（黑白相間的軌道符號，圓角轉彎）",
+      "en": "Railway lines (black-and-white track symbol, rounded corners)"
+    },
+    "iron": {
+      "zh": "鍛鐵線（細線配矛尖箭頭）",
+      "en": "Wrought iron (fine lines with spear-point arrowheads)"
+    },
+    "avenue": {
+      "zh": "大道標線（兩條平行實線，圓角轉彎）",
+      "en": "Avenue marking (two parallel solid lines, rounded corners)"
+    },
+    "vine": {
+      "zh": "藤蔓（細線兩側交錯長葉子）",
+      "en": "Vine (a fine line with leaves on alternating sides)"
+    },
+    "inlay": {
+      "zh": "金線鑲嵌（直角細線，轉角一顆空心菱形，箭頭後面多一道尖角）",
+      "en": "Gold inlay (fine right-angled lines, an open diamond at each corner, a second chevron behind the arrowhead)"
+    },
+    "neon": {
+      "zh": "霓虹燈管（亮線外一圈光暈，中間一道近白色的芯）",
+      "en": "Neon tube (a bright line with a halo and a near-white core)"
+    },
+    "lacquer": {
+      "zh": "描金漆線（粗線直角轉彎，中間一道細金線）",
+      "en": "Gilded lacquer (heavy right-angled lines with a fine gold line in the middle)"
+    },
+    "pearls": {
+      "zh": "珍珠串（細線上等距串著圓珠）",
+      "en": "String of pearls (round beads evenly spaced on a fine line)"
+    },
+    "wave": {
+      "zh": "波浪線（像航跡一樣上下起伏）",
+      "en": "Wavy line (rises and falls like the wake of a boat)"
+    },
+    "bamboo": {
+      "zh": "竹節線（粗線上每隔一段一道竹節，中間一道淡色亮線，圓角轉彎）",
+      "en": "Bamboo cane (a heavy line with evenly spaced joints and a pale streak in the middle, rounded corners)"
+    }
+  },
   "titleFont": {
     "sans": {
       "zh": "現代無襯線（Geist / Noto Sans TC）",
@@ -779,56 +829,6 @@ export const MATERIALS = {
     "tactile": {
       "zh": "導盲磚（底邊一排凸點磚）",
       "en": "Tactile paving (a row of studded tiles along the bottom)"
-    }
-  },
-  "lineStyle": {
-    "none": {
-      "zh": "細線與三角箭頭",
-      "en": "Fine lines with triangle arrowheads"
-    },
-    "metro": {
-      "zh": "路網粗線（45° 轉角，每條分支一個路線色，起點是空心圓站）",
-      "en": "Route lines (heavy, 45° corners, one line colour per branch, an open ring where each starts)"
-    },
-    "rail": {
-      "zh": "鐵道線（黑白相間的軌道符號，圓角轉彎）",
-      "en": "Railway lines (black-and-white track symbol, rounded corners)"
-    },
-    "iron": {
-      "zh": "鍛鐵線（細線配矛尖箭頭）",
-      "en": "Wrought iron (fine lines with spear-point arrowheads)"
-    },
-    "avenue": {
-      "zh": "大道標線（兩條平行實線，圓角轉彎）",
-      "en": "Avenue marking (two parallel solid lines, rounded corners)"
-    },
-    "vine": {
-      "zh": "藤蔓（細線兩側交錯長葉子）",
-      "en": "Vine (a fine line with leaves on alternating sides)"
-    },
-    "inlay": {
-      "zh": "金線鑲嵌（直角細線，轉角一顆空心菱形，箭頭後面多一道尖角）",
-      "en": "Gold inlay (fine right-angled lines, an open diamond at each corner, a second chevron behind the arrowhead)"
-    },
-    "neon": {
-      "zh": "霓虹燈管（亮線外一圈光暈，中間一道近白色的芯）",
-      "en": "Neon tube (a bright line with a halo and a near-white core)"
-    },
-    "lacquer": {
-      "zh": "描金漆線（粗線直角轉彎，中間一道細金線）",
-      "en": "Gilded lacquer (heavy right-angled lines with a fine gold line in the middle)"
-    },
-    "pearls": {
-      "zh": "珍珠串（細線上等距串著圓珠）",
-      "en": "String of pearls (round beads evenly spaced on a fine line)"
-    },
-    "wave": {
-      "zh": "波浪線（像航跡一樣上下起伏）",
-      "en": "Wavy line (rises and falls like the wake of a boat)"
-    },
-    "bamboo": {
-      "zh": "竹節線（粗線上每隔一段一道竹節，中間一道淡色亮線，圓角轉彎）",
-      "en": "Bamboo cane (a heavy line with evenly spaced joints and a pale streak in the middle, rounded corners)"
     }
   },
   "focusMark": {

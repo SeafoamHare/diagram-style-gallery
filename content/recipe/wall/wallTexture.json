@@ -1,0 +1,22 @@
+{
+  "anyOf": [
+    { "const": "none", "zh": "素面純紙", "en": "Plain paper", "eyebrow": "PLAIN PAPER" },
+    { "const": "pcone", "zh": "P-cone 模板清水模（192×120 分割縫＋六孔拉桿孔）", "en": "Tie-hole concrete (192×120 formwork joints, six tie holes per panel)", "eyebrow": "CONCRETE" },
+    { "const": "cedar", "zh": "水平杉板紋板模清水模", "en": "Horizontal board-formed concrete", "eyebrow": "CEDAR CONCRETE" },
+    { "const": "grid", "zh": "40px 工程製圖格線", "en": "40px engineering grid", "eyebrow": "ENGINEERING GRID" },
+    { "const": "dots", "zh": "20px 點陣工作紙", "en": "20px dot grid", "eyebrow": "DOT GRID" },
+    { "const": "washi", "zh": "纖維紋理和紙", "en": "Washi paper with fibre texture", "eyebrow": "WASHI" },
+    { "const": "crt", "zh": "CRT 示波器刻度格線與掃描線", "en": "CRT graticule with scan lines", "eyebrow": "CRT" },
+    { "const": "skyline-london", "zh": "倫敦天際線（底邊整排剪影，高 120px：碎片大廈、倫敦塔橋、大笨鐘、倫敦眼、聖保羅大教堂）", "en": "London skyline (silhouettes 120px tall across the bottom edge: the Shard, Tower Bridge, Big Ben, the London Eye, St Paul's)", "eyebrow": "LONDON SKYLINE" },
+    { "const": "skyline-new-york", "zh": "紐約天際線（底邊整排剪影，高 120px：自由女神、布魯克林大橋、帝國大廈、克萊斯勒大樓、計程車）", "en": "New York skyline (silhouettes 120px tall across the bottom edge: the Statue of Liberty, Brooklyn Bridge, the Empire State and Chrysler buildings, a taxi)", "eyebrow": "NEW YORK SKYLINE" },
+    { "const": "skyline-tokyo", "zh": "東京天際線（底邊整排剪影，高 120px：富士山、晴空塔、東京鐵塔、五重塔、鳥居、新幹線）", "en": "Tokyo skyline (silhouettes 120px tall across the bottom edge: Mount Fuji, Skytree, Tokyo Tower, a pagoda, a torii, a bullet train)", "eyebrow": "TOKYO SKYLINE" },
+    { "const": "skyline-paris", "zh": "巴黎天際線（底邊整排剪影，高 120px：凱旋門、聖心堂、艾菲爾鐵塔、羅浮宮金字塔、聖母院、紅磨坊）", "en": "Paris skyline (silhouettes 120px tall across the bottom edge: the Arc de Triomphe, Sacré-Cœur, the Eiffel Tower, the Louvre pyramid, Notre-Dame, a red windmill)", "eyebrow": "PARIS SKYLINE" },
+    { "const": "skyline-singapore", "zh": "新加坡天際線（底邊整排剪影，高 120px：摩天觀景輪、擎天樹、金沙酒店、藝術科學館、魚尾獅、彩色店屋）", "en": "Singapore skyline (silhouettes 120px tall across the bottom edge: the Flyer, supertrees, Marina Bay Sands, the ArtScience Museum, the Merlion, shophouses)", "eyebrow": "SINGAPORE SKYLINE" },
+    { "const": "skyline-shanghai", "zh": "上海天際線（底邊整排剪影，高 120px：外灘、和平飯店、東方明珠、金茂大廈、環球金融中心、上海中心）", "en": "Shanghai skyline (silhouettes 120px tall across the bottom edge: the Bund, the Peace Hotel, the Oriental Pearl, Jin Mao, the World Financial Center, Shanghai Tower)", "eyebrow": "SHANGHAI SKYLINE" },
+    { "const": "skyline-hong-kong", "zh": "香港天際線（底邊整排剪影，高 120px：太平山、天星小輪、中銀大廈、匯豐總行、霓虹招牌、叮叮車、紅帆船）", "en": "Hong Kong skyline (silhouettes 120px tall across the bottom edge: the Peak, the Star Ferry, the Bank of China and HSBC buildings, neon signs, a tram, a red-sailed junk)", "eyebrow": "HONG KONG SKYLINE" },
+    { "const": "skyline-beijing", "zh": "北京天際線（底邊整排剪影，高 120px：長城、中國尊、白塔、天壇、太和殿、鳥巢）", "en": "Beijing skyline (silhouettes 120px tall across the bottom edge: the Great Wall, CITIC Tower, the White Dagoba, the Temple of Heaven, the Forbidden City, the Bird's Nest)", "eyebrow": "BEIJING SKYLINE" },
+    { "const": "skyline-dubai", "zh": "杜拜天際線（底邊整排剪影，高 120px：沙丘、帆船飯店、哈里發塔、杜拜之框、未來博物館、駱駝）", "en": "Dubai skyline (silhouettes 120px tall across the bottom edge: dunes, Burj Al Arab, Burj Khalifa, the Dubai Frame, the Museum of the Future, a camel)", "eyebrow": "DUBAI SKYLINE" },
+    { "const": "skyline-sydney", "zh": "雪梨天際線（底邊整排剪影，高 120px：燈塔、港灣大橋、雪梨歌劇院、雪梨塔、渡輪與帆船）", "en": "Sydney skyline (silhouettes 120px tall across the bottom edge: a lighthouse, the Harbour Bridge, the Opera House, Sydney Tower, a ferry and a sailing boat)", "eyebrow": "SYDNEY SKYLINE" },
+    { "const": "skyline-taipei", "zh": "台北天際線（底邊整排剪影，高 120px，後面是一道山稜：北門、西門紅樓、屋頂摩天輪、台北 101、圓山大飯店、貓空纜車與機車）", "en": "Taipei skyline (silhouettes 120px tall across the bottom edge, with a mountain ridge behind: the North Gate, the Red House, a rooftop Ferris wheel, Taipei 101, the Grand Hotel, the Maokong Gondola and a scooter)", "eyebrow": "TAIPEI SKYLINE" }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "required": ["lightMode", "lightColor", "lightOpacity"],
+  "properties": {
+    "lightMode": { "$ref": "lightMode.json" },
+    "lightColor": { "$ref": "../../colour.schema.json" },
+    "lightOpacity": { "type": "number", "minimum": 0.04, "maximum": 0.55 }
+  }
+}

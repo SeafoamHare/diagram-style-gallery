@@ -1,0 +1,8 @@
+{
+  "required": ["linkColor", "strokeWeight"],
+  "properties": {
+    "lineStyle": { "$ref": "lineStyle.json" },
+    "linkColor": { "$ref": "../../colour.schema.json" },
+    "strokeWeight": { "type": "number", "minimum": 0.5, "maximum": 4 }
+  }
+}

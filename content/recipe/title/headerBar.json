@@ -1,0 +1,30 @@
+{
+  "anyOf": [
+    { "const": "none", "zh": "無飾條", "en": "No bar" },
+    { "const": "rule", "zh": "細墨線（標題上方 2px）", "en": "Thin rule (2px above the title)" },
+    { "const": "fluted", "zh": "長虹玻璃條", "en": "Fluted glass bar" },
+    { "const": "bronze", "zh": "木色與茶玻璃雙段條", "en": "Wood and tea glass bar" },
+    { "const": "triad", "zh": "木、玻璃、灰泥三段條", "en": "Wood, glass and plaster bar" },
+    { "const": "light-slit", "zh": "細墨線中間一道光縫", "en": "Rule with a slit of light" },
+    { "const": "wood", "zh": "木格柵條", "en": "Wood louvre bar" },
+    { "const": "clear", "zh": "清玻璃線", "en": "Clear glass line" },
+    { "const": "primaries", "zh": "紅黃藍白四段條（2px 墨框）", "en": "Red, yellow, blue and white blocks (2px ink outline)" },
+    { "const": "poster", "zh": "海報帶（標題反白在墨色帶上，左側紅方塊、底部 5px 紅線）", "en": "Poster band (title reversed on an ink band, red square at the left, 5px red line below)" },
+    { "const": "seal", "zh": "落款印（標題右側方框朱印，刻標題第一個字）", "en": "Seal (red outlined stamp right of the title, holding its first letter)" },
+    { "const": "shapes", "zh": "圓方三角（標題右側三原形，下方 2px 線）", "en": "Circle, square, triangle (right of the title, 2px line below)" },
+    { "const": "nameplate", "zh": "街道名牌（白牌雙線墨框，四角鉚釘）", "en": "Street nameplate (white plate, double ink border, four rivets)" },
+    { "const": "platform", "zh": "月台站名牌（整寬白牌，標題置中，底部箭頭色帶）", "en": "Platform sign (full-width white board, centred title, arrow band below)" },
+    { "const": "enamel", "zh": "琺瑯路牌（主色牌面、收邊色外框、內側細白線與鉚釘）", "en": "Enamel plaque (plate in the main colour, rim in the trim colour, fine white inner line and rivets)" },
+    { "const": "subway", "zh": "地鐵站牌（整寬深色牌，上緣一道白線，右側三個色圓）", "en": "Subway board (full-width dark board, a white line near the top, three coloured discs at the right)" },
+    { "const": "tiled", "zh": "花磚匾（整寬白牌，左右各一排直式花磚，標題置中）", "en": "Tiled board (full-width white board with a column of patterned tiles at each end, centred title)" },
+    { "const": "marquee", "zh": "戲院門牌（主色階梯切角牌面，兩側放射線與三條流線，標題置中）", "en": "Cinema marquee (stepped plate in the main colour, rays inside each end, three speed lines on both sides, centred title)" },
+    { "const": "hanging", "zh": "懸掛霓虹招牌（兩根吊桿吊著，重點色燈管外框加光暈，內側一圈細管）", "en": "Hanging neon sign (hung from two rods, a glowing tube in the accent colour and a finer tube inside)" },
+    { "const": "plaque", "zh": "匾額（深色牌面配金框，四角回紋，標題置中）", "en": "Hall plaque (dark board in a gold frame, fret corners, centred title)" },
+    { "const": "stars", "zh": "八角星飾帶（標題上方一排八角星）", "en": "Star band (a row of eight-pointed stars above the title)" },
+    { "const": "sails", "zh": "船帆貝殼（標題右側三片白色帆殼，下方一道波浪線）", "en": "Sail shells (three white shells right of the title, a wavy line below)" },
+    { "const": "lanterns", "zh": "燈籠串（標題上方一條垂繩，掛著兩色圓燈籠）", "en": "Lantern string (round lanterns in two colours on a slack cord above the title)" },
+    { "const": "dots", "zh": "三顆按鈕點（標題右側，下方細線）", "en": "Three button dots (right of the title, hairline below)" },
+    { "const": "tags", "zh": "路線標（標題上方粗線，右側三個小色標）", "en": "Route tags (thick rule above the title, three small colour tags at the right)" },
+    { "const": "window", "zh": "視窗列（頂端 34px 標題列與三顆圓點）", "en": "Window bar (34px title bar with three dots)" }
+  ]
+}

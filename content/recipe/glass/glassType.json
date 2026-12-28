@@ -1,0 +1,22 @@
+{
+  "anyOf": [
+    { "const": "none", "zh": "極簡細線隔間（無玻璃）", "en": "Hairline zones, no glass", "eyebrow": "" },
+    { "const": "fluted", "zh": "垂直條紋長虹壓花玻璃", "en": "Vertically fluted glass", "eyebrow": "FLUTED GLASS" },
+    { "const": "bronze", "zh": "暖煙燻茶色玻璃", "en": "Warm smoked tea glass", "eyebrow": "TEA GLASS" },
+    { "const": "frosted", "zh": "柔霧噴砂玉砂玻璃", "en": "Soft acid-etched glass", "eyebrow": "FROSTED GLASS" },
+    { "const": "clear", "zh": "高透低鐵超白清玻璃", "en": "Low-iron clear glass", "eyebrow": "CLEAR GLASS" },
+    { "const": "smoked", "zh": "暗色煙燻玻璃", "en": "Dark smoked glass", "eyebrow": "SMOKED GLASS" },
+    { "const": "zone", "zh": "路網分區（無框淡色塊，區與區之間留 2.5px 縫）", "en": "Map zones (flat tint without an outline, 2.5px gap between zones)", "eyebrow": "MAP ZONES" },
+    { "const": "market", "zh": "市場大棚（無框淡色塊，上緣一排扇形窗的玻璃小拱，連線畫在拱的前面）", "en": "Market hall (flat tint without an outline, a row of small glass arches with fan windows along the top, connectors drawn in front of them)", "eyebrow": "MARKET HALL" },
+    { "const": "platform", "zh": "月台（細框，底邊一道 4px 警戒線）", "en": "Platform (thin outline, a 4px warning line along the bottom edge)", "eyebrow": "PLATFORM" },
+    { "const": "fence", "zh": "鐵柵圍欄（細鐵框，上緣一排矛尖）", "en": "Iron fence (thin iron outline, a row of spear points along the top)", "eyebrow": "IRON FENCE" },
+    { "const": "mosaic", "zh": "地鐵馬賽克（細框，上緣兩排彩色小方磚）", "en": "Mosaic (thin outline, two rows of small coloured tiles along the top)", "eyebrow": "MOSAIC" },
+    { "const": "garden", "zh": "花園（無框淡色塊，底邊兩層圓弧樹籬）", "en": "Garden (flat tint without an outline, two layers of rounded hedge along the bottom)", "eyebrow": "GARDEN" },
+    { "const": "stone-gate", "zh": "石庫門（細雙線石框，門楣正中一個帶放射線的半圓拱花）", "en": "Stone gate (fine double stone outline, a half-round pediment with rays in the middle of the lintel)", "eyebrow": "STONE GATE" },
+    { "const": "scaffold", "zh": "竹棚（四邊是出頭的竹竿，有竹節，四角用繩綁成十字）", "en": "Bamboo scaffold (jointed bamboo poles that run past each corner, lashed together with crossed ties)", "eyebrow": "BAMBOO SCAFFOLD" },
+    { "const": "palace-wall", "zh": "宮牆（細框，上緣一道紅牆壓著一排瓦）", "en": "Palace wall (thin outline, a red wall under a row of roof tiles along the top)", "eyebrow": "PALACE WALL" },
+    { "const": "rug", "zh": "織毯（左右兩邊流蘇，底邊一排兩色三角織紋）", "en": "Woven rug (fringe on the left and right, a row of two-colour triangles along the bottom)", "eyebrow": "WOVEN RUG" },
+    { "const": "bridge", "zh": "拱橋（上緣橫跨一座鋼桁拱橋，兩端各一座橋塔）", "en": "Arch bridge (a steel truss arch spans the top, with a pylon at each end)", "eyebrow": "ARCH BRIDGE" },
+    { "const": "arcade", "zh": "騎樓（上緣一排紅磚小拱，左右各一道磚柱）", "en": "Brick arcade (a row of small red brick arches along the top, a brick pier on the left and right)", "eyebrow": "BRICK ARCADE" }
+  ]
+}

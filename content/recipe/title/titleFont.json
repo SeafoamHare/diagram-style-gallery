@@ -1,0 +1,7 @@
+{
+  "anyOf": [
+    { "const": "sans", "zh": "現代無襯線（Geist / Noto Sans TC）", "en": "Modern sans (Geist / Noto Sans TC)" },
+    { "const": "serif", "zh": "編輯部襯線（Instrument Serif / Noto Serif TC）", "en": "Editorial serif (Instrument Serif / Noto Serif TC)" },
+    { "const": "mono", "zh": "工程等寬（Geist Mono）", "en": "Engineering mono (Geist Mono)" }
+  ]
+}

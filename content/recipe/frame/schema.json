@@ -1,0 +1,6 @@
+{
+  "required": ["frame"],
+  "properties": {
+    "frame": { "$ref": "frame.json" }
+  }
+}
