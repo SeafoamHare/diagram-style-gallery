@@ -4,6 +4,7 @@ import type { Lang } from "../addresses";
 import { say } from "../interface";
 import { papers } from "../papers";
 import { SPECIMENS, diagramName } from "../styles";
+import { LOCKED } from "../scripts/maker/padlock";
 
 interface Props {
   lang: Lang;
@@ -97,30 +98,36 @@ const t = (zh: string) => say(lang, zh);
       <p class="color-note" id="colorNote" role="status"></p>
       <details class="advanced" id="advanced">
         <summary>{t("進階設定")}</summary>
-        <p class="color-note" id="lockNote" role="status"></p>
-        <div class="adv-row">
-          <span class="ctrl-label">{t("預覽用的圖")}</span>
-          <div class="diagram-switch" id="composerDiagSwitch" role="group" aria-label={t("預覽用的圖")}>
-            <button data-cdiag="mine">{t("我的圖")}</button>
-            {SPECIMENS.map((diagram) => <button data-cdiag={diagram}>{diagramName(diagram, lang)}</button>)}
+        <section class="adv-section">
+          <div class="adv-row">
+            <h3 class="adv-title">{t("預覽用的圖")}</h3>
+            <div class="diagram-switch" id="composerDiagSwitch" role="group" aria-label={t("預覽用的圖")}>
+              <button data-cdiag="mine">{t("我的圖")}</button>
+              {SPECIMENS.map((diagram) => <button data-cdiag={diagram}>{diagramName(diagram, lang)}</button>)}
+            </div>
           </div>
-        </div>
-        <div class="adv-row">
-          <span class="ctrl-label">{t("小裝飾")}</span>
-          <button class="btn btn-sm" id="btnNoDecorations" hidden></button>
-        </div>
-        <div class="decorations" id="decorations" role="group" aria-label={t("小裝飾")}></div>
-        <p class="color-note" id="decorationNote" role="status"></p>
-        <div class="adv-row">
-          <span class="ctrl-label">{t("五層材質")}</span>
-          <button class="btn btn-sm" id="btnCompShuffle" title={t("只換沒有鎖定的層")}>{t("隨機混搭")}</button>
-        </div>
-        <div class="composer-drawer" id="composerDrawer"></div>
-        <div class="export-row-sub">
+        </section>
+        <section class="adv-section">
+          <div class="adv-row">
+            <h3 class="adv-title">{t("小裝飾")}</h3>
+            <button class="btn btn-sm" id="btnNoDecorations" hidden></button>
+          </div>
+          <div class="decorations" id="decorations" role="group" aria-label={t("小裝飾")}></div>
+          <p class="color-note" id="decorationNote" role="status"></p>
+        </section>
+        <section class="adv-section">
+          <div class="adv-row">
+            <h3 class="adv-title">{t("五層材質")}</h3>
+            <button class="btn btn-sm" id="btnCompShuffle" title={t("只換沒有鎖定的層")}>{t("隨機混搭")}</button>
+          </div>
+          <p class="lock-hint"><span set:html={LOCKED} />{t("按鎖頭鎖住一層，隨機混搭時就不會換到它")}</p>
+          <div class="composer-drawer" id="composerDrawer"></div>
+        </section>
+        <section class="adv-section export-row-sub">
           <button class="btn btn-sm" id="btnCompCopyJson">{t("複製 JSON")}</button>
           <button class="btn btn-sm" id="btnCompImportJson">{t("匯入 JSON")}</button>
           <button class="btn btn-sm" id="btnCompDownloadAll">{t("全套 3 張 HTML")}</button>
-        </div>
+        </section>
       </details>
     </section>
   </div>

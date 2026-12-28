@@ -7,6 +7,7 @@ import { byId, closest, keepFocus } from "../dom";
 import { language, t } from "../language";
 import { COLOURS, type ColourField, PAIRS, SIZES, limitsOf, nameOf } from "./choices";
 import { claim } from "./diagram";
+import { LOCKED, UNLOCKED } from "./padlock";
 import { type Layer, chooseColour, chooseGlass, choosePair, colourWith, isLocked, shuffle, toggleLock } from "./materials";
 import { changed, onChange, pictureChanged, state } from "./state";
 import { changeRecipe, recipeWith, remember } from "./style";
@@ -92,10 +93,6 @@ const coloursBody = () => `
   ${heading("連線線寬")}${pills("strokeWeight")}
   ${heading("標題字體與頁首飾條")}${pills("titleFont")}${pills("headerBar", ' style="margin-top:0.35rem"')}
   ${heading("圖的外框")}${pills("frame")}`;
-
-const padlock = (shackle: string) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${shackle}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
-const LOCKED = padlock("M8 11V8a4 4 0 0 1 8 0v3");
-const UNLOCKED = padlock("M8 11V8a4 4 0 0 1 7.5-2");
 
 interface LayerView { id: Layer; name: string; summary(recipe: Recipe): string; body(recipe: Recipe): string }
 const LAYERS: LayerView[] = [
@@ -188,14 +185,6 @@ function letGo(e: Event) {
 
 export function startMaterialsPanel() {
   const drawer = byId("composerDrawer");
-  const advanced = byId<HTMLDetailsElement>("advanced");
-  let isLockExplained = false;
-  advanced.querySelector("summary")?.addEventListener("click", () => {
-    if (advanced.open || isLockExplained) return;
-    isLockExplained = true;
-    byId("lockNote").textContent = t("按鎖頭鎖住一層，隨機混搭時就不會換到它");
-  });
-  advanced.addEventListener("toggle", () => { if (!advanced.open) byId("lockNote").textContent = ""; });
   onChange(render);
   drawer.addEventListener("click", (e) => {
     for (const [selector, run] of ON_CLICK) {
