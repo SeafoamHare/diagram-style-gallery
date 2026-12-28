@@ -1,6 +1,6 @@
 import type { Page } from "playwright/test";
 import { devices } from "playwright/test";
-import { boxes, expect, fromMenu, open, picture, source, test } from "./helpers";
+import { boxes, expect, fromMenu, open, picture, source, starAsk, starLink, test } from "./helpers";
 
 const asPhone = ({ defaultBrowserType, ...device }) => device;
 test.use({ ...asPhone(devices["iPhone 13"]), permissions: [] });
@@ -100,10 +100,10 @@ test("the star is asked for when a link was shared, not when the share sheet was
   await expect(boxes(page)).toHaveCount(2);
   await page.tap("#btnCompShare");
   await expect.poll(() => page.evaluate(() => window.shareTries)).toBe(1);
-  await expect(page.locator("#starAsk")).toBeHidden();
+  await expect(starAsk(page)).toBeHidden();
   await page.evaluate(() => { window.willShare = true; });
   await page.tap("#btnCompShare");
-  await expect(page.locator("#starAsk")).toBeVisible();
+  await expect(starAsk(page)).toContainText("已分享連結");
 });
 
 test("the picture goes to the phone's share sheet", async ({ page }) => {
@@ -116,7 +116,9 @@ test("the picture goes to the phone's share sheet", async ({ page }) => {
   await page.tap("#btnCompPng");
   await expect.poll(() => page.evaluate(() => window.sharedFile)).toEqual(["image/png", expect.any(Number)]);
   expect(await page.evaluate(() => window.sharedFile[1])).toBeGreaterThan(5000);
-  await expect(page.locator("#starAskLink")).toBeInViewport({ ratio: 1 });
+  await expect(starAsk(page)).toContainText("已傳送圖片");
+  await expect(starLink(page)).toBeInViewport({ ratio: 1 });
+  await expect(page.locator("#btnCompPng")).toBeInViewport({ ratio: 1 });
   expect(await tooSmall(page)).toEqual([]);
   expect(await fitsWidth(page)).toBe(true);
 });
@@ -130,6 +132,9 @@ test("inside another app, where downloads do nothing, the picture is shown to be
   await expect(page.locator("#heldPicture")).toHaveAttribute("src", /^data:image\/png;base64,.{5000}/);
   await expect.poll(() => page.locator("#heldPicture").evaluate((img) => img.naturalWidth)).toBeGreaterThan(500);
   expect(await fitsWidth(page)).toBe(true);
+  await expect(starAsk(page)).toBeHidden();
+  await page.locator("#pictureDialog").getByRole("button", { name: "完成" }).tap();
+  await expect(starAsk(page)).toContainText("覺得好用嗎？");
 });
 
 test("the header is one row on small phones, with the link to GitHub in it", async ({ visitor }) => {

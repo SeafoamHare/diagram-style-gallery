@@ -74,14 +74,12 @@
   .preview-actions .btn { min-height: 48px; }
   #btnCompPng { order: -1; flex: 1 0 auto; }
   .preview-foot { order: 2; flex: 1 1 100%; }
-  .star-ask { order: 3; flex: 1 1 100%; }
-  .star-ask:has(p:not([hidden])) { order: 0; position: sticky; bottom: 63px; z-index: 19; padding-top: 0.5rem; background: var(--bg); }
   .maker:has(#advanced[open]) { display: flex; flex-direction: column; align-items: stretch; }
   .maker:has(#advanced[open]) .maker-preview { display: contents; }
   .maker:has(#advanced[open]) :is(.mine-panel, .composer-stage, .preview-actions) { order: -1; }
   .maker:has(#advanced[open]) .composer-stage { flex: none; }
   .maker:has(#advanced[open]) .preview-actions { position: static; flex: none; }
-  .maker:has(#advanced[open]) :is(#btnZoom, #btnMineFlip, #minePaper, .preview-foot, .star-ask) { display: none; }
+  .maker:has(#advanced[open]) :is(#btnZoom, #btnMineFlip, #minePaper, .preview-foot) { display: none; }
   .menu-list button { min-height: 44px; }
   .toast-offer { top: auto; bottom: 5rem; }
 }
@@ -132,7 +130,7 @@
 }
 
 @media print {
-  body[data-view="composer"] > :not(#composerView), .mine-panel, .maker-look, .preview-bar, .preview-actions, .preview-foot, .star-ask, .box-edit { display: none !important; }
+  body[data-view="composer"] > :not(#composerView), .mine-panel, .maker-look, .preview-bar, .preview-actions, .preview-foot, .box-edit { display: none !important; }
   .maker { display: block; padding: 0; }
   .composer-stage { border: 0; box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .comp-svg-box.is-mine svg { max-height: 96vh; }

@@ -14,7 +14,7 @@ const dialog = () => byId<HTMLDialogElement>("submitDialog");
 const nameField = () => byId<HTMLInputElement>("submitName");
 const recipeNamed = (name: string) => ({ ...state.recipe, eyebrowTag: name.toUpperCase() });
 
-function open() {
+export function openSubmission() {
   if (!isChanged()) {
     toast(t("這套和圖鑑裡的一樣，先換個顏色或材質再投稿"));
     byId<HTMLDetailsElement>("advanced").open = true;
@@ -57,7 +57,7 @@ const submitToAll = (id: string) => ({
     if (!ownStyles().some((s) => s.id === id)) return;
     if (state.editingId !== id) pickStyle(id);
     nameField().value = "";
-    open();
+    openSubmission();
   },
 });
 
@@ -109,8 +109,7 @@ export function startKeeping() {
   byId("btnCompSaveNew").onclick = () => saveAsOwn(true);
   byId("btnCompCopyJson").onclick = () => copyText(JSON.stringify(state.recipe, null, 2), t("5 層配方 JSON"));
   byId("btnCompImportJson").onclick = importRecipe;
-  byId("btnCompSubmit").onclick = open;
-  byId("btnAskSubmit").onclick = open;
+  byId("btnCompSubmit").onclick = openSubmission;
   byId("btnSubmitLink").onclick = copyLink;
   byId("btnSubmitCancel").onclick = () => dialog().close();
   dialog().addEventListener("close", () => document.querySelector<HTMLElement>("#moreMenu > summary")?.focus({ preventScroll: true }));
