@@ -75,7 +75,9 @@ function wallWith(wallColor: string, before: Recipe): Partial<Recipe> {
       Object.assign(patch, look, tone.glass);
     }
   }
-  return state.mainColor && !isLocked("colors") ? withMainColor({ ...before, ...patch }, state.mainColor) : patch;
+  if (!state.mainColor || isLocked("colors")) return patch;
+  const coloured = withMainColor({ ...before, ...patch }, state.mainColor);
+  return state.ownHeroFill || isLocked("nodes") ? { ...coloured, nodeHeroFill: patch.nodeHeroFill ?? before.nodeHeroFill } : coloured;
 }
 
 export function choosePair({ accentColor, linkColor, nodeHeroFill }: (typeof PAIRS)[number]) {

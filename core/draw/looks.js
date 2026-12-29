@@ -1,6 +1,6 @@
 import { MATERIALS } from "../style/generated.js";
 import { RECIPE_FIELDS } from "../style/recipe.js";
-import { contrastRatio, hexToRgbStr, legible, onSolid } from "./colour.js";
+import { contrastRatio, edgeStyleOf, hexToRgbStr, legible, onSolid } from "./colour.js";
 import { TINT, edgeOf, getGlassMaskColor, isGround, zoneFillOf, zoneWith } from "./material.js";
 
 const MOST = 300;
@@ -55,9 +55,11 @@ export function zoneRecipe(r, { fill, edge, fillColour, edgeColour }) {
  * @param {import("../types.d.ts").ItemLook} look
  */
 export function boxRecipe(r, { fill, edge, fillColour, edgeColour }) {
+  const hasEdge = Boolean(edge && isStyle(edge));
   const recipe = {
     ...r,
-    nodeStyle: edge && isStyle(edge) ? edge : r.nodeStyle,
+    nodeStyle: hasEdge ? edge : r.nodeStyle,
+    ...(hasEdge && !r.nodeFill && edgeStyleOf(r.nodeStyle) !== r.nodeStyle && { nodeFill: r.nodeStyle }),
     ...(fill === "flat" && { nodeFill: "flat", heroFace: undefined, boxFace: undefined }),
     ...(edgeColour && { trimColor: edgeColour }),
   };

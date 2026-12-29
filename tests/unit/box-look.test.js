@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { FACE_COLOURS, KIND_OF_ROLE, SOLID_FACES, boxLook, faceOf } from "../../core/draw/box-look.js";
+import { edgeStyleOf } from "../../core/draw/colour.js";
 import { renderUserDiagram } from "../../core/draw/diagram.js";
 import { boxRecipe } from "../../core/draw/looks.js";
 import { decodeRecipe, encodeRecipe } from "../../core/link.js";
@@ -60,6 +61,13 @@ test("a solid face of its own is made readable, and the prompt names each face",
       assert.ok(prompt.includes(label("heroFace", face, lang)), `${face} › ${lang}`);
       assert.ok(prompt.includes(faceOf({ ...BASE, boxFace: face }, "primary").colour), `${face} › ${lang}`);
     }
+  }
+});
+
+test("a box given an edge of its own keeps the fill of a fill-only style", () => {
+  for (const nodeStyle of optionsOf("nodeStyle").filter((id) => edgeStyleOf(id) !== id)) {
+    const { recipe } = boxRecipe({ ...BASE, nodeStyle, nodeFill: undefined }, { edge: "gallery" });
+    for (const kind of ["hero", "primary", "input"]) assert.deepEqual(faceOf(recipe, kind), faceOf({ ...BASE, nodeStyle }, kind), `${nodeStyle} ${kind}`);
   }
 });
 

@@ -431,6 +431,10 @@ test.describe("style, colour and highlight", () => {
     await expect(hero).toHaveValue(picked);
     await page.click('#mainColor [data-main=""]');
     await expect(hero).toHaveValue(picked);
+    await page.click('#mainColor [data-main]:not([data-main=""]) >> nth=1');
+    await page.click('[data-toggle-layer="wall"]');
+    await page.click('#layer-wall [data-swatch-field="wallColor"] >> nth=3');
+    await expect(hero).toHaveValue(picked);
   });
 
   test("a random style is always another one, and shuffled materials stay readable", async ({ page }) => {

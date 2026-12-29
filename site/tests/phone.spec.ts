@@ -183,3 +183,15 @@ test("the reminder after saving covers neither the header nor the buttons below"
     await expect(page.locator("#submitDialog")).toBeVisible();
   }
 });
+
+test("the box popup does not make the phone zoom in", async ({ page }) => {
+  await page.goto("./#composer");
+  await source(page).fill("報名\n付款");
+  await expect(boxes(page)).toHaveCount(2);
+  await boxes(page).first().tap();
+  await expect(page.locator("#boxEdit")).toBeVisible();
+  const sizes = await page.locator("#boxEdit").evaluate((popup) => [...popup.querySelectorAll("input:not([type=color]), select")]
+    .filter((e) => e.checkVisibility()).map((e) => parseFloat(getComputedStyle(e).fontSize)));
+  expect(sizes.length).toBeGreaterThan(0);
+  expect(Math.min(...sizes)).toBeGreaterThanOrEqual(16);
+});
