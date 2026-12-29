@@ -2,7 +2,7 @@
 import { type Lang, localIn } from "../addresses";
 import { say } from "../interface";
 import { EXAMPLE_TEXT } from "../pictures";
-import { card, categoryTabs, diagramOptions, heroStyleButtons, heroTemplates, inviteCard, useOptions } from "../scripts/gallery/cards";
+import { card, categoryTabs, diagramOptions, heroKindButtons, heroStyleButtons, heroTemplates, inviteCard, useOptions } from "../scripts/gallery/cards";
 import { homeStyles, inShownOrder, publicStyles } from "../scripts/shown-styles";
 import { pictureIn } from "../scripts/style-picture";
 import { HOME } from "../texts";
@@ -28,6 +28,7 @@ const cards = inShownOrder(publicStyles).map((style, index) => card(style, lang,
     </div>
     <figure class="hero-demo">
       <figcaption id="heroTextLabel">{t("你打的字")}</figcaption>
+      <div class="hero-kinds" id="heroKinds" role="group" aria-label={t("圖的種類")} set:html={heroKindButtons("flowchart", lang)}></div>
       <textarea class="hero-text" id="heroText" rows="8" spellcheck="false" autocapitalize="off" aria-labelledby="heroTextLabel" data-raw>{EXAMPLE_TEXT[lang]}</textarea>
       <span class="hero-arrow" aria-hidden="true">→</span>
       <button class="hero-pic" id="heroPic" aria-label={t("看這套風格")} set:html={pictureIn(firstStyle, "everyday", "card", lang)}></button>

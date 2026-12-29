@@ -37,7 +37,8 @@ test("the text on the home page is drawn beside it as it is typed, and taken to 
   await page.fill("#heroText", "我的第一步 -> 我的第二步");
   await expect(page.locator("#heroPic svg")).toContainText("我的第二步");
   await page.fill("#heroText", "我的第一步 -> [");
-  await expect(page.locator("#heroPic svg")).toContainText("我的第二步");
+  await expect(page.locator("#heroPic .hero-problem")).toContainText("語法錯誤");
+  await expect(page.locator("#heroPic .hero-problem")).toContainText("第 1 行");
   await page.fill("#heroText", "我的第一步 -> 我的第三步");
   await page.click(`[data-hero="${styles[1]}"]`);
   await expect(page.locator("#heroPic svg")).toContainText("我的第三步");
@@ -50,6 +51,34 @@ test("the text on the home page is drawn beside it as it is typed, and taken to 
   await expect(styleInUse(page)).toHaveAttribute("data-pick", styles[1] ?? "");
   const [first, second] = await Promise.all([0, 1].map((n) => boxes(page).nth(n).boundingBox()));
   expect(second?.y).toBeGreaterThan((first?.y ?? 0) + (first?.height ?? 0));
+});
+
+test("the kind of diagram on the home page swaps an untouched example, and says when the text is not that kind", async ({ page }) => {
+  await page.goto("./");
+  await expect(page.locator("[data-hero-kind]")).toHaveText(["流程圖", "架構圖", "時序圖", "狀態圖"]);
+  await page.click('[data-hero-kind="sequence"]');
+  await expect(page.locator('[data-hero-kind="sequence"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#heroText")).toHaveValue(/^sequenceDiagram/);
+  await expect(page.locator("#heroPic svg")).toContainText("驗證服務");
+  await page.click('[data-hero-kind="state"]');
+  await expect(page.locator("#heroText")).toHaveValue(/stateDiagram-v2/);
+  await expect(page.locator("#heroPic svg")).toContainText("待付款");
+  await page.click("#btnLang");
+  await expect(page.locator("#heroText")).toHaveValue(/Unpaid --> Paid/);
+  await expect(page.locator('[data-hero-kind="state"]')).toHaveText("State");
+  await page.click("#btnLang");
+
+  await page.fill("#heroText", "我的第一步 -> 我的第二步");
+  await expect(page.locator("#heroPic .hero-problem")).toHaveText(/語法錯誤.*這是流程圖的寫法，不是狀態圖.*狀態圖的第一行要寫 stateDiagram-v2/);
+  await page.click("#heroPic");
+  await expect(page.locator("#heroText")).toBeFocused();
+  await page.click('[data-hero-kind="architecture"]');
+  await expect(page.locator("#heroText")).toHaveValue("我的第一步 -> 我的第二步");
+  await expect(page.locator("#heroPic svg")).toContainText("我的第二步");
+  await page.click('[data-hero-kind="sequence"]');
+  await expect(page.locator("#heroPic .hero-problem")).toContainText("這是流程圖的寫法，不是時序圖");
+  await page.fill("#heroText", "");
+  await expect(page.locator("#heroPic .hero-problem")).toContainText("還沒有內容");
 });
 
 test("the example on the home page opens in the maker as it is drawn there, top to bottom with its last step marked", async ({ page }) => {

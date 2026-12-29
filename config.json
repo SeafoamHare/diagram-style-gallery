@@ -2,7 +2,8 @@
   "defaultStyle": "blueprint",
   "home": {
     "styles": ["porcelain", "blueprint", "memphis", "sketchy", "synthwave"],
-    "templates": ["leave-request", "returns", "onboarding", "research", "experiment", "order-system"]
+    "templates": ["leave-request", "returns", "onboarding", "research", "experiment", "order-system"],
+    "kinds": { "architecture": "order-system", "sequence": "login", "state": "order-status" }
   },
   "gallery": {
     "mix": ["color", "art", "city", "color", "concrete", "city", "color", "industrial", "custom", "color", "presets", "interactive"]
