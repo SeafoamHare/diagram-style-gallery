@@ -1,7 +1,6 @@
 @media (max-width: 1120px) {
   .maker { grid-template: "text" auto "preview" auto "look" auto / minmax(0, 1fr); padding-left: 1.1rem; padding-right: 1.1rem; }
-  .maker.no-text { grid-template-areas: "preview" "look" "look"; }
-  .maker.picture-first:not(.no-text) { grid-template-areas: "preview" "text" "look"; }
+  .maker.picture-first { grid-template-areas: "preview" "text" "look"; }
   .style-picker { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 128px; max-height: none; overflow: auto hidden; }
   .maker-preview { position: relative; top: auto; }
 }
@@ -65,8 +64,6 @@
   [data-view="composer"] #btnModeGallery { margin-right: auto; }
   .maker { padding-top: 0.8rem; gap: 0.9rem; }
   .composer-stage { flex: 1 1 100%; }
-  .composer-stage:not(.is-mine) { padding: 0.8rem 0.9rem; }
-  .composer-stage .comp-eyebrow { font-size: 0.55rem; }
   .maker-preview { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .preview-bar { display: contents; }
   .preview-actions { order: 1; margin: 0; flex: 1 1 100%; flex-wrap: wrap; position: sticky; bottom: 0; z-index: 20; padding: 0.5rem 0; background: var(--bg); }

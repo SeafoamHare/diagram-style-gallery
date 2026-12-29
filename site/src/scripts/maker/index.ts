@@ -1,4 +1,3 @@
-import { SPECIMENS } from "../../styles";
 import { byId, closest } from "../dom";
 import { onLanguageChange } from "../language";
 import { onOwnStylesChange, reloadOwnStyles, styleById } from "../own-styles";
@@ -13,33 +12,11 @@ import { openDrawLink, openRecipeLink } from "./links";
 import { startMaterialsPanel } from "./materials-panel";
 import { startMoreMenu } from "./more-menu";
 import { startPreview } from "./preview";
-import { type Kind, changed, onChange, pictureChanged, state } from "./state";
+import { changed, pictureChanged, state } from "./state";
 import { followOwnStyles, loadStartStyle, pickStyle, restoreStyle } from "./style";
 import { startStylePanel } from "./style-panel";
 import { startTakeAway } from "./take-away";
 import { startTextPanel } from "./text-panel";
-
-const KINDS: Kind[] = ["mine", ...SPECIMENS];
-function show(kind: Kind) {
-  state.kind = kind;
-  changed();
-}
-function startExampleSwitch() {
-  onChange(() => {
-    byId("maker").classList.toggle("no-text", state.kind !== "mine");
-    for (const button of document.querySelectorAll<HTMLElement>("#composerDiagSwitch button")) {
-      const isOn = button.dataset.cdiag === state.kind;
-      button.classList.toggle("active", isOn);
-      button.ariaPressed = String(isOn);
-    }
-  });
-  byId("composerDiagSwitch").onclick = (e) => {
-    const kind = KINDS.find((k) => k === closest(e, "[data-cdiag]")?.dataset.cdiag);
-    if (!kind) return;
-    show(kind);
-    updateAddress("replace");
-  };
-}
 
 function followOtherTabs({ key }: StorageEvent) {
   if (key === KEYS.diagram || key === KEYS.olderDiagrams) {
@@ -56,7 +33,7 @@ const drawForScreen = () => { drawAgain(); pictureChanged(true); };
 function address() {
   const template = openTemplateId();
   if (template) return `#template/${template}`;
-  return state.kind === "mine" ? "#composer" : `#composer/${state.kind}`;
+  return "#composer";
 }
 
 export function startMaker(): Maker {
@@ -69,7 +46,6 @@ export function startMaker(): Maker {
   startStylePanel();
   startDecorationPanel();
   startMaterialsPanel();
-  startExampleSwitch();
   startTakeAway();
   startKeeping();
   startMoreMenu();
@@ -84,12 +60,11 @@ export function startMaker(): Maker {
     render: changed,
     drawIn(styleId) {
       pickStyle(styleId);
-      show("mine");
+      changed();
     },
-    open(what, styleId = "") {
+    open(styleId = "") {
       if (styleById(styleId)) pickStyle(styleId);
-      const kind = KINDS.find((k) => k === (what || "mine"));
-      if (kind) show(kind);
+      changed();
     },
     openRecipeLink,
     openDrawLink,
@@ -101,7 +76,7 @@ export function startMaker(): Maker {
     putPictureFirst: (isFirst) => byId("maker").classList.toggle("picture-first", isFirst),
     startOwn() {
       byId("maker").classList.remove("picture-first");
-      show("mine");
+      changed();
     },
     readsAsDiagram,
     useText,

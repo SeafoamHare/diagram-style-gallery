@@ -10,7 +10,7 @@ import { followLook, showLook } from "./materials-panel";
 import { hintSays, keepInView, placeNear, sayInText } from "./popup";
 import { boxOnStage, itemKey, itemsOnStage } from "./preview";
 import { toKeep } from "./saved";
-import { boxNamed, isMine, onChange, onPictureChange, state, zoneNamed } from "./state";
+import { boxNamed, onChange, onPictureChange, state, zoneNamed } from "./state";
 
 const WAIT = 140;
 interface Editing { id: string; startId: string; before: OwnDrawing; wasOwn: boolean; wasSample: boolean; returnTo: string; base: string; mark: number }
@@ -260,7 +260,7 @@ function moveOnStage(e: KeyboardEvent) {
   const ids = itemsOnStage().map(itemKey);
   if (step) focusBox(ids[(ids.indexOf(itemKey(box)) + step + ids.length) % ids.length]);
   else if (e.key === "Enter" || e.key === " ") box.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 0 }));
-  else if (e.key === "Delete" && box.dataset.node !== undefined && !linkingFrom && isMine() && !state.mine.error) {
+  else if (e.key === "Delete" && box.dataset.node !== undefined && !linkingFrom && !state.mine.error) {
     const { node } = box.dataset;
     if (!deleteBox(node)) {
       open(node, true);
@@ -280,7 +280,7 @@ function clickOnStage(e: MouseEvent) {
     else focusBox(stopLinking());
     return;
   }
-  if ((id === undefined && zone === undefined) || !isMine() || state.mine.error) return;
+  if ((id === undefined && zone === undefined) || state.mine.error) return;
   if (zone !== undefined) {
     if (!isDecorating() && zoneNamed(zone)) showLook(zone, true, e.detail === 0 || !isTouch());
     return;

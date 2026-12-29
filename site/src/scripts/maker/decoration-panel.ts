@@ -5,7 +5,7 @@ import { byId, closest, keepFocus } from "../dom";
 import { language, t } from "../language";
 import { changeDiagram, textNow } from "./diagram";
 import { hintSays } from "./popup";
-import { isMine, keptDecorations, onChange, onPictureChange, state } from "./state";
+import { keptDecorations, onChange, onPictureChange, state } from "./state";
 
 const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 let held = "";
@@ -19,7 +19,6 @@ const asChosen = (drawn: ReturnType<typeof drawnWith>): Decorations => Object.fr
 const decorationsNow = (): Decorations => keptDecorations() ?? asChosen(drawnWith());
 
 function hint() {
-  if (held && !isMine()) return t("裝飾放在你自己的圖上，先把預覽換成「我的圖」。");
   if (problem) return problem;
   if (held === "none") return t("點圖上的節點，把它的裝飾拿掉。做完再點一下這個小圖。");
   if (held) return t("點圖上的節點放上{0}，再點一次就拿掉。放完再點一下這個小圖。", nameOf(held));
@@ -33,11 +32,11 @@ function render() {
   const text = hint();
   byId("decorationNote").textContent = text;
   hintSays("decoration", held ? text : "");
-  byId("composerStage").classList.toggle("is-decorating", Boolean(held) && isMine());
+  byId("composerStage").classList.toggle("is-decorating", Boolean(held));
   const hasSome = Boolean(mine.plan) && Object.keys(decorationsNow()).length > 0;
   const button = byId("btnNoDecorations");
   button.textContent = t(hasSome ? "全部拿掉" : "放回來");
-  button.hidden = !isMine() || Boolean(mine.error) || !(hasSome || removed?.source === textNow() || (mine.decorations && drawnWith().length));
+  button.hidden = Boolean(mine.error) || !(hasSome || removed?.source === textNow() || (mine.decorations && drawnWith().length));
 }
 
 function hold(kind: string) {

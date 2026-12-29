@@ -4,6 +4,7 @@ import { boxes, copiedBy, downloadedBy, expect, fromMenu, markup, open, paste, p
 const note = (page: Page) => page.locator("#composerStage");
 const status = (page: Page) => page.locator("#mineStatus");
 const title = (page: Page) => page.locator("#mineTitle");
+const WITH_A_ZONE = "flowchart LR\nsubgraph api [後台]\n  a[收單] --> b[付款]\nend\nb --> c[出貨]";
 
 test.describe("text becomes a picture", () => {
   test("an AI answer pasted on the gallery is one click away from a PNG", async ({ page }) => {
@@ -327,8 +328,8 @@ test.describe("style, colour and highlight", () => {
 
   test("a glass and an edge of a zone are chosen apart, and drawn together", async ({ page }) => {
     await page.goto("./#composer/mine/concrete-fluted");
+    await source(page).fill(WITH_A_ZONE);
     await page.click("#advanced > summary");
-    await page.click('[data-cdiag="architecture"]');
     await page.click('[data-toggle-layer="glass"]');
     const glass = page.locator("#layer-glass");
     await page.click('[data-glass-edge="palace-wall"]');
@@ -351,8 +352,8 @@ test.describe("style, colour and highlight", () => {
 
   test("zones and nodes offer the same fills; a zone takes a face and corners, and a box takes glass with its haze", async ({ page }) => {
     await page.goto("./#composer/mine/concrete-fluted");
+    await source(page).fill(WITH_A_ZONE);
     await page.click("#advanced > summary");
-    await page.click('[data-cdiag="architecture"]');
     await expect(page.locator(".layer-name")).toHaveText(["底牆材質", "空間光影", "分區", "節點", "色彩、動線與字體"]);
     await page.click('[data-toggle-layer="glass"]');
     await page.click('[data-toggle-layer="nodes"]');
@@ -387,7 +388,6 @@ test.describe("style, colour and highlight", () => {
   test("a box takes its fill and its edge apart, and keeps the fill when the edge changes", async ({ page }) => {
     await page.goto("./#composer/mine/concrete-fluted");
     await page.click("#advanced > summary");
-    await page.click('[data-cdiag="flowchart"]');
     await page.click('[data-toggle-layer="nodes"]');
     const nodes = page.locator("#layer-nodes");
     await expect(nodes.locator("[data-node-fill].active")).toHaveAttribute("data-node-fill", "");
@@ -407,7 +407,6 @@ test.describe("style, colour and highlight", () => {
   test("a style whose edge is that of another shows its fill as a fill, and keeps it when the edge changes", async ({ page }) => {
     await page.goto("./#composer/mine/klein-blue");
     await page.click("#advanced > summary");
-    await page.click('[data-cdiag="flowchart"]');
     await page.click('[data-toggle-layer="nodes"]');
     const nodes = page.locator("#layer-nodes");
     await expect(nodes.locator("[data-node-edge]")).toHaveCount(16);
@@ -431,7 +430,6 @@ test.describe("style, colour and highlight", () => {
   test("regular and highlighted boxes take a fill of their own, which stays when the edge changes, until a preset is chosen", async ({ page }) => {
     await page.goto("./#composer/mine/concrete-fluted");
     await page.click("#advanced > summary");
-    await page.click('[data-cdiag="flowchart"]');
     await page.click('[data-toggle-layer="nodes"]');
     const nodes = page.locator("#layer-nodes");
     await expect(nodes.locator("[data-hero-face].active")).toHaveAttribute("data-hero-face", "light");
@@ -774,9 +772,6 @@ test.describe("style, colour and highlight", () => {
 
     await page.click('[data-toggle-layer="glass"]');
     await expect(page.locator('[data-look-scope="glass"] option')).toHaveText(["全部分區", "後台"]);
-    await page.click("#composerDiagSwitch button:nth-child(2)");
-    await expect(page.locator("[data-look-scope]")).toHaveCount(0);
-    await expect(page.locator("[data-node-edge]").first()).toBeVisible();
   });
 
   test("the example can be changed on the picture too", async ({ page }) => {

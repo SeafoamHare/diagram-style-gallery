@@ -10,7 +10,7 @@ import { count } from "../visits";
 import { type Drawing, remember } from "./history";
 import { orRefuse } from "../refuse";
 import { readDiagram, readDraft, readOlder, saveDiagram, saveOlder, toKeep } from "./saved";
-import { changed, isMine, pictureChanged, state } from "./state";
+import { changed, pictureChanged, state } from "./state";
 
 const PHONE_PAGE = 380;
 const uprightPhone = matchMedia("(max-width: 640px) and (orientation: portrait)");
@@ -70,7 +70,7 @@ function templateIn({ source, title, focus, dir, paper, decorations, looks }: Ow
   if (title || focus !== undefined || dir || paper || decorations || looks) return undefined;
   return templates.find(({ zh, en }) => [zh.text, en.text].some((text) => textOf(text) === source));
 }
-export const openTemplateId = () => (isMine() && !state.isBorrowed && !state.mine.isOwn ? templateIn(state.mine)?.id : undefined);
+export const openTemplateId = () => (!state.isBorrowed && !state.mine.isOwn ? templateIn(state.mine)?.id : undefined);
 
 export const olderOnes = () => state.older.filter((one) => one.source !== state.mine.source);
 export function setAside() {
@@ -84,7 +84,7 @@ export function forgetOlder() {
 export function claim() {
   if (state.isBorrowed) {
     state.isBorrowed = false;
-    if (isMine() && !state.mine.isOwn && !state.mine.isSample) {
+    if (!state.mine.isOwn && !state.mine.isSample) {
       state.mine.isOwn = true;
       saveDiagram(state.mine);
     }
@@ -103,7 +103,7 @@ export function useTemplate(id: string) {
   remember("drawing");
   showBorrowed({ source: textOf(template[language()].text), title: "" });
   count(`template-${id}`);
-  Object.assign(state, { kind: "mine", isBorrowed: false, isTextFromLink: false });
+  Object.assign(state, { isBorrowed: false, isTextFromLink: false });
   changed();
   return true;
 }
@@ -140,7 +140,7 @@ export function useText(source: string, chosen: Partial<OwnDrawing> = {}) {
   const isEdited = [...now].filter((line) => old.has(line)).length * 2 > Math.max(old.size, now.size);
   drawOwn({ source, paper, ...(isEdited ? { title, focus, dir, decorations, looks } : { title: "" }), ...chosen });
   countDrawn();
-  Object.assign(state, { kind: "mine", isTextFromLink: false });
+  state.isTextFromLink = false;
   claim();
   changed();
 }

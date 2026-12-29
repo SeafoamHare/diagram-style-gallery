@@ -21,7 +21,7 @@ export interface Maker {
   isShowingLink(): boolean;
   render(): void;
   drawIn(styleId: string): void;
-  open(what: string, styleId?: string): void;
+  open(styleId?: string): void;
   openRecipeLink(code: string): void;
   openDrawLink(hash: string): void;
   openTemplate(id: string, styleId?: string): boolean;
@@ -119,7 +119,7 @@ function openAddress() {
     return;
   }
   if (kind === "composer") {
-    maker.open(rest[0] ?? "", rest[1]);
+    maker.open(rest[1]);
     show("composer");
     updateAddress("replace");
     return;

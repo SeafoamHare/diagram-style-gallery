@@ -12,7 +12,7 @@ import { copyText, toast } from "../toast";
 import { count } from "../visits";
 import { changeDiagram, draw, drawTyped, exampleText, forgetOlder, hasWords, olderOnes, readText, readsAsDiagram, setAside, swapWithLast, typed, useOlder, useTemplate, useText } from "./diagram";
 import { linkErrorPrompt, promptNow, rewritePrompt } from "./prompts";
-import { isMine, onChange, onPictureChange, pictureChanged, state } from "./state";
+import { onChange, onPictureChange, pictureChanged, state } from "./state";
 
 const FLIPPED: Record<string, string> = { LR: "TD", RL: "TD", TD: "LR", TB: "LR", BT: "LR" };
 const HELPED_BY_AI = ["unsupported", "wish", "boxart", "compare"];
@@ -107,10 +107,7 @@ function renderStatus() {
 
 function renderText(isTyping = false) {
   const { source, graph, error, paper, isSample } = state.mine;
-  const isOff = !isMine();
-  byId("minePanel").hidden = byId("minePaper").hidden = isOff;
-  byId("btnMineFlip").hidden = isOff || isSample || graph?.kind === "sequence";
-  if (isOff) return;
+  byId("btnMineFlip").hidden = isSample || graph?.kind === "sequence";
   byId<HTMLSelectElement>("minePaper").value = paper ?? "";
   byId("btnMineClear").hidden = !hasWords();
   byId("btnMineRestore").hidden = !olderOnes().length;

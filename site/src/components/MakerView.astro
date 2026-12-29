@@ -2,7 +2,6 @@
 import type { Lang } from "../addresses";
 import { say } from "../interface";
 import { papers } from "../papers";
-import { SPECIMENS, diagramName } from "../styles";
 import { LOCKED } from "../scripts/maker/padlock";
 
 interface Props {
@@ -103,15 +102,6 @@ const t = (zh: string) => say(lang, zh);
       <p class="color-note" id="colorNote" role="status"></p>
       <details class="advanced" id="advanced">
         <summary>{t("進階設定")}</summary>
-        <section class="adv-section">
-          <div class="adv-row">
-            <h3 class="adv-title">{t("預覽用的圖")}</h3>
-            <div class="diagram-switch" id="composerDiagSwitch" role="group" aria-label={t("預覽用的圖")}>
-              <button data-cdiag="mine">{t("我的圖")}</button>
-              {SPECIMENS.map((diagram) => <button data-cdiag={diagram}>{diagramName(diagram, lang)}</button>)}
-            </div>
-          </div>
-        </section>
         <section class="adv-section">
           <div class="adv-row">
             <h3 class="adv-title">{t("小裝飾")}</h3>

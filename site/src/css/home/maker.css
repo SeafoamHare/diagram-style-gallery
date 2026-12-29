@@ -67,15 +67,6 @@
 }
 .composer-stage.is-stale .comp-preview-frame { opacity: 0.35; }
 .comp-preview-frame { width: 100%; }
-.comp-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 500;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
-  margin-bottom: 0.35rem;
-}
-.comp-title svg { display: block; width: 100%; height: auto; margin-bottom: 0.4rem; }
 .comp-svg-box {
   width: 100%;
   overflow: hidden;
@@ -340,7 +331,6 @@
   align-items: start;
 }
 .maker-preview { grid-area: preview; position: sticky; top: 1rem; display: grid; gap: 0.7rem; }
-.maker.no-text { grid-template-areas: "look preview" "look preview"; }
 .preview-bar { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
 .preview-actions { margin-left: auto; display: flex; gap: 0.45rem; }
 #minePaper { padding-top: 0.3rem; padding-bottom: 0.3rem; font-size: 0.8rem; }
