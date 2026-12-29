@@ -37,8 +37,8 @@ function recipePrompt() {
     return words ? [t("「{0}」放{1}", words, shortLabel("decoration", kind, language()))] : [];
   });
   const looked = isMine() && !mine.error ? describeLooks(keptLooks() ?? {}) : [];
-  const withBoxes = boxes.length ? `${text}\n${t("小裝飾只放在這些方塊的角上，不蓋到連線與文字：")}${boxes.join(isEnglish() ? ", " : "、")}` : text;
-  return looked.length ? `${withBoxes}\n${t("這些方塊和分區用自己的樣子，其他照上面的設定：")}${looked.join(isEnglish() ? "; " : "；")}` : withBoxes;
+  const withBoxes = boxes.length ? `${text}\n${t("小裝飾只放在這些節點的角上，不蓋到連線與文字：")}${boxes.join(isEnglish() ? ", " : "、")}` : text;
+  return looked.length ? `${withBoxes}\n${t("這些節點和分區用自己的樣子，其他照上面的設定：")}${looked.join(isEnglish() ? "; " : "；")}` : withBoxes;
 }
 export function promptNow() {
   const { baseId, mine } = state;

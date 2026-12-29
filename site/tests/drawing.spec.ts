@@ -734,7 +734,7 @@ test.describe("style, colour and highlight", () => {
     await expect.poll(() => markup(friend)).toBe(await markup(page));
     expect(looked).not.toBe(plain);
     const told = await copiedBy(page, async () => { await page.click("#moreMenu > summary"); await page.click("#btnCompCopyPrompt"); });
-    expect(told).toContain("這些方塊和分區用自己的樣子，其他照上面的設定：「付款」：底色 主色實心；分區「後台」：底色 淡色塊、邊框 宮牆");
+    expect(told).toContain("這些節點和分區用自己的樣子，其他照上面的設定：「付款」：底色 主色實心；分區「後台」：底色 淡色塊、邊框 宮牆");
 
     await page.click('#composerStage [data-node="pay"]');
     await expect(page.locator("#lookItem")).toHaveValue("box:pay");
@@ -850,7 +850,7 @@ test.describe("boxes and lines are changed on the picture", () => {
     await expect(boxes(page)).toHaveCount(3);
     await box(page, "三").click();
     await page.keyboard.type("二");
-    await expect(page.locator("#boxNote")).toHaveText("已經有「二」。按「完成」會把兩個方塊併成一個。");
+    await expect(page.locator("#boxNote")).toHaveText("已經有「二」。按「完成」會把兩個節點併成一個。");
     await expect(boxes(page)).toHaveCount(3);
     await expect(source(page)).toHaveValue("一 -> 二\n二 -> 三");
     await page.keyboard.type("號");
@@ -887,7 +887,7 @@ test.describe("boxes and lines are changed on the picture", () => {
     await source(page).fill("有貨？ -> 出貨：有\n有貨？ -> 通知：沒有\n下單 -> 有貨？");
     await box(page, "有貨？").focus();
     await page.keyboard.press("Delete");
-    await expect(page.locator("#boxNote")).toContainText("這個方塊要在文字裡刪。");
+    await expect(page.locator("#boxNote")).toContainText("這個節點要在文字裡刪。");
     await page.click("#boxNote button");
     await expect(source(page)).toBeFocused();
   });
@@ -916,10 +916,10 @@ test.describe("boxes and lines are changed on the picture", () => {
     await box(page, "d").click();
     await page.click("#btnBoxLink");
     await expect(page.locator("#boxEdit")).toBeHidden();
-    await expect(page.locator("#previewHint")).toHaveText("點要連到的方塊或分區；點空白處取消。");
+    await expect(page.locator("#previewHint")).toHaveText("點要連到的節點或分區；點空白處取消。");
     await expect(box(page, "d")).toHaveClass(/is-edited/);
     await page.keyboard.press("Escape");
-    await expect(page.locator("#previewHint")).toHaveText("點方塊可以改字、加下一步或連到別處；點線可以改字或在中間加一步。");
+    await expect(page.locator("#previewHint")).toHaveText("點節點可以改字、加下一步或連到別處；點線可以改字或在中間加一步。");
     await expect(box(page, "d")).toBeFocused();
     await expect(source(page)).toHaveValue(before);
 

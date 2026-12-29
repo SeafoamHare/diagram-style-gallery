@@ -124,12 +124,12 @@ const nodesBody = (r: Recipe) => `
   ${heading("邊框樣式")}${choicePills(choicesOf("nodeStyle").filter(([id]) => edgeStyleOf(id) === id), (id) => edgeStyleOf(r.nodeStyle) === id, "data-node-edge")}
   ${heading("預設組合", ' style="margin-top:0.55rem"')}${choicePills([["", t("跟著邊框樣式")], ...NODE_FILLS.map((fill): Choice => [fill.value, nameOf(fill)])], (id) => !hasOwnFaces(r) && nodeFillOf(r) === id, "data-node-fill")}
   <div class="face-group">
-    ${heading("一般方塊底色")}${faces(r, "primary")}
-    ${faceColour(r, "primary", "一般方塊面色（避免被牆吃掉）")}
+    ${heading("一般節點底色")}${faces(r, "primary")}
+    ${faceColour(r, "primary", "一般節點面色（避免被牆吃掉）")}
   </div>
   <div class="face-group">
-    ${heading("重點方塊底色")}${faces(r, "hero")}
-    ${faceColour(r, "hero", "重點方塊面色")}
+    ${heading("重點節點底色")}${faces(r, "hero")}
+    ${faceColour(r, "hero", "重點節點面色")}
   </div>
   ${[faceIdOf(r, "primary"), faceIdOf(r, "hero")].some(isHazy) ? slider("nodeGlassOpacity", "玻璃霧度") : ""}
   ${heading("層板／模組條／收邊色")}${swatches("trimColor")}

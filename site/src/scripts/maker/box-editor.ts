@@ -119,7 +119,7 @@ function renameBox(isFinal = false) {
       changeDiagram({ source: base, focus: renamedIn(state.mine.focus, editing.id, startId) }, keyNow());
       editing.id = startId;
     }
-    note().textContent = t("已經有「{0}」。按「完成」會把兩個方塊併成一個。", wanted);
+    note().textContent = t("已經有「{0}」。按「完成」會把兩個節點併成一個。", wanted);
     return;
   }
   if (renamed.source === state.mine.source && renamed.id === editing.id) return;
@@ -203,7 +203,7 @@ function startLinking() {
   close();
   linkingFrom = id;
   byId("composerStage").classList.add("is-linking");
-  hintSays("link", t("點要連到的方塊或分區；點空白處取消。"));
+  hintSays("link", t("點要連到的節點或分區；點空白處取消。"));
   markBox();
   focusBox(id);
 }
@@ -225,7 +225,7 @@ function linkTo(target: string) {
   const done = connect(textNow(), from, target);
   if (!done) {
     open(from, true);
-    toText(t("這兩個方塊要在文字裡連起來。"));
+    toText(t("這兩個節點要在文字裡連起來。"));
     return;
   }
   changeDiagram({ source: done.source });
@@ -250,7 +250,7 @@ function deleteThis() {
   settle();
   if (!editing) return;
   if (deleteBox(editing.id, keyNow())) close();
-  else toText(t("這個方塊要在文字裡刪。"));
+  else toText(t("這個節點要在文字裡刪。"));
 }
 
 function moveOnStage(e: KeyboardEvent) {
@@ -264,7 +264,7 @@ function moveOnStage(e: KeyboardEvent) {
     const { node } = box.dataset;
     if (!deleteBox(node)) {
       open(node, true);
-      toText(t("這個方塊要在文字裡刪。"));
+      toText(t("這個節點要在文字裡刪。"));
     }
   }
   else return;

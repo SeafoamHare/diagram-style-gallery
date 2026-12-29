@@ -20,7 +20,7 @@ const ownPreview = `thumbs/${id}-everyday.png`;
 const preview = existsSync(new URL(ownPreview, publicDir)) ? { path: ownPreview, width: 960, height: 737 } : undefined;
 const colours = [
   ["底牆", "Wall", recipe.wallColor],
-  ["方塊", "Boxes", recipe.nodeSurface],
+  ["節點", "Nodes", recipe.nodeSurface],
   ["文字", "Text", recipe.inkColor],
   ["主色", "Accent", recipe.accentColor],
   ["連線", "Links", recipe.linkColor],

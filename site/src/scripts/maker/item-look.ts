@@ -76,7 +76,7 @@ function render() {
   byId("lookSection").hidden = !items.length;
   if (shown && !items.some((item) => keyOf(item) === keyOf(shown as Item))) shown = null;
   const select = byId<HTMLSelectElement>("lookItem");
-  select.innerHTML = [`<option value="">${t("選一個方塊或分區…")}</option>`, ...items.map((item) => `<option value="${escapeHtml(keyOf(item))}">${escapeHtml(item.name.slice(0, 40))}</option>`)].join("");
+  select.innerHTML = [`<option value="">${t("選一個節點或分區…")}</option>`, ...items.map((item) => `<option value="${escapeHtml(keyOf(item))}">${escapeHtml(item.name.slice(0, 40))}</option>`)].join("");
   select.value = shown ? keyOf(shown) : "";
   byId("lookParts").hidden = !shown;
   byId("btnLookReset").hidden = !shown || !Object.keys(lookNow(shown.id)).length;

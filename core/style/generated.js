@@ -1381,16 +1381,16 @@ export const MATERIALS = {
   },
   "heroFace": {
     "light": {
-      "zh": "淺色面（用這組方塊自己的面色，深色字）",
-      "en": "Light face (in this group's own box colour, with dark text)",
+      "zh": "淺色面（用這組節點自己的面色，深色字）",
+      "en": "Light face (in this group's own node colour, with dark text)",
       "menu": {
         "zh": "淺色",
         "en": "Light"
       }
     },
     "wood": {
-      "zh": "檜木直紋面（這組方塊的面色上加淡淡的直紋）",
-      "en": "Hinoki grain (faint straight grain over this group's box colour)",
+      "zh": "檜木直紋面（這組節點的面色上加淡淡的直紋）",
+      "en": "Hinoki grain (faint straight grain over this group's node colour)",
       "menu": {
         "zh": "檜木紋",
         "en": "Hinoki"
@@ -1429,48 +1429,48 @@ export const MATERIALS = {
       }
     },
     "tint": {
-      "zh": "淡色塊（這組方塊的面色淡淡地混進牆色，深淺照玻璃霧度）",
-      "en": "Flat tint (this group's box colour mixed into the wall, as strong as the haze)"
+      "zh": "淡色塊（這組節點的面色淡淡地混進牆色，深淺照玻璃霧度）",
+      "en": "Flat tint (this group's node colour mixed into the wall, as strong as the haze)"
     },
     "none": {
       "zh": "無玻璃細線（看得到牆面，只留細框）",
       "en": "No glass (the wall shows through, with a thin edge)"
     },
     "fluted": {
-      "zh": "長虹玻璃面（這組方塊的面色當玻璃著色）",
-      "en": "Fluted glass (this group's box colour tints the glass)",
+      "zh": "長虹玻璃面（這組節點的面色當玻璃著色）",
+      "en": "Fluted glass (this group's node colour tints the glass)",
       "menu": {
         "zh": "長虹玻璃",
         "en": "Fluted glass"
       }
     },
     "bronze": {
-      "zh": "茶色玻璃面（這組方塊的面色當玻璃著色）",
-      "en": "Tea glass (this group's box colour tints the glass)",
+      "zh": "茶色玻璃面（這組節點的面色當玻璃著色）",
+      "en": "Tea glass (this group's node colour tints the glass)",
       "menu": {
         "zh": "茶色玻璃",
         "en": "Tea glass"
       }
     },
     "frosted": {
-      "zh": "玉砂霧玻面（這組方塊的面色當玻璃著色）",
-      "en": "Frosted glass (this group's box colour tints the glass)",
+      "zh": "玉砂霧玻面（這組節點的面色當玻璃著色）",
+      "en": "Frosted glass (this group's node colour tints the glass)",
       "menu": {
         "zh": "玉砂霧玻",
         "en": "Frosted"
       }
     },
     "clear": {
-      "zh": "超白清玻面（這組方塊的面色當玻璃著色）",
-      "en": "Clear glass (this group's box colour tints the glass)",
+      "zh": "超白清玻面（這組節點的面色當玻璃著色）",
+      "en": "Clear glass (this group's node colour tints the glass)",
       "menu": {
         "zh": "超白清玻",
         "en": "Clear"
       }
     },
     "smoked": {
-      "zh": "煙燻黑玻面（這組方塊的面色當玻璃著色）",
-      "en": "Smoked glass (this group's box colour tints the glass)",
+      "zh": "煙燻黑玻面（這組節點的面色當玻璃著色）",
+      "en": "Smoked glass (this group's node colour tints the glass)",
       "menu": {
         "zh": "煙燻黑玻",
         "en": "Smoked"
@@ -1479,16 +1479,16 @@ export const MATERIALS = {
   },
   "boxFace": {
     "light": {
-      "zh": "淺色面（用這組方塊自己的面色，深色字）",
-      "en": "Light face (in this group's own box colour, with dark text)",
+      "zh": "淺色面（用這組節點自己的面色，深色字）",
+      "en": "Light face (in this group's own node colour, with dark text)",
       "menu": {
         "zh": "淺色",
         "en": "Light"
       }
     },
     "wood": {
-      "zh": "檜木直紋面（這組方塊的面色上加淡淡的直紋）",
-      "en": "Hinoki grain (faint straight grain over this group's box colour)",
+      "zh": "檜木直紋面（這組節點的面色上加淡淡的直紋）",
+      "en": "Hinoki grain (faint straight grain over this group's node colour)",
       "menu": {
         "zh": "檜木紋",
         "en": "Hinoki"
@@ -1527,48 +1527,48 @@ export const MATERIALS = {
       }
     },
     "tint": {
-      "zh": "淡色塊（這組方塊的面色淡淡地混進牆色，深淺照玻璃霧度）",
-      "en": "Flat tint (this group's box colour mixed into the wall, as strong as the haze)"
+      "zh": "淡色塊（這組節點的面色淡淡地混進牆色，深淺照玻璃霧度）",
+      "en": "Flat tint (this group's node colour mixed into the wall, as strong as the haze)"
     },
     "none": {
       "zh": "無玻璃細線（看得到牆面，只留細框）",
       "en": "No glass (the wall shows through, with a thin edge)"
     },
     "fluted": {
-      "zh": "長虹玻璃面（這組方塊的面色當玻璃著色）",
-      "en": "Fluted glass (this group's box colour tints the glass)",
+      "zh": "長虹玻璃面（這組節點的面色當玻璃著色）",
+      "en": "Fluted glass (this group's node colour tints the glass)",
       "menu": {
         "zh": "長虹玻璃",
         "en": "Fluted glass"
       }
     },
     "bronze": {
-      "zh": "茶色玻璃面（這組方塊的面色當玻璃著色）",
-      "en": "Tea glass (this group's box colour tints the glass)",
+      "zh": "茶色玻璃面（這組節點的面色當玻璃著色）",
+      "en": "Tea glass (this group's node colour tints the glass)",
       "menu": {
         "zh": "茶色玻璃",
         "en": "Tea glass"
       }
     },
     "frosted": {
-      "zh": "玉砂霧玻面（這組方塊的面色當玻璃著色）",
-      "en": "Frosted glass (this group's box colour tints the glass)",
+      "zh": "玉砂霧玻面（這組節點的面色當玻璃著色）",
+      "en": "Frosted glass (this group's node colour tints the glass)",
       "menu": {
         "zh": "玉砂霧玻",
         "en": "Frosted"
       }
     },
     "clear": {
-      "zh": "超白清玻面（這組方塊的面色當玻璃著色）",
-      "en": "Clear glass (this group's box colour tints the glass)",
+      "zh": "超白清玻面（這組節點的面色當玻璃著色）",
+      "en": "Clear glass (this group's node colour tints the glass)",
       "menu": {
         "zh": "超白清玻",
         "en": "Clear"
       }
     },
     "smoked": {
-      "zh": "煙燻黑玻面（這組方塊的面色當玻璃著色）",
-      "en": "Smoked glass (this group's box colour tints the glass)",
+      "zh": "煙燻黑玻面（這組節點的面色當玻璃著色）",
+      "en": "Smoked glass (this group's node colour tints the glass)",
       "menu": {
         "zh": "煙燻黑玻",
         "en": "Smoked"

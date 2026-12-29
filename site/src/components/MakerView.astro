@@ -62,8 +62,8 @@ const t = (zh: string) => say(lang, zh);
         </div>
       </div>
       <div class="composer-stage" id="composerStage"></div>
-      <form class="box-edit" id="boxEdit" role="dialog" aria-label={t("改這個方塊")} autocomplete="off" hidden>
-        <input type="text" id="boxName" maxlength="120" aria-label={t("方塊上的字")} enterkeyhint="done" />
+      <form class="box-edit" id="boxEdit" role="dialog" aria-label={t("改這個節點")} autocomplete="off" hidden>
+        <input type="text" id="boxName" maxlength="120" aria-label={t("節點上的字")} enterkeyhint="done" />
         <label class="box-line" id="boxLineRow" hidden><span id="boxLineName"></span><input type="text" id="boxLine" maxlength="120" placeholder={t("線上的字")} enterkeyhint="done" /></label>
         <div class="box-edit-actions">
           <button type="button" class="btn btn-sm" id="btnBoxFocus">{t("標成重點")}</button>
@@ -87,7 +87,7 @@ const t = (zh: string) => say(lang, zh);
         <p class="box-edit-note" id="lineNote" role="status"></p>
       </form>
       <div class="preview-foot">
-        <span id="previewHint">{t("點方塊可以改字、加下一步或連到別處；點線可以改字或在中間加一步。")}</span>
+        <span id="previewHint">{t("點節點可以改字、加下一步或連到別處；點線可以改字或在中間加一步。")}</span>
         <button class="wcag-pill warn" id="wcagBadge" hidden></button>
       </div>
     </section>
@@ -114,7 +114,7 @@ const t = (zh: string) => say(lang, zh);
         </section>
         <section class="adv-section" id="lookSection" hidden>
           <div class="adv-row">
-            <h3 class="adv-title" id="lookTitle">{t("單一方塊或分區")}</h3>
+            <h3 class="adv-title" id="lookTitle">{t("單一節點或分區")}</h3>
             <button type="button" class="btn btn-sm" id="btnLookReset" hidden>{t("改回全圖樣式")}</button>
           </div>
           <select class="look-item" id="lookItem" aria-labelledby="lookTitle"></select>
