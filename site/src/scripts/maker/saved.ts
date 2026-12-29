@@ -47,8 +47,8 @@ export function saveOlder(all: OwnDrawing[]) {
 }
 
 let savedDraft = "";
-const draftText = ({ recipe, name, editingId, baseId, original, mainColor }: Look) =>
-  JSON.stringify({ recipe, name, editingCustomId: editingId, baseId, original, mainColor });
+const draftText = ({ recipe, name, editingId, baseId, original, mainColor, ownHeroFill }: Look) =>
+  JSON.stringify({ recipe, name, editingCustomId: editingId, baseId, original, mainColor, ...(ownHeroFill && { ownHeroFill }) });
 export function readDraft(): Look | null {
   const saved = readJson(KEYS.draftStyle) as Raw | null;
   if (!saved?.recipe || typeof saved.recipe !== "object") return null;
@@ -61,6 +61,7 @@ export function readDraft(): Look | null {
     baseId: String(saved.baseId || ""),
     mainColor: /^#[\da-f]{6}$/i.test(String(saved.mainColor)) ? String(saved.mainColor) : "",
     editingId: typeof saved.editingCustomId === "string" ? saved.editingCustomId || null : null,
+    ownHeroFill: saved.ownHeroFill === true,
   };
   savedDraft = draftText(look);
   return look;

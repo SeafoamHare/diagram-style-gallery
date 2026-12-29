@@ -9,14 +9,14 @@ import { allStyles, ownStyles, publicRecipe, styleById } from "../own-styles";
 import { inShownOrder, publicStyles } from "../shown-styles";
 import { claim } from "./diagram";
 import { readDraft } from "./saved";
-import { type Look, changed, state } from "./state";
+import { type Look, changed, locked, state } from "./state";
 
 const MOST_STEPS = 40;
 
 const past: Look[] = [];
 let future: Look[] = [];
 const lookNow = (): Look => structuredClone({
-  recipe: state.recipe, original: state.original, name: state.name, baseId: state.baseId, mainColor: state.mainColor, editingId: state.editingId,
+  recipe: state.recipe, original: state.original, name: state.name, baseId: state.baseId, mainColor: state.mainColor, editingId: state.editingId, ownHeroFill: state.ownHeroFill,
 });
 export const canUndo = () => past.length > 0;
 export const canRedo = () => future.length > 0;
@@ -43,22 +43,25 @@ export const redo = () => move(future, past);
 export function recipeWith(before: Recipe, patch: Partial<Recipe>): Recipe {
   const recipe = { ...before, ...patch };
   if (recipe.glassEdge === undefined) delete recipe.glassEdge;
-  if (recipe.nodeFill === undefined) delete recipe.nodeFill;
+  for (const field of ["nodeFill", "heroFace", "boxFace"] as const) if (recipe[field] === undefined) delete recipe[field];
   const isOtherMaterial = (["wallTexture", "glassType", "glassEdge", "nodeStyle", "nodeFill"] as const).some((field) => before[field] !== recipe[field]);
   return { ...recipe, ...(isOtherMaterial && { eyebrowTag: materialEyebrow(recipe) }) };
 }
-export function changeRecipe(patch: Partial<Recipe>) {
+export function changeRecipe(patch: Partial<Recipe>, look: Partial<Look> = {}) {
   claim();
   remember();
+  Object.assign(state, look);
   state.recipe = recipeWith(state.recipe, patch);
   changed();
 }
 export const makeReadable = () => changeRecipe(autoFixContrast(state.recipe));
 
-function colourWith(hex: string) {
+function colourWith(hex: string, isNewStyle = false) {
   const { accentColor, linkColor, nodeHeroFill } = state.original;
+  const keepsHero = !isNewStyle && (state.ownHeroFill || locked.has("nodes"));
+  const next = hex ? withMainColor(state.recipe, hex) : { ...state.recipe, accentColor, linkColor, nodeHeroFill };
   state.mainColor = hex;
-  state.recipe = hex ? withMainColor(state.recipe, hex) : { ...state.recipe, accentColor, linkColor, nodeHeroFill };
+  state.recipe = keepsHero ? { ...next, nodeHeroFill: state.recipe.nodeHeroFill } : next;
 }
 export function setMainColour(hex: string) {
   claim();
@@ -70,8 +73,8 @@ export function loadStyle({ recipe, name = "", baseId = "", editingId = null, ke
   remember();
   if (isBorrowed) state.isBorrowed = true;
   else claim();
-  Object.assign(state, { recipe: { ...recipe }, original: { ...recipe }, name, baseId, editingId });
-  colourWith(keepsColour ? state.mainColor : "");
+  Object.assign(state, { recipe: { ...recipe }, original: { ...recipe }, name, baseId, editingId, ownHeroFill: false });
+  colourWith(keepsColour ? state.mainColor : "", true);
   changed();
 }
 

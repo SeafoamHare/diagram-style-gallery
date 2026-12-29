@@ -1,3 +1,4 @@
+import { OWN_FACE } from "../../../../core/draw/box-look.js";
 import { blendHex, edgeStyleOf, isDarkHex } from "../../../../core/draw/colour.js";
 import { TINT, edgeOf, zoneFillOf as fillOf } from "../../../../core/draw/material.js";
 import { autoFixContrast } from "../../../../core/style/contrast.js";
@@ -6,11 +7,10 @@ import type { Recipe } from "../../../../core/types";
 import { t } from "../language";
 import { toast } from "../toast";
 import { COLOURS, type ColourField, PAIRS, SHUFFLE, TONES, lookOf } from "./choices";
-import { state } from "./state";
+import { locked, state } from "./state";
 import { changeRecipe } from "./style";
 
 export type Layer = "wall" | "light" | "glass" | "nodes" | "colors";
-const locked = new Set<Layer>();
 export const isLocked = (layer: Layer) => locked.has(layer);
 export function toggleLock(layer: Layer) {
   if (!locked.delete(layer)) locked.add(layer);
@@ -37,9 +37,12 @@ export function chooseFill(fill: string) {
   }
 }
 export const nodeFillOf = (r: Recipe) => r.nodeFill ?? (edgeStyleOf(r.nodeStyle) === r.nodeStyle ? "" : r.nodeStyle);
+const NO_FACES = { heroFace: undefined, boxFace: undefined };
+export const hasOwnFaces = (r: Recipe) => Boolean(r.heroFace || r.boxFace);
 export function chooseNodeFill(nodeFill: string) {
-  changeRecipe(nodeFill ? { nodeFill } : { nodeFill: undefined, nodeStyle: edgeStyleOf(state.recipe.nodeStyle) });
+  changeRecipe(nodeFill ? { nodeFill, ...NO_FACES } : { nodeFill: undefined, nodeStyle: edgeStyleOf(state.recipe.nodeStyle), ...NO_FACES });
 }
+export const chooseFace = (kind: keyof typeof OWN_FACE, face: string) => changeRecipe({ [OWN_FACE[kind]]: face });
 export const chooseNodeEdge = (nodeStyle: string) => changeRecipe({ nodeStyle, nodeFill: nodeFillOf(state.recipe) || undefined });
 export function chooseEdge(edge: string) {
   const fill = fillOf(state.recipe);
@@ -55,7 +58,7 @@ export function colourWith(field: ColourField, hex: string, before: Recipe): Par
   if (field === "wallColor") return wallWith(hex, before);
   return field === "nodeSurface" ? { nodeSurface: hex, nodeSecondary: secondaryFor(hex) } : { [field]: hex };
 }
-export const chooseColour = (field: ColourField, hex: string) => changeRecipe(colourWith(field, hex, state.recipe));
+export const chooseColour = (field: ColourField, hex: string) => changeRecipe(colourWith(field, hex, state.recipe), field === "nodeHeroFill" ? { ownHeroFill: true } : {});
 
 function wallWith(wallColor: string, before: Recipe): Partial<Recipe> {
   const isDark = isDarkHex(wallColor);
@@ -63,7 +66,8 @@ function wallWith(wallColor: string, before: Recipe): Partial<Recipe> {
   const patch: Partial<Recipe> = { wallColor };
   if (isDark !== isDarkHex(before.wallColor)) {
     if (!isLocked("nodes")) {
-      Object.assign(patch, isDark ? { ...surfacesOnDark(wallColor), nodeHeroFill: blendHex(wallColor, before.accentColor, 0.16) } : TONES.light.nodes);
+      const { nodeHeroFill, ...nodes } = isDark ? { ...surfacesOnDark(wallColor), nodeHeroFill: blendHex(wallColor, before.accentColor, 0.16) } : TONES.light.nodes;
+      Object.assign(patch, nodes, nodeHeroFill && !state.ownHeroFill && { nodeHeroFill });
     }
     if (!isLocked("colors")) Object.assign(patch, tone.colors);
     if (!isLocked("glass") && (isDark ? before.glassType !== "none" : before.glassType === TONES.dark.glass.glassType)) {
@@ -77,7 +81,7 @@ function wallWith(wallColor: string, before: Recipe): Partial<Recipe> {
 export function choosePair({ accentColor, linkColor, nodeHeroFill }: (typeof PAIRS)[number]) {
   const { wallColor } = state.recipe;
   const hero = isDarkHex(wallColor) ? blendHex(wallColor, accentColor, 0.16) : nodeHeroFill;
-  changeRecipe({ accentColor, linkColor, ...(!isLocked("nodes") && { nodeHeroFill: hero }) });
+  changeRecipe({ accentColor, linkColor, ...(!isLocked("nodes") && !state.ownHeroFill && { nodeHeroFill: hero }) });
 }
 
 const oneOf = <T>(all: T[]) => all[Math.floor(Math.random() * all.length)];
@@ -117,6 +121,7 @@ export function shuffle() {
     Object.assign(r, {
       nodeStyle: oneOf(any.nodeStyle),
       nodeFill: undefined,
+      ...NO_FACES,
       nodeRadius: oneOf(any.nodeRadius),
     }, isDark ? surfacesOnDark(r.wallColor) : {
       nodeSurface: oneOf(light.nodeSurface),
@@ -127,7 +132,7 @@ export function shuffle() {
   if (!isLocked("colors")) {
     if (isDark) {
       Object.assign(r, TONES.dark.colors, { accentColor: oneOf(dark.accentColor), linkColor: oneOf(dark.linkColor) });
-      r.nodeHeroFill = blendHex(r.wallColor, r.accentColor, 0.16);
+      if (!isLocked("nodes")) r.nodeHeroFill = blendHex(r.wallColor, r.accentColor, 0.16);
     } else {
       const { accentColor, linkColor, nodeHeroFill } = oneOf(PAIRS.filter((pair) => !isDarkHex(pair.nodeHeroFill)));
       Object.assign(r, TONES.light.colors, { accentColor, linkColor }, !isLocked("nodes") && { nodeHeroFill });
@@ -135,6 +140,6 @@ export function shuffle() {
     r.titleFont = oneOf(any.titleFont);
     r.headerBar = headerBarFor(r);
   }
-  changeRecipe(autoFixContrast(r));
+  changeRecipe(autoFixContrast(r), isLocked("nodes") ? {} : { ownHeroFill: false });
   toast(t("已依未鎖定圖層混搭新組合 🎲"));
 }

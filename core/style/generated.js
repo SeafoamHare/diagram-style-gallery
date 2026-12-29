@@ -201,6 +201,26 @@ export const RECIPE = {
         "boba-cup"
       ]
     },
+    "heroFace": {
+      "enum": [
+        "light",
+        "wood",
+        "accent",
+        "link",
+        "trim",
+        "ink"
+      ]
+    },
+    "boxFace": {
+      "enum": [
+        "light",
+        "wood",
+        "accent",
+        "link",
+        "trim",
+        "ink"
+      ]
+    },
     "nodeSurface": {
       "type": "string",
       "pattern": "^#[0-9a-fA-F]{6}$"
@@ -1273,6 +1293,106 @@ export const MATERIALS = {
       "zh": "珍珠奶茶杯（方塊是一杯奶茶：上緣一道比杯身寬的杯蓋，右上插一根主色吸管，蓋下有奶白色波紋，杯底一排深色珍珠，杯身往下微微收窄；主焦點是收邊色的實心奶茶色）",
       "en": "Bubble tea cup (the box is a cup of milk tea: a lid slightly wider than the cup along the top, a straw in the accent colour at the upper right, a milky ripple under the lid, a row of dark pearls at the bottom, and sides that narrow a little towards the base; focal node solid in the trim colour)",
       "eyebrow": "BUBBLE TEA CUP"
+    }
+  },
+  "heroFace": {
+    "light": {
+      "zh": "淺色面（用這組方塊自己的面色，深色字）",
+      "en": "Light face (in this group's own box colour, with dark text)",
+      "menu": {
+        "zh": "淺色",
+        "en": "Light"
+      }
+    },
+    "wood": {
+      "zh": "檜木直紋面（這組方塊的面色上加淡淡的直紋）",
+      "en": "Hinoki grain (faint straight grain over this group's box colour)",
+      "menu": {
+        "zh": "檜木紋",
+        "en": "Hinoki"
+      }
+    },
+    "accent": {
+      "zh": "主色實心（反白字）",
+      "en": "Solid in the accent colour (reversed text)",
+      "menu": {
+        "zh": "主色實心",
+        "en": "Solid accent"
+      }
+    },
+    "link": {
+      "zh": "連線色實心（反白字）",
+      "en": "Solid in the connector colour (reversed text)",
+      "menu": {
+        "zh": "連線色實心",
+        "en": "Solid connector"
+      }
+    },
+    "trim": {
+      "zh": "收邊色實心（反白字）",
+      "en": "Solid in the trim colour (reversed text)",
+      "menu": {
+        "zh": "收邊色實心",
+        "en": "Solid trim"
+      }
+    },
+    "ink": {
+      "zh": "主墨色實心（反白字）",
+      "en": "Solid in the ink colour (reversed text)",
+      "menu": {
+        "zh": "主墨色實心",
+        "en": "Solid ink"
+      }
+    }
+  },
+  "boxFace": {
+    "light": {
+      "zh": "淺色面（用這組方塊自己的面色，深色字）",
+      "en": "Light face (in this group's own box colour, with dark text)",
+      "menu": {
+        "zh": "淺色",
+        "en": "Light"
+      }
+    },
+    "wood": {
+      "zh": "檜木直紋面（這組方塊的面色上加淡淡的直紋）",
+      "en": "Hinoki grain (faint straight grain over this group's box colour)",
+      "menu": {
+        "zh": "檜木紋",
+        "en": "Hinoki"
+      }
+    },
+    "accent": {
+      "zh": "主色實心（反白字）",
+      "en": "Solid in the accent colour (reversed text)",
+      "menu": {
+        "zh": "主色實心",
+        "en": "Solid accent"
+      }
+    },
+    "link": {
+      "zh": "連線色實心（反白字）",
+      "en": "Solid in the connector colour (reversed text)",
+      "menu": {
+        "zh": "連線色實心",
+        "en": "Solid connector"
+      }
+    },
+    "trim": {
+      "zh": "收邊色實心（反白字）",
+      "en": "Solid in the trim colour (reversed text)",
+      "menu": {
+        "zh": "收邊色實心",
+        "en": "Solid trim"
+      }
+    },
+    "ink": {
+      "zh": "主墨色實心（反白字）",
+      "en": "Solid in the ink colour (reversed text)",
+      "menu": {
+        "zh": "主墨色實心",
+        "en": "Solid ink"
+      }
     }
   },
   "lineStyle": {

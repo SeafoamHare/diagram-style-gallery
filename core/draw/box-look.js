@@ -41,16 +41,38 @@ const LINE_OF = {
   store: (r) => ({ stroke: r.mutedColor }),
 };
 
+export const FACE_COLOURS = { accent: "accentColor", link: "linkColor", trim: "trimColor", ink: "inkColor" };
+export const OWN_FACE = { hero: "heroFace", primary: "boxFace" };
+
+/**
+ * @param {import("../types.d.ts").Recipe} r
+ * @param {string} kind
+ * @returns {string}
+ */
+export function faceIdOf(r, kind) {
+  const own = r[OWN_FACE[kind]];
+  if (own) return own;
+  const field = SOLID_FACES[fillStyleOf(r)]?.[kind];
+  if (field) return Object.keys(FACE_COLOURS).find((id) => FACE_COLOURS[id] === field);
+  return kind === "hero" && fillStyleOf(r) === "wood-core" ? "wood" : "light";
+}
+
 /**
  * @param {import("../types.d.ts").Recipe} r
  * @param {string} kind
  * @returns {{ fill: "solid" | "wood" | "light", colour: string }}
  */
 export function faceOf(r, kind) {
-  const field = SOLID_FACES[fillStyleOf(r)]?.[kind];
-  if (field) return { fill: "solid", colour: r[field] };
-  return { fill: kind === "hero" && fillStyleOf(r) === "wood-core" ? "wood" : "light", colour: (FACE_OF[kind] ?? FACE_OF.primary)(r) };
+  const id = faceIdOf(r, kind);
+  if (FACE_COLOURS[id]) return { fill: "solid", colour: r[FACE_COLOURS[id]] };
+  return { fill: id === "wood" ? "wood" : "light", colour: (FACE_OF[kind] ?? FACE_OF.primary)(r) };
 }
+
+export const solidFieldsOf = (r) => [...new Set(["hero", "input", "sandbox", "primary"].map((kind) => FACE_COLOURS[faceIdOf(r, kind)]).filter(Boolean))];
+
+export const WOODEN = ["hero", "primary"];
+export const woodsOf = (r) => WOODEN.filter((kind) => faceIdOf(r, kind) === "wood");
+export const grainOf = (p, kind) => `url(#${p}-wood-grain${kind === "hero" ? "" : `-${kind}`})`;
 
 export const solidFace = (r, kind) => (faceOf(r, kind).fill === "solid" ? faceOf(r, kind).colour : null);
 
@@ -68,7 +90,7 @@ export function boxLook(r, kind, { p = "", paint } = {}) {
   const isDashed = kind === "opt" || kind === "sandbox";
   const face = FACES[r.nodeStyle];
 
-  let fill = filled === "wood" ? `url(#${p}-wood-grain)` : colour;
+  let fill = filled === "wood" ? grainOf(p, kind) : colour;
   let { stroke, dash = "", strokeWidth = sw } = (LINE_OF[kind] ?? LINE_OF.primary)(r, sw);
   if (solid || fillStyle === "color-block") stroke = r.inkColor;
   if (fillStyle === "color-block") strokeWidth = Math.max(sw, r.strokeWeight);
@@ -102,10 +124,11 @@ export function boxLook(r, kind, { p = "", paint } = {}) {
  * @param {{ p?: string, paint?: { face?: string, line?: string } }} [options]
  */
 export function diamondLook(r, isHero, { p = "", paint } = {}) {
-  const { fill: filled, colour } = faceOf(r, isHero || fillStyleOf(r) === "solid-hero" ? "hero" : "sandbox");
+  const kind = isHero ? "hero" : r.boxFace ? "primary" : null;
+  const { fill: filled, colour } = kind ? faceOf(r, kind) : faceOf({ ...r, heroFace: undefined }, fillStyleOf(r) === "solid-hero" ? "hero" : "sandbox");
   const solid = filled === "solid" ? colour : null;
   const { face: painted, line } = paint || {};
-  const fill = painted || solid || (!isHero ? r.nodeSurface : filled === "wood" ? `url(#${p}-wood-grain)` : colour);
+  const fill = painted || solid || (!kind ? r.nodeSurface : filled === "wood" ? grainOf(p, kind) : colour);
   const isPlaque = r.nodeStyle === "balcony" && isHero;
   const face = FACES[r.nodeStyle];
   const stroke = line || (isPlaque ? r.trimColor : face?.edge ? face.edge(r, isHero) : isHero && !solid ? r.accentColor : r.inkColor);

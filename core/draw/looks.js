@@ -58,7 +58,7 @@ export function boxRecipe(r, { fill, edge, fillColour, edgeColour }) {
   const recipe = {
     ...r,
     nodeStyle: edge && isStyle(edge) ? edge : r.nodeStyle,
-    ...(fill === "flat" && { nodeFill: "flat" }),
+    ...(fill === "flat" && { nodeFill: "flat", heroFace: undefined, boxFace: undefined }),
     ...(edgeColour && { trimColor: edgeColour }),
   };
   return { recipe, paint: { face: fillColour ?? (fill === "solid" ? r.accentColor : undefined), line: edgeColour } };

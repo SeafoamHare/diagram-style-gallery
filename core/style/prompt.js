@@ -26,6 +26,9 @@ export function buildPromptFromRecipe(r, name, lang) {
   const heroFill = faceOf(r, "hero").colour;
   const edge = FACES[r.nodeStyle]?.edge?.(r, false);
   const heroLine = boxLook(r, "hero").stroke;
+  const serviceFill = faceOf(r, "primary").colour;
+  const faces = [["boxFace", en ? "Service nodes" : "一般節點"], ["heroFace", en ? "Focal node" : "主焦點"]].filter(([field]) => r[field])
+    .map(([field, who]) => (en ? ` ${who}: ${L("heroFace", r[field])}.` : `${who}：${L("heroFace", r[field])}。`)).join("");
   const heroWidth = r.nodeStyle === "balcony" ? PLAQUE_RIM : OUTLINE[r.nodeStyle] || line + 0.25;
   const blocks = fillStyleOf(r) === "solid-hero" ? (en ? ` Start boxes are solid ${r.inkColor}, decisions solid ${r.accentColor}, both with reversed text.` : `起點為 ${r.inkColor} 實心、判斷菱形為 ${r.accentColor} 實心，都用反白字。`)
     : r.nodeStyle === "station-sign" ? (en ? ` Bands are ${r.accentColor} with an ${r.inkColor} marker. Input nodes are solid ${r.inkColor}; decisions and sandboxed nodes are solid ${r.trimColor}.` : `色帶為 ${r.accentColor}、中央標記為 ${r.inkColor}。輸入端節點為 ${r.inkColor} 實心，判斷菱形與沙箱節點為 ${r.trimColor} 實心。`)
@@ -56,7 +59,7 @@ export function buildPromptFromRecipe(r, name, lang) {
       `1. Wall: ${L("wallTexture", r.wallTexture)}, base colour ${r.wallColor}${r.wallTexture === "none" ? "" : `, texture strength ${pct(r.wallIntensity)}`}.`,
       `2. Light: ${L("lightMode", r.lightMode)}${r.lightMode === "none" ? "" : ` (${r.lightColor} at ${pct(r.lightOpacity)}, fading out, drawn last)`}. Shadow: ${L("shadowMode", r.shadowMode)}${shadow ? ` (${shadow})` : ""}.`,
       `3. Zones: ${L("glassType", r.glassType)}${glass}${edging}.`,
-      `4. Nodes: ${L("nodeStyle", r.nodeStyle)}. Corner radius ${r.nodeRadius}px, outline ${line}px. Service fill ${r.nodeSurface} with outline ${edge ?? r.inkColor}; secondary fill ${r.nodeSecondary}; trim ${r.trimColor}. Exactly one focal node: fill ${heroFill}, outline ${heroLine} ${heroWidth.toFixed(2)}px.${blocks}${mark}${ends} Optional or sandboxed nodes use a 4,4 dash.`,
+      `4. Nodes: ${L("nodeStyle", r.nodeStyle)}. Corner radius ${r.nodeRadius}px, outline ${line}px. Service fill ${serviceFill} with outline ${edge ?? r.inkColor}; secondary fill ${r.nodeSecondary}; trim ${r.trimColor}. Exactly one focal node: fill ${heroFill}, outline ${heroLine} ${heroWidth.toFixed(2)}px.${blocks}${faces}${mark}${ends} Optional or sandboxed nodes use a 4,4 dash.`,
       connectors ? `5. Connectors: ${connectors}` : `5. Connectors: orthogonal with 8px rounded corners. Core path ${r.accentColor} at ${(r.strokeWeight + 0.3).toFixed(1)}px, remote ${r.linkColor} at ${r.strokeWeight}px, internal ${r.mutedColor}; optional links dashed 4,3. Arrowheads are 8×6px solid triangles. Labels sit on a small rectangle in the wall colour.`,
       `6. Around the drawing: ${L("headerBar", r.headerBar || "rule")}; ${L("frame", r.frame || "none")}.`,
       `7. Type: title in ${L("titleFont", r.titleFont)}, 24–32px, ${r.inkColor}. Node title 12–13px, weight 600. Subtitles and labels in Geist Mono 9–11px, ${r.mutedColor}.`,
@@ -69,7 +72,7 @@ export function buildPromptFromRecipe(r, name, lang) {
     `1. 底牆材質：${L("wallTexture", r.wallTexture)}，底色 ${r.wallColor}${r.wallTexture === "none" ? "" : `，紋理強度 ${pct(r.wallIntensity)}`}。`,
     `2. 空間光影：${L("lightMode", r.lightMode)}${r.lightMode === "none" ? "" : `（光色 ${r.lightColor}、不透明度 ${pct(r.lightOpacity)}，漸淡，畫在最上層）`}；陰影：${L("shadowMode", r.shadowMode)}${shadow ? `（${shadow}）` : ""}。`,
     `3. 分區隔間：${L("glassType", r.glassType)}${glass}${edging}。`,
-    `4. 節點：${L("nodeStyle", r.nodeStyle)}，圓角 ${r.nodeRadius}px、外框 ${line}px。一般節點填色 ${r.nodeSurface}、外框 ${edge ?? r.inkColor}；次要節點填色 ${r.nodeSecondary}；收邊色 ${r.trimColor}。全圖只有一個主焦點：填色 ${heroFill}、外框 ${heroLine} ${heroWidth.toFixed(2)}px。${blocks}${mark}${ends}選用或沙箱節點用 4,4 虛線框。`,
+    `4. 節點：${L("nodeStyle", r.nodeStyle)}，圓角 ${r.nodeRadius}px、外框 ${line}px。一般節點填色 ${serviceFill}、外框 ${edge ?? r.inkColor}；次要節點填色 ${r.nodeSecondary}；收邊色 ${r.trimColor}。全圖只有一個主焦點：填色 ${heroFill}、外框 ${heroLine} ${heroWidth.toFixed(2)}px。${blocks}${faces}${mark}${ends}選用或沙箱節點用 4,4 虛線框。`,
     connectors ? `5. 連線：${connectors}` : `5. 連線：正交折線、轉角圓弧 8px。核心路徑 ${r.accentColor} ${(r.strokeWeight + 0.3).toFixed(1)}px，遠端連線 ${r.linkColor} ${r.strokeWeight}px，內部連線 ${r.mutedColor}；選用連線用 4,3 虛線。箭頭為 8×6px 實心三角。線上標籤墊一塊與底牆同色的小底。`,
     `6. 頁首與外框：${L("headerBar", r.headerBar || "rule")}；${L("frame", r.frame || "none")}。`,
     `7. 字體：標題 ${L("titleFont", r.titleFont)} 24–32px、${r.inkColor}；節點主字 12–13px 字重 600；副標與標籤用 Geist Mono 9–11px、${r.mutedColor}；繁體中文最低 12px。`,

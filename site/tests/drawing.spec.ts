@@ -393,6 +393,46 @@ test.describe("style, colour and highlight", () => {
     await expect(nodes.locator(".layer-mini")).not.toContainText("+");
   });
 
+  test("regular and highlighted boxes take a fill of their own, which stays when the edge changes, until a preset is chosen", async ({ page }) => {
+    await page.goto("./#composer/mine/concrete-fluted");
+    await page.click("#advanced > summary");
+    await page.click('[data-cdiag="flowchart"]');
+    await page.click('[data-toggle-layer="nodes"]');
+    const nodes = page.locator("#layer-nodes");
+    await expect(nodes.locator("[data-hero-face].active")).toHaveAttribute("data-hero-face", "light");
+    await expect(nodes.locator('[data-swatch-field="nodeHeroFill"]').first()).toBeVisible();
+    await page.click('[data-hero-face="accent"]');
+    await expect(nodes.locator("[data-node-fill].active")).toHaveCount(0);
+    await expect(nodes.locator('[data-swatch-field="nodeHeroFill"]')).toHaveCount(0);
+    await expect(nodes.locator(".face-note")).toContainText("色彩、動線與字體");
+    await expect(nodes.locator(".layer-mini")).toContainText("淺色 / 主色實心");
+    await page.click('[data-node-edge="palace-gate"]');
+    await expect(nodes.locator("[data-hero-face].active")).toHaveAttribute("data-hero-face", "accent");
+    await page.click('[data-box-face="wood"]');
+    await expect.poll(() => markup(page)).toContain('-wood-grain-primary"');
+    await page.click('[data-node-fill="solid-hero"]');
+    await expect(nodes.locator("[data-node-fill].active")).toHaveAttribute("data-node-fill", "solid-hero");
+    await expect(nodes.locator("[data-box-face].active")).toHaveAttribute("data-box-face", "light");
+    await expect(nodes.locator(".layer-mini")).toContainText("重點與起點實心");
+  });
+
+  test("a highlighted box colour picked by hand stays when the main colour changes", async ({ page }) => {
+    await page.goto("./#composer/mine/concrete-fluted");
+    await page.click("#advanced > summary");
+    await page.click('[data-toggle-layer="nodes"]');
+    const hero = page.locator('#layer-nodes [data-color-field="nodeHeroFill"]');
+    await page.click('#mainColor [data-main]:not([data-main=""]) >> nth=0');
+    const fromMain = await hero.inputValue();
+    await page.click('#mainColor [data-main]:not([data-main=""]) >> nth=1');
+    await expect(hero).not.toHaveValue(fromMain);
+    await page.click('#layer-nodes [data-swatch-field="nodeHeroFill"] >> nth=2');
+    const picked = await hero.inputValue();
+    await page.click('#mainColor [data-main]:not([data-main=""]) >> nth=0');
+    await expect(hero).toHaveValue(picked);
+    await page.click('#mainColor [data-main=""]');
+    await expect(hero).toHaveValue(picked);
+  });
+
   test("a random style is always another one, and shuffled materials stay readable", async ({ page }) => {
     await page.goto("./#composer/mine/mondrian");
     await page.click("#btnLucky");

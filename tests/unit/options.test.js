@@ -16,7 +16,7 @@ const PICTURE = {
   title: "Order",
 };
 const UNKNOWN = "not-an-option";
-const PLAIN = { glassHardware: "none", nodeStyle: "flat", titleFont: "sans", headerBar: "rule", focusMark: "none", endMarks: "none" };
+const PLAIN = { glassHardware: "none", nodeStyle: "flat", heroFace: "light", boxFace: "light", titleFont: "sans", headerBar: "rule", focusMark: "none", endMarks: "none" };
 const hasOwnFill = (id) => Object.hasOwn(SOLID_FACES, id) || id === "wood-core";
 const isQuiet = (field, id) => id === PLAIN[field] || (field === "glassEdge" && !isGround({ glassType: id })) || (field === "nodeFill" && !hasOwnFill(id));
 

@@ -215,6 +215,25 @@
   color: var(--bg);
   border-color: var(--ink);
 }
+.face-dot {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.3rem;
+  border-radius: 50%;
+  vertical-align: -0.05rem;
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+.face-group {
+  margin-top: 0.7rem;
+  padding-top: 0.15rem;
+  border-top: 1px solid var(--line);
+}
+.face-note {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
 
 .c-swatch-row {
   display: flex;

@@ -1,7 +1,6 @@
 import { escapeHtml } from "../text.js";
 import { flowBody, sequenceBody } from "./body.js";
-import { KIND_OF_ROLE } from "./box-look.js";
-import { fillStyleOf } from "./colour.js";
+import { KIND_OF_ROLE, WOODEN, woodsOf } from "./box-look.js";
 import { isFineLine, renderConnector, renderStops, routeColours } from "./connector.js";
 import { decorationsOn } from "./decorations.js";
 import { buildDefs, glassDefs, hatchDef, woodDef } from "./defs.js";
@@ -80,7 +79,7 @@ export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio, marks
   const ownDefs = [
     ...zones.filter((zone) => zone.p !== p).map((zone) => glassDefs(zone.r, zone.p)),
     r.nodeStyle !== "sketchy" && boxes.some((one) => one.nodeStyle === "sketchy") ? hatchDef(r, p) : "",
-    fillStyleOf(r) !== "wood-core" && boxes.some((one) => fillStyleOf(one) === "wood-core") ? woodDef(r, p) : "",
+    ...WOODEN.filter((kind) => !woodsOf(r).includes(kind) && boxes.some((one) => woodsOf(one).includes(kind))).map((kind) => woodDef(r, p, kind)),
   ].join("");
   const stops = (links) => renderStops(r, links, scale);
   const decorations = decorationsOn(r, plan);

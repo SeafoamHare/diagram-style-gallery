@@ -71,7 +71,7 @@ function saveAsOwn(isNew: boolean) {
     toast(t("沒有存成功，先按「分享連結」留一份"));
     return;
   }
-  Object.assign(state, { editingId: id, name, baseId: id, original: { ...state.recipe }, mainColor: "", isBorrowed: false });
+  Object.assign(state, { editingId: id, name, baseId: id, original: { ...state.recipe }, mainColor: "", isBorrowed: false, ownHeroFill: false });
   changed();
   if (editing?.recipe && codeOf(editing.recipe) === codeOf(state.recipe)) {
     toast(t("已更新「{0}」✓", name));

@@ -1,4 +1,5 @@
-import { clamp, fillStyleOf, hexToRgb, hexToRgbStr, isDarkHex } from "./colour.js";
+import { grainOf, woodsOf } from "./box-look.js";
+import { clamp, hexToRgb, hexToRgbStr, isDarkHex } from "./colour.js";
 
 export function buildDefs(r, idPrefix) {
   const darkWall = isDarkHex(r.wallColor);
@@ -125,7 +126,7 @@ export function buildDefs(r, idPrefix) {
   }
   if (r.nodeStyle === "sketchy") defs.push(hatchDef(r, p));
   defs.push(glassDefs(r, p));
-  if (fillStyleOf(r) === "wood-core") defs.push(woodDef(r, p));
+  for (const kind of woodsOf(r)) defs.push(woodDef(r, p, kind));
 
   return `<defs>${defs.join("")}\n        </defs>`;
 }
@@ -183,11 +184,11 @@ export function glassDefs(r, p) {
   return "";
 }
 
-export function woodDef(r, p) {
+export function woodDef(r, p, kind = "hero") {
   const accRgb = hexToRgbStr(r.accentColor);
   return `
-          <pattern id="${p}-wood-grain" width="24" height="60" patternUnits="userSpaceOnUse">
-            <rect width="24" height="60" fill="${r.nodeHeroFill}"/>
+          <pattern id="${grainOf(p, kind).slice(5, -1)}" width="24" height="60" patternUnits="userSpaceOnUse">
+            <rect width="24" height="60" fill="${kind === "hero" ? r.nodeHeroFill : r.nodeSurface}"/>
             <line x1="5" y1="0" x2="5" y2="60" stroke="rgba(${accRgb},0.08)" stroke-width="0.9"/>
             <line x1="14" y1="0" x2="14" y2="60" stroke="rgba(${accRgb},0.06)" stroke-width="0.7"/>
             <line x1="20" y1="0" x2="20" y2="60" stroke="rgba(${accRgb},0.09)" stroke-width="0.9"/>

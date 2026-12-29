@@ -17,6 +17,7 @@ export interface Look {
   baseId: string;
   mainColor: string;
   editingId: string | null;
+  ownHeroFill?: boolean;
 }
 interface State extends Look {
   kind: Kind;
@@ -26,6 +27,7 @@ interface State extends Look {
   isTextFromLink: boolean;
 }
 
+export const locked = new Set<string>();
 export const state: State = {
   recipe: { ...BASE_RECIPE }, original: { ...BASE_RECIPE }, name: "", baseId: "", mainColor: "", editingId: null,
   kind: "mine",
