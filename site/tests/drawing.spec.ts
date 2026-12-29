@@ -575,14 +575,14 @@ test.describe("style, colour and highlight", () => {
     const highlight = async (name: string) => {
       await page.click(`#composerStage [data-node="${name}"]`);
       await page.click("#btnBoxFocus");
-      await page.keyboard.press("Escape");
+      await page.click("#boxEdit .btn-accent");
     };
     await highlight("一");
     await highlight("三");
     await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":["一","三"]');
     const both = await markup(page);
     await page.click('#composerStage [data-node="三"]');
-    await expect(page.locator("#btnBoxFocus")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#btnBoxFocus")).toHaveText("取消重點");
     await page.fill("#boxName", "收尾");
     await page.click("#boxEdit .btn-accent");
     await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":["一","收尾"]');
@@ -612,6 +612,27 @@ test.describe("style, colour and highlight", () => {
     await expect(page.locator("#boxEdit")).toBeHidden();
     await expect(source(page)).toHaveValue("一 -> 二\n二 -> 收尾\n收尾 -> 開香檳");
     await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":"收尾"');
+  });
+
+  test("Escape takes back everything done since the box was opened, a highlight and a next step too", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("一 -> 二\n二 -> 三");
+    await expect(boxes(page)).toHaveCount(3);
+    const drawn = async () => (await markup(page)).replace(/ tabindex="-?\d"/g, "");
+    const plain = await drawn();
+    await page.click('#composerStage [data-node="二"]');
+    await expect(page.locator("#btnBoxFocus")).toHaveText("標成重點");
+    await page.click("#btnBoxFocus");
+    await expect(page.locator("#btnBoxFocus")).toHaveText("取消重點");
+    await page.fill("#boxName", "兩");
+    await expect(source(page)).toHaveValue("一 -> 兩\n兩 -> 三");
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":"兩"');
+    await page.click("#btnBoxNext");
+    await expect(boxes(page)).toHaveCount(4);
+    await page.keyboard.press("Escape");
+    await expect(source(page)).toHaveValue("一 -> 二\n二 -> 三");
+    await expect.poll(drawn).toBe(plain);
+    await expect(page.locator('#composerStage [data-node="二"]')).toBeFocused();
   });
 
   test("a box is changed with the keyboard alone, and Escape takes it back", async ({ page }) => {
@@ -677,8 +698,10 @@ test.describe("style, colour and highlight", () => {
     expect(told).toContain("這些方塊和分區用自己的樣子，其他照上面的設定：「付款」：底色 實心；分區「後台」：底色 淡色塊、邊框 宮牆");
 
     await page.click('#composerStage [data-node="pay"]');
+    await expect(page.locator("#btnLookReset")).toHaveText("改回全圖樣式");
     await page.click("#btnLookReset");
-    await expect(page.locator("#btnLookReset")).toBeDisabled();
+    await expect(page.locator("#btnLookReset")).toBeHidden();
+    await expect(page.locator("#lookFill")).toBeFocused();
     await expect.poll(() => stored(page, "dsg_my_diagram_v1")).not.toContain('"pay"');
   });
 

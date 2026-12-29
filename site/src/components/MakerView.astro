@@ -70,10 +70,10 @@ const t = (zh: string) => say(lang, zh);
           <span id="lookEdgeName">{t("邊框")}</span>
           <select id="lookEdge" aria-labelledby="lookEdgeName"></select>
           <input type="color" id="lookEdgeColour" aria-label={t("邊框顏色")} />
-          <button type="button" class="btn btn-sm" id="btnLookReset">{t("跟著全圖")}</button>
+          <button type="button" class="btn btn-sm" id="btnLookReset" hidden>{t("改回全圖樣式")}</button>
         </div>
         <div class="box-edit-actions">
-          <button type="button" class="btn btn-sm" id="btnBoxFocus" aria-pressed="false">{t("標成重點")}</button>
+          <button type="button" class="btn btn-sm" id="btnBoxFocus">{t("標成重點")}</button>
           <button type="button" class="btn btn-sm" id="btnBoxNext">{t("＋ 下一步")}</button>
           <button class="btn btn-sm btn-accent">{t("完成")}</button>
         </div>

@@ -225,6 +225,9 @@
   box-shadow: 0 0 0 1px var(--line-strong);
 }
 .face-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
   margin-top: 0.7rem;
   padding-top: 0.15rem;
   border-top: 1px solid var(--line);

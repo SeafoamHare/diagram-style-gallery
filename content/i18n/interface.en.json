@@ -398,6 +398,8 @@
   "邊框": "Edge",
   "邊框顏色": "Edge colour",
   "跟著全圖": "As the whole diagram",
+  "改回全圖樣式": "Back to the diagram's style",
+  "取消重點": "Remove highlight",
   "分區「{0}」": "Zone “{0}”",
   "改這個分區": "Change this zone",
   "實心": "Solid",

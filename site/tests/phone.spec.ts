@@ -195,3 +195,40 @@ test("the box popup does not make the phone zoom in", async ({ page }) => {
   expect(sizes.length).toBeGreaterThan(0);
   expect(Math.min(...sizes)).toBeGreaterThanOrEqual(16);
 });
+
+test("the popup of a zone stays on the screen above the buttons, and a box popup moves with its box when the phone turns", async ({ page }) => {
+  await page.goto("./#composer");
+  await source(page).fill("客戶下單 -> 確認付款\n確認付款 -> 檢查庫存\nsubgraph 倉庫\n  檢查庫存 -> 包裝\n  包裝 -> 出貨\nend\n出貨 -> 通知");
+  await expect(boxes(page)).toHaveCount(6);
+  const zone = page.locator("#composerStage [data-zone]");
+  await expect(zone).toHaveCount(1);
+  await zone.tap({ position: { x: 12, y: 12 } });
+  await expect(page.locator("#boxEdit")).toBeVisible();
+  const [popup, bar] = await Promise.all(["#boxEdit", ".preview-actions"].map((one) => page.locator(one).boundingBox()));
+  expect(popup.y).toBeGreaterThanOrEqual(0);
+  expect(popup.y + popup.height).toBeLessThanOrEqual(bar.y);
+
+  await page.locator("#boxEdit .btn-accent").tap();
+  const box = page.locator('#composerStage [data-node="包裝"]');
+  await page.setViewportSize({ width: 844, height: 390 });
+  await box.tap();
+  await expect(page.locator("#boxEdit")).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  const nextToBox = () => page.evaluate(() => {
+    const [a, b] = ['#composerStage [data-node="包裝"]', "#boxEdit"].map((one) => document.querySelector(one).getBoundingClientRect());
+    const gap = Math.max(b.top - a.bottom, a.top - b.bottom);
+    return gap >= 0 && gap <= 20 && b.left < a.right && a.left < b.right;
+  });
+  await expect.poll(nextToBox).toBe(true);
+});
+
+test("the ring round a chosen box colour stays clear of its heading", async ({ page }) => {
+  await page.goto("./#composer/mine/matcha");
+  await page.locator("#advanced > summary").tap();
+  await page.locator('[data-toggle-layer="nodes"]').tap();
+  const group = page.locator("#layer-nodes .face-group").first();
+  await group.locator(".c-swatch").first().tap();
+  const ring = await group.locator(".c-swatch.selected").boundingBox();
+  const heading = await group.locator(".ctrl-label").nth(1).boundingBox();
+  expect(heading.y + heading.height).toBeLessThanOrEqual(ring.y - 4);
+});

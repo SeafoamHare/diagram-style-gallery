@@ -1,5 +1,5 @@
 import { addAfter, rename } from "../../../../core/edit.js";
-import { focusOf } from "../../../../core/plan.js";
+import { focusList, focusOf } from "../../../../core/plan.js";
 import type { OwnDrawing } from "../../../../core/types";
 import { byId, closest, isTouch } from "../dom";
 import { t } from "../language";
@@ -12,7 +12,8 @@ import { boxNamed, isMine, onChange, onPictureChange, state, zoneNamed } from ".
 import { selectLine } from "./text-panel";
 
 const WAIT = 140;
-interface Editing { id: string; startId: string; before: OwnDrawing; wasOwn: boolean; wasSample: boolean; isZone: boolean }
+interface Editing { id: string; startId: string; before: OwnDrawing; wasOwn: boolean; wasSample: boolean; isZone: boolean; returnTo: string; base: string }
+type Start = Pick<Editing, "before" | "wasOwn" | "wasSample" | "returnTo">;
 let editing: Editing | null = null;
 let timer = 0;
 
@@ -30,28 +31,37 @@ function renderEditor() {
     return;
   }
   const button = byId("btnBoxFocus");
-  button.ariaPressed = String(node.role === "core");
+  button.textContent = t(node.role === "core" ? "取消重點" : "標成重點");
   button.classList.toggle("active", node.role === "core");
   renderLook(editing.id, editing.isZone);
   markBox();
+}
+function floorOf() {
+  const bar = document.querySelector<HTMLElement>(".preview-actions");
+  return bar && getComputedStyle(bar).position === "sticky" ? innerHeight - bar.offsetHeight : innerHeight;
 }
 function place() {
   const box = editing && boxOnStage(editing.id);
   if (!box) return;
   const el = popup();
   const [at, stage, frame] = [box, byId("composerStage"), el.offsetParent ?? document.body].map((x) => x.getBoundingClientRect());
-  const isBelow = at.bottom + 10 + el.offsetHeight < innerHeight || at.top < el.offsetHeight + 20;
+  const isBelow = at.bottom + 10 + el.offsetHeight < floorOf() || at.top < el.offsetHeight + 20;
   const left = Math.min(Math.max(at.left + at.width / 2 - el.offsetWidth / 2, stage.left + 6), stage.right - el.offsetWidth - 6);
   el.style.left = `${left - frame.left}px`;
   el.style.top = `${(isBelow ? at.bottom + 10 : at.top - 10 - el.offsetHeight) - frame.top}px`;
 }
 
-function open(id: string, isTyping: boolean, isZone = false) {
+function keepInView() {
+  const at = popup().getBoundingClientRect();
+  const over = at.bottom + 6 - floorOf();
+  if (over > 0) scrollBy({ top: Math.min(over, at.top - 6), behavior: "instant" });
+}
+function open(id: string, isTyping: boolean, isZone = false, start?: Start) {
   close();
   const node = isZone ? zoneNamed(id) : boxNamed(id);
   if (!node) return;
   const { isOwn, isSample } = state.mine;
-  editing = { id, startId: id, before: { ...toKeep(state.mine), source: textNow() }, wasOwn: isOwn, wasSample: isSample, isZone };
+  editing = { id, startId: id, isZone, base: textNow(), ...(start ?? { before: { ...toKeep(state.mine), source: textNow() }, wasOwn: isOwn, wasSample: isSample, returnTo: id }) };
   const name = isZone ? "" : (node.lines[0] ?? "").trim();
   field().value = name;
   field().hidden = !name;
@@ -63,6 +73,7 @@ function open(id: string, isTyping: boolean, isZone = false) {
   popup().hidden = false;
   renderEditor();
   place();
+  keepInView();
   if (!isTyping) return;
   (name ? field() : isZone ? byId("lookFill") : byId("btnBoxFocus")).focus({ preventScroll: true });
   if (name) field().select();
@@ -81,27 +92,28 @@ function focusBox(id = "") {
 
 function sendToText() {
   if (!editing) return;
-  const { startId, before } = editing;
-  const line = before.source.split("\n").findIndex((text) => text.includes(startId)) + 1;
+  const { startId, base } = editing;
+  const line = base.split("\n").findIndex((text) => text.includes(startId)) + 1;
   close();
   selectLine(Math.max(1, line));
 }
 function renameBox() {
   if (!editing || editing.isZone) return;
   const wanted = field().value.trim();
-  const { startId, before } = editing;
+  const { startId, base } = editing;
   const note = byId("boxNote");
   note.textContent = "";
   if (!wanted) return;
-  const renamed = rename(before.source, startId, wanted);
+  const renamed = rename(base, startId, wanted);
   if (!renamed) {
     const goThere = Object.assign(document.createElement("button"), { type: "button", className: "as-text", textContent: t("帶我去"), onclick: sendToText });
     note.replaceChildren(t("這個字要在文字裡改。"), " ", goThere);
     return;
   }
   if (renamed.source === state.mine.source && renamed.id === editing.id) return;
+  const focus = renamedIn(state.mine.focus, editing.id, renamed.id);
   editing.id = renamed.id;
-  changeDiagram({ source: renamed.source, focus: renamedIn(before.focus, startId, renamed.id) });
+  changeDiagram({ source: renamed.source, focus });
 }
 function settle() {
   clearTimeout(timer);
@@ -118,12 +130,13 @@ function finish() {
 function cancel() {
   if (!editing) return;
   clearTimeout(timer);
-  const { startId, before, wasOwn, wasSample } = editing;
-  const sameLooks = JSON.stringify(state.mine.looks ?? {}) === JSON.stringify(before.looks ?? {});
-  const isUnchanged = (state.mine.source === before.source && sameLooks) || (wasSample && !state.mine.isOwn);
+  const { returnTo, before, wasOwn, wasSample } = editing;
+  const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+  const isUnchanged = (state.mine.source === before.source && same(state.mine.looks ?? {}, before.looks ?? {}) && same(focusList(state.mine.focus), focusList(before.focus)))
+    || (wasSample && !state.mine.isOwn);
   if (!isUnchanged) takeBack(wasSample ? { source: "", title: "" } : before, wasOwn, wasOwn || wasSample);
   close();
-  focusBox(startId);
+  focusBox(returnTo);
 }
 const highlighted = (): string[] => (state.mine.graph?.nodes ?? []).filter((node: { role?: string }) => node.role === "core").map((node: { id: string }) => node.id);
 const renamedIn = (focus: OwnDrawing["focus"], from: string, to: string) =>
@@ -131,10 +144,9 @@ const renamedIn = (focus: OwnDrawing["focus"], from: string, to: string) =>
 function toggleFocus() {
   settle();
   if (!editing) return;
-  const { id, startId } = editing;
+  const { id } = editing;
   const others = highlighted().filter((one) => one !== id);
   const ids = boxNamed(id)?.role === "core" ? others : [...others, id];
-  editing.before.focus = focusOf(ids.map((one) => (one === id ? startId : one)));
   changeDiagram({ source: textNow(), focus: focusOf(ids) });
 }
 function addNext() {
@@ -145,9 +157,10 @@ function addNext() {
     byId("boxNote").textContent = t("這張圖要在文字裡加步驟。");
     return;
   }
+  const { before, wasOwn, wasSample, returnTo } = editing;
   close();
   changeDiagram({ source: added.source });
-  open(added.id, true);
+  open(added.id, true, false, { before, wasOwn, wasSample, returnTo });
 }
 
 function moveOnStage(e: KeyboardEvent) {
@@ -203,4 +216,5 @@ export function startBoxEditor() {
     close();
   });
   addEventListener("resize", () => { if (!isTouch()) place(); });
+  matchMedia("(orientation: portrait)").addEventListener("change", () => requestAnimationFrame(place));
 }

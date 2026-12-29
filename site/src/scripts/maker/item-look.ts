@@ -60,7 +60,7 @@ export function renderLook(id: string, isZone: boolean) {
     select.value = (part === "edge" && !isZone && look.edge ? edgeStyleOf(look.edge) : look[part]) ?? "";
   }
   ["lookFillColour", "lookEdgeColour"].forEach((field, i) => { byId<HTMLInputElement>(field).value = colours[i]; });
-  byId<HTMLButtonElement>("btnLookReset").disabled = !Object.keys(look).length;
+  byId("btnLookReset").hidden = !Object.keys(look).length;
 }
 
 function change(part: Part, value: string) {
@@ -76,6 +76,7 @@ function reset() {
   if (!shown) return;
   const { [shown.id]: _was, ...others } = state.mine.looks ?? {};
   changeDiagram({ source: textNow(), looks: Object.keys(others).length ? others : undefined });
+  byId("lookFill").focus({ preventScroll: true });
 }
 
 export function startItemLook() {
