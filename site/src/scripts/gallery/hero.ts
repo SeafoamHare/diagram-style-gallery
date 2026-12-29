@@ -1,7 +1,5 @@
 import { planOf } from "../../../../core/plan.js";
-import { escapeHtml } from "../../../../core/text.js";
 import type { Lang } from "../../addresses";
-import { ERRORS } from "../../errors";
 import { type DiagramKind, exampleOf, followed, isAnyExample, kindButtons, kindProblem, writtenIn } from "../../kinds";
 import { EXAMPLE_DIRECTION, EXAMPLE_TEXT, drawLikeExample, exampleFocus } from "../../pictures";
 import { byId } from "../dom";
@@ -9,6 +7,7 @@ import { language, t } from "../language";
 import { orRefuse } from "../refuse";
 import { homeStyles } from "../shown-styles";
 import { framed, pictureIn } from "../style-picture";
+import { showLines, showProblem } from "../text-status";
 import { heroStyleButtons, heroTemplates } from "./cards";
 
 const PAUSE_BEFORE_PROBLEM = 600;
@@ -16,53 +15,53 @@ const HERO_KIND = "data-hero-kind";
 
 let current = homeStyles[0];
 let kind: DiagramKind = "flowchart";
-let isProblemShown = false;
 let timer = 0;
 export const heroStyle = () => current.id;
 
 const textBox = () => byId<HTMLTextAreaElement>("heroText");
 const exampleLanguage = (text: string) => (Object.keys(EXAMPLE_TEXT) as Lang[]).find((lang) => EXAMPLE_TEXT[lang] === text);
 
-function problemOf(error: { line: number; code: string; detail?: string } | undefined) {
-  const { line = 1, code = "syntax", detail = "" } = error ?? {};
-  const why = t(ERRORS[code].zh, detail);
-  return [code === "empty" ? why : t("第 {0} 行：{1}", line, why)];
-}
-type Drawn = ({ markup: string } | { problem: string[] }) & { written?: string };
-function pictureOf(text: string): Drawn {
-  if (kind === "flowchart" && text === EXAMPLE_TEXT[language()]) return { markup: pictureIn(current, "everyday", "card", language()), written: "flow" };
-  const planned = orRefuse(text, () => planOf(text, { prefer: EXAMPLE_DIRECTION, page: 440 }));
-  const written = writtenIn(text, planned.ok ? planned.graph : undefined);
-  if (!planned.ok || !current.recipe) return { problem: problemOf(planned.error), written };
-  const mismatch = kindProblem(kind, written, language());
-  if (mismatch.length) return { problem: mismatch, written };
-  return { markup: framed(current.recipe, drawLikeExample(current.recipe, `hero-${current.id}`, planned), true), written };
-}
-const problemMarkup = (lines: string[]) =>
-  `<span class="hero-problem"><strong>${escapeHtml(t("語法錯誤"))}</strong>${lines.map((line) => `<span>${escapeHtml(line)}</span>`).join("")}</span>`;
+type Planned = ReturnType<typeof planNow>;
+const planNow = (text: string) => orRefuse(text, () => planOf(text, { prefer: EXAMPLE_DIRECTION, page: 440 }));
+let lastGood: { text: string; planned: Planned } | undefined;
 
-function show(drawn: Drawn) {
+function drawn(text: string, planned: Planned) {
+  if (kind === "flowchart" && text === EXAMPLE_TEXT[language()]) return pictureIn(current, "everyday", "card", language());
+  return current.recipe ? framed(current.recipe, drawLikeExample(current.recipe, `hero-${current.id}`, planned), true) : "";
+}
+function shownFor(text: string) {
+  const planned = planNow(text);
+  const written = writtenIn(text, planned.ok ? planned.graph : undefined);
+  if (planned.ok) lastGood = { text, planned };
+  const markup = lastGood ? drawn(lastGood.text, lastGood.planned) : "";
+  return { markup, error: planned.ok ? undefined : planned.error, written };
+}
+type Shown = ReturnType<typeof shownFor>;
+
+function show({ markup, error, written }: Shown) {
   clearTimeout(timer);
   const pic = byId("heroPic");
-  isProblemShown = "problem" in drawn;
-  pic.innerHTML = "markup" in drawn ? drawn.markup : problemMarkup(drawn.problem);
-  pic.setAttribute("aria-label", "markup" in drawn ? t("看這套風格") : [t("語法錯誤"), ...drawn.problem].join(" "));
+  if (markup) pic.innerHTML = markup;
+  pic.classList.toggle("is-stale", Boolean(error));
+  pic.dataset.note = error ? t("這是上一版的圖") : "";
+  const status = byId("heroStatus");
+  if (error) showProblem(status, textBox(), error);
+  else showLines(status, kindProblem(kind, written, language()));
+  status.hidden = !status.textContent;
 }
-const showPicture = () => show(pictureOf(textBox().value));
+const showPicture = () => show(shownFor(textBox().value));
 function followText() {
   const text = textBox().value;
-  let drawn = pictureOf(text);
-  const detected = followed(kind, drawn.written);
+  let shown = shownFor(text);
+  const detected = followed(kind, shown.written);
   if (detected !== kind) {
     kind = detected;
     byId("heroKinds").innerHTML = kindButtons(kind, language(), HERO_KIND);
-    drawn = pictureOf(text);
+    shown = shownFor(text);
   }
-  if ("markup" in drawn) show(drawn);
-  else {
-    clearTimeout(timer);
-    timer = window.setTimeout(() => show(drawn), PAUSE_BEFORE_PROBLEM);
-  }
+  clearTimeout(timer);
+  if (shown.error) timer = window.setTimeout(() => show(shown), PAUSE_BEFORE_PROBLEM);
+  else show(shown);
 }
 
 export function renderHero() {
@@ -83,11 +82,14 @@ export function chooseHeroKind(chosen: DiagramKind) {
   kind = chosen;
   renderHero();
 }
-export const isHeroProblemShown = () => isProblemShown;
 export function heroDrawing() {
   const source = textBox().value;
   const example = kind === "flowchart" ? exampleLanguage(source) : undefined;
   return { source, kind, dir: EXAMPLE_DIRECTION, ...(example && { focus: exampleFocus(example) }) };
 }
-export const focusHeroText = () => textBox().focus();
-export const startHero = () => textBox().addEventListener("input", followText);
+export function startHero() {
+  const text = textBox().value;
+  const planned = planNow(text);
+  if (planned.ok) lastGood = { text, planned };
+  textBox().addEventListener("input", followText);
+}

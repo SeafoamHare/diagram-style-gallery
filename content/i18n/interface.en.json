@@ -334,7 +334,6 @@
   "架構圖": "Architecture",
   "時序圖": "Sequence",
   "狀態圖": "State",
-  "語法錯誤": "Syntax error",
   "這是{0}的寫法，不是{1}": "This is {0} syntax, not {1}",
   "{0}的第一行要寫 {1}": "In {0}, the first line is {1}",
   "從範本開始": "Start from a template",

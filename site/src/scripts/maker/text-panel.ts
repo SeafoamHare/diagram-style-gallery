@@ -2,13 +2,13 @@ import { rename } from "../../../../core/edit.js";
 import { isWholeDiagram } from "../../../../core/parse/source.js";
 import { FONT, escapeHtml } from "../../../../core/text.js";
 import type { OwnDrawing } from "../../../../core/types";
-import { ERRORS } from "../../errors";
 import { type DiagramKind, exampleOf, kindButtons, kindProblem, writtenIn } from "../../kinds";
 import { media, papers } from "../../papers";
 import { templateGroups, templates } from "../../templates";
 import { byId, closest } from "../dom";
 import { language, t } from "../language";
 import { updateAddress } from "../router";
+import { selectLine as selectInBox, showLines, showProblem, textButton } from "../text-status";
 import { copyText, toast } from "../toast";
 import { count } from "../visits";
 import { changeDiagram, draw, drawTyped, exampleText, forgetOlder, hasWords, isUntouched, olderOnes, readText, readsAsDiagram, setAside, swapWithLast, typed, useExample, useOlder, useTemplate, useText } from "./diagram";
@@ -53,14 +53,7 @@ function choose(value: string) {
   }
 }
 
-export function selectLine(line: number) {
-  const box = field();
-  const lines = box.value.split("\n");
-  const start = lines.slice(0, line - 1).reduce((sum, text) => sum + text.length + 1, 0);
-  box.focus();
-  box.setSelectionRange(start, start + (lines[line - 1] ?? "").length);
-  box.scrollTop = (line - 3) * parseFloat(getComputedStyle(box).lineHeight);
-}
+export const selectLine = (line: number) => selectInBox(field(), line);
 
 function tooSmall() {
   const { paper = "", plan, error } = state.mine;
@@ -72,32 +65,23 @@ function tooSmall() {
   return t(warning.zh, points);
 }
 
-function button(text: string, onclick: () => void) {
-  return Object.assign(document.createElement("button"), { type: "button", className: "as-text", textContent: text, onclick });
-}
 function renderStatus() {
   const status = byId("mineStatus");
   const { source, graph, error, isSample } = state.mine;
-  status.classList.toggle("error", Boolean(error));
   if (error) {
-    const why = t(ERRORS[error.code].zh, error.detail ?? "");
-    if (error.code === "empty") status.textContent = why;
-    else status.replaceChildren(button(t("第 {0} 行：{1}", error.line, why), () => selectLine(error.line)));
+    showProblem(status, field(), error);
     return;
   }
   const mismatch = kindProblem(state.kind, writtenIn(source, graph), language());
-  status.classList.toggle("error", mismatch.length > 0);
-  if (mismatch.length) {
-    status.replaceChildren(...mismatch.map((line) => Object.assign(document.createElement("span"), { className: "line", textContent: line })));
-    return;
-  }
+  showLines(status, mismatch);
+  if (mismatch.length) return;
   if (isSample) {
     status.textContent = t("現在是範例，貼上或打字就會換成你的。");
     return;
   }
   const [slip] = graph.renamed ?? [];
   if (slip) {
-    status.replaceChildren(t("「{0}」前面沒有線連過來，是不是「{1}」？", slip.lost, slip.like), " ", button(t("改成同一個"), () => {
+    status.replaceChildren(t("「{0}」前面沒有線連過來，是不是「{1}」？", slip.lost, slip.like), " ", textButton(t("改成同一個"), () => {
       const mended = rename(source, slip.lost, slip.like);
       if (mended) changeDiagram({ source: mended.source });
       else selectLine(source.split("\n").findIndex((line) => line.includes(slip.lost)) + 1);

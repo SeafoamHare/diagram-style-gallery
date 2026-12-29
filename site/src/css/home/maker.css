@@ -54,7 +54,7 @@
 .composer-stage [data-node]:focus, .composer-stage [data-zone]:focus { outline: none; }
 .composer-stage [data-node]:focus-visible, .composer-stage [data-zone]:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .maker:has(#advanced[open]) .composer-stage [data-layer] { cursor: pointer !important; }
-.composer-stage:not([data-note=""])::after {
+.composer-stage:not([data-note=""])::after, .hero-pic.is-stale::after {
   content: attr(data-note);
   position: absolute;
   bottom: 0.7rem;
@@ -463,11 +463,11 @@
 .mine-foot { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
 .mine-foot .comp-select { flex: 0 1 8.6rem; min-width: 0; }
 .mine-status { flex: 1 1 9rem; font-size: 0.82rem; color: var(--muted); }
-.mine-status.error { color: #b3261e; font-weight: 500; }
-.mine-status .line { display: block; }
-.mine-status button { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.mine-status button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-[data-theme="dark"] .mine-status.error { color: #ff9d94; }
+.text-status.error { color: #b3261e; font-weight: 500; }
+.text-status .line { display: block; }
+.text-status button { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.text-status button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+[data-theme="dark"] .text-status.error { color: #ff9d94; }
 .mine-help { font-size: 0.82rem; color: var(--muted); }
 .mine-help summary { cursor: pointer; }
 .mine-help p { margin: 0.35rem 0 0.5rem; line-height: 1.7; }

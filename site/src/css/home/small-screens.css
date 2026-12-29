@@ -107,6 +107,7 @@
   .hero-demo figcaption { order: 3; margin-top: 1.4rem; }
   .hero-kinds { order: 3; margin-top: 0.3rem; }
   .hero-text { order: 3; margin-top: 0.5rem; }
+  .hero-status { order: 3; margin-top: 0.4rem; }
   .hero-copy > :is(.hero-or, .chips, .hero-also) { order: 4; }
   .hero-arrow { display: none; }
   .hero-text { padding: 0.6rem 0.9rem; font-size: 0.74rem; line-height: 1.5; }
