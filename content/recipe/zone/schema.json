@@ -1,0 +1,7 @@
+{
+  "required": [],
+  "properties": {
+    "zoneFace": { "$ref": "zoneFace.json" },
+    "zoneRadius": { "type": "number", "minimum": 0, "maximum": 24 }
+  }
+}

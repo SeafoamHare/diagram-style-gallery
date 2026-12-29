@@ -1,0 +1,10 @@
+{
+  "anyOf": [
+    { "const": "light", "zh": "淺色面（用分區的底色，不透明）", "en": "Light face (the zone colour, not see-through)", "menu": { "zh": "淺色", "en": "Light" } },
+    { "const": "wood", "zh": "檜木直紋面（分區的底色上加淡淡的直紋）", "en": "Hinoki grain (faint straight grain over the zone colour)", "menu": { "zh": "檜木紋", "en": "Hinoki" } },
+    { "const": "accent", "zh": "主色實心", "en": "Solid in the accent colour", "menu": { "zh": "主色實心", "en": "Solid accent" } },
+    { "const": "link", "zh": "連線色實心", "en": "Solid in the connector colour", "menu": { "zh": "連線色實心", "en": "Solid connector" } },
+    { "const": "trim", "zh": "收邊色實心", "en": "Solid in the trim colour", "menu": { "zh": "收邊色實心", "en": "Solid trim" } },
+    { "const": "ink", "zh": "主墨色實心", "en": "Solid in the ink colour", "menu": { "zh": "主墨色實心", "en": "Solid ink" } }
+  ]
+}

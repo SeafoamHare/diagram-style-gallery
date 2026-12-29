@@ -3,7 +3,7 @@ import { flowBody, sequenceBody } from "./body.js";
 import { KIND_OF_ROLE, WOODEN, woodsOf } from "./box-look.js";
 import { isFineLine, renderConnector, renderStops, routeColours } from "./connector.js";
 import { decorationsOn } from "./decorations.js";
-import { buildDefs, glassDefs, hatchDef, woodDef } from "./defs.js";
+import { buildDefs, glassDefs, hatchDef, ownFaceDefs, woodDef } from "./defs.js";
 import { FRAME_PAD, renderFrame } from "./frame.js";
 import { renderHeader } from "./header.js";
 import { handPath, roundedPath } from "./line.js";
@@ -66,6 +66,7 @@ export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio, marks
   };
   const looks = plan.looks || {};
   const lookOf = (id) => (id !== undefined && Object.hasOwn(looks, id) ? looks[id] : undefined);
+  const kindOf = (n) => (n.shape === "diamond" ? (n.role === "core" ? "hero" : "primary") : KIND_OF_ROLE[n.role]);
   const drawNode = (n) => {
     const look = lookOf(n.id);
     const { recipe: rn, paint } = look ? boxRecipe(r, look) : { recipe: r, paint: undefined };
@@ -80,6 +81,7 @@ export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio, marks
     ...zones.filter((zone) => zone.p !== p).map((zone) => glassDefs(zone.r, zone.p)),
     r.nodeStyle !== "sketchy" && boxes.some((one) => one.nodeStyle === "sketchy") ? hatchDef(r, p) : "",
     ...WOODEN.filter((kind) => !woodsOf(r).includes(kind) && boxes.some((one) => woodsOf(one).includes(kind))).map((kind) => woodDef(r, p, kind)),
+    ownFaceDefs((plan.nodes || []).filter((n) => lookOf(n.id)).map((n) => ({ ...boxRecipe(r, lookOf(n.id)), kind: kindOf(n) })).map(({ recipe, paint, kind }) => ({ r: recipe, kind, paint })), r, p),
   ].join("");
   const stops = (links) => renderStops(r, links, scale);
   const decorations = decorationsOn(r, plan);

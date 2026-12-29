@@ -36,7 +36,7 @@ export function renderNodeBox(r, p, opts) {
   const isHero = kind === "hero";
   const isDashed = kind === "opt" || kind === "sandbox";
   const look = boxLook(r, kind, { p, paint: opts.paint });
-  const { fill, face: faceColour, stroke, strokeWidth: strokeW, dash, onFill: rev, title: titleFill, sub: subFill, tag: tagFill, tagLine: tagStroke } = look;
+  const { fill, sheen, face: faceColour, stroke, strokeWidth: strokeW, dash, onFill: rev, title: titleFill, sub: subFill, tag: tagFill, tagLine: tagStroke } = look;
 
   let trim = "";
   let lift = 0;
@@ -125,7 +125,7 @@ export function renderNodeBox(r, p, opts) {
           ${outline} fill="${r.wallColor}"${fxAttr}/>
           ${byHand
           ? `${outline} fill="${fill}"/>${isHero ? `${outline} fill="url(#${p}-hatch)"/>` : ""}<path d="${handOutline(opts, rx, ry, hx)}" fill="none" stroke="${stroke}" stroke-width="${strokeW}" stroke-linecap="round"${dash}/>`
-          : `${outline} fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}"${dash}/>`}
+          : `${outline} fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}"${dash}/>`}${sheen ? `${outline} fill="${sheen}"/>` : ""}
           ${lid}${trim}
           ${textMarkup}
         </g>`;
@@ -134,7 +134,7 @@ export function renderNodeBox(r, p, opts) {
 export function renderDiamond(r, p, cx, cy, rxHalf, ryHalf, label, isHero, block) {
   const pts = `${cx},${cy - ryHalf} ${cx + rxHalf},${cy} ${cx},${cy + ryHalf} ${cx - rxHalf},${cy}`;
   const fxAttr = r.shadowMode !== "none" ? ` filter="url(#${p}-node-fx)"` : "";
-  const { fill, stroke, strokeWidth: sw, title: txtFill, sub: subFill } = diamondLook(r, isHero, { p, paint: block?.paint });
+  const { fill, sheen, stroke, strokeWidth: sw, title: txtFill, sub: subFill } = diamondLook(r, isHero, { p, paint: block?.paint });
   const face = FACES[r.nodeStyle];
   const rim = face ? face.rim(r, { ink: txtFill, stroke, isHero }) : r.nodeStyle === "balcony" ? (isHero ? txtFill : stroke) : "";
   const inner = rim ? `<polygon points="${cx},${cy - ryHalf + 5} ${cx + rxHalf - 10},${cy} ${cx},${cy + ryHalf - 5} ${cx - rxHalf + 10},${cy}" fill="none" stroke="${rim}" stroke-width="${face ? 1.1 : 0.8}"/>` : "";
@@ -145,7 +145,7 @@ export function renderDiamond(r, p, cx, cy, rxHalf, ryHalf, label, isHero, block
           <polygon points="${pts}" fill="${r.wallColor}"${fxAttr}/>
           ${r.nodeStyle === "sketchy"
           ? `<polygon points="${pts}" fill="${fill}"/>${isHero ? `<polygon points="${pts}" fill="url(#${p}-hatch)"/>` : ""}<path d="${handLine([[cx, cy - ryHalf], [cx + rxHalf, cy], [cx, cy + ryHalf], [cx - rxHalf, cy]], true, cx * 7 + cy * 13)}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round"/>`
-          : `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>${inner}`}
+          : `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>${sheen ? `<polygon points="${pts}" fill="${sheen}"/>` : ""}${inner}`}
           ${block
           ? renderTextBlock(block, txtFill, subFill, bodyFont)
           : `<text x="${cx}" y="${cy + 4}" fill="${txtFill}" font-size="12" font-weight="600" font-family="${bodyFont}" text-anchor="middle">${label}</text>`}

@@ -155,6 +155,21 @@ export const RECIPE = {
       "minimum": 0.08,
       "maximum": 0.92
     },
+    "zoneFace": {
+      "enum": [
+        "light",
+        "wood",
+        "accent",
+        "link",
+        "trim",
+        "ink"
+      ]
+    },
+    "zoneRadius": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 24
+    },
     "nodeStyle": {
       "enum": [
         "flat",
@@ -208,7 +223,14 @@ export const RECIPE = {
         "accent",
         "link",
         "trim",
-        "ink"
+        "ink",
+        "tint",
+        "none",
+        "fluted",
+        "bronze",
+        "frosted",
+        "clear",
+        "smoked"
       ]
     },
     "boxFace": {
@@ -218,7 +240,14 @@ export const RECIPE = {
         "accent",
         "link",
         "trim",
-        "ink"
+        "ink",
+        "tint",
+        "none",
+        "fluted",
+        "bronze",
+        "frosted",
+        "clear",
+        "smoked"
       ]
     },
     "nodeSurface": {
@@ -237,6 +266,11 @@ export const RECIPE = {
       "type": "number",
       "minimum": 0,
       "maximum": 24
+    },
+    "nodeGlassOpacity": {
+      "type": "number",
+      "minimum": 0.08,
+      "maximum": 0.92
     },
     "lineStyle": {
       "enum": [
@@ -1055,6 +1089,56 @@ export const MATERIALS = {
       }
     }
   },
+  "zoneFace": {
+    "light": {
+      "zh": "淺色面（用分區的底色，不透明）",
+      "en": "Light face (the zone colour, not see-through)",
+      "menu": {
+        "zh": "淺色",
+        "en": "Light"
+      }
+    },
+    "wood": {
+      "zh": "檜木直紋面（分區的底色上加淡淡的直紋）",
+      "en": "Hinoki grain (faint straight grain over the zone colour)",
+      "menu": {
+        "zh": "檜木紋",
+        "en": "Hinoki"
+      }
+    },
+    "accent": {
+      "zh": "主色實心",
+      "en": "Solid in the accent colour",
+      "menu": {
+        "zh": "主色實心",
+        "en": "Solid accent"
+      }
+    },
+    "link": {
+      "zh": "連線色實心",
+      "en": "Solid in the connector colour",
+      "menu": {
+        "zh": "連線色實心",
+        "en": "Solid connector"
+      }
+    },
+    "trim": {
+      "zh": "收邊色實心",
+      "en": "Solid in the trim colour",
+      "menu": {
+        "zh": "收邊色實心",
+        "en": "Solid trim"
+      }
+    },
+    "ink": {
+      "zh": "主墨色實心",
+      "en": "Solid in the ink colour",
+      "menu": {
+        "zh": "主墨色實心",
+        "en": "Solid ink"
+      }
+    }
+  },
   "nodeStyle": {
     "flat": {
       "zh": "簡約扁平細框",
@@ -1343,6 +1427,54 @@ export const MATERIALS = {
         "zh": "主墨色實心",
         "en": "Solid ink"
       }
+    },
+    "tint": {
+      "zh": "淡色塊（這組方塊的面色淡淡地混進牆色，深淺照玻璃霧度）",
+      "en": "Flat tint (this group's box colour mixed into the wall, as strong as the haze)"
+    },
+    "none": {
+      "zh": "無玻璃細線（看得到牆面，只留細框）",
+      "en": "No glass (the wall shows through, with a thin edge)"
+    },
+    "fluted": {
+      "zh": "長虹玻璃面（這組方塊的面色當玻璃著色）",
+      "en": "Fluted glass (this group's box colour tints the glass)",
+      "menu": {
+        "zh": "長虹玻璃",
+        "en": "Fluted glass"
+      }
+    },
+    "bronze": {
+      "zh": "茶色玻璃面（這組方塊的面色當玻璃著色）",
+      "en": "Tea glass (this group's box colour tints the glass)",
+      "menu": {
+        "zh": "茶色玻璃",
+        "en": "Tea glass"
+      }
+    },
+    "frosted": {
+      "zh": "玉砂霧玻面（這組方塊的面色當玻璃著色）",
+      "en": "Frosted glass (this group's box colour tints the glass)",
+      "menu": {
+        "zh": "玉砂霧玻",
+        "en": "Frosted"
+      }
+    },
+    "clear": {
+      "zh": "超白清玻面（這組方塊的面色當玻璃著色）",
+      "en": "Clear glass (this group's box colour tints the glass)",
+      "menu": {
+        "zh": "超白清玻",
+        "en": "Clear"
+      }
+    },
+    "smoked": {
+      "zh": "煙燻黑玻面（這組方塊的面色當玻璃著色）",
+      "en": "Smoked glass (this group's box colour tints the glass)",
+      "menu": {
+        "zh": "煙燻黑玻",
+        "en": "Smoked"
+      }
     }
   },
   "boxFace": {
@@ -1392,6 +1524,54 @@ export const MATERIALS = {
       "menu": {
         "zh": "主墨色實心",
         "en": "Solid ink"
+      }
+    },
+    "tint": {
+      "zh": "淡色塊（這組方塊的面色淡淡地混進牆色，深淺照玻璃霧度）",
+      "en": "Flat tint (this group's box colour mixed into the wall, as strong as the haze)"
+    },
+    "none": {
+      "zh": "無玻璃細線（看得到牆面，只留細框）",
+      "en": "No glass (the wall shows through, with a thin edge)"
+    },
+    "fluted": {
+      "zh": "長虹玻璃面（這組方塊的面色當玻璃著色）",
+      "en": "Fluted glass (this group's box colour tints the glass)",
+      "menu": {
+        "zh": "長虹玻璃",
+        "en": "Fluted glass"
+      }
+    },
+    "bronze": {
+      "zh": "茶色玻璃面（這組方塊的面色當玻璃著色）",
+      "en": "Tea glass (this group's box colour tints the glass)",
+      "menu": {
+        "zh": "茶色玻璃",
+        "en": "Tea glass"
+      }
+    },
+    "frosted": {
+      "zh": "玉砂霧玻面（這組方塊的面色當玻璃著色）",
+      "en": "Frosted glass (this group's box colour tints the glass)",
+      "menu": {
+        "zh": "玉砂霧玻",
+        "en": "Frosted"
+      }
+    },
+    "clear": {
+      "zh": "超白清玻面（這組方塊的面色當玻璃著色）",
+      "en": "Clear glass (this group's box colour tints the glass)",
+      "menu": {
+        "zh": "超白清玻",
+        "en": "Clear"
+      }
+    },
+    "smoked": {
+      "zh": "煙燻黑玻面（這組方塊的面色當玻璃著色）",
+      "en": "Smoked glass (this group's box colour tints the glass)",
+      "menu": {
+        "zh": "煙燻黑玻",
+        "en": "Smoked"
       }
     }
   },

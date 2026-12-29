@@ -15,10 +15,10 @@ export const LINK_KEYS = [
   "glassType", "glassColor", "glassOpacity", "glassBorderColor", "glassHardware", "nodeStyle", "nodeSurface", "nodeSecondary",
   "nodeHeroFill", "nodeRadius", "trimColor", "inkColor", "mutedColor", "accentColor", "linkColor", "strokeWeight",
   "titleFont", "eyebrowTag", "headerBar", "frame", "lineStyle", "focusMark", "endMarks", "glassEdge", "nodeFill",
-  "heroFace", "boxFace",
+  "heroFace", "boxFace", "nodeGlassOpacity", "zoneFace", "zoneRadius",
 ];
 function valuesOf(recipe) {
-  const isSent = (key) => !OPTIONAL_FIELDS.includes(key) || (recipe[key] || "none") !== "none";
+  const isSent = (key) => !OPTIONAL_FIELDS.includes(key) || typeof recipe[key] === "number" || (recipe[key] || "none") !== "none";
   return LINK_KEYS.filter((_, i) => LINK_KEYS.slice(i).some(isSent)).map((key) => (isSent(key) ? recipe[key] : null));
 }
 

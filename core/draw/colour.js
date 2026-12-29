@@ -60,6 +60,8 @@ export const legible = (color, bg) => adjustForContrast(color, bg, 5.6);
 export const lampOf = (r) => blendHex(r.accentColor, "#ffe39a", 0.75);
 
 export const fillStyleOf = (r) => r.nodeFill || r.nodeStyle;
+export const FACE_COLOURS = { accent: "accentColor", link: "linkColor", trim: "trimColor", ink: "inkColor" };
+export const isPaint = (id) => id === "light" || id === "wood" || Object.hasOwn(FACE_COLOURS, id);
 export const edgeStyleOf = (id) => MATERIALS.nodeStyle[id]?.edgeAs ?? id;
 
 export function onSolid(fill) {

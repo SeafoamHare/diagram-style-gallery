@@ -35,8 +35,10 @@ test("the face chosen for highlighted and for regular boxes is drawn, whatever t
     const r = { ...BASE, nodeStyle, nodeFill, heroFace: face, boxFace: face };
     for (const [kind, own] of [["hero", r.nodeHeroFill], ["primary", r.nodeSurface]]) {
       const { fill, colour } = faceOf(r, kind);
-      assert.equal(fill, FACE_COLOURS[face] ? "solid" : face, `${nodeStyle} › ${nodeFill} › ${face}`);
-      assert.equal(colour, FACE_COLOURS[face] ? r[FACE_COLOURS[face]] : own, `${nodeStyle} › ${nodeFill} › ${face}`);
+      const isGlass = !["light", "wood", "tint", "none"].includes(face) && !FACE_COLOURS[face];
+      assert.equal(fill, FACE_COLOURS[face] ? "solid" : isGlass ? "glass" : face, `${nodeStyle} › ${nodeFill} › ${face}`);
+      if (fill === "glass" || fill === "tint") assert.ok(/^#[0-9a-f]{6}$/i.test(colour) && contrastRatio(colour, r.wallColor) <= contrastRatio(own, r.wallColor) + 0.01, `${nodeStyle} › ${nodeFill} › ${face}`);
+      else assert.equal(colour, FACE_COLOURS[face] ? r[FACE_COLOURS[face]] : fill === "none" ? r.wallColor : own, `${nodeStyle} › ${nodeFill} › ${face}`);
     }
     const drawn = renderUserDiagram(r, "t", PICTURE);
     assert.doesNotMatch(drawn, /NaN|undefined|\[object/);
@@ -51,6 +53,14 @@ test("a face of its own goes in the link and comes back, and an old link has non
   const old = decodeRecipe(encodeRecipe({ name: "x", diagram: "flowchart", recipe: BASE }), {}).recipe;
   assert.deepEqual([old.heroFace, old.boxFace], [undefined, undefined]);
   assert.equal(encodeRecipe({ name: "x", diagram: "flowchart", recipe: BASE }), encodeRecipe({ name: "x", diagram: "flowchart", recipe: { ...BASE, heroFace: undefined, boxFace: undefined } }));
+});
+
+test("a zone face, zone corners and glass haze go in the link and come back, even a corner of 0", () => {
+  const recipe = { ...BASE, heroFace: "smoked", nodeGlassOpacity: 0.3, zoneFace: "wood", zoneRadius: 0 };
+  const back = decodeRecipe(encodeRecipe({ name: "x", diagram: "flowchart", recipe }), {}).recipe;
+  assert.deepEqual([back.heroFace, back.nodeGlassOpacity, back.zoneFace, back.zoneRadius], ["smoked", 0.3, "wood", 0]);
+  const old = decodeRecipe(encodeRecipe({ name: "x", diagram: "flowchart", recipe: BASE }), {}).recipe;
+  assert.deepEqual([old.nodeGlassOpacity, old.zoneFace, old.zoneRadius], [undefined, undefined, undefined]);
 });
 
 test("a solid face of its own is made readable, and the prompt names each face", () => {
