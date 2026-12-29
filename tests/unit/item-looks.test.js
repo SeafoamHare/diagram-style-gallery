@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { KIND_OF_ROLE, boxLook } from "../../core/draw/box-look.js";
 import { contrastRatio } from "../../core/draw/colour.js";
 import { renderUserDiagram } from "../../core/draw/diagram.js";
-import { BOX_FILLS, readLooks, zoneRecipe } from "../../core/draw/looks.js";
+import { FILLS, boxRecipe, readLooks, zoneRecipe } from "../../core/draw/looks.js";
 import { MATERIALS } from "../../core/style/generated.js";
 import { TINT, isGround } from "../../core/draw/material.js";
 import { decodeRecipe, encodeRecipe } from "../../core/link.js";
@@ -11,12 +12,13 @@ import { optionsOf } from "../../core/style/labels.js";
 import { recipeOf } from "../content.js";
 
 const SOURCE = "flowchart LR\n subgraph shop [Shop]\n a[Order] --> b[Pay]\n end\n subgraph back [Back]\n c[(Store)]\n end\n b --> c\n a --> d[Ship]";
-const draw = (recipe, looks, source = SOURCE) => renderUserDiagram(recipe, "t", { plan: planOf(source, { looks }).plan, title: "Order", marksZones: true });
+const draw = (recipe, looks, source = SOURCE) => renderUserDiagram(recipe, "t", { plan: planOf(source, { looks }).plan, title: "Order", marksItems: true });
 const boxIn = (svg, id) => svg.match(new RegExp(`<g data-layer="nodes" data-node="${id}"[\\s\\S]*?(?=<g data-layer="nodes"|$)`))[0];
 const zoneIn = (svg, id) => svg.match(new RegExp(`<g data-zone="${id}">[\\s\\S]*?(?=<g data-zone|<path|<g data-layer="nodes")`))[0];
-const unwrapped = (svg) => svg.replace(/<g data-zone="[^"]*">([\s\S]*?)<\/g>(?=<g data-zone|<path|<g |\s)/g, "$1");
+const unwrapped = (svg) => svg.replace(/<g data-zone="[^"]*">([\s\S]*?)<\/g>(?=<g data-zone|<path|<g |\s)/g, "$1")
+  .replace(/<path data-edge="\d+" [^>]*stroke="transparent"[^>]*\/>/g, "").replace(/ data-edge="\d+"/g, "");
 const STYLES = ["concrete-fluted", "matcha", "blueprint", "crt"].map(recipeOf);
-const ZONE_FILLS = [TINT, ...optionsOf("glassType").filter((id) => !isGround({ glassType: id }))];
+const ZONE_FILLS = [TINT, ...FILLS];
 const ZONE_EDGES = ["none", ...optionsOf("glassType").filter((id) => isGround({ glassType: id }))];
 
 test("only the parts of a look that make sense are kept", () => {
@@ -31,10 +33,11 @@ test("only the parts of a look that make sense are kept", () => {
   for (const raw of [undefined, null, [], "x", 5]) assert.equal(readLooks(raw), undefined);
 });
 
-test("without looks the picture is drawn as before, and zones are only marked on the live preview", () => {
+test("without looks the picture is drawn as before, and zones and lines are only marked on the live preview", () => {
   for (const recipe of STYLES) {
     const plain = renderUserDiagram(recipe, "t", { plan: planOf(SOURCE).plan, title: "Order" });
-    assert.ok(!plain.includes("data-zone"));
+    assert.ok(!plain.includes("data-zone") && !plain.includes("data-edge"));
+    assert.ok(draw(recipe, {}).includes('data-edge="2"'));
     assert.equal(unwrapped(draw(recipe, {})), plain);
     assert.equal(renderUserDiagram(recipe, "t", { plan: planOf(SOURCE, { looks: {} }).plan, title: "Order" }), plain);
     assert.equal(planOf(SOURCE).plan.clusters.some((c) => "id" in c), false);
@@ -75,12 +78,16 @@ test("a zone takes the colours of the glass or edge chosen for it, unless its ow
 
 test("every fill goes with every edge, on boxes and zones, and the words stay readable", () => {
   for (const recipe of STYLES) {
-    for (const fill of BOX_FILLS) for (const edge of optionsOf("nodeStyle")) {
-      const svg = draw(recipe, { a: { fill, edge }, b: { fill, edge, fillColour: "#141517" }, d: { fill, edge, fillColour: "#fde2e4" } }, "a --> b\nb --> d");
+    for (const fill of [...FILLS, "flat", "solid"]) for (const edge of optionsOf("nodeStyle")) {
+      const looks = { a: { fill, edge }, b: { fill, edge, fillColour: "#141517" }, d: { fill, edge, fillColour: "#fde2e4" } };
+      const svg = draw(recipe, looks, "a --> b\nb --> d");
       assert.ok(!/undefined|NaN/.test(svg), `${fill} ${edge}`);
-      for (const [id, face] of [["b", "#141517"], ["d", "#fde2e4"]]) {
+      const roles = Object.fromEntries(planOf("a --> b\nb --> d").plan.nodes.map((n) => [n.id, n.role]));
+      for (const id of ["a", "b", "d"]) {
         const ink = boxIn(svg, id).match(/<text[^>]* fill="(#[\da-f]{6})"/)[1];
-        assert.ok(contrastRatio(ink, face) >= 4.5, `${fill} ${edge} ${id}`);
+        const { recipe: own, paint } = boxRecipe(recipe, looks[id]);
+        const look = boxLook(own, KIND_OF_ROLE[roles[id]], { p: "t", paint });
+        assert.ok(contrastRatio(ink, /^#/.test(look.fill) ? look.fill : look.face) >= 4.5, `${fill} ${edge} ${id}`);
       }
     }
     for (const fill of ZONE_FILLS) for (const edge of ZONE_EDGES) {
@@ -88,6 +95,23 @@ test("every fill goes with every edge, on boxes and zones, and the words stay re
       assert.ok(!/undefined|NaN/.test(svg), `${fill} ${edge}`);
     }
   }
+});
+
+test("one box takes any fill a zone takes, and the old names of a fill still work", () => {
+  const r = recipeOf("matcha");
+  assert.deepEqual(readLooks({ a: { fill: "flat" }, b: { fill: "solid" }, c: { fill: "smoked" }, d: { fill: "tint" } }), { a: { fill: "flat" }, b: { fill: "solid" }, c: { fill: "smoked" }, d: { fill: "tint" } });
+  assert.deepEqual(boxRecipe(r, { fill: "flat" }), boxRecipe(r, { fill: "light" }));
+  assert.deepEqual(boxRecipe(r, { fill: "solid" }), boxRecipe(r, { fill: "accent" }));
+  const { glassColor, glassOpacity } = MATERIALS.glassType.smoked.look;
+  assert.deepEqual(boxRecipe(r, { fill: "smoked" }).paint, { face: undefined, line: undefined, fill: "smoked", colour: glassColor, haze: glassOpacity });
+  assert.equal(boxRecipe(r, { fill: "smoked", fillColour: "#123456" }).paint.colour, "#123456");
+  const svg = draw(r, { a: { fill: "wood", fillColour: "#aa7744" }, c: { fill: "smoked" } });
+  assert.match(boxIn(svg, "a"), /url\(#t-grain-aa7744\)/);
+  assert.match(svg, /<pattern id="t-grain-aa7744"/);
+  assert.match(boxIn(svg, "c"), /url\(#t-pane-smoked-/);
+  assert.equal(zoneRecipe(r, { fill: "wood" }).zoneFace, "wood");
+  assert.equal(zoneRecipe(r, { fill: "smoked" }).zoneFace, undefined);
+  assert.ok(draw(r, { shop: { fill: "wood" } }).includes('<pattern id="t-z0-zone-grain"'));
 });
 
 test("looks go into a shared link and come back, and links without them stay as they were", () => {

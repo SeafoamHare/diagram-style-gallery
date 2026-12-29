@@ -29,8 +29,8 @@
       "decide": [
         "用 `subgraph` 框出同一個團隊或同一個網路區域，一張圖兩三個就夠。",
         "線的意思要一致。範例裡 `-->` 是同步呼叫，`-.->` 是事件，`==>` 是最重要的那一條。",
-        "在方塊後面加 `:::core` 標出主角，加 `:::ext` 標出外部系統。",
-        "超過 12 個方塊就拆成兩張，一張看全貌，一張看細節。"
+        "在節點後面加 `:::core` 標出主角，加 `:::ext` 標出外部系統。",
+        "超過 12 個節點就拆成兩張，一張看全貌，一張看細節。"
       ]
     },
     "variant": {
@@ -78,7 +78,7 @@
         "Use `subgraph` for one team or one network zone. Two or three are enough for a picture.",
         "Give each kind of line one meaning. Here `-->` is a call, `-.->` is an event and `==>` is the path that matters most.",
         "Add `:::core` to the service the document is about, and `:::ext` to systems that are not yours.",
-        "Past 12 boxes, split it: one picture for the overview, one for the details."
+        "Past 12 nodes, split it: one picture for the overview, one for the details."
       ]
     },
     "variant": {

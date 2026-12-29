@@ -24,4 +24,4 @@ export const nameOf = (choice: { zh: string; en: string }) => choice[language()]
 
 const GLASSES: Record<string, { zh: string; look?: Partial<Recipe> }> = MATERIALS.glassType;
 export const lookOf = (glassType: string) => GLASSES[glassType].look ?? {};
-export const limitsOf = (field: "wallIntensity" | "lightOpacity" | "shadowStrength" | "glassOpacity") => RECIPE.properties[field];
+export const limitsOf = (field: "wallIntensity" | "lightOpacity" | "shadowStrength" | "glassOpacity" | "nodeGlassOpacity") => RECIPE.properties[field];

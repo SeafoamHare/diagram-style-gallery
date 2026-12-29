@@ -17,7 +17,7 @@
     { "const": "neon-sign", "zh": "霓虹招牌（深色牌面，1.8px 發亮燈管外框加淡淡光暈，內側再一圈細管，主焦點換成重點色雙管）", "en": "Neon sign (dark panel, a 1.8px glowing tube as the outline with a faint halo and a finer tube inside; the focal node has two tubes in the accent colour)", "eyebrow": "NEON SIGN" },
     { "const": "palace-gate", "zh": "琉璃瓦屋簷（上緣一排瓦當，兩端微微翹起，主焦點是釘著金色門釘的實心門）", "en": "Glazed eaves (a row of roof tiles along the top with slightly raised ends; the focal node is a solid door with gold studs)", "eyebrow": "GLAZED EAVES" },
     { "const": "lattice", "zh": "幾何窗花（左右各一道 6px 菱格窗花，主焦點實心）", "en": "Lattice screen (a 6px strip of diamond latticework on the left and right, focal node solid)", "eyebrow": "LATTICE SCREEN" },
-    { "const": "surf", "zh": "海浪（圓角方塊，底部兩層波浪，主焦點實心）", "en": "Surf (rounded box with two layers of waves along the bottom, focal node solid)", "eyebrow": "SURF" },
-    { "const": "boba-cup", "zh": "珍珠奶茶杯（方塊是一杯奶茶：上緣一道比杯身寬的杯蓋，右上插一根主色吸管，蓋下有奶白色波紋，杯底一排深色珍珠，杯身往下微微收窄；主焦點是收邊色的實心奶茶色）", "en": "Bubble tea cup (the box is a cup of milk tea: a lid slightly wider than the cup along the top, a straw in the accent colour at the upper right, a milky ripple under the lid, a row of dark pearls at the bottom, and sides that narrow a little towards the base; focal node solid in the trim colour)", "eyebrow": "BUBBLE TEA CUP" }
+    { "const": "surf", "zh": "海浪（圓角節點，底部兩層波浪，主焦點實心）", "en": "Surf (rounded node with two layers of waves along the bottom, focal node solid)", "eyebrow": "SURF" },
+    { "const": "boba-cup", "zh": "珍珠奶茶杯（節點是一杯奶茶：上緣一道比杯身寬的杯蓋，右上插一根主色吸管，蓋下有奶白色波紋，杯底一排深色珍珠，杯身往下微微收窄；主焦點是收邊色的實心奶茶色）", "en": "Bubble tea cup (the node is a cup of milk tea: a lid slightly wider than the cup along the top, a straw in the accent colour at the upper right, a milky ripple under the lid, a row of dark pearls at the bottom, and sides that narrow a little towards the base; focal node solid in the trim colour)", "eyebrow": "BUBBLE TEA CUP" }
   ]
 }

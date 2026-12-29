@@ -7,38 +7,23 @@ import { defaultStyle } from "../../styles";
 import { language } from "../language";
 import { allStyles, ownStyles, publicRecipe, styleById } from "../own-styles";
 import { inShownOrder, publicStyles } from "../shown-styles";
-import { claim } from "./diagram";
+import { claim, putBack } from "./diagram";
+import { remember as rememberStep, takeStep } from "./history";
 import { readDraft } from "./saved";
 import { type Look, changed, locked, state } from "./state";
 
-const MOST_STEPS = 40;
-
-const past: Look[] = [];
-let future: Look[] = [];
-const lookNow = (): Look => structuredClone({
-  recipe: state.recipe, original: state.original, name: state.name, baseId: state.baseId, mainColor: state.mainColor, editingId: state.editingId, ownHeroFill: state.ownHeroFill,
-});
-export const canUndo = () => past.length > 0;
-export const canRedo = () => future.length > 0;
-let lastAdjusted = "";
-export function remember(adjusted = "") {
-  if (adjusted && adjusted === lastAdjusted) return;
-  lastAdjusted = adjusted;
-  past.push(lookNow());
-  if (past.length > MOST_STEPS) past.shift();
-  future = [];
-}
-function move(from: Look[], to: Look[]) {
-  const look = from.pop();
-  if (!look) return;
-  to.push(lookNow());
-  lastAdjusted = "";
+export { canRedo, canUndo } from "./history";
+export const remember = (adjusted = "") => rememberStep("look", adjusted);
+function move(isBack: boolean) {
+  const step = takeStep(isBack);
+  if (!step) return;
   claim();
-  Object.assign(state, look);
+  if (step.look) Object.assign(state, step.look);
+  if (step.drawing) putBack(step.drawing);
   changed();
 }
-export const undo = () => move(past, future);
-export const redo = () => move(future, past);
+export const undo = () => move(true);
+export const redo = () => move(false);
 
 export function recipeWith(before: Recipe, patch: Partial<Recipe>): Recipe {
   const recipe = { ...before, ...patch };

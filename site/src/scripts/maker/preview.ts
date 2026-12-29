@@ -25,8 +25,8 @@ export const itemKey = (item: { dataset: DOMStringMap }) => item.dataset.node ??
 export const boxOnStage = (id: string) => itemsOnStage().find((item) => itemKey(item) === id);
 
 export const myPicture = (): Picture => ({ plan: state.mine.plan, title: titleOf() });
-export const pictureNow = (prefix: string, marksZones = false) => (state.kind === "mine"
-  ? renderUserDiagram(state.recipe, prefix, { ...myPicture(), marksZones })
+export const pictureNow = (prefix: string, marksItems = false) => (state.kind === "mine"
+  ? renderUserDiagram(state.recipe, prefix, { ...myPicture(), marksItems })
   : drawSample(state.kind, state.recipe, prefix, language()));
 
 function nameBoxes() {
@@ -90,7 +90,7 @@ export function startPreview() {
     if (state.kind !== "mine" || state.mine.plan) openZoom(pictureNow("zoom"), state.recipe.wallColor);
   };
   stage().addEventListener("click", (e) => {
-    if (isDecorating() || (state.kind === "mine" && !state.mine.error && closest(e, "[data-node], [data-zone]"))) return;
+    if (isDecorating() || (state.kind === "mine" && !state.mine.error && closest(e, "[data-node], [data-zone], [data-edge]"))) return;
     openLayerOf(closest(e, "[data-layer]")?.dataset.layer ?? "");
   });
 }

@@ -1,4 +1,5 @@
 import { FONT, escapeHtml } from "../text.js";
+import { isPaint, legible } from "./colour.js";
 import { inkOf, isFineLine } from "./connector.js";
 import { FONT_MONO } from "./fonts.js";
 import { getGlassMaskColor } from "./material.js";
@@ -46,4 +47,4 @@ export function namesOf(r, plan) {
 }
 
 export const renderName = (r, plates) => plates.map(({ x, y, w, h, text }) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(r.nodeRadius, 2)}" fill="${getGlassMaskColor(r)}"/>
-        <text x="${x + 7}" y="${y + 13}" fill="${r.mutedColor}" font-size="${FONT.label}" font-weight="600" font-family="${FONT_MONO}" letter-spacing="0.06em">${escapeHtml(text)}</text>`).join("");
+        <text x="${x + 7}" y="${y + 13}" fill="${isPaint(r.zoneFace) ? legible(r.mutedColor, getGlassMaskColor(r)) : r.mutedColor}" font-size="${FONT.label}" font-weight="600" font-family="${FONT_MONO}" letter-spacing="0.06em">${escapeHtml(text)}</text>`).join("");

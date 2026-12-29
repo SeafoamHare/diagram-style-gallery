@@ -34,15 +34,15 @@ for (const field of Object.keys(RECIPE.properties).filter((key) => RECIPE.proper
 
 const PREVIEWS = "site/src/css/home/materials.css";
 
-test("every wall, glass and edge of a zone has a preview in the menu", () => {
+test("every wall, fill and edge of a zone has a preview in the menu", () => {
   const css = readFileSync(new URL(`../../${PREVIEWS}`, import.meta.url), "utf8");
   const glass = optionsOf("glassType");
   for (const [attribute, wanted] of [
     ["data-val", optionsOf("wallTexture").filter((id) => id !== "none" && !isSkyline(id))],
-    ["data-glass-fill", [...glass.filter((id) => !isGround({ glassType: id })), "tint"]],
+    ["data-glass-fill", optionsOf("heroFace")],
     ["data-glass-edge", ["none", ...glass.filter((id) => isGround({ glassType: id }))]],
   ]) {
-    const shown = [...css.matchAll(new RegExp(`^\\[${attribute}="([^"]+)"\\] \\.mat-preview \\{`, "gm"))].map(([, id]) => id);
+    const shown = [...css.matchAll(new RegExp(`^\\[${attribute}="([^"]+)"\\] \\.mat-preview( \\{|,)$`, "gm"))].map(([, id]) => id);
     const [missing, unknown] = [wanted.filter((id) => !shown.includes(id)), shown.filter((id) => !wanted.includes(id))];
     assert.deepEqual(missing, [], `${PREVIEWS} has no preview of ${missing.join(", ")}`);
     assert.deepEqual(unknown, [], `${PREVIEWS} has a preview of ${unknown.join(", ")}, which is not in the menu of ${attribute}`);

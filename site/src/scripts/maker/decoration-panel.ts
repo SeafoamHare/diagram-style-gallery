@@ -4,6 +4,7 @@ import type { Decorations } from "../../../../core/types";
 import { byId, closest, keepFocus } from "../dom";
 import { language, t } from "../language";
 import { changeDiagram, textNow } from "./diagram";
+import { hintSays } from "./popup";
 import { isMine, keptDecorations, onChange, onPictureChange, state } from "./state";
 
 const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
@@ -20,10 +21,10 @@ const decorationsNow = (): Decorations => keptDecorations() ?? asChosen(drawnWit
 function hint() {
   if (held && !isMine()) return t("裝飾放在你自己的圖上，先把預覽換成「我的圖」。");
   if (problem) return problem;
-  if (held === "none") return t("點圖上的方塊，把它的裝飾拿掉。做完再點一下這個小圖。");
-  if (held) return t("點圖上的方塊放上{0}，再點一次就拿掉。放完再點一下這個小圖。", nameOf(held));
+  if (held === "none") return t("點圖上的節點，把它的裝飾拿掉。做完再點一下這個小圖。");
+  if (held) return t("點圖上的節點放上{0}，再點一次就拿掉。放完再點一下這個小圖。", nameOf(held));
   const hidden = state.mine.plan && !state.mine.error ? Object.keys(decorationsNow()).length - drawnWith(state.mine.decorations).length : 0;
-  return hidden ? t("有 {0} 個裝飾旁邊沒有空位，先不畫。", hidden) : t("選一個，再點圖上的方塊放上去。每格一個，也可以都不放。");
+  return hidden ? t("有 {0} 個裝飾旁邊沒有空位，先不畫。", hidden) : t("選一個，再點圖上的節點放上去。每格一個，也可以都不放。");
 }
 function render() {
   const { recipe, mine } = state;
@@ -31,7 +32,7 @@ function render() {
     <button class="decoration ${kind === held ? "selected" : ""}" style="background:${recipe.wallColor};color:${recipe.inkColor}" data-decoration="${kind}" title="${nameOf(kind)}" aria-label="${nameOf(kind)}" aria-pressed="${kind === held}">${kind === "none" ? CROSS : decorationIcon(recipe, kind)}</button>`).join("");
   const text = hint();
   byId("decorationNote").textContent = text;
-  byId("previewHint").textContent = held ? text : t("點圖中的方塊，可以直接改字、標重點、加下一步。");
+  hintSays("decoration", held ? text : "");
   byId("composerStage").classList.toggle("is-decorating", Boolean(held) && isMine());
   const hasSome = Boolean(mine.plan) && Object.keys(decorationsNow()).length > 0;
   const button = byId("btnNoDecorations");

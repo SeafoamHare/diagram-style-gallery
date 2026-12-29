@@ -1,4 +1,4 @@
-import { grainOf, woodsOf } from "./box-look.js";
+import { grainOf, grainOfOwn, paneOf, panesOf, woodsOf } from "./box-look.js";
 import { clamp, hexToRgb, hexToRgbStr, isDarkHex } from "./colour.js";
 
 export function buildDefs(r, idPrefix) {
@@ -127,6 +127,7 @@ export function buildDefs(r, idPrefix) {
   if (r.nodeStyle === "sketchy") defs.push(hatchDef(r, p));
   defs.push(glassDefs(r, p));
   for (const kind of woodsOf(r)) defs.push(woodDef(r, p, kind));
+  defs.push(paneDefsOf(r, p));
 
   return `<defs>${defs.join("")}\n        </defs>`;
 }
@@ -139,6 +140,20 @@ export function hatchDef(r, p) {
 }
 
 export function glassDefs(r, p) {
+  return (r.zoneFace === "wood" ? grainDef(r, `${p}-zone-grain`, r.glassColor) : "") + paneDefs(r, p);
+}
+const paneDefsOf = (r, p) => panesOf(r).filter((pane, i, all) => all.findIndex((one) => one.name === pane.name) === i).map((pane) => paneDefs(pane, `${p}-${pane.name}`)).join("");
+export function ownFaceDefs(boxes, r, p) {
+  const done = new Set(panesOf(r).map((pane) => pane.name));
+  const once = (name) => !done.has(name) && Boolean(done.add(name));
+  return boxes.map(({ r: own, kind, paint }) => {
+    const pane = paneOf(own, kind, paint);
+    const grain = grainOfOwn(own, kind, paint);
+    if (pane && once(pane.name)) return paneDefs(pane, `${p}-${pane.name}`);
+    return grain && once(grain.name) ? grainDef(own, `${p}-${grain.name}`, grain.colour) : "";
+  }).join("");
+}
+function paneDefs(r, p) {
   const gRgb = hexToRgbStr(r.glassColor);
   const gOp = clamp(Number(r.glassOpacity) || 0.5, 0.08, 0.92);
   if (r.glassType === "fluted") {
@@ -184,11 +199,12 @@ export function glassDefs(r, p) {
   return "";
 }
 
-export function woodDef(r, p, kind = "hero") {
+export const woodDef = (r, p, kind = "hero") => grainDef(r, grainOf(p, kind).slice(5, -1), kind === "hero" ? r.nodeHeroFill : r.nodeSurface);
+function grainDef(r, id, face) {
   const accRgb = hexToRgbStr(r.accentColor);
   return `
-          <pattern id="${grainOf(p, kind).slice(5, -1)}" width="24" height="60" patternUnits="userSpaceOnUse">
-            <rect width="24" height="60" fill="${kind === "hero" ? r.nodeHeroFill : r.nodeSurface}"/>
+          <pattern id="${id}" width="24" height="60" patternUnits="userSpaceOnUse">
+            <rect width="24" height="60" fill="${face}"/>
             <line x1="5" y1="0" x2="5" y2="60" stroke="rgba(${accRgb},0.08)" stroke-width="0.9"/>
             <line x1="14" y1="0" x2="14" y2="60" stroke="rgba(${accRgb},0.06)" stroke-width="0.7"/>
             <line x1="20" y1="0" x2="20" y2="60" stroke="rgba(${accRgb},0.09)" stroke-width="0.9"/>

@@ -23,7 +23,7 @@
       "heading": "訂單狀態圖（Mermaid）",
       "lead": "工程、客服和營運對「已付款」的想法一樣嗎？把狀態和轉換的條件畫出來，開發前就能對齊。",
       "decide": [
-        "方塊寫「現在是什麼狀態」，線上寫「發生了什麼事」。",
+        "節點寫「現在是什麼狀態」，線上寫「發生了什麼事」。",
         "除了終點，每個狀態都要有出口，不然訂單會卡在那裡。",
         "逾時也算一種事件。範例是 24 小時未付就取消。",
         "退貨和退款另外畫一張，下面有現成的版本。"
@@ -67,7 +67,7 @@
       "heading": "Order status state diagram (Mermaid)",
       "lead": "Do engineering, support and operations mean the same thing by “paid”? Draw the states and what moves an order between them, and settle it before anyone writes code.",
       "decide": [
-        "A box says what the order is now. The words on a line say what happened.",
+        "A node says what the order is now. The words on a line say what happened.",
         "Every state except the last needs a way out, or orders get stuck there.",
         "Running out of time is an event too. Here an order is cancelled after 24 hours without payment.",
         "Draw returns and refunds separately. The version below is ready to use."

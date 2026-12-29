@@ -16,7 +16,7 @@ In stock? -> Ship it: yes
 In stock? -> Tell the customer: no
 ```
 
-A step ending in "?" becomes a decision, and words after ":" are written on the line. Numbered lists, spreadsheet rows and whole AI replies can be pasted as they are, and "if ..., otherwise ..." becomes two paths. Lines that are not steps are left out, and the site says how many. Click a box in the picture to change its words, mark it as the key step or add the next one.
+A step ending in "?" becomes a decision, and words after ":" are written on the line. Numbered lists, spreadsheet rows and whole AI replies can be pasted as they are, and "if ..., otherwise ..." becomes two paths. Lines that are not steps are left out, and the site says how many. Click a node in the picture to change its words, mark it as the key step or add the next one.
 
 ## Add it to your AI tool
 

@@ -1,6 +1,6 @@
 import { OWN_FACE } from "../../../../core/draw/box-look.js";
-import { blendHex, edgeStyleOf, isDarkHex } from "../../../../core/draw/colour.js";
-import { TINT, edgeOf, zoneFillOf as fillOf } from "../../../../core/draw/material.js";
+import { blendHex, edgeStyleOf, isDarkHex, isPaint } from "../../../../core/draw/colour.js";
+import { TINT, edgeOf, isGlass, zoneFillOf as fillOf, zoneWith } from "../../../../core/draw/material.js";
 import { autoFixContrast } from "../../../../core/style/contrast.js";
 import { withMainColor } from "../../../../core/style/recipe.js";
 import type { Recipe } from "../../../../core/types";
@@ -29,11 +29,13 @@ const lineOf = (glassType: string) => {
 
 export function chooseFill(fill: string) {
   const edge = edgeOf(state.recipe);
-  if (fill === TINT) {
+  if (isPaint(fill)) {
+    changeRecipe(zoneWith(fill, edge || "none"));
+  } else if (fill === TINT) {
     const glassType = edge || ZONE;
-    changeRecipe({ glassType, glassEdge: undefined, ...(edge ? paneOf(glassType) : lookOf(glassType)) });
+    changeRecipe({ zoneFace: undefined, glassType, glassEdge: undefined, ...(edge ? paneOf(glassType) : lookOf(glassType)) });
   } else {
-    changeRecipe({ glassType: fill, glassEdge: edge || undefined, ...(edge ? paneOf(fill) : lookOf(fill)) });
+    changeRecipe({ zoneFace: undefined, glassType: fill, glassEdge: edge || undefined, ...(edge ? paneOf(fill) : lookOf(fill)) });
   }
 }
 export const nodeFillOf = (r: Recipe) => r.nodeFill ?? (edgeStyleOf(r.nodeStyle) === r.nodeStyle ? "" : r.nodeStyle);
@@ -42,11 +44,16 @@ export const hasOwnFaces = (r: Recipe) => Boolean(r.heroFace || r.boxFace);
 export function chooseNodeFill(nodeFill: string) {
   changeRecipe(nodeFill ? { nodeFill, ...NO_FACES } : { nodeFill: undefined, nodeStyle: edgeStyleOf(state.recipe.nodeStyle), ...NO_FACES });
 }
-export const chooseFace = (kind: keyof typeof OWN_FACE, face: string) => changeRecipe({ [OWN_FACE[kind]]: face });
+export function chooseFace(kind: keyof typeof OWN_FACE, face: string) {
+  if (!isGlass(face)) return changeRecipe({ [OWN_FACE[kind]]: face });
+  const { glassColor, glassOpacity } = lookOf(face);
+  const field = kind === "hero" ? "nodeHeroFill" : "nodeSurface";
+  changeRecipe({ [OWN_FACE[kind]]: face, ...colourWith(field, glassColor as string, state.recipe), nodeGlassOpacity: glassOpacity }, kind === "hero" ? { ownHeroFill: true } : {});
+}
 export const chooseNodeEdge = (nodeStyle: string) => changeRecipe({ nodeStyle, nodeFill: nodeFillOf(state.recipe) || undefined });
 export function chooseEdge(edge: string) {
   const fill = fillOf(state.recipe);
-  if (fill === TINT) changeRecipe({ glassType: edge, glassEdge: undefined, ...lineOf(edge) });
+  if (fill === TINT || isPaint(fill)) changeRecipe({ glassType: edge, glassEdge: undefined, ...lineOf(edge) });
   else if (edge === "none") changeRecipe({ glassEdge: undefined, ...lineOf(fill) });
   else changeRecipe({ glassEdge: edge, ...lineOf(edge) });
 }
@@ -117,7 +124,7 @@ export function shuffle() {
   }
   if (!isLocked("glass")) {
     const glassType = oneOf(tone.glassType);
-    Object.assign(r, { glassType, glassEdge: undefined }, lookOf(glassType), isDark && glassType === TONES.dark.glass.glassType && TONES.dark.glass);
+    Object.assign(r, { glassType, glassEdge: undefined, zoneFace: undefined }, lookOf(glassType), isDark && glassType === TONES.dark.glass.glassType && TONES.dark.glass);
   }
   if (!isLocked("nodes")) {
     Object.assign(r, {

@@ -98,7 +98,7 @@ function renderStatus() {
   }
   status.textContent = [
     tooSmall(),
-    t(graph.kind === "sequence" ? "{0} 個角色 · {1} 則訊息" : "{0} 個方塊 · {1} 條線", graph.nodes.length, graph.edges.length),
+    t(graph.kind === "sequence" ? "{0} 個角色 · {1} 則訊息" : "{0} 個節點 · {1} 條線", graph.nodes.length, graph.edges.length),
     graph.others ? t("文字裡還有 {0} 張圖，這裡只畫第一張", graph.others) : "",
     graph.skipped ? t("略過 {0} 行不像步驟的文字", graph.skipped) : "",
     graph.ignored ? t("略過 {0} 行樣式設定，外觀由風格決定", graph.ignored) : "",

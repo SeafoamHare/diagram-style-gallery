@@ -8,6 +8,7 @@
     "nodeSurface": { "$ref": "../../colour.schema.json" },
     "nodeSecondary": { "$ref": "../../colour.schema.json" },
     "nodeHeroFill": { "$ref": "../../colour.schema.json" },
-    "nodeRadius": { "type": "number", "minimum": 0, "maximum": 24 }
+    "nodeRadius": { "type": "number", "minimum": 0, "maximum": 24 },
+    "nodeGlassOpacity": { "type": "number", "minimum": 0.08, "maximum": 0.92 }
   }
 }

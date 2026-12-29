@@ -349,6 +349,41 @@ test.describe("style, colour and highlight", () => {
     await expect(glass.locator(".layer-mini")).not.toContainText("宮牆");
   });
 
+  test("zones and nodes offer the same fills; a zone takes a face and corners, and a box takes glass with its haze", async ({ page }) => {
+    await page.goto("./#composer/mine/concrete-fluted");
+    await page.click("#advanced > summary");
+    await page.click('[data-cdiag="architecture"]');
+    await expect(page.locator(".layer-name")).toHaveText(["底牆材質", "空間光影", "分區", "節點", "色彩、動線與字體"]);
+    await page.click('[data-toggle-layer="glass"]');
+    await page.click('[data-toggle-layer="nodes"]');
+    const [glass, nodes] = [page.locator("#layer-glass"), page.locator("#layer-nodes")];
+    const zoneFills = await glass.locator("[data-glass-fill] .mat-label").allTextContents();
+    expect(zoneFills).toHaveLength(13);
+    await expect(nodes.locator("[data-box-face]")).toHaveText(zoneFills);
+    await expect(nodes.locator("[data-hero-face]")).toHaveText(zoneFills);
+
+    await page.click('[data-glass-fill="wood"]');
+    await expect.poll(() => markup(page)).toContain('-zone-grain"');
+    await expect(glass.locator(".layer-mini")).toContainText("檜木紋");
+    await expect(glass.locator("[data-zone-radius].active")).toHaveAttribute("data-zone-radius", "");
+    const before = await markup(page);
+    await page.click('[data-zone-radius="6"]');
+    await expect.poll(() => markup(page)).not.toBe(before);
+    await page.click('[data-glass-edge="garden"]');
+    await expect(glass.locator("[data-glass-fill].active")).toHaveAttribute("data-glass-fill", "wood");
+    await expect(glass.locator("[data-zone-radius]")).toHaveCount(0);
+    await page.click('[data-glass-fill="accent"]');
+    await expect(glass.locator(".face-note")).toContainText("色彩、動線與字體");
+
+    await expect(nodes.locator('[data-range="nodeGlassOpacity"]')).toHaveCount(0);
+    await page.click('[data-box-face="smoked"]');
+    await expect(nodes.locator('[data-range="nodeGlassOpacity"]')).toBeVisible();
+    await expect.poll(() => markup(page)).toContain("-pane-smoked-");
+    await page.click('[data-box-face="none"]');
+    await expect(nodes.locator('[data-swatch-field="nodeSurface"]')).toHaveCount(0);
+    await expect(nodes.locator('[data-range="nodeGlassOpacity"]')).toHaveCount(0);
+  });
+
   test("a box takes its fill and its edge apart, and keeps the fill when the edge changes", async ({ page }) => {
     await page.goto("./#composer/mine/concrete-fluted");
     await page.click("#advanced > summary");
@@ -655,49 +690,54 @@ test.describe("style, colour and highlight", () => {
     await expect(page.locator('#composerStage [data-node="兩"]')).toBeFocused();
   });
 
-  test("one box and one zone take their own fill and edge, and keep them through a rename, a link and Escape", async ({ page, visitor }) => {
+  test("one box and one zone take their own fill and edge in the advanced settings, and keep them through a rename and a link", async ({ page, visitor }) => {
     await page.goto("./#composer");
     await source(page).fill("flowchart LR\nsubgraph api [後台]\n  a[收單] --> b[付款]\nend\nb --> c[出貨]");
     await expect(boxes(page)).toHaveCount(3);
     const plain = await markup(page);
     const payBox = () => page.locator('#composerStage [data-node="b"]').innerHTML();
     const plainBox = await payBox();
+    await expect(page.locator("#boxEdit #lookFill")).toHaveCount(0);
     await page.click('#composerStage [data-node="b"]');
-    await page.selectOption("#lookFill", "solid");
+    await page.keyboard.press("Escape");
+    await page.click("#advanced > summary");
+    await expect(page.locator("#lookItem")).toHaveValue("box:b");
+    await page.selectOption("#lookFill", "accent");
     await page.selectOption("#lookEdge", "sketchy");
     await page.locator("#lookEdgeColour").fill("#e0a030");
-    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"b":{"fill":"solid","edge":"sketchy","edgeColour":"#e0a030"}');
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"b":{"fill":"accent","edge":"sketchy","edgeColour":"#e0a030"}');
     await expect(page.locator('#composerStage [data-node="b"] [stroke="#e0a030"]').first()).toBeAttached();
     await expect(page.locator('#composerStage [data-node="a"] [stroke="#e0a030"]')).toHaveCount(0);
-    await page.keyboard.press("Escape");
+    await page.click("#btnCompUndo");
+    await page.click("#btnCompUndo");
+    await page.click("#btnCompUndo");
     await expect.poll(payBox).toBe(plainBox);
     await expect.poll(() => stored(page, "dsg_my_diagram_v1")).not.toContain('"looks"');
 
-    await page.click('#composerStage [data-node="b"]');
-    await page.selectOption("#lookFill", "solid");
-    await page.keyboard.press("Enter");
+    await page.selectOption("#lookItem", "box:b");
+    await page.selectOption("#lookFill", "accent");
     const zone = page.locator('#composerStage [data-zone="api"]');
     const at = await zone.boundingBox();
     await page.mouse.click(at!.x + 6, at!.y + at!.height - 6);
-    await expect(page.locator("#boxTitle")).toHaveText("分區「後台」");
-    await expect(page.locator("#boxName")).toBeHidden();
-    await expect(page.locator("#btnBoxFocus")).toBeHidden();
+    await expect(page.locator("#boxEdit")).toBeHidden();
+    await expect(page.locator("#lookItem")).toHaveValue("zone:api");
+    await expect(page.locator("#lookItem option:checked")).toHaveText("分區「後台」");
     await page.selectOption("#lookFill", "tint");
     await page.selectOption("#lookEdge", "palace-wall");
     await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"api":{"fill":"tint","edge":"palace-wall"}');
-    await page.click("#boxEdit .btn-accent");
     const looked = await markup(page);
 
     await source(page).fill("flowchart LR\nsubgraph api [後台]\n  a[收單] --> pay[付款]\nend\npay --> c[出貨]");
-    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"pay":{"fill":"solid"}');
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"pay":{"fill":"accent"}');
     const friend = await visitor();
     await friend.goto(await copiedBy(page, () => page.click("#btnCompShare")));
     await expect.poll(() => markup(friend)).toBe(await markup(page));
     expect(looked).not.toBe(plain);
     const told = await copiedBy(page, async () => { await page.click("#moreMenu > summary"); await page.click("#btnCompCopyPrompt"); });
-    expect(told).toContain("這些方塊和分區用自己的樣子，其他照上面的設定：「付款」：底色 實心；分區「後台」：底色 淡色塊、邊框 宮牆");
+    expect(told).toContain("這些節點和分區用自己的樣子，其他照上面的設定：「付款」：底色 主色實心；分區「後台」：底色 淡色塊、邊框 宮牆");
 
     await page.click('#composerStage [data-node="pay"]');
+    await expect(page.locator("#lookItem")).toHaveValue("box:pay");
     await expect(page.locator("#btnLookReset")).toHaveText("改回全圖樣式");
     await page.click("#btnLookReset");
     await expect(page.locator("#btnLookReset")).toBeHidden();
@@ -758,6 +798,179 @@ test.describe("style, colour and highlight", () => {
     await expect(page.locator("#btnCompRedo")).toBeFocused();
     await page.click("#btnCompRedo");
     await expect(styleInUse(page)).toHaveAttribute("data-pick", "mondrian");
+  });
+});
+
+test.describe("boxes and lines are changed on the picture", () => {
+  const box = (page: Page, id: string) => page.locator(`#composerStage [data-node="${id}"]`);
+  const kept = async (page: Page) => JSON.parse(await stored(page, "dsg_my_diagram_v1"));
+
+  test("a next step follows a box, a second one makes a branch, and a line takes a step in between", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("下單 -> 包裝 -> 出貨");
+    await expect(boxes(page)).toHaveCount(3);
+    await box(page, "包裝").click();
+    await expect(page.locator("#boxEdit button:visible")).toHaveText(["標成重點", "＋ 下一步", "連到…", "刪除", "完成"]);
+    await page.click("#btnBoxNext");
+    await page.keyboard.type("貼標");
+    await page.keyboard.press("Enter");
+    await expect(source(page)).toHaveValue("下單 -> 包裝 -> 出貨\n包裝 -> 貼標");
+    await box(page, "包裝").click();
+    await page.click("#btnBoxNext");
+    await page.keyboard.type("補貨");
+    await page.keyboard.press("Enter");
+    await expect(source(page)).toHaveValue("下單 -> 包裝 -> 出貨\n包裝 -> 貼標\n包裝 -> 補貨");
+
+    await page.locator('#composerStage path[data-edge="0"]').dispatchEvent("click", { detail: 0 });
+    await expect(page.locator("#lineTitle")).toHaveText("「下單」到「包裝」的線");
+    await page.click("#btnLineStep");
+    await expect(page.locator("#lineEdit")).toBeHidden();
+    await expect(page.locator("#boxName")).toBeFocused();
+    await page.keyboard.type("付款");
+    await page.keyboard.press("Enter");
+    await expect(source(page)).toHaveValue("下單 -> 付款 -> 包裝 -> 出貨\n包裝 -> 貼標\n包裝 -> 補貨");
+    await page.click("#btnCompUndo");
+    await expect(source(page)).toHaveValue("下單 -> 包裝 -> 出貨\n包裝 -> 貼標\n包裝 -> 補貨");
+
+    await source(page).fill("有貨？ -> 出貨：有\n有貨？ -> 通知：沒有");
+    await expect(boxes(page)).toHaveCount(3);
+    await box(page, "有貨？").click();
+    await page.click("#btnBoxNext");
+    await page.keyboard.type("補貨");
+    await expect(page.locator("#boxLineName")).toHaveText("從「有貨？」來的線");
+    await page.fill("#boxLine", "晚點");
+    await page.keyboard.press("Enter");
+    await expect(source(page)).toHaveValue("有貨？ -> 出貨：有\n有貨？ -> 通知：沒有\n有貨？ -> 補貨：晚點");
+    await expect(page.locator("#boxEdit")).toBeHidden();
+  });
+
+  test("the name of another box is only taken when Done says so, and then the two are one", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("一 -> 二\n二 -> 三");
+    await expect(boxes(page)).toHaveCount(3);
+    await box(page, "三").click();
+    await page.keyboard.type("二");
+    await expect(page.locator("#boxNote")).toHaveText("已經有「二」。按「完成」會把兩個節點併成一個。");
+    await expect(boxes(page)).toHaveCount(3);
+    await expect(source(page)).toHaveValue("一 -> 二\n二 -> 三");
+    await page.keyboard.type("號");
+    await expect(page.locator("#boxNote")).toBeEmpty();
+    await expect(source(page)).toHaveValue("一 -> 二\n二 -> 二號");
+    await page.fill("#boxName", "二");
+    await page.click("#boxEdit .btn-accent");
+    await expect(source(page)).toHaveValue("一 -> 二\n二 -> 二");
+    await expect(boxes(page)).toHaveCount(2);
+  });
+
+  test("Enter after a highlight closes the box and keeps the highlight", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("一 -> 二\n二 -> 三");
+    await box(page, "二").click();
+    await page.click("#btnBoxFocus");
+    await expect(page.locator("#boxName")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#boxEdit")).toBeHidden();
+    await expect.poll(async () => (await kept(page)).focus).toBe("二");
+  });
+
+  test("a box is deleted and its neighbours joined, by button or by key", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("1. 收件\n2. 審核\n3. 歸檔\n4. 結案");
+    await expect(boxes(page)).toHaveCount(4);
+    await box(page, "審核").click();
+    await page.click("#btnBoxDelete");
+    await expect(source(page)).toHaveValue("1. 收件\n2. 歸檔\n3. 結案");
+    await expect(page.locator("#boxEdit")).toBeHidden();
+    await box(page, "歸檔").focus();
+    await page.keyboard.press("Delete");
+    await expect(source(page)).toHaveValue("1. 收件\n2. 結案");
+    await source(page).fill("有貨？ -> 出貨：有\n有貨？ -> 通知：沒有\n下單 -> 有貨？");
+    await box(page, "有貨？").focus();
+    await page.keyboard.press("Delete");
+    await expect(page.locator("#boxNote")).toContainText("這個節點要在文字裡刪。");
+    await page.click("#boxNote button");
+    await expect(source(page)).toBeFocused();
+  });
+
+  test("a line has its words changed or is taken away", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("有貨？ -> 出貨：有\n有貨？ -> 通知：沒有");
+    await expect(boxes(page)).toHaveCount(3);
+    await page.locator("#composerStage text[data-edge]").filter({ hasText: "有" }).first().click();
+    await expect(page.locator("#lineTitle")).toHaveText("「有貨？」到「出貨」的線");
+    await expect(page.locator("#lineWords")).toBeFocused();
+    await expect(page.locator("#lineEdit button:visible")).toHaveText(["刪除這條線", "＋ 中間加一步", "完成"]);
+    await page.fill("#lineWords", "有，現貨");
+    await page.keyboard.press("Enter");
+    await expect(source(page)).toHaveValue("有貨？ -> 出貨：有，現貨\n有貨？ -> 通知：沒有");
+    await page.locator("#composerStage text[data-edge]").filter({ hasText: "沒有" }).click();
+    await page.click("#btnLineDelete");
+    await expect(source(page)).toHaveValue("有貨？ -> 出貨：有，現貨\n通知");
+  });
+
+  test("Connect to is pressed, then the box or zone to connect to is clicked", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("flowchart LR\nsubgraph wh [倉庫]\n  b[包裝] --> c[出貨]\nend\na[下單] --> d[付款]");
+    await expect(boxes(page)).toHaveCount(4);
+    const before = await source(page).inputValue();
+    await box(page, "d").click();
+    await page.click("#btnBoxLink");
+    await expect(page.locator("#boxEdit")).toBeHidden();
+    await expect(page.locator("#previewHint")).toHaveText("點要連到的節點或分區；點空白處取消。");
+    await expect(box(page, "d")).toHaveClass(/is-edited/);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#previewHint")).toHaveText("點節點可以改字、加下一步或連到別處；點線可以改字或在中間加一步。");
+    await expect(box(page, "d")).toBeFocused();
+    await expect(source(page)).toHaveValue(before);
+
+    await box(page, "d").click();
+    await page.click("#btnBoxLink");
+    await box(page, "a").click();
+    await expect(source(page)).toHaveValue(`${before}\n  d --> a`);
+    await expect(page.locator("#boxEdit")).toBeHidden();
+    await expect(page.locator("#lineEdit")).toBeHidden();
+
+    await box(page, "d").click();
+    await page.click("#btnBoxLink");
+    const zone = await page.locator('#composerStage [data-zone="wh"]').boundingBox();
+    await page.mouse.click(zone!.x + 6, zone!.y + zone!.height - 6);
+    await expect(source(page)).toHaveValue(`${before}\n  d --> a\n  d --> wh`);
+    await expect(page.locator("#advanced")).not.toHaveAttribute("open");
+    await page.click("#btnCompUndo");
+    await expect(source(page)).toHaveValue(`${before}\n  d --> a`);
+
+    await box(page, "c").click();
+    await page.click("#btnBoxLink");
+    await box(page, "b").focus();
+    await page.keyboard.press("Enter");
+    await expect(source(page)).toHaveValue(`${before}\n  d --> a\n  c --> b`);
+  });
+
+  test("undo and redo take back what was done on the picture, one box at a time", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("一 -> 二 -> 三");
+    await expect(boxes(page)).toHaveCount(3);
+    await box(page, "三").click();
+    await page.click("#btnBoxNext");
+    await page.keyboard.type("四");
+    await page.click("#btnBoxFocus");
+    await page.keyboard.press("Enter");
+    await expect(source(page)).toHaveValue("一 -> 二 -> 三\n三 -> 四");
+    await box(page, "二").click();
+    await page.click("#btnBoxDelete");
+    await expect(source(page)).toHaveValue("一 -> 三\n三 -> 四");
+    await page.click('[data-pick="braun"]');
+    await page.click("#btnCompUndo");
+    await expect(styleInUse(page)).not.toHaveAttribute("data-pick", "braun");
+    await expect(source(page)).toHaveValue("一 -> 三\n三 -> 四");
+    await page.keyboard.press("ControlOrMeta+z");
+    await expect(source(page)).toHaveValue("一 -> 二 -> 三\n三 -> 四");
+    await expect.poll(async () => (await kept(page)).focus).toBe("四");
+    await page.keyboard.press("ControlOrMeta+z");
+    await expect(source(page)).toHaveValue("一 -> 二 -> 三");
+    await expect.poll(async () => (await kept(page)).focus).toBeUndefined();
+    await page.keyboard.press("ControlOrMeta+Shift+z");
+    await expect(source(page)).toHaveValue("一 -> 二 -> 三\n三 -> 四");
   });
 });
 

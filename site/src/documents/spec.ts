@@ -71,13 +71,13 @@ const layout: Section = (_, specimen, say) => [
 ];
 
 const manyBoxes: Section = (_style, _specimen, say) => [
-  `## ${say("方塊超過 12 個時", "More than about 12 boxes")}`, "",
+  `## ${say("節點超過 12 個時", "More than about 12 nodes")}`, "",
   `- ${say("把 `viewBox` 放大，不要縮小文字。底牆、外框和邊緣裝飾沿著新的畫布邊緣重畫；只交付一個 SVG 時，用 CSS 做的裝飾也改畫成圖形。", "Enlarge the `viewBox` instead of shrinking the text. Redraw backdrop, frame and edge marks along the new canvas. In a single SVG file, draw the CSS furniture as shapes too.")}`,
-  `- ${say("方塊相距至少 30px，分區相距至少 34px，平行的線相距 13px，箭頭前保留 20px 直線。", "Leave at least 30px between boxes, 34px between zones, 13px between parallel lines, and a straight 20px before each arrowhead.")}`,
+  `- ${say("節點相距至少 30px，分區相距至少 34px，平行的線相距 13px，箭頭前保留 20px 直線。", "Leave at least 30px between nodes, 34px between zones, 13px between parallel lines, and a straight 20px before each arrowhead.")}`,
   `- ${say("分區可以一層包一層：每層內縮 18px，標籤那一側 34px。連到整個分區的線停在分區框上。", "Zones can be nested: inset each level by 18px, and by 34px on the side with the label. A link to a whole zone stops at its frame.")}`,
   `- ${say("非同步或可有可無的線用副文字色加虛線 `4,3`。關鍵路徑用主焦點的外框色，線再粗 0.3px。", "Draw asynchronous or optional links in the muted text colour with a `4,3` dash. Draw a critical path in the focal node's outline colour, 0.3px thicker.")}`,
   `- ${say("佇列或匯流排畫成一般節點，主題列在副標。圖例列出這張圖用到的每一種線。", "Draw a queue or bus as an ordinary node with its topics in the subtitle. List every kind of line you used in the legend.")}`,
-  `- ${say("完成後檢查：沒有線穿過方塊、文字沒有超出方塊、標籤都在自己的線上。", "Check at the end: no line runs through a box, no text leaves its box, every label sits on its own line.")}`,
+  `- ${say("完成後檢查：沒有線穿過節點、文字沒有超出節點、標籤都在自己的線上。", "Check at the end: no line runs through a node, no text leaves its node, every label sits on its own line.")}`,
   "",
 ];
 

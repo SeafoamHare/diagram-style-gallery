@@ -155,6 +155,21 @@ export const RECIPE = {
       "minimum": 0.08,
       "maximum": 0.92
     },
+    "zoneFace": {
+      "enum": [
+        "light",
+        "wood",
+        "accent",
+        "link",
+        "trim",
+        "ink"
+      ]
+    },
+    "zoneRadius": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 24
+    },
     "nodeStyle": {
       "enum": [
         "flat",
@@ -208,7 +223,14 @@ export const RECIPE = {
         "accent",
         "link",
         "trim",
-        "ink"
+        "ink",
+        "tint",
+        "none",
+        "fluted",
+        "bronze",
+        "frosted",
+        "clear",
+        "smoked"
       ]
     },
     "boxFace": {
@@ -218,7 +240,14 @@ export const RECIPE = {
         "accent",
         "link",
         "trim",
-        "ink"
+        "ink",
+        "tint",
+        "none",
+        "fluted",
+        "bronze",
+        "frosted",
+        "clear",
+        "smoked"
       ]
     },
     "nodeSurface": {
@@ -237,6 +266,11 @@ export const RECIPE = {
       "type": "number",
       "minimum": 0,
       "maximum": 24
+    },
+    "nodeGlassOpacity": {
+      "type": "number",
+      "minimum": 0.08,
+      "maximum": 0.92
     },
     "lineStyle": {
       "enum": [
@@ -1055,6 +1089,56 @@ export const MATERIALS = {
       }
     }
   },
+  "zoneFace": {
+    "light": {
+      "zh": "淺色面（用分區的底色，不透明）",
+      "en": "Light face (the zone colour, not see-through)",
+      "menu": {
+        "zh": "淺色",
+        "en": "Light"
+      }
+    },
+    "wood": {
+      "zh": "檜木直紋面（分區的底色上加淡淡的直紋）",
+      "en": "Hinoki grain (faint straight grain over the zone colour)",
+      "menu": {
+        "zh": "檜木紋",
+        "en": "Hinoki"
+      }
+    },
+    "accent": {
+      "zh": "主色實心",
+      "en": "Solid in the accent colour",
+      "menu": {
+        "zh": "主色實心",
+        "en": "Solid accent"
+      }
+    },
+    "link": {
+      "zh": "連線色實心",
+      "en": "Solid in the connector colour",
+      "menu": {
+        "zh": "連線色實心",
+        "en": "Solid connector"
+      }
+    },
+    "trim": {
+      "zh": "收邊色實心",
+      "en": "Solid in the trim colour",
+      "menu": {
+        "zh": "收邊色實心",
+        "en": "Solid trim"
+      }
+    },
+    "ink": {
+      "zh": "主墨色實心",
+      "en": "Solid in the ink colour",
+      "menu": {
+        "zh": "主墨色實心",
+        "en": "Solid ink"
+      }
+    }
+  },
   "nodeStyle": {
     "flat": {
       "zh": "簡約扁平細框",
@@ -1165,13 +1249,13 @@ export const MATERIALS = {
       "eyebrow": "LATTICE SCREEN"
     },
     "surf": {
-      "zh": "海浪（圓角方塊，底部兩層波浪，主焦點實心）",
-      "en": "Surf (rounded box with two layers of waves along the bottom, focal node solid)",
+      "zh": "海浪（圓角節點，底部兩層波浪，主焦點實心）",
+      "en": "Surf (rounded node with two layers of waves along the bottom, focal node solid)",
       "eyebrow": "SURF"
     },
     "boba-cup": {
-      "zh": "珍珠奶茶杯（方塊是一杯奶茶：上緣一道比杯身寬的杯蓋，右上插一根主色吸管，蓋下有奶白色波紋，杯底一排深色珍珠，杯身往下微微收窄；主焦點是收邊色的實心奶茶色）",
-      "en": "Bubble tea cup (the box is a cup of milk tea: a lid slightly wider than the cup along the top, a straw in the accent colour at the upper right, a milky ripple under the lid, a row of dark pearls at the bottom, and sides that narrow a little towards the base; focal node solid in the trim colour)",
+      "zh": "珍珠奶茶杯（節點是一杯奶茶：上緣一道比杯身寬的杯蓋，右上插一根主色吸管，蓋下有奶白色波紋，杯底一排深色珍珠，杯身往下微微收窄；主焦點是收邊色的實心奶茶色）",
+      "en": "Bubble tea cup (the node is a cup of milk tea: a lid slightly wider than the cup along the top, a straw in the accent colour at the upper right, a milky ripple under the lid, a row of dark pearls at the bottom, and sides that narrow a little towards the base; focal node solid in the trim colour)",
       "eyebrow": "BUBBLE TEA CUP"
     }
   },
@@ -1285,28 +1369,28 @@ export const MATERIALS = {
       "eyebrow": "LATTICE SCREEN"
     },
     "surf": {
-      "zh": "海浪（圓角方塊，底部兩層波浪，主焦點實心）",
-      "en": "Surf (rounded box with two layers of waves along the bottom, focal node solid)",
+      "zh": "海浪（圓角節點，底部兩層波浪，主焦點實心）",
+      "en": "Surf (rounded node with two layers of waves along the bottom, focal node solid)",
       "eyebrow": "SURF"
     },
     "boba-cup": {
-      "zh": "珍珠奶茶杯（方塊是一杯奶茶：上緣一道比杯身寬的杯蓋，右上插一根主色吸管，蓋下有奶白色波紋，杯底一排深色珍珠，杯身往下微微收窄；主焦點是收邊色的實心奶茶色）",
-      "en": "Bubble tea cup (the box is a cup of milk tea: a lid slightly wider than the cup along the top, a straw in the accent colour at the upper right, a milky ripple under the lid, a row of dark pearls at the bottom, and sides that narrow a little towards the base; focal node solid in the trim colour)",
+      "zh": "珍珠奶茶杯（節點是一杯奶茶：上緣一道比杯身寬的杯蓋，右上插一根主色吸管，蓋下有奶白色波紋，杯底一排深色珍珠，杯身往下微微收窄；主焦點是收邊色的實心奶茶色）",
+      "en": "Bubble tea cup (the node is a cup of milk tea: a lid slightly wider than the cup along the top, a straw in the accent colour at the upper right, a milky ripple under the lid, a row of dark pearls at the bottom, and sides that narrow a little towards the base; focal node solid in the trim colour)",
       "eyebrow": "BUBBLE TEA CUP"
     }
   },
   "heroFace": {
     "light": {
-      "zh": "淺色面（用這組方塊自己的面色，深色字）",
-      "en": "Light face (in this group's own box colour, with dark text)",
+      "zh": "淺色面（用這組節點自己的面色，深色字）",
+      "en": "Light face (in this group's own node colour, with dark text)",
       "menu": {
         "zh": "淺色",
         "en": "Light"
       }
     },
     "wood": {
-      "zh": "檜木直紋面（這組方塊的面色上加淡淡的直紋）",
-      "en": "Hinoki grain (faint straight grain over this group's box colour)",
+      "zh": "檜木直紋面（這組節點的面色上加淡淡的直紋）",
+      "en": "Hinoki grain (faint straight grain over this group's node colour)",
       "menu": {
         "zh": "檜木紋",
         "en": "Hinoki"
@@ -1342,21 +1426,69 @@ export const MATERIALS = {
       "menu": {
         "zh": "主墨色實心",
         "en": "Solid ink"
+      }
+    },
+    "tint": {
+      "zh": "淡色塊（這組節點的面色淡淡地混進牆色，深淺照玻璃霧度）",
+      "en": "Flat tint (this group's node colour mixed into the wall, as strong as the haze)"
+    },
+    "none": {
+      "zh": "無玻璃細線（看得到牆面，只留細框）",
+      "en": "No glass (the wall shows through, with a thin edge)"
+    },
+    "fluted": {
+      "zh": "長虹玻璃面（這組節點的面色當玻璃著色）",
+      "en": "Fluted glass (this group's node colour tints the glass)",
+      "menu": {
+        "zh": "長虹玻璃",
+        "en": "Fluted glass"
+      }
+    },
+    "bronze": {
+      "zh": "茶色玻璃面（這組節點的面色當玻璃著色）",
+      "en": "Tea glass (this group's node colour tints the glass)",
+      "menu": {
+        "zh": "茶色玻璃",
+        "en": "Tea glass"
+      }
+    },
+    "frosted": {
+      "zh": "玉砂霧玻面（這組節點的面色當玻璃著色）",
+      "en": "Frosted glass (this group's node colour tints the glass)",
+      "menu": {
+        "zh": "玉砂霧玻",
+        "en": "Frosted"
+      }
+    },
+    "clear": {
+      "zh": "超白清玻面（這組節點的面色當玻璃著色）",
+      "en": "Clear glass (this group's node colour tints the glass)",
+      "menu": {
+        "zh": "超白清玻",
+        "en": "Clear"
+      }
+    },
+    "smoked": {
+      "zh": "煙燻黑玻面（這組節點的面色當玻璃著色）",
+      "en": "Smoked glass (this group's node colour tints the glass)",
+      "menu": {
+        "zh": "煙燻黑玻",
+        "en": "Smoked"
       }
     }
   },
   "boxFace": {
     "light": {
-      "zh": "淺色面（用這組方塊自己的面色，深色字）",
-      "en": "Light face (in this group's own box colour, with dark text)",
+      "zh": "淺色面（用這組節點自己的面色，深色字）",
+      "en": "Light face (in this group's own node colour, with dark text)",
       "menu": {
         "zh": "淺色",
         "en": "Light"
       }
     },
     "wood": {
-      "zh": "檜木直紋面（這組方塊的面色上加淡淡的直紋）",
-      "en": "Hinoki grain (faint straight grain over this group's box colour)",
+      "zh": "檜木直紋面（這組節點的面色上加淡淡的直紋）",
+      "en": "Hinoki grain (faint straight grain over this group's node colour)",
       "menu": {
         "zh": "檜木紋",
         "en": "Hinoki"
@@ -1392,6 +1524,54 @@ export const MATERIALS = {
       "menu": {
         "zh": "主墨色實心",
         "en": "Solid ink"
+      }
+    },
+    "tint": {
+      "zh": "淡色塊（這組節點的面色淡淡地混進牆色，深淺照玻璃霧度）",
+      "en": "Flat tint (this group's node colour mixed into the wall, as strong as the haze)"
+    },
+    "none": {
+      "zh": "無玻璃細線（看得到牆面，只留細框）",
+      "en": "No glass (the wall shows through, with a thin edge)"
+    },
+    "fluted": {
+      "zh": "長虹玻璃面（這組節點的面色當玻璃著色）",
+      "en": "Fluted glass (this group's node colour tints the glass)",
+      "menu": {
+        "zh": "長虹玻璃",
+        "en": "Fluted glass"
+      }
+    },
+    "bronze": {
+      "zh": "茶色玻璃面（這組節點的面色當玻璃著色）",
+      "en": "Tea glass (this group's node colour tints the glass)",
+      "menu": {
+        "zh": "茶色玻璃",
+        "en": "Tea glass"
+      }
+    },
+    "frosted": {
+      "zh": "玉砂霧玻面（這組節點的面色當玻璃著色）",
+      "en": "Frosted glass (this group's node colour tints the glass)",
+      "menu": {
+        "zh": "玉砂霧玻",
+        "en": "Frosted"
+      }
+    },
+    "clear": {
+      "zh": "超白清玻面（這組節點的面色當玻璃著色）",
+      "en": "Clear glass (this group's node colour tints the glass)",
+      "menu": {
+        "zh": "超白清玻",
+        "en": "Clear"
+      }
+    },
+    "smoked": {
+      "zh": "煙燻黑玻面（這組節點的面色當玻璃著色）",
+      "en": "Smoked glass (this group's node colour tints the glass)",
+      "menu": {
+        "zh": "煙燻黑玻",
+        "en": "Smoked"
       }
     }
   },
@@ -1621,32 +1801,32 @@ export const MATERIALS = {
       "en": "No marker"
     },
     "bus": {
-      "zh": "雙層巴士（一台主色小巴士停在第一個重點方塊上緣，方正車身配兩排窗，不含標誌、文字或特定車款，並避開連線與文字）",
-      "en": "Double-decker bus (one small bus in the accent colour on the top edge of the first key box: a plain boxy body with two rows of windows, no logo, lettering or particular model, clear of connectors and text)"
+      "zh": "雙層巴士（一台主色小巴士停在第一個重點節點上緣，方正車身配兩排窗，不含標誌、文字或特定車款，並避開連線與文字）",
+      "en": "Double-decker bus (one small bus in the accent colour on the top edge of the first key node: a plain boxy body with two rows of windows, no logo, lettering or particular model, clear of connectors and text)"
     },
     "train": {
-      "zh": "小電車（一節白色電車配主色色帶，停在第一個重點方塊上緣，兩扇車門，不含標誌、文字或特定車款，並避開連線與文字）",
-      "en": "Railway car (one small white car with a band in the accent colour on the top edge of the first key box: two doors, no logo, lettering or particular model, clear of connectors and text)"
+      "zh": "小電車（一節白色電車配主色色帶，停在第一個重點節點上緣，兩扇車門，不含標誌、文字或特定車款，並避開連線與文字）",
+      "en": "Railway car (one small white car with a band in the accent colour on the top edge of the first key node: two doors, no logo, lettering or particular model, clear of connectors and text)"
     },
     "taxi": {
-      "zh": "計程車（一台黃色小計程車停在第一個重點方塊上緣，車身一排棋盤格，不含標誌、文字或特定車款，並避開連線與文字）",
-      "en": "Taxi (one small yellow cab on the top edge of the first key box: a row of checkers along its side, no logo, lettering or particular model, clear of connectors and text)"
+      "zh": "計程車（一台黃色小計程車停在第一個重點節點上緣，車身一排棋盤格，不含標誌、文字或特定車款，並避開連線與文字）",
+      "en": "Taxi (one small yellow cab on the top edge of the first key node: a row of checkers along its side, no logo, lettering or particular model, clear of connectors and text)"
     },
     "tram": {
-      "zh": "雙層電車（一台綠色窄身雙層小電車停在第一個重點方塊上緣，兩排窗，不含標誌、文字或特定車款，並避開連線與文字）",
-      "en": "Double-deck tram (one small, narrow green tram on the top edge of the first key box: two rows of windows, no logo, lettering or particular model, clear of connectors and text)"
+      "zh": "雙層電車（一台綠色窄身雙層小電車停在第一個重點節點上緣，兩排窗，不含標誌、文字或特定車款，並避開連線與文字）",
+      "en": "Double-deck tram (one small, narrow green tram on the top edge of the first key node: two rows of windows, no logo, lettering or particular model, clear of connectors and text)"
     },
     "ferry": {
-      "zh": "渡輪（一艘綠身米白艙的小渡輪停在第一個重點方塊上緣，船下一道波浪，不含標誌、文字或特定船型，並避開連線與文字）",
-      "en": "Ferry (one small ferry with a green hull and a cream cabin on the top edge of the first key box: a wave below it, no logo, lettering or particular model, clear of connectors and text)"
+      "zh": "渡輪（一艘綠身米白艙的小渡輪停在第一個重點節點上緣，船下一道波浪，不含標誌、文字或特定船型，並避開連線與文字）",
+      "en": "Ferry (one small ferry with a green hull and a cream cabin on the top edge of the first key node: a wave below it, no logo, lettering or particular model, clear of connectors and text)"
     },
     "bubble-tea": {
-      "zh": "珍珠奶茶（一杯小珍珠奶茶放在第一個重點方塊上緣，杯底一層珍珠、插一根吸管，不含標誌或文字，並避開連線與文字）",
-      "en": "Bubble tea (one small cup on the top edge of the first key box: pearls at the bottom and a straw, no logo or lettering, clear of connectors and text)"
+      "zh": "珍珠奶茶（一杯小珍珠奶茶放在第一個重點節點上緣，杯底一層珍珠、插一根吸管，不含標誌或文字，並避開連線與文字）",
+      "en": "Bubble tea (one small cup on the top edge of the first key node: pearls at the bottom and a straw, no logo or lettering, clear of connectors and text)"
     },
     "soup-dumplings": {
-      "zh": "小籠包（一籠冒著熱氣的小籠包放在第一個重點方塊上緣，竹蒸籠裡三顆、頂上捏出摺子，不含標誌或文字，並避開連線與文字）",
-      "en": "Soup dumplings (one small bamboo steamer on the top edge of the first key box: three pleated dumplings with a little steam, no logo or lettering, clear of connectors and text)"
+      "zh": "小籠包（一籠冒著熱氣的小籠包放在第一個重點節點上緣，竹蒸籠裡三顆、頂上捏出摺子，不含標誌或文字，並避開連線與文字）",
+      "en": "Soup dumplings (one small bamboo steamer on the top edge of the first key node: three pleated dumplings with a little steam, no logo or lettering, clear of connectors and text)"
     }
   },
   "endMarks": {

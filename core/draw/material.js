@@ -1,4 +1,5 @@
-import { blendHex, clamp, fillStyleOf, hexToRgbStr, isDarkHex } from "./colour.js";
+import { MATERIALS } from "../style/generated.js";
+import { FACE_COLOURS, blendHex, clamp, fillStyleOf, hexToRgbStr, isDarkHex, isPaint } from "./colour.js";
 import { CORNERS, arcade, garden, harbourBridge, mosaic, palaceWall, rug, scaffold, stoneGate } from "./grounds.js";
 import { glassArches, railing } from "./signs.js";
 import { isSkyline } from "./skyline.js";
@@ -22,13 +23,24 @@ const GROUNDS = {
 export const isGround = (r) => Object.hasOwn(GROUNDS, r.glassType);
 export const edgeOf = (r) => (isGround(r) ? r.glassType : Object.hasOwn(GROUNDS, r.glassEdge ?? "") ? r.glassEdge : "");
 export const TINT = "tint";
-export const zoneFillOf = (r) => (isGround(r) ? TINT : r.glassType);
+export const isGlass = (id) => id !== "none" && Object.hasOwn(MATERIALS.glassType, id) && !Object.hasOwn(GROUNDS, id);
+const faceOfZone = (r) => (isPaint(r.zoneFace) ? r.zoneFace : "");
+export const zoneFillOf = (r) => faceOfZone(r) || (isGround(r) ? TINT : r.glassType);
 
 export function zoneWith(fill, edge) {
   const drawn = edge === "none" ? "" : edge;
-  if (fill === TINT) return { glassType: drawn || "zone", glassEdge: undefined };
-  return { glassType: fill, glassEdge: drawn || undefined };
+  if (isPaint(fill)) return { zoneFace: fill, glassType: drawn || "none", glassEdge: undefined };
+  if (fill === TINT) return { zoneFace: undefined, glassType: drawn || "zone", glassEdge: undefined };
+  return { zoneFace: undefined, glassType: fill, glassEdge: drawn || undefined };
 }
+export const glassFactor = (id) => (id === TINT ? 0.85 : id === "clear" ? 0.38 : id === "bronze" || id === "smoked" ? 0.62 : 0.8);
+const paintOf = (r, p) => (faceOfZone(r) === "wood" ? `url(#${p}-zone-grain)` : r[FACE_COLOURS[faceOfZone(r)]] ?? r.glassColor);
+const roundOf = (r) => r.zoneRadius ?? (r.nodeRadius > 0 ? Math.min(r.nodeRadius, 4) : 0);
+const hairlineOf = (r) => {
+  const darkWall = isDarkHex(r.wallColor);
+  const heavy = fillStyleOf(r) === "color-block";
+  return `stroke="${heavy ? r.inkColor : darkWall ? "rgba(255,255,255,0.14)" : "rgba(26,28,32,0.14)"}" stroke-width="${heavy ? r.strokeWeight : 0.9}"`;
+};
 
 /**
  * @param {import("../types.d.ts").Recipe} r
@@ -51,16 +63,13 @@ export function renderGlassPane(r, p, x, y, w, h) {
   const edge = edgeOf(r);
   const darkWall = isDarkHex(r.wallColor);
   const hit = `data-layer="glass" style="cursor:pointer"`;
-  if (r.glassType === "none") {
-    const fill = darkWall ? "rgba(255,255,255,0.03)" : "rgba(26,28,32,0.025)";
+  if (faceOfZone(r) || r.glassType === "none") {
+    const fill = faceOfZone(r) ? paintOf(r, p) : darkWall ? "rgba(255,255,255,0.03)" : "rgba(26,28,32,0.025)";
     if (edge) return GROUNDS[edge](r, { x, y, w, h }, `fill="${fill}" ${hit}`);
-    const heavy = fillStyleOf(r) === "color-block";
-    const stroke = heavy ? r.inkColor : darkWall ? "rgba(255,255,255,0.14)" : "rgba(26,28,32,0.14)";
-    const rx = r.nodeRadius > 0 ? Math.min(r.nodeRadius, 4) : 0;
-    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${heavy ? r.strokeWeight : 0.9}" ${hit}/>`;
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${roundOf(r)}" fill="${fill}" ${hairlineOf(r)} ${hit}/>`;
   }
   if (isGround(r)) return GROUNDS[r.glassType](r, { x, y, w, h }, `fill="${getGlassMaskColor(r)}" ${hit}`);
-  const rx = edge ? CORNERS[edge] ?? 0 : r.nodeRadius > 0 ? Math.min(r.nodeRadius, 4) : 0;
+  const rx = edge ? CORNERS[edge] ?? 0 : roundOf(r);
   const inset = edge ? Math.max(1, rx) : 1;
   const borderRgb = hexToRgbStr(r.glassBorderColor);
   const stroke = `rgba(${borderRgb},0.42)`;
@@ -110,7 +119,7 @@ export function renderLightOverlay(r, p) {
 }
 
 export function getGlassMaskColor(r) {
+  if (faceOfZone(r)) return r[FACE_COLOURS[faceOfZone(r)]] ?? r.glassColor;
   if (r.glassType === "none") return r.wallColor;
-  const factor = isGround(r) ? 0.85 : r.glassType === "clear" ? 0.38 : r.glassType === "bronze" || r.glassType === "smoked" ? 0.62 : 0.80;
-  return blendHex(r.wallColor, r.glassColor, clamp(r.glassOpacity * factor, 0.1, 0.9));
+  return blendHex(r.wallColor, r.glassColor, clamp(r.glassOpacity * glassFactor(isGround(r) ? TINT : r.glassType), 0.1, 0.9));
 }
