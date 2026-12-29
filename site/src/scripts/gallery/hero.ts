@@ -1,8 +1,9 @@
+import { declaredKind } from "../../../../core/parse/source.js";
 import { planOf } from "../../../../core/plan.js";
 import { escapeHtml } from "../../../../core/text.js";
 import type { Lang } from "../../addresses";
 import { ERRORS } from "../../errors";
-import { FIRST_LINE, type HeroKind, KIND_NAMES, exampleOf, fits, isAnyExample, kindNamed } from "../../kinds";
+import { FIRST_LINE, type HeroKind, KIND_NAMES, exampleOf, fits, isAnyExample, kindWritten, nameOfWritten } from "../../kinds";
 import { EXAMPLE_DIRECTION, EXAMPLE_TEXT, drawLikeExample, exampleFocus } from "../../pictures";
 import { byId } from "../dom";
 import { language, t } from "../language";
@@ -31,10 +32,11 @@ function pictureOf(text: string): { markup: string } | { problem: string[] } {
   if (kind === "flowchart" && text === EXAMPLE_TEXT[language()]) return { markup: pictureIn(current, "everyday", "card", language()) };
   const planned = orRefuse(text, () => planOf(text, { prefer: EXAMPLE_DIRECTION, page: 440 }));
   if (!planned.ok || !current.recipe) return { problem: problemOf(planned.error) };
-  if (!fits(kind, planned.graph)) {
-    const [wanted, written] = [t(KIND_NAMES[kind]), t(KIND_NAMES[kindNamed(planned.graph)])];
+  const written = declaredKind(text);
+  if (written && !fits(kind, written)) {
+    const wanted = t(KIND_NAMES[kind]);
     const firstLine = FIRST_LINE[kind];
-    return { problem: [t("這是{0}的寫法，不是{1}", written, wanted), ...(firstLine ? [t("{0}的第一行要寫 {1}", wanted, firstLine)] : [])] };
+    return { problem: [t("這是{0}的寫法，不是{1}", t(nameOfWritten(written)), wanted), ...(firstLine ? [t("{0}的第一行要寫 {1}", wanted, firstLine)] : [])] };
   }
   return { markup: framed(current.recipe, drawLikeExample(current.recipe, `hero-${current.id}`, planned), true) };
 }
@@ -49,7 +51,15 @@ function show(drawn: ReturnType<typeof pictureOf>) {
   pic.setAttribute("aria-label", "markup" in drawn ? t("看這套風格") : [t("語法錯誤"), ...drawn.problem].join(" "));
 }
 const showPicture = () => show(pictureOf(textBox().value));
+function followDeclaration(text: string) {
+  const written = declaredKind(text);
+  const detected = written && !fits(kind, written) ? kindWritten(written) : undefined;
+  if (!detected) return;
+  kind = detected;
+  byId("heroKinds").innerHTML = heroKindButtons(kind, language());
+}
 function followText() {
+  followDeclaration(textBox().value);
   const drawn = pictureOf(textBox().value);
   if ("markup" in drawn) show(drawn);
   else {

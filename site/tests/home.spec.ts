@@ -53,7 +53,7 @@ test("the text on the home page is drawn beside it as it is typed, and taken to 
   expect(second?.y).toBeGreaterThan((first?.y ?? 0) + (first?.height ?? 0));
 });
 
-test("the kind of diagram on the home page swaps an untouched example, and says when the text is not that kind", async ({ page }) => {
+test("the kind of diagram on the home page swaps an untouched example and follows the line that names a kind", async ({ page }) => {
   await page.goto("./");
   await expect(page.locator("[data-hero-kind]")).toHaveText(["流程圖", "架構圖", "時序圖", "狀態圖"]);
   await page.click('[data-hero-kind="sequence"]');
@@ -68,15 +68,27 @@ test("the kind of diagram on the home page swaps an untouched example, and says 
   await expect(page.locator('[data-hero-kind="state"]')).toHaveText("State");
   await page.click("#btnLang");
 
+  const pressed = page.locator('[data-hero-kind][aria-pressed="true"]');
   await page.fill("#heroText", "我的第一步 -> 我的第二步");
-  await expect(page.locator("#heroPic .hero-problem")).toHaveText(/語法錯誤.*這是流程圖的寫法，不是狀態圖.*狀態圖的第一行要寫 stateDiagram-v2/);
+  await expect(page.locator("#heroPic svg")).toContainText("我的第二步");
+  await expect(pressed).toHaveText("狀態圖");
+  await page.fill("#heroText", "sequenceDiagram\n  我->>你: 嗨");
+  await expect(pressed).toHaveText("時序圖");
+  await expect(page.locator("#heroPic svg")).toContainText("嗨");
+  await page.click('[data-hero-kind="flowchart"]');
+  await expect(page.locator("#heroText")).toHaveValue("sequenceDiagram\n  我->>你: 嗨");
+  await expect(page.locator("#heroPic .hero-problem")).toHaveText(/語法錯誤.*這是時序圖的寫法，不是流程圖/);
   await page.click("#heroPic");
   await expect(page.locator("#heroText")).toBeFocused();
+  await page.fill("#heroText", "graph TD\n  甲 --> 乙");
+  await expect(pressed).toHaveText("流程圖");
   await page.click('[data-hero-kind="architecture"]');
-  await expect(page.locator("#heroText")).toHaveValue("我的第一步 -> 我的第二步");
-  await expect(page.locator("#heroPic svg")).toContainText("我的第二步");
+  await expect(page.locator("#heroPic svg")).toContainText("乙");
   await page.click('[data-hero-kind="sequence"]');
-  await expect(page.locator("#heroPic .hero-problem")).toContainText("這是流程圖的寫法，不是時序圖");
+  await expect(page.locator("#heroPic .hero-problem")).toHaveText(/這是流程圖的寫法，不是時序圖.*時序圖的第一行要寫 sequenceDiagram/);
+  await page.fill("#heroText", "stateDiagram-v2\n  [*] --> 甲\n  甲 -->");
+  await expect(pressed).toHaveText("狀態圖");
+  await expect(page.locator("#heroPic .hero-problem")).toContainText("第 3 行");
   await page.fill("#heroText", "");
   await expect(page.locator("#heroPic .hero-problem")).toContainText("還沒有內容");
 });

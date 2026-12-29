@@ -16,6 +16,6 @@ export const exampleOf = (kind: HeroKind, lang: Lang) => {
 };
 export const isAnyExample = (text: string) => HERO_KINDS.some((kind) => (Object.keys(EXAMPLE_TEXT) as Lang[]).some((lang) => exampleOf(kind, lang) === text));
 
-export const kindRead = (graph: { kind?: string }) => graph.kind ?? "flow";
-export const fits = (kind: HeroKind, graph: { kind?: string }) => READS[kind] === kindRead(graph);
-export const kindNamed = (graph: { kind?: string }) => (Object.keys(READS) as HeroKind[]).find((kind) => READS[kind] === kindRead(graph)) ?? "flowchart";
+export const fits = (kind: HeroKind, written: string) => READS[kind] === written;
+export const nameOfWritten = (written: string) => KIND_NAMES[(Object.keys(READS) as HeroKind[]).find((kind) => fits(kind, written)) ?? "flowchart"];
+export const kindWritten = (written: string) => HERO_KINDS.find((kind) => fits(kind, written));
