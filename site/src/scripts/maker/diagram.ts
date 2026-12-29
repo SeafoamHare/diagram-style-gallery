@@ -8,6 +8,7 @@ import { isEnglish, language } from "../language";
 import { isInMaker, updateAddress } from "../router";
 import { count } from "../visits";
 import { type Drawing, remember } from "./history";
+import { orRefuse } from "../refuse";
 import { readDiagram, readDraft, readOlder, saveDiagram, saveOlder, toKeep } from "./saved";
 import { changed, isMine, pictureChanged, state } from "./state";
 
@@ -21,12 +22,6 @@ export const exampleText = () => (isEnglish()
 export const titleOf = (): string => state.mine.title || state.mine.graph?.title || "";
 export const hasWords = () => Boolean(state.mine.source.trim());
 
-function orRefuse(source: string, run: () => Planned): Planned {
-  try { return run(); } catch (problem) {
-    console.error(problem);
-    return { ok: false, error: { line: 1, code: "syntax", detail: source.trim().split("\n")[0].slice(0, 40) } };
-  }
-}
 export const textNow = () => (state.mine.isSample ? exampleText() : state.mine.source);
 export const readText = (source: string) => orRefuse(source, () => parse(source));
 
@@ -137,13 +132,13 @@ export function swapWithLast() {
 }
 
 const linesOf = (text: string) => new Set(text.split("\n").map((line) => line.trim()).filter(Boolean));
-export function useText(source: string) {
+export function useText(source: string, chosen: Partial<OwnDrawing> = {}) {
   remember("drawing");
   setAside();
   const { title, focus, dir, paper, decorations, looks } = state.mine;
   const [old, now] = [linesOf(state.mine.source), linesOf(source)];
   const isEdited = [...now].filter((line) => old.has(line)).length * 2 > Math.max(old.size, now.size);
-  drawOwn({ source, paper, ...(isEdited ? { title, focus, dir, decorations, looks } : { title: "" }) });
+  drawOwn({ source, paper, ...(isEdited ? { title, focus, dir, decorations, looks } : { title: "" }), ...chosen });
   countDrawn();
   Object.assign(state, { kind: "mine", isTextFromLink: false });
   claim();

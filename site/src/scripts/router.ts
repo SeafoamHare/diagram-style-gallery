@@ -1,4 +1,5 @@
 import { IS_SHARED } from "../../../core/link.js";
+import type { OwnDrawing } from "../../../core/types";
 import { DIAGRAMS, type Diagram } from "../styles";
 import { byId, isNarrow, opensNewTab } from "./dom";
 import { addEntry, canGoBack, here, replaceEntry } from "./history";
@@ -27,7 +28,7 @@ export interface Maker {
   putPictureFirst(isFirst: boolean): void;
   startOwn(): void;
   readsAsDiagram(text: string): boolean;
-  useText(text: string): void;
+  useText(text: string, chosen?: Partial<OwnDrawing>): void;
 }
 type View = "gallery" | "composer";
 
@@ -86,6 +87,11 @@ export function startOwnDiagram() {
   maker.startOwn();
   goTo("composer");
   if (!isNarrow()) byId("mineSource").focus({ preventScroll: true });
+}
+export function drawOwnText({ source, ...chosen }: Partial<OwnDrawing> & { source: string }, styleId: string) {
+  maker.useText(source, chosen);
+  maker.drawIn(styleId);
+  startOwnDiagram();
 }
 export function startFromTemplate(id: string) {
   if (!maker.openTemplate(id)) return;
@@ -148,7 +154,6 @@ function pasteAnywhere(e: ClipboardEvent) {
 export function start(views: { gallery: Gallery; maker: Maker }) {
   ({ gallery, maker } = views);
   byId("btnModeGallery").onclick = () => goTo("gallery");
-  byId("btnModeComposer").onclick = startOwnDiagram;
   byId("brandHome").onclick = (e) => {
     if (opensNewTab(e)) return;
     e.preventDefault();

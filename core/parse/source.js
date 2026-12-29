@@ -81,4 +81,10 @@ export function normalizeMarks(text) {
 
 export const oneDash = (text) => text.replace(/(^|[\s\])}])-\s*([^-.=<>\s|[\](){}"][^-<>|[\](){}"]*?)\s*->/g, "$1-- $2 -->");
 export const statementsNameOther = (source) => source.split("\n").some((l) => OTHER_DIAGRAM.test(l.trim()));
+/** @param {string} text */
+export function declaredKind(text) {
+  const header = text.split("\n").find(isHeader);
+  if (!header) return undefined;
+  return /^\s*sequence/.test(header) ? "sequence" : /^\s*state/.test(header) ? "state" : "flow";
+}
 export const isWholeDiagram = (text) => /```\s*mermaid/i.test(text) || text.split("\n").some(isHeader);

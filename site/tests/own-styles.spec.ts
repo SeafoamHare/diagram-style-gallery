@@ -25,7 +25,7 @@ test("own styles are saved, renamed and deleted", async ({ page }) => {
   page.on("dialog", (d) => d.accept("公司風格"));
   await page.locator("[data-rename-custom]").first().click();
   await expect(page.locator(".card").first()).toContainText("公司風格");
-  await page.click("#btnModeComposer");
+  await page.click(".card-invite [data-start-composer]");
   await expect(page.locator("#stylePicker .pick").first()).toContainText("公司風格");
   await expect(styleInUse(page)).toContainText("公司風格");
 
@@ -230,7 +230,7 @@ test("a style that was deleted while it was open can still be submitted", async 
   await page.locator(".card").first().hover();
   await page.locator("[data-del-custom]").first().click();
   await expect(own(page)).toHaveCount(0);
-  await page.click("#btnModeComposer");
+  await page.click(".card-invite [data-start-composer]");
   await fromMenu(page, "#btnCompSubmit");
   await expect(dialog(page)).toBeVisible();
 });

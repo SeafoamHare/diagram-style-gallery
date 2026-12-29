@@ -10,7 +10,7 @@
   .site-header, .hero, .controls-inner, .gallery-main, .site-footer { padding-left: 1.1rem; padding-right: 1.1rem; }
   .site-header { padding-top: 0.7rem; padding-bottom: 0.7rem; flex-wrap: nowrap; }
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 0.6rem; }
-  .chip, .hero-styles button { min-height: 44px; display: inline-flex; align-items: center; }
+  .chip, .hero-styles button, .hero-kinds button { min-height: 44px; display: inline-flex; align-items: center; }
   .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
 
   .controls-wrap { position: static; }
@@ -108,11 +108,12 @@
   .hero-styles { order: 1; margin-top: 0.5rem; }
   .hero-copy > .btn { order: 2; width: 100%; margin-top: 1rem; }
   .hero-demo figcaption { order: 3; margin-top: 1.4rem; }
+  .hero-kinds { order: 3; margin-top: 0.3rem; }
   .hero-text { order: 3; margin-top: 0.5rem; }
   .hero-copy > :is(.hero-or, .chips, .hero-also) { order: 4; }
   .hero-arrow { display: none; }
   .hero-text { padding: 0.6rem 0.9rem; font-size: 0.74rem; line-height: 1.5; }
-  .chips, .hero-styles { flex-wrap: nowrap; justify-content: start; overflow-x: auto; scrollbar-width: none; margin-left: -1.1rem; margin-right: -1.1rem; padding: 0 1.1rem; }
+  .chips, .hero-styles, .hero-kinds { flex-wrap: nowrap; justify-content: start; overflow-x: auto; scrollbar-width: none; margin-left: -1.1rem; margin-right: -1.1rem; padding: 0 1.1rem; }
 }
 
 @media (max-width: 640px) {

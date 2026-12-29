@@ -46,6 +46,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `defaultStyle` | the style used when none is given, in the command and on the site | the first style |
 | `home.styles` | the styles to try on the home page, the first one shown at the start | the first 5 |
 | `home.templates` | the templates on the home page | the first 6 |
+| `home.kinds` | the template shown as the example of `architecture`, `sequence` and `state` when that kind is chosen on the home page. A flowchart uses `example.json`. `npm test` checks that each is written as its kind | no button for that kind |
 | `gallery.mix` | which category has its turn when styles of all categories are listed. Write one twice to show it more often | each has one turn |
 | `shareCard.styles` | the 4 styles in the picture that a shared link shows | the first 4 |
 
@@ -99,6 +100,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `defaultStyle` | 沒有指定風格時用哪一套，指令和網站共用 | 第一套 |
 | `home.styles` | 首頁可以試的風格，第一套就是一開始顯示的 | 前 5 套 |
 | `home.templates` | 首頁列出的範本 | 前 6 份 |
+| `home.kinds` | 首頁選了架構圖（`architecture`）、時序圖（`sequence`）或狀態圖（`state`）時，當範例的範本。流程圖用 `example.json`。`npm test` 會檢查每一份都是那種圖的寫法 | 沒有那種圖的按鈕 |
 | `gallery.mix` | 一起列出所有分類的風格時，各分類輪流的順序。寫兩次就會出現得比較頻繁 | 每類輪一次 |
 | `shareCard.styles` | 分享連結時顯示的圖片要放哪 4 套風格 | 前 4 套 |
 
