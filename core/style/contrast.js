@@ -1,4 +1,5 @@
-import { SOLID_FACES, adjustForContrast, blendHex, contrastRatio, fillStyleOf, isDarkHex, onSolid, solidFace } from "../draw/colour.js";
+import { SOLID_FACES, solidFace } from "../draw/box-look.js";
+import { adjustForContrast, blendHex, contrastRatio, fillStyleOf, isDarkHex, onSolid } from "../draw/colour.js";
 
 const ENOUGH = 4.5;
 const glassOver = (r) => (r.glassType === "none" ? r.wallColor : blendHex(r.wallColor, r.glassColor, r.glassOpacity * 0.85));

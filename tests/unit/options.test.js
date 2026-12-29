@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { renderUserDiagram } from "../../core/draw/diagram.js";
-import { SOLID_FACES } from "../../core/draw/colour.js";
+import { SOLID_FACES } from "../../core/draw/box-look.js";
 import { isGround } from "../../core/draw/material.js";
 import { isSkyline } from "../../core/draw/skyline.js";
 import { planOf } from "../../core/plan.js";

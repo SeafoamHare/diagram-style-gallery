@@ -1,0 +1,121 @@
+import { blendHex, fillStyleOf, hexToRgbStr, isDarkHex, legible, onSolid } from "./colour.js";
+import { FACES } from "./faces.js";
+import { onFace } from "./looks.js";
+
+export const KIND_OF_ROLE = { core: "hero", service: "primary", input: "input", ext: "ext", opt: "opt", sandbox: "sandbox", store: "store" };
+export const OUTLINE = { interchange: 2.8, "station-sign": 1.4, balcony: 1.2, "subway-sign": 1.2, peranakan: 1.4, stepped: 1.4, "neon-sign": 1.8, "palace-gate": 1.4, lattice: 1.4, surf: 1.4, "boba-cup": 1.4 };
+export const PLAQUE_RIM = 3.6;
+
+export const SOLID_FACES = {
+  "solid-hero": { hero: "accentColor", input: "inkColor" },
+  "color-block": { hero: "accentColor", input: "linkColor", sandbox: "trimColor" },
+  interchange: { hero: "accentColor" },
+  "station-sign": { hero: "accentColor", input: "inkColor", sandbox: "trimColor" },
+  balcony: { hero: "accentColor" },
+  "subway-sign": { hero: "accentColor" },
+  peranakan: { hero: "accentColor" },
+  stepped: { hero: "accentColor" },
+  "palace-gate": { hero: "accentColor" },
+  lattice: { hero: "accentColor" },
+  surf: { hero: "accentColor" },
+  "boba-cup": { hero: "trimColor" },
+};
+
+const FACE_OF = {
+  primary: (r) => r.nodeSurface,
+  hero: (r) => r.nodeHeroFill,
+  sandbox: (r) => blendHex(r.nodeSurface, r.accentColor, isDarkHex(r.nodeSurface) ? 0.12 : 0.06),
+  input: (r) => r.nodeSecondary,
+  ext: (r) => blendHex(r.nodeSurface, r.nodeSecondary, 0.55),
+  opt: (r) => r.nodeSecondary,
+  store: (r) => blendHex(r.nodeSecondary, r.wallColor, 0.28),
+};
+
+const LINE_OF = {
+  primary: (r) => ({ stroke: r.inkColor }),
+  hero: (r, sw) => ({ stroke: r.accentColor, strokeWidth: Math.max(1.2, sw + 0.25) }),
+  sandbox: (r, sw) => ({ stroke: `rgba(${hexToRgbStr(r.accentColor)},0.62)`, dash: ' stroke-dasharray="4,4"', strokeWidth: Math.max(1.1, sw) }),
+  input: (r) => ({ stroke: r.mutedColor }),
+  ext: (r) => ({ stroke: `rgba(${hexToRgbStr(r.inkColor)},0.42)` }),
+  opt: (r) => ({ stroke: `rgba(${hexToRgbStr(r.inkColor)},0.36)`, dash: ' stroke-dasharray="4,3"' }),
+  store: (r) => ({ stroke: r.mutedColor }),
+};
+
+/**
+ * @param {import("../types.d.ts").Recipe} r
+ * @param {string} kind
+ * @returns {{ fill: "solid" | "wood" | "light", colour: string }}
+ */
+export function faceOf(r, kind) {
+  const field = SOLID_FACES[fillStyleOf(r)]?.[kind];
+  if (field) return { fill: "solid", colour: r[field] };
+  return { fill: kind === "hero" && fillStyleOf(r) === "wood-core" ? "wood" : "light", colour: (FACE_OF[kind] ?? FACE_OF.primary)(r) };
+}
+
+export const solidFace = (r, kind) => (faceOf(r, kind).fill === "solid" ? faceOf(r, kind).colour : null);
+
+/**
+ * @param {import("../types.d.ts").Recipe} r
+ * @param {string} kind
+ * @param {{ p?: string, paint?: { face?: string, line?: string } }} [options]
+ */
+export function boxLook(r, kind, { p = "", paint } = {}) {
+  const sw = r.strokeWeight >= 1.6 ? 1.5 : 1.05;
+  const isHero = kind === "hero";
+  const fillStyle = fillStyleOf(r);
+  const { fill: filled, colour } = faceOf(r, kind);
+  const solid = filled === "solid" ? colour : null;
+  const isDashed = kind === "opt" || kind === "sandbox";
+  const face = FACES[r.nodeStyle];
+
+  let fill = filled === "wood" ? `url(#${p}-wood-grain)` : colour;
+  let { stroke, dash = "", strokeWidth = sw } = (LINE_OF[kind] ?? LINE_OF.primary)(r, sw);
+  if (solid || fillStyle === "color-block") stroke = r.inkColor;
+  if (fillStyle === "color-block") strokeWidth = Math.max(sw, r.strokeWeight);
+  if (OUTLINE[r.nodeStyle]) strokeWidth = isDashed ? Math.min(2, OUTLINE[r.nodeStyle]) : OUTLINE[r.nodeStyle];
+  if (r.nodeStyle === "interchange" && kind === "input") stroke = r.inkColor;
+  if (r.nodeStyle === "balcony" && isHero) [stroke, strokeWidth] = [r.trimColor, PLAQUE_RIM];
+  if (face?.edge && !isDashed) stroke = face.edge(r, isHero);
+  const { face: painted, line } = paint || {};
+  if (painted) fill = painted;
+  if (line) stroke = line;
+
+  const onFill = painted ? onFace(r, painted) : solid ? onSolid(solid) : null;
+  const accented = kind === "hero" || kind === "sandbox";
+  const [inkRgb, accRgb] = [r.inkColor, r.accentColor].map(hexToRgbStr);
+  return {
+    fill,
+    stroke,
+    strokeWidth,
+    dash,
+    onFill,
+    title: onFill ? onFill.title : r.inkColor,
+    sub: onFill ? onFill.sub : r.mutedColor,
+    tag: onFill ? onFill.tag : accented ? legible(r.accentColor, /^#/.test(fill) ? fill : r.nodeHeroFill) : r.mutedColor,
+    tagLine: onFill ? onFill.line : accented ? `rgba(${accRgb},0.50)` : `rgba(${inkRgb},0.28)`,
+  };
+}
+
+/**
+ * @param {import("../types.d.ts").Recipe} r
+ * @param {boolean} isHero
+ * @param {{ p?: string, paint?: { face?: string, line?: string } }} [options]
+ */
+export function diamondLook(r, isHero, { p = "", paint } = {}) {
+  const { fill: filled, colour } = faceOf(r, isHero || fillStyleOf(r) === "solid-hero" ? "hero" : "sandbox");
+  const solid = filled === "solid" ? colour : null;
+  const { face: painted, line } = paint || {};
+  const fill = painted || solid || (!isHero ? r.nodeSurface : filled === "wood" ? `url(#${p}-wood-grain)` : colour);
+  const isPlaque = r.nodeStyle === "balcony" && isHero;
+  const face = FACES[r.nodeStyle];
+  const stroke = line || (isPlaque ? r.trimColor : face?.edge ? face.edge(r, isHero) : isHero && !solid ? r.accentColor : r.inkColor);
+  const onFill = painted ? onFace(r, painted) : solid ? onSolid(solid) : null;
+  const title = onFill ? onFill.title : r.inkColor;
+  return {
+    fill,
+    stroke,
+    strokeWidth: isPlaque ? PLAQUE_RIM : OUTLINE[r.nodeStyle] || (isHero ? Math.max(1.2, r.strokeWeight + 0.15) : Math.max(1, r.strokeWeight)),
+    title,
+    sub: painted ? onFill.sub : solid ? title : r.mutedColor,
+  };
+}

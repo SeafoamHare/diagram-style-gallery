@@ -1,5 +1,6 @@
 import { escapeHtml } from "../text.js";
 import { flowBody, sequenceBody } from "./body.js";
+import { KIND_OF_ROLE } from "./box-look.js";
 import { fillStyleOf } from "./colour.js";
 import { isFineLine, renderConnector, renderStops, routeColours } from "./connector.js";
 import { decorationsOn } from "./decorations.js";
@@ -72,7 +73,7 @@ export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio, marks
     if (n.shape === "diamond") return renderDiamond(rn, p, n.x + n.w / 2, n.y + n.h / 2, n.w / 2, n.h / 2, "", n.role === "core", { ...n, paint });
     if (n.shape === "bar") return `<rect data-layer="nodes" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${rxSmall}" fill="${r.inkColor}"/>`;
     const rxOverride = n.shape === "pill" ? n.h / 2 : n.shape === "round" ? Math.max(r.nodeRadius, 8) : undefined;
-    return renderNodeBox(rn, p, { ...n, kind: NODE_KINDS[n.role], rxOverride, paint });
+    return renderNodeBox(rn, p, { ...n, kind: KIND_OF_ROLE[n.role], rxOverride, paint });
   };
   const zones = (plan.kind === "sequence" ? [] : plan.clusters).map((c, i) => (lookOf(c.id) ? { r: zoneRecipe(r, lookOf(c.id)), p: `${p}-z${i}` } : { r, p }));
   const boxes = (plan.nodes || []).map((n) => lookOf(n.id)).filter(Boolean).map((look) => boxRecipe(r, look).recipe);
@@ -100,4 +101,3 @@ export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio, marks
       </svg>`;
 }
 
-const NODE_KINDS = { core: "hero", service: "primary", input: "input", ext: "ext", opt: "opt", sandbox: "sandbox", store: "store" };

@@ -1,8 +1,8 @@
-import { fillStyleOf, solidFace } from "../draw/colour.js";
+import { OUTLINE, PLAQUE_RIM, boxLook, faceOf } from "../draw/box-look.js";
+import { fillStyleOf } from "../draw/colour.js";
 import { isFineLine, lineWidth } from "../draw/connector.js";
 import { FACES } from "../draw/faces.js";
 import { edgeOf, isGround } from "../draw/material.js";
-import { OUTLINE, PLAQUE_RIM } from "../draw/node.js";
 import { COMMAND, SITE } from "../project.js";
 import { label } from "./labels.js";
 
@@ -23,9 +23,9 @@ export function buildPromptFromRecipe(r, name, lang) {
     hard: `drop-shadow(4px 5px 0 rgba(20,22,26,${Math.min(0.45, sh * 1.15).toFixed(2)}))`,
     riso: en ? `offset copy 4px right and 4px down, filled ${r.accentColor} at ${pct(Math.min(0.42, sh * 1.9))}, behind each node` : `節點後方疊一份向右下各偏移 4px 的色版，填色 ${r.accentColor}、不透明度 ${pct(Math.min(0.42, sh * 1.9))}`,
   }[r.shadowMode];
-  const heroFill = solidFace(r, "hero") || r.nodeHeroFill;
-  const [edge, heroEdge] = [false, true].map((isHero) => FACES[r.nodeStyle]?.edge?.(r, isHero));
-  const heroLine = heroEdge ? heroEdge : r.nodeStyle === "balcony" ? r.trimColor : solidFace(r, "hero") ? r.inkColor : r.accentColor;
+  const heroFill = faceOf(r, "hero").colour;
+  const edge = FACES[r.nodeStyle]?.edge?.(r, false);
+  const heroLine = boxLook(r, "hero").stroke;
   const heroWidth = r.nodeStyle === "balcony" ? PLAQUE_RIM : OUTLINE[r.nodeStyle] || line + 0.25;
   const blocks = fillStyleOf(r) === "solid-hero" ? (en ? ` Start boxes are solid ${r.inkColor}, decisions solid ${r.accentColor}, both with reversed text.` : `起點為 ${r.inkColor} 實心、判斷菱形為 ${r.accentColor} 實心，都用反白字。`)
     : r.nodeStyle === "station-sign" ? (en ? ` Bands are ${r.accentColor} with an ${r.inkColor} marker. Input nodes are solid ${r.inkColor}; decisions and sandboxed nodes are solid ${r.trimColor}.` : `色帶為 ${r.accentColor}、中央標記為 ${r.inkColor}。輸入端節點為 ${r.inkColor} 實心，判斷菱形與沙箱節點為 ${r.trimColor} 實心。`)

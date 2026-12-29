@@ -1,4 +1,5 @@
-import { blendHex, hexToRgbStr, isDarkHex, legible, solidFace } from "../colour.js";
+import { faceOf } from "../box-look.js";
+import { blendHex, hexToRgbStr, legible } from "../colour.js";
 import { renderExampleLink, renderStops } from "../connector.js";
 import { buildDefs } from "../defs.js";
 import { FONT_MONO, FONT_SANS } from "../fonts.js";
@@ -73,7 +74,7 @@ export function renderSequence(r, p, title) {
     renderNodeBox(r, p, { x: 764, y: 40, w: 152, h: 52, kind: "ext", tag: "LLM", title: "LLM 模型 API", sub: "NVIDIA NIM" }),
   ].join("");
 
-  const sandSwatch = solidFace(r, "sandbox") || blendHex(r.nodeSurface, r.accentColor, isDarkHex(r.nodeSurface) ? 0.12 : 0.06);
+  const sandSwatch = faceOf(r, "sandbox").colour;
   const legend = `
         <line x1="40" y1="540" x2="920" y2="540" stroke="rgba(${inkRgb},0.14)" stroke-width="0.8"/>
         <text x="40" y="556" fill="${r.mutedColor}" font-size="8" font-family="${FONT_MONO}" letter-spacing="0.18em">LEGEND</text>
