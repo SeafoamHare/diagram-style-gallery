@@ -1,5 +1,5 @@
 import { blendHex, isDarkHex } from "../../../../core/draw/colour.js";
-import { edgeOf, isGround } from "../../../../core/draw/material.js";
+import { TINT, edgeOf, zoneFillOf as fillOf } from "../../../../core/draw/material.js";
 import { autoFixContrast } from "../../../../core/style/contrast.js";
 import { withMainColor } from "../../../../core/style/recipe.js";
 import type { Recipe } from "../../../../core/types";
@@ -16,8 +16,7 @@ export function toggleLock(layer: Layer) {
   if (!locked.delete(layer)) locked.add(layer);
 }
 
-export const TINT = "tint";
-export const fillOf = (r: Recipe) => (isGround(r) ? TINT : r.glassType);
+export { TINT, fillOf };
 const ZONE = "zone";
 const paneOf = (glassType: string) => {
   const { glassColor, glassOpacity } = lookOf(glassType);

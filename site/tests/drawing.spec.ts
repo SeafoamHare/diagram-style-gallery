@@ -538,6 +538,54 @@ test.describe("style, colour and highlight", () => {
     await expect(page.locator('#composerStage [data-node="兩"]')).toBeFocused();
   });
 
+  test("one box and one zone take their own fill and edge, and keep them through a rename, a link and Escape", async ({ page, visitor }) => {
+    await page.goto("./#composer");
+    await source(page).fill("flowchart LR\nsubgraph api [後台]\n  a[收單] --> b[付款]\nend\nb --> c[出貨]");
+    await expect(boxes(page)).toHaveCount(3);
+    const plain = await markup(page);
+    const payBox = () => page.locator('#composerStage [data-node="b"]').innerHTML();
+    const plainBox = await payBox();
+    await page.click('#composerStage [data-node="b"]');
+    await page.selectOption("#lookFill", "solid");
+    await page.selectOption("#lookEdge", "sketchy");
+    await page.locator("#lookEdgeColour").fill("#e0a030");
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"b":{"fill":"solid","edge":"sketchy","edgeColour":"#e0a030"}');
+    await expect(page.locator('#composerStage [data-node="b"] [stroke="#e0a030"]').first()).toBeAttached();
+    await expect(page.locator('#composerStage [data-node="a"] [stroke="#e0a030"]')).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    await expect.poll(payBox).toBe(plainBox);
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).not.toContain('"looks"');
+
+    await page.click('#composerStage [data-node="b"]');
+    await page.selectOption("#lookFill", "solid");
+    await page.keyboard.press("Enter");
+    const zone = page.locator('#composerStage [data-zone="api"]');
+    const at = await zone.boundingBox();
+    await page.mouse.click(at!.x + 6, at!.y + at!.height - 6);
+    await expect(page.locator("#boxTitle")).toHaveText("分區「後台」");
+    await expect(page.locator("#boxName")).toBeHidden();
+    await expect(page.locator("#btnBoxFocus")).toBeHidden();
+    await page.selectOption("#lookFill", "tint");
+    await page.selectOption("#lookEdge", "palace-wall");
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"api":{"fill":"tint","edge":"palace-wall"}');
+    await page.click("#boxEdit .btn-accent");
+    const looked = await markup(page);
+
+    await source(page).fill("flowchart LR\nsubgraph api [後台]\n  a[收單] --> pay[付款]\nend\npay --> c[出貨]");
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"pay":{"fill":"solid"}');
+    const friend = await visitor();
+    await friend.goto(await copiedBy(page, () => page.click("#btnCompShare")));
+    await expect.poll(() => markup(friend)).toBe(await markup(page));
+    expect(looked).not.toBe(plain);
+    const told = await copiedBy(page, async () => { await page.click("#moreMenu > summary"); await page.click("#btnCompCopyPrompt"); });
+    expect(told).toContain("這些方塊和分區用自己的樣子，其他照上面的設定：「付款」：底色 實心；分區「後台」：底色 淡色塊、邊框 宮牆");
+
+    await page.click('#composerStage [data-node="pay"]');
+    await page.click("#btnLookReset");
+    await expect(page.locator("#btnLookReset")).toBeDisabled();
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).not.toContain('"pay"');
+  });
+
   test("the example can be changed on the picture too", async ({ page }) => {
     await page.goto("./#composer");
     await boxes(page).first().click();

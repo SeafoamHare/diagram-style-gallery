@@ -50,9 +50,9 @@
 }
 .composer-stage.is-mine { padding: 0; }
 .composer-stage [data-layer] { cursor: default !important; }
-.composer-stage [data-node] { cursor: pointer !important; }
-.composer-stage [data-node]:focus { outline: none; }
-.composer-stage [data-node]:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.composer-stage [data-node], .composer-stage [data-zone] { cursor: pointer !important; }
+.composer-stage [data-node]:focus, .composer-stage [data-zone]:focus { outline: none; }
+.composer-stage [data-node]:focus-visible, .composer-stage [data-zone]:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .maker:has(#advanced[open]) .composer-stage [data-layer] { cursor: pointer !important; }
 .composer-stage:not([data-note=""])::after {
   content: attr(data-note);
@@ -327,7 +327,7 @@
 .preview-foot { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; font-size: 0.82rem; color: var(--muted); min-height: 1.6rem; }
 .wcag-pill[hidden] { display: none; }
 
-.composer-stage [data-node].is-edited.is-edited { outline: 2.5px solid var(--accent); outline-offset: 5px; }
+.composer-stage [data-node].is-edited.is-edited, .composer-stage [data-zone].is-edited { outline: 2.5px solid var(--accent); outline-offset: 5px; }
 .box-edit {
   position: absolute;
   z-index: 40;
@@ -346,6 +346,12 @@
 .box-edit-actions { display: flex; gap: 0.4rem; }
 .box-edit-actions .btn { flex: 1 1 auto; justify-content: center; }
 .box-edit-note { font-size: 0.8rem; color: var(--muted); }
+.box-edit-title { font-weight: 600; font-size: 0.9rem; }
+.box-edit-title[hidden] { display: none; }
+.box-look { display: grid; grid-template-columns: auto minmax(0, 1fr) 2.2rem; align-items: center; gap: 0.35rem 0.45rem; font-size: 0.82rem; color: var(--muted); }
+.box-look select { min-width: 0; padding: 0.3rem 0.4rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--bg); color: var(--ink); font-size: 0.85rem; }
+.box-look input[type="color"] { width: 2.2rem; height: 1.9rem; padding: 0.1rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--bg); cursor: pointer; }
+.box-look .btn { grid-column: 1 / -1; justify-content: center; }
 .box-edit-note:empty { display: none; }
 .as-text { padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 

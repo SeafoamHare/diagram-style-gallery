@@ -2,7 +2,7 @@ import { MAX_SOURCE } from "../../../../core/link.js";
 import { parse } from "../../../../core/parse/index.js";
 import { isWholeDiagram } from "../../../../core/parse/source.js";
 import { planOf } from "../../../../core/plan.js";
-import type { Decorations, OwnDrawing, Planned } from "../../../../core/types";
+import type { OwnDrawing, Planned } from "../../../../core/types";
 import { templates, textOf } from "../../templates";
 import { isEnglish, language } from "../language";
 import { isInMaker, updateAddress } from "../router";
@@ -30,23 +30,29 @@ export const textNow = () => (state.mine.isSample ? exampleText() : state.mine.s
 export const readText = (source: string) => orRefuse(source, () => parse(source));
 
 let idsBefore: string[] = [];
-function followRename(decorations: Decorations | undefined, ids: string[]) {
+function renamedIn(ids: string[]) {
   const at = ids.length === idsBefore.length ? ids.findIndex((id, i) => id !== idsBefore[i]) : -1;
   const [old, now] = [idsBefore[at], ids[at]];
   idsBefore = ids;
-  if (!decorations || at < 0 || ids.includes(old) || !Object.hasOwn(decorations, old)) return decorations;
-  return Object.fromEntries(Object.entries(decorations).map(([id, kind]) => [id === old ? now : id, kind]));
+  return <T,>(chosen: Record<string, T> | undefined) => {
+    if (!chosen || at < 0 || ids.includes(old) || !Object.hasOwn(chosen, old)) return chosen;
+    return Object.fromEntries(Object.entries(chosen).map(([id, value]) => [id === old ? now : id, value]));
+  };
 }
+const idsIn = ({ nodes, clusters = [] }: { nodes: { id: string }[]; clusters?: { id: string }[] }) => [...nodes, ...clusters].map((one) => one.id);
 
-export function draw({ source, title, focus, dir, paper, decorations: wanted }: OwnDrawing, isOwn = state.mine.isOwn) {
+export function draw({ source, title, focus, dir, paper, decorations: wanted, looks: chosen }: OwnDrawing, isOwn = state.mine.isOwn) {
   const isSample = !source.trim();
   const isPhone = uprightPhone.matches;
-  const result = orRefuse(source, () => planOf(isSample ? exampleText() : source, { focus, dir, paper, decorations: wanted, prefer: isPhone ? "TD" : "", page: isPhone ? PHONE_PAGE : undefined }));
-  const decorations = result.ok ? followRename(wanted, result.graph.nodes.map((n: { id: string }) => n.id)) : wanted;
+  const result = orRefuse(source, () => planOf(isSample ? exampleText() : source, { focus, dir, paper, decorations: wanted, looks: chosen || {}, prefer: isPhone ? "TD" : "", page: isPhone ? PHONE_PAGE : undefined }));
+  const follow = result.ok ? renamedIn(idsIn(result.graph)) : <T,>(same: T) => same;
+  const decorations = follow(wanted);
+  const looks = follow(chosen);
   if (decorations && result.ok) result.plan.decorations = decorations;
+  if (looks && result.ok) result.plan.looks = looks;
   const before = state.mine.isSample ? undefined : state.mine.plan;
   state.mine = {
-    source, title, focus, dir, paper, decorations, isOwn, isSample,
+    source, title, focus, dir, paper, decorations, looks, isOwn, isSample,
     ...(result.ok ? { graph: result.graph, plan: result.plan } : { plan: before, error: result.error }),
   };
 }
@@ -64,8 +70,8 @@ export function countDrawn() {
   count("draw");
 }
 
-function templateIn({ source, title, focus, dir, paper, decorations }: OwnDrawing) {
-  if (title || focus !== undefined || dir || paper || decorations) return undefined;
+function templateIn({ source, title, focus, dir, paper, decorations, looks }: OwnDrawing) {
+  if (title || focus !== undefined || dir || paper || decorations || looks) return undefined;
   return templates.find(({ zh, en }) => [zh.text, en.text].some((text) => textOf(text) === source));
 }
 export const openTemplateId = () => (isMine() && !state.isBorrowed && !state.mine.isOwn ? templateIn(state.mine)?.id : undefined);
@@ -129,10 +135,10 @@ export function swapWithLast() {
 const linesOf = (text: string) => new Set(text.split("\n").map((line) => line.trim()).filter(Boolean));
 export function useText(source: string) {
   setAside();
-  const { title, focus, dir, paper, decorations } = state.mine;
+  const { title, focus, dir, paper, decorations, looks } = state.mine;
   const [old, now] = [linesOf(state.mine.source), linesOf(source)];
   const isEdited = [...now].filter((line) => old.has(line)).length * 2 > Math.max(old.size, now.size);
-  drawOwn({ source, paper, ...(isEdited ? { title, focus, dir, decorations } : { title: "" }) });
+  drawOwn({ source, paper, ...(isEdited ? { title, focus, dir, decorations, looks } : { title: "" }) });
   countDrawn();
   Object.assign(state, { kind: "mine", isTextFromLink: false });
   claim();

@@ -4,6 +4,7 @@ import { blendHex, fillStyleOf, hexToRgbStr, isDarkHex, legible, onSolid, solidF
 import { FACES } from "./faces.js";
 import { FONT_MONO, FONT_SANS } from "./fonts.js";
 import { handLine, handOutline } from "./line.js";
+import { onFace } from "./looks.js";
 import { balcony, enamelRim, stationBand } from "./signs.js";
 
 function renderTextBlock({ x, y, w, h, titleLines, subLines }, titleFill, subFill, bodyFont) {
@@ -79,8 +80,11 @@ export function renderNodeBox(r, p, opts) {
   if (r.nodeStyle === "interchange" && kind === "input") stroke = r.inkColor;
   if (r.nodeStyle === "balcony" && isHero) [stroke, strokeW] = [r.trimColor, PLAQUE_RIM];
   if (face?.edge && !isDashed) stroke = face.edge(r, isHero);
+  const { face: painted, line } = opts.paint || {};
+  if (painted) fill = painted;
+  if (line) stroke = line;
 
-  const rev = solid && onSolid(solid);
+  const rev = painted ? onFace(r, painted) : solid && onSolid(solid);
   const accented = kind === "hero" || kind === "sandbox";
   const titleFill = rev ? rev.title : r.inkColor;
   const subFill = rev ? rev.sub : r.mutedColor;
@@ -183,13 +187,15 @@ export function renderDiamond(r, p, cx, cy, rxHalf, ryHalf, label, isHero, block
   const fxAttr = r.shadowMode !== "none" ? ` filter="url(#${p}-node-fx)"` : "";
   const fillStyle = fillStyleOf(r);
   const solid = solidFace(r, isHero || fillStyle === "solid-hero" ? "hero" : "sandbox");
-  const fill = solid || isHero
+  const fill = block?.paint?.face || (solid || isHero
     ? solid || (fillStyle === "wood-core" ? `url(#${p}-wood-grain)` : r.nodeHeroFill)
-    : r.nodeSurface;
+    : r.nodeSurface);
   const isPlaque = r.nodeStyle === "balcony" && isHero;
   const face = FACES[r.nodeStyle];
-  const stroke = isPlaque ? r.trimColor : face?.edge ? face.edge(r, isHero) : isHero && !solid ? r.accentColor : r.inkColor;
-  const txtFill = solid ? onSolid(solid).title : r.inkColor;
+  const { face: painted, line } = block?.paint || {};
+  const stroke = line || (isPlaque ? r.trimColor : face?.edge ? face.edge(r, isHero) : isHero && !solid ? r.accentColor : r.inkColor);
+  const onIt = painted ? onFace(r, painted) : solid && onSolid(solid);
+  const txtFill = onIt ? onIt.title : r.inkColor;
   const sw = isPlaque ? PLAQUE_RIM : OUTLINE[r.nodeStyle] || (isHero ? Math.max(1.2, r.strokeWeight + 0.15) : Math.max(1, r.strokeWeight));
   const rim = face ? face.rim(r, { ink: txtFill, stroke, isHero }) : r.nodeStyle === "balcony" ? (isHero ? txtFill : stroke) : "";
   const inner = rim ? `<polygon points="${cx},${cy - ryHalf + 5} ${cx + rxHalf - 10},${cy} ${cx},${cy + ryHalf - 5} ${cx - rxHalf + 10},${cy}" fill="none" stroke="${rim}" stroke-width="${face ? 1.1 : 0.8}"/>` : "";
@@ -202,7 +208,7 @@ export function renderDiamond(r, p, cx, cy, rxHalf, ryHalf, label, isHero, block
           ? `<polygon points="${pts}" fill="${fill}"/>${isHero ? `<polygon points="${pts}" fill="url(#${p}-hatch)"/>` : ""}<path d="${handLine([[cx, cy - ryHalf], [cx + rxHalf, cy], [cx, cy + ryHalf], [cx - rxHalf, cy]], true, cx * 7 + cy * 13)}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round"/>`
           : `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>${inner}`}
           ${block
-          ? renderTextBlock(block, txtFill, solid ? txtFill : r.mutedColor, bodyFont)
+          ? renderTextBlock(block, txtFill, painted ? onIt.sub : solid ? txtFill : r.mutedColor, bodyFont)
           : `<text x="${cx}" y="${cy + 4}" fill="${txtFill}" font-size="12" font-weight="600" font-family="${bodyFont}" text-anchor="middle">${label}</text>`}
         </g>`;
 }

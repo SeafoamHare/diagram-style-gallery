@@ -7,7 +7,8 @@ import { defaultStyle } from "../../styles";
 import { promptForAI, specAddress } from "../ask-ai";
 import { isEnglish, language, t } from "../language";
 import { styleById } from "../own-styles";
-import { boxNamed, isMine, state } from "./state";
+import { describeLooks } from "./item-look";
+import { boxNamed, isMine, keptLooks, state } from "./state";
 import { isPublicAsIs } from "./style";
 
 const REWRITE = {
@@ -35,7 +36,9 @@ function recipePrompt() {
     const words = boxNamed(id)?.lines[0];
     return words ? [t("「{0}」放{1}", words, shortLabel("decoration", kind, language()))] : [];
   });
-  return boxes.length ? `${text}\n${t("小裝飾只放在這些方塊的角上，不蓋到連線與文字：")}${boxes.join(isEnglish() ? ", " : "、")}` : text;
+  const looked = isMine() && !mine.error ? describeLooks(keptLooks() ?? {}) : [];
+  const withBoxes = boxes.length ? `${text}\n${t("小裝飾只放在這些方塊的角上，不蓋到連線與文字：")}${boxes.join(isEnglish() ? ", " : "、")}` : text;
+  return looked.length ? `${withBoxes}\n${t("這些方塊和分區用自己的樣子，其他照上面的設定：")}${looked.join(isEnglish() ? "; " : "；")}` : withBoxes;
 }
 export function promptNow() {
   const { baseId, mine } = state;

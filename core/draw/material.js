@@ -21,17 +21,30 @@ const GROUNDS = {
 };
 export const isGround = (r) => Object.hasOwn(GROUNDS, r.glassType);
 export const edgeOf = (r) => (isGround(r) ? r.glassType : Object.hasOwn(GROUNDS, r.glassEdge ?? "") ? r.glassEdge : "");
+export const TINT = "tint";
+export const zoneFillOf = (r) => (isGround(r) ? TINT : r.glassType);
 
-export function renderRoofs(r, groups) {
-  if (edgeOf(r) !== "market") return "";
+export function zoneWith(fill, edge) {
+  const drawn = edge === "none" ? "" : edge;
+  if (fill === TINT) return { glassType: drawn || "zone", glassEdge: undefined };
+  return { glassType: fill, glassEdge: drawn || undefined };
+}
+
+/**
+ * @param {import("../types.d.ts").Recipe} r
+ * @param {any[]} groups
+ * @param {(group: any) => import("../types.d.ts").Recipe} [recipeOf]
+ */
+export function renderRoofs(r, groups, recipeOf = (_group) => r) {
   const holds = (a, b) => a !== b && b.x >= a.x && b.y >= a.y && b.x + b.w <= a.x + a.w && b.y + b.h <= a.y + a.h;
-  const look = {
-    glass: blendHex(r.glassColor, "#9fcfdc", 0.45),
-    shine: isDarkHex(r.wallColor) ? 0.2 : 0.6,
-    bar: blendHex(r.glassBorderColor, r.glassColor, 0.6),
-    rim: blendHex(r.glassBorderColor, r.glassColor, 0.45),
-  };
-  return groups.filter((g) => !groups.some((other) => holds(other, g))).map((g) => glassArches(g, look)).join("");
+  const lookOf = (rg) => ({
+    glass: blendHex(rg.glassColor, "#9fcfdc", 0.45),
+    shine: isDarkHex(rg.wallColor) ? 0.2 : 0.6,
+    bar: blendHex(rg.glassBorderColor, rg.glassColor, 0.6),
+    rim: blendHex(rg.glassBorderColor, rg.glassColor, 0.45),
+  });
+  const outer = groups.filter((g) => !groups.some((other) => holds(other, g)));
+  return outer.map((g) => [g, recipeOf(g)]).map(([g, rg]) => (edgeOf(rg) === "market" ? glassArches(g, lookOf(rg)) : "")).join("");
 }
 
 export function renderGlassPane(r, p, x, y, w, h) {

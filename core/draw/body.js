@@ -54,17 +54,18 @@ export function sequenceBody(r, p, plan, { tone, drawLink, drawNode, stops, behi
         ${plan.foot.map(({ id, ...n }) => drawNode(n)).join("")}`;
 }
 
-export function flowBody(r, p, plan, { colourOf, drawLink, drawNode, stops, behind }) {
-  const maskGlass = getGlassMaskColor(r);
-  const inGlass = (l) => plan.clusters.some((c) => l.x + l.w / 2 > c.x && l.x + l.w / 2 < c.x + c.w && l.y + l.h / 2 > c.y && l.y + l.h / 2 < c.y + c.h);
+export function flowBody(r, p, plan, { colourOf, drawLink, drawNode, stops, behind, zones = plan.clusters.map(() => ({ r, p })), marksZones = false }) {
+  const zoneAt = (l) => plan.clusters.findLastIndex((c) => l.x + l.w / 2 > c.x && l.x + l.w / 2 < c.x + c.w && l.y + l.h / 2 > c.y && l.y + l.h / 2 < c.y + c.h);
+  const under = (l) => (zoneAt(l) < 0 ? r.wallColor : getGlassMaskColor(zones[zoneAt(l)].r));
 
   const names = namesOf(r, plan);
-  const zones = plan.clusters.map((c, i) => `${renderGlassPane(r, p, c.x, c.y, c.w, c.h)}${renderName(r, names[i])}`).join("");
+  const paneOf = (c, i) => `${renderGlassPane(zones[i].r, zones[i].p, c.x, c.y, c.w, c.h)}${renderName(zones[i].r, names[i])}`;
+  const panes = plan.clusters.map((c, i) => (!marksZones || c.id === undefined ? paneOf(c, i) : `<g data-zone="${escapeHtml(c.id)}">${paneOf(c, i)}</g>`)).join("");
   const labels = plan.edges.filter((e) => e.label).map((e) => [e.label, colourOf(e)]).map(([l, color]) =>
-    `<rect x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="${Math.min(r.nodeRadius, 2)}" fill="${inGlass(l) ? maskGlass : r.wallColor}"/>` +
-    `<text x="${l.x + l.w / 2}" y="${l.y + 13}" fill="${legible(color, inGlass(l) ? maskGlass : r.wallColor)}" font-size="${FONT.label}" font-family="${FONT_MONO}" text-anchor="middle">${escapeHtml(l.text)}</text>`
+    `<rect x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="${Math.min(r.nodeRadius, 2)}" fill="${under(l)}"/>` +
+    `<text x="${l.x + l.w / 2}" y="${l.y + 13}" fill="${legible(color, under(l))}" font-size="${FONT.label}" font-family="${FONT_MONO}" text-anchor="middle">${escapeHtml(l.text)}</text>`
   ).join("\n        ");
-  return `${zones}${renderRoofs(r, plan.clusters)}${behind}
+  return `${panes}${renderRoofs(r, plan.clusters, (c) => zones[plan.clusters.indexOf(c)].r)}${behind}
         <g data-layer="connectors" style="cursor:pointer">
           ${plan.edges.map(drawLink).join("\n          ")}
         </g>

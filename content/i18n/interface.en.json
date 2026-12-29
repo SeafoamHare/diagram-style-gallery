@@ -388,5 +388,16 @@
   "步驟或 Mermaid": "Steps or Mermaid",
   "標題（可不填）": "Title (optional)",
   "預覽與下載": "Preview and download",
-  "外觀": "Look"
+  "外觀": "Look",
+  "只改這一個": "Just this one",
+  "底色顏色": "Fill colour",
+  "邊框": "Edge",
+  "邊框顏色": "Edge colour",
+  "跟著全圖": "As the whole diagram",
+  "分區「{0}」": "Zone “{0}”",
+  "改這個分區": "Change this zone",
+  "實心": "Solid",
+  "「{0}」：{1}": "“{0}”: {1}",
+  "分區「{0}」：{1}": "Zone “{0}”: {1}",
+  "這些方塊和分區用自己的樣子，其他照上面的設定：": "These boxes and zones have their own look; everything else follows the settings above: "
 }

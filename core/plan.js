@@ -15,18 +15,19 @@ function applyFocus(graph, focus) {
  * @param {import("./types.d.ts").PlanOptions} [options]
  * @returns {import("./types.d.ts").Planned}
  */
-export function planOf(source, { focus, dir, prefer, page = 640, paper, decorations } = {}) {
+export function planOf(source, { focus, dir, prefer, page = 640, paper, decorations, looks } = {}) {
   const res = parse(source);
   if (!res.ok) return res;
   const { graph } = res;
   applyFocus(graph, focus);
-  const chosen = decorations && { decorations };
+  const chosen = { ...(decorations && { decorations }), ...(looks && { looks }) };
+  const named = (made) => (looks ? made : { ...made, clusters: made.clusters.map(({ id, ...c }) => c) });
   if (paper && Object.hasOwn(PAPERS, paper)) {
     const { ratio, least } = PAPERS[paper];
     if (graph.auto && dir) graph.direction = dir;
     const plan = fit(graph, { ratio, least, top: 56, directions: graph.auto && !dir ? ["LR", "TD"] : [graph.direction] });
     graph.direction = plan.direction || graph.direction;
-    return { ok: true, graph, plan: { ...plan, page: least, ratio, alt: graph.alt, ...chosen } };
+    return { ok: true, graph, plan: { ...named(plan), page: least, ratio, alt: graph.alt, ...chosen } };
   }
   if (graph.auto) graph.direction = dir || prefer || graph.direction;
   let plan = layout(graph);
@@ -34,12 +35,13 @@ export function planOf(source, { focus, dir, prefer, page = 640, paper, decorati
     graph.direction = "TD";
     plan = layout(graph);
   }
-  return { ok: true, graph, plan: { ...plan, page, alt: graph.alt, ...chosen } };
+  return { ok: true, graph, plan: { ...named(plan), page, alt: graph.alt, ...chosen } };
 }
 
 export function planExample(text) {
   const { graph } = parse(text);
   graph.direction = "TD";
   graph.nodes[graph.nodes.length - 1].role = "core";
-  return { plan: { ...layout(graph), page: 440, alt: graph.alt }, title: graph.title, ratio: 1120 / 860 };
+  const made = layout(graph);
+  return { plan: { ...made, clusters: made.clusters.map(({ id, ...c }) => c), page: 440, alt: graph.alt }, title: graph.title, ratio: 1120 / 860 };
 }

@@ -4,13 +4,14 @@ import { byId, closest, isTouch } from "../dom";
 import { t } from "../language";
 import { decorateBox, isDecorating } from "./decoration-panel";
 import { changeDiagram, takeBack, textNow } from "./diagram";
-import { boxOnStage, boxesOnStage } from "./preview";
+import { renderLook, startItemLook } from "./item-look";
+import { boxOnStage, itemKey, itemsOnStage } from "./preview";
 import { toKeep } from "./saved";
-import { boxNamed, isMine, onChange, onPictureChange, state } from "./state";
+import { boxNamed, isMine, onChange, onPictureChange, state, zoneNamed } from "./state";
 import { selectLine } from "./text-panel";
 
 const WAIT = 140;
-interface Editing { id: string; startId: string; before: OwnDrawing; wasOwn: boolean; wasSample: boolean }
+interface Editing { id: string; startId: string; before: OwnDrawing; wasOwn: boolean; wasSample: boolean; isZone: boolean }
 let editing: Editing | null = null;
 let timer = 0;
 
@@ -18,11 +19,11 @@ const popup = () => byId("boxEdit");
 const field = () => byId<HTMLInputElement>("boxName");
 
 function markBox() {
-  for (const box of boxesOnStage()) box.classList.toggle("is-edited", box.dataset.node === editing?.id);
+  for (const item of itemsOnStage()) item.classList.toggle("is-edited", itemKey(item) === editing?.id);
 }
 function renderEditor() {
   if (!editing) return;
-  const node = boxNamed(editing.id);
+  const node = editing.isZone ? zoneNamed(editing.id) : boxNamed(editing.id);
   if (!node) {
     close();
     return;
@@ -30,6 +31,7 @@ function renderEditor() {
   const button = byId("btnBoxFocus");
   button.ariaPressed = String(node.role === "core");
   button.classList.toggle("active", node.role === "core");
+  renderLook(editing.id, editing.isZone);
   markBox();
 }
 function place() {
@@ -43,21 +45,25 @@ function place() {
   el.style.top = `${(isBelow ? at.bottom + 10 : at.top - 10 - el.offsetHeight) - frame.top}px`;
 }
 
-function open(id: string, isTyping: boolean) {
+function open(id: string, isTyping: boolean, isZone = false) {
   close();
-  const node = boxNamed(id);
+  const node = isZone ? zoneNamed(id) : boxNamed(id);
   if (!node) return;
   const { isOwn, isSample } = state.mine;
-  editing = { id, startId: id, before: { ...toKeep(state.mine), source: textNow() }, wasOwn: isOwn, wasSample: isSample };
-  const name = (node.lines[0] ?? "").trim();
+  editing = { id, startId: id, before: { ...toKeep(state.mine), source: textNow() }, wasOwn: isOwn, wasSample: isSample, isZone };
+  const name = isZone ? "" : (node.lines[0] ?? "").trim();
   field().value = name;
   field().hidden = !name;
+  byId("boxTitle").hidden = !isZone;
+  byId("boxTitle").textContent = isZone ? t("分區「{0}」", node.title || id) : "";
+  byId("btnBoxFocus").hidden = isZone;
+  byId("btnBoxNext").hidden = isZone || Boolean(state.mine.graph?.kind);
+  popup().ariaLabel = isZone ? t("改這個分區") : t("改這個方塊");
   popup().hidden = false;
-  byId("btnBoxNext").hidden = Boolean(state.mine.graph?.kind);
   renderEditor();
   place();
   if (!isTyping) return;
-  (name ? field() : byId("btnBoxFocus")).focus({ preventScroll: true });
+  (name ? field() : isZone ? byId("lookFill") : byId("btnBoxFocus")).focus({ preventScroll: true });
   if (name) field().select();
 }
 function close() {
@@ -68,7 +74,7 @@ function close() {
   markBox();
 }
 function focusBox(id = "") {
-  for (const box of boxesOnStage()) box.setAttribute("tabindex", box.dataset.node === id ? "0" : "-1");
+  for (const item of itemsOnStage()) item.setAttribute("tabindex", itemKey(item) === id ? "0" : "-1");
   boxOnStage(id)?.focus({ preventScroll: true });
 }
 
@@ -80,7 +86,7 @@ function sendToText() {
   selectLine(Math.max(1, line));
 }
 function renameBox() {
-  if (!editing) return;
+  if (!editing || editing.isZone) return;
   const wanted = field().value.trim();
   const { startId, before } = editing;
   const note = byId("boxNote");
@@ -112,7 +118,8 @@ function cancel() {
   if (!editing) return;
   clearTimeout(timer);
   const { startId, before, wasOwn, wasSample } = editing;
-  const isUnchanged = state.mine.source === before.source || (wasSample && !state.mine.isOwn);
+  const sameLooks = JSON.stringify(state.mine.looks ?? {}) === JSON.stringify(before.looks ?? {});
+  const isUnchanged = (state.mine.source === before.source && sameLooks) || (wasSample && !state.mine.isOwn);
   if (!isUnchanged) takeBack(wasSample ? { source: "", title: "" } : before, wasOwn, wasOwn || wasSample);
   close();
   focusBox(startId);
@@ -138,11 +145,11 @@ function addNext() {
 }
 
 function moveOnStage(e: KeyboardEvent) {
-  const box = closest(e, "[data-node]");
+  const box = closest(e, "[data-node], [data-zone]");
   if (!box) return;
   const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-  const ids = boxesOnStage().map((x) => x.dataset.node);
-  if (step) focusBox(ids[(ids.indexOf(box.dataset.node) + step + ids.length) % ids.length]);
+  const ids = itemsOnStage().map(itemKey);
+  if (step) focusBox(ids[(ids.indexOf(itemKey(box)) + step + ids.length) % ids.length]);
   else if (e.key === "Enter" || e.key === " ") box.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 0 }));
   else return;
   e.preventDefault();
@@ -167,10 +174,17 @@ export function startBoxEditor() {
   });
   byId("btnBoxFocus").onclick = toggleFocus;
   byId("btnBoxNext").onclick = addNext;
+  startItemLook();
   byId("composerStage").addEventListener("keydown", moveOnStage);
   byId("composerStage").addEventListener("click", (e) => {
     const id = closest(e, "[data-node]")?.dataset.node;
-    if (!id || !isMine() || state.mine.error) return;
+    const zone = id === undefined ? closest(e, "[data-zone]")?.dataset.zone : undefined;
+    if ((id === undefined && zone === undefined) || !isMine() || state.mine.error) return;
+    if (zone !== undefined) {
+      if (!isDecorating()) open(zone, e.detail === 0 || !isTouch(), true);
+      return;
+    }
+    if (!id) return;
     if (!isDecorating()) open(id, e.detail === 0 || !isTouch());
     else {
       decorateBox(id);
