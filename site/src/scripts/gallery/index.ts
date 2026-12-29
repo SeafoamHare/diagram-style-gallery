@@ -2,13 +2,13 @@ import { type Diagram, DIAGRAMS } from "../../styles";
 import { byId, closest, keepFocus, onNarrowChange, opensNewTab } from "../dom";
 import { isAsWritten, onLanguageChange, t } from "../language";
 import { deleteOwnStyle, onOwnStylesChange, renameOwnStyle, styleById } from "../own-styles";
-import { type Gallery, drawInStyle, isInMaker, startFromTemplate, startOwnDiagram, updateAddress } from "../router";
+import { type Gallery, drawInStyle, drawOwnText, isInMaker, startFromTemplate, startOwnDiagram, updateAddress } from "../router";
 import { copyText, toast } from "../toast";
 import { closeComparison, compareAddress, hideComparison, isComparing, renderComparison, showComparison, startComparison } from "./compare-window";
 import { compareOnly, comparedStyles, showDock, toggleCompared } from "./compared";
 import { isFavourite, onFavouritesElsewhere, setFavourite } from "./favourites";
 import { renderFilters, renderGrid, startFilters } from "./grid";
-import { drawInHero, heroStyle, renderHero, showInHero } from "./hero";
+import { heroStyle, heroText, renderHero, showInHero, startHero } from "./hero";
 import { chooseDiagram, closeStyle, hideStyle, isStyleOpen, renderSidebar, renderStyle, showStyle, startStyleWindow, step, styleAddress, zoomIntoStyle } from "./style-window";
 
 function openStyleHere(id: string, diagram?: string) {
@@ -49,7 +49,7 @@ const ON_CLICK: [selector: string, run: (data: DOMStringMap, el: HTMLElement) =>
   ["[data-sample]", ({ sample = "" }) => startFromTemplate(sample)],
   ["[data-hero]", ({ hero = "" }) => keepFocus(`[data-hero="${hero}"]`, () => showInHero(hero))],
   ["#heroPic", () => openStyleHere(heroStyle(), "everyday")],
-  ["#btnHeroDraw", drawInHero],
+  ["#btnModeComposer", () => drawOwnText(heroText(), heroStyle())],
 ];
 
 function onClick(e: MouseEvent) {
@@ -98,6 +98,7 @@ export function startGallery(): Gallery {
     renderGrid();
   } else renderAll();
   startFilters();
+  startHero();
   startStyleWindow();
   startComparison();
   document.body.addEventListener("click", onClick);

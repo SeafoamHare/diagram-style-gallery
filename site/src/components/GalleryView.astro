@@ -21,7 +21,7 @@ const cards = inShownOrder(publicStyles).map((style, index) => card(style, lang,
     <div class="hero-copy">
       <h1 id="heroTitle">{HOME[lang].heading}</h1>
       <p>{HOME[lang].lead}</p>
-      <button class="btn btn-accent btn-lg" id="btnHeroDraw">{t("✎ 畫我的圖")}</button>
+      <button class="btn btn-accent btn-lg" id="btnModeComposer">{t("✎ 畫我的圖")}</button>
       <p class="hero-or">{t("或從範本開始改")}</p>
       <div class="chips" id="heroSamples" set:html={heroTemplates(lang)}></div>
       <p class="hero-also"><a href={localIn(lang, "guides/draw-with-ai.html")}>{t("讓 AI 幫你畫")}</a> <a href={localIn(lang, "guides/mermaid-in-readme.html")}>{t("用指令放進 README")}</a></p>

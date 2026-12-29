@@ -66,7 +66,7 @@ function show(next: View) {
   byId("galleryView").classList.toggle("active", !isInMaker());
   byId("composerView").classList.toggle("active", isInMaker());
   if (isInMaker()) maker.render();
-  if (isNew && !document.activeElement?.getClientRects().length) byId(isInMaker() ? "btnModeGallery" : "btnHeroDraw").focus({ preventScroll: true });
+  if (isNew && !document.activeElement?.getClientRects().length) byId(isInMaker() ? "btnModeGallery" : "btnModeComposer").focus({ preventScroll: true });
   gallery.showDock();
   if (isNew) scrollTo({ top: 0 });
 }
@@ -86,6 +86,11 @@ export function startOwnDiagram() {
   maker.startOwn();
   goTo("composer");
   if (!isNarrow()) byId("mineSource").focus({ preventScroll: true });
+}
+export function drawOwnText(text: string, styleId: string) {
+  maker.useText(text);
+  maker.drawIn(styleId);
+  startOwnDiagram();
 }
 export function startFromTemplate(id: string) {
   if (!maker.openTemplate(id)) return;

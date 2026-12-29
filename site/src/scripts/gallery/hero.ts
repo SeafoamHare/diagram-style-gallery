@@ -1,30 +1,34 @@
 import { planOf } from "../../../../core/plan.js";
-import type { Planned } from "../../../../core/types";
-import { ERRORS } from "../../errors";
 import { EXAMPLE_TEXT, drawLikeExample } from "../../pictures";
 import { byId } from "../dom";
-import { language, t } from "../language";
+import { language } from "../language";
 import { orRefuse } from "../refuse";
 import { homeStyles } from "../shown-styles";
 import { framed, pictureIn } from "../style-picture";
-import { toast } from "../toast";
 import { heroStyleButtons, heroTemplates } from "./cards";
 
 let current = homeStyles[0];
-let drawnText = "";
+let drawnText = EXAMPLE_TEXT.zh;
 export const heroStyle = () => current.id;
 
 const textBox = () => byId<HTMLTextAreaElement>("heroText");
 const isExample = (text: string) => Object.values(EXAMPLE_TEXT).includes(text);
 
-function pictureOf(text: string): { markup?: string; error?: Planned["error"] } {
+function pictureOf(text: string) {
+  if (isExample(text)) return pictureIn(current, "everyday", "card", language());
   const planned = orRefuse(text, () => planOf(text, { prefer: "TD", page: 440 }));
-  if (!planned.ok || !current.recipe) return { error: planned.error };
-  return { markup: framed(current.recipe, drawLikeExample(current.recipe, `hero-${current.id}`, planned), true) };
+  if (planned.ok && current.recipe) return framed(current.recipe, drawLikeExample(current.recipe, `hero-${current.id}`, planned), true);
+  return undefined;
 }
 function showPicture() {
-  const { markup } = drawnText ? pictureOf(drawnText) : {};
-  byId("heroPic").innerHTML = markup ?? pictureIn(current, "everyday", "card", language());
+  byId("heroPic").innerHTML = pictureOf(drawnText) ?? pictureIn(current, "everyday", "card", language());
+}
+function followText() {
+  const text = textBox().value;
+  const markup = pictureOf(text);
+  if (markup === undefined) return;
+  drawnText = text;
+  byId("heroPic").innerHTML = markup;
 }
 
 export function renderHero() {
@@ -40,17 +44,5 @@ export function showInHero(id: string) {
   current = homeStyles.find((style) => style.id === id) ?? current;
   renderHero();
 }
-export function drawInHero() {
-  const text = textBox().value;
-  const drawn = isExample(text) ? undefined : pictureOf(text);
-  if (drawn?.error) {
-    const { line, code, detail = "" } = drawn.error;
-    const why = t(ERRORS[code].zh, detail);
-    toast(code === "empty" ? why : t("第 {0} 行：{1}", line, why));
-    textBox().focus();
-    return;
-  }
-  drawnText = drawn ? text : "";
-  showPicture();
-  byId("heroPic").scrollIntoView({ block: "nearest", behavior: "smooth" });
-}
+export const heroText = () => textBox().value;
+export const startHero = () => textBox().addEventListener("input", followText);

@@ -129,7 +129,7 @@ for (const [id, height] of [["deco-gold", 600], ["tokyo", 728]] as const) test(`
 test("the two halves of the site lead back to each other", async ({ page }) => {
   await page.goto("./#composer");
   await page.click("#btnModeGallery");
-  await expect(page.locator("#btnHeroDraw")).toBeFocused();
+  await expect(page.locator("#btnModeComposer")).toBeFocused();
   await expect(cards(page)).toHaveCount(56);
   await page.goBack();
   await expect(page.locator("#composerView")).toHaveClass(/active/);

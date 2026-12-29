@@ -31,23 +31,23 @@ test("the home page shows the text and the picture it becomes, in several styles
   await expect(page.locator("#inspectorStageWrap svg")).toContainText("包裝出貨");
 });
 
-test("the text on the home page can be changed and drawn into the picture beside it", async ({ page }) => {
+test("the text on the home page is drawn beside it as it is typed, and taken to the maker in that style", async ({ page }) => {
   await page.goto("./");
   const styles = await page.locator("[data-hero]").evaluateAll((all) => all.map((button) => button.getAttribute("data-hero")));
-  await page.fill("#heroText", "");
-  await page.click("#btnHeroDraw");
-  await expect(page.locator("#toast")).toContainText("還沒有內容");
   await page.fill("#heroText", "我的第一步 -> 我的第二步");
-  await page.click("#btnHeroDraw");
-  await expect(page).not.toHaveURL(/#composer/);
-  await expect(page.locator("#galleryView")).toHaveClass(/active/);
   await expect(page.locator("#heroPic svg")).toContainText("我的第二步");
+  await page.fill("#heroText", "我的第一步 -> [");
+  await expect(page.locator("#heroPic svg")).toContainText("我的第二步");
+  await page.fill("#heroText", "我的第一步 -> 我的第三步");
   await page.click(`[data-hero="${styles[1]}"]`);
-  await expect(page.locator("#heroPic svg")).toContainText("我的第二步");
-  await expect(page.locator("#heroText")).toHaveValue("我的第一步 -> 我的第二步");
+  await expect(page.locator("#heroPic svg")).toContainText("我的第三步");
   await page.click("#btnLang");
-  await expect(page.locator("#heroText")).toHaveValue("我的第一步 -> 我的第二步");
-  await expect(page.locator("#heroPic svg")).toContainText("我的第二步");
+  await expect(page.locator("#heroText")).toHaveValue("我的第一步 -> 我的第三步");
+  await page.click("#btnLang");
+  await page.click("#btnModeComposer");
+  await expect(source(page)).toHaveValue("我的第一步 -> 我的第三步");
+  await expect(picture(page)).toContainText("我的第三步");
+  await expect(styleInUse(page)).toHaveAttribute("data-pick", styles[1] ?? "");
 });
 
 test("a template can be changed at once and never costs the visitor their own text", async ({ page }) => {
