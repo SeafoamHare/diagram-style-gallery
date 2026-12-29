@@ -28,22 +28,23 @@ function problemOf(error: { line: number; code: string; detail?: string } | unde
   const why = t(ERRORS[code].zh, detail);
   return [code === "empty" ? why : t("第 {0} 行：{1}", line, why)];
 }
-function pictureOf(text: string): { markup: string } | { problem: string[] } {
-  if (kind === "flowchart" && text === EXAMPLE_TEXT[language()]) return { markup: pictureIn(current, "everyday", "card", language()) };
+type Drawn = ({ markup: string } | { problem: string[] }) & { written?: string };
+function pictureOf(text: string): Drawn {
+  if (kind === "flowchart" && text === EXAMPLE_TEXT[language()]) return { markup: pictureIn(current, "everyday", "card", language()), written: "flow" };
   const planned = orRefuse(text, () => planOf(text, { prefer: EXAMPLE_DIRECTION, page: 440 }));
-  if (!planned.ok || !current.recipe) return { problem: problemOf(planned.error) };
-  const written = declaredKind(text);
-  if (written && !fits(kind, written)) {
+  if (!planned.ok || !current.recipe) return { problem: problemOf(planned.error), written: declaredKind(text) };
+  const written: string = planned.graph.kind ?? "flow";
+  if (!fits(kind, written)) {
     const wanted = t(KIND_NAMES[kind]);
     const firstLine = FIRST_LINE[kind];
-    return { problem: [t("這是{0}的寫法，不是{1}", t(nameOfWritten(written)), wanted), ...(firstLine ? [t("{0}的第一行要寫 {1}", wanted, firstLine)] : [])] };
+    return { problem: [t("這是{0}的寫法，不是{1}", t(nameOfWritten(written)), wanted), ...(firstLine ? [t("{0}的第一行要寫 {1}", wanted, firstLine)] : [])], written };
   }
-  return { markup: framed(current.recipe, drawLikeExample(current.recipe, `hero-${current.id}`, planned), true) };
+  return { markup: framed(current.recipe, drawLikeExample(current.recipe, `hero-${current.id}`, planned), true), written };
 }
 const problemMarkup = (lines: string[]) =>
   `<span class="hero-problem"><strong>${escapeHtml(t("語法錯誤"))}</strong>${lines.map((line) => `<span>${escapeHtml(line)}</span>`).join("")}</span>`;
 
-function show(drawn: ReturnType<typeof pictureOf>) {
+function show(drawn: Drawn) {
   clearTimeout(timer);
   const pic = byId("heroPic");
   isProblemShown = "problem" in drawn;
@@ -51,16 +52,15 @@ function show(drawn: ReturnType<typeof pictureOf>) {
   pic.setAttribute("aria-label", "markup" in drawn ? t("看這套風格") : [t("語法錯誤"), ...drawn.problem].join(" "));
 }
 const showPicture = () => show(pictureOf(textBox().value));
-function followDeclaration(text: string) {
-  const written = declaredKind(text);
-  const detected = written && !fits(kind, written) ? kindWritten(written) : undefined;
-  if (!detected) return;
-  kind = detected;
-  byId("heroKinds").innerHTML = heroKindButtons(kind, language());
-}
 function followText() {
-  followDeclaration(textBox().value);
-  const drawn = pictureOf(textBox().value);
+  const text = textBox().value;
+  let drawn = pictureOf(text);
+  const detected = drawn.written && !fits(kind, drawn.written) ? kindWritten(drawn.written) : undefined;
+  if (detected) {
+    kind = detected;
+    byId("heroKinds").innerHTML = heroKindButtons(kind, language());
+    drawn = pictureOf(text);
+  }
   if ("markup" in drawn) show(drawn);
   else {
     clearTimeout(timer);
