@@ -17,7 +17,7 @@ export interface ItemLook { fill?: string; edge?: string; fillColour?: string; e
 export type Looks = Record<string, ItemLook>;
 export interface PlanOptions { focus?: string | string[]; dir?: string; prefer?: string; page?: number; paper?: string; decorations?: Decorations; looks?: Looks }
 export interface Planned { ok: boolean; graph?: any; plan?: any; error?: { line: number; code: string; detail?: string } }
-export interface Picture { plan: any; title?: string; ratio?: number; marksZones?: boolean }
+export interface Picture { plan: any; title?: string; ratio?: number; marksItems?: boolean }
 export type ExampleKind = "architecture" | "flowchart" | "sequence";
 export type Words = Record<string, string>;
 

@@ -11,10 +11,11 @@ import { optionsOf } from "../../core/style/labels.js";
 import { recipeOf } from "../content.js";
 
 const SOURCE = "flowchart LR\n subgraph shop [Shop]\n a[Order] --> b[Pay]\n end\n subgraph back [Back]\n c[(Store)]\n end\n b --> c\n a --> d[Ship]";
-const draw = (recipe, looks, source = SOURCE) => renderUserDiagram(recipe, "t", { plan: planOf(source, { looks }).plan, title: "Order", marksZones: true });
+const draw = (recipe, looks, source = SOURCE) => renderUserDiagram(recipe, "t", { plan: planOf(source, { looks }).plan, title: "Order", marksItems: true });
 const boxIn = (svg, id) => svg.match(new RegExp(`<g data-layer="nodes" data-node="${id}"[\\s\\S]*?(?=<g data-layer="nodes"|$)`))[0];
 const zoneIn = (svg, id) => svg.match(new RegExp(`<g data-zone="${id}">[\\s\\S]*?(?=<g data-zone|<path|<g data-layer="nodes")`))[0];
-const unwrapped = (svg) => svg.replace(/<g data-zone="[^"]*">([\s\S]*?)<\/g>(?=<g data-zone|<path|<g |\s)/g, "$1");
+const unwrapped = (svg) => svg.replace(/<g data-zone="[^"]*">([\s\S]*?)<\/g>(?=<g data-zone|<path|<g |\s)/g, "$1")
+  .replace(/<path data-edge="\d+" [^>]*stroke="transparent"[^>]*\/>/g, "").replace(/ data-edge="\d+"/g, "");
 const STYLES = ["concrete-fluted", "matcha", "blueprint", "crt"].map(recipeOf);
 const ZONE_FILLS = [TINT, ...optionsOf("glassType").filter((id) => !isGround({ glassType: id }))];
 const ZONE_EDGES = ["none", ...optionsOf("glassType").filter((id) => isGround({ glassType: id }))];
@@ -31,10 +32,11 @@ test("only the parts of a look that make sense are kept", () => {
   for (const raw of [undefined, null, [], "x", 5]) assert.equal(readLooks(raw), undefined);
 });
 
-test("without looks the picture is drawn as before, and zones are only marked on the live preview", () => {
+test("without looks the picture is drawn as before, and zones and lines are only marked on the live preview", () => {
   for (const recipe of STYLES) {
     const plain = renderUserDiagram(recipe, "t", { plan: planOf(SOURCE).plan, title: "Order" });
-    assert.ok(!plain.includes("data-zone"));
+    assert.ok(!plain.includes("data-zone") && !plain.includes("data-edge"));
+    assert.ok(draw(recipe, {}).includes('data-edge="2"'));
     assert.equal(unwrapped(draw(recipe, {})), plain);
     assert.equal(renderUserDiagram(recipe, "t", { plan: planOf(SOURCE, { looks: {} }).plan, title: "Order" }), plain);
     assert.equal(planOf(SOURCE).plan.clusters.some((c) => "id" in c), false);

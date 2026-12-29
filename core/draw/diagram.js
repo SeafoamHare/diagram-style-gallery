@@ -18,7 +18,7 @@ import { renderSkyline, roomIn, skylineHeight } from "./skyline.js";
  * @param {import("../types.d.ts").Picture} picture
  * @returns {string}
  */
-export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio, marksZones = false }) {
+export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio, marksItems = false }) {
   const alt = plan.alt || {};
   const sw = Number(r.strokeWeight) || 1.1;
   const rxSmall = Math.min(r.nodeRadius, 2);
@@ -84,7 +84,7 @@ export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio, marks
   const stops = (links) => renderStops(r, links, scale);
   const decorations = decorationsOn(r, plan);
   const [behind, inFront] = [true, false].map((side) => decorations.filter((one) => Boolean(one.isBehind) === side).map((one) => one.svg).join(""));
-  const body = plan.kind === "sequence" ? sequenceBody(r, p, plan, { tone, drawLink, drawNode, stops, behind }) : flowBody(r, p, plan, { colourOf, drawLink, drawNode, stops, behind, zones, marksZones });
+  const body = plan.kind === "sequence" ? sequenceBody(r, p, plan, { tone, drawLink, drawNode, stops, behind }) : flowBody(r, p, plan, { colourOf, drawLink, drawNode, stops, behind, zones, marksItems });
 
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${p}-title"${alt.desc ? ` aria-describedby="${p}-desc"` : ""}>
         <title id="${p}-title">${escapeHtml(title || alt.title || "Diagram")}</title>${alt.desc ? `

@@ -1,7 +1,7 @@
 import { FONT, escapeHtml, textWidth } from "../text.js";
 import { blendHex, hexToRgbStr, isDarkHex, legible } from "./colour.js";
 import { FONT_MONO } from "./fonts.js";
-import { handLine } from "./line.js";
+import { handLine, roundedPath } from "./line.js";
 import { getGlassMaskColor, renderGlassPane, renderRoofs } from "./material.js";
 import { namesOf, renderName } from "./names.js";
 
@@ -54,20 +54,22 @@ export function sequenceBody(r, p, plan, { tone, drawLink, drawNode, stops, behi
         ${plan.foot.map(({ id, ...n }) => drawNode(n)).join("")}`;
 }
 
-export function flowBody(r, p, plan, { colourOf, drawLink, drawNode, stops, behind, zones = plan.clusters.map(() => ({ r, p })), marksZones = false }) {
+export function flowBody(r, p, plan, { colourOf, drawLink, drawNode, stops, behind, zones = plan.clusters.map(() => ({ r, p })), marksItems = false }) {
   const zoneAt = (l) => plan.clusters.findLastIndex((c) => l.x + l.w / 2 > c.x && l.x + l.w / 2 < c.x + c.w && l.y + l.h / 2 > c.y && l.y + l.h / 2 < c.y + c.h);
   const under = (l) => (zoneAt(l) < 0 ? r.wallColor : getGlassMaskColor(zones[zoneAt(l)].r));
 
   const names = namesOf(r, plan);
   const paneOf = (c, i) => `${renderGlassPane(zones[i].r, zones[i].p, c.x, c.y, c.w, c.h)}${renderName(zones[i].r, names[i])}`;
-  const panes = plan.clusters.map((c, i) => (!marksZones || c.id === undefined ? paneOf(c, i) : `<g data-zone="${escapeHtml(c.id)}">${paneOf(c, i)}</g>`)).join("");
-  const labels = plan.edges.filter((e) => e.label).map((e) => [e.label, colourOf(e)]).map(([l, color]) =>
-    `<rect x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="${Math.min(r.nodeRadius, 2)}" fill="${under(l)}"/>` +
-    `<text x="${l.x + l.w / 2}" y="${l.y + 13}" fill="${legible(color, under(l))}" font-size="${FONT.label}" font-family="${FONT_MONO}" text-anchor="middle">${escapeHtml(l.text)}</text>`
+  const panes = plan.clusters.map((c, i) => (!marksItems || c.id === undefined ? paneOf(c, i) : `<g data-zone="${escapeHtml(c.id)}">${paneOf(c, i)}</g>`)).join("");
+  const mark = (i) => (marksItems ? ` data-edge="${i}"` : "");
+  const reach = (e, i) => (marksItems ? `<path${mark(i)} d="${roundedPath(e.points, 8)}" fill="none" stroke="transparent" stroke-width="14"/>` : "");
+  const labels = plan.edges.map((e, i) => [e.label, colourOf(e), i]).filter(([l]) => l).map(([l, color, i]) =>
+    `<rect${mark(i)} x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="${Math.min(r.nodeRadius, 2)}" fill="${under(l)}"/>` +
+    `<text${mark(i)} x="${l.x + l.w / 2}" y="${l.y + 13}" fill="${legible(color, under(l))}" font-size="${FONT.label}" font-family="${FONT_MONO}" text-anchor="middle">${escapeHtml(l.text)}</text>`
   ).join("\n        ");
   return `${panes}${renderRoofs(r, plan.clusters, (c) => zones[plan.clusters.indexOf(c)].r)}${behind}
         <g data-layer="connectors" style="cursor:pointer">
-          ${plan.edges.map(drawLink).join("\n          ")}
+          ${plan.edges.map((e, i) => drawLink(e) + reach(e, i)).join("\n          ")}
         </g>
         ${labels}
         ${plan.nodes.map(drawNode).join("")}${stops(plan.edges)}`;
