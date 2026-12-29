@@ -72,8 +72,10 @@ export const SOLID_FACES = {
   "boba-cup": { hero: "trimColor" },
 };
 
+export const fillStyleOf = (r) => r.nodeFill || r.nodeStyle;
+
 export function solidFace(r, kind) {
-  const field = (SOLID_FACES[r.nodeStyle] || {})[kind];
+  const field = (SOLID_FACES[fillStyleOf(r)] || {})[kind];
   return field ? r[field] : null;
 }
 

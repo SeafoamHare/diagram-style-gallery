@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { renderUserDiagram } from "../../core/draw/diagram.js";
+import { SOLID_FACES } from "../../core/draw/colour.js";
 import { isGround } from "../../core/draw/material.js";
 import { isSkyline } from "../../core/draw/skyline.js";
 import { planOf } from "../../core/plan.js";
@@ -16,7 +17,8 @@ const PICTURE = {
 };
 const UNKNOWN = "not-an-option";
 const PLAIN = { glassHardware: "none", nodeStyle: "flat", titleFont: "sans", headerBar: "rule", focusMark: "none", endMarks: "none" };
-const isQuiet = (field, id) => id === PLAIN[field] || (field === "glassEdge" && !isGround({ glassType: id }));
+const hasOwnFill = (id) => Object.hasOwn(SOLID_FACES, id) || id === "wood-core";
+const isQuiet = (field, id) => id === PLAIN[field] || (field === "glassEdge" && !isGround({ glassType: id })) || (field === "nodeFill" && !hasOwnFill(id));
 
 function drawn(field, id) {
   try { return renderUserDiagram({ ...MATCHA, [field]: id }, "t", PICTURE); } catch { return "nothing"; }

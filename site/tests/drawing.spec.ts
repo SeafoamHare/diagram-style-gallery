@@ -349,6 +349,26 @@ test.describe("style, colour and highlight", () => {
     await expect(glass.locator(".layer-mini")).not.toContainText("宮牆");
   });
 
+  test("a box takes its fill and its edge apart, and keeps the fill when the edge changes", async ({ page }) => {
+    await page.goto("./#composer/mine/concrete-fluted");
+    await page.click("#advanced > summary");
+    await page.click('[data-cdiag="flowchart"]');
+    await page.click('[data-toggle-layer="nodes"]');
+    const nodes = page.locator("#layer-nodes");
+    await expect(nodes.locator("[data-node-fill].active")).toHaveAttribute("data-node-fill", "");
+    const before = await markup(page);
+    await page.click('[data-node-fill="solid-hero"]');
+    await expect.poll(() => markup(page)).not.toBe(before);
+    await page.click('[data-field="nodeStyle"][data-val="palace-gate"]');
+    await expect(nodes.locator("[data-node-fill].active")).toHaveAttribute("data-node-fill", "solid-hero");
+    await expect(nodes.locator('[data-field="nodeStyle"].active')).toHaveAttribute("data-val", "palace-gate");
+    await expect(nodes.locator(".layer-mini")).toContainText("焦點與起點實心");
+    const both = await markup(page);
+    await page.click('[data-node-fill=""]');
+    await expect.poll(() => markup(page)).not.toBe(both);
+    await expect(nodes.locator(".layer-mini")).not.toContainText("+");
+  });
+
   test("a random style is always another one, and shuffled materials stay readable", async ({ page }) => {
     await page.goto("./#composer/mine/mondrian");
     await page.click("#btnLucky");

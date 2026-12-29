@@ -178,6 +178,29 @@ export const RECIPE = {
         "boba-cup"
       ]
     },
+    "nodeFill": {
+      "enum": [
+        "flat",
+        "gallery",
+        "shelf",
+        "stripe",
+        "wood-core",
+        "solid-hero",
+        "color-block",
+        "sketchy",
+        "interchange",
+        "station-sign",
+        "balcony",
+        "subway-sign",
+        "peranakan",
+        "stepped",
+        "neon-sign",
+        "palace-gate",
+        "lattice",
+        "surf",
+        "boba-cup"
+      ]
+    },
     "nodeSurface": {
       "type": "string",
       "pattern": "^#[0-9a-fA-F]{6}$"
@@ -1013,6 +1036,135 @@ export const MATERIALS = {
     }
   },
   "nodeStyle": {
+    "flat": {
+      "zh": "簡約扁平細框",
+      "en": "Flat with a thin outline",
+      "eyebrow": "HAIRLINE FRAME",
+      "menu": {
+        "zh": "極簡扁平框",
+        "en": "Flat"
+      }
+    },
+    "gallery": {
+      "zh": "美術館掛畫（主焦點附 4px 雙線畫框內襯與微浮雕）",
+      "en": "Gallery frame (4px inset double-line mat on the focal node, soft relief shadow)",
+      "eyebrow": "GALLERY FRAME"
+    },
+    "shelf": {
+      "zh": "極簡家具（底部 2.4px 實木／石材層板收邊）",
+      "en": "Minimal furniture (2.4px solid wood or stone bottom edge)",
+      "eyebrow": "WOOD SHELF",
+      "menu": {
+        "zh": "實木層板底",
+        "en": "Wood shelf"
+      }
+    },
+    "stripe": {
+      "zh": "包浩斯左側 4.5px 原色模組條",
+      "en": "Bauhaus module bar, 4.5px on the left edge",
+      "eyebrow": "MODULE BAR",
+      "menu": {
+        "zh": "左側模組條",
+        "en": "Module bar"
+      }
+    },
+    "wood-core": {
+      "zh": "淡檜木直紋核心塊＋左側實木條",
+      "en": "Straight-grain hinoki core with a solid-wood left bar",
+      "eyebrow": "HINOKI CORE",
+      "menu": {
+        "zh": "檜木紋核心",
+        "en": "Hinoki core"
+      }
+    },
+    "solid-hero": {
+      "zh": "實心飽和色塊主焦點反白字",
+      "en": "Solid saturated focal block with reversed text",
+      "eyebrow": "SOLID FOCUS",
+      "menu": {
+        "zh": "實心焦點塊",
+        "en": "Solid focus"
+      }
+    },
+    "color-block": {
+      "zh": "依角色上色的實心色塊與粗外框",
+      "en": "Solid colour blocks by role with heavy outlines",
+      "eyebrow": "COLOUR BLOCKS",
+      "menu": {
+        "zh": "角色色塊",
+        "en": "Colour blocks"
+      }
+    },
+    "sketchy": {
+      "zh": "手繪白板位移抖動筆觸",
+      "en": "Hand-drawn whiteboard wobble",
+      "eyebrow": "SKETCH",
+      "menu": {
+        "zh": "手繪白板框",
+        "en": "Sketchy"
+      }
+    },
+    "interchange": {
+      "zh": "轉乘站框（2.8px 粗墨框白底，主焦點實心反白）",
+      "en": "Interchange (white with a heavy 2.8px ink outline, focal node solid with reversed text)",
+      "eyebrow": "INTERCHANGE"
+    },
+    "station-sign": {
+      "zh": "站名牌（底部 7px 路線色帶，右端尖角、中央一格標記，判斷菱形用警示色實心）",
+      "en": "Station sign (7px line-colour band along the bottom, pointed at the right with a square marker in the middle; decisions solid in the warning colour)",
+      "eyebrow": "STATION SIGN"
+    },
+    "balcony": {
+      "zh": "陽台立面（上緣石簷、底部鐵欄杆，主焦點是包邊琺瑯牌）",
+      "en": "Balcony front (stone cornice on top, iron railing along the bottom; the focal node is a rimmed enamel plaque)",
+      "eyebrow": "BALCONY FRONT",
+      "menu": {
+        "zh": "鐵欄杆陽台",
+        "en": "Iron balcony"
+      }
+    },
+    "subway-sign": {
+      "zh": "地下鐵指示牌（深色牌面，上緣一道 1.5px 白線，主焦點是黃色實心牌、底部兩排棋盤格）",
+      "en": "Subway sign (dark panel with a 1.5px white line near the top; the focal node is a solid yellow panel with two rows of checkers along the bottom)",
+      "eyebrow": "SUBWAY SIGN"
+    },
+    "peranakan": {
+      "zh": "娘惹花磚（底部一排 9px 菱形花磚，主焦點實心）",
+      "en": "Peranakan tiles (a 9px row of diamond-patterned tiles along the bottom, focal node solid)",
+      "eyebrow": "PERANAKAN TILES"
+    },
+    "stepped": {
+      "zh": "階梯切角框（四角各切一階，內側再一圈金色細線，主焦點實心、底部一個小尖拱）",
+      "en": "Stepped corners (one step cut from each corner, a fine gold line inside; the focal node is solid with a small peak at the bottom)",
+      "eyebrow": "STEPPED CORNERS"
+    },
+    "neon-sign": {
+      "zh": "霓虹招牌（深色牌面，1.8px 發亮燈管外框加淡淡光暈，內側再一圈細管，主焦點換成重點色雙管）",
+      "en": "Neon sign (dark panel, a 1.8px glowing tube as the outline with a faint halo and a finer tube inside; the focal node has two tubes in the accent colour)",
+      "eyebrow": "NEON SIGN"
+    },
+    "palace-gate": {
+      "zh": "琉璃瓦屋簷（上緣一排瓦當，兩端微微翹起，主焦點是釘著金色門釘的實心門）",
+      "en": "Glazed eaves (a row of roof tiles along the top with slightly raised ends; the focal node is a solid door with gold studs)",
+      "eyebrow": "GLAZED EAVES"
+    },
+    "lattice": {
+      "zh": "幾何窗花（左右各一道 6px 菱格窗花，主焦點實心）",
+      "en": "Lattice screen (a 6px strip of diamond latticework on the left and right, focal node solid)",
+      "eyebrow": "LATTICE SCREEN"
+    },
+    "surf": {
+      "zh": "海浪（圓角方塊，底部兩層波浪，主焦點實心）",
+      "en": "Surf (rounded box with two layers of waves along the bottom, focal node solid)",
+      "eyebrow": "SURF"
+    },
+    "boba-cup": {
+      "zh": "珍珠奶茶杯（方塊是一杯奶茶：上緣一道比杯身寬的杯蓋，右上插一根主色吸管，蓋下有奶白色波紋，杯底一排深色珍珠，杯身往下微微收窄；主焦點是收邊色的實心奶茶色）",
+      "en": "Bubble tea cup (the box is a cup of milk tea: a lid slightly wider than the cup along the top, a straw in the accent colour at the upper right, a milky ripple under the lid, a row of dark pearls at the bottom, and sides that narrow a little towards the base; focal node solid in the trim colour)",
+      "eyebrow": "BUBBLE TEA CUP"
+    }
+  },
+  "nodeFill": {
     "flat": {
       "zh": "簡約扁平細框",
       "en": "Flat with a thin outline",

@@ -1,4 +1,4 @@
-import { clamp, hexToRgb, hexToRgbStr, isDarkHex } from "./colour.js";
+import { clamp, fillStyleOf, hexToRgb, hexToRgbStr, isDarkHex } from "./colour.js";
 
 export function buildDefs(r, idPrefix) {
   const darkWall = isDarkHex(r.wallColor);
@@ -174,7 +174,7 @@ export function buildDefs(r, idPrefix) {
           </pattern>`);
   }
 
-  if (r.nodeStyle === "wood-core") {
+  if (fillStyleOf(r) === "wood-core") {
     defs.push(`
           <pattern id="${p}-wood-grain" width="24" height="60" patternUnits="userSpaceOnUse">
             <rect width="24" height="60" fill="${r.nodeHeroFill}"/>

@@ -5,7 +5,7 @@ export interface Recipe {
   lightMode: string; lightColor: string; lightOpacity: number;
   shadowMode: string; shadowStrength: number;
   glassType: string; glassColor: string; glassOpacity: number; glassBorderColor: string; glassHardware: string; glassEdge?: string;
-  nodeStyle: string; nodeSurface: string; nodeSecondary: string; nodeHeroFill: string; nodeRadius: number;
+  nodeStyle: string; nodeFill?: string; nodeSurface: string; nodeSecondary: string; nodeHeroFill: string; nodeRadius: number;
   trimColor: string; inkColor: string; mutedColor: string; accentColor: string; linkColor: string;
   strokeWeight: number; titleFont: string; eyebrowTag: string; headerBar: string; frame?: string; lineStyle?: string; focusMark?: string; endMarks?: string;
 }

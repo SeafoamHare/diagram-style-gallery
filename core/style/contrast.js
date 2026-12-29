@@ -1,4 +1,4 @@
-import { SOLID_FACES, adjustForContrast, blendHex, contrastRatio, isDarkHex, onSolid, solidFace } from "../draw/colour.js";
+import { SOLID_FACES, adjustForContrast, blendHex, contrastRatio, fillStyleOf, isDarkHex, onSolid, solidFace } from "../draw/colour.js";
 
 const ENOUGH = 4.5;
 const glassOver = (r) => (r.glassType === "none" ? r.wallColor : blendHex(r.wallColor, r.glassColor, r.glassOpacity * 0.85));
@@ -53,7 +53,7 @@ function settle(r, wanted) {
   r.mutedColor = muted();
   r.inkColor = adjustForContrast(r.inkColor, r.nodeSurface, 9.0);
   if (contrastRatio(r.inkColor, r.nodeSurface) < ENOUGH) r.inkColor = readableOnAll(r.inkColor, [r.nodeSurface]);
-  for (const field of Object.values(SOLID_FACES[r.nodeStyle] || {})) {
+  for (const field of Object.values(SOLID_FACES[fillStyleOf(r)] || {})) {
     const isRead = (fill) => contrastRatio(onSolid(fill).sub, fill) >= ENOUGH;
     for (let step = 1; !isRead(r[field]); step++) r[field] = blendHex(r[field], "#141517", step / 20);
   }
@@ -77,7 +77,7 @@ function adjustEach(recipe) {
   }
   r.mutedColor = adjustForContrast(r.mutedColor, r.wallColor, 4.7);
   r.mutedColor = adjustForContrast(r.mutedColor, glassOver(r), 4.7);
-  for (const field of Object.values(SOLID_FACES[r.nodeStyle] || {})) {
+  for (const field of Object.values(SOLID_FACES[fillStyleOf(r)] || {})) {
     const { sub } = onSolid(r[field]);
     if (contrastRatio(sub, r[field]) < ENOUGH) r[field] = adjustForContrast(r[field], sub, 4.7);
   }

@@ -1,4 +1,4 @@
-import { solidFace } from "../draw/colour.js";
+import { fillStyleOf, solidFace } from "../draw/colour.js";
 import { isFineLine, lineWidth } from "../draw/connector.js";
 import { FACES } from "../draw/faces.js";
 import { edgeOf, isGround } from "../draw/material.js";
@@ -27,10 +27,10 @@ export function buildPromptFromRecipe(r, name, lang) {
   const [edge, heroEdge] = [false, true].map((isHero) => FACES[r.nodeStyle]?.edge?.(r, isHero));
   const heroLine = heroEdge ? heroEdge : r.nodeStyle === "balcony" ? r.trimColor : solidFace(r, "hero") ? r.inkColor : r.accentColor;
   const heroWidth = r.nodeStyle === "balcony" ? PLAQUE_RIM : OUTLINE[r.nodeStyle] || line + 0.25;
-  const blocks = r.nodeStyle === "solid-hero" ? (en ? ` Start boxes are solid ${r.inkColor}, decisions solid ${r.accentColor}, both with reversed text.` : `起點為 ${r.inkColor} 實心、判斷菱形為 ${r.accentColor} 實心，都用反白字。`)
+  const blocks = fillStyleOf(r) === "solid-hero" ? (en ? ` Start boxes are solid ${r.inkColor}, decisions solid ${r.accentColor}, both with reversed text.` : `起點為 ${r.inkColor} 實心、判斷菱形為 ${r.accentColor} 實心，都用反白字。`)
     : r.nodeStyle === "station-sign" ? (en ? ` Bands are ${r.accentColor} with an ${r.inkColor} marker. Input nodes are solid ${r.inkColor}; decisions and sandboxed nodes are solid ${r.trimColor}.` : `色帶為 ${r.accentColor}、中央標記為 ${r.inkColor}。輸入端節點為 ${r.inkColor} 實心，判斷菱形與沙箱節點為 ${r.trimColor} 實心。`)
     : r.nodeStyle === "balcony" ? (en ? ` Railings are ${r.inkColor} and cornices ${r.nodeSecondary}.` : `欄杆為 ${r.inkColor}、石簷為 ${r.nodeSecondary}。`)
-    : r.nodeStyle !== "color-block" ? ""
+    : fillStyleOf(r) !== "color-block" ? ""
     : en ? ` Input nodes are solid ${r.linkColor}, sandboxed nodes solid ${r.trimColor}; every outline is ${r.inkColor}.`
     : `輸入端節點為 ${r.linkColor} 實心、沙箱節點為 ${r.trimColor} 實心，所有外框都用 ${r.inkColor}。`;
 

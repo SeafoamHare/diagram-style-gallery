@@ -1,6 +1,6 @@
 import { CYL_RY, HEX_INSET } from "../layout/shape.js";
 import { FONT, LINE, escapeHtml } from "../text.js";
-import { blendHex, hexToRgbStr, isDarkHex, legible, onSolid, solidFace } from "./colour.js";
+import { blendHex, fillStyleOf, hexToRgbStr, isDarkHex, legible, onSolid, solidFace } from "./colour.js";
 import { FACES } from "./faces.js";
 import { FONT_MONO, FONT_SANS } from "./fonts.js";
 import { handLine, handOutline } from "./line.js";
@@ -40,6 +40,7 @@ export function renderNodeBox(r, p, opts) {
   const heroSw = Math.max(1.2, sw + 0.25);
 
   const isHero = kind === "hero";
+  const fillStyle = fillStyleOf(r);
   const solid = solidFace(r, kind);
   const isDashed = kind === "opt" || kind === "sandbox";
 
@@ -49,7 +50,7 @@ export function renderNodeBox(r, p, opts) {
   let strokeW = sw;
 
   if (kind === "hero") {
-    fill = r.nodeStyle === "wood-core" ? `url(#${p}-wood-grain)` : r.nodeHeroFill;
+    fill = fillStyle === "wood-core" ? `url(#${p}-wood-grain)` : r.nodeHeroFill;
     stroke = r.accentColor;
     strokeW = heroSw;
   } else if (kind === "sandbox") {
@@ -72,8 +73,8 @@ export function renderNodeBox(r, p, opts) {
     stroke = r.mutedColor;
   }
   if (solid) fill = solid;
-  if (solid || r.nodeStyle === "color-block") stroke = r.inkColor;
-  if (r.nodeStyle === "color-block") strokeW = Math.max(sw, r.strokeWeight);
+  if (solid || fillStyle === "color-block") stroke = r.inkColor;
+  if (fillStyle === "color-block") strokeW = Math.max(sw, r.strokeWeight);
   if (OUTLINE[r.nodeStyle]) strokeW = isDashed ? Math.min(2, OUTLINE[r.nodeStyle]) : OUTLINE[r.nodeStyle];
   if (r.nodeStyle === "interchange" && kind === "input") stroke = r.inkColor;
   if (r.nodeStyle === "balcony" && isHero) [stroke, strokeW] = [r.trimColor, PLAQUE_RIM];
@@ -128,7 +129,7 @@ export function renderNodeBox(r, p, opts) {
       }
     } else if (r.nodeStyle === "station-sign") {
       const inset = Math.max(0.7, rx * 0.6);
-      const [strip, spot] = isHero ? [rev.title, r.inkColor] : [r.accentColor, solid ? rev.title : r.inkColor];
+      const [strip, spot] = isHero && rev ? [rev.title, r.inkColor] : [r.accentColor, rev ? rev.title : r.inkColor];
       const thick = isTight ? 4 : 7;
       trim = stationBand({ x: x + inset, y: y + h - thick - 3.5, w: w - inset - 4 }, thick, strip, spot);
       lift = tag && !isTight && h < 90 ? 8 : 5;
@@ -180,9 +181,10 @@ export function renderNodeBox(r, p, opts) {
 export function renderDiamond(r, p, cx, cy, rxHalf, ryHalf, label, isHero, block) {
   const pts = `${cx},${cy - ryHalf} ${cx + rxHalf},${cy} ${cx},${cy + ryHalf} ${cx - rxHalf},${cy}`;
   const fxAttr = r.shadowMode !== "none" ? ` filter="url(#${p}-node-fx)"` : "";
-  const solid = solidFace(r, isHero || r.nodeStyle === "solid-hero" ? "hero" : "sandbox");
+  const fillStyle = fillStyleOf(r);
+  const solid = solidFace(r, isHero || fillStyle === "solid-hero" ? "hero" : "sandbox");
   const fill = solid || isHero
-    ? solid || (r.nodeStyle === "wood-core" ? `url(#${p}-wood-grain)` : r.nodeHeroFill)
+    ? solid || (fillStyle === "wood-core" ? `url(#${p}-wood-grain)` : r.nodeHeroFill)
     : r.nodeSurface;
   const isPlaque = r.nodeStyle === "balcony" && isHero;
   const face = FACES[r.nodeStyle];

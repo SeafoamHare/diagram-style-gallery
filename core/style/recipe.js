@@ -1,4 +1,4 @@
-import { adjustForContrast, blendHex, clamp, hexToRgb, isDarkHex, rgbToHex } from "../draw/colour.js";
+import { adjustForContrast, blendHex, clamp, fillStyleOf, hexToRgb, isDarkHex, rgbToHex } from "../draw/colour.js";
 import { RECIPE } from "./generated.js";
 
 const oneOf = (options) => (v) => (typeof v === "string" && options.includes(v) ? v : undefined);
@@ -55,7 +55,7 @@ export function withMainColor(recipe, hex) {
   return {
     ...recipe,
     accentColor: seen,
-    linkColor: recipe.nodeStyle === "color-block" ? recipe.linkColor : seen,
+    linkColor: fillStyleOf(recipe) === "color-block" ? recipe.linkColor : seen,
     nodeHeroFill: blendHex(recipe.nodeSurface, seen, isDarkHex(recipe.nodeSurface) ? 0.2 : 0.11),
   };
 }

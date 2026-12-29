@@ -2,6 +2,7 @@
   "required": ["nodeStyle", "nodeSurface", "nodeSecondary", "nodeHeroFill", "nodeRadius"],
   "properties": {
     "nodeStyle": { "$ref": "nodeStyle.json" },
+    "nodeFill": { "$ref": "nodeStyle.json" },
     "nodeSurface": { "$ref": "../../colour.schema.json" },
     "nodeSecondary": { "$ref": "../../colour.schema.json" },
     "nodeHeroFill": { "$ref": "../../colour.schema.json" },

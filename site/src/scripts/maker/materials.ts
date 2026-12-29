@@ -37,6 +37,7 @@ export function chooseFill(fill: string) {
     changeRecipe({ glassType: fill, glassEdge: edge || undefined, ...(edge ? paneOf(fill) : lookOf(fill)) });
   }
 }
+export const chooseNodeFill = (nodeFill: string) => changeRecipe({ nodeFill: nodeFill || undefined });
 export function chooseEdge(edge: string) {
   const fill = fillOf(state.recipe);
   if (fill === TINT) changeRecipe({ glassType: edge, glassEdge: undefined, ...lineOf(edge) });
@@ -112,6 +113,7 @@ export function shuffle() {
   if (!isLocked("nodes")) {
     Object.assign(r, {
       nodeStyle: oneOf(any.nodeStyle),
+      nodeFill: undefined,
       nodeRadius: oneOf(any.nodeRadius),
     }, isDark ? surfacesOnDark(r.wallColor) : {
       nodeSurface: oneOf(light.nodeSurface),

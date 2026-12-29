@@ -1,4 +1,4 @@
-import { blendHex, clamp, hexToRgbStr, isDarkHex } from "./colour.js";
+import { blendHex, clamp, fillStyleOf, hexToRgbStr, isDarkHex } from "./colour.js";
 import { CORNERS, arcade, garden, harbourBridge, mosaic, palaceWall, rug, scaffold, stoneGate } from "./grounds.js";
 import { glassArches, railing } from "./signs.js";
 import { isSkyline } from "./skyline.js";
@@ -41,7 +41,7 @@ export function renderGlassPane(r, p, x, y, w, h) {
   if (r.glassType === "none") {
     const fill = darkWall ? "rgba(255,255,255,0.03)" : "rgba(26,28,32,0.025)";
     if (edge) return GROUNDS[edge](r, { x, y, w, h }, `fill="${fill}" ${hit}`);
-    const heavy = r.nodeStyle === "color-block";
+    const heavy = fillStyleOf(r) === "color-block";
     const stroke = heavy ? r.inkColor : darkWall ? "rgba(255,255,255,0.14)" : "rgba(26,28,32,0.14)";
     const rx = r.nodeRadius > 0 ? Math.min(r.nodeRadius, 4) : 0;
     return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${heavy ? r.strokeWeight : 0.9}" ${hit}/>`;
