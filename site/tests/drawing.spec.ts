@@ -563,6 +563,34 @@ test.describe("style, colour and highlight", () => {
     expect(await markup(page)).not.toContain('width="34" height="19.5"');
   });
 
+  test("more than one box can be highlighted, and taking one off keeps the others", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("一 -> 二\n二 -> 三\n三 -> 四");
+    await expect(page.locator('#composerStage [data-node="四"]')).toHaveCount(1);
+    const plain = await markup(page);
+    const highlight = async (name: string) => {
+      await page.click(`#composerStage [data-node="${name}"]`);
+      await page.click("#btnBoxFocus");
+      await page.keyboard.press("Escape");
+    };
+    await highlight("一");
+    await highlight("三");
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":["一","三"]');
+    const both = await markup(page);
+    await page.click('#composerStage [data-node="三"]');
+    await expect(page.locator("#btnBoxFocus")).toHaveAttribute("aria-pressed", "true");
+    await page.fill("#boxName", "收尾");
+    await page.click("#boxEdit .btn-accent");
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":["一","收尾"]');
+    await highlight("一");
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":"收尾"');
+    await highlight("收尾");
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":""');
+    await source(page).fill("一 -> 二\n二 -> 三\n三 -> 四");
+    await expect.poll(() => markup(page)).toBe(plain);
+    expect(both).not.toBe(plain);
+  });
+
   test("a box is renamed, highlighted and followed by another one on the picture itself", async ({ page }) => {
     await page.goto("./#composer");
     await source(page).fill("一 -> 二\n二 -> 三");

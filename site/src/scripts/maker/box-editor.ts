@@ -1,4 +1,5 @@
 import { addAfter, rename } from "../../../../core/edit.js";
+import { focusOf } from "../../../../core/plan.js";
 import type { OwnDrawing } from "../../../../core/types";
 import { byId, closest, isTouch } from "../dom";
 import { t } from "../language";
@@ -100,7 +101,7 @@ function renameBox() {
   }
   if (renamed.source === state.mine.source && renamed.id === editing.id) return;
   editing.id = renamed.id;
-  changeDiagram({ source: renamed.source, focus: before.focus === startId ? renamed.id : before.focus });
+  changeDiagram({ source: renamed.source, focus: renamedIn(before.focus, startId, renamed.id) });
 }
 function settle() {
   clearTimeout(timer);
@@ -124,12 +125,17 @@ function cancel() {
   close();
   focusBox(startId);
 }
+const highlighted = (): string[] => (state.mine.graph?.nodes ?? []).filter((node: { role?: string }) => node.role === "core").map((node: { id: string }) => node.id);
+const renamedIn = (focus: OwnDrawing["focus"], from: string, to: string) =>
+  (Array.isArray(focus) ? focus.map((one) => (one === from ? to : one)) : focus === from ? to : focus);
 function toggleFocus() {
   settle();
   if (!editing) return;
-  const focus = boxNamed(editing.id)?.role === "core" ? "" : editing.id;
-  editing.before.focus = focus && editing.startId;
-  changeDiagram({ source: textNow(), focus });
+  const { id, startId } = editing;
+  const others = highlighted().filter((one) => one !== id);
+  const ids = boxNamed(id)?.role === "core" ? others : [...others, id];
+  editing.before.focus = focusOf(ids.map((one) => (one === id ? startId : one)));
+  changeDiagram({ source: textNow(), focus: focusOf(ids) });
 }
 function addNext() {
   settle();

@@ -1,6 +1,7 @@
 import { readDecorations } from "./draw/decorations.js";
 import { readLooks } from "./draw/looks.js";
 import { PAPERS } from "./paper.js";
+import { readFocus } from "./plan.js";
 import { REPO, SITE } from "./project.js";
 import { OPTIONAL_FIELDS, sanitizeRecipe } from "./style/recipe.js";
 
@@ -94,7 +95,7 @@ export function decodeRecipe(code, base) {
       name: String(name || "").slice(0, 60),
       diagram: DIAGRAMS[diagram] || "architecture",
       recipe,
-      mine: hasMine ? { source: source.slice(0, MAX_SOURCE), title: String(title || "").slice(0, 120), ...(typeof focus === "string" && { focus: focus.slice(0, 200) }), ...(/^(?:LR|TD)$/.test(dir) && { dir }), ...(Object.hasOwn(PAPERS, paper) && { paper }), ...(decorations && { decorations }), ...(looks && Object.keys(looks).length && { looks }) } : null,
+      mine: hasMine ? { source: source.slice(0, MAX_SOURCE), title: String(title || "").slice(0, 120), ...(readFocus(focus) !== undefined && { focus: readFocus(focus) }), ...(/^(?:LR|TD)$/.test(dir) && { dir }), ...(Object.hasOwn(PAPERS, paper) && { paper }), ...(decorations && { decorations }), ...(looks && Object.keys(looks).length && { looks }) } : null,
     };
   } catch { return null; }
 }

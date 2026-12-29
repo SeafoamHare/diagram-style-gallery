@@ -2,10 +2,27 @@ import { fit, layout } from "./layout/index.js";
 import { PAPERS } from "./paper.js";
 import { parse } from "./parse/index.js";
 
+export const MOST_FOCUS = 300;
+/**
+ * @param {unknown} focus
+ * @returns {string | string[] | undefined}
+ */
+export function readFocus(focus) {
+  if (typeof focus === "string") return focus.slice(0, 200);
+  if (!Array.isArray(focus)) return undefined;
+  const ids = [...new Set(focus.filter((id) => typeof id === "string").map((id) => id.slice(0, 200)))].slice(0, MOST_FOCUS);
+  return focusOf(ids);
+}
+/** @param {string | string[] | undefined} focus */
+export const focusList = (focus) => (focus === undefined ? [] : [focus].flat().filter(Boolean));
+/** @param {string[]} ids */
+export const focusOf = (ids) => (ids.length === 1 ? ids[0] : ids.length ? ids : "");
+
 function applyFocus(graph, focus) {
-  if (focus === undefined || (focus && !graph.nodes.some((n) => n.id === focus))) return;
+  const ids = focusList(focus);
+  if (focus === undefined || (ids.length && !graph.nodes.some((n) => ids.includes(n.id)))) return;
   for (const n of graph.nodes) {
-    if (n.id === focus) n.role = "core";
+    if (ids.includes(n.id)) n.role = "core";
     else if (n.role === "core") n.role = "service";
   }
 }

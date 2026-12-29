@@ -1,3 +1,4 @@
+import { readFocus } from "../../../../core/plan.js";
 import { readDecorations } from "../../../../core/draw/decorations.js";
 import { readLooks } from "../../../../core/draw/looks.js";
 import { PAPERS } from "../../../../core/paper.js";
@@ -14,7 +15,7 @@ const isDrawing = (value: unknown): value is Raw & { source: string } => typeof 
 export const toKeep = ({ source, title, focus, dir, paper, decorations, looks }: Raw & { source: string } | OwnDrawing): OwnDrawing => ({
   source,
   title: String(title || ""),
-  focus: typeof focus === "string" ? focus : undefined,
+  focus: readFocus(focus),
   dir: typeof dir === "string" && /^(?:LR|TD)$/.test(dir) ? dir : undefined,
   paper: typeof paper === "string" && Object.hasOwn(PAPERS, paper) ? paper : undefined,
   decorations: readDecorations(decorations),

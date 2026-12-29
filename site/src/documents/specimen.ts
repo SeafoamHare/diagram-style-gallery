@@ -16,7 +16,7 @@ export interface Specimen {
 }
 
 const ROLES: [Role, number, number, string, string][] = [
-  ["focal", 332, 268, "主焦點（全圖唯一）", "Focal node (exactly one)"],
+  ["focal", 332, 268, "主焦點（可以不只一個）", "Focal node (may be more than one)"],
   ["service", 332, 132, "一般服務", "Service"],
   ["input", 52, 132, "使用者／輸入端", "User or input"],
   ["external", 704, 56, "外部系統", "External system"],

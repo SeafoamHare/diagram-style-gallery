@@ -1,3 +1,4 @@
+import { focusList } from "../../../../core/plan.js";
 import { isDarkHex } from "../../../../core/draw/colour.js";
 import { renderUserDiagram } from "../../../../core/draw/diagram.js";
 import { exampleMeta } from "../../../../core/draw/examples/index.js";
@@ -30,7 +31,7 @@ export const pictureNow = (prefix: string, marksZones = false) => (state.kind ==
 
 function nameBoxes() {
   const boxes = boxesOnStage();
-  const start = boxes.find((box) => box.dataset.node === state.mine.focus) ?? boxes[0];
+  const start = boxes.find((box) => focusList(state.mine.focus).includes(box.dataset.node ?? "")) ?? boxes[0];
   for (const box of boxes) {
     const { node = "" } = box.dataset;
     box.setAttribute("tabindex", box === start ? "0" : "-1");
