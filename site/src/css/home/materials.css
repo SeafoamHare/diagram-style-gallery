@@ -32,6 +32,20 @@
     var(--sw-bg);
 }
 
+[data-glass-fill="light"] .mat-preview,
+[data-glass-fill="accent"] .mat-preview,
+[data-glass-fill="link"] .mat-preview,
+[data-glass-fill="trim"] .mat-preview,
+[data-glass-fill="ink"] .mat-preview {
+  background: var(--sw-face);
+  border: 1px solid rgba(30, 32, 36, 0.22);
+}
+[data-glass-fill="wood"] .mat-preview {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 5px, rgba(140, 98, 60, 0.22) 5px 6px, transparent 6px 13px, rgba(140, 98, 60, 0.14) 13px 14px),
+    var(--sw-face);
+  border: 1px solid rgba(30, 32, 36, 0.22);
+}
 [data-glass-fill="none"] .mat-preview {
   border: 1px dashed rgba(30, 32, 36, 0.35);
   background: transparent;

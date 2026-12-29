@@ -1,12 +1,11 @@
 import { edgeStyleOf } from "../../../../core/draw/colour.js";
-import { BOX_FILLS, boxRecipe, zoneRecipe } from "../../../../core/draw/looks.js";
-import { TINT, isGround } from "../../../../core/draw/material.js";
+import { FILLS, boxRecipe, fillIn, zoneRecipe } from "../../../../core/draw/looks.js";
+import { getGlassMaskColor, isGround } from "../../../../core/draw/material.js";
 import { menuLabel, optionsOf } from "../../../../core/style/labels.js";
 import { escapeHtml } from "../../../../core/text.js";
 import type { ItemLook, Recipe } from "../../../../core/types";
 import { byId } from "../dom";
 import { isEnglish, language, t } from "../language";
-import { NODE_FILLS, nameOf } from "./choices";
 import { changeDiagram, textNow } from "./diagram";
 import { boxNamed, isMine, onChange, onPictureChange, state, zoneNamed } from "./state";
 
@@ -16,9 +15,9 @@ const label = (field: keyof Recipe, id: string) => menuLabel(field, id, language
 const glasses = (isEdge: boolean): Choice[] => optionsOf("glassType").filter((id) => isGround({ glassType: id }) === isEdge).map((id) => [id, label("glassType", id)]);
 
 function choicesFor(isZone: boolean): Record<"fill" | "edge", Choice[]> {
-  if (isZone) return { fill: [[TINT, t("淡色塊")], ...glasses(false)], edge: [["none", t("不加造型")], ...glasses(true)] };
-  const fillName = (id: string) => (id === "solid" ? t("實心") : nameOf(NODE_FILLS.find((one) => one.value === id) ?? { zh: id, en: id }));
-  return { fill: BOX_FILLS.map((id) => [id, fillName(id)]), edge: optionsOf("nodeStyle").filter((id) => edgeStyleOf(id) === id).map((id) => [id, label("nodeStyle", id)]) };
+  const fill = FILLS.map((id: string): Choice => [id, label("heroFace", id)]);
+  if (isZone) return { fill, edge: [["none", t("不加造型")], ...glasses(true)] };
+  return { fill, edge: optionsOf("nodeStyle").filter((id) => edgeStyleOf(id) === id).map((id) => [id, label("nodeStyle", id)]) };
 }
 
 export function describeLooks(looks: Record<string, ItemLook>) {
@@ -27,7 +26,7 @@ export function describeLooks(looks: Record<string, ItemLook>) {
     const name = zone ? zone.title || id : boxNamed(id)?.lines[0];
     if (!name) return [];
     const choices = choicesFor(Boolean(zone));
-    const named = (part: "fill" | "edge") => choices[part].find(([value]) => value === look[part])?.[1];
+    const named = (part: "fill" | "edge") => choices[part].find(([value]) => value === (part === "fill" ? fillIn(look) : look[part]))?.[1];
     const parts = ([["fill", "fillColour", "底色"], ["edge", "edgeColour", "邊框"]] as const).flatMap(([style, colour, heading]) => {
       const said = [named(style), look[colour]].filter(Boolean).join(" ");
       return said ? [`${t(heading)} ${said}`] : [];
@@ -40,11 +39,11 @@ function coloursOf(id: string, isZone: boolean, look: ItemLook) {
   const r = state.recipe;
   if (isZone) {
     const zone = zoneRecipe(r, look);
-    return [zone.glassColor, zone.glassBorderColor];
+    return [zone.zoneFace ? getGlassMaskColor(zone) : zone.glassColor, zone.glassBorderColor];
   }
   const { paint } = boxRecipe(r, look);
   const isCore = boxNamed(id)?.role === "core";
-  return [paint.face ?? (isCore ? r.nodeHeroFill : r.nodeSurface), paint.line ?? r.inkColor];
+  return [paint.face ?? paint.colour ?? (isCore ? r.nodeHeroFill : r.nodeSurface), paint.line ?? r.inkColor];
 }
 
 interface Item { id: string; isZone: boolean }
@@ -68,7 +67,7 @@ function renderParts({ id, isZone }: Item) {
   for (const part of ["fill", "edge"] as const) {
     const select = byId<HTMLSelectElement>(part === "fill" ? "lookFill" : "lookEdge");
     select.innerHTML = [["", t("跟著全圖")] as Choice, ...choices[part]].map(([value, name]) => `<option value="${value}">${name}</option>`).join("");
-    select.value = (part === "edge" && !isZone && look.edge ? edgeStyleOf(look.edge) : look[part]) ?? "";
+    select.value = (part === "fill" ? fillIn(look) : !isZone && look.edge ? edgeStyleOf(look.edge) : look[part]) ?? "";
   }
   ["lookFillColour", "lookEdgeColour"].forEach((field, i) => { byId<HTMLInputElement>(field).value = colours[i]; });
 }

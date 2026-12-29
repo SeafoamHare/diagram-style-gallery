@@ -349,6 +349,41 @@ test.describe("style, colour and highlight", () => {
     await expect(glass.locator(".layer-mini")).not.toContainText("宮牆");
   });
 
+  test("zones and nodes offer the same fills; a zone takes a face and corners, and a box takes glass with its haze", async ({ page }) => {
+    await page.goto("./#composer/mine/concrete-fluted");
+    await page.click("#advanced > summary");
+    await page.click('[data-cdiag="architecture"]');
+    await expect(page.locator(".layer-name")).toHaveText(["底牆材質", "空間光影", "分區", "節點", "色彩、動線與字體"]);
+    await page.click('[data-toggle-layer="glass"]');
+    await page.click('[data-toggle-layer="nodes"]');
+    const [glass, nodes] = [page.locator("#layer-glass"), page.locator("#layer-nodes")];
+    const zoneFills = await glass.locator("[data-glass-fill] .mat-label").allTextContents();
+    expect(zoneFills).toHaveLength(13);
+    await expect(nodes.locator("[data-box-face]")).toHaveText(zoneFills);
+    await expect(nodes.locator("[data-hero-face]")).toHaveText(zoneFills);
+
+    await page.click('[data-glass-fill="wood"]');
+    await expect.poll(() => markup(page)).toContain('-zone-grain"');
+    await expect(glass.locator(".layer-mini")).toContainText("檜木紋");
+    await expect(glass.locator("[data-zone-radius].active")).toHaveAttribute("data-zone-radius", "");
+    const before = await markup(page);
+    await page.click('[data-zone-radius="6"]');
+    await expect.poll(() => markup(page)).not.toBe(before);
+    await page.click('[data-glass-edge="garden"]');
+    await expect(glass.locator("[data-glass-fill].active")).toHaveAttribute("data-glass-fill", "wood");
+    await expect(glass.locator("[data-zone-radius]")).toHaveCount(0);
+    await page.click('[data-glass-fill="accent"]');
+    await expect(glass.locator(".face-note")).toContainText("色彩、動線與字體");
+
+    await expect(nodes.locator('[data-range="nodeGlassOpacity"]')).toHaveCount(0);
+    await page.click('[data-box-face="smoked"]');
+    await expect(nodes.locator('[data-range="nodeGlassOpacity"]')).toBeVisible();
+    await expect.poll(() => markup(page)).toContain("-pane-smoked-");
+    await page.click('[data-box-face="none"]');
+    await expect(nodes.locator('[data-swatch-field="nodeSurface"]')).toHaveCount(0);
+    await expect(nodes.locator('[data-range="nodeGlassOpacity"]')).toHaveCount(0);
+  });
+
   test("a box takes its fill and its edge apart, and keeps the fill when the edge changes", async ({ page }) => {
     await page.goto("./#composer/mine/concrete-fluted");
     await page.click("#advanced > summary");
@@ -667,10 +702,10 @@ test.describe("style, colour and highlight", () => {
     await page.keyboard.press("Escape");
     await page.click("#advanced > summary");
     await expect(page.locator("#lookItem")).toHaveValue("box:b");
-    await page.selectOption("#lookFill", "solid");
+    await page.selectOption("#lookFill", "accent");
     await page.selectOption("#lookEdge", "sketchy");
     await page.locator("#lookEdgeColour").fill("#e0a030");
-    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"b":{"fill":"solid","edge":"sketchy","edgeColour":"#e0a030"}');
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"b":{"fill":"accent","edge":"sketchy","edgeColour":"#e0a030"}');
     await expect(page.locator('#composerStage [data-node="b"] [stroke="#e0a030"]').first()).toBeAttached();
     await expect(page.locator('#composerStage [data-node="a"] [stroke="#e0a030"]')).toHaveCount(0);
     await page.click("#btnCompUndo");
@@ -680,7 +715,7 @@ test.describe("style, colour and highlight", () => {
     await expect.poll(() => stored(page, "dsg_my_diagram_v1")).not.toContain('"looks"');
 
     await page.selectOption("#lookItem", "box:b");
-    await page.selectOption("#lookFill", "solid");
+    await page.selectOption("#lookFill", "accent");
     const zone = page.locator('#composerStage [data-zone="api"]');
     const at = await zone.boundingBox();
     await page.mouse.click(at!.x + 6, at!.y + at!.height - 6);
@@ -693,13 +728,13 @@ test.describe("style, colour and highlight", () => {
     const looked = await markup(page);
 
     await source(page).fill("flowchart LR\nsubgraph api [後台]\n  a[收單] --> pay[付款]\nend\npay --> c[出貨]");
-    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"pay":{"fill":"solid"}');
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"pay":{"fill":"accent"}');
     const friend = await visitor();
     await friend.goto(await copiedBy(page, () => page.click("#btnCompShare")));
     await expect.poll(() => markup(friend)).toBe(await markup(page));
     expect(looked).not.toBe(plain);
     const told = await copiedBy(page, async () => { await page.click("#moreMenu > summary"); await page.click("#btnCompCopyPrompt"); });
-    expect(told).toContain("這些方塊和分區用自己的樣子，其他照上面的設定：「付款」：底色 實心；分區「後台」：底色 淡色塊、邊框 宮牆");
+    expect(told).toContain("這些方塊和分區用自己的樣子，其他照上面的設定：「付款」：底色 主色實心；分區「後台」：底色 淡色塊、邊框 宮牆");
 
     await page.click('#composerStage [data-node="pay"]');
     await expect(page.locator("#lookItem")).toHaveValue("box:pay");
