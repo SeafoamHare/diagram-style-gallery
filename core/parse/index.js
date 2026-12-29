@@ -12,6 +12,8 @@ import { STEP_ARROW, WISH, untab } from "./wording.js";
 const MAX_NODES = 80;
 const MAX_EDGES = 160;
 const kinds = { sequenceDiagram: { parse: parseSequence }, stateDiagram: { toFlow: stateToFlow } };
+const MERMAID_ONLY = /^(?:subgraph|class|classDef|style|linkStyle)\s|:::/;
+const MERMAID_LIKE = /[[{|]|--[^->\s]|--\s+\S.*--|~~~|^end$/;
 
 /**
  * @param {string} source
@@ -89,7 +91,7 @@ function parseGraph(raw) {
     else { statements.shift(); typed.shift(); }
   }
   const linked = statements.some((s) => /--|==|-\.|~~~|^\w[\w-]*\s*[[({]/.test(s.text));
-  const mermaid = statements.some((s) => /^(?:subgraph|class|classDef|style|linkStyle)\s|:::/.test(s.text) || ((head || linked) && /[[{|]|--[^->\s]|--\s+\S.*--|~~~|^end$/.test(s.text)))
+  const mermaid = statements.some((s) => MERMAID_ONLY.test(s.text) || ((head || linked) && MERMAID_LIKE.test(s.text)))
     || ((head || typed.some((s) => /--|==|-\./.test(s.text))) && linked && statements.some((s) => /\s&\s/.test(s.text)));
   if (!mermaid && !head && typed.length === 1 && WISH.test(typed[0].text) && !STEP_ARROW.test(typed[0].text)) throw new ParseError(1, "wish");
   if (!mermaid && (!head || statements.some((s) => !/[-=.]{2,}/.test(s.text) || /[-=.]>\s*[^\s>-]+\s+[^\s<=.-]/.test(s.text)))) {
@@ -99,7 +101,19 @@ function parseGraph(raw) {
     const steps = parseSteps(pickSteps(typed), direction);
     return { ...steps, title: title || steps.title };
   }
-  return { title, alt, auto: !direction, direction: direction || "LR", ...readFlow(statements) };
+  try {
+    return { title, alt, auto: !direction, direction: direction || "LR", ...readFlow(statements) };
+  } catch (err) {
+    throw head ? err : blamedOn(err, statements, typed);
+  }
+}
+
+function blamedOn(err, statements, typed) {
+  if (!(err instanceof ParseError) || err.code !== "syntax" || statements.some((s) => MERMAID_ONLY.test(s.text))) return err;
+  const at = statements.findIndex((s) => MERMAID_LIKE.test(s.text));
+  if (at < 0 || statements[at].line <= err.line) return err;
+  const { text, line } = typed[at];
+  return new ParseError(line, "syntax", (text.match(/[^\s>-]*[[{|]\S*/)?.[0] ?? text).slice(0, 40));
 }
 
 function finish(graph) {

@@ -147,11 +147,21 @@ test("no text is dropped from names with brackets, and labels keep their arrows"
   assert.deepEqual(g.nodes.map((n) => n.lines[0]), ["出貨(黑貓)", "x -> y", "Postgres"]);
 });
 
+test("steps with a stray bracket are blamed on the line with the bracket, not on a name with a space before it", () => {
+  const blamed = (src) => { const r = parse(src); assert.equal(r.ok, false, src); return [r.error.line, r.error.code, r.error.detail]; };
+  assert.deepEqual(blamed("Order -> Check stock\nCheck stock -> ["), [2, "syntax", "["]);
+  assert.deepEqual(blamed("客戶下單 -> 確認庫存\n確認庫存 -> ["), [2, "syntax", "["]);
+  assert.deepEqual(blamed("Order -> Check stock\nCheck stock -> Ship\nShip -> B[出貨"), [3, "syntax", "B[出貨"]);
+  assert.deepEqual(blamed("Order -> Check stock\nsubgraph x"), [1, "syntax", "stock"]);
+});
+
 test("errors name the line and the reason", () => {
   const fail = (src) => { const r = parse(src); assert.equal(r.ok, false, src); return [r.error.line, r.error.code]; };
   assert.deepEqual(fail(""), [1, "empty"]);
   assert.deepEqual(fail("erDiagram\nA ||--o{ B : has"), [1, "unsupported"]);
   assert.deepEqual(fail("graph TD\nA-->B\nA-->[oops"), [3, "syntax"]);
+  assert.deepEqual(fail("A[x] --> B\nB --> Check stock"), [2, "syntax"]);
+  assert.deepEqual(fail("graph TD\nOrder --> Check stock\nA[x]"), [2, "syntax"]);
   assert.deepEqual(fail("graph TD\nA[no close-->B"), [2, "unclosed"]);
   assert.deepEqual(fail("graph TD\nA-->"), [2, "dangling"]);
   assert.deepEqual(fail("graph TD\nsubgraph X\nA"), [3, "noend"]);
