@@ -690,40 +690,51 @@ test.describe("style, colour and highlight", () => {
     await expect(page.locator('#composerStage [data-node="兩"]')).toBeFocused();
   });
 
-  test("one box and one zone take their own fill and edge in the advanced settings, and keep them through a rename and a link", async ({ page, visitor }) => {
+  test("one box and one zone take their own fill and edge in the zone and node layers, and keep them through a rename and a link", async ({ page, visitor }) => {
     await page.goto("./#composer");
     await source(page).fill("flowchart LR\nsubgraph api [後台]\n  a[收單] --> b[付款]\nend\nb --> c[出貨]");
     await expect(boxes(page)).toHaveCount(3);
     const plain = await markup(page);
     const payBox = () => page.locator('#composerStage [data-node="b"]').innerHTML();
     const plainBox = await payBox();
-    await expect(page.locator("#boxEdit #lookFill")).toHaveCount(0);
+    await expect(page.locator("#lookSection")).toHaveCount(0);
     await page.click('#composerStage [data-node="b"]');
     await page.keyboard.press("Escape");
     await page.click("#advanced > summary");
-    await expect(page.locator("#lookItem")).toHaveValue("box:b");
-    await page.selectOption("#lookFill", "accent");
-    await page.selectOption("#lookEdge", "sketchy");
-    await page.locator("#lookEdgeColour").fill("#e0a030");
+    await page.click('[data-toggle-layer="nodes"]');
+    const nodes = page.locator('[data-look-scope="nodes"]');
+    await expect(nodes).toHaveValue("b");
+    await expect(page.locator("#layer-nodes .layer-mini")).toHaveText("只改「付款」");
+    await expect(page.locator("[data-node-edge]")).toHaveCount(0);
+    await page.click('[data-scope="nodes"][data-item-fill="accent"]');
+    await page.click('[data-scope="nodes"][data-item-edge="sketchy"]');
+    await page.locator('[data-scope="nodes"][data-item-colour="edgeColour"]').fill("#e0a030");
     await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"b":{"fill":"accent","edge":"sketchy","edgeColour":"#e0a030"}');
     await expect(page.locator('#composerStage [data-node="b"] [stroke="#e0a030"]').first()).toBeAttached();
     await expect(page.locator('#composerStage [data-node="a"] [stroke="#e0a030"]')).toHaveCount(0);
+    await expect(page.locator('[data-scope="nodes"][data-item-edge="sketchy"]')).toHaveClass(/active/);
     await page.click("#btnCompUndo");
     await page.click("#btnCompUndo");
     await page.click("#btnCompUndo");
     await expect.poll(payBox).toBe(plainBox);
     await expect.poll(() => stored(page, "dsg_my_diagram_v1")).not.toContain('"looks"');
+    await expect(page.locator('[data-scope="nodes"][data-item-edge=""]')).toHaveClass(/active/);
 
-    await page.selectOption("#lookItem", "box:b");
-    await page.selectOption("#lookFill", "accent");
+    await nodes.selectOption("");
+    await expect(page.locator("[data-node-edge]").first()).toBeVisible();
+    await expect(page.locator("[data-item-edge]")).toHaveCount(0);
+    await nodes.selectOption("b");
+    await page.click('[data-scope="nodes"][data-item-fill="accent"]');
     const zone = page.locator('#composerStage [data-zone="api"]');
     const at = await zone.boundingBox();
     await page.mouse.click(at!.x + 6, at!.y + at!.height - 6);
     await expect(page.locator("#boxEdit")).toBeHidden();
-    await expect(page.locator("#lookItem")).toHaveValue("zone:api");
-    await expect(page.locator("#lookItem option:checked")).toHaveText("分區「後台」");
-    await page.selectOption("#lookFill", "tint");
-    await page.selectOption("#lookEdge", "palace-wall");
+    const zones = page.locator('[data-look-scope="glass"]');
+    await expect(zones).toHaveValue("api");
+    await expect(zones.locator("option:checked")).toHaveText("後台");
+    await expect(page.locator("#layer-glass .layer-mini")).toHaveText("只改「後台」");
+    await page.click('[data-scope="glass"][data-item-fill="tint"]');
+    await page.click('[data-scope="glass"][data-item-edge="palace-wall"]');
     await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"api":{"fill":"tint","edge":"palace-wall"}');
     const looked = await markup(page);
 
@@ -737,12 +748,35 @@ test.describe("style, colour and highlight", () => {
     expect(told).toContain("這些節點和分區用自己的樣子，其他照上面的設定：「付款」：底色 主色實心；分區「後台」：底色 淡色塊、邊框 宮牆");
 
     await page.click('#composerStage [data-node="pay"]');
-    await expect(page.locator("#lookItem")).toHaveValue("box:pay");
-    await expect(page.locator("#btnLookReset")).toHaveText("改回全圖樣式");
-    await page.click("#btnLookReset");
-    await expect(page.locator("#btnLookReset")).toBeHidden();
-    await expect(page.locator("#lookFill")).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(nodes).toHaveValue("pay");
+    const reset = page.locator('[data-scope="nodes"][data-look-reset]');
+    await expect(reset).toHaveText("改回全圖樣式");
+    await reset.focus();
+    await page.keyboard.press("Enter");
+    await expect(reset).toHaveCount(0);
+    await expect(nodes).toBeFocused();
+    await expect(nodes).toHaveValue("pay");
     await expect.poll(() => stored(page, "dsg_my_diagram_v1")).not.toContain('"pay"');
+  });
+
+  test("the zone and node layers change the whole picture until one node or zone is picked", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("flowchart LR\nsubgraph api [後台]\n  a[收單] --> b[付款]\nend\nb --> c[出貨]");
+    await expect(boxes(page)).toHaveCount(3);
+    await page.click("#advanced > summary");
+    await page.click('[data-toggle-layer="nodes"]');
+    await expect(page.locator('[data-look-scope="nodes"]')).toHaveValue("");
+    await expect(page.locator('[data-look-scope="nodes"] option')).toHaveText(["全部節點", "收單", "付款", "出貨"]);
+    await page.click('[data-node-edge="sketchy"]');
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).not.toContain('"looks"');
+    await expect(page.locator('[data-node-edge="sketchy"]')).toHaveClass(/active/);
+
+    await page.click('[data-toggle-layer="glass"]');
+    await expect(page.locator('[data-look-scope="glass"] option')).toHaveText(["全部分區", "後台"]);
+    await page.click("#composerDiagSwitch button:nth-child(2)");
+    await expect(page.locator("[data-look-scope]")).toHaveCount(0);
+    await expect(page.locator("[data-node-edge]").first()).toBeVisible();
   });
 
   test("the example can be changed on the picture too", async ({ page }) => {

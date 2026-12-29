@@ -6,7 +6,7 @@ import { t } from "../language";
 import { decorateBox, isDecorating } from "./decoration-panel";
 import { changeDiagram, takeBack, textNow } from "./diagram";
 import { forgetSince, nextStep } from "./history";
-import { followLook, showLook, startItemLook } from "./item-look";
+import { followLook, showLook } from "./materials-panel";
 import { hintSays, keepInView, placeNear, sayInText } from "./popup";
 import { boxOnStage, itemKey, itemsOnStage } from "./preview";
 import { toKeep } from "./saved";
@@ -324,7 +324,6 @@ export function startBoxEditor() {
   byId("btnBoxNext").onclick = addStep;
   byId("btnBoxLink").onclick = startLinking;
   byId("btnBoxDelete").onclick = deleteThis;
-  startItemLook();
   byId("composerStage").addEventListener("keydown", moveOnStage);
   byId("composerStage").addEventListener("click", clickOnStage);
   document.addEventListener("keydown", (e) => {

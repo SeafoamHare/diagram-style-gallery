@@ -3,14 +3,16 @@ import { edgeStyleOf, isDarkHex, isPaint } from "../../../../core/draw/colour.js
 import { edgeOf, isGlass, isGround } from "../../../../core/draw/material.js";
 import { isSkyline, skylineIcon } from "../../../../core/draw/skyline.js";
 import { menuLabel, optionsOf, shortLabel } from "../../../../core/style/labels.js";
+import { escapeHtml } from "../../../../core/text.js";
 import type { Recipe } from "../../../../core/types";
 import { byId, closest, keepFocus } from "../dom";
 import { language, t } from "../language";
 import { COLOURS, type ColourField, NODE_FILLS, PAIRS, SIZES, limitsOf, nameOf } from "./choices";
 import { claim } from "./diagram";
+import { type Item, type Scope, changeItem, choicesFor, choose, chosenOf, coloursOf, itemIn, itemsIn, lookOf, resetItem, scopeOf } from "./item-look";
 import { LOCKED, UNLOCKED } from "./padlock";
 import { type Layer, TINT, chooseColour, chooseEdge, chooseFace, chooseFill, chooseNodeEdge, chooseNodeFill, choosePair, colourWith, fillOf, hasOwnFaces, isLocked, nodeFillOf, shuffle, toggleLock } from "./materials";
-import { changed, onChange, pictureChanged, state } from "./state";
+import { changed, onChange, onPictureChange, pictureChanged, state } from "./state";
 import { changeRecipe, recipeWith, remember } from "./style";
 
 type Choice = [value: string | number, label: string];
@@ -149,12 +151,75 @@ const coloursBody = () => `
   ${heading("標題字體與頁首飾條")}${pills("titleFont")}${pills("headerBar", ' style="margin-top:0.35rem"')}
   ${heading("圖的外框")}${pills("frame")}`;
 
+const ALL_OF: Record<Scope, string> = { glass: "全部分區", nodes: "全部節點" };
+function scopePicker(scope: Scope) {
+  const items = itemsIn(scope);
+  if (!items.length) return "";
+  const now = itemIn(scope)?.id ?? "";
+  const options: Choice[] = [["", t(ALL_OF[scope])], ...items.map(({ id, name }): Choice => [id, name.slice(0, 40)])];
+  return `<label class="look-scope"><span>${t("改哪裡")}</span><select data-look-scope="${scope}">${options.map(([id, name]) =>
+    `<option value="${escapeHtml(id)}"${id === now ? " selected" : ""}>${escapeHtml(name)}</option>`).join("")}</select></label>`;
+}
+type ItemColour = "fillColour" | "edgeColour";
+const ITEM_COLOURS: Record<Scope, Record<ItemColour, ColourField>> = {
+  glass: { fillColour: "glassColor", edgeColour: "glassBorderColor" },
+  nodes: { fillColour: "nodeSurface", edgeColour: "trimColor" },
+};
+const COLOUR_NAMES: Record<ItemColour, string> = { fillColour: "底色顏色", edgeColour: "邊框顏色" };
+const ofItem = (item: Item, data: string) => `data-scope="${scopeOf(item.isZone)}" ${data}`;
+function itemSwatches(item: Item, part: ItemColour) {
+  const now = coloursOf(item)[part];
+  const own = lookOf(item.id)[part]?.toLowerCase();
+  return `
+    ${heading(COLOUR_NAMES[part])}
+    <div class="c-swatch-row">
+      ${COLOURS[ITEM_COLOURS[scopeOf(item.isZone)][part]].map(({ hex, ...names }) => `<button class="c-swatch ${own === hex ? "selected" : ""}" style="background:${hex}" title="${nameOf(names)} ${hex}" aria-label="${nameOf(names)} ${hex}" ${ofItem(item, `data-item-swatch="${part}" data-val="${hex}"`)}></button>`).join("")}
+      <label class="c-picker-btn" title="${t("自訂任意顏色")}">
+        <input type="color" value="${now}" aria-label="${t(COLOUR_NAMES[part])}" ${ofItem(item, `data-item-colour="${part}"`)} />
+        <span>+</span>
+      </label>
+      <span class="c-hex-readout">${now}</span>
+    </div>`;
+}
+const asWhole = (): [string, string] => ["", t("跟著全圖")];
+const resetButton = (item: Item) => (Object.keys(lookOf(item.id)).length
+  ? `<button class="btn btn-sm look-reset" ${ofItem(item, "data-look-reset")}>${t("改回全圖樣式")}</button>` : "");
+function zoneLookBody(item: Item) {
+  const { fill, edge } = choicesFor(true);
+  const tiles = (part: "fill" | "edge", choices: [string, string][]) => `<div class="mat-grid mat-grid-3">${choices.map(([id, name]) =>
+    tile(chosenOf(item, part) === id, ofItem(item, `data-item-${part}="${id}"`), name, part === "fill" && isPaint(id) ? `--sw-face:${faceSwatch(state.recipe, id)}` : "")).join("")}</div>`;
+  return `
+  ${heading("底色")}${tiles("fill", [asWhole(), ...fill])}
+  ${itemSwatches(item, "fillColour")}
+  ${heading("邊框樣式", ' style="margin-top:0.55rem"')}${tiles("edge", [asWhole(), ...edge])}
+  ${itemSwatches(item, "edgeColour")}
+  ${resetButton(item)}`;
+}
+function nodeLookBody(item: Item) {
+  const { fill, edge } = choicesFor(false);
+  const pillsOf = (part: "fill" | "edge", choices: Choice[]) => choicePills(choices, (id) => chosenOf(item, part) === id, ofItem(item, `data-item-${part}`));
+  return `
+  ${heading("邊框樣式")}${pillsOf("edge", [asWhole(), ...edge])}
+  ${itemSwatches(item, "edgeColour")}
+  ${heading("底色", ' style="margin-top:0.55rem"')}${pillsOf("fill", [asWhole(), ...fill.map(([id, name]): Choice => [id, `${dotOf(state.recipe, id)}${name}`])])}
+  ${itemSwatches(item, "fillColour")}
+  ${resetButton(item)}`;
+}
+const scoped = (scope: Scope, body: (r: Recipe) => string) => (r: Recipe) => {
+  const item = itemIn(scope);
+  return `${scopePicker(scope)}${!item ? body(r) : item.isZone ? zoneLookBody(item) : nodeLookBody(item)}`;
+};
+const scopedSummary = (scope: Scope, summary: (r: Recipe) => string) => (r: Recipe) => {
+  const item = itemIn(scope);
+  return item ? escapeHtml(t("只改「{0}」", item.name.slice(0, 40))) : summary(r);
+};
+
 interface LayerView { id: Layer; name: string; summary(recipe: Recipe): string; body(recipe: Recipe): string }
 const LAYERS: LayerView[] = [
   { id: "wall", name: "底牆材質", body: wallBody, summary: (r) => `${short("wallTexture", r.wallTexture)} · ${r.wallColor}` },
   { id: "light", name: "空間光影", body: lightBody, summary: (r) => `${short("lightMode", r.lightMode)} · ${short("shadowMode", r.shadowMode)}` },
-  { id: "glass", name: "分區", body: glassBody, summary: glassSummary },
-  { id: "nodes", name: "節點", body: nodesBody, summary: nodesSummary },
+  { id: "glass", name: "分區", body: scoped("glass", glassBody), summary: scopedSummary("glass", glassSummary) },
+  { id: "nodes", name: "節點", body: scoped("nodes", nodesBody), summary: scopedSummary("nodes", nodesSummary) },
   { id: "colors", name: "色彩、動線與字體", body: coloursBody, summary: (r) => `${r.accentColor} / ${r.linkColor} · ${r.titleFont}` },
 ];
 
@@ -178,11 +243,46 @@ function layerCard({ id, name, summary, body }: LayerView, index: number) {
       ${isOpen ? `<div class="layer-body">${body(state.recipe)}</div>` : ""}
     </section>`;
 }
+const FOCUSABLE = ["data-look-scope", "data-item-fill", "data-item-edge", "data-item-swatch", "data-item-colour", "data-toggle-layer", "data-lock"];
+function focusedIn(drawer: HTMLElement) {
+  const now = document.activeElement;
+  if (!(now instanceof HTMLElement) || !drawer.contains(now)) return "";
+  const name = FOCUSABLE.find((one) => now.hasAttribute(one));
+  if (name) return `[${name}="${CSS.escape(now.getAttribute(name) ?? "")}"]${now.dataset.scope ? `[data-scope="${now.dataset.scope}"]` : ""}`;
+  return now.hasAttribute("data-look-reset") ? `[data-look-scope="${now.dataset.scope}"]` : "";
+}
+let drawn = "";
+let isDragging = false;
 function render() {
   const drawer = byId("composerDrawer");
+  const html = LAYERS.map(layerCard).join("");
+  if (html === drawn) return;
   const { scrollTop } = drawer;
-  drawer.innerHTML = LAYERS.map(layerCard).join("");
+  const focused = focusedIn(drawer);
+  drawer.innerHTML = drawn = html;
   drawer.scrollTop = scrollTop;
+  if (focused) drawer.querySelector<HTMLElement>(focused)?.focus({ preventScroll: true });
+}
+const renderUnlessDragging = () => { if (!isDragging) render(); };
+
+export function followLook(id: string, isZone: boolean) {
+  if (choose(scopeOf(isZone), id)) renderUnlessDragging();
+}
+export function showLook(id: string, isZone: boolean, isTyping: boolean) {
+  const layer = scopeOf(isZone);
+  choose(layer, id);
+  byId<HTMLDetailsElement>("advanced").open = true;
+  active = layer;
+  opened.add(layer);
+  render();
+  const picker = byId("composerDrawer").querySelector<HTMLElement>(`[data-look-scope="${layer}"]`);
+  (picker ?? byId(`layer-${layer}`)).scrollIntoView({ block: "nearest", behavior: "smooth" });
+  if (isTyping) picker?.focus({ preventScroll: true });
+}
+const itemOf = (scope = "") => itemIn(scope as Scope);
+function withItem(scope: string | undefined, run: (item: Item) => void) {
+  const item = itemOf(scope);
+  if (item) run(item);
 }
 
 export function openLayerOf(part: string) {
@@ -201,6 +301,10 @@ const ON_CLICK: [selector: string, run: (data: DOMStringMap) => void][] = [
     if (!opened.delete(active)) opened.add(active);
     render();
   }],
+  ["[data-look-reset]", ({ scope }) => withItem(scope, resetItem)],
+  ["[data-item-fill]", ({ scope, itemFill = "" }) => withItem(scope, (item) => changeItem(item, "fill", itemFill))],
+  ["[data-item-edge]", ({ scope, itemEdge = "" }) => withItem(scope, (item) => changeItem(item, "edge", itemEdge))],
+  ["[data-item-swatch]", ({ scope, itemSwatch = "", val = "" }) => withItem(scope, (item) => changeItem(item, itemSwatch as ItemColour, val))],
   ["[data-glass-fill]", ({ glassFill = "" }) => chooseFill(glassFill)],
   ["[data-glass-edge]", ({ glassEdge = "" }) => chooseEdge(glassEdge)],
   ["[data-node-fill]", ({ nodeFill = "" }) => chooseNodeFill(nodeFill)],
@@ -224,7 +328,13 @@ function takeHold(field: string) {
 }
 function follow(e: Event) {
   const input = e.target as HTMLInputElement;
-  const { range, colorField } = input.dataset;
+  const { range, colorField, itemColour, scope } = input.dataset;
+  if (itemColour || range || colorField) isDragging = true;
+  if (itemColour) {
+    withItem(scope, (item) => changeItem(item, itemColour as ItemColour, input.value));
+    input.closest(".c-swatch-row")?.querySelector(".c-hex-readout")?.replaceChildren(input.value);
+    return;
+  }
   const field = range ?? colorField;
   if (!field) return;
   const from = held?.now === state.recipe ? held.from : takeHold(field);
@@ -240,7 +350,18 @@ function follow(e: Event) {
   pictureChanged();
 }
 function letGo(e: Event) {
-  const { range, colorField } = (e.target as HTMLElement).dataset;
+  const target = e.target as HTMLInputElement;
+  const { range, colorField, itemColour, lookScope } = target.dataset;
+  if (lookScope) {
+    choose(lookScope as Scope, target.value);
+    render();
+    return;
+  }
+  isDragging = false;
+  if (itemColour) {
+    render();
+    return;
+  }
   held = null;
   keepFocus(range ? `[data-range="${range}"]` : `[data-color-field="${colorField}"]`, changed);
 }
@@ -248,6 +369,7 @@ function letGo(e: Event) {
 export function startMaterialsPanel() {
   const drawer = byId("composerDrawer");
   onChange(render);
+  onPictureChange(renderUnlessDragging);
   drawer.addEventListener("click", (e) => {
     for (const [selector, run] of ON_CLICK) {
       const el = closest(e, selector);

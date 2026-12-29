@@ -212,8 +212,8 @@ test("a box popup stays on the screen above the buttons and moves with its box w
   await expect(zone).toHaveCount(1);
   await zone.tap({ position: { x: 12, y: 12 } });
   await expect(page.locator("#boxEdit")).toBeHidden();
-  await expect(page.locator("#lookItem")).toHaveValue("zone:倉庫");
-  await expect(page.locator("#lookFill")).toBeInViewport();
+  await expect(page.locator('[data-look-scope="glass"]')).toHaveValue("倉庫");
+  await expect(page.locator('[data-look-scope="glass"]')).toBeInViewport();
 
   const box = page.locator('#composerStage [data-node="包裝"]');
   await page.setViewportSize({ width: 844, height: 390 });

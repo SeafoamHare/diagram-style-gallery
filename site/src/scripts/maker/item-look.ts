@@ -2,19 +2,20 @@ import { edgeStyleOf } from "../../../../core/draw/colour.js";
 import { FILLS, boxRecipe, fillIn, zoneRecipe } from "../../../../core/draw/looks.js";
 import { getGlassMaskColor, isGround } from "../../../../core/draw/material.js";
 import { menuLabel, optionsOf } from "../../../../core/style/labels.js";
-import { escapeHtml } from "../../../../core/text.js";
 import type { ItemLook, Recipe } from "../../../../core/types";
-import { byId } from "../dom";
 import { isEnglish, language, t } from "../language";
 import { changeDiagram, textNow } from "./diagram";
-import { boxNamed, isMine, onChange, onPictureChange, state, zoneNamed } from "./state";
+import { boxNamed, isMine, state, zoneNamed } from "./state";
 
-type Part = keyof ItemLook;
-type Choice = [value: string, label: string];
+export type Scope = "glass" | "nodes";
+export type Part = keyof ItemLook;
+export type Choice = [value: string, label: string];
+export interface Item { id: string; isZone: boolean; name: string }
+
 const label = (field: keyof Recipe, id: string) => menuLabel(field, id, language());
 const glasses = (isEdge: boolean): Choice[] => optionsOf("glassType").filter((id) => isGround({ glassType: id }) === isEdge).map((id) => [id, label("glassType", id)]);
 
-function choicesFor(isZone: boolean): Record<"fill" | "edge", Choice[]> {
+export function choicesFor(isZone: boolean): Record<"fill" | "edge", Choice[]> {
   const fill = FILLS.map((id: string): Choice => [id, label("heroFace", id)]);
   if (isZone) return { fill, edge: [["none", t("不加造型")], ...glasses(true)] };
   return { fill, edge: optionsOf("nodeStyle").filter((id) => edgeStyleOf(id) === id).map((id) => [id, label("nodeStyle", id)]) };
@@ -35,93 +36,48 @@ export function describeLooks(looks: Record<string, ItemLook>) {
   });
 }
 
-function coloursOf(id: string, isZone: boolean, look: ItemLook) {
+export const lookOf = (id: string): ItemLook => state.mine.looks?.[id] ?? {};
+export const scopeOf = (isZone: boolean): Scope => (isZone ? "glass" : "nodes");
+
+export function coloursOf({ id, isZone }: Item) {
   const r = state.recipe;
+  const look = lookOf(id);
   if (isZone) {
     const zone = zoneRecipe(r, look);
-    return [zone.zoneFace ? getGlassMaskColor(zone) : zone.glassColor, zone.glassBorderColor];
+    return { fillColour: zone.zoneFace ? getGlassMaskColor(zone) : zone.glassColor, edgeColour: zone.glassBorderColor };
   }
   const { paint } = boxRecipe(r, look);
   const isCore = boxNamed(id)?.role === "core";
-  return [paint.face ?? paint.colour ?? (isCore ? r.nodeHeroFill : r.nodeSurface), paint.line ?? r.inkColor];
+  return { fillColour: paint.face ?? paint.colour ?? (isCore ? r.nodeHeroFill : r.nodeSurface), edgeColour: paint.line ?? r.inkColor };
+}
+export function chosenOf({ id, isZone }: Item, part: "fill" | "edge") {
+  const look = lookOf(id);
+  if (part === "fill") return fillIn(look) ?? "";
+  return (!isZone && look.edge ? edgeStyleOf(look.edge) : look.edge) ?? "";
 }
 
-interface Item { id: string; isZone: boolean }
-let shown: Item | null = null;
-const lookNow = (id: string): ItemLook => state.mine.looks?.[id] ?? {};
-const keyOf = ({ id, isZone }: Item) => `${isZone ? "zone" : "box"}:${id}`;
-
-function itemsNow() {
+export function itemsIn(scope: Scope): Item[] {
   if (!isMine() || state.mine.error) return [];
   const { nodes = [], clusters = [] } = state.mine.graph ?? {};
-  return [
-    ...nodes.filter((n: { id: string }) => !/^__/.test(n.id)).map((n: { id: string; lines: string[] }) => ({ id: n.id, isZone: false, name: n.lines[0] || n.id })),
-    ...clusters.map((c: { id: string; title?: string }) => ({ id: c.id, isZone: true, name: t("分區「{0}」", c.title || c.id) })),
-  ];
+  if (scope === "glass") return clusters.map((c: { id: string; title?: string }) => ({ id: c.id, isZone: true, name: c.title || c.id }));
+  return nodes.filter((n: { id: string }) => !/^__/.test(n.id)).map((n: { id: string; lines: string[] }) => ({ id: n.id, isZone: false, name: n.lines[0] || n.id }));
 }
 
-function renderParts({ id, isZone }: Item) {
-  const look = lookNow(id);
-  const colours = coloursOf(id, isZone, look);
-  const choices = choicesFor(isZone);
-  for (const part of ["fill", "edge"] as const) {
-    const select = byId<HTMLSelectElement>(part === "fill" ? "lookFill" : "lookEdge");
-    select.innerHTML = [["", t("跟著全圖")] as Choice, ...choices[part]].map(([value, name]) => `<option value="${value}">${name}</option>`).join("");
-    select.value = (part === "fill" ? fillIn(look) : !isZone && look.edge ? edgeStyleOf(look.edge) : look[part]) ?? "";
-  }
-  ["lookFillColour", "lookEdgeColour"].forEach((field, i) => { byId<HTMLInputElement>(field).value = colours[i]; });
-}
-function render() {
-  const items = itemsNow();
-  byId("lookSection").hidden = !items.length;
-  if (shown && !items.some((item) => keyOf(item) === keyOf(shown as Item))) shown = null;
-  const select = byId<HTMLSelectElement>("lookItem");
-  select.innerHTML = [`<option value="">${t("選一個節點或分區…")}</option>`, ...items.map((item) => `<option value="${escapeHtml(keyOf(item))}">${escapeHtml(item.name.slice(0, 40))}</option>`)].join("");
-  select.value = shown ? keyOf(shown) : "";
-  byId("lookParts").hidden = !shown;
-  byId("btnLookReset").hidden = !shown || !Object.keys(lookNow(shown.id)).length;
-  if (shown) renderParts(shown);
+const chosen: Record<Scope, string> = { glass: "", nodes: "" };
+export const itemIn = (scope: Scope) => (chosen[scope] ? itemsIn(scope).find(({ id }) => id === chosen[scope]) ?? null : null);
+export function choose(scope: Scope, id: string) {
+  const isNew = chosen[scope] !== id;
+  chosen[scope] = id;
+  return isNew;
 }
 
-export function followLook(id: string, isZone: boolean) {
-  shown = { id, isZone };
-  render();
-}
-export function showLook(id: string, isZone: boolean, isTyping: boolean) {
-  followLook(id, isZone);
-  const advanced = byId<HTMLDetailsElement>("advanced");
-  advanced.open = true;
-  byId("lookSection").scrollIntoView({ block: "nearest", behavior: "smooth" });
-  if (isTyping) byId("lookFill").focus({ preventScroll: true });
-}
-
-function change(part: Part, value: string) {
-  if (!shown) return;
-  const { id } = shown;
-  const { [part]: _old, ...rest } = lookNow(id);
-  const look: ItemLook = value ? { ...rest, [part]: value } : rest;
+function putLook(id: string, look: ItemLook, key = "") {
   const { [id]: _was, ...others } = state.mine.looks ?? {};
   const looks = Object.keys(look).length ? { ...others, [id]: look } : others;
-  changeDiagram({ source: textNow(), looks: Object.keys(looks).length ? looks : undefined }, `look:${keyOf(shown)}:${part}`);
+  changeDiagram({ source: textNow(), looks: Object.keys(looks).length ? looks : undefined }, key);
 }
-function reset() {
-  if (!shown) return;
-  const { [shown.id]: _was, ...others } = state.mine.looks ?? {};
-  changeDiagram({ source: textNow(), looks: Object.keys(others).length ? others : undefined });
-  byId("lookFill").focus({ preventScroll: true });
+export function changeItem({ id, isZone }: Item, part: Part, value: string) {
+  const { [part]: _old, ...rest } = lookOf(id);
+  putLook(id, value ? { ...rest, [part]: value } : rest, `look:${isZone ? "zone" : "box"}:${id}:${part}`);
 }
-function pick(value: string) {
-  shown = itemsNow().find((item) => keyOf(item) === value) ?? null;
-  render();
-}
-
-export function startItemLook() {
-  onChange(render);
-  onPictureChange(render);
-  byId<HTMLSelectElement>("lookItem").onchange = (e) => pick((e.target as HTMLSelectElement).value);
-  byId<HTMLSelectElement>("lookFill").onchange = (e) => change("fill", (e.target as HTMLSelectElement).value);
-  byId<HTMLSelectElement>("lookEdge").onchange = (e) => change("edge", (e.target as HTMLSelectElement).value);
-  byId<HTMLInputElement>("lookFillColour").oninput = (e) => change("fillColour", (e.target as HTMLInputElement).value);
-  byId<HTMLInputElement>("lookEdgeColour").oninput = (e) => change("edgeColour", (e.target as HTMLInputElement).value);
-  byId("btnLookReset").onclick = reset;
-}
+export const resetItem = ({ id }: Item) => putLook(id, {});

@@ -403,7 +403,6 @@
   "標題（可不填）": "Title (optional)",
   "預覽與下載": "Preview and download",
   "外觀": "Look",
-  "只改這一個": "Just this one",
   "底色顏色": "Fill colour",
   "邊框": "Edge",
   "邊框顏色": "Edge colour",
@@ -417,6 +416,8 @@
   "點節點可以改字、加下一步或連到別處；點線可以改字或在中間加一步。": "Click a node to rename it, add a next step or connect it. Click a line to change its words or add a step in between.",
   "＋ 中間加一步": "+ Step in between",
   "點要連到的節點或分區；點空白處取消。": "Click the node or zone to connect to, or a blank spot to cancel.",
-  "單一節點或分區": "One node or zone",
-  "選一個節點或分區…": "Pick a node or zone…"
+  "改哪裡": "Apply to",
+  "全部分區": "All zones",
+  "全部節點": "All nodes",
+  "只改「{0}」": "Only “{0}”"
 }
