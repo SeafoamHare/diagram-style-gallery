@@ -2,20 +2,22 @@ import { rename } from "../../../../core/edit.js";
 import { isWholeDiagram } from "../../../../core/parse/source.js";
 import { FONT, escapeHtml } from "../../../../core/text.js";
 import type { OwnDrawing } from "../../../../core/types";
-import { ERRORS } from "../../errors";
+import { type DiagramKind, exampleOf, kindButtons, kindProblem, writtenIn } from "../../kinds";
 import { media, papers } from "../../papers";
 import { templateGroups, templates } from "../../templates";
-import { byId } from "../dom";
+import { byId, closest } from "../dom";
 import { language, t } from "../language";
 import { updateAddress } from "../router";
+import { selectLine as selectInBox, showLines, showProblem, textButton } from "../text-status";
 import { copyText, toast } from "../toast";
 import { count } from "../visits";
-import { changeDiagram, draw, drawTyped, exampleText, forgetOlder, hasWords, olderOnes, readText, readsAsDiagram, setAside, swapWithLast, typed, useOlder, useTemplate, useText } from "./diagram";
+import { changeDiagram, draw, drawTyped, exampleText, forgetOlder, hasWords, isUntouched, olderOnes, readText, readsAsDiagram, setAside, swapWithLast, typed, useExample, useOlder, useTemplate, useText } from "./diagram";
 import { linkErrorPrompt, promptNow, rewritePrompt } from "./prompts";
-import { isMine, onChange, onPictureChange, pictureChanged, state } from "./state";
+import { onChange, onPictureChange, pictureChanged, state } from "./state";
 
 const FLIPPED: Record<string, string> = { LR: "TD", RL: "TD", TD: "LR", TB: "LR", BT: "LR" };
 const HELPED_BY_AI = ["unsupported", "wish", "boxart", "compare"];
+const MAKER_KIND = "data-maker-kind";
 const field = () => byId<HTMLTextAreaElement>("mineSource");
 const title = () => byId<HTMLInputElement>("mineTitle");
 const isBrokenLink = () => state.isTextFromLink && state.mine.error !== undefined && state.mine.error.code !== "empty";
@@ -51,14 +53,7 @@ function choose(value: string) {
   }
 }
 
-export function selectLine(line: number) {
-  const box = field();
-  const lines = box.value.split("\n");
-  const start = lines.slice(0, line - 1).reduce((sum, text) => sum + text.length + 1, 0);
-  box.focus();
-  box.setSelectionRange(start, start + (lines[line - 1] ?? "").length);
-  box.scrollTop = (line - 3) * parseFloat(getComputedStyle(box).lineHeight);
-}
+export const selectLine = (line: number) => selectInBox(field(), line);
 
 function tooSmall() {
   const { paper = "", plan, error } = state.mine;
@@ -70,26 +65,23 @@ function tooSmall() {
   return t(warning.zh, points);
 }
 
-function button(text: string, onclick: () => void) {
-  return Object.assign(document.createElement("button"), { type: "button", className: "as-text", textContent: text, onclick });
-}
 function renderStatus() {
   const status = byId("mineStatus");
   const { source, graph, error, isSample } = state.mine;
-  status.classList.toggle("error", Boolean(error));
   if (error) {
-    const why = t(ERRORS[error.code].zh, error.detail ?? "");
-    if (error.code === "empty") status.textContent = why;
-    else status.replaceChildren(button(t("第 {0} 行：{1}", error.line, why), () => selectLine(error.line)));
+    showProblem(status, field(), error);
     return;
   }
+  const mismatch = kindProblem(state.kind, writtenIn(source, graph), language());
+  showLines(status, mismatch);
+  if (mismatch.length) return;
   if (isSample) {
     status.textContent = t("現在是範例，貼上或打字就會換成你的。");
     return;
   }
   const [slip] = graph.renamed ?? [];
   if (slip) {
-    status.replaceChildren(t("「{0}」前面沒有線連過來，是不是「{1}」？", slip.lost, slip.like), " ", button(t("改成同一個"), () => {
+    status.replaceChildren(t("「{0}」前面沒有線連過來，是不是「{1}」？", slip.lost, slip.like), " ", textButton(t("改成同一個"), () => {
       const mended = rename(source, slip.lost, slip.like);
       if (mended) changeDiagram({ source: mended.source });
       else selectLine(source.split("\n").findIndex((line) => line.includes(slip.lost)) + 1);
@@ -105,12 +97,15 @@ function renderStatus() {
   ].filter(Boolean).join(" · ");
 }
 
+function renderKinds() {
+  const focused = document.activeElement?.getAttribute(MAKER_KIND);
+  const row = byId("makerKinds");
+  row.innerHTML = kindButtons(state.kind, language(), MAKER_KIND);
+  if (focused) row.querySelector<HTMLElement>(`[${MAKER_KIND}="${focused}"]`)?.focus({ preventScroll: true });
+}
 function renderText(isTyping = false) {
   const { source, graph, error, paper, isSample } = state.mine;
-  const isOff = !isMine();
-  byId("minePanel").hidden = byId("minePaper").hidden = isOff;
-  byId("btnMineFlip").hidden = isOff || isSample || graph?.kind === "sequence";
-  if (isOff) return;
+  byId("btnMineFlip").hidden = isSample || graph?.kind === "sequence";
   byId<HTMLSelectElement>("minePaper").value = paper ?? "";
   byId("btnMineClear").hidden = !hasWords();
   byId("btnMineRestore").hidden = !olderOnes().length;
@@ -118,6 +113,7 @@ function renderText(isTyping = false) {
   ask.hidden = !error || !(isBrokenLink() || HELPED_BY_AI.includes(error.code));
   ask.textContent = ask.hidden ? "" : t(isBrokenLink() ? "把錯誤複製給 AI" : error?.code === "unsupported" ? "複製給 AI 畫" : "請 AI 整理成步驟");
   renderList();
+  renderKinds();
   field().placeholder = `${t("貼上 Mermaid，或直接打步驟：")}\n\n${exampleText()}`;
   if (!isTyping) {
     field().value = source;
@@ -188,6 +184,18 @@ export function startTextPanel() {
     updateAddress("replace");
   };
   byId("btnMineRestore").onclick = swapWithLast;
+  byId("makerKinds").onclick = (e) => {
+    const chosen = closest(e, `[${MAKER_KIND}]`)?.getAttribute(MAKER_KIND) as DiagramKind | undefined;
+    if (!chosen || chosen === state.kind) return;
+    if (isUntouched()) {
+      state.kind = chosen;
+      useExample(exampleOf(chosen, language()));
+      updateAddress("replace");
+      return;
+    }
+    state.kind = chosen;
+    renderText();
+  };
   byId("btnMineClear").onclick = () => {
     useText("");
     field().focus();

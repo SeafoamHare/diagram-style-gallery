@@ -1,7 +1,6 @@
 import { escapeHtml } from "../../../../core/text.js";
 import { type Lang, localIn, templatePath } from "../../addresses";
 import { say } from "../../interface";
-import { HERO_KINDS, type HeroKind, KIND_NAMES } from "../../kinds";
 import { DIAGRAMS, type Diagram, categories, diagramName, uses } from "../../styles";
 import { homeTemplates } from "../../templates";
 import { type ShownStyle, homeStyles } from "../shown-styles";
@@ -12,9 +11,6 @@ export const heroStyleButtons = (current: string, lang: Lang) => homeStyles.map(
   const accent = builtIn?.colours["--color-accent"] ?? recipe?.accentColor;
   return `<button data-hero="${id}" aria-pressed="${id === current}" class="${id === current ? "active" : ""}"><i style="background:linear-gradient(135deg, ${swatches[0].hex} 50%, ${accent} 50%)"></i>${escapeHtml(name[lang].split(/ · |（| × | \/ /)[0])}</button>`;
 }).join("");
-
-export const heroKindButtons = (current: HeroKind, lang: Lang) => HERO_KINDS
-  .map((kind) => `<button data-hero-kind="${kind}" aria-pressed="${kind === current}" class="${kind === current ? "active" : ""}">${escapeHtml(say(lang, KIND_NAMES[kind]))}</button>`).join("");
 
 export const heroTemplates = (lang: Lang) => homeTemplates
   .map((x) => `<a class="chip" href="${localIn(lang, templatePath(x.id))}" data-sample="${x.id}">${escapeHtml(x[lang].name)}</a>`).join("")

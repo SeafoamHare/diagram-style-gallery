@@ -1,6 +1,8 @@
 import type { Page } from "playwright/test";
 import { config, gallery, recipeOf, templates } from "../../tests/content.js";
 import { SITE, boxes, copiedBy, expect, open, picture, source, styleInUse, test } from "./helpers";
+const heroStatus = (page: Page) => page.locator("#heroStatus");
+
 
 async function inTurn(items: Iterable<string>, visit: (path: string) => Promise<void>) {
   const queue = [...items];
@@ -36,10 +38,22 @@ test("the text on the home page is drawn beside it as it is typed, and taken to 
   const styles = await page.locator("[data-hero]").evaluateAll((all) => all.map((button) => button.getAttribute("data-hero")));
   await page.fill("#heroText", "我的第一步 -> 我的第二步");
   await expect(page.locator("#heroPic svg")).toContainText("我的第二步");
+  await expect(heroStatus(page)).toBeHidden();
   await page.fill("#heroText", "我的第一步 -> [");
-  await expect(page.locator("#heroPic .hero-problem")).toContainText("語法錯誤");
-  await expect(page.locator("#heroPic .hero-problem")).toContainText("第 1 行");
+  await expect(heroStatus(page)).toHaveText(/^第 1 行：/);
+  await expect(heroStatus(page)).toHaveClass(/error/);
+  await expect(page.locator("#heroPic")).toHaveClass(/is-stale/);
+  await expect(page.locator("#heroPic")).toHaveAttribute("data-note", "這是上一版的圖");
+  await expect(page.locator("#heroPic svg")).toContainText("我的第二步");
+  await page.click(`[data-hero="${styles[2]}"]`);
+  await expect(page.locator("#heroPic svg")).toContainText("我的第二步");
+  await expect(page.locator("#heroPic")).toHaveClass(/is-stale/);
+  await heroStatus(page).locator("button").click();
+  await expect(page.locator("#heroText")).toBeFocused();
+  expect(await page.locator("#heroText").evaluate((box: HTMLTextAreaElement) => box.value.slice(box.selectionStart, box.selectionEnd))).toBe("我的第一步 -> [");
   await page.fill("#heroText", "我的第一步 -> 我的第三步");
+  await expect(heroStatus(page)).toBeHidden();
+  await expect(page.locator("#heroPic")).not.toHaveClass(/is-stale/);
   await page.click(`[data-hero="${styles[1]}"]`);
   await expect(page.locator("#heroPic svg")).toContainText("我的第三步");
   await page.click("#btnLang");
@@ -73,7 +87,9 @@ test("the kind of diagram on the home page swaps an untouched example and follow
   await expect(page.locator("#heroPic svg")).toContainText("我的第二步");
   await expect(pressed).toHaveText("流程圖");
   await page.click('[data-hero-kind="state"]');
-  await expect(page.locator("#heroPic .hero-problem")).toHaveText(/這是流程圖的寫法，不是狀態圖.*狀態圖的第一行要寫 stateDiagram-v2/);
+  await expect(heroStatus(page)).toHaveText("這是流程圖的寫法，不是狀態圖狀態圖的第一行要寫 stateDiagram-v2");
+  await expect(page.locator("#heroPic svg")).toContainText("我的第二步");
+  await expect(page.locator("#heroPic")).not.toHaveClass(/is-stale/);
   await page.fill("#heroText", "我的第一步 -> 我的第三步");
   await expect(pressed).toHaveText("流程圖");
   await expect(page.locator("#heroPic svg")).toContainText("我的第三步");
@@ -82,9 +98,7 @@ test("the kind of diagram on the home page swaps an untouched example and follow
   await expect(page.locator("#heroPic svg")).toContainText("嗨");
   await page.click('[data-hero-kind="flowchart"]');
   await expect(page.locator("#heroText")).toHaveValue("sequenceDiagram\n  我->>你: 嗨");
-  await expect(page.locator("#heroPic .hero-problem")).toHaveText(/語法錯誤.*這是時序圖的寫法，不是流程圖/);
-  await page.click("#heroPic");
-  await expect(page.locator("#heroText")).toBeFocused();
+  await expect(heroStatus(page)).toHaveText("這是時序圖的寫法，不是流程圖");
   await page.fill("#heroText", "graph TD\n  甲 --> 乙");
   await expect(pressed).toHaveText("流程圖");
   await page.click('[data-hero-kind="architecture"]');
@@ -93,12 +107,13 @@ test("the kind of diagram on the home page swaps an untouched example and follow
   await expect(page.locator("#heroPic svg")).toContainText("丙");
   await expect(pressed).toHaveText("架構圖");
   await page.click('[data-hero-kind="sequence"]');
-  await expect(page.locator("#heroPic .hero-problem")).toHaveText(/這是流程圖的寫法，不是時序圖.*時序圖的第一行要寫 sequenceDiagram/);
+  await expect(heroStatus(page)).toHaveText("這是流程圖的寫法，不是時序圖時序圖的第一行要寫 sequenceDiagram");
   await page.fill("#heroText", "stateDiagram-v2\n  [*] --> 甲\n  甲 -->");
   await expect(pressed).toHaveText("狀態圖");
-  await expect(page.locator("#heroPic .hero-problem")).toContainText("第 3 行");
+  await expect(heroStatus(page)).toHaveText(/^第 3 行：/);
+  await expect(page.locator("#heroPic svg")).toContainText("丙");
   await page.fill("#heroText", "");
-  await expect(page.locator("#heroPic .hero-problem")).toContainText("還沒有內容");
+  await expect(heroStatus(page)).toHaveText("還沒有內容");
 });
 
 test("the example on the home page opens in the maker as it is drawn there, top to bottom with its last step marked", async ({ page }) => {

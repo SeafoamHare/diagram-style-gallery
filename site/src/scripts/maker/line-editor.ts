@@ -8,7 +8,7 @@ import { changeDiagram, takeBack, textNow } from "./diagram";
 import { forgetSince, nextStep } from "./history";
 import { keepInView, placeNear, sayInText } from "./popup";
 import { toKeep } from "./saved";
-import { boxNamed, isMine, onChange, onPictureChange, state } from "./state";
+import { boxNamed, onChange, onPictureChange, state } from "./state";
 
 const WAIT = 140;
 interface Line { from: string; to: string; label?: string; line?: number }
@@ -132,7 +132,7 @@ export function startLineEditor() {
   byId("btnLineStep").onclick = addBetween;
   byId("composerStage").addEventListener("click", (e) => {
     const mark = closest<HTMLElement>(e, "[data-edge]");
-    if (!mark || !isMine() || state.mine.error || isDecorating()) return;
+    if (!mark || state.mine.error || isDecorating()) return;
     const at = e.detail === 0 ? mark.getBoundingClientRect() : new DOMRect(e.clientX - 4, e.clientY - 4, 8, 8);
     open(Number(mark.dataset.edge), at, true);
   });

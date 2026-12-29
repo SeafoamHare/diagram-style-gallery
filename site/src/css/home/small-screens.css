@@ -1,7 +1,6 @@
 @media (max-width: 1120px) {
   .maker { grid-template: "text" auto "preview" auto "look" auto / minmax(0, 1fr); padding-left: 1.1rem; padding-right: 1.1rem; }
-  .maker.no-text { grid-template-areas: "preview" "look" "look"; }
-  .maker.picture-first:not(.no-text) { grid-template-areas: "preview" "text" "look"; }
+  .maker.picture-first { grid-template-areas: "preview" "text" "look"; }
   .style-picker { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 128px; max-height: none; overflow: auto hidden; }
   .maker-preview { position: relative; top: auto; }
 }
@@ -10,7 +9,7 @@
   .site-header, .hero, .controls-inner, .gallery-main, .site-footer { padding-left: 1.1rem; padding-right: 1.1rem; }
   .site-header { padding-top: 0.7rem; padding-bottom: 0.7rem; flex-wrap: nowrap; }
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 0.6rem; }
-  .chip, .hero-styles button, .hero-kinds button { min-height: 44px; display: inline-flex; align-items: center; }
+  .chip, .hero-styles button, .kinds button { min-height: 44px; display: inline-flex; align-items: center; }
   .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
 
   .controls-wrap { position: static; }
@@ -65,8 +64,6 @@
   [data-view="composer"] #btnModeGallery { margin-right: auto; }
   .maker { padding-top: 0.8rem; gap: 0.9rem; }
   .composer-stage { flex: 1 1 100%; }
-  .composer-stage:not(.is-mine) { padding: 0.8rem 0.9rem; }
-  .composer-stage .comp-eyebrow { font-size: 0.55rem; }
   .maker-preview { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .preview-bar { display: contents; }
   .preview-actions { order: 1; margin: 0; flex: 1 1 100%; flex-wrap: wrap; position: sticky; bottom: 0; z-index: 20; padding: 0.5rem 0; background: var(--bg); }
@@ -110,10 +107,11 @@
   .hero-demo figcaption { order: 3; margin-top: 1.4rem; }
   .hero-kinds { order: 3; margin-top: 0.3rem; }
   .hero-text { order: 3; margin-top: 0.5rem; }
+  .hero-status { order: 3; margin-top: 0.4rem; }
   .hero-copy > :is(.hero-or, .chips, .hero-also) { order: 4; }
   .hero-arrow { display: none; }
   .hero-text { padding: 0.6rem 0.9rem; font-size: 0.74rem; line-height: 1.5; }
-  .chips, .hero-styles, .hero-kinds { flex-wrap: nowrap; justify-content: start; overflow-x: auto; scrollbar-width: none; margin-left: -1.1rem; margin-right: -1.1rem; padding: 0 1.1rem; }
+  .chips, .hero-styles, .kinds { flex-wrap: nowrap; justify-content: start; overflow-x: auto; scrollbar-width: none; margin-left: -1.1rem; margin-right: -1.1rem; padding: 0 1.1rem; }
 }
 
 @media (max-width: 640px) {

@@ -1,12 +1,7 @@
 import { focusList } from "../../../../core/plan.js";
-import { isDarkHex } from "../../../../core/draw/colour.js";
 import { renderUserDiagram } from "../../../../core/draw/diagram.js";
-import { exampleMeta } from "../../../../core/draw/examples/index.js";
-import { renderTitleStrip } from "../../../../core/draw/header.js";
 import { evaluateRecipeContrast } from "../../../../core/style/contrast.js";
-import { escapeHtml } from "../../../../core/text.js";
 import type { Picture } from "../../../../core/types";
-import { diagramWords, drawSample } from "../../pictures";
 import { byId, closest } from "../dom";
 import { language, t } from "../language";
 import { openZoom } from "../zoom";
@@ -25,9 +20,7 @@ export const itemKey = (item: { dataset: DOMStringMap }) => item.dataset.node ??
 export const boxOnStage = (id: string) => itemsOnStage().find((item) => itemKey(item) === id);
 
 export const myPicture = (): Picture => ({ plan: state.mine.plan, title: titleOf() });
-export const pictureNow = (prefix: string, marksItems = false) => (state.kind === "mine"
-  ? renderUserDiagram(state.recipe, prefix, { ...myPicture(), marksItems })
-  : drawSample(state.kind, state.recipe, prefix, language()));
+export const pictureNow = (prefix: string, marksItems = false) => renderUserDiagram(state.recipe, prefix, { ...myPicture(), marksItems });
 
 function nameBoxes() {
   const boxes = boxesOnStage();
@@ -45,37 +38,26 @@ function nameBoxes() {
   }
 }
 
-function exampleHead() {
-  if (state.kind === "mine") return "";
-  const { recipe } = state;
-  const { eyebrow, title } = exampleMeta(state.kind, diagramWords(language()));
-  return `<p class="comp-eyebrow" style="color:${recipe.mutedColor}">${eyebrow} · ${escapeHtml((recipe.eyebrowTag || "CUSTOM STUDIO").toUpperCase())}</p>
-    <h2 class="comp-title">${renderTitleStrip(recipe, title)}</h2>`;
-}
-
 function render() {
-  const { recipe, mine, kind } = state;
-  const isMine = kind === "mine";
-  const isStale = isMine && Boolean(mine.error);
-  const isDrawn = !isMine || Boolean(mine.plan);
+  const { recipe, mine } = state;
+  const isStale = Boolean(mine.error);
+  const isDrawn = Boolean(mine.plan);
   if (!state.isBorrowed) saveDraft(state);
 
   const el = stage();
-  const border = `border:1px solid ${isDarkHex(recipe.wallColor) ? "rgba(255,255,255,0.14)" : "rgba(24,26,28,0.16)"}`;
   el.style.background = recipe.wallColor;
   el.style.color = recipe.inkColor;
   el.innerHTML = `
     <div class="comp-preview-frame" data-raw>
-      ${exampleHead()}
-      <div class="comp-svg-box${isMine ? " is-mine" : ""}"${isMine ? "" : ` style="${border}"`}>
+      <div class="comp-svg-box is-mine">
         ${isDrawn ? pictureNow("live", true) : `<p class="mine-empty">${t("文字看得懂之後，圖會出現在這裡。")}</p>`}
       </div>
     </div>`;
   el.classList.toggle("is-stale", isStale);
-  el.classList.toggle("is-mine", isMine);
-  el.dataset.note = isStale && isDrawn ? t("這是上一版的圖") : isMine && mine.isSample ? t("範例") : "";
-  byId("previewHint").hidden = !isMine || isStale;
-  if (isMine && !isStale) nameBoxes();
+  el.classList.add("is-mine");
+  el.dataset.note = isStale && isDrawn ? t("這是上一版的圖") : mine.isSample ? t("範例") : "";
+  byId("previewHint").hidden = isStale;
+  if (!isStale) nameBoxes();
 
   const badge = byId("wcagBadge");
   badge.hidden = evaluateRecipeContrast(recipe).ok;
@@ -87,10 +69,10 @@ export function startPreview() {
   onPictureChange(render);
   byId("wcagBadge").onclick = makeReadable;
   byId("btnZoom").onclick = () => {
-    if (state.kind !== "mine" || state.mine.plan) openZoom(pictureNow("zoom"), state.recipe.wallColor);
+    if (state.mine.plan) openZoom(pictureNow("zoom"), state.recipe.wallColor);
   };
   stage().addEventListener("click", (e) => {
-    if (isDecorating() || (state.kind === "mine" && !state.mine.error && closest(e, "[data-node], [data-zone], [data-edge]"))) return;
+    if (isDecorating() || (!state.mine.error && closest(e, "[data-node], [data-zone], [data-edge]"))) return;
     openLayerOf(closest(e, "[data-layer]")?.dataset.layer ?? "");
   });
 }

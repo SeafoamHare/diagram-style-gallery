@@ -1,8 +1,7 @@
 import type { OwnDrawing, Planned, Recipe } from "../../../../core/types";
-import type { Specimen } from "../../styles";
+import type { DiagramKind } from "../../kinds";
 import { BASE_RECIPE } from "../own-styles";
 
-export type Kind = "mine" | Specimen;
 export interface MyDiagram extends OwnDrawing {
   isOwn: boolean;
   isSample: boolean;
@@ -20,7 +19,7 @@ export interface Look {
   ownHeroFill?: boolean;
 }
 interface State extends Look {
-  kind: Kind;
+  kind: DiagramKind;
   mine: MyDiagram;
   older: OwnDrawing[];
   isBorrowed: boolean;
@@ -30,13 +29,12 @@ interface State extends Look {
 export const locked = new Set<string>();
 export const state: State = {
   recipe: { ...BASE_RECIPE }, original: { ...BASE_RECIPE }, name: "", baseId: "", mainColor: "", editingId: null,
-  kind: "mine",
+  kind: "flowchart",
   mine: { source: "", title: "", isOwn: false, isSample: true },
   older: [],
   isBorrowed: false,
   isTextFromLink: false,
 };
-export const isMine = () => state.kind === "mine";
 export const boxNamed = (id: string) => state.mine.graph?.nodes.find((n: { id: string }) => n.id === id);
 export const zoneNamed = (id: string) => state.mine.graph?.clusters?.find((c: { id: string }) => c.id === id);
 export function keptLooks() {

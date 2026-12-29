@@ -134,13 +134,17 @@ a { color: inherit; text-decoration: none; }
 .hero-arrow { grid-area: text; justify-self: end; margin-right: -2.05rem; font-size: 1.5rem; line-height: 1; color: var(--accent); }
 .hero-pic { grid-area: pic; display: block; aspect-ratio: 1120 / 860; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-hover); }
 .hero-pic img { display: block; width: 100%; height: 100%; }
+.hero-pic.is-stale { position: relative; }
+.hero-pic.is-stale > * { opacity: 0.35; }
+.hero-demo:has(.hero-status:not([hidden])) { grid-template-areas: "label kinds" "text pic" "status ." "styles styles"; }
+.hero-status { grid-area: status; align-self: start; font-size: 0.82rem; }
+.hero-status[hidden] { display: none; }
 .hero-styles { grid-area: styles; display: flex; flex-wrap: wrap; justify-content: end; gap: 0.2rem; }
-.hero-kinds { grid-area: kinds; display: flex; flex-wrap: wrap; gap: 0.2rem; }
-.hero-problem { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.5rem; width: 100%; height: 100%; padding: 2rem; border: 1px dashed var(--line-strong); border-radius: var(--radius); background: var(--bg-elev); color: var(--muted); font-size: 0.9rem; text-align: center; text-wrap: pretty; }
-.hero-problem strong { color: var(--ink); font-size: 1rem; }
-.hero-styles button, .hero-kinds button { display: flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.6rem; border-radius: 99px; font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
-.hero-styles button:hover, .hero-kinds button:hover { color: var(--ink); }
-.hero-styles button.active, .hero-kinds button.active { background: var(--bg-subtle); color: var(--ink); font-weight: 600; }
+.kinds { display: flex; flex-wrap: wrap; gap: 0.2rem; }
+.hero-kinds { grid-area: kinds; }
+.hero-styles button, .kinds button { display: flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.6rem; border-radius: 99px; font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+.hero-styles button:hover, .kinds button:hover { color: var(--ink); }
+.hero-styles button.active, .kinds button.active { background: var(--bg-subtle); color: var(--ink); font-weight: 600; }
 .hero-styles i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--line-strong); }
 
 .header-actions {

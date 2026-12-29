@@ -1,4 +1,4 @@
-import type { HeroKind } from "../../kinds";
+import type { DiagramKind } from "../../kinds";
 import { type Diagram, DIAGRAMS } from "../../styles";
 import { byId, closest, keepFocus, onNarrowChange, opensNewTab } from "../dom";
 import { isAsWritten, onLanguageChange, t } from "../language";
@@ -9,7 +9,7 @@ import { closeComparison, compareAddress, hideComparison, isComparing, renderCom
 import { compareOnly, comparedStyles, showDock, toggleCompared } from "./compared";
 import { isFavourite, onFavouritesElsewhere, setFavourite } from "./favourites";
 import { renderFilters, renderGrid, startFilters } from "./grid";
-import { chooseHeroKind, focusHeroText, heroDrawing, heroStyle, isHeroProblemShown, renderHero, showInHero, startHero } from "./hero";
+import { chooseHeroKind, heroDrawing, heroStyle, renderHero, showInHero, startHero } from "./hero";
 import { chooseDiagram, closeStyle, hideStyle, isStyleOpen, renderSidebar, renderStyle, showStyle, startStyleWindow, step, styleAddress, zoomIntoStyle } from "./style-window";
 
 function openStyleHere(id: string, diagram?: string) {
@@ -49,8 +49,8 @@ const ON_CLICK: [selector: string, run: (data: DOMStringMap, el: HTMLElement) =>
   ["[data-copy-from]", ({ copyFrom = "" }, el) => copyText(byId(copyFrom).textContent ?? "", (el.textContent ?? "").trim())],
   ["[data-sample]", ({ sample = "" }) => startFromTemplate(sample)],
   ["[data-hero]", ({ hero = "" }) => keepFocus(`[data-hero="${hero}"]`, () => showInHero(hero))],
-  ["[data-hero-kind]", ({ heroKind = "" }) => keepFocus(`[data-hero-kind="${heroKind}"]`, () => chooseHeroKind(heroKind as HeroKind))],
-  ["#heroPic", () => (isHeroProblemShown() ? focusHeroText() : openStyleHere(heroStyle(), "everyday"))],
+  ["[data-hero-kind]", ({ heroKind = "" }) => keepFocus(`[data-hero-kind="${heroKind}"]`, () => chooseHeroKind(heroKind as DiagramKind))],
+  ["#heroPic", () => openStyleHere(heroStyle(), "everyday")],
   ["#btnModeComposer", () => drawOwnText(heroDrawing(), heroStyle())],
 ];
 
