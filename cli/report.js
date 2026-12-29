@@ -9,7 +9,7 @@ export function report(r) {
   if (r.status === "skipped") return console.log(`– ${at}: ${say("略過，", "skipped, ")}${r.error.message}`);
   const head = `${r.status === "stale" ? "✗" : "✓"} ${r.output}${STATES[r.status]}  `;
   if (r.pictures !== undefined) return console.log(head + say(`${r.pictures} 張圖`, `${r.pictures} pictures`));
-  console.log(`${head}${say(`${r.boxes} 個方塊、${r.links} 條線`, `${r.boxes} boxes, ${r.links} links`)}, ${r.width}×${r.height}`);
+  console.log(`${head}${say(`${r.boxes} 個節點、${r.links} 條線`, `${r.boxes} nodes, ${r.links} links`)}, ${r.width}×${r.height}`);
   if (r.ignoredLines) console.log(say(`    略過 ${r.ignoredLines} 行樣式設定，外觀由風格決定`, `    styling lines ignored: ${r.ignoredLines} (the style decides the look)`));
   if (r.skippedLines) console.log(say(`    略過 ${r.skippedLines} 行不像步驟的文字`, `    lines left out because they are not steps: ${r.skippedLines}`));
   if (r.edit) console.log(`    ${r.edit}`);

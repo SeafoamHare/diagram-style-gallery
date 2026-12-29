@@ -1249,13 +1249,13 @@ export const MATERIALS = {
       "eyebrow": "LATTICE SCREEN"
     },
     "surf": {
-      "zh": "海浪（圓角方塊，底部兩層波浪，主焦點實心）",
-      "en": "Surf (rounded box with two layers of waves along the bottom, focal node solid)",
+      "zh": "海浪（圓角節點，底部兩層波浪，主焦點實心）",
+      "en": "Surf (rounded node with two layers of waves along the bottom, focal node solid)",
       "eyebrow": "SURF"
     },
     "boba-cup": {
-      "zh": "珍珠奶茶杯（方塊是一杯奶茶：上緣一道比杯身寬的杯蓋，右上插一根主色吸管，蓋下有奶白色波紋，杯底一排深色珍珠，杯身往下微微收窄；主焦點是收邊色的實心奶茶色）",
-      "en": "Bubble tea cup (the box is a cup of milk tea: a lid slightly wider than the cup along the top, a straw in the accent colour at the upper right, a milky ripple under the lid, a row of dark pearls at the bottom, and sides that narrow a little towards the base; focal node solid in the trim colour)",
+      "zh": "珍珠奶茶杯（節點是一杯奶茶：上緣一道比杯身寬的杯蓋，右上插一根主色吸管，蓋下有奶白色波紋，杯底一排深色珍珠，杯身往下微微收窄；主焦點是收邊色的實心奶茶色）",
+      "en": "Bubble tea cup (the node is a cup of milk tea: a lid slightly wider than the cup along the top, a straw in the accent colour at the upper right, a milky ripple under the lid, a row of dark pearls at the bottom, and sides that narrow a little towards the base; focal node solid in the trim colour)",
       "eyebrow": "BUBBLE TEA CUP"
     }
   },
@@ -1369,13 +1369,13 @@ export const MATERIALS = {
       "eyebrow": "LATTICE SCREEN"
     },
     "surf": {
-      "zh": "海浪（圓角方塊，底部兩層波浪，主焦點實心）",
-      "en": "Surf (rounded box with two layers of waves along the bottom, focal node solid)",
+      "zh": "海浪（圓角節點，底部兩層波浪，主焦點實心）",
+      "en": "Surf (rounded node with two layers of waves along the bottom, focal node solid)",
       "eyebrow": "SURF"
     },
     "boba-cup": {
-      "zh": "珍珠奶茶杯（方塊是一杯奶茶：上緣一道比杯身寬的杯蓋，右上插一根主色吸管，蓋下有奶白色波紋，杯底一排深色珍珠，杯身往下微微收窄；主焦點是收邊色的實心奶茶色）",
-      "en": "Bubble tea cup (the box is a cup of milk tea: a lid slightly wider than the cup along the top, a straw in the accent colour at the upper right, a milky ripple under the lid, a row of dark pearls at the bottom, and sides that narrow a little towards the base; focal node solid in the trim colour)",
+      "zh": "珍珠奶茶杯（節點是一杯奶茶：上緣一道比杯身寬的杯蓋，右上插一根主色吸管，蓋下有奶白色波紋，杯底一排深色珍珠，杯身往下微微收窄；主焦點是收邊色的實心奶茶色）",
+      "en": "Bubble tea cup (the node is a cup of milk tea: a lid slightly wider than the cup along the top, a straw in the accent colour at the upper right, a milky ripple under the lid, a row of dark pearls at the bottom, and sides that narrow a little towards the base; focal node solid in the trim colour)",
       "eyebrow": "BUBBLE TEA CUP"
     }
   },
@@ -1801,32 +1801,32 @@ export const MATERIALS = {
       "en": "No marker"
     },
     "bus": {
-      "zh": "雙層巴士（一台主色小巴士停在第一個重點方塊上緣，方正車身配兩排窗，不含標誌、文字或特定車款，並避開連線與文字）",
-      "en": "Double-decker bus (one small bus in the accent colour on the top edge of the first key box: a plain boxy body with two rows of windows, no logo, lettering or particular model, clear of connectors and text)"
+      "zh": "雙層巴士（一台主色小巴士停在第一個重點節點上緣，方正車身配兩排窗，不含標誌、文字或特定車款，並避開連線與文字）",
+      "en": "Double-decker bus (one small bus in the accent colour on the top edge of the first key node: a plain boxy body with two rows of windows, no logo, lettering or particular model, clear of connectors and text)"
     },
     "train": {
-      "zh": "小電車（一節白色電車配主色色帶，停在第一個重點方塊上緣，兩扇車門，不含標誌、文字或特定車款，並避開連線與文字）",
-      "en": "Railway car (one small white car with a band in the accent colour on the top edge of the first key box: two doors, no logo, lettering or particular model, clear of connectors and text)"
+      "zh": "小電車（一節白色電車配主色色帶，停在第一個重點節點上緣，兩扇車門，不含標誌、文字或特定車款，並避開連線與文字）",
+      "en": "Railway car (one small white car with a band in the accent colour on the top edge of the first key node: two doors, no logo, lettering or particular model, clear of connectors and text)"
     },
     "taxi": {
-      "zh": "計程車（一台黃色小計程車停在第一個重點方塊上緣，車身一排棋盤格，不含標誌、文字或特定車款，並避開連線與文字）",
-      "en": "Taxi (one small yellow cab on the top edge of the first key box: a row of checkers along its side, no logo, lettering or particular model, clear of connectors and text)"
+      "zh": "計程車（一台黃色小計程車停在第一個重點節點上緣，車身一排棋盤格，不含標誌、文字或特定車款，並避開連線與文字）",
+      "en": "Taxi (one small yellow cab on the top edge of the first key node: a row of checkers along its side, no logo, lettering or particular model, clear of connectors and text)"
     },
     "tram": {
-      "zh": "雙層電車（一台綠色窄身雙層小電車停在第一個重點方塊上緣，兩排窗，不含標誌、文字或特定車款，並避開連線與文字）",
-      "en": "Double-deck tram (one small, narrow green tram on the top edge of the first key box: two rows of windows, no logo, lettering or particular model, clear of connectors and text)"
+      "zh": "雙層電車（一台綠色窄身雙層小電車停在第一個重點節點上緣，兩排窗，不含標誌、文字或特定車款，並避開連線與文字）",
+      "en": "Double-deck tram (one small, narrow green tram on the top edge of the first key node: two rows of windows, no logo, lettering or particular model, clear of connectors and text)"
     },
     "ferry": {
-      "zh": "渡輪（一艘綠身米白艙的小渡輪停在第一個重點方塊上緣，船下一道波浪，不含標誌、文字或特定船型，並避開連線與文字）",
-      "en": "Ferry (one small ferry with a green hull and a cream cabin on the top edge of the first key box: a wave below it, no logo, lettering or particular model, clear of connectors and text)"
+      "zh": "渡輪（一艘綠身米白艙的小渡輪停在第一個重點節點上緣，船下一道波浪，不含標誌、文字或特定船型，並避開連線與文字）",
+      "en": "Ferry (one small ferry with a green hull and a cream cabin on the top edge of the first key node: a wave below it, no logo, lettering or particular model, clear of connectors and text)"
     },
     "bubble-tea": {
-      "zh": "珍珠奶茶（一杯小珍珠奶茶放在第一個重點方塊上緣，杯底一層珍珠、插一根吸管，不含標誌或文字，並避開連線與文字）",
-      "en": "Bubble tea (one small cup on the top edge of the first key box: pearls at the bottom and a straw, no logo or lettering, clear of connectors and text)"
+      "zh": "珍珠奶茶（一杯小珍珠奶茶放在第一個重點節點上緣，杯底一層珍珠、插一根吸管，不含標誌或文字，並避開連線與文字）",
+      "en": "Bubble tea (one small cup on the top edge of the first key node: pearls at the bottom and a straw, no logo or lettering, clear of connectors and text)"
     },
     "soup-dumplings": {
-      "zh": "小籠包（一籠冒著熱氣的小籠包放在第一個重點方塊上緣，竹蒸籠裡三顆、頂上捏出摺子，不含標誌或文字，並避開連線與文字）",
-      "en": "Soup dumplings (one small bamboo steamer on the top edge of the first key box: three pleated dumplings with a little steam, no logo or lettering, clear of connectors and text)"
+      "zh": "小籠包（一籠冒著熱氣的小籠包放在第一個重點節點上緣，竹蒸籠裡三顆、頂上捏出摺子，不含標誌或文字，並避開連線與文字）",
+      "en": "Soup dumplings (one small bamboo steamer on the top edge of the first key node: three pleated dumplings with a little steam, no logo or lettering, clear of connectors and text)"
     }
   },
   "endMarks": {

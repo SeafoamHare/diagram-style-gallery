@@ -45,7 +45,7 @@ export function buildPromptFromRecipe(r, name, lang) {
   const connectors = isFineLine(r) ? ""
     : en ? `${L("lineStyle", r.lineStyle)}. ${colours} About ${lineWidth(r).toFixed(1)}px wide; optional links are thinner and dashed. Labels sit on a small rectangle in the wall colour.`
     : `${L("lineStyle", r.lineStyle)}。${colours}線寬約 ${lineWidth(r).toFixed(1)}px，選用連線改細虛線。線上標籤墊一塊與底牆同色的小底。`;
-  const mark = (r.focusMark || "none") === "none" ? "" : en ? ` On the key box: ${L("focusMark", r.focusMark)}.` : `重點方塊的標記：${L("focusMark", r.focusMark)}。`;
+  const mark = (r.focusMark || "none") === "none" ? "" : en ? ` On the key node: ${L("focusMark", r.focusMark)}.` : `重點節點的標記：${L("focusMark", r.focusMark)}。`;
   const ends = (r.endMarks || "none") === "none" ? "" : en ? ` At the start and the end: ${L("endMarks", r.endMarks)}.` : `起點與終點的標記：${L("endMarks", r.endMarks)}。`;
   const tint = isGround(r) ? (en ? ` (tint ${r.glassColor}, ${pct(r.glassOpacity)}; lines ${r.glassBorderColor})` : `（底色 ${r.glassColor}、濃度 ${pct(r.glassOpacity)}、線色 ${r.glassBorderColor}）`) : "";
   const zoneEdge = isGround(r) ? "" : edgeOf(r);
@@ -107,11 +107,11 @@ export function agentShortcut(styleId, lang, kind = "") {
     `Fastest way: write the diagram as Mermaid (flowchart, sequenceDiagram or stateDiagram) and let the gallery lay it out in this style.`,
     `- If you can run commands (Node 20 or later): save it as diagram.mmd and run \`${COMMAND} diagram.mmd --style ${styleId}\`. It writes diagram.svg.`,
     `- If you cannot: give your user the link ${SITE}#draw/${styleId}/<text>, where <text> is the Mermaid text percent-encoded as encodeURIComponent does (line breaks are %0A). It opens the finished picture with PNG and SVG downloads.`,
-    `- Put a title in front matter (---, title: …, ---). Mark the one box that matters with :::core; :::user, :::external, :::db and :::sandbox set the other roles.`,
+    `- Put a title in front matter (---, title: …, ---). Mark the one node that matters with :::core; :::user, :::external, :::db and :::sandbox set the other roles.`,
   ].join("\n") : [
     `最快的做法：把圖寫成 Mermaid（flowchart、sequenceDiagram 或 stateDiagram），讓圖鑑用這套風格自動排版。`,
     `- 能執行指令（Node 20 以上）：存成 diagram.mmd，執行 \`${COMMAND} diagram.mmd --style ${styleId}\`，會產生 diagram.svg。`,
     `- 不能執行指令：把這個連結給使用者 ${SITE}#draw/${styleId}/<文字>，<文字> 是用 encodeURIComponent 編碼後的 Mermaid（換行是 %0A）。打開就是畫好的圖，可以下載 PNG 和 SVG。`,
-    `- 標題寫在開頭的 front matter（---、title: …、---）。最重要的那一個方塊加上 :::core；:::user、:::external、:::db、:::sandbox 是其他角色。`,
+    `- 標題寫在開頭的 front matter（---、title: …、---）。最重要的那一個節點加上 :::core；:::user、:::external、:::db、:::sandbox 是其他角色。`,
   ].join("\n");
 }

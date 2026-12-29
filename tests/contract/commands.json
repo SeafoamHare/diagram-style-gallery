@@ -1,7 +1,7 @@
 {
  "1. order.mmd [zh]": {
   "code": 0,
-  "out": "✓ order.svg  4 個方塊、3 條線, 662×308\n    略過 1 行樣式設定，外觀由風格決定\n",
+  "out": "✓ order.svg  4 個節點、3 條線, 662×308\n    略過 1 行樣式設定，外觀由風格決定\n",
   "err": "",
   "written": {
    "order.svg": "7kzfG9awvb"
@@ -9,7 +9,7 @@
  },
  "1. order.mmd [en]": {
   "code": 0,
-  "out": "✓ order.svg  4 boxes, 3 links, 662×308\n    styling lines ignored: 1 (the style decides the look)\n",
+  "out": "✓ order.svg  4 nodes, 3 links, 662×308\n    styling lines ignored: 1 (the style decides the look)\n",
   "err": "",
   "written": {
    "order.svg": "7kzfG9awvb"
@@ -17,7 +17,7 @@
  },
  "2. steps.txt --style matcha [zh]": {
   "code": 0,
-  "out": "✓ steps.svg  4 個方塊、3 條線, 690×266\n    略過 1 行不像步驟的文字\n",
+  "out": "✓ steps.svg  4 個節點、3 條線, 690×266\n    略過 1 行不像步驟的文字\n",
   "err": "",
   "written": {
    "steps.svg": "iQlgtvif2f"
@@ -25,7 +25,7 @@
  },
  "2. steps.txt --style matcha [en]": {
   "code": 0,
-  "out": "✓ steps.svg  4 boxes, 3 links, 690×266\n    lines left out because they are not steps: 1\n",
+  "out": "✓ steps.svg  4 nodes, 3 links, 690×266\n    lines left out because they are not steps: 1\n",
   "err": "",
   "written": {
    "steps.svg": "iQlgtvif2f"
@@ -49,7 +49,7 @@
  },
  "4. order.mmd -s swiss -c 00857c -p 16:9 -o out [zh]": {
   "code": 0,
-  "out": "✓ out/order.svg  4 個方塊、3 條線, 880×495\n    略過 1 行樣式設定，外觀由風格決定\n",
+  "out": "✓ out/order.svg  4 個節點、3 條線, 880×495\n    略過 1 行樣式設定，外觀由風格決定\n",
   "err": "",
   "written": {
    "out/order.svg": "1vjOwd6sZU"
@@ -57,7 +57,7 @@
  },
  "4. order.mmd -s swiss -c 00857c -p 16:9 -o out [en]": {
   "code": 0,
-  "out": "✓ out/order.svg  4 boxes, 3 links, 880×495\n    styling lines ignored: 1 (the style decides the look)\n",
+  "out": "✓ out/order.svg  4 nodes, 3 links, 880×495\n    styling lines ignored: 1 (the style decides the look)\n",
   "err": "",
   "written": {
    "out/order.svg": "1vjOwd6sZU"
@@ -65,7 +65,7 @@
  },
  "5. order.mmd --color ffff00 [zh]": {
   "code": 0,
-  "out": "✓ order.svg  4 個方塊、3 條線, 662×308\n    略過 1 行樣式設定，外觀由風格決定\n",
+  "out": "✓ order.svg  4 個節點、3 條線, 662×308\n    略過 1 行樣式設定，外觀由風格決定\n",
   "err": "注意：#ffff00 在 工程藍圖（淺） 的底色上看不清楚，改用 #a1a109\n",
   "written": {
    "order.svg": "CtVZcnUxTp"
@@ -73,7 +73,7 @@
  },
  "5. order.mmd --color ffff00 [en]": {
   "code": 0,
-  "out": "✓ order.svg  4 boxes, 3 links, 662×308\n    styling lines ignored: 1 (the style decides the look)\n",
+  "out": "✓ order.svg  4 nodes, 3 links, 662×308\n    styling lines ignored: 1 (the style decides the look)\n",
   "err": "Note: #ffff00 is hard to see on the background of Blueprint · Light Preset, so #a1a109 is used\n",
   "written": {
    "order.svg": "CtVZcnUxTp"
@@ -81,7 +81,7 @@
  },
  "6. order.mmd --dark blueprint-dark [zh]": {
   "code": 0,
-  "out": "✓ order.svg  4 個方塊、3 條線, 662×308\n    略過 1 行樣式設定，外觀由風格決定\n✓ order-dark.svg  4 個方塊、3 條線, 662×308\n    略過 1 行樣式設定，外觀由風格決定\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"order-dark.svg\">\n      <img alt=\"Order\" src=\"order.svg\">\n    </picture>\n",
+  "out": "✓ order.svg  4 個節點、3 條線, 662×308\n    略過 1 行樣式設定，外觀由風格決定\n✓ order-dark.svg  4 個節點、3 條線, 662×308\n    略過 1 行樣式設定，外觀由風格決定\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"order-dark.svg\">\n      <img alt=\"Order\" src=\"order.svg\">\n    </picture>\n",
   "err": "",
   "written": {
    "order-dark.svg": "dLQ3dK2HdK",
@@ -90,7 +90,7 @@
  },
  "6. order.mmd --dark blueprint-dark [en]": {
   "code": 0,
-  "out": "✓ order.svg  4 boxes, 3 links, 662×308\n    styling lines ignored: 1 (the style decides the look)\n✓ order-dark.svg  4 boxes, 3 links, 662×308\n    styling lines ignored: 1 (the style decides the look)\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"order-dark.svg\">\n      <img alt=\"Order\" src=\"order.svg\">\n    </picture>\n",
+  "out": "✓ order.svg  4 nodes, 3 links, 662×308\n    styling lines ignored: 1 (the style decides the look)\n✓ order-dark.svg  4 nodes, 3 links, 662×308\n    styling lines ignored: 1 (the style decides the look)\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"order-dark.svg\">\n      <img alt=\"Order\" src=\"order.svg\">\n    </picture>\n",
   "err": "",
   "written": {
    "order-dark.svg": "dLQ3dK2HdK",
@@ -117,7 +117,7 @@
  },
  "8. docs --out pictures [zh]": {
   "code": 0,
-  "out": "✓ pictures/a.svg  4 個方塊、3 條線, 662×308\n    略過 1 行樣式設定，外觀由風格決定\n✓ pictures/deep/b.svg  2 個方塊、1 條線, 640×240\n– docs/er.mmd:1: 略過，這裡還不會畫 erDiagram，可以請 AI 照這個風格畫\n",
+  "out": "✓ pictures/a.svg  4 個節點、3 條線, 662×308\n    略過 1 行樣式設定，外觀由風格決定\n✓ pictures/deep/b.svg  2 個節點、1 條線, 640×240\n– docs/er.mmd:1: 略過，這裡還不會畫 erDiagram，可以請 AI 照這個風格畫\n",
   "err": "",
   "written": {
    "pictures/a.svg": "IQGacadmBz",
@@ -126,7 +126,7 @@
  },
  "8. docs --out pictures [en]": {
   "code": 0,
-  "out": "✓ pictures/a.svg  4 boxes, 3 links, 662×308\n    styling lines ignored: 1 (the style decides the look)\n✓ pictures/deep/b.svg  2 boxes, 1 links, 640×240\n– docs/er.mmd:1: skipped, erDiagram cannot be drawn here yet. An AI can draw it in this style\n",
+  "out": "✓ pictures/a.svg  4 nodes, 3 links, 662×308\n    styling lines ignored: 1 (the style decides the look)\n✓ pictures/deep/b.svg  2 nodes, 1 links, 640×240\n– docs/er.mmd:1: skipped, erDiagram cannot be drawn here yet. An AI can draw it in this style\n",
   "err": "",
   "written": {
    "pictures/a.svg": "IQGacadmBz",
@@ -135,7 +135,7 @@
  },
  "9. README.md [zh]": {
   "code": 0,
-  "out": "✓ README-1.svg  4 個方塊、3 條線, 662×308\n    略過 1 行樣式設定，外觀由風格決定\n    ![Order](README-1.svg)\n✓ README-2.svg  2 個方塊、1 條線, 640×240\n    ![README-2](README-2.svg)\n– README.md:22: 略過，這裡還不會畫 erDiagram，可以請 AI 照這個風格畫\n",
+  "out": "✓ README-1.svg  4 個節點、3 條線, 662×308\n    略過 1 行樣式設定，外觀由風格決定\n    ![Order](README-1.svg)\n✓ README-2.svg  2 個節點、1 條線, 640×240\n    ![README-2](README-2.svg)\n– README.md:22: 略過，這裡還不會畫 erDiagram，可以請 AI 照這個風格畫\n",
   "err": "",
   "written": {
    "README-1.svg": "5x16NuBCEk",
@@ -144,7 +144,7 @@
  },
  "9. README.md [en]": {
   "code": 0,
-  "out": "✓ README-1.svg  4 boxes, 3 links, 662×308\n    styling lines ignored: 1 (the style decides the look)\n    ![Order](README-1.svg)\n✓ README-2.svg  2 boxes, 1 links, 640×240\n    ![README-2](README-2.svg)\n– README.md:22: skipped, erDiagram cannot be drawn here yet. An AI can draw it in this style\n",
+  "out": "✓ README-1.svg  4 nodes, 3 links, 662×308\n    styling lines ignored: 1 (the style decides the look)\n    ![Order](README-1.svg)\n✓ README-2.svg  2 nodes, 1 links, 640×240\n    ![README-2](README-2.svg)\n– README.md:22: skipped, erDiagram cannot be drawn here yet. An AI can draw it in this style\n",
   "err": "",
   "written": {
    "README-1.svg": "5x16NuBCEk",
@@ -153,7 +153,7 @@
  },
  "10. README.md --write [zh]": {
   "code": 0,
-  "out": "✓ README-order.svg  4 個方塊、3 條線, 662×308\n    略過 1 行樣式設定，外觀由風格決定\n✓ README-2.svg  2 個方塊、1 條線, 640×240\n– README.md:22: 略過，這裡還不會畫 erDiagram，可以請 AI 照這個風格畫\n✓ README.md  2 張圖\n",
+  "out": "✓ README-order.svg  4 個節點、3 條線, 662×308\n    略過 1 行樣式設定，外觀由風格決定\n✓ README-2.svg  2 個節點、1 條線, 640×240\n– README.md:22: 略過，這裡還不會畫 erDiagram，可以請 AI 照這個風格畫\n✓ README.md  2 張圖\n",
   "err": "",
   "written": {
    "README-2.svg": "UfejhALMz_",
@@ -163,7 +163,7 @@
  },
  "10. README.md --write [en]": {
   "code": 0,
-  "out": "✓ README-order.svg  4 boxes, 3 links, 662×308\n    styling lines ignored: 1 (the style decides the look)\n✓ README-2.svg  2 boxes, 1 links, 640×240\n– README.md:22: skipped, erDiagram cannot be drawn here yet. An AI can draw it in this style\n✓ README.md  2 pictures\n",
+  "out": "✓ README-order.svg  4 nodes, 3 links, 662×308\n    styling lines ignored: 1 (the style decides the look)\n✓ README-2.svg  2 nodes, 1 links, 640×240\n– README.md:22: skipped, erDiagram cannot be drawn here yet. An AI can draw it in this style\n✓ README.md  2 pictures\n",
   "err": "",
   "written": {
    "README-2.svg": "UfejhALMz_",
@@ -173,7 +173,7 @@
  },
  "11. README.md --write --dark blueprint-dark --style blueprint --page a4 [zh]": {
   "code": 0,
-  "out": "✓ README-order.svg  4 個方塊、3 條線, 662×936\n    略過 1 行樣式設定，外觀由風格決定\n✓ README-order-dark.svg  4 個方塊、3 條線, 662×936\n    略過 1 行樣式設定，外觀由風格決定\n✓ README-2.svg  2 個方塊、1 條線, 600×849\n✓ README-2-dark.svg  2 個方塊、1 條線, 600×849\n– README.md:22: 略過，這裡還不會畫 erDiagram，可以請 AI 照這個風格畫\n✓ README.md  2 張圖\n",
+  "out": "✓ README-order.svg  4 個節點、3 條線, 662×936\n    略過 1 行樣式設定，外觀由風格決定\n✓ README-order-dark.svg  4 個節點、3 條線, 662×936\n    略過 1 行樣式設定，外觀由風格決定\n✓ README-2.svg  2 個節點、1 條線, 600×849\n✓ README-2-dark.svg  2 個節點、1 條線, 600×849\n– README.md:22: 略過，這裡還不會畫 erDiagram，可以請 AI 照這個風格畫\n✓ README.md  2 張圖\n",
   "err": "",
   "written": {
    "README-2-dark.svg": "hin8DDBS6p",
@@ -185,7 +185,7 @@
  },
  "11. README.md --write --dark blueprint-dark --style blueprint --page a4 [en]": {
   "code": 0,
-  "out": "✓ README-order.svg  4 boxes, 3 links, 662×936\n    styling lines ignored: 1 (the style decides the look)\n✓ README-order-dark.svg  4 boxes, 3 links, 662×936\n    styling lines ignored: 1 (the style decides the look)\n✓ README-2.svg  2 boxes, 1 links, 600×849\n✓ README-2-dark.svg  2 boxes, 1 links, 600×849\n– README.md:22: skipped, erDiagram cannot be drawn here yet. An AI can draw it in this style\n✓ README.md  2 pictures\n",
+  "out": "✓ README-order.svg  4 nodes, 3 links, 662×936\n    styling lines ignored: 1 (the style decides the look)\n✓ README-order-dark.svg  4 nodes, 3 links, 662×936\n    styling lines ignored: 1 (the style decides the look)\n✓ README-2.svg  2 nodes, 1 links, 600×849\n✓ README-2-dark.svg  2 nodes, 1 links, 600×849\n– README.md:22: skipped, erDiagram cannot be drawn here yet. An AI can draw it in this style\n✓ README.md  2 pictures\n",
   "err": "",
   "written": {
    "README-2-dark.svg": "hin8DDBS6p",
@@ -197,13 +197,13 @@
  },
  "12. README.md --write --check [zh]": {
   "code": 1,
-  "out": "✗ README-order.svg（不是最新）  4 個方塊、3 條線, 662×308\n    略過 1 行樣式設定，外觀由風格決定\n✗ README-2.svg（不是最新）  2 個方塊、1 條線, 640×240\n– README.md:22: 略過，這裡還不會畫 erDiagram，可以請 AI 照這個風格畫\n✗ README.md（不是最新）  2 張圖\n拿掉 --check 再執行一次就會更新\n",
+  "out": "✗ README-order.svg（不是最新）  4 個節點、3 條線, 662×308\n    略過 1 行樣式設定，外觀由風格決定\n✗ README-2.svg（不是最新）  2 個節點、1 條線, 640×240\n– README.md:22: 略過，這裡還不會畫 erDiagram，可以請 AI 照這個風格畫\n✗ README.md（不是最新）  2 張圖\n拿掉 --check 再執行一次就會更新\n",
   "err": "",
   "written": {}
  },
  "12. README.md --write --check [en]": {
   "code": 1,
-  "out": "✗ README-order.svg (out of date)  4 boxes, 3 links, 662×308\n    styling lines ignored: 1 (the style decides the look)\n✗ README-2.svg (out of date)  2 boxes, 1 links, 640×240\n– README.md:22: skipped, erDiagram cannot be drawn here yet. An AI can draw it in this style\n✗ README.md (out of date)  2 pictures\nRun the same command without --check to update them\n",
+  "out": "✗ README-order.svg (out of date)  4 nodes, 3 links, 662×308\n    styling lines ignored: 1 (the style decides the look)\n✗ README-2.svg (out of date)  2 nodes, 1 links, 640×240\n– README.md:22: skipped, erDiagram cannot be drawn here yet. An AI can draw it in this style\n✗ README.md (out of date)  2 pictures\nRun the same command without --check to update them\n",
   "err": "",
   "written": {}
  },
@@ -257,7 +257,7 @@
  },
  "17. broken.mmd order.mmd [zh]": {
   "code": 1,
-  "out": "✓ order.svg  4 個方塊、3 條線, 662×308\n    略過 1 行樣式設定，外觀由風格決定\n",
+  "out": "✓ order.svg  4 個節點、3 條線, 662×308\n    略過 1 行樣式設定，外觀由風格決定\n",
   "err": "✗ broken.mmd:3: 括號或引號沒有收尾：「B[oops --> C」\n",
   "written": {
    "order.svg": "7kzfG9awvb"
@@ -265,7 +265,7 @@
  },
  "17. broken.mmd order.mmd [en]": {
   "code": 1,
-  "out": "✓ order.svg  4 boxes, 3 links, 662×308\n    styling lines ignored: 1 (the style decides the look)\n",
+  "out": "✓ order.svg  4 nodes, 3 links, 662×308\n    styling lines ignored: 1 (the style decides the look)\n",
   "err": "✗ broken.mmd:3: Unclosed bracket or quote: “B[oops --> C”\n",
   "written": {
    "order.svg": "7kzfG9awvb"
@@ -297,7 +297,7 @@
  },
  "20. order.mmd --style mine.json [zh]": {
   "code": 0,
-  "out": "✓ order.svg  4 個方塊、3 條線, 662×320\n    略過 1 行樣式設定，外觀由風格決定\n",
+  "out": "✓ order.svg  4 個節點、3 條線, 662×320\n    略過 1 行樣式設定，外觀由風格決定\n",
   "err": "",
   "written": {
    "order.svg": "5wmgPniHqi"
@@ -305,7 +305,7 @@
  },
  "20. order.mmd --style mine.json [en]": {
   "code": 0,
-  "out": "✓ order.svg  4 boxes, 3 links, 662×320\n    styling lines ignored: 1 (the style decides the look)\n",
+  "out": "✓ order.svg  4 nodes, 3 links, 662×320\n    styling lines ignored: 1 (the style decides the look)\n",
   "err": "",
   "written": {
    "order.svg": "5wmgPniHqi"
