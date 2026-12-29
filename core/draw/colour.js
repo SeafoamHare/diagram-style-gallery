@@ -1,3 +1,5 @@
+import { MATERIALS } from "../style/generated.js";
+
 export function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
 export function hexToRgb(hex) {
@@ -73,6 +75,7 @@ export const SOLID_FACES = {
 };
 
 export const fillStyleOf = (r) => r.nodeFill || r.nodeStyle;
+export const edgeStyleOf = (id) => MATERIALS.nodeStyle[id]?.edgeAs ?? id;
 
 export function solidFace(r, kind) {
   const field = (SOLID_FACES[fillStyleOf(r)] || {})[kind];

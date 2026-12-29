@@ -1,3 +1,4 @@
+import { edgeStyleOf } from "../../../../core/draw/colour.js";
 import { BOX_FILLS, boxRecipe, zoneRecipe } from "../../../../core/draw/looks.js";
 import { TINT, isGround } from "../../../../core/draw/material.js";
 import { menuLabel, optionsOf } from "../../../../core/style/labels.js";
@@ -16,7 +17,7 @@ const glasses = (isEdge: boolean): Choice[] => optionsOf("glassType").filter((id
 function choicesFor(isZone: boolean): Record<"fill" | "edge", Choice[]> {
   if (isZone) return { fill: [[TINT, t("淡色塊")], ...glasses(false)], edge: [["none", t("不加造型")], ...glasses(true)] };
   const fillName = (id: string) => (id === "solid" ? t("實心") : nameOf(NODE_FILLS.find((one) => one.value === id) ?? { zh: id, en: id }));
-  return { fill: BOX_FILLS.map((id) => [id, fillName(id)]), edge: optionsOf("nodeStyle").map((id) => [id, label("nodeStyle", id)]) };
+  return { fill: BOX_FILLS.map((id) => [id, fillName(id)]), edge: optionsOf("nodeStyle").filter((id) => edgeStyleOf(id) === id).map((id) => [id, label("nodeStyle", id)]) };
 }
 
 export function describeLooks(looks: Record<string, ItemLook>) {
@@ -56,7 +57,7 @@ export function renderLook(id: string, isZone: boolean) {
   for (const part of ["fill", "edge"] as const) {
     const select = byId<HTMLSelectElement>(part === "fill" ? "lookFill" : "lookEdge");
     select.innerHTML = [["", t("跟著全圖")] as Choice, ...choices[part]].map(([value, name]) => `<option value="${value}">${name}</option>`).join("");
-    select.value = look[part] ?? "";
+    select.value = (part === "edge" && !isZone && look.edge ? edgeStyleOf(look.edge) : look[part]) ?? "";
   }
   ["lookFillColour", "lookEdgeColour"].forEach((field, i) => { byId<HTMLInputElement>(field).value = colours[i]; });
   byId<HTMLButtonElement>("btnLookReset").disabled = !Object.keys(look).length;

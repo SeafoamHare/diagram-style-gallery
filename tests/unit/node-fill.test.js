@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { edgeStyleOf } from "../../core/draw/colour.js";
 import { renderUserDiagram } from "../../core/draw/diagram.js";
 import { renderDiamond, renderNodeBox } from "../../core/draw/node.js";
 import { decodeRecipe, encodeRecipe } from "../../core/link.js";
@@ -67,4 +68,18 @@ test("each fill in the menu is a style of its own, and gives boxes another look"
     return renderUserDiagram({ ...GALLERY, nodeStyle: "flat", nodeFill: style }, "t", PICTURE);
   });
   assert.equal(new Set(drawn).size, fills.length);
+});
+
+test("once the fill is chosen, a style drawn with the edge of another looks the same as it, and every other edge looks different", () => {
+  const drawn = (nodeStyle, nodeFill) => renderUserDiagram({ ...GALLERY, nodeStyle, nodeFill }, "t", PICTURE);
+  for (const { value: nodeFill } of json("maker/node.json").nodeFill) {
+    const edges = optionsOf("nodeStyle").filter((id) => edgeStyleOf(id) === id);
+    for (const id of optionsOf("nodeStyle").filter((one) => edgeStyleOf(one) !== one)) assert.equal(drawn(id, nodeFill), drawn(edgeStyleOf(id), nodeFill), `${id} › ${nodeFill}`);
+    assert.equal(new Set(edges.map((id) => drawn(id, nodeFill))).size, edges.length, nodeFill);
+  }
+});
+
+test("a style left out of the edges is offered as a fill, so the panel can still show it", () => {
+  const fills = json("maker/node.json").nodeFill.map(({ value }) => value);
+  for (const id of optionsOf("nodeStyle").filter((one) => edgeStyleOf(one) !== one)) assert.ok(fills.includes(id), id);
 });

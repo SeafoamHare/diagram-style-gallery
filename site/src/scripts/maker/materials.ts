@@ -1,4 +1,4 @@
-import { blendHex, isDarkHex } from "../../../../core/draw/colour.js";
+import { blendHex, edgeStyleOf, isDarkHex } from "../../../../core/draw/colour.js";
 import { TINT, edgeOf, zoneFillOf as fillOf } from "../../../../core/draw/material.js";
 import { autoFixContrast } from "../../../../core/style/contrast.js";
 import { withMainColor } from "../../../../core/style/recipe.js";
@@ -36,7 +36,11 @@ export function chooseFill(fill: string) {
     changeRecipe({ glassType: fill, glassEdge: edge || undefined, ...(edge ? paneOf(fill) : lookOf(fill)) });
   }
 }
-export const chooseNodeFill = (nodeFill: string) => changeRecipe({ nodeFill: nodeFill || undefined });
+export const nodeFillOf = (r: Recipe) => r.nodeFill ?? (edgeStyleOf(r.nodeStyle) === r.nodeStyle ? "" : r.nodeStyle);
+export function chooseNodeFill(nodeFill: string) {
+  changeRecipe(nodeFill ? { nodeFill } : { nodeFill: undefined, nodeStyle: edgeStyleOf(state.recipe.nodeStyle) });
+}
+export const chooseNodeEdge = (nodeStyle: string) => changeRecipe({ nodeStyle, nodeFill: nodeFillOf(state.recipe) || undefined });
 export function chooseEdge(edge: string) {
   const fill = fillOf(state.recipe);
   if (fill === TINT) changeRecipe({ glassType: edge, glassEdge: undefined, ...lineOf(edge) });

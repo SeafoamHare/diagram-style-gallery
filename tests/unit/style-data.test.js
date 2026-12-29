@@ -52,7 +52,7 @@ test("an option has an id of its own and names in both languages, and walls, gla
   for (const [field, { anyOf }] of [...fields.filter(([, rule]) => rule.anyOf), ["decoration", decorations()]]) {
     const parts = ["wallTexture", "glassType", "glassEdge", "nodeStyle", "nodeFill"].includes(field) ? ["const", "zh", "en", "eyebrow"] : ["const", "zh", "en"];
     assert.equal(new Set(anyOf.map((option) => option.const)).size, anyOf.length, field);
-    for (const { menu: _menu, look: _look, ...option } of anyOf) {
+    for (const { menu: _menu, look: _look, edgeAs: _edgeAs, ...option } of anyOf) {
       assert.deepEqual(Object.keys(option), parts, `${field} › ${option.const}`);
       for (const lang of ["zh", "en"]) assert.match(option[lang], /\S/, `${field} › ${option.const} › ${lang}`);
     }
@@ -64,6 +64,14 @@ test("a name for the menu is in both languages, and only there when it differs",
     assert.deepEqual(Object.keys(menu), ["zh", "en"], `${field} › ${id}`);
     for (const name of Object.values(menu)) assert.match(name, /\S/, `${field} › ${id}`);
     assert.notDeepEqual(menu, { zh: shortLabel(field, id, "zh"), en: shortLabel(field, id, "en") }, `${field} › ${id} has this name already`);
+  }
+});
+
+test("a box style drawn with the edge of another names a style that has an edge of its own", () => {
+  for (const [field, { anyOf }] of fields.filter(([, rule]) => rule.anyOf)) for (const { const: id, edgeAs } of anyOf.filter((option) => "edgeAs" in option)) {
+    assert.ok(["nodeStyle", "nodeFill"].includes(field), `${field} › ${id}`);
+    const other = anyOf.find((option) => option.const === edgeAs);
+    assert.ok(other && other.const !== id && !("edgeAs" in other), `${id} › ${edgeAs}`);
   }
 });
 

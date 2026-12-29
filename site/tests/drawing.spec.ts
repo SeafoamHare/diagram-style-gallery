@@ -318,9 +318,9 @@ test.describe("style, colour and highlight", () => {
     for (const [group, box] of [["mosaic", "subway-sign"], ["garden", "peranakan"], ["stone-gate", "stepped"], ["scaffold", "neon-sign"], ["palace-wall", "palace-gate"], ["rug", "lattice"], ["bridge", "surf"], ["arcade", "boba-cup"]]) {
       const before = await markup(page);
       await page.click(`[data-glass-edge="${group}"]`);
-      await page.click(`[data-field="nodeStyle"][data-val="${box}"]`);
+      await page.click(`[data-node-edge="${box}"]`);
       await expect(page.locator("[data-glass-edge].active")).toHaveAttribute("data-glass-edge", group);
-      await expect(page.locator('[data-field="nodeStyle"].active')).toHaveAttribute("data-val", box);
+      await expect(page.locator("[data-node-edge].active")).toHaveAttribute("data-node-edge", box);
       await expect.poll(() => markup(page)).not.toBe(before);
     }
   });
@@ -359,13 +359,37 @@ test.describe("style, colour and highlight", () => {
     const before = await markup(page);
     await page.click('[data-node-fill="solid-hero"]');
     await expect.poll(() => markup(page)).not.toBe(before);
-    await page.click('[data-field="nodeStyle"][data-val="palace-gate"]');
+    await page.click('[data-node-edge="palace-gate"]');
     await expect(nodes.locator("[data-node-fill].active")).toHaveAttribute("data-node-fill", "solid-hero");
-    await expect(nodes.locator('[data-field="nodeStyle"].active')).toHaveAttribute("data-val", "palace-gate");
+    await expect(nodes.locator("[data-node-edge].active")).toHaveAttribute("data-node-edge", "palace-gate");
     await expect(nodes.locator(".layer-mini")).toContainText("重點與起點實心");
     const both = await markup(page);
     await page.click('[data-node-fill=""]');
     await expect.poll(() => markup(page)).not.toBe(both);
+    await expect(nodes.locator(".layer-mini")).not.toContainText("+");
+  });
+
+  test("a style whose edge is that of another shows its fill as a fill, and keeps it when the edge changes", async ({ page }) => {
+    await page.goto("./#composer/mine/klein-blue");
+    await page.click("#advanced > summary");
+    await page.click('[data-cdiag="flowchart"]');
+    await page.click('[data-toggle-layer="nodes"]');
+    const nodes = page.locator("#layer-nodes");
+    await expect(nodes.locator("[data-node-edge]")).toHaveCount(16);
+    for (const kept of ["solid-hero", "color-block", "wood-core"]) await expect(nodes.locator(`[data-node-edge="${kept}"]`)).toHaveCount(0);
+    await expect(nodes.locator("[data-node-fill].active")).toHaveAttribute("data-node-fill", "solid-hero");
+    await expect(nodes.locator("[data-node-edge].active")).toHaveAttribute("data-node-edge", "flat");
+    await expect(nodes.locator(".layer-mini")).toContainText("簡約扁平細框 + 重點與起點實心");
+    const before = await markup(page);
+    await page.click('[data-node-edge="flat"]');
+    await expect.poll(() => markup(page)).toBe(before);
+    await page.click('[data-node-edge="interchange"]');
+    await expect(nodes.locator("[data-node-fill].active")).toHaveAttribute("data-node-fill", "solid-hero");
+    await page.click('[data-node-edge="flat"]');
+    await expect.poll(() => markup(page)).toBe(before);
+    await page.click('[data-node-fill=""]');
+    await expect.poll(() => markup(page)).not.toBe(before);
+    await expect(nodes.locator("[data-node-edge].active")).toHaveAttribute("data-node-edge", "flat");
     await expect(nodes.locator(".layer-mini")).not.toContainText("+");
   });
 

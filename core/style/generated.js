@@ -1072,28 +1072,19 @@ export const MATERIALS = {
       "zh": "淡檜木直紋核心塊＋左側實木條",
       "en": "Straight-grain hinoki core with a solid-wood left bar",
       "eyebrow": "HINOKI CORE",
-      "menu": {
-        "zh": "檜木紋核心",
-        "en": "Hinoki core"
-      }
+      "edgeAs": "stripe"
     },
     "solid-hero": {
       "zh": "實心飽和色塊主焦點反白字",
       "en": "Solid saturated focal block with reversed text",
       "eyebrow": "SOLID FOCUS",
-      "menu": {
-        "zh": "實心焦點塊",
-        "en": "Solid focus"
-      }
+      "edgeAs": "flat"
     },
     "color-block": {
       "zh": "依角色上色的實心色塊與粗外框",
       "en": "Solid colour blocks by role with heavy outlines",
       "eyebrow": "COLOUR BLOCKS",
-      "menu": {
-        "zh": "角色色塊",
-        "en": "Colour blocks"
-      }
+      "edgeAs": "flat"
     },
     "sketchy": {
       "zh": "手繪白板位移抖動筆觸",
@@ -1201,28 +1192,19 @@ export const MATERIALS = {
       "zh": "淡檜木直紋核心塊＋左側實木條",
       "en": "Straight-grain hinoki core with a solid-wood left bar",
       "eyebrow": "HINOKI CORE",
-      "menu": {
-        "zh": "檜木紋核心",
-        "en": "Hinoki core"
-      }
+      "edgeAs": "stripe"
     },
     "solid-hero": {
       "zh": "實心飽和色塊主焦點反白字",
       "en": "Solid saturated focal block with reversed text",
       "eyebrow": "SOLID FOCUS",
-      "menu": {
-        "zh": "實心焦點塊",
-        "en": "Solid focus"
-      }
+      "edgeAs": "flat"
     },
     "color-block": {
       "zh": "依角色上色的實心色塊與粗外框",
       "en": "Solid colour blocks by role with heavy outlines",
       "eyebrow": "COLOUR BLOCKS",
-      "menu": {
-        "zh": "角色色塊",
-        "en": "Colour blocks"
-      }
+      "edgeAs": "flat"
     },
     "sketchy": {
       "zh": "手繪白板位移抖動筆觸",

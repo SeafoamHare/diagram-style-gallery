@@ -1,4 +1,4 @@
-import { isDarkHex } from "../../../../core/draw/colour.js";
+import { edgeStyleOf, isDarkHex } from "../../../../core/draw/colour.js";
 import { edgeOf, isGround } from "../../../../core/draw/material.js";
 import { isSkyline, skylineIcon } from "../../../../core/draw/skyline.js";
 import { menuLabel, optionsOf, shortLabel } from "../../../../core/style/labels.js";
@@ -8,7 +8,7 @@ import { language, t } from "../language";
 import { COLOURS, type ColourField, NODE_FILLS, PAIRS, SIZES, limitsOf, nameOf } from "./choices";
 import { claim } from "./diagram";
 import { LOCKED, UNLOCKED } from "./padlock";
-import { type Layer, TINT, chooseColour, chooseEdge, chooseFill, chooseNodeFill, choosePair, colourWith, fillOf, isLocked, shuffle, toggleLock } from "./materials";
+import { type Layer, TINT, chooseColour, chooseEdge, chooseFill, chooseNodeEdge, chooseNodeFill, choosePair, colourWith, fillOf, isLocked, nodeFillOf, shuffle, toggleLock } from "./materials";
 import { changed, onChange, pictureChanged, state } from "./state";
 import { changeRecipe, recipeWith, remember } from "./style";
 
@@ -83,21 +83,22 @@ const glassBody = (recipe: Recipe) => {
   ${fill === "none" && !edge ? "" : `${heading(edge ? "邊框色彩" : "玻璃框／五金色彩")}${swatches("glassBorderColor")}`}`;
 };
 function nodesSummary(r: Recipe) {
-  const fill = nodeFillOf(r.nodeFill);
-  return `${short("nodeStyle", r.nodeStyle)}${fill ? ` + ${nameOf(fill)}` : ""} · rx ${r.nodeRadius}`;
+  const fill = fillNamed(nodeFillOf(r));
+  return `${short("nodeStyle", edgeStyleOf(r.nodeStyle))}${fill ? ` + ${nameOf(fill)}` : ""} · rx ${r.nodeRadius}`;
 }
 function glassSummary(r: Recipe) {
   const edge = isGround(r) ? "" : edgeOf(r);
   if (r.glassType === "none") return edge ? short("glassType", edge) : t("極簡細線（無玻璃）");
   return `${short("glassType", r.glassType)}${edge ? ` + ${short("glassType", edge)}` : ""} · ${r.glassColor}`;
 }
-const nodeFillOf = (id = "") => NODE_FILLS.find(({ value }) => value === id);
-const nodesBody = ({ nodeFill = "" }: Recipe) => `
-  ${heading("底色")}<div class="pill-grid">${[["", t("跟著邊框樣式")], ...NODE_FILLS.map((fill) => [fill.value, nameOf(fill)])].map(([id, label]) =>
-    `<button class="pill-choice ${nodeFill === id ? "active" : ""}" data-node-fill="${id}">${label}</button>`).join("")}</div>
+const fillNamed = (id = "") => NODE_FILLS.find(({ value }) => value === id);
+const choicePills = (choices: Choice[], isOn: (id: string) => boolean, data: string) => `<div class="pill-grid">${choices.map(([id, label]) =>
+  `<button class="pill-choice ${isOn(String(id)) ? "active" : ""}" ${data}="${id}">${label}</button>`).join("")}</div>`;
+const nodesBody = (r: Recipe) => `
+  ${heading("底色")}${choicePills([["", t("跟著邊框樣式")], ...NODE_FILLS.map((fill): Choice => [fill.value, nameOf(fill)])], (id) => nodeFillOf(r) === id, "data-node-fill")}
   ${heading("一般方塊面色（避免被牆吃掉）")}${swatches("nodeSurface")}
   ${heading("重點方塊面色")}${swatches("nodeHeroFill")}
-  ${heading("邊框樣式", ' style="margin-top:0.55rem"')}${pills("nodeStyle")}
+  ${heading("邊框樣式", ' style="margin-top:0.55rem"')}${choicePills(choicesOf("nodeStyle").filter(([id]) => edgeStyleOf(id) === id), (id) => edgeStyleOf(r.nodeStyle) === id, "data-node-edge")}
   ${heading("層板／模組條／收邊色")}${swatches("trimColor")}
   ${heading("導角造型")}${pills("nodeRadius")}`;
 const coloursBody = () => `
@@ -170,6 +171,7 @@ const ON_CLICK: [selector: string, run: (data: DOMStringMap) => void][] = [
   ["[data-glass-fill]", ({ glassFill = "" }) => chooseFill(glassFill)],
   ["[data-glass-edge]", ({ glassEdge = "" }) => chooseEdge(glassEdge)],
   ["[data-node-fill]", ({ nodeFill = "" }) => chooseNodeFill(nodeFill)],
+  ["[data-node-edge]", ({ nodeEdge = "" }) => chooseNodeEdge(nodeEdge)],
   ["[data-field]", ({ field = "", val }) => changeRecipe({ [field]: val })],
   ["[data-num-field]", ({ numField = "", val }) => changeRecipe({ [numField]: Number(val) })],
   ["[data-pair-idx]", ({ pairIdx }) => choosePair(PAIRS[Number(pairIdx)])],
