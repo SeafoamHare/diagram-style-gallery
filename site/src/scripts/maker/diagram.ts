@@ -7,6 +7,7 @@ import { templates, textOf } from "../../templates";
 import { isEnglish, language } from "../language";
 import { isInMaker, updateAddress } from "../router";
 import { count } from "../visits";
+import { type Drawing, remember } from "./history";
 import { readDiagram, readDraft, readOlder, saveDiagram, saveOlder, toKeep } from "./saved";
 import { changed, isMine, pictureChanged, state } from "./state";
 
@@ -104,6 +105,7 @@ export function showBorrowed(drawing: OwnDrawing) {
 export function useTemplate(id: string) {
   const template = templates.find((x) => x.id === id);
   if (!template) return false;
+  remember("drawing");
   showBorrowed({ source: textOf(template[language()].text), title: "" });
   count(`template-${id}`);
   Object.assign(state, { kind: "mine", isBorrowed: false, isTextFromLink: false });
@@ -118,6 +120,7 @@ function bringBack(one: OwnDrawing) {
   changed();
 }
 export function useOlder(one: OwnDrawing) {
+  remember("drawing");
   setAside();
   state.older = saveOlder(state.older.filter((x) => x.source !== one.source));
   bringBack(one);
@@ -126,6 +129,7 @@ export function swapWithLast() {
   const rest = olderOnes();
   const last = rest.pop();
   if (!last) return;
+  remember("drawing");
   if (state.isBorrowed) Object.assign(state, readDraft());
   state.isBorrowed = false;
   state.older = saveOlder(state.mine.isOwn && hasWords() ? [toKeep(state.mine), ...rest] : rest);
@@ -134,6 +138,7 @@ export function swapWithLast() {
 
 const linesOf = (text: string) => new Set(text.split("\n").map((line) => line.trim()).filter(Boolean));
 export function useText(source: string) {
+  remember("drawing");
   setAside();
   const { title, focus, dir, paper, decorations, looks } = state.mine;
   const [old, now] = [linesOf(state.mine.source), linesOf(source)];
@@ -145,6 +150,7 @@ export function useText(source: string) {
   changed();
 }
 export function typed(source: string, title: string) {
+  remember("drawing", "typing");
   Object.assign(state.mine, { source, title, isOwn: true });
   saveDiagram(state.mine);
   claim();
@@ -155,7 +161,8 @@ export function drawTyped() {
   countDrawn();
   pictureChanged(true);
 }
-export function changeDiagram(patch: Partial<OwnDrawing>) {
+export function changeDiagram(patch: Partial<OwnDrawing>, key = "") {
+  remember("drawing", key);
   drawOwn({ ...state.mine, ...patch });
   countDrawn();
   claim();
@@ -165,6 +172,11 @@ export function takeBack(drawing: OwnDrawing, isOwn: boolean, isSaved: boolean) 
   draw(drawing, isOwn);
   if (isSaved) saveDiagram(drawing);
   pictureChanged();
+}
+
+export function putBack({ isOwn, ...drawing }: Drawing) {
+  draw(drawing, isOwn);
+  if (isOwn || !drawing.source.trim()) saveDiagram(drawing);
 }
 
 export function readsAsDiagram(text: string) {

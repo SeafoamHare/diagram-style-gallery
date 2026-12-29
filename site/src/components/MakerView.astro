@@ -35,6 +35,8 @@ const t = (zh: string) => say(lang, zh);
 
     <section class="maker-preview" aria-label={t("預覽與下載")}>
       <div class="preview-bar">
+        <button class="btn btn-sm" id="btnCompUndo" title={t("復原 (⌘Z)")} aria-label={t("復原 (⌘Z)")} hidden>↩</button>
+        <button class="btn btn-sm" id="btnCompRedo" title={t("重做 (⇧⌘Z)")} aria-label={t("重做 (⇧⌘Z)")} hidden>↪</button>
         <button class="btn btn-sm" id="btnZoom">{t("⤢ 放大")}</button>
         <button class="btn btn-sm" id="btnMineFlip">{t("⇄ 換方向")}</button>
         <select class="comp-select" id="minePaper" aria-label={t("版面")}>
@@ -88,8 +90,6 @@ const t = (zh: string) => say(lang, zh);
     <section class="maker-look" aria-label={t("外觀")}>
       <div class="look-head">
         <h2>{t("風格")}</h2>
-        <button class="btn btn-sm" id="btnCompUndo" title={t("復原 (⌘Z)")} aria-label={t("復原 (⌘Z)")} hidden>↩</button>
-        <button class="btn btn-sm" id="btnCompRedo" title={t("重做 (⇧⌘Z)")} aria-label={t("重做 (⇧⌘Z)")} hidden>↪</button>
         <button class="btn btn-sm" id="btnLucky">{t("隨便換一套")}</button>
       </div>
       <div class="style-picker" id="stylePicker"></div>

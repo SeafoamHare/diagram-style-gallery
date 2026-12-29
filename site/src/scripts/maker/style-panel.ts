@@ -100,10 +100,12 @@ function startColours() {
 
 function startUndo() {
   const [undoButton, redoButton] = [byId("btnCompUndo"), byId("btnCompRedo")];
-  onChange(() => {
+  const show = () => {
     undoButton.hidden = !canUndo();
     redoButton.hidden = !canRedo();
-  });
+  };
+  onChange(show);
+  onPictureChange(show);
   undoButton.onclick = () => {
     undo();
     if (undoButton.hidden) redoButton.focus();
