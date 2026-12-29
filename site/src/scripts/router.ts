@@ -66,7 +66,7 @@ function show(next: View) {
   byId("galleryView").classList.toggle("active", !isInMaker());
   byId("composerView").classList.toggle("active", isInMaker());
   if (isInMaker()) maker.render();
-  if (isNew && !document.activeElement?.getClientRects().length) byId(isInMaker() ? "btnModeGallery" : "btnModeComposer").focus({ preventScroll: true });
+  if (isNew && !document.activeElement?.getClientRects().length) byId(isInMaker() ? "btnModeGallery" : "btnHeroDraw").focus({ preventScroll: true });
   gallery.showDock();
   if (isNew) scrollTo({ top: 0 });
 }
@@ -148,7 +148,6 @@ function pasteAnywhere(e: ClipboardEvent) {
 export function start(views: { gallery: Gallery; maker: Maker }) {
   ({ gallery, maker } = views);
   byId("btnModeGallery").onclick = () => goTo("gallery");
-  byId("btnModeComposer").onclick = startOwnDiagram;
   byId("brandHome").onclick = (e) => {
     if (opensNewTab(e)) return;
     e.preventDefault();

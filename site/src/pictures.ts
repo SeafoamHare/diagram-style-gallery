@@ -2,7 +2,7 @@ import { renderUserDiagram } from "../../core/draw/diagram.js";
 import { renderExample } from "../../core/draw/examples/index.js";
 import { idPrefix, standaloneSVG } from "../../core/draw/file.js";
 import { planExample, planOf } from "../../core/plan.js";
-import type { Picture, Recipe } from "../../core/types";
+import type { Picture, Planned, Recipe } from "../../core/types";
 import example from "../../content/example.json";
 import diagramsInEnglish from "../../content/i18n/diagrams.en.json";
 import type { Lang } from "./addresses";
@@ -19,6 +19,8 @@ export function drawText(id: string, text: string, styleId: string) {
 
 export const EXAMPLE_TEXT: Both = { zh: textOf(example.zh), en: textOf(example.en) };
 const examples: Both<Picture> = { zh: planExample(EXAMPLE_TEXT.zh), en: planExample(EXAMPLE_TEXT.en) };
+export const drawLikeExample = (recipe: Recipe, prefix: string, { plan, graph }: Planned) =>
+  renderUserDiagram(recipe, prefix, { plan, title: graph.title, ratio: examples.zh.ratio });
 export const drawExample = ({ id, recipe }: SubmittedStyle, lang: Lang) => standaloneSVG(renderUserDiagram(recipe, `${idPrefix(id, recipe)}-${lang}`, examples[lang])).text.trim();
 
 export const diagramWords = (lang: Lang) => (lang === "en" ? diagramsInEnglish : undefined);

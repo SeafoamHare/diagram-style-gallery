@@ -1,12 +1,15 @@
 import { escapeHtml } from "../../../core/text.js";
+import type { Recipe } from "../../../core/types";
 import { type Lang, local, thumbPath } from "../addresses";
 import { drawSample } from "../pictures";
 import { type Diagram, diagramName } from "../styles";
 import { type ShownStyle, isDrawn } from "./shown-styles";
 
+export const framed = (recipe: Recipe, svg: string, isWhole: boolean, tag: "div" | "span" = "div") =>
+  `<${tag} class="custom-svg-thumb${isWhole ? " is-whole" : ""}" style="background:${recipe.wallColor}">${svg}</${tag}>`;
 const drawn = (style: ShownStyle, diagram: Diagram, prefix: string, lang: Lang, tag: "div" | "span") => {
   if (!style.recipe) throw new Error(`"${style.id}" cannot be drawn`);
-  return `<${tag} class="custom-svg-thumb${diagram === "everyday" ? " is-whole" : ""}" style="background:${style.recipe.wallColor}">${drawSample(diagram, style.recipe, prefix, lang)}</${tag}>`;
+  return framed(style.recipe, drawSample(diagram, style.recipe, prefix, lang), diagram === "everyday", tag);
 };
 const thumb = (style: ShownStyle, diagram: Diagram, lang: Lang) => local(thumbPath(lang, `${style.id}-${diagram}.webp`));
 

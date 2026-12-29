@@ -17,7 +17,7 @@ test("everything is large enough for a finger and nothing runs off the side", as
   await expect(page.locator(".controls-wrap")).toHaveCSS("position", "static");
   expect(await tooSmall(page)).toEqual([]);
   expect(await fitsWidth(page)).toBe(true);
-  await page.tap("#btnModeComposer");
+  await page.locator(".card-invite [data-start-composer]").tap();
   await expect(page.locator("#btnCompPng")).toBeInViewport({ ratio: 1 });
   expect(await tooSmall(page)).toEqual([]);
   expect(await fitsWidth(page)).toBe(true);
@@ -29,7 +29,7 @@ test("the first screen shows a finished picture and the button to make one, in b
   for (const address of ["./", "./en/"]) {
     await page.goto(address);
     await expect(page.locator("#heroPic")).toBeInViewport({ ratio: 1 });
-    await expect(page.locator("#btnModeComposer")).toBeInViewport({ ratio: 1 });
+    await expect(page.locator("#btnHeroDraw")).toBeInViewport({ ratio: 1 });
   }
 });
 
