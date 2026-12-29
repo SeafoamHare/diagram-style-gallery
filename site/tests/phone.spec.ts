@@ -196,19 +196,25 @@ test("the box popup does not make the phone zoom in", async ({ page }) => {
   expect(Math.min(...sizes)).toBeGreaterThanOrEqual(16);
 });
 
-test("the popup of a zone stays on the screen above the buttons, and a box popup moves with its box when the phone turns", async ({ page }) => {
+test("a box popup stays on the screen above the buttons and moves with its box when the phone turns, and a zone leads to its look", async ({ page }) => {
   await page.goto("./#composer");
   await source(page).fill("客戶下單 -> 確認付款\n確認付款 -> 檢查庫存\nsubgraph 倉庫\n  檢查庫存 -> 包裝\n  包裝 -> 出貨\nend\n出貨 -> 通知");
   await expect(boxes(page)).toHaveCount(6);
+  await page.locator('#composerStage [data-node="通知"]').tap();
+  await expect(page.locator("#boxEdit")).toBeVisible();
+  const [popup, bar] = await Promise.all(["#boxEdit", ".preview-actions"].map((one) => page.locator(one).boundingBox()));
+  const height = page.viewportSize()!.height;
+  expect(popup.y).toBeGreaterThanOrEqual(0);
+  expect(popup.y + popup.height).toBeLessThanOrEqual(bar.y + bar.height >= height - 1 ? bar.y : height);
+  await page.locator("#boxEdit .btn-accent").tap();
+
   const zone = page.locator("#composerStage [data-zone]");
   await expect(zone).toHaveCount(1);
   await zone.tap({ position: { x: 12, y: 12 } });
-  await expect(page.locator("#boxEdit")).toBeVisible();
-  const [popup, bar] = await Promise.all(["#boxEdit", ".preview-actions"].map((one) => page.locator(one).boundingBox()));
-  expect(popup.y).toBeGreaterThanOrEqual(0);
-  expect(popup.y + popup.height).toBeLessThanOrEqual(bar.y);
+  await expect(page.locator("#boxEdit")).toBeHidden();
+  await expect(page.locator("#lookItem")).toHaveValue("zone:倉庫");
+  await expect(page.locator("#lookFill")).toBeInViewport();
 
-  await page.locator("#boxEdit .btn-accent").tap();
   const box = page.locator('#composerStage [data-node="包裝"]');
   await page.setViewportSize({ width: 844, height: 390 });
   await box.tap();

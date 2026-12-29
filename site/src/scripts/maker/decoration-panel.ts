@@ -4,6 +4,7 @@ import type { Decorations } from "../../../../core/types";
 import { byId, closest, keepFocus } from "../dom";
 import { language, t } from "../language";
 import { changeDiagram, textNow } from "./diagram";
+import { hintSays } from "./popup";
 import { isMine, keptDecorations, onChange, onPictureChange, state } from "./state";
 
 const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
@@ -31,7 +32,7 @@ function render() {
     <button class="decoration ${kind === held ? "selected" : ""}" style="background:${recipe.wallColor};color:${recipe.inkColor}" data-decoration="${kind}" title="${nameOf(kind)}" aria-label="${nameOf(kind)}" aria-pressed="${kind === held}">${kind === "none" ? CROSS : decorationIcon(recipe, kind)}</button>`).join("");
   const text = hint();
   byId("decorationNote").textContent = text;
-  byId("previewHint").textContent = held ? text : t("點方塊可以改字、標重點、加步驟或刪除；點線可以改線上的字。");
+  hintSays("decoration", held ? text : "");
   byId("composerStage").classList.toggle("is-decorating", Boolean(held) && isMine());
   const hasSome = Boolean(mine.plan) && Object.keys(decorationsNow()).length > 0;
   const button = byId("btnNoDecorations");

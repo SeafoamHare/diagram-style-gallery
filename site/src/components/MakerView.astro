@@ -63,27 +63,15 @@ const t = (zh: string) => say(lang, zh);
       </div>
       <div class="composer-stage" id="composerStage"></div>
       <form class="box-edit" id="boxEdit" role="dialog" aria-label={t("改這個方塊")} autocomplete="off" hidden>
-        <p class="box-edit-title" id="boxTitle" hidden></p>
         <input type="text" id="boxName" maxlength="120" aria-label={t("方塊上的字")} enterkeyhint="done" />
         <label class="box-line" id="boxLineRow" hidden><span id="boxLineName"></span><input type="text" id="boxLine" maxlength="120" placeholder={t("線上的字")} enterkeyhint="done" /></label>
-        <div class="box-look" role="group" aria-label={t("只改這一個")}>
-          <span id="lookFillName">{t("底色")}</span>
-          <select id="lookFill" aria-labelledby="lookFillName"></select>
-          <input type="color" id="lookFillColour" aria-label={t("底色顏色")} />
-          <span id="lookEdgeName">{t("邊框")}</span>
-          <select id="lookEdge" aria-labelledby="lookEdgeName"></select>
-          <input type="color" id="lookEdgeColour" aria-label={t("邊框顏色")} />
-          <button type="button" class="btn btn-sm" id="btnLookReset" hidden>{t("改回全圖樣式")}</button>
-        </div>
         <div class="box-edit-actions">
           <button type="button" class="btn btn-sm" id="btnBoxFocus">{t("標成重點")}</button>
           <button type="button" class="btn btn-sm" id="btnBoxNext">{t("＋ 下一步")}</button>
-          <button type="button" class="btn btn-sm" id="btnBoxBranch">{t("＋ 分支")}</button>
+          <button type="button" class="btn btn-sm" id="btnBoxLink">{t("連到…")}</button>
         </div>
-        <select class="box-link" id="boxLink" aria-label={t("連到另一個方塊")}></select>
         <div class="box-edit-foot">
           <button type="button" class="btn btn-sm" id="btnBoxDelete">{t("刪除")}</button>
-          <button type="button" class="as-text" id="btnBoxText">{t("在文字裡改")}</button>
           <button class="btn btn-sm btn-accent">{t("完成")}</button>
         </div>
         <p class="box-edit-note" id="boxNote" role="status"></p>
@@ -93,13 +81,13 @@ const t = (zh: string) => say(lang, zh);
         <input type="text" id="lineWords" maxlength="120" aria-label={t("線上的字")} placeholder={t("線上的字")} enterkeyhint="done" />
         <div class="box-edit-foot">
           <button type="button" class="btn btn-sm" id="btnLineDelete">{t("刪除這條線")}</button>
-          <button type="button" class="as-text" id="btnLineText">{t("在文字裡改")}</button>
+          <button type="button" class="btn btn-sm" id="btnLineStep">{t("＋ 中間加一步")}</button>
           <button class="btn btn-sm btn-accent">{t("完成")}</button>
         </div>
         <p class="box-edit-note" id="lineNote" role="status"></p>
       </form>
       <div class="preview-foot">
-        <span id="previewHint">{t("點方塊可以改字、標重點、加步驟或刪除；點線可以改線上的字。")}</span>
+        <span id="previewHint">{t("點方塊可以改字、加下一步或連到別處；點線可以改字或在中間加一步。")}</span>
         <button class="wcag-pill warn" id="wcagBadge" hidden></button>
       </div>
     </section>
@@ -122,6 +110,21 @@ const t = (zh: string) => say(lang, zh);
               <button data-cdiag="mine">{t("我的圖")}</button>
               {SPECIMENS.map((diagram) => <button data-cdiag={diagram}>{diagramName(diagram, lang)}</button>)}
             </div>
+          </div>
+        </section>
+        <section class="adv-section" id="lookSection" hidden>
+          <div class="adv-row">
+            <h3 class="adv-title" id="lookTitle">{t("單一方塊或分區")}</h3>
+            <button type="button" class="btn btn-sm" id="btnLookReset" hidden>{t("改回全圖樣式")}</button>
+          </div>
+          <select class="look-item" id="lookItem" aria-labelledby="lookTitle"></select>
+          <div class="box-look" id="lookParts" role="group" aria-label={t("只改這一個")} hidden>
+            <span id="lookFillName">{t("底色")}</span>
+            <select id="lookFill" aria-labelledby="lookFillName"></select>
+            <input type="color" id="lookFillColour" aria-label={t("底色顏色")} />
+            <span id="lookEdgeName">{t("邊框")}</span>
+            <select id="lookEdge" aria-labelledby="lookEdgeName"></select>
+            <input type="color" id="lookEdgeColour" aria-label={t("邊框顏色")} />
           </div>
         </section>
         <section class="adv-section">

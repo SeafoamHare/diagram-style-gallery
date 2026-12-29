@@ -21,6 +21,16 @@ export function keepInView(el: HTMLElement) {
   if (over > 0) scrollBy({ top: Math.min(over, at.top - 6), behavior: "instant" });
 }
 
+const hints = new Map<string, string>();
+let resting = "";
+export function hintSays(who: string, said = "") {
+  const hint = byId("previewHint");
+  resting ||= hint.textContent ?? "";
+  if (said) hints.set(who, said);
+  else hints.delete(who);
+  hint.textContent = [...hints.values()].at(-1) ?? t(resting);
+}
+
 export function sayInText(note: HTMLElement, said: string, line: number, before: () => void) {
   const goThere = Object.assign(document.createElement("button"), {
     type: "button", className: "as-text", textContent: t("帶我去"),

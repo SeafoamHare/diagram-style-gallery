@@ -1,14 +1,14 @@
-import { relabel, unlink } from "../../../../core/edit.js";
+import { insertOn, relabel, unlink } from "../../../../core/edit.js";
 import type { OwnDrawing } from "../../../../core/types";
 import { byId, closest } from "../dom";
 import { t } from "../language";
+import { openBox, sessionKey } from "./box-editor";
 import { isDecorating } from "./decoration-panel";
 import { changeDiagram, takeBack, textNow } from "./diagram";
 import { forgetSince, nextStep } from "./history";
 import { keepInView, placeNear, sayInText } from "./popup";
 import { toKeep } from "./saved";
 import { boxNamed, isMine, onChange, onPictureChange, state } from "./state";
-import { selectLine } from "./text-panel";
 
 const WAIT = 140;
 interface Line { from: string; to: string; label?: string; line?: number }
@@ -67,7 +67,7 @@ function write() {
     toText(t("這條線的字要在文字裡改。"));
     return;
   }
-  changeDiagram({ source: done.source }, `line:${editing.mark}`);
+  changeDiagram({ source: done.source }, sessionKey(editing.mark));
 }
 function finish() {
   write();
@@ -90,9 +90,23 @@ function remove() {
     toText(t("這條線要在文字裡刪。"));
     return;
   }
-  const key = `line:${editing.mark}`;
+  const key = sessionKey(editing.mark);
   close();
   changeDiagram({ source: done.source }, key);
+}
+function addBetween() {
+  write();
+  if (!editing || note().textContent) return;
+  const line = lineAt(editing.index);
+  const done = insertOn(textNow(), editing.index, t("新步驟"));
+  if (!line || !done) {
+    toText(t("這張圖要在文字裡加步驟。"));
+    return;
+  }
+  const { before, wasOwn, wasSample, mark } = editing;
+  close();
+  changeDiagram({ source: done.source }, sessionKey(mark));
+  openBox(done.id, { before, wasOwn, wasSample, mark, returnTo: line.from });
 }
 
 export function startLineEditor() {
@@ -115,11 +129,7 @@ export function startLineEditor() {
     cancel();
   });
   byId("btnLineDelete").onclick = remove;
-  byId("btnLineText").onclick = () => {
-    const line = lineAt(editing?.index ?? -1)?.line ?? 1;
-    close();
-    selectLine(line);
-  };
+  byId("btnLineStep").onclick = addBetween;
   byId("composerStage").addEventListener("click", (e) => {
     const mark = closest<HTMLElement>(e, "[data-edge]");
     if (!mark || !isMine() || state.mine.error || isDecorating()) return;
