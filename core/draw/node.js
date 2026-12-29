@@ -1,6 +1,6 @@
 import { CYL_RY, HEX_INSET } from "../layout/shape.js";
 import { FONT, LINE, escapeHtml } from "../text.js";
-import { boxLook, diamondLook } from "./box-look.js";
+import { boxLook, diamondLook, nearFace, trimOn } from "./box-look.js";
 import { hexToRgbStr, isDarkHex } from "./colour.js";
 import { FACES } from "./faces.js";
 import { FONT_MONO, FONT_SANS } from "./fonts.js";
@@ -31,13 +31,12 @@ export function renderNodeBox(r, p, opts) {
   const face = FACES[r.nodeStyle];
   const sharpest = r.nodeStyle === "balcony" ? 0 : face?.corner ?? Infinity;
   const rx = wantedRx < 16 ? Math.min(wantedRx, sharpest) : wantedRx;
-  const accRgb = hexToRgbStr(r.accentColor);
   const fxAttr = r.shadowMode !== "none" ? ` filter="url(#${p}-node-fx)"` : "";
   const byHand = r.nodeStyle === "sketchy";
   const isHero = kind === "hero";
   const isDashed = kind === "opt" || kind === "sandbox";
   const look = boxLook(r, kind, { p, paint: opts.paint });
-  const { fill, stroke, strokeWidth: strokeW, dash, onFill: rev, title: titleFill, sub: subFill, tag: tagFill, tagLine: tagStroke } = look;
+  const { fill, face: faceColour, stroke, strokeWidth: strokeW, dash, onFill: rev, title: titleFill, sub: subFill, tag: tagFill, tagLine: tagStroke } = look;
 
   let trim = "";
   let lift = 0;
@@ -52,36 +51,38 @@ export function renderNodeBox(r, p, opts) {
   } else if (opts.shape === "hex") {
     outline = `<polygon points="${x + hx},${y} ${x + w - hx},${y} ${x + w},${y + h / 2} ${x + w - hx},${y + h} ${x + hx},${y + h} ${x},${y + h / 2}"`;
   } else if (face && !isDashed) {
-    const look = { r, ink: titleFill, stroke, rx: Math.min(rx, h / 2), isHero, isTight, tag };
+    const look = { r, ink: titleFill, face: faceColour, stroke, rx: Math.min(rx, h / 2), isHero, isTight, tag };
     if (isPill) trim = face.pill?.(opts, look) ?? "";
     else ({ svg: trim, lift } = face.trim(opts, look));
     if (!isPill && face.outline) outline = `<path d="${face.outline(opts)}"`;
   } else if (!isPill && !isDashed) {
     if (r.nodeStyle === "gallery") {
       if (isHero) {
-        const matCol = `rgba(${accRgb},0.28)`;
+        const mat = trimOn(faceColour, r.accentColor);
+        const matCol = `rgba(${hexToRgbStr(mat)},0.28)`;
         trim =
           `<line x1="${x + 4}" y1="${y + 4}" x2="${x + w - 4}" y2="${y + 4}" stroke="${matCol}" stroke-width="0.7"/>` +
           `<line x1="${x + 4}" y1="${y + h - 4}" x2="${x + w - 4}" y2="${y + h - 4}" stroke="${matCol}" stroke-width="0.7"/>` +
           `<line x1="${x + 4}" y1="${y + 4}" x2="${x + 4}" y2="${y + h - 4}" stroke="${matCol}" stroke-width="0.7"/>` +
           `<line x1="${x + w - 4}" y1="${y + 4}" x2="${x + w - 4}" y2="${y + h - 4}" stroke="${matCol}" stroke-width="0.7"/>` +
-          `<line x1="${x + 1}" y1="${y + h - 1.2}" x2="${x + w - 1}" y2="${y + h - 1.2}" stroke="${r.accentColor}" stroke-width="2"/>`;
+          `<line x1="${x + 1}" y1="${y + h - 1.2}" x2="${x + w - 1}" y2="${y + h - 1.2}" stroke="${mat}" stroke-width="2"/>`;
       } else {
         trim =
           `<line x1="${x + 1}" y1="${y + 1}" x2="${x + w - 1}" y2="${y + 1}" stroke="rgba(255,255,255,${isDarkHex(r.nodeSurface) ? "0.14" : "0.82"})" stroke-width="0.8"/>` +
-          `<line x1="${x + 1}" y1="${y + h - 1.2}" x2="${x + w - 1}" y2="${y + h - 1.2}" stroke="${r.trimColor}" stroke-width="1.8"/>`;
+          `<line x1="${x + 1}" y1="${y + h - 1.2}" x2="${x + w - 1}" y2="${y + h - 1.2}" stroke="${trimOn(faceColour, r.trimColor)}" stroke-width="1.8"/>`;
       }
     } else if (r.nodeStyle === "shelf") {
-      const shelfCol = isHero ? r.accentColor : r.trimColor;
+      const shelfCol = trimOn(faceColour, isHero ? r.accentColor : r.trimColor);
       trim = `<line x1="${x + 1}" y1="${y + h - 1.4}" x2="${x + w - 1}" y2="${y + h - 1.4}" stroke="${shelfCol}" stroke-width="2.4"/>`;
     } else if (r.nodeStyle === "stripe" || r.nodeStyle === "wood-core") {
       if (isHero || kind === "primary" || kind === "input") {
-        const barCol = isHero ? r.accentColor : (kind === "input" ? r.linkColor : r.trimColor);
+        const barCol = trimOn(faceColour, isHero ? r.accentColor : (kind === "input" ? r.linkColor : r.trimColor));
         trim = `<line x1="${x + 2.5}" y1="${y + 1}" x2="${x + 2.5}" y2="${y + h - 1}" stroke="${barCol}" stroke-width="4.5"/>`;
       }
     } else if (r.nodeStyle === "station-sign") {
       const inset = Math.max(0.7, rx * 0.6);
-      const [strip, spot] = isHero && rev ? [rev.title, r.inkColor] : [r.accentColor, rev ? rev.title : r.inkColor];
+      const flip = isHero && rev || nearFace(faceColour, r.accentColor);
+      const [strip, spot] = flip ? [rev ? rev.title : trimOn(faceColour, r.accentColor), r.inkColor] : [r.accentColor, rev ? rev.title : r.inkColor];
       const thick = isTight ? 4 : 7;
       trim = stationBand({ x: x + inset, y: y + h - thick - 3.5, w: w - inset - 4 }, thick, strip, spot);
       lift = tag && !isTight && h < 90 ? 8 : 5;

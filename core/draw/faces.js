@@ -1,4 +1,4 @@
-import { blendHex, isDarkHex } from "./colour.js";
+import { blendHex, contrastRatio, isDarkHex } from "./colour.js";
 import { f, rect } from "./signs.js";
 
 const inside = ({ x, y, w, h }, by) => ({ x: x + by, y: y + by, w: w - by * 2, h: h - by * 2 });
@@ -170,10 +170,10 @@ export const FACES = {
     rim: (r, { ink, isHero }) => (isHero ? ink : r.trimColor),
   },
   surf: {
-    trim: (box, { r, rx, isHero, isTight, tag }) => {
-      const face = isHero ? r.accentColor : r.nodeSurface;
-      const [back, front] = isHero ? [0.28, 0.72] : [0.24, 0.6];
-      const sea = isHero ? r.nodeSurface : r.linkColor;
+    trim: (box, { r, face, rx, isTight, tag }) => {
+      const isPale = contrastRatio(face, r.nodeSurface) < 1.5;
+      const [back, front] = isPale ? [0.24, 0.6] : [0.28, 0.72];
+      const sea = isPale ? r.linkColor : r.nodeSurface;
       return {
         svg: surfBand(box, isTight ? 5.6 : 9.5, rx, blendHex(face, sea, back)) + surfBand(box, isTight ? 2.6 : 5, rx, blendHex(face, sea, front)),
         lift: liftOver(box, isTight, tag),
@@ -184,11 +184,11 @@ export const FACES = {
   "boba-cup": {
     outline: cupPath,
     straw: { left: -5, right: 20 },
-    trim: (box, { r, isHero, isTight, tag }) => {
+    trim: (box, { r, face, isTight, tag }) => {
       const isLight = isDarkHex(r.inkColor);
-      const face = isHero ? r.trimColor : r.nodeSurface;
+      const isPale = contrastRatio(face, r.nodeSurface) < 1.5;
       return {
-        svg: milkTea(box, { milk: blendHex(face, isLight && !isHero ? r.trimColor : "#fbeeda", isHero ? 0.6 : 0.36), pearl: "#1c1013", shine: "#f6dcc0", lid: isLight ? r.nodeSurface : r.inkColor, line: isLight ? r.inkColor : r.wallColor, straw: r.accentColor, isTight, tag }),
+        svg: milkTea(box, { milk: blendHex(face, isLight && isPale ? r.trimColor : "#fbeeda", isPale ? 0.36 : 0.6), pearl: "#1c1013", shine: "#f6dcc0", lid: isLight ? r.nodeSurface : r.inkColor, line: isLight ? r.inkColor : r.wallColor, straw: r.accentColor, isTight, tag }),
         lift: isTight ? 1 : tag ? 0 : 2,
       };
     },

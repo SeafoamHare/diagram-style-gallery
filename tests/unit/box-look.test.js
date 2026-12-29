@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { FACE_COLOURS, KIND_OF_ROLE, SOLID_FACES, boxLook, faceOf } from "../../core/draw/box-look.js";
-import { edgeStyleOf } from "../../core/draw/colour.js";
+import { FACE_COLOURS, KIND_OF_ROLE, SOLID_FACES, boxLook, diamondLook, faceOf } from "../../core/draw/box-look.js";
+import { contrastRatio, edgeStyleOf } from "../../core/draw/colour.js";
 import { renderUserDiagram } from "../../core/draw/diagram.js";
+import { renderNodeBox } from "../../core/draw/node.js";
 import { boxRecipe } from "../../core/draw/looks.js";
 import { decodeRecipe, encodeRecipe } from "../../core/link.js";
 import { planOf } from "../../core/plan.js";
@@ -74,4 +75,45 @@ test("a box given an edge of its own keeps the fill of a fill-only style", () =>
 test("a box given a light fill of its own is light, even when its group is solid", () => {
   const { recipe } = boxRecipe({ ...BASE, heroFace: "accent", boxFace: "ink" }, { fill: "flat" });
   assert.deepEqual(["hero", "primary"].map((kind) => faceOf(recipe, kind).fill), ["light", "light"]);
+});
+
+test("the words on a box stay readable whatever face colour is picked for it", () => {
+  const { nodeSurface, nodeHeroFill } = json("maker/node.json");
+  for (const nodeStyle of optionsOf("nodeStyle")) for (const surface of nodeSurface) for (const heroFill of nodeHeroFill) for (const heroFace of [undefined, "light", "wood"]) {
+    const r = { ...BASE, nodeStyle, nodeSurface: surface.hex, nodeHeroFill: heroFill.hex, heroFace };
+    for (const kind of ["hero", "primary"]) {
+      const { fill, colour } = faceOf(r, kind);
+      if (fill === "solid") continue;
+      const said = `${nodeStyle} › ${surface.hex} › ${heroFill.hex} › ${kind}`;
+      assert.ok(contrastRatio(boxLook(r, kind).title, colour) >= 4.5, said);
+      const diamond = diamondLook(r, kind === "hero");
+      if (/^#/.test(diamond.fill)) assert.ok(contrastRatio(diamond.title, diamond.fill) >= 4.5, said);
+    }
+  }
+});
+
+const TRIMS = {
+  gallery: { hero: /stroke="(#\w{6})" stroke-width="2"\/>/, primary: /stroke="(#\w{6})" stroke-width="1.8"\/>/ },
+  shelf: /stroke="(#\w{6})" stroke-width="2.4"\/>/,
+  stripe: /stroke="(#\w{6})" stroke-width="4.5"\/>/,
+  "station-sign": /Z" fill="(#\w{6})"\/><rect/,
+};
+test("a trim on a solid face of the same colour turns light or dark, so it still shows", () => {
+  for (const [nodeStyle, found] of Object.entries(TRIMS)) for (const face of Object.keys(FACE_COLOURS)) for (const kind of ["hero", "primary"]) {
+    const r = { ...BASE, nodeStyle, heroFace: face, boxFace: face };
+    const drawn = renderNodeBox(r, "t", { x: 0, y: 0, w: 140, h: 60, kind, title: "A", titleLines: ["A"], subLines: [] });
+    const trim = drawn.match(found[kind] ?? found)?.[1];
+    assert.ok(trim, `${nodeStyle} › ${face} › ${kind}`);
+    assert.ok(contrastRatio(trim, faceOf(r, kind).colour) >= 1.5, `${nodeStyle} › ${face} › ${kind}: ${trim}`);
+  }
+});
+
+test("surf waves are blended from the face that is drawn", () => {
+  for (const face of FACES) for (const kind of ["hero", "primary"]) {
+    const r = { ...BASE, nodeStyle: "surf", heroFace: face, boxFace: face };
+    const drawn = renderNodeBox(r, "t", { x: 0, y: 0, w: 140, h: 60, kind, title: "A", titleLines: ["A"], subLines: [] });
+    const front = [...drawn.matchAll(/Z" fill="(#\w{6})"/g)].at(-1)?.[1];
+    const colour = faceOf(r, kind).colour;
+    assert.ok(front && contrastRatio(front, colour) >= 1.3, `${face} › ${kind}: ${front} on ${colour}`);
+  }
 });

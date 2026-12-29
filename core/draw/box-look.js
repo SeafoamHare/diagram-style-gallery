@@ -1,4 +1,4 @@
-import { blendHex, fillStyleOf, hexToRgbStr, isDarkHex, legible, onSolid } from "./colour.js";
+import { blendHex, contrastRatio, fillStyleOf, hexToRgbStr, isDarkHex, legible, onSolid } from "./colour.js";
 import { FACES } from "./faces.js";
 import { onFace } from "./looks.js";
 
@@ -76,6 +76,10 @@ export const grainOf = (p, kind) => `url(#${p}-wood-grain${kind === "hero" ? "" 
 
 export const solidFace = (r, kind) => (faceOf(r, kind).fill === "solid" ? faceOf(r, kind).colour : null);
 
+const dimFor = (r, face) => (contrastRatio(r.inkColor, face) < 4.5 ? onSolid(face) : null);
+export const nearFace = (face, colour) => contrastRatio(face, colour) < 1.5;
+export const trimOn = (face, colour) => (nearFace(face, colour) ? onSolid(face).title : colour);
+
 /**
  * @param {import("../types.d.ts").Recipe} r
  * @param {string} kind
@@ -102,11 +106,12 @@ export function boxLook(r, kind, { p = "", paint } = {}) {
   if (painted) fill = painted;
   if (line) stroke = line;
 
-  const onFill = painted ? onFace(r, painted) : solid ? onSolid(solid) : null;
+  const onFill = painted ? onFace(r, painted) : solid ? onSolid(solid) : dimFor(r, colour);
   const accented = kind === "hero" || kind === "sandbox";
   const [inkRgb, accRgb] = [r.inkColor, r.accentColor].map(hexToRgbStr);
   return {
     fill,
+    face: painted || (OWN_FACE[kind] ? colour : r.nodeSurface),
     stroke,
     strokeWidth,
     dash,
@@ -132,13 +137,13 @@ export function diamondLook(r, isHero, { p = "", paint } = {}) {
   const isPlaque = r.nodeStyle === "balcony" && isHero;
   const face = FACES[r.nodeStyle];
   const stroke = line || (isPlaque ? r.trimColor : face?.edge ? face.edge(r, isHero) : isHero && !solid ? r.accentColor : r.inkColor);
-  const onFill = painted ? onFace(r, painted) : solid ? onSolid(solid) : null;
+  const onFill = painted ? onFace(r, painted) : solid ? onSolid(solid) : dimFor(r, kind ? colour : r.nodeSurface);
   const title = onFill ? onFill.title : r.inkColor;
   return {
     fill,
     stroke,
     strokeWidth: isPlaque ? PLAQUE_RIM : OUTLINE[r.nodeStyle] || (isHero ? Math.max(1.2, r.strokeWeight + 0.15) : Math.max(1, r.strokeWeight)),
     title,
-    sub: painted ? onFill.sub : solid ? title : r.mutedColor,
+    sub: solid && !painted ? title : onFill ? onFill.sub : r.mutedColor,
   };
 }
