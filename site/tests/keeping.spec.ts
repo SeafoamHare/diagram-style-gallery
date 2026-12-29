@@ -28,7 +28,7 @@ test("a link shows exactly what the sender saw", async ({ page, visitor }) => {
   await expect.poll(() => runsDown(page)).toBe(true);
   await boxes(page).last().click();
   await page.click("#btnBoxFocus");
-  await page.keyboard.press("Escape");
+  await page.click("#boxEdit .btn-accent");
   await expect.poll(() => stored(page, MINE)).toContain('"focus":"丙"');
   await page.click('#mainColor [data-main="#b3261e"]');
   const sent = await markup(page);

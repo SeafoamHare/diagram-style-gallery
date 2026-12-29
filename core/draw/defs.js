@@ -1,3 +1,4 @@
+import { grainOf, woodsOf } from "./box-look.js";
 import { clamp, hexToRgb, hexToRgbStr, isDarkHex } from "./colour.js";
 
 export function buildDefs(r, idPrefix) {
@@ -6,11 +7,8 @@ export function buildDefs(r, idPrefix) {
   const lineCol = darkWall ? `rgba(255,255,255,${(ti * 0.55).toFixed(3)})` : `rgba(24,26,28,${(ti * 0.72).toFixed(3)})`;
   const holeCol = darkWall ? `rgba(0,0,0,${Math.min(0.68, ti * 3.8).toFixed(3)})` : `rgba(24,26,28,${(ti * 1.05).toFixed(3)})`;
   const rimCol = darkWall ? `rgba(255,255,255,${(ti * 0.9).toFixed(3)})` : `rgba(255,255,255,${Math.min(0.55, ti * 2.8).toFixed(3)})`;
-  const gRgb = hexToRgbStr(r.glassColor);
-  const gOp = clamp(Number(r.glassOpacity) || 0.5, 0.08, 0.92);
   const lOp = clamp(Number(r.lightOpacity) || 0.25, 0.04, 0.55);
   const shOp = clamp(Number(r.shadowStrength) || 0.13, 0.04, 0.45);
-  const accRgb = hexToRgbStr(r.accentColor);
   const [ar, ag, ab] = hexToRgb(r.accentColor);
 
   const p = idPrefix;
@@ -126,22 +124,32 @@ export function buildDefs(r, idPrefix) {
             <feMerge><feMergeNode in="plate"/><feMergeNode in="SourceGraphic"/></feMerge>
           </filter>`);
   }
-  if (r.nodeStyle === "sketchy") {
-    defs.push(`
+  if (r.nodeStyle === "sketchy") defs.push(hatchDef(r, p));
+  defs.push(glassDefs(r, p));
+  for (const kind of woodsOf(r)) defs.push(woodDef(r, p, kind));
+
+  return `<defs>${defs.join("")}\n        </defs>`;
+}
+
+export function hatchDef(r, p) {
+  return `
           <pattern id="${p}-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-48)">
             <line x1="0" y1="3.5" x2="7" y2="3.5" stroke="${r.accentColor}" stroke-width="1.1" stroke-opacity="0.3"/>
-          </pattern>`);
-  }
+          </pattern>`;
+}
 
+export function glassDefs(r, p) {
+  const gRgb = hexToRgbStr(r.glassColor);
+  const gOp = clamp(Number(r.glassOpacity) || 0.5, 0.08, 0.92);
   if (r.glassType === "fluted") {
-    defs.push(`
+    return `
           <pattern id="${p}-glass-fill" width="7" height="40" patternUnits="userSpaceOnUse">
             <rect x="0" y="0" width="7" height="40" fill="rgba(${gRgb},${gOp.toFixed(3)})"/>
             <rect x="0" y="0" width="2.2" height="40" fill="rgba(255,255,255,${Math.min(0.65, gOp * 0.85).toFixed(3)})"/>
             <line x1="6.5" y1="0" x2="6.5" y2="40" stroke="rgba(34,42,46,0.14)" stroke-width="0.7"/>
-          </pattern>`);
+          </pattern>`;
   } else if (r.glassType === "bronze" || r.glassType === "smoked") {
-    defs.push(`
+    return `
           <linearGradient id="${p}-glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="rgba(${gRgb},${(gOp * 0.72).toFixed(3)})"/>
             <stop offset="55%" stop-color="rgba(${gRgb},${(gOp * 0.50).toFixed(3)})"/>
@@ -150,9 +158,9 @@ export function buildDefs(r, idPrefix) {
           <pattern id="${p}-glass-sheen" width="110" height="110" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
             <rect x="0" y="0" width="20" height="110" fill="rgba(255,248,236,0.11)"/>
             <rect x="28" y="0" width="5" height="110" fill="rgba(255,248,236,0.06)"/>
-          </pattern>`);
+          </pattern>`;
   } else if (r.glassType === "frosted") {
-    defs.push(`
+    return `
           <linearGradient id="${p}-glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="rgba(${gRgb},${Math.min(0.88, gOp * 1.15).toFixed(3)})"/>
             <stop offset="100%" stop-color="rgba(${gRgb},${(gOp * 0.85).toFixed(3)})"/>
@@ -160,9 +168,9 @@ export function buildDefs(r, idPrefix) {
           <pattern id="${p}-glass-sheen" width="12" height="12" patternUnits="userSpaceOnUse">
             <circle cx="3" cy="3" r="0.55" fill="rgba(255,255,255,0.52)"/>
             <circle cx="9" cy="8" r="0.5" fill="rgba(40,44,48,0.05)"/>
-          </pattern>`);
+          </pattern>`;
   } else if (r.glassType === "clear") {
-    defs.push(`
+    return `
           <linearGradient id="${p}-glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="rgba(${gRgb},${(gOp * 0.55).toFixed(3)})"/>
             <stop offset="50%" stop-color="rgba(${gRgb},${(gOp * 0.22).toFixed(3)})"/>
@@ -171,18 +179,18 @@ export function buildDefs(r, idPrefix) {
           <pattern id="${p}-glass-sheen" width="150" height="150" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
             <rect x="0" y="0" width="14" height="150" fill="rgba(255,255,255,0.22)"/>
             <rect x="20" y="0" width="3" height="150" fill="rgba(255,255,255,0.14)"/>
-          </pattern>`);
+          </pattern>`;
   }
+  return "";
+}
 
-  if (r.nodeStyle === "wood-core") {
-    defs.push(`
-          <pattern id="${p}-wood-grain" width="24" height="60" patternUnits="userSpaceOnUse">
-            <rect width="24" height="60" fill="${r.nodeHeroFill}"/>
+export function woodDef(r, p, kind = "hero") {
+  const accRgb = hexToRgbStr(r.accentColor);
+  return `
+          <pattern id="${grainOf(p, kind).slice(5, -1)}" width="24" height="60" patternUnits="userSpaceOnUse">
+            <rect width="24" height="60" fill="${kind === "hero" ? r.nodeHeroFill : r.nodeSurface}"/>
             <line x1="5" y1="0" x2="5" y2="60" stroke="rgba(${accRgb},0.08)" stroke-width="0.9"/>
             <line x1="14" y1="0" x2="14" y2="60" stroke="rgba(${accRgb},0.06)" stroke-width="0.7"/>
             <line x1="20" y1="0" x2="20" y2="60" stroke="rgba(${accRgb},0.09)" stroke-width="0.9"/>
-          </pattern>`);
-  }
-
-  return `<defs>${defs.join("")}\n        </defs>`;
+          </pattern>`;
 }

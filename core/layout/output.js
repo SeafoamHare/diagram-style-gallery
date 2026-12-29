@@ -83,6 +83,7 @@ export function emit({ items, segments }, { flow, loops }, { thick, clusterBlock
       beside(b.lo, b.pos - b.before), beside(b.lo, b.pos + b.after),
     ),
     title: b.cluster.title,
+    id: b.cluster.id,
   }));
   const frameRect = new Map(clusterBlocks.map((b, i) => [b.cluster.index, outClusters[i]]));
 

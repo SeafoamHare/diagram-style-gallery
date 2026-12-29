@@ -1,4 +1,5 @@
-import { SOLID_FACES, adjustForContrast, blendHex, contrastRatio, isDarkHex, onSolid, solidFace } from "../draw/colour.js";
+import { solidFace, solidFieldsOf } from "../draw/box-look.js";
+import { adjustForContrast, blendHex, contrastRatio, isDarkHex, onSolid } from "../draw/colour.js";
 
 const ENOUGH = 4.5;
 const glassOver = (r) => (r.glassType === "none" ? r.wallColor : blendHex(r.wallColor, r.glassColor, r.glassOpacity * 0.85));
@@ -11,7 +12,7 @@ export function evaluateRecipeContrast(r) {
     { label: "節點主字", fg: r.inkColor, bg: r.nodeSurface },
     { label: "副標文字", fg: r.mutedColor, bg: r.nodeSurface },
     { label: "焦點節點", fg: heroSolid ? onSolid(heroSolid).sub : r.inkColor, bg: heroSolid || r.nodeHeroFill },
-    ...["input", "sandbox"].map((kind) => solidFace(r, kind)).filter(Boolean).map((bg) => ({ label: "色塊節點", fg: onSolid(bg).sub, bg })),
+    ...["input", "sandbox", "primary"].map((kind) => solidFace(r, kind)).filter(Boolean).map((bg) => ({ label: "色塊節點", fg: onSolid(bg).sub, bg })),
     { label: "牆面標籤", fg: r.mutedColor, bg: r.wallColor },
     { label: "玻璃內標籤", fg: r.mutedColor, bg: glassBlend },
   ];
@@ -53,7 +54,7 @@ function settle(r, wanted) {
   r.mutedColor = muted();
   r.inkColor = adjustForContrast(r.inkColor, r.nodeSurface, 9.0);
   if (contrastRatio(r.inkColor, r.nodeSurface) < ENOUGH) r.inkColor = readableOnAll(r.inkColor, [r.nodeSurface]);
-  for (const field of Object.values(SOLID_FACES[r.nodeStyle] || {})) {
+  for (const field of solidFieldsOf(r)) {
     const isRead = (fill) => contrastRatio(onSolid(fill).sub, fill) >= ENOUGH;
     for (let step = 1; !isRead(r[field]); step++) r[field] = blendHex(r[field], "#141517", step / 20);
   }
@@ -77,7 +78,7 @@ function adjustEach(recipe) {
   }
   r.mutedColor = adjustForContrast(r.mutedColor, r.wallColor, 4.7);
   r.mutedColor = adjustForContrast(r.mutedColor, glassOver(r), 4.7);
-  for (const field of Object.values(SOLID_FACES[r.nodeStyle] || {})) {
+  for (const field of solidFieldsOf(r)) {
     const { sub } = onSolid(r[field]);
     if (contrastRatio(sub, r[field]) < ENOUGH) r[field] = adjustForContrast(r[field], sub, 4.7);
   }

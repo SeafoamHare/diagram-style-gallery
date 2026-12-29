@@ -1,8 +1,9 @@
-import { blendHex, hexToRgbStr, legible, solidFace } from "../colour.js";
+import { faceOf, solidFace } from "../box-look.js";
+import { hexToRgbStr, legible } from "../colour.js";
 import { renderExampleLink, renderStops } from "../connector.js";
 import { buildDefs } from "../defs.js";
 import { FONT_MONO, FONT_SANS } from "../fonts.js";
-import { isGround, renderGlassPane, renderLightOverlay, renderWall } from "../material.js";
+import { edgeOf, renderGlassPane, renderLightOverlay, renderWall } from "../material.js";
 import { renderDiamond, renderNodeBox } from "../node.js";
 
 export function renderFlowchart(r, p, title) {
@@ -15,7 +16,7 @@ export function renderFlowchart(r, p, title) {
 
   const bgWall = `
         ${renderWall(r, p)}
-        ${r.glassType !== "none" && !isGround(r) ? renderGlassPane(r, p, 40, 10, 880, 14) : ""}`;
+        ${r.glassType !== "none" && !edgeOf(r) ? renderGlassPane(r, p, 40, 10, 880, 14) : ""}`;
 
   const links = [
     { points: [[480, 84], [480, 116]], color: r.mutedColor, width: sw },
@@ -63,9 +64,9 @@ export function renderFlowchart(r, p, title) {
     renderNodeBox(r, p, { x: 380, y: 432, w: 200, h: 56, kind: "primary", title: "執行工具並寫回結果", sub: "Local / Sandbox Pod" }),
   ].join("");
 
-  const heroSwatch = solidFace(r, "hero") || r.nodeHeroFill;
+  const heroSwatch = faceOf(r, "hero").colour;
   const decisionSwatch = (r.nodeStyle === "station-sign" && solidFace(r, "sandbox")) || r.nodeSurface;
-  const extSwatch = blendHex(r.nodeSurface, r.nodeSecondary, 0.55);
+  const extSwatch = faceOf(r, "ext").colour;
 
   const legend = `
         <line x1="40" y1="524" x2="920" y2="524" stroke="rgba(${inkRgb},0.14)" stroke-width="0.8"/>

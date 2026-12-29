@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { SOLID_FACES } from "../../core/draw/colour.js";
+import { SOLID_FACES } from "../../core/draw/box-look.js";
 import { autoFixContrast, evaluateRecipeContrast } from "../../core/style/contrast.js";
 import { recipeOf } from "../content.js";
 

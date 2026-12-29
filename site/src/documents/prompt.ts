@@ -22,12 +22,12 @@ function details(specimen: Specimen, lang: Lang) {
   const canvas = specimen.viewBox.split(" ").slice(2).join("×");
   const heading = `${firstFont(specimen.title.font)} ${specimen.title.weight}`;
   return en ? [
-    `- Nodes: ${service.w}×${service.h}px, corner radius ${service.rx}px (service: ${face(service)}). One focal node, ${focal.w}×${focal.h}px: ${face(focal)}.`,
+    `- Nodes: ${service.w}×${service.h}px, corner radius ${service.rx}px (service: ${face(service)}). Focal nodes (there may be more than one), ${focal.w}×${focal.h}px: ${face(focal)}.`,
     `- Connectors: ${lines}; 8px rounded corners, 8×6px solid arrowheads.`,
     `- Type: page title in ${heading}; node titles ${nodeTitle.size}px/${nodeTitle.weight}; subtitles, tags and link labels in Geist Mono 7–9px on a ${canvas} canvas. Scale all type up together if the drawing will be shown small.`,
     `- Structure: small uppercase caption and title above the drawing, a tag in each node's top-left corner, a one-line legend at the bottom.`,
   ] : [
-    `- 節點：${service.w}×${service.h}px、圓角 ${service.rx}px（一般服務：${face(service)}）。全圖只有一個主焦點 ${focal.w}×${focal.h}px：${face(focal)}。`,
+    `- 節點：${service.w}×${service.h}px、圓角 ${service.rx}px（一般服務：${face(service)}）。主焦點（可以不只一個）${focal.w}×${focal.h}px：${face(focal)}。`,
     `- 連線：${lines}；轉角圓弧 8px，箭頭為 8×6px 實心三角。`,
     `- 字體：頁面標題 ${heading}；節點主字 ${nodeTitle.size}px／${nodeTitle.weight}；副標、角標與線上標籤用 Geist Mono 7–9px（英數），以 ${canvas} 畫布為準。圖會縮小顯示時，全部字級等比放大。`,
     `- 結構：圖上方有大寫小標與標題，每個節點左上角有角標，底部一行圖例。`,

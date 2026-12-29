@@ -1,4 +1,5 @@
-import { blendHex, hexToRgbStr, isDarkHex, legible, solidFace } from "../colour.js";
+import { faceOf } from "../box-look.js";
+import { hexToRgbStr, legible } from "../colour.js";
 import { renderExampleLink, renderStops } from "../connector.js";
 import { buildDefs } from "../defs.js";
 import { FONT_MONO, FONT_SANS } from "../fonts.js";
@@ -70,10 +71,7 @@ export function renderArchitecture(r, p, title) {
     renderNodeBox(r, p, { x: 704, y: 412, w: 216, h: 64, kind: "store", tag: "STORE", title: "Session 與工作區儲存", sub: "JSONL · tasks · git PVC" }),
   ].join("");
 
-  const heroSwatch = solidFace(r, "hero") || r.nodeHeroFill;
-  const sandSwatch = solidFace(r, "sandbox") || blendHex(r.nodeSurface, r.accentColor, isDarkHex(r.nodeSurface) ? 0.12 : 0.06);
-  const storeSwatch = blendHex(r.nodeSecondary, r.wallColor, 0.28);
-  const extSwatch = blendHex(r.nodeSurface, r.nodeSecondary, 0.55);
+  const [heroSwatch, sandSwatch, storeSwatch, extSwatch] = ["hero", "sandbox", "store", "ext"].map((kind) => faceOf(r, kind).colour);
 
   const legend = `
         <line x1="40" y1="524" x2="920" y2="524" stroke="rgba(${inkRgb},0.14)" stroke-width="0.8"/>

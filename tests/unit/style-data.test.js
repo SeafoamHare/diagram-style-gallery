@@ -50,9 +50,9 @@ test("a field is in one folder only, and what a folder requires is one of its fi
 
 test("an option has an id of its own and names in both languages, and walls, glass and boxes have an eyebrow", () => {
   for (const [field, { anyOf }] of [...fields.filter(([, rule]) => rule.anyOf), ["decoration", decorations()]]) {
-    const parts = ["wallTexture", "glassType", "nodeStyle"].includes(field) ? ["const", "zh", "en", "eyebrow"] : ["const", "zh", "en"];
+    const parts = ["wallTexture", "glassType", "glassEdge", "nodeStyle", "nodeFill"].includes(field) ? ["const", "zh", "en", "eyebrow"] : ["const", "zh", "en"];
     assert.equal(new Set(anyOf.map((option) => option.const)).size, anyOf.length, field);
-    for (const { menu: _menu, look: _look, ...option } of anyOf) {
+    for (const { menu: _menu, look: _look, edgeAs: _edgeAs, ...option } of anyOf) {
       assert.deepEqual(Object.keys(option), parts, `${field} › ${option.const}`);
       for (const lang of ["zh", "en"]) assert.match(option[lang], /\S/, `${field} › ${option.const} › ${lang}`);
     }
@@ -67,10 +67,18 @@ test("a name for the menu is in both languages, and only there when it differs",
   }
 });
 
+test("a box style drawn with the edge of another names a style that has an edge of its own", () => {
+  for (const [field, { anyOf }] of fields.filter(([, rule]) => rule.anyOf)) for (const { const: id, edgeAs } of anyOf.filter((option) => "edgeAs" in option)) {
+    assert.ok(["nodeStyle", "nodeFill"].includes(field), `${field} › ${id}`);
+    const other = anyOf.find((option) => option.const === edgeAs);
+    assert.ok(other && other.const !== id && !("edgeAs" in other), `${id} › ${edgeAs}`);
+  }
+});
+
 test("every glass has a look to start with, made of the other fields of glass", () => {
-  const { glassType, ...others } = Object.fromEntries(elements).glass.properties;
+  const { glassType, glassEdge, ...others } = Object.fromEntries(elements).glass.properties;
   for (const [field, { anyOf }] of fields.filter(([, rule]) => rule.anyOf)) for (const { const: id, look } of anyOf) {
-    if (field !== "glassType" || id === "none") assert.equal(look, undefined, `${field} › ${id}`);
+    if (!["glassType", "glassEdge"].includes(field) || id === "none") assert.equal(look, undefined, `${field} › ${id}`);
     else assert.deepEqual(sorted(Object.keys(look ?? {})), sorted(Object.keys(others)), id);
   }
   const rules = Object.fromEntries(fields);

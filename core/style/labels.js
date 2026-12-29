@@ -25,7 +25,7 @@ export function menuLabel(group, id, lang) {
 }
 
 export function materialEyebrow(r) {
-  return ["wallTexture", "glassType", "nodeStyle"].map((k) => MATERIALS[k][r[k]]?.eyebrow).filter(Boolean).join(" · ");
+  return ["wallTexture", "glassType", "glassEdge", "nodeStyle"].map((k) => MATERIALS[k][r[k]]?.eyebrow).filter(Boolean).join(" · ");
 }
 
 export const optionsOf = (group) => Object.keys(MATERIALS[group]);

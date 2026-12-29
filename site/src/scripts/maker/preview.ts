@@ -1,3 +1,4 @@
+import { focusList } from "../../../../core/plan.js";
 import { isDarkHex } from "../../../../core/draw/colour.js";
 import { renderUserDiagram } from "../../../../core/draw/diagram.js";
 import { exampleMeta } from "../../../../core/draw/examples/index.js";
@@ -13,26 +14,34 @@ import { isDecorating } from "./decoration-panel";
 import { titleOf } from "./diagram";
 import { openLayerOf } from "./materials-panel";
 import { saveDraft } from "./saved";
-import { onChange, onPictureChange, state } from "./state";
+import { onChange, onPictureChange, state, zoneNamed } from "./state";
 import { makeReadable } from "./style";
 
 const stage = () => byId("composerStage");
 export const boxesOnStage = () => [...stage().querySelectorAll<SVGElement>("[data-node]")];
-export const boxOnStage = (id: string) => boxesOnStage().find((box) => box.dataset.node === id);
+export const zonesOnStage = () => [...stage().querySelectorAll<SVGElement>("[data-zone]")];
+export const itemsOnStage = () => [...boxesOnStage(), ...zonesOnStage()];
+export const itemKey = (item: { dataset: DOMStringMap }) => item.dataset.node ?? item.dataset.zone ?? "";
+export const boxOnStage = (id: string) => itemsOnStage().find((item) => itemKey(item) === id);
 
 export const myPicture = (): Picture => ({ plan: state.mine.plan, title: titleOf() });
-export const pictureNow = (prefix: string) => (state.kind === "mine"
-  ? renderUserDiagram(state.recipe, prefix, myPicture())
+export const pictureNow = (prefix: string, marksZones = false) => (state.kind === "mine"
+  ? renderUserDiagram(state.recipe, prefix, { ...myPicture(), marksZones })
   : drawSample(state.kind, state.recipe, prefix, language()));
 
 function nameBoxes() {
   const boxes = boxesOnStage();
-  const start = boxes.find((box) => box.dataset.node === state.mine.focus) ?? boxes[0];
+  const start = boxes.find((box) => focusList(state.mine.focus).includes(box.dataset.node ?? "")) ?? boxes[0];
   for (const box of boxes) {
     const { node = "" } = box.dataset;
     box.setAttribute("tabindex", box === start ? "0" : "-1");
     box.setAttribute("role", "button");
     box.setAttribute("aria-label", node.length > 40 || !state.mine.graph?.steps ? (box.textContent ?? "").trim().replace(/\s+/g, " ") : node);
+  }
+  for (const zone of zonesOnStage()) {
+    zone.setAttribute("tabindex", "-1");
+    zone.setAttribute("role", "button");
+    zone.setAttribute("aria-label", t("分區「{0}」", zoneNamed(zone.dataset.zone ?? "")?.title || zone.dataset.zone || ""));
   }
 }
 
@@ -59,7 +68,7 @@ function render() {
     <div class="comp-preview-frame" data-raw>
       ${exampleHead()}
       <div class="comp-svg-box${isMine ? " is-mine" : ""}"${isMine ? "" : ` style="${border}"`}>
-        ${isDrawn ? pictureNow("live") : `<p class="mine-empty">${t("文字看得懂之後，圖會出現在這裡。")}</p>`}
+        ${isDrawn ? pictureNow("live", true) : `<p class="mine-empty">${t("文字看得懂之後，圖會出現在這裡。")}</p>`}
       </div>
     </div>`;
   el.classList.toggle("is-stale", isStale);
@@ -81,7 +90,7 @@ export function startPreview() {
     if (state.kind !== "mine" || state.mine.plan) openZoom(pictureNow("zoom"), state.recipe.wallColor);
   };
   stage().addEventListener("click", (e) => {
-    if (isDecorating() || (state.kind === "mine" && !state.mine.error && closest(e, "[data-node]"))) return;
+    if (isDecorating() || (state.kind === "mine" && !state.mine.error && closest(e, "[data-node], [data-zone]"))) return;
     openLayerOf(closest(e, "[data-layer]")?.dataset.layer ?? "");
   });
 }

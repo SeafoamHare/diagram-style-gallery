@@ -1,4 +1,6 @@
+import { readFocus } from "../../../../core/plan.js";
 import { readDecorations } from "../../../../core/draw/decorations.js";
+import { readLooks } from "../../../../core/draw/looks.js";
 import { PAPERS } from "../../../../core/paper.js";
 import { sanitizeRecipe, withoutOptional } from "../../../../core/style/recipe.js";
 import type { OwnDrawing } from "../../../../core/types";
@@ -10,13 +12,14 @@ const MOST_OLDER = 10;
 type Raw = Record<string, unknown>;
 const isDrawing = (value: unknown): value is Raw & { source: string } => typeof (value as Raw | null)?.source === "string";
 
-export const toKeep = ({ source, title, focus, dir, paper, decorations }: Raw & { source: string } | OwnDrawing): OwnDrawing => ({
+export const toKeep = ({ source, title, focus, dir, paper, decorations, looks }: Raw & { source: string } | OwnDrawing): OwnDrawing => ({
   source,
   title: String(title || ""),
-  focus: typeof focus === "string" ? focus : undefined,
+  focus: readFocus(focus),
   dir: typeof dir === "string" && /^(?:LR|TD)$/.test(dir) ? dir : undefined,
   paper: typeof paper === "string" && Object.hasOwn(PAPERS, paper) ? paper : undefined,
   decorations: readDecorations(decorations),
+  looks: readLooks(looks),
 });
 
 let savedDiagram = "";
@@ -45,8 +48,8 @@ export function saveOlder(all: OwnDrawing[]) {
 }
 
 let savedDraft = "";
-const draftText = ({ recipe, name, editingId, baseId, original, mainColor }: Look) =>
-  JSON.stringify({ recipe, name, editingCustomId: editingId, baseId, original, mainColor });
+const draftText = ({ recipe, name, editingId, baseId, original, mainColor, ownHeroFill }: Look) =>
+  JSON.stringify({ recipe, name, editingCustomId: editingId, baseId, original, mainColor, ...(ownHeroFill && { ownHeroFill }) });
 export function readDraft(): Look | null {
   const saved = readJson(KEYS.draftStyle) as Raw | null;
   if (!saved?.recipe || typeof saved.recipe !== "object") return null;
@@ -59,6 +62,7 @@ export function readDraft(): Look | null {
     baseId: String(saved.baseId || ""),
     mainColor: /^#[\da-f]{6}$/i.test(String(saved.mainColor)) ? String(saved.mainColor) : "",
     editingId: typeof saved.editingCustomId === "string" ? saved.editingCustomId || null : null,
+    ownHeroFill: saved.ownHeroFill === true,
   };
   savedDraft = draftText(look);
   return look;

@@ -1,11 +1,13 @@
 import { escapeHtml } from "../text.js";
 import { flowBody, sequenceBody } from "./body.js";
+import { KIND_OF_ROLE, WOODEN, woodsOf } from "./box-look.js";
 import { isFineLine, renderConnector, renderStops, routeColours } from "./connector.js";
 import { decorationsOn } from "./decorations.js";
-import { buildDefs } from "./defs.js";
+import { buildDefs, glassDefs, hatchDef, woodDef } from "./defs.js";
 import { FRAME_PAD, renderFrame } from "./frame.js";
 import { renderHeader } from "./header.js";
 import { handPath, roundedPath } from "./line.js";
+import { boxRecipe, zoneRecipe } from "./looks.js";
 import { renderLightOverlay, renderWall } from "./material.js";
 import { renderDiamond, renderNodeBox } from "./node.js";
 import { renderSkyline, roomIn, skylineHeight } from "./skyline.js";
@@ -16,7 +18,7 @@ import { renderSkyline, roomIn, skylineHeight } from "./skyline.js";
  * @param {import("../types.d.ts").Picture} picture
  * @returns {string}
  */
-export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio }) {
+export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio, marksZones = false }) {
   const alt = plan.alt || {};
   const sw = Number(r.strokeWeight) || 1.1;
   const rxSmall = Math.min(r.nodeRadius, 2);
@@ -62,21 +64,32 @@ export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio }) {
     return `<path d="${r.nodeStyle === "sketchy" ? handPath(e.points) : roundedPath(e.points, 8)}" fill="none" stroke="${color}" stroke-width="${+width.toFixed(2)}"` +
       `${e.kind === "dashed" ? ' stroke-dasharray="4,3"' : ""}${e.head ? ` marker-end="${markOf(e.kind, e.head)}"` : ""}${e.tail ? ` marker-start="${markOf(e.kind, e.tail)}"` : ""}/>`;
   };
+  const looks = plan.looks || {};
+  const lookOf = (id) => (id !== undefined && Object.hasOwn(looks, id) ? looks[id] : undefined);
   const drawNode = (n) => {
-    if (n.shape === "diamond") return renderDiamond(r, p, n.x + n.w / 2, n.y + n.h / 2, n.w / 2, n.h / 2, "", n.role === "core", n);
+    const look = lookOf(n.id);
+    const { recipe: rn, paint } = look ? boxRecipe(r, look) : { recipe: r, paint: undefined };
+    if (n.shape === "diamond") return renderDiamond(rn, p, n.x + n.w / 2, n.y + n.h / 2, n.w / 2, n.h / 2, "", n.role === "core", { ...n, paint });
     if (n.shape === "bar") return `<rect data-layer="nodes" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${rxSmall}" fill="${r.inkColor}"/>`;
     const rxOverride = n.shape === "pill" ? n.h / 2 : n.shape === "round" ? Math.max(r.nodeRadius, 8) : undefined;
-    return renderNodeBox(r, p, { ...n, kind: NODE_KINDS[n.role], rxOverride });
+    return renderNodeBox(rn, p, { ...n, kind: KIND_OF_ROLE[n.role], rxOverride, paint });
   };
+  const zones = (plan.kind === "sequence" ? [] : plan.clusters).map((c, i) => (lookOf(c.id) ? { r: zoneRecipe(r, lookOf(c.id)), p: `${p}-z${i}` } : { r, p }));
+  const boxes = (plan.nodes || []).map((n) => lookOf(n.id)).filter(Boolean).map((look) => boxRecipe(r, look).recipe);
+  const ownDefs = [
+    ...zones.filter((zone) => zone.p !== p).map((zone) => glassDefs(zone.r, zone.p)),
+    r.nodeStyle !== "sketchy" && boxes.some((one) => one.nodeStyle === "sketchy") ? hatchDef(r, p) : "",
+    ...WOODEN.filter((kind) => !woodsOf(r).includes(kind) && boxes.some((one) => woodsOf(one).includes(kind))).map((kind) => woodDef(r, p, kind)),
+  ].join("");
   const stops = (links) => renderStops(r, links, scale);
   const decorations = decorationsOn(r, plan);
   const [behind, inFront] = [true, false].map((side) => decorations.filter((one) => Boolean(one.isBehind) === side).map((one) => one.svg).join(""));
-  const body = plan.kind === "sequence" ? sequenceBody(r, p, plan, { tone, drawLink, drawNode, stops, behind }) : flowBody(r, p, plan, { colourOf, drawLink, drawNode, stops, behind });
+  const body = plan.kind === "sequence" ? sequenceBody(r, p, plan, { tone, drawLink, drawNode, stops, behind }) : flowBody(r, p, plan, { colourOf, drawLink, drawNode, stops, behind, zones, marksZones });
 
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="${p}-title"${alt.desc ? ` aria-describedby="${p}-desc"` : ""}>
         <title id="${p}-title">${escapeHtml(title || alt.title || "Diagram")}</title>${alt.desc ? `
         <desc id="${p}-desc">${escapeHtml(alt.desc)}</desc>` : ""}
-        ${buildDefs(r, p)}${endMarks.size ? `<defs>${[...endMarks.values()].join("")}</defs>` : ""}
+        ${buildDefs(r, p)}${endMarks.size ? `<defs>${[...endMarks.values()].join("")}</defs>` : ""}${ownDefs ? `<defs>${ownDefs}</defs>` : ""}
         ${renderWall(r, p)}${renderSkyline(r, p, { x: side, bottom: H - below - titleBlock, width: W - side * 2 })}
         ${renderFrame(r, W, H, top, title)}
         ${head.svg ? `<g data-layer="heading">${head.svg}</g>` : ""}
@@ -87,4 +100,3 @@ export function renderUserDiagram(r, p, { plan, title, ratio = plan.ratio }) {
       </svg>`;
 }
 
-const NODE_KINDS = { core: "hero", service: "primary", input: "input", ext: "ext", opt: "opt", sandbox: "sandbox", store: "store" };

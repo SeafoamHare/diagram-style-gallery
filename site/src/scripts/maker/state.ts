@@ -17,6 +17,7 @@ export interface Look {
   baseId: string;
   mainColor: string;
   editingId: string | null;
+  ownHeroFill?: boolean;
 }
 interface State extends Look {
   kind: Kind;
@@ -26,6 +27,7 @@ interface State extends Look {
   isTextFromLink: boolean;
 }
 
+export const locked = new Set<string>();
 export const state: State = {
   recipe: { ...BASE_RECIPE }, original: { ...BASE_RECIPE }, name: "", baseId: "", mainColor: "", editingId: null,
   kind: "mine",
@@ -36,6 +38,12 @@ export const state: State = {
 };
 export const isMine = () => state.kind === "mine";
 export const boxNamed = (id: string) => state.mine.graph?.nodes.find((n: { id: string }) => n.id === id);
+export const zoneNamed = (id: string) => state.mine.graph?.clusters?.find((c: { id: string }) => c.id === id);
+export function keptLooks() {
+  const { looks, graph } = state.mine;
+  const kept = looks && graph ? Object.fromEntries(Object.entries(looks).filter(([id]) => boxNamed(id) || zoneNamed(id))) : looks;
+  return kept && Object.keys(kept).length ? kept : undefined;
+}
 export function keptDecorations() {
   const { decorations, graph } = state.mine;
   return decorations && graph ? Object.fromEntries(Object.entries(decorations).filter(([id]) => boxNamed(id))) : decorations;

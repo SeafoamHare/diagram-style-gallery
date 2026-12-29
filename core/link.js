@@ -1,5 +1,7 @@
 import { readDecorations } from "./draw/decorations.js";
+import { readLooks } from "./draw/looks.js";
 import { PAPERS } from "./paper.js";
+import { readFocus } from "./plan.js";
 import { REPO, SITE } from "./project.js";
 import { OPTIONAL_FIELDS, sanitizeRecipe } from "./style/recipe.js";
 
@@ -12,7 +14,8 @@ export const LINK_KEYS = [
   "wallTexture", "wallColor", "wallIntensity", "lightMode", "lightColor", "lightOpacity", "shadowMode", "shadowStrength",
   "glassType", "glassColor", "glassOpacity", "glassBorderColor", "glassHardware", "nodeStyle", "nodeSurface", "nodeSecondary",
   "nodeHeroFill", "nodeRadius", "trimColor", "inkColor", "mutedColor", "accentColor", "linkColor", "strokeWeight",
-  "titleFont", "eyebrowTag", "headerBar", "frame", "lineStyle", "focusMark", "endMarks",
+  "titleFont", "eyebrowTag", "headerBar", "frame", "lineStyle", "focusMark", "endMarks", "glassEdge", "nodeFill",
+  "heroFace", "boxFace",
 ];
 function valuesOf(recipe) {
   const isSent = (key) => !OPTIONAL_FIELDS.includes(key) || (recipe[key] || "none") !== "none";
@@ -39,7 +42,8 @@ export function encodeRecipe({ name, diagram, recipe, mine }) {
   const data = [1, name || "", DIAGRAMS.indexOf(diagram), valuesOf(recipe)];
   if (diagram === "mine" && mine && mine.source.trim()) {
     const { paper, decorations } = mine;
-    data.push(mine.source, mine.title, mine.focus === undefined ? null : mine.focus, mine.dir || "", ...(paper || decorations ? [paper || ""] : []), ...(decorations ? [decorations] : []));
+    const looks = mine.looks && Object.keys(mine.looks).length ? mine.looks : undefined;
+    data.push(mine.source, mine.title, mine.focus === undefined ? null : mine.focus, mine.dir || "", ...(paper || decorations || looks ? [paper || ""] : []), ...(decorations || looks ? [decorations || null] : []), ...(looks ? [looks] : []));
   }
   return toBase64Url(JSON.stringify(data));
 }
@@ -78,7 +82,7 @@ export function decodeDraw(hash) {
  */
 export function decodeRecipe(code, base) {
   try {
-    const [version, name, diagram, values, source, title, focus, dir, paper, chosen] = JSON.parse(fromBase64Url(code));
+    const [version, name, diagram, values, source, title, focus, dir, paper, chosen, looked] = JSON.parse(fromBase64Url(code));
     if (version !== 1 || !Array.isArray(values)) return null;
     const raw = {};
     LINK_KEYS.forEach((k, i) => { if (values[i] !== undefined && values[i] !== null) raw[k] = values[i]; });
@@ -86,11 +90,12 @@ export function decodeRecipe(code, base) {
     if (invalid.length) return null;
     const hasMine = typeof source === "string";
     const decorations = readDecorations(chosen);
+    const looks = readLooks(looked);
     return {
       name: String(name || "").slice(0, 60),
       diagram: DIAGRAMS[diagram] || "architecture",
       recipe,
-      mine: hasMine ? { source: source.slice(0, MAX_SOURCE), title: String(title || "").slice(0, 120), ...(typeof focus === "string" && { focus: focus.slice(0, 200) }), ...(/^(?:LR|TD)$/.test(dir) && { dir }), ...(Object.hasOwn(PAPERS, paper) && { paper }), ...(decorations && { decorations }) } : null,
+      mine: hasMine ? { source: source.slice(0, MAX_SOURCE), title: String(title || "").slice(0, 120), ...(readFocus(focus) !== undefined && { focus: readFocus(focus) }), ...(/^(?:LR|TD)$/.test(dir) && { dir }), ...(Object.hasOwn(PAPERS, paper) && { paper }), ...(decorations && { decorations }), ...(looks && Object.keys(looks).length && { looks }) } : null,
     };
   } catch { return null; }
 }

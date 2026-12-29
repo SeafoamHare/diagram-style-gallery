@@ -1,5 +1,5 @@
-import { blendHex, clamp, hexToRgbStr, isDarkHex } from "./colour.js";
-import { arcade, garden, harbourBridge, mosaic, palaceWall, rug, scaffold, stoneGate } from "./grounds.js";
+import { blendHex, clamp, fillStyleOf, hexToRgbStr, isDarkHex } from "./colour.js";
+import { CORNERS, arcade, garden, harbourBridge, mosaic, palaceWall, rug, scaffold, stoneGate } from "./grounds.js";
 import { glassArches, railing } from "./signs.js";
 import { isSkyline } from "./skyline.js";
 
@@ -10,7 +10,7 @@ export function renderWall(r, p) {
         ${hasTexture(r) ? `<rect width="100%" height="100%" fill="url(#${p}-wall-tex)" data-layer="wall" style="cursor:pointer"/>` : ""}`;
 }
 
-const flatZone = (r, { x, y, w, h }, look) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" stroke="${r.wallColor}" stroke-width="2.5" ${look}/>`;
+const flatZone = (r, { x, y, w, h }, look) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${CORNERS.zone}" stroke="${r.wallColor}" stroke-width="2.5" ${look}/>`;
 const GROUNDS = {
   zone: flatZone,
   market: flatZone,
@@ -20,30 +20,48 @@ const GROUNDS = {
   mosaic, garden, "stone-gate": stoneGate, scaffold, "palace-wall": palaceWall, rug, bridge: harbourBridge, arcade,
 };
 export const isGround = (r) => Object.hasOwn(GROUNDS, r.glassType);
+export const edgeOf = (r) => (isGround(r) ? r.glassType : Object.hasOwn(GROUNDS, r.glassEdge ?? "") ? r.glassEdge : "");
+export const TINT = "tint";
+export const zoneFillOf = (r) => (isGround(r) ? TINT : r.glassType);
 
-export function renderRoofs(r, groups) {
-  if (r.glassType !== "market") return "";
+export function zoneWith(fill, edge) {
+  const drawn = edge === "none" ? "" : edge;
+  if (fill === TINT) return { glassType: drawn || "zone", glassEdge: undefined };
+  return { glassType: fill, glassEdge: drawn || undefined };
+}
+
+/**
+ * @param {import("../types.d.ts").Recipe} r
+ * @param {any[]} groups
+ * @param {(group: any) => import("../types.d.ts").Recipe} [recipeOf]
+ */
+export function renderRoofs(r, groups, recipeOf = (_group) => r) {
   const holds = (a, b) => a !== b && b.x >= a.x && b.y >= a.y && b.x + b.w <= a.x + a.w && b.y + b.h <= a.y + a.h;
-  const look = {
-    glass: blendHex(r.glassColor, "#9fcfdc", 0.45),
-    shine: isDarkHex(r.wallColor) ? 0.2 : 0.6,
-    bar: blendHex(r.glassBorderColor, r.glassColor, 0.6),
-    rim: blendHex(r.glassBorderColor, r.glassColor, 0.45),
-  };
-  return groups.filter((g) => !groups.some((other) => holds(other, g))).map((g) => glassArches(g, look)).join("");
+  const lookOf = (rg) => ({
+    glass: blendHex(rg.glassColor, "#9fcfdc", 0.45),
+    shine: isDarkHex(rg.wallColor) ? 0.2 : 0.6,
+    bar: blendHex(rg.glassBorderColor, rg.glassColor, 0.6),
+    rim: blendHex(rg.glassBorderColor, rg.glassColor, 0.45),
+  });
+  const outer = groups.filter((g) => !groups.some((other) => holds(other, g)));
+  return outer.map((g) => [g, recipeOf(g)]).map(([g, rg]) => (edgeOf(rg) === "market" ? glassArches(g, lookOf(rg)) : "")).join("");
 }
 
 export function renderGlassPane(r, p, x, y, w, h) {
-  const rx = r.nodeRadius > 0 ? Math.min(r.nodeRadius, 4) : 0;
+  const edge = edgeOf(r);
   const darkWall = isDarkHex(r.wallColor);
   const hit = `data-layer="glass" style="cursor:pointer"`;
   if (r.glassType === "none") {
     const fill = darkWall ? "rgba(255,255,255,0.03)" : "rgba(26,28,32,0.025)";
-    const heavy = r.nodeStyle === "color-block";
+    if (edge) return GROUNDS[edge](r, { x, y, w, h }, `fill="${fill}" ${hit}`);
+    const heavy = fillStyleOf(r) === "color-block";
     const stroke = heavy ? r.inkColor : darkWall ? "rgba(255,255,255,0.14)" : "rgba(26,28,32,0.14)";
+    const rx = r.nodeRadius > 0 ? Math.min(r.nodeRadius, 4) : 0;
     return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${heavy ? r.strokeWeight : 0.9}" ${hit}/>`;
   }
   if (isGround(r)) return GROUNDS[r.glassType](r, { x, y, w, h }, `fill="${getGlassMaskColor(r)}" ${hit}`);
+  const rx = edge ? CORNERS[edge] ?? 0 : r.nodeRadius > 0 ? Math.min(r.nodeRadius, 4) : 0;
+  const inset = edge ? Math.max(1, rx) : 1;
   const borderRgb = hexToRgbStr(r.glassBorderColor);
   const stroke = `rgba(${borderRgb},0.42)`;
   const topHi = darkWall ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.85)";
@@ -55,10 +73,12 @@ export function renderGlassPane(r, p, x, y, w, h) {
   } else {
     parts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="url(#${p}-glass-fill)" stroke="${stroke}" stroke-width="1" ${hit}/>`);
   }
-  parts.push(`<line x1="${x + 1}" y1="${y + 1}" x2="${x + w - 1}" y2="${y + 1}" stroke="${topHi}" stroke-width="1.1"/>`);
-  parts.push(`<line x1="${x + 1}" y1="${y + 1}" x2="${x + 1}" y2="${y + h - 1}" stroke="${topHi}" stroke-width="0.7"/>`);
+  parts.push(`<line x1="${x + inset}" y1="${y + 1}" x2="${x + w - inset}" y2="${y + 1}" stroke="${topHi}" stroke-width="1.1"/>`);
+  parts.push(`<line x1="${x + 1}" y1="${y + inset}" x2="${x + 1}" y2="${y + h - inset}" stroke="${topHi}" stroke-width="0.7"/>`);
 
-  if (r.glassHardware === "rail") {
+  if (edge) {
+    parts.push(GROUNDS[edge](r, { x, y, w, h }, `fill="none"`));
+  } else if (r.glassHardware === "rail") {
     parts.push(`<line x1="${x}" y1="${y}" x2="${x + w}" y2="${y}" stroke="${r.glassBorderColor}" stroke-width="2"/>`);
     parts.push(`<line x1="${x}" y1="${y + h}" x2="${x + w}" y2="${y + h}" stroke="${r.glassBorderColor}" stroke-width="2"/>`);
   } else if (r.glassHardware === "pins") {

@@ -61,9 +61,19 @@ const t = (zh: string) => say(lang, zh);
       </div>
       <div class="composer-stage" id="composerStage"></div>
       <form class="box-edit" id="boxEdit" role="dialog" aria-label={t("改這個方塊")} autocomplete="off" hidden>
+        <p class="box-edit-title" id="boxTitle" hidden></p>
         <input type="text" id="boxName" maxlength="120" aria-label={t("方塊上的字")} enterkeyhint="done" />
+        <div class="box-look" role="group" aria-label={t("只改這一個")}>
+          <span id="lookFillName">{t("底色")}</span>
+          <select id="lookFill" aria-labelledby="lookFillName"></select>
+          <input type="color" id="lookFillColour" aria-label={t("底色顏色")} />
+          <span id="lookEdgeName">{t("邊框")}</span>
+          <select id="lookEdge" aria-labelledby="lookEdgeName"></select>
+          <input type="color" id="lookEdgeColour" aria-label={t("邊框顏色")} />
+          <button type="button" class="btn btn-sm" id="btnLookReset" hidden>{t("改回全圖樣式")}</button>
+        </div>
         <div class="box-edit-actions">
-          <button type="button" class="btn btn-sm" id="btnBoxFocus" aria-pressed="false">{t("標成重點")}</button>
+          <button type="button" class="btn btn-sm" id="btnBoxFocus">{t("標成重點")}</button>
           <button type="button" class="btn btn-sm" id="btnBoxNext">{t("＋ 下一步")}</button>
           <button class="btn btn-sm btn-accent">{t("完成")}</button>
         </div>

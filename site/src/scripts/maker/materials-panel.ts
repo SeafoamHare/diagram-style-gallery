@@ -1,14 +1,15 @@
-import { isDarkHex } from "../../../../core/draw/colour.js";
-import { isGround } from "../../../../core/draw/material.js";
+import { FACE_COLOURS, faceIdOf } from "../../../../core/draw/box-look.js";
+import { edgeStyleOf, isDarkHex } from "../../../../core/draw/colour.js";
+import { edgeOf, isGround } from "../../../../core/draw/material.js";
 import { isSkyline, skylineIcon } from "../../../../core/draw/skyline.js";
 import { menuLabel, optionsOf, shortLabel } from "../../../../core/style/labels.js";
 import type { Recipe } from "../../../../core/types";
 import { byId, closest, keepFocus } from "../dom";
 import { language, t } from "../language";
-import { COLOURS, type ColourField, PAIRS, SIZES, limitsOf, nameOf } from "./choices";
+import { COLOURS, type ColourField, NODE_FILLS, PAIRS, SIZES, limitsOf, nameOf } from "./choices";
 import { claim } from "./diagram";
 import { LOCKED, UNLOCKED } from "./padlock";
-import { type Layer, chooseColour, chooseGlass, choosePair, colourWith, isLocked, shuffle, toggleLock } from "./materials";
+import { type Layer, TINT, chooseColour, chooseEdge, chooseFace, chooseFill, chooseNodeEdge, chooseNodeFill, choosePair, colourWith, fillOf, hasOwnFaces, isLocked, nodeFillOf, shuffle, toggleLock } from "./materials";
 import { changed, onChange, pictureChanged, state } from "./state";
 import { changeRecipe, recipeWith, remember } from "./style";
 
@@ -68,15 +69,49 @@ const lightBody = ({ lightMode, shadowMode }: Recipe) => `
   ${lightMode === "none" ? "" : `${heading("光束色溫")}${swatches("lightColor")}${slider("lightOpacity", "光束強度")}`}
   ${heading("物件離牆陰影 / 錯版", ' style="margin-top:0.55rem"')}${pills("shadowMode")}
   ${shadowMode === "none" ? "" : slider("shadowStrength", "陰影濃度")}`;
-const glassBody = ({ glassType }: Recipe) => `
-  <div class="mat-grid mat-grid-3">${choicesOf("glassType").map(([id, label]) => tile(glassType === id, `data-glass-preset="${id}"`, label)).join("")}</div>
-  ${glassType === "none" ? "" : `${heading("玻璃著色")}${swatches("glassColor")}${slider("glassOpacity", "玻璃霧度")}
-  ${isGround(state.recipe) ? "" : `${heading("隔間五金樣式")}${pills("glassHardware")}`}
-  ${heading("玻璃框／五金色彩")}${swatches("glassBorderColor")}`}`;
-const nodesBody = () => `
-  ${heading("物件語彙與收邊工藝")}${pills("nodeStyle")}
-  ${heading("主物件表面色（避免被牆吃掉）")}${swatches("nodeSurface")}
-  ${heading("核心主件面色")}${swatches("nodeHeroFill")}
+const glassBody = (recipe: Recipe) => {
+  const [fill, edge] = [fillOf(recipe), edgeOf(recipe)];
+  const fills: Choice[] = [...choicesOf("glassType").filter(([id]) => !isGround({ glassType: id })), [TINT, t("淡色塊")]];
+  const edges: Choice[] = [...(fill === TINT ? [] : [["none", t("不加造型")] as Choice]), ...choicesOf("glassType").filter(([id]) => isGround({ glassType: id }))];
+  const hasGlass = fill !== "none" && fill !== TINT;
+  return `
+  ${heading("底色")}
+  <div class="mat-grid mat-grid-3">${fills.map(([id, label]) => tile(fill === id, `data-glass-fill="${id}"`, label)).join("")}</div>
+  ${fill === "none" ? "" : `${heading("玻璃著色")}${swatches("glassColor")}${slider("glassOpacity", "玻璃霧度")}`}
+  ${heading("邊框樣式", ' style="margin-top:0.55rem"')}
+  <div class="mat-grid mat-grid-3">${edges.map(([id, label]) => tile((edge || "none") === id, `data-glass-edge="${id}"`, label)).join("")}</div>
+  ${hasGlass && !edge ? `${heading("隔間五金樣式")}${pills("glassHardware")}` : ""}
+  ${fill === "none" && !edge ? "" : `${heading(edge ? "邊框色彩" : "玻璃框／五金色彩")}${swatches("glassBorderColor")}`}`;
+};
+const faceName = (r: Recipe, kind: "primary" | "hero") => menuLabel("heroFace", faceIdOf(r, kind), language());
+function nodesSummary(r: Recipe) {
+  const fill = hasOwnFaces(r) ? `${faceName(r, "primary")} / ${faceName(r, "hero")}` : fillNamed(nodeFillOf(r)) && nameOf(fillNamed(nodeFillOf(r))!);
+  return `${short("nodeStyle", edgeStyleOf(r.nodeStyle))}${fill ? ` + ${fill}` : ""} · rx ${r.nodeRadius}`;
+}
+function glassSummary(r: Recipe) {
+  const edge = isGround(r) ? "" : edgeOf(r);
+  if (r.glassType === "none") return edge ? short("glassType", edge) : t("極簡細線（無玻璃）");
+  return `${short("glassType", r.glassType)}${edge ? ` + ${short("glassType", edge)}` : ""} · ${r.glassColor}`;
+}
+const fillNamed = (id = "") => NODE_FILLS.find(({ value }) => value === id);
+const choicePills = (choices: Choice[], isOn: (id: string) => boolean, data: string) => `<div class="pill-grid">${choices.map(([id, label]) =>
+  `<button class="pill-choice ${isOn(String(id)) ? "active" : ""}" ${data}="${id}">${label}</button>`).join("")}</div>`;
+const faces = (r: Recipe, kind: "primary" | "hero") => choicePills(optionsOf("heroFace").map((id): Choice => {
+  const field = FACE_COLOURS[id as keyof typeof FACE_COLOURS] as keyof Recipe | undefined;
+  return [id, `${field ? `<i class="face-dot" style="background:${r[field]}"></i>` : ""}${menuLabel("heroFace", id, language())}`];
+}), (id) => faceIdOf(r, kind) === id, kind === "hero" ? "data-hero-face" : "data-box-face");
+const isSolid = (r: Recipe, kind: "primary" | "hero") => faceIdOf(r, kind) in FACE_COLOURS;
+const nodesBody = (r: Recipe) => `
+  ${heading("邊框樣式")}${choicePills(choicesOf("nodeStyle").filter(([id]) => edgeStyleOf(id) === id), (id) => edgeStyleOf(r.nodeStyle) === id, "data-node-edge")}
+  ${heading("預設組合", ' style="margin-top:0.55rem"')}${choicePills([["", t("跟著邊框樣式")], ...NODE_FILLS.map((fill): Choice => [fill.value, nameOf(fill)])], (id) => !hasOwnFaces(r) && nodeFillOf(r) === id, "data-node-fill")}
+  <div class="face-group">
+    ${heading("一般方塊底色")}${faces(r, "primary")}
+    ${heading("一般方塊面色（避免被牆吃掉）")}${swatches("nodeSurface")}
+  </div>
+  <div class="face-group">
+    ${heading("重點方塊底色")}${faces(r, "hero")}
+    ${isSolid(r, "hero") ? `<p class="face-note">${t("實心的顏色在「色彩、動線與字體」裡改")}</p>` : `${heading("重點方塊面色")}${swatches("nodeHeroFill")}`}
+  </div>
   ${heading("層板／模組條／收邊色")}${swatches("trimColor")}
   ${heading("導角造型")}${pills("nodeRadius")}`;
 const coloursBody = () => `
@@ -86,7 +121,7 @@ const coloursBody = () => `
       <span class="pair-dots"><i style="background:${accentColor}"></i><i style="background:${linkColor}"></i></span>
       <span>${nameOf(names)}</span>
     </button>`).join("")}</div>
-  ${heading("核心焦點主色")}${swatches("accentColor")}
+  ${heading("重點色")}${swatches("accentColor")}
   ${heading("遠端 API 連線色")}${swatches("linkColor")}
   ${heading("主墨文字色")}${swatches("inkColor")}
   ${heading("連線樣式")}${pills("lineStyle")}
@@ -98,8 +133,8 @@ interface LayerView { id: Layer; name: string; summary(recipe: Recipe): string; 
 const LAYERS: LayerView[] = [
   { id: "wall", name: "底牆材質", body: wallBody, summary: (r) => `${short("wallTexture", r.wallTexture)} · ${r.wallColor}` },
   { id: "light", name: "空間光影", body: lightBody, summary: (r) => `${short("lightMode", r.lightMode)} · ${short("shadowMode", r.shadowMode)}` },
-  { id: "glass", name: "玻璃隔間", body: glassBody, summary: (r) => (r.glassType === "none" ? t("極簡細線（無玻璃）") : `${short("glassType", r.glassType)} · ${r.glassColor}`) },
-  { id: "nodes", name: "家具與掛飾", body: nodesBody, summary: (r) => `${short("nodeStyle", r.nodeStyle)} · rx ${r.nodeRadius}` },
+  { id: "glass", name: "玻璃隔間", body: glassBody, summary: glassSummary },
+  { id: "nodes", name: "家具與掛飾", body: nodesBody, summary: nodesSummary },
   { id: "colors", name: "色彩、動線與字體", body: coloursBody, summary: (r) => `${r.accentColor} / ${r.linkColor} · ${r.titleFont}` },
 ];
 
@@ -146,7 +181,12 @@ const ON_CLICK: [selector: string, run: (data: DOMStringMap) => void][] = [
     if (!opened.delete(active)) opened.add(active);
     render();
   }],
-  ["[data-glass-preset]", ({ glassPreset = "" }) => chooseGlass(glassPreset)],
+  ["[data-glass-fill]", ({ glassFill = "" }) => chooseFill(glassFill)],
+  ["[data-glass-edge]", ({ glassEdge = "" }) => chooseEdge(glassEdge)],
+  ["[data-node-fill]", ({ nodeFill = "" }) => chooseNodeFill(nodeFill)],
+  ["[data-node-edge]", ({ nodeEdge = "" }) => chooseNodeEdge(nodeEdge)],
+  ["[data-hero-face]", ({ heroFace = "" }) => chooseFace("hero", heroFace)],
+  ["[data-box-face]", ({ boxFace = "" }) => chooseFace("primary", boxFace)],
   ["[data-field]", ({ field = "", val }) => changeRecipe({ [field]: val })],
   ["[data-num-field]", ({ numField = "", val }) => changeRecipe({ [numField]: Number(val) })],
   ["[data-pair-idx]", ({ pairIdx }) => choosePair(PAIRS[Number(pairIdx)])],
@@ -167,6 +207,7 @@ function follow(e: Event) {
   const field = range ?? colorField;
   if (!field) return;
   const from = held?.now === state.recipe ? held.from : takeHold(field);
+  if (field === "nodeHeroFill") state.ownHeroFill = true;
   if (range) {
     state.recipe = { ...from, [range]: Number(input.value) };
     input.parentElement?.querySelector(".slider-val")?.replaceChildren(`${Math.round(Number(input.value) * 100)}%`);

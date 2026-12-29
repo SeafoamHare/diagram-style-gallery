@@ -1,4 +1,12 @@
 {
+  "nodeFill": [
+    { "value": "flat", "zh": "淺色面", "en": "Light faces" },
+    { "value": "interchange", "zh": "重點方塊實心", "en": "Solid highlighted box" },
+    { "value": "solid-hero", "zh": "重點與起點實心", "en": "Solid highlighted box and start" },
+    { "value": "color-block", "zh": "角色色塊", "en": "Colour by role" },
+    { "value": "boba-cup", "zh": "重點方塊用收邊色", "en": "Highlighted box in trim colour" },
+    { "value": "wood-core", "zh": "檜木紋重點方塊", "en": "Hinoki highlighted box" }
+  ],
   "nodeRadius": [
     { "value": 0, "zh": "純直角 0px", "en": "Square 0px" },
     { "value": 2, "zh": "微倒角 2px", "en": "Slight 2px" },

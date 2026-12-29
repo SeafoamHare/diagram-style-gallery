@@ -317,12 +317,124 @@ test.describe("style, colour and highlight", () => {
     await page.click('[data-toggle-layer="nodes"]');
     for (const [group, box] of [["mosaic", "subway-sign"], ["garden", "peranakan"], ["stone-gate", "stepped"], ["scaffold", "neon-sign"], ["palace-wall", "palace-gate"], ["rug", "lattice"], ["bridge", "surf"], ["arcade", "boba-cup"]]) {
       const before = await markup(page);
-      await page.click(`[data-glass-preset="${group}"]`);
-      await page.click(`[data-field="nodeStyle"][data-val="${box}"]`);
-      await expect(page.locator("[data-glass-preset].active")).toHaveAttribute("data-glass-preset", group);
-      await expect(page.locator('[data-field="nodeStyle"].active')).toHaveAttribute("data-val", box);
+      await page.click(`[data-glass-edge="${group}"]`);
+      await page.click(`[data-node-edge="${box}"]`);
+      await expect(page.locator("[data-glass-edge].active")).toHaveAttribute("data-glass-edge", group);
+      await expect(page.locator("[data-node-edge].active")).toHaveAttribute("data-node-edge", box);
       await expect.poll(() => markup(page)).not.toBe(before);
     }
+  });
+
+  test("a glass and an edge of a zone are chosen apart, and drawn together", async ({ page }) => {
+    await page.goto("./#composer/mine/concrete-fluted");
+    await page.click("#advanced > summary");
+    await page.click('[data-cdiag="architecture"]');
+    await page.click('[data-toggle-layer="glass"]');
+    const glass = page.locator("#layer-glass");
+    await page.click('[data-glass-edge="palace-wall"]');
+    await expect(glass.locator("[data-glass-fill].active")).toHaveAttribute("data-glass-fill", "fluted");
+    await expect(glass.locator("[data-glass-edge].active")).toHaveAttribute("data-glass-edge", "palace-wall");
+    await expect(glass).not.toContainText("隔間五金樣式");
+    expect(await markup(page)).toMatch(/glass-fill[\s\S]*stroke-linejoin="round"/);
+    await page.click('[data-glass-fill="frosted"]');
+    await expect(glass.locator("[data-glass-edge].active")).toHaveAttribute("data-glass-edge", "palace-wall");
+    await expect(glass.locator(".layer-mini")).toContainText("宮牆");
+    await page.click('[data-glass-fill="tint"]');
+    await expect(glass.locator('[data-glass-edge="none"]')).toHaveCount(0);
+    await expect(glass.locator("[data-glass-edge].active")).toHaveAttribute("data-glass-edge", "palace-wall");
+    expect(await markup(page)).not.toContain("glass-fill)");
+    await page.click('[data-glass-fill="clear"]');
+    await page.click('[data-glass-edge="none"]');
+    await expect(glass).toContainText("隔間五金樣式");
+    await expect(glass.locator(".layer-mini")).not.toContainText("宮牆");
+  });
+
+  test("a box takes its fill and its edge apart, and keeps the fill when the edge changes", async ({ page }) => {
+    await page.goto("./#composer/mine/concrete-fluted");
+    await page.click("#advanced > summary");
+    await page.click('[data-cdiag="flowchart"]');
+    await page.click('[data-toggle-layer="nodes"]');
+    const nodes = page.locator("#layer-nodes");
+    await expect(nodes.locator("[data-node-fill].active")).toHaveAttribute("data-node-fill", "");
+    const before = await markup(page);
+    await page.click('[data-node-fill="solid-hero"]');
+    await expect.poll(() => markup(page)).not.toBe(before);
+    await page.click('[data-node-edge="palace-gate"]');
+    await expect(nodes.locator("[data-node-fill].active")).toHaveAttribute("data-node-fill", "solid-hero");
+    await expect(nodes.locator("[data-node-edge].active")).toHaveAttribute("data-node-edge", "palace-gate");
+    await expect(nodes.locator(".layer-mini")).toContainText("重點與起點實心");
+    const both = await markup(page);
+    await page.click('[data-node-fill=""]');
+    await expect.poll(() => markup(page)).not.toBe(both);
+    await expect(nodes.locator(".layer-mini")).not.toContainText("+");
+  });
+
+  test("a style whose edge is that of another shows its fill as a fill, and keeps it when the edge changes", async ({ page }) => {
+    await page.goto("./#composer/mine/klein-blue");
+    await page.click("#advanced > summary");
+    await page.click('[data-cdiag="flowchart"]');
+    await page.click('[data-toggle-layer="nodes"]');
+    const nodes = page.locator("#layer-nodes");
+    await expect(nodes.locator("[data-node-edge]")).toHaveCount(16);
+    for (const kept of ["solid-hero", "color-block", "wood-core"]) await expect(nodes.locator(`[data-node-edge="${kept}"]`)).toHaveCount(0);
+    await expect(nodes.locator("[data-node-fill].active")).toHaveAttribute("data-node-fill", "solid-hero");
+    await expect(nodes.locator("[data-node-edge].active")).toHaveAttribute("data-node-edge", "flat");
+    await expect(nodes.locator(".layer-mini")).toContainText("簡約扁平細框 + 重點與起點實心");
+    const before = await markup(page);
+    await page.click('[data-node-edge="flat"]');
+    await expect.poll(() => markup(page)).toBe(before);
+    await page.click('[data-node-edge="interchange"]');
+    await expect(nodes.locator("[data-node-fill].active")).toHaveAttribute("data-node-fill", "solid-hero");
+    await page.click('[data-node-edge="flat"]');
+    await expect.poll(() => markup(page)).toBe(before);
+    await page.click('[data-node-fill=""]');
+    await expect.poll(() => markup(page)).not.toBe(before);
+    await expect(nodes.locator("[data-node-edge].active")).toHaveAttribute("data-node-edge", "flat");
+    await expect(nodes.locator(".layer-mini")).not.toContainText("+");
+  });
+
+  test("regular and highlighted boxes take a fill of their own, which stays when the edge changes, until a preset is chosen", async ({ page }) => {
+    await page.goto("./#composer/mine/concrete-fluted");
+    await page.click("#advanced > summary");
+    await page.click('[data-cdiag="flowchart"]');
+    await page.click('[data-toggle-layer="nodes"]');
+    const nodes = page.locator("#layer-nodes");
+    await expect(nodes.locator("[data-hero-face].active")).toHaveAttribute("data-hero-face", "light");
+    await expect(nodes.locator('[data-swatch-field="nodeHeroFill"]').first()).toBeVisible();
+    await page.click('[data-hero-face="accent"]');
+    await expect(nodes.locator("[data-node-fill].active")).toHaveCount(0);
+    await expect(nodes.locator('[data-swatch-field="nodeHeroFill"]')).toHaveCount(0);
+    await expect(nodes.locator(".face-note")).toContainText("色彩、動線與字體");
+    await expect(nodes.locator(".layer-mini")).toContainText("淺色 / 主色實心");
+    await page.click('[data-node-edge="palace-gate"]');
+    await expect(nodes.locator("[data-hero-face].active")).toHaveAttribute("data-hero-face", "accent");
+    await page.click('[data-box-face="wood"]');
+    await expect.poll(() => markup(page)).toContain('-wood-grain-primary"');
+    await page.click('[data-node-fill="solid-hero"]');
+    await expect(nodes.locator("[data-node-fill].active")).toHaveAttribute("data-node-fill", "solid-hero");
+    await expect(nodes.locator("[data-box-face].active")).toHaveAttribute("data-box-face", "light");
+    await expect(nodes.locator(".layer-mini")).toContainText("重點與起點實心");
+  });
+
+  test("a highlighted box colour picked by hand stays when the main colour changes", async ({ page }) => {
+    await page.goto("./#composer/mine/concrete-fluted");
+    await page.click("#advanced > summary");
+    await page.click('[data-toggle-layer="nodes"]');
+    const hero = page.locator('#layer-nodes [data-color-field="nodeHeroFill"]');
+    await page.click('#mainColor [data-main]:not([data-main=""]) >> nth=0');
+    const fromMain = await hero.inputValue();
+    await page.click('#mainColor [data-main]:not([data-main=""]) >> nth=1');
+    await expect(hero).not.toHaveValue(fromMain);
+    await page.click('#layer-nodes [data-swatch-field="nodeHeroFill"] >> nth=2');
+    const picked = await hero.inputValue();
+    await page.click('#mainColor [data-main]:not([data-main=""]) >> nth=0');
+    await expect(hero).toHaveValue(picked);
+    await page.click('#mainColor [data-main=""]');
+    await expect(hero).toHaveValue(picked);
+    await page.click('#mainColor [data-main]:not([data-main=""]) >> nth=1');
+    await page.click('[data-toggle-layer="wall"]');
+    await page.click('#layer-wall [data-swatch-field="wallColor"] >> nth=3');
+    await expect(hero).toHaveValue(picked);
   });
 
   test("a random style is always another one, and shuffled materials stay readable", async ({ page }) => {
@@ -455,6 +567,34 @@ test.describe("style, colour and highlight", () => {
     expect(await markup(page)).not.toContain('width="34" height="19.5"');
   });
 
+  test("more than one box can be highlighted, and taking one off keeps the others", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("一 -> 二\n二 -> 三\n三 -> 四");
+    await expect(page.locator('#composerStage [data-node="四"]')).toHaveCount(1);
+    const plain = await markup(page);
+    const highlight = async (name: string) => {
+      await page.click(`#composerStage [data-node="${name}"]`);
+      await page.click("#btnBoxFocus");
+      await page.click("#boxEdit .btn-accent");
+    };
+    await highlight("一");
+    await highlight("三");
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":["一","三"]');
+    const both = await markup(page);
+    await page.click('#composerStage [data-node="三"]');
+    await expect(page.locator("#btnBoxFocus")).toHaveText("取消重點");
+    await page.fill("#boxName", "收尾");
+    await page.click("#boxEdit .btn-accent");
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":["一","收尾"]');
+    await highlight("一");
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":"收尾"');
+    await highlight("收尾");
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":""');
+    await source(page).fill("一 -> 二\n二 -> 三\n三 -> 四");
+    await expect.poll(() => markup(page)).toBe(plain);
+    expect(both).not.toBe(plain);
+  });
+
   test("a box is renamed, highlighted and followed by another one on the picture itself", async ({ page }) => {
     await page.goto("./#composer");
     await source(page).fill("一 -> 二\n二 -> 三");
@@ -472,6 +612,27 @@ test.describe("style, colour and highlight", () => {
     await expect(page.locator("#boxEdit")).toBeHidden();
     await expect(source(page)).toHaveValue("一 -> 二\n二 -> 收尾\n收尾 -> 開香檳");
     await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":"收尾"');
+  });
+
+  test("Escape takes back everything done since the box was opened, a highlight and a next step too", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("一 -> 二\n二 -> 三");
+    await expect(boxes(page)).toHaveCount(3);
+    const drawn = async () => (await markup(page)).replace(/ tabindex="-?\d"/g, "");
+    const plain = await drawn();
+    await page.click('#composerStage [data-node="二"]');
+    await expect(page.locator("#btnBoxFocus")).toHaveText("標成重點");
+    await page.click("#btnBoxFocus");
+    await expect(page.locator("#btnBoxFocus")).toHaveText("取消重點");
+    await page.fill("#boxName", "兩");
+    await expect(source(page)).toHaveValue("一 -> 兩\n兩 -> 三");
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":"兩"');
+    await page.click("#btnBoxNext");
+    await expect(boxes(page)).toHaveCount(4);
+    await page.keyboard.press("Escape");
+    await expect(source(page)).toHaveValue("一 -> 二\n二 -> 三");
+    await expect.poll(drawn).toBe(plain);
+    await expect(page.locator('#composerStage [data-node="二"]')).toBeFocused();
   });
 
   test("a box is changed with the keyboard alone, and Escape takes it back", async ({ page }) => {
@@ -492,6 +653,56 @@ test.describe("style, colour and highlight", () => {
     await page.keyboard.press("Enter");
     await expect(source(page)).toHaveValue("一 -> 兩\n兩 -> 三");
     await expect(page.locator('#composerStage [data-node="兩"]')).toBeFocused();
+  });
+
+  test("one box and one zone take their own fill and edge, and keep them through a rename, a link and Escape", async ({ page, visitor }) => {
+    await page.goto("./#composer");
+    await source(page).fill("flowchart LR\nsubgraph api [後台]\n  a[收單] --> b[付款]\nend\nb --> c[出貨]");
+    await expect(boxes(page)).toHaveCount(3);
+    const plain = await markup(page);
+    const payBox = () => page.locator('#composerStage [data-node="b"]').innerHTML();
+    const plainBox = await payBox();
+    await page.click('#composerStage [data-node="b"]');
+    await page.selectOption("#lookFill", "solid");
+    await page.selectOption("#lookEdge", "sketchy");
+    await page.locator("#lookEdgeColour").fill("#e0a030");
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"b":{"fill":"solid","edge":"sketchy","edgeColour":"#e0a030"}');
+    await expect(page.locator('#composerStage [data-node="b"] [stroke="#e0a030"]').first()).toBeAttached();
+    await expect(page.locator('#composerStage [data-node="a"] [stroke="#e0a030"]')).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    await expect.poll(payBox).toBe(plainBox);
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).not.toContain('"looks"');
+
+    await page.click('#composerStage [data-node="b"]');
+    await page.selectOption("#lookFill", "solid");
+    await page.keyboard.press("Enter");
+    const zone = page.locator('#composerStage [data-zone="api"]');
+    const at = await zone.boundingBox();
+    await page.mouse.click(at!.x + 6, at!.y + at!.height - 6);
+    await expect(page.locator("#boxTitle")).toHaveText("分區「後台」");
+    await expect(page.locator("#boxName")).toBeHidden();
+    await expect(page.locator("#btnBoxFocus")).toBeHidden();
+    await page.selectOption("#lookFill", "tint");
+    await page.selectOption("#lookEdge", "palace-wall");
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"api":{"fill":"tint","edge":"palace-wall"}');
+    await page.click("#boxEdit .btn-accent");
+    const looked = await markup(page);
+
+    await source(page).fill("flowchart LR\nsubgraph api [後台]\n  a[收單] --> pay[付款]\nend\npay --> c[出貨]");
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"pay":{"fill":"solid"}');
+    const friend = await visitor();
+    await friend.goto(await copiedBy(page, () => page.click("#btnCompShare")));
+    await expect.poll(() => markup(friend)).toBe(await markup(page));
+    expect(looked).not.toBe(plain);
+    const told = await copiedBy(page, async () => { await page.click("#moreMenu > summary"); await page.click("#btnCompCopyPrompt"); });
+    expect(told).toContain("這些方塊和分區用自己的樣子，其他照上面的設定：「付款」：底色 實心；分區「後台」：底色 淡色塊、邊框 宮牆");
+
+    await page.click('#composerStage [data-node="pay"]');
+    await expect(page.locator("#btnLookReset")).toHaveText("改回全圖樣式");
+    await page.click("#btnLookReset");
+    await expect(page.locator("#btnLookReset")).toBeHidden();
+    await expect(page.locator("#lookFill")).toBeFocused();
+    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).not.toContain('"pay"');
   });
 
   test("the example can be changed on the picture too", async ({ page }) => {

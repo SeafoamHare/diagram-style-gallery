@@ -293,12 +293,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/apollo.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/apollo.html"
   ],
-  "spec": "../../profiles/apollo.en.md",
+  "spec": "/diagram-style-gallery/profiles/apollo.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/apollo-everyday.jpg 960x737",
   "card": "R5Ko7GsxXa",
   "anchors": "47DEQpj8HB",
   "leads": "qWeeUf7h4n",
-  "words": "3BlRu6lJwg"
+  "words": "j8qXVrLjO6"
  },
  "en/styles/bauhaus.html": {
   "lang": "en",
@@ -310,12 +310,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/bauhaus.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/bauhaus.html"
   ],
-  "spec": "../../profiles/bauhaus.en.md",
+  "spec": "/diagram-style-gallery/profiles/bauhaus.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/bauhaus-everyday.jpg 960x737",
   "card": "dD8SVry02a",
   "anchors": "47DEQpj8HB",
   "leads": "5BAJdNNIvB",
-  "words": "RhLtA70y1x"
+  "words": "tYRGeUYYZe"
  },
  "en/styles/blueprint-dark.html": {
   "lang": "en",
@@ -327,12 +327,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/blueprint-dark.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/blueprint-dark.html"
   ],
-  "spec": "../../profiles/blueprint-dark.en.md",
+  "spec": "/diagram-style-gallery/profiles/blueprint-dark.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/blueprint-dark-everyday.jpg 960x737",
   "card": "cXtW8pUgxw",
   "anchors": "47DEQpj8HB",
   "leads": "CrV1DYi3kh",
-  "words": "qs-0D-Rhrh"
+  "words": "57HobVGeKv"
  },
  "en/styles/blueprint.html": {
   "lang": "en",
@@ -344,12 +344,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/blueprint.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/blueprint.html"
   ],
-  "spec": "../../profiles/blueprint.en.md",
+  "spec": "/diagram-style-gallery/profiles/blueprint.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/blueprint-everyday.jpg 960x737",
   "card": "NKngLu6rFF",
   "anchors": "47DEQpj8HB",
   "leads": "K2prWkDF3P",
-  "words": "F26-NdQsns"
+  "words": "iQF7ByHQLK"
  },
  "en/styles/braun.html": {
   "lang": "en",
@@ -361,12 +361,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/braun.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/braun.html"
   ],
-  "spec": "../../profiles/braun.en.md",
+  "spec": "/diagram-style-gallery/profiles/braun.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/braun-everyday.jpg 960x737",
   "card": "jXQCK0klEA",
   "anchors": "47DEQpj8HB",
   "leads": "2CjilWea0M",
-  "words": "Xce4cbUMAE"
+  "words": "0VKsVBc9IK"
  },
  "en/styles/concrete-atelier.html": {
   "lang": "en",
@@ -378,12 +378,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-atelier.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-atelier.html"
   ],
-  "spec": "../../profiles/concrete-atelier.en.md",
+  "spec": "/diagram-style-gallery/profiles/concrete-atelier.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/concrete-atelier-everyday.jpg 960x737",
   "card": "QcbHDwow8A",
   "anchors": "47DEQpj8HB",
   "leads": "YdX6ItvI93",
-  "words": "AOcFEr2VBK"
+  "words": "UJSggGl_e4"
  },
  "en/styles/concrete-bronze.html": {
   "lang": "en",
@@ -395,12 +395,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-bronze.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-bronze.html"
   ],
-  "spec": "../../profiles/concrete-bronze.en.md",
+  "spec": "/diagram-style-gallery/profiles/concrete-bronze.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/concrete-bronze-everyday.jpg 960x737",
   "card": "Yxcjfe7z-R",
   "anchors": "47DEQpj8HB",
   "leads": "kjHoD3Rmmr",
-  "words": "Rg4i65RLtV"
+  "words": "v1V-tr1SDY"
  },
  "en/styles/concrete-cedar.html": {
   "lang": "en",
@@ -412,12 +412,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-cedar.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-cedar.html"
   ],
-  "spec": "../../profiles/concrete-cedar.en.md",
+  "spec": "/diagram-style-gallery/profiles/concrete-cedar.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/concrete-cedar-everyday.jpg 960x737",
   "card": "X9RPAFJb3x",
   "anchors": "47DEQpj8HB",
   "leads": "JA-VoNBF3V",
-  "words": "y5gGD1405D"
+  "words": "6Q2WqfnWhF"
  },
  "en/styles/concrete-clear.html": {
   "lang": "en",
@@ -429,12 +429,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-clear.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-clear.html"
   ],
-  "spec": "../../profiles/concrete-clear.en.md",
+  "spec": "/diagram-style-gallery/profiles/concrete-clear.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/concrete-clear-everyday.jpg 960x737",
   "card": "1oL8W0CMuw",
   "anchors": "47DEQpj8HB",
   "leads": "WpltLOxJTd",
-  "words": "wvMQeW1jQI"
+  "words": "SCj7ZnIJu4"
  },
  "en/styles/concrete-fluted.html": {
   "lang": "en",
@@ -446,12 +446,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-fluted.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-fluted.html"
   ],
-  "spec": "../../profiles/concrete-fluted.en.md",
+  "spec": "/diagram-style-gallery/profiles/concrete-fluted.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/concrete-fluted-everyday.jpg 960x737",
   "card": "VX2PHgVMYy",
   "anchors": "47DEQpj8HB",
   "leads": "lXN8sEkEOv",
-  "words": "1O8nxF67as"
+  "words": "wl54JvEOQk"
  },
  "en/styles/concrete-frosted.html": {
   "lang": "en",
@@ -463,12 +463,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-frosted.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-frosted.html"
   ],
-  "spec": "../../profiles/concrete-frosted.en.md",
+  "spec": "/diagram-style-gallery/profiles/concrete-frosted.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/concrete-frosted-everyday.jpg 960x737",
   "card": "RUmjMnOeO2",
   "anchors": "47DEQpj8HB",
   "leads": "MIACFjypcW",
-  "words": "NOfaYr1-xg"
+  "words": "ZIZ1P3PDVX"
  },
  "en/styles/concrete-glass.html": {
   "lang": "en",
@@ -480,12 +480,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-glass.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-glass.html"
   ],
-  "spec": "../../profiles/concrete-glass.en.md",
+  "spec": "/diagram-style-gallery/profiles/concrete-glass.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/concrete-glass-everyday.jpg 960x737",
   "card": "sYFPLrtONq",
   "anchors": "47DEQpj8HB",
   "leads": "2vi1gI_9H8",
-  "words": "gy2h-7NAns"
+  "words": "mMztlI-lo7"
  },
  "en/styles/concrete-light.html": {
   "lang": "en",
@@ -497,12 +497,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-light.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-light.html"
   ],
-  "spec": "../../profiles/concrete-light.en.md",
+  "spec": "/diagram-style-gallery/profiles/concrete-light.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/concrete-light-everyday.jpg 960x737",
   "card": "B8bs_hpUdM",
   "anchors": "47DEQpj8HB",
   "leads": "f5aKC0DTpA",
-  "words": "tkgRj3Q9IC"
+  "words": "-ua8EFAeqv"
  },
  "en/styles/concrete-shadow.html": {
   "lang": "en",
@@ -514,12 +514,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-shadow.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-shadow.html"
   ],
-  "spec": "../../profiles/concrete-shadow.en.md",
+  "spec": "/diagram-style-gallery/profiles/concrete-shadow.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/concrete-shadow-everyday.jpg 960x737",
   "card": "9vuHwOqOhD",
   "anchors": "47DEQpj8HB",
   "leads": "-uWUpxMoi6",
-  "words": "lsGqQgRWC-"
+  "words": "LmW2ubwi4F"
  },
  "en/styles/concrete-wood.html": {
   "lang": "en",
@@ -531,12 +531,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-wood.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-wood.html"
   ],
-  "spec": "../../profiles/concrete-wood.en.md",
+  "spec": "/diagram-style-gallery/profiles/concrete-wood.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/concrete-wood-everyday.jpg 960x737",
   "card": "j6oPQikmot",
   "anchors": "47DEQpj8HB",
   "leads": "s5B7TcsUgP",
-  "words": "0dKZ6U1CJg"
+  "words": "I-3vLSxdM3"
  },
  "en/styles/concrete.html": {
   "lang": "en",
@@ -548,12 +548,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete.html"
   ],
-  "spec": "../../profiles/concrete.en.md",
+  "spec": "/diagram-style-gallery/profiles/concrete.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/concrete-everyday.jpg 960x737",
   "card": "D8-HPzJN_h",
   "anchors": "47DEQpj8HB",
   "leads": "WXk5b0bxSo",
-  "words": "PoGcCRz_Af"
+  "words": "ODkgKC_Kk5"
  },
  "en/styles/constructivism.html": {
   "lang": "en",
@@ -565,12 +565,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/constructivism.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/constructivism.html"
   ],
-  "spec": "../../profiles/constructivism.en.md",
+  "spec": "/diagram-style-gallery/profiles/constructivism.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/constructivism-everyday.jpg 960x737",
   "card": "BPyC48HDlY",
   "anchors": "47DEQpj8HB",
   "leads": "2C3M_6LZZp",
-  "words": "eQGRSQ_YlN"
+  "words": "DqNfr8flqp"
  },
  "en/styles/crt.html": {
   "lang": "en",
@@ -582,12 +582,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/crt.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/crt.html"
   ],
-  "spec": "../../profiles/crt.en.md",
+  "spec": "/diagram-style-gallery/profiles/crt.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/crt-everyday.jpg 960x737",
   "card": "seGg2j-wHm",
   "anchors": "47DEQpj8HB",
   "leads": "a1DQe8znSB",
-  "words": "BuEZnrA8Br"
+  "words": "tX6xQJii-l"
  },
  "en/styles/deco-gold.html": {
   "lang": "en",
@@ -599,12 +599,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/deco-gold.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/deco-gold.html"
   ],
-  "spec": "../../profiles/deco-gold.en.md",
+  "spec": "/diagram-style-gallery/profiles/deco-gold.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/deco-gold-everyday.jpg 960x737",
   "card": "LWTqh0c1oO",
   "anchors": "47DEQpj8HB",
   "leads": "cM5HodvQXW",
-  "words": "sYB2odmYZN"
+  "words": "4L-4YGDdMX"
  },
  "en/styles/default-dark.html": {
   "lang": "en",
@@ -616,12 +616,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/default-dark.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/default-dark.html"
   ],
-  "spec": "../../profiles/default-dark.en.md",
+  "spec": "/diagram-style-gallery/profiles/default-dark.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/default-dark-everyday.jpg 960x737",
   "card": "Wi4SL4NNSt",
   "anchors": "47DEQpj8HB",
   "leads": "Ql_kpXCIRR",
-  "words": "b5BhdVRhB9"
+  "words": "9l6fBqM64c"
  },
  "en/styles/default.html": {
   "lang": "en",
@@ -633,12 +633,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/default.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/default.html"
   ],
-  "spec": "../../profiles/default.en.md",
+  "spec": "/diagram-style-gallery/profiles/default.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/default-everyday.jpg 960x737",
   "card": "bvWzKbkkD2",
   "anchors": "47DEQpj8HB",
   "leads": "YtGTz_1Q-A",
-  "words": "x2b5eAXXUj"
+  "words": "-ef0rthCQ7"
  },
  "en/styles/explore.html": {
   "lang": "en",
@@ -650,7 +650,7 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/explore.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/explore.html"
   ],
-  "spec": "../../profiles/explore.en.md",
+  "spec": "/diagram-style-gallery/profiles/explore.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/explore-architecture.jpg 960x737",
   "card": "sCUjPl13K2",
   "anchors": "47DEQpj8HB",
@@ -667,12 +667,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/full-dotted.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/full-dotted.html"
   ],
-  "spec": "../../profiles/full-dotted.en.md",
+  "spec": "/diagram-style-gallery/profiles/full-dotted.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/full-dotted-everyday.jpg 960x737",
   "card": "pUhBjiy4W9",
   "anchors": "47DEQpj8HB",
   "leads": "IPw2XW7MGL",
-  "words": "dh4X9Udl_8"
+  "words": "KUZM-fqnfq"
  },
  "en/styles/graphite-dark.html": {
   "lang": "en",
@@ -684,12 +684,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/graphite-dark.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/graphite-dark.html"
   ],
-  "spec": "../../profiles/graphite-dark.en.md",
+  "spec": "/diagram-style-gallery/profiles/graphite-dark.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/graphite-dark-everyday.jpg 960x737",
   "card": "FlajAMzKrr",
   "anchors": "47DEQpj8HB",
   "leads": "KCzd0bO51I",
-  "words": "U2-07yCzwk"
+  "words": "G9Vkbu0DS1"
  },
  "en/styles/graphite.html": {
   "lang": "en",
@@ -701,12 +701,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/graphite.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/graphite.html"
   ],
-  "spec": "../../profiles/graphite.en.md",
+  "spec": "/diagram-style-gallery/profiles/graphite.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/graphite-everyday.jpg 960x737",
   "card": "XVPCGJNwR7",
   "anchors": "47DEQpj8HB",
   "leads": "F3dnK9iBqQ",
-  "words": "1NAvwXD7mD"
+  "words": "mlY0idNbm1"
  },
  "en/styles/homework-grid.html": {
   "lang": "en",
@@ -718,12 +718,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/homework-grid.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/homework-grid.html"
   ],
-  "spec": "../../profiles/homework-grid.en.md",
+  "spec": "/diagram-style-gallery/profiles/homework-grid.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/homework-grid-everyday.jpg 960x737",
   "card": "lB1zxhoY5p",
   "anchors": "47DEQpj8HB",
   "leads": "uSZXVcbZEt",
-  "words": "eB0XkwvgMi"
+  "words": "mi411zneD9"
  },
  "en/styles/indigo-amber.html": {
   "lang": "en",
@@ -735,12 +735,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/indigo-amber.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/indigo-amber.html"
   ],
-  "spec": "../../profiles/indigo-amber.en.md",
+  "spec": "/diagram-style-gallery/profiles/indigo-amber.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/indigo-amber-everyday.jpg 960x737",
   "card": "Nh9TRaUIph",
   "anchors": "47DEQpj8HB",
   "leads": "tkRn7HvbaT",
-  "words": "rm5kvZv323"
+  "words": "tmOpQwJvBc"
  },
  "en/styles/klein-blue.html": {
   "lang": "en",
@@ -752,12 +752,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/klein-blue.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/klein-blue.html"
   ],
-  "spec": "../../profiles/klein-blue.en.md",
+  "spec": "/diagram-style-gallery/profiles/klein-blue.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/klein-blue-everyday.jpg 960x737",
   "card": "CbmfjSFRW2",
   "anchors": "47DEQpj8HB",
   "leads": "VzRTZRHV6s",
-  "words": "u_fhnM1J7i"
+  "words": "y95493b7PJ"
  },
  "en/styles/macaron.html": {
   "lang": "en",
@@ -769,12 +769,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/macaron.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/macaron.html"
   ],
-  "spec": "../../profiles/macaron.en.md",
+  "spec": "/diagram-style-gallery/profiles/macaron.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/macaron-everyday.jpg 960x737",
   "card": "xS3E9Qkyk5",
   "anchors": "47DEQpj8HB",
   "leads": "QTXqjSyc0e",
-  "words": "YbWTDBc136"
+  "words": "B91pB7uhjV"
  },
  "en/styles/matcha.html": {
   "lang": "en",
@@ -786,12 +786,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/matcha.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/matcha.html"
   ],
-  "spec": "../../profiles/matcha.en.md",
+  "spec": "/diagram-style-gallery/profiles/matcha.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/matcha-everyday.jpg 960x737",
   "card": "UNlV5PmRjT",
   "anchors": "47DEQpj8HB",
   "leads": "vuA5OGiM_e",
-  "words": "C0jA2Yutl0"
+  "words": "o_n80ABv6u"
  },
  "en/styles/memphis.html": {
   "lang": "en",
@@ -803,12 +803,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/memphis.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/memphis.html"
   ],
-  "spec": "../../profiles/memphis.en.md",
+  "spec": "/diagram-style-gallery/profiles/memphis.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/memphis-everyday.jpg 960x737",
   "card": "yrNAw57ASu",
   "anchors": "47DEQpj8HB",
   "leads": "EXquh88vvQ",
-  "words": "wU5nBYigj1"
+  "words": "0vW_poGE4i"
  },
  "en/styles/mondrian.html": {
   "lang": "en",
@@ -820,12 +820,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/mondrian.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/mondrian.html"
   ],
-  "spec": "../../profiles/mondrian.en.md",
+  "spec": "/diagram-style-gallery/profiles/mondrian.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/mondrian-everyday.jpg 960x737",
   "card": "7UwGDbre9G",
   "anchors": "47DEQpj8HB",
   "leads": "qpC54WZnwX",
-  "words": "UD8OYVMsJF"
+  "words": "S39LlamSMT"
  },
  "en/styles/mono-print-dark.html": {
   "lang": "en",
@@ -837,12 +837,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/mono-print-dark.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/mono-print-dark.html"
   ],
-  "spec": "../../profiles/mono-print-dark.en.md",
+  "spec": "/diagram-style-gallery/profiles/mono-print-dark.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/mono-print-dark-everyday.jpg 960x737",
   "card": "Ric4YPxnX7",
   "anchors": "47DEQpj8HB",
   "leads": "UBKgpYXZO0",
-  "words": "R1EspfllAr"
+  "words": "YbR1TwYD90"
  },
  "en/styles/mono-print.html": {
   "lang": "en",
@@ -854,12 +854,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/mono-print.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/mono-print.html"
   ],
-  "spec": "../../profiles/mono-print.en.md",
+  "spec": "/diagram-style-gallery/profiles/mono-print.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/mono-print-everyday.jpg 960x737",
   "card": "aEo6tHLmQr",
   "anchors": "47DEQpj8HB",
   "leads": "N8LrQYtRPG",
-  "words": "pcmEl78Z8d"
+  "words": "50-aph1Yze"
  },
  "en/styles/motion.html": {
   "lang": "en",
@@ -871,7 +871,7 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/motion.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/motion.html"
   ],
-  "spec": "../../profiles/motion.en.md",
+  "spec": "/diagram-style-gallery/profiles/motion.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/motion-flowchart.jpg 960x737",
   "card": "hihmduAxuP",
   "anchors": "47DEQpj8HB",
@@ -888,12 +888,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/porcelain.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/porcelain.html"
   ],
-  "spec": "../../profiles/porcelain.en.md",
+  "spec": "/diagram-style-gallery/profiles/porcelain.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/porcelain-everyday.jpg 960x737",
   "card": "VVhWSPgXBL",
   "anchors": "47DEQpj8HB",
   "leads": "nqkYUWcNL-",
-  "words": "3QWbONyh2y"
+  "words": "I78lugHTLR"
  },
  "en/styles/riso-pink-green.html": {
   "lang": "en",
@@ -905,12 +905,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/riso-pink-green.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/riso-pink-green.html"
   ],
-  "spec": "../../profiles/riso-pink-green.en.md",
+  "spec": "/diagram-style-gallery/profiles/riso-pink-green.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/riso-pink-green-everyday.jpg 960x737",
   "card": "M28_fC_Gt8",
   "anchors": "47DEQpj8HB",
   "leads": "t3GqFEqV9t",
-  "words": "BzVy_w9uNd"
+  "words": "dplINUwQeN"
  },
  "en/styles/risograph.html": {
   "lang": "en",
@@ -922,12 +922,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/risograph.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/risograph.html"
   ],
-  "spec": "../../profiles/risograph.en.md",
+  "spec": "/diagram-style-gallery/profiles/risograph.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/risograph-everyday.jpg 960x737",
   "card": "Yn2MyzsB33",
   "anchors": "47DEQpj8HB",
   "leads": "im_HonUNev",
-  "words": "bQ2QHr0QwU"
+  "words": "caqnOBHMR2"
  },
  "en/styles/seventies.html": {
   "lang": "en",
@@ -939,12 +939,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/seventies.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/seventies.html"
   ],
-  "spec": "../../profiles/seventies.en.md",
+  "spec": "/diagram-style-gallery/profiles/seventies.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/seventies-everyday.jpg 960x737",
   "card": "GQvW7yrBIH",
   "anchors": "47DEQpj8HB",
   "leads": "ynuM9LyEj7",
-  "words": "hP_ptM9Lqn"
+  "words": "1BZKkc8Fh-"
  },
  "en/styles/sketchy.html": {
   "lang": "en",
@@ -956,12 +956,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/sketchy.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/sketchy.html"
   ],
-  "spec": "../../profiles/sketchy.en.md",
+  "spec": "/diagram-style-gallery/profiles/sketchy.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/sketchy-everyday.jpg 960x737",
   "card": "hb94576meN",
   "anchors": "47DEQpj8HB",
   "leads": "vb9OfBFDwb",
-  "words": "cUHyzsRo42"
+  "words": "u1ZsIlyJtM"
  },
  "en/styles/swiss-red-poster.html": {
   "lang": "en",
@@ -973,12 +973,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/swiss-red-poster.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/swiss-red-poster.html"
   ],
-  "spec": "../../profiles/swiss-red-poster.en.md",
+  "spec": "/diagram-style-gallery/profiles/swiss-red-poster.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/swiss-red-poster-everyday.jpg 960x737",
   "card": "lKaG3DN-7x",
   "anchors": "47DEQpj8HB",
   "leads": "tk2CdhMICq",
-  "words": "2V0KvM5lZI"
+  "words": "Xd1Tpn8-G4"
  },
  "en/styles/swiss.html": {
   "lang": "en",
@@ -990,12 +990,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/swiss.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/swiss.html"
   ],
-  "spec": "../../profiles/swiss.en.md",
+  "spec": "/diagram-style-gallery/profiles/swiss.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/swiss-everyday.jpg 960x737",
   "card": "uRkBkakRa0",
   "anchors": "47DEQpj8HB",
   "leads": "8cpHx3Ms-v",
-  "words": "NPrsUrWYG3"
+  "words": "KjgoKKHMBS"
  },
  "en/styles/synthwave.html": {
   "lang": "en",
@@ -1007,12 +1007,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/synthwave.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/synthwave.html"
   ],
-  "spec": "../../profiles/synthwave.en.md",
+  "spec": "/diagram-style-gallery/profiles/synthwave.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/synthwave-everyday.jpg 960x737",
   "card": "P1H0Vrg8bV",
   "anchors": "47DEQpj8HB",
   "leads": "rxgfc4YB8s",
-  "words": "gy1VDWI7pV"
+  "words": "kZkjf-6mpY"
  },
  "en/styles/terminal.html": {
   "lang": "en",
@@ -1024,12 +1024,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/terminal.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/terminal.html"
   ],
-  "spec": "../../profiles/terminal.en.md",
+  "spec": "/diagram-style-gallery/profiles/terminal.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/terminal-everyday.jpg 960x737",
   "card": "nqAPdVRyX8",
   "anchors": "47DEQpj8HB",
   "leads": "QjVeOLg6UU",
-  "words": "vtdW_VfD27"
+  "words": "Xv-PCYNYeA"
  },
  "en/styles/ukiyoe.html": {
   "lang": "en",
@@ -1041,12 +1041,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/ukiyoe.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/ukiyoe.html"
   ],
-  "spec": "../../profiles/ukiyoe.en.md",
+  "spec": "/diagram-style-gallery/profiles/ukiyoe.en.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/en/ukiyoe-everyday.jpg 960x737",
   "card": "b2fAYFp2Vz",
   "anchors": "47DEQpj8HB",
   "leads": "57tfL05Rok",
-  "words": "uOmAYwtSnm"
+  "words": "kNwqKxAzmQ"
  },
  "en/templates/complaints.html": {
   "lang": "en",
@@ -1464,141 +1464,141 @@
   "leads": "z9rUS0N5IB",
   "words": "y7kphLrkse"
  },
- "profiles/apollo.en.md": "xTcGEFmPzN",
+ "profiles/apollo.en.md": "C9IAS4HaWp",
  "profiles/apollo.json": "exists",
- "profiles/apollo.md": "niDCu63KzW",
- "profiles/bauhaus.en.md": "NQYOiB5ncJ",
+ "profiles/apollo.md": "wmAEfY078l",
+ "profiles/bauhaus.en.md": "mSihcp38KM",
  "profiles/bauhaus.json": "exists",
- "profiles/bauhaus.md": "N1kmuL3LIo",
- "profiles/blueprint-dark.en.md": "E8dffAgX6E",
+ "profiles/bauhaus.md": "bTZ3Uz4rh_",
+ "profiles/blueprint-dark.en.md": "r9dfy31A_W",
  "profiles/blueprint-dark.json": "exists",
- "profiles/blueprint-dark.md": "FxJ-W9l8sf",
- "profiles/blueprint.en.md": "UHy6eS1Rwf",
+ "profiles/blueprint-dark.md": "ByjGvbH3O0",
+ "profiles/blueprint.en.md": "YrDnmfnxbh",
  "profiles/blueprint.json": "exists",
- "profiles/blueprint.md": "01mtzsSXCy",
- "profiles/braun.en.md": "yJymGpSvZh",
+ "profiles/blueprint.md": "WaOOyI2uPN",
+ "profiles/braun.en.md": "OqcI4Qmo2d",
  "profiles/braun.json": "exists",
- "profiles/braun.md": "XsYN80opLX",
- "profiles/concrete-atelier.en.md": "EmJ_K8ZsX1",
+ "profiles/braun.md": "7mHryn5ZRi",
+ "profiles/concrete-atelier.en.md": "0gVj3Czgca",
  "profiles/concrete-atelier.json": "exists",
- "profiles/concrete-atelier.md": "9LaAcHLHZa",
- "profiles/concrete-bronze.en.md": "iyEeqF8Paq",
+ "profiles/concrete-atelier.md": "vZLQBGtMSs",
+ "profiles/concrete-bronze.en.md": "9ecfq_3mQw",
  "profiles/concrete-bronze.json": "exists",
- "profiles/concrete-bronze.md": "cB_AkZo08K",
- "profiles/concrete-cedar.en.md": "vUOlXGIJTj",
+ "profiles/concrete-bronze.md": "RhYOCfZzAN",
+ "profiles/concrete-cedar.en.md": "7crmJXs6BG",
  "profiles/concrete-cedar.json": "exists",
- "profiles/concrete-cedar.md": "A5818dVgpn",
- "profiles/concrete-clear.en.md": "GcBJ5uz1Lx",
+ "profiles/concrete-cedar.md": "nrd8IQtU2d",
+ "profiles/concrete-clear.en.md": "ktdMfVN2f4",
  "profiles/concrete-clear.json": "exists",
- "profiles/concrete-clear.md": "JIShFIzEGh",
- "profiles/concrete-fluted.en.md": "PLePd6OSKo",
+ "profiles/concrete-clear.md": "vhoZJvbrVs",
+ "profiles/concrete-fluted.en.md": "xnglokpCVN",
  "profiles/concrete-fluted.json": "exists",
- "profiles/concrete-fluted.md": "jO9VE2EeY-",
- "profiles/concrete-frosted.en.md": "Tmo3RC_gvm",
+ "profiles/concrete-fluted.md": "UmZzMzkXd7",
+ "profiles/concrete-frosted.en.md": "3wvR9hGnTC",
  "profiles/concrete-frosted.json": "exists",
- "profiles/concrete-frosted.md": "zZ7cFK4vqF",
- "profiles/concrete-glass.en.md": "Z5rLtTI52g",
+ "profiles/concrete-frosted.md": "IYyFKULH9U",
+ "profiles/concrete-glass.en.md": "cMg3hI-hvf",
  "profiles/concrete-glass.json": "exists",
- "profiles/concrete-glass.md": "VMpLiu7Lom",
- "profiles/concrete-light.en.md": "6zV1Zowppj",
+ "profiles/concrete-glass.md": "WrUsErVaJv",
+ "profiles/concrete-light.en.md": "ERyRSCxHD4",
  "profiles/concrete-light.json": "exists",
- "profiles/concrete-light.md": "wkXp-GTXEX",
- "profiles/concrete-shadow.en.md": "dgNmcTzd6P",
+ "profiles/concrete-light.md": "-XgQvjOMV7",
+ "profiles/concrete-shadow.en.md": "mdRCdFfaM6",
  "profiles/concrete-shadow.json": "exists",
- "profiles/concrete-shadow.md": "UDffZb4HbI",
- "profiles/concrete-wood.en.md": "113Bs4oDqU",
+ "profiles/concrete-shadow.md": "N4fC3uu20k",
+ "profiles/concrete-wood.en.md": "AQ9K9eiZHK",
  "profiles/concrete-wood.json": "exists",
- "profiles/concrete-wood.md": "dz58ztUK4s",
- "profiles/concrete.en.md": "MZ80yhnYtA",
+ "profiles/concrete-wood.md": "T5bmd8rdlf",
+ "profiles/concrete.en.md": "3aBG4HM7VQ",
  "profiles/concrete.json": "exists",
- "profiles/concrete.md": "tfSH1sirhp",
- "profiles/constructivism.en.md": "RtxVl3zy26",
+ "profiles/concrete.md": "MrS7TQZ86K",
+ "profiles/constructivism.en.md": "jgasTL8PZc",
  "profiles/constructivism.json": "exists",
- "profiles/constructivism.md": "kngVc2OGAQ",
- "profiles/crt.en.md": "klsl4IaJsa",
+ "profiles/constructivism.md": "LXaW6fXY5K",
+ "profiles/crt.en.md": "jK7w250qA9",
  "profiles/crt.json": "exists",
- "profiles/crt.md": "mn-0bwiZtU",
- "profiles/deco-gold.en.md": "0APpbo79mX",
+ "profiles/crt.md": "_4ISumGJQ3",
+ "profiles/deco-gold.en.md": "GO9cy8teF3",
  "profiles/deco-gold.json": "exists",
- "profiles/deco-gold.md": "bMrTo9pG-P",
- "profiles/default-dark.en.md": "k7JzMKH6R7",
+ "profiles/deco-gold.md": "cuN5xHOgmW",
+ "profiles/default-dark.en.md": "zXW2VAXVtc",
  "profiles/default-dark.json": "exists",
- "profiles/default-dark.md": "i_ImePV8RU",
- "profiles/default.en.md": "WEsD_Wgk_L",
+ "profiles/default-dark.md": "BUPaUkRpjF",
+ "profiles/default.en.md": "GSw_4mBtlj",
  "profiles/default.json": "exists",
- "profiles/default.md": "94ZuClhR_R",
- "profiles/explore.en.md": "hdsokS2qKf",
+ "profiles/default.md": "lKOKjDZVaE",
+ "profiles/explore.en.md": "QYbIaRI2m1",
  "profiles/explore.json": "exists",
- "profiles/explore.md": "DSUom2c6pH",
- "profiles/full-dotted.en.md": "v9rH7-xq_8",
+ "profiles/explore.md": "oYG7OjIkqu",
+ "profiles/full-dotted.en.md": "9C_ojckbKZ",
  "profiles/full-dotted.json": "exists",
- "profiles/full-dotted.md": "gGJWDquTt6",
- "profiles/graphite-dark.en.md": "_BiaPWgDmL",
+ "profiles/full-dotted.md": "jQ6Jeo66iZ",
+ "profiles/graphite-dark.en.md": "U-yeF2h_yS",
  "profiles/graphite-dark.json": "exists",
- "profiles/graphite-dark.md": "Oz037MVL-3",
- "profiles/graphite.en.md": "zUGs4sXWrL",
+ "profiles/graphite-dark.md": "U93-3rcTsK",
+ "profiles/graphite.en.md": "TPBFoIx-PV",
  "profiles/graphite.json": "exists",
- "profiles/graphite.md": "LpDnPKC6im",
- "profiles/homework-grid.en.md": "75ANtuv-nP",
+ "profiles/graphite.md": "d0ASuy15oj",
+ "profiles/homework-grid.en.md": "PKKNVllJVS",
  "profiles/homework-grid.json": "exists",
- "profiles/homework-grid.md": "VqjZJt_ONn",
- "profiles/indigo-amber.en.md": "lMNyqMf7kG",
+ "profiles/homework-grid.md": "EWVaibEkE2",
+ "profiles/indigo-amber.en.md": "Ks68YPdhw-",
  "profiles/indigo-amber.json": "exists",
- "profiles/indigo-amber.md": "5p2uj9Fe4i",
- "profiles/klein-blue.en.md": "h11Jk5hcUA",
+ "profiles/indigo-amber.md": "Z3umhxQmTB",
+ "profiles/klein-blue.en.md": "3UfFsfQbqq",
  "profiles/klein-blue.json": "exists",
- "profiles/klein-blue.md": "--WHFxDWEu",
- "profiles/macaron.en.md": "LDe7yajelE",
+ "profiles/klein-blue.md": "uYolYRTpxB",
+ "profiles/macaron.en.md": "T4bHr1nwQF",
  "profiles/macaron.json": "exists",
- "profiles/macaron.md": "WErjS4sTIS",
- "profiles/matcha.en.md": "du-Cq-a5eG",
+ "profiles/macaron.md": "XMTP-O8YXR",
+ "profiles/matcha.en.md": "gqqrZEQPOO",
  "profiles/matcha.json": "exists",
- "profiles/matcha.md": "VFmhL3veX-",
- "profiles/memphis.en.md": "-XXdYNYfNQ",
+ "profiles/matcha.md": "W_6r6f_o3K",
+ "profiles/memphis.en.md": "kP3oJpeQKs",
  "profiles/memphis.json": "exists",
- "profiles/memphis.md": "VawoLh5BKy",
- "profiles/mondrian.en.md": "cscJLtjazC",
+ "profiles/memphis.md": "zIT1hqB_e6",
+ "profiles/mondrian.en.md": "1DlMd5Lgvw",
  "profiles/mondrian.json": "exists",
- "profiles/mondrian.md": "DssXaSa4yR",
- "profiles/mono-print-dark.en.md": "IPO14tMh11",
+ "profiles/mondrian.md": "bOaMIhmI1S",
+ "profiles/mono-print-dark.en.md": "D_NrUNyXpE",
  "profiles/mono-print-dark.json": "exists",
- "profiles/mono-print-dark.md": "tkPcHzXGM7",
- "profiles/mono-print.en.md": "aWBZOMqIMf",
+ "profiles/mono-print-dark.md": "_yFcWYF14z",
+ "profiles/mono-print.en.md": "_AaGcEBL7l",
  "profiles/mono-print.json": "exists",
- "profiles/mono-print.md": "xUDD8mj_41",
- "profiles/motion.en.md": "R7PSYHiISU",
+ "profiles/mono-print.md": "R5T4k1L4MS",
+ "profiles/motion.en.md": "RhPyOWrccI",
  "profiles/motion.json": "exists",
- "profiles/motion.md": "T5viAI0zrA",
- "profiles/porcelain.en.md": "GcXj8QnRV8",
+ "profiles/motion.md": "5o7lVDQ5QH",
+ "profiles/porcelain.en.md": "HEh4uJZKc9",
  "profiles/porcelain.json": "exists",
- "profiles/porcelain.md": "UsnwzN-UT0",
- "profiles/riso-pink-green.en.md": "QOiWvbUUrZ",
+ "profiles/porcelain.md": "Nbs2N0-0tX",
+ "profiles/riso-pink-green.en.md": "aOXxWAFhuV",
  "profiles/riso-pink-green.json": "exists",
- "profiles/riso-pink-green.md": "HmC5pAMeTt",
- "profiles/risograph.en.md": "GLyfMl795L",
+ "profiles/riso-pink-green.md": "_vSgbX4vkC",
+ "profiles/risograph.en.md": "FVjAtd7vee",
  "profiles/risograph.json": "exists",
- "profiles/risograph.md": "efjrzLYeOx",
- "profiles/seventies.en.md": "07maPxNR7R",
+ "profiles/risograph.md": "AfjKKi-48m",
+ "profiles/seventies.en.md": "GBwcgAEngM",
  "profiles/seventies.json": "exists",
- "profiles/seventies.md": "WektmJ3q4O",
- "profiles/sketchy.en.md": "YbDbtcFovd",
+ "profiles/seventies.md": "tFSW92jdPX",
+ "profiles/sketchy.en.md": "R_Yeb8yBzX",
  "profiles/sketchy.json": "exists",
- "profiles/sketchy.md": "SGBIYFwSaH",
- "profiles/swiss-red-poster.en.md": "8qOy3XRzBF",
+ "profiles/sketchy.md": "afc6lJVLpD",
+ "profiles/swiss-red-poster.en.md": "hmWjm75f1E",
  "profiles/swiss-red-poster.json": "exists",
- "profiles/swiss-red-poster.md": "flMTPIb61M",
- "profiles/swiss.en.md": "dThqEM23GB",
+ "profiles/swiss-red-poster.md": "aLu6rm-pgD",
+ "profiles/swiss.en.md": "rj1FXzY9DG",
  "profiles/swiss.json": "exists",
- "profiles/swiss.md": "5liPJns4Ns",
- "profiles/synthwave.en.md": "-VuLdb5TCS",
+ "profiles/swiss.md": "Y2ismUsZXf",
+ "profiles/synthwave.en.md": "I6BKmnLMUM",
  "profiles/synthwave.json": "exists",
- "profiles/synthwave.md": "VDlQclB0XE",
- "profiles/terminal.en.md": "kPc2hgp3WU",
+ "profiles/synthwave.md": "79wI1puvoW",
+ "profiles/terminal.en.md": "mHKBD5C4pk",
  "profiles/terminal.json": "exists",
- "profiles/terminal.md": "T0J2TFoWlP",
- "profiles/ukiyoe.en.md": "8i_RoW9BGF",
+ "profiles/terminal.md": "_uRd4BZea2",
+ "profiles/ukiyoe.en.md": "8jsehPD7JI",
  "profiles/ukiyoe.json": "exists",
- "profiles/ukiyoe.md": "Ip2rTXyJCH",
+ "profiles/ukiyoe.md": "k5nu6zGPNv",
  "specimens/apollo/architecture.html": "fKKYMzt37Q",
  "specimens/apollo/flowchart.html": "lXJGykpv2h",
  "specimens/apollo/sequence.html": "mMhMbgiMPq",
@@ -1741,12 +1741,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/apollo.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/apollo.html"
   ],
-  "spec": "../profiles/apollo.md",
+  "spec": "/diagram-style-gallery/profiles/apollo.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/apollo-everyday.jpg 960x737",
   "card": "XQj7OqOxDX",
   "anchors": "47DEQpj8HB",
   "leads": "dH0PZDRnRJ",
-  "words": "VqdatFbDbi"
+  "words": "N1kADCwq2f"
  },
  "styles/bauhaus.html": {
   "lang": "zh-Hant",
@@ -1758,12 +1758,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/bauhaus.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/bauhaus.html"
   ],
-  "spec": "../profiles/bauhaus.md",
+  "spec": "/diagram-style-gallery/profiles/bauhaus.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/bauhaus-everyday.jpg 960x737",
   "card": "_E6LiOYU7o",
   "anchors": "47DEQpj8HB",
   "leads": "H7HMwTKXly",
-  "words": "DWRyUK34Ez"
+  "words": "jAG4VwQVbc"
  },
  "styles/blueprint-dark.html": {
   "lang": "zh-Hant",
@@ -1775,12 +1775,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/blueprint-dark.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/blueprint-dark.html"
   ],
-  "spec": "../profiles/blueprint-dark.md",
+  "spec": "/diagram-style-gallery/profiles/blueprint-dark.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/blueprint-dark-everyday.jpg 960x737",
   "card": "fIMXlqB3RF",
   "anchors": "47DEQpj8HB",
   "leads": "IyNfIj-5r4",
-  "words": "PMmdsn_J05"
+  "words": "IfGVCRtBT6"
  },
  "styles/blueprint.html": {
   "lang": "zh-Hant",
@@ -1792,12 +1792,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/blueprint.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/blueprint.html"
   ],
-  "spec": "../profiles/blueprint.md",
+  "spec": "/diagram-style-gallery/profiles/blueprint.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/blueprint-everyday.jpg 960x737",
   "card": "bG7Qz2maY5",
   "anchors": "47DEQpj8HB",
   "leads": "CMmxWUtvGC",
-  "words": "G5UV88RcJQ"
+  "words": "tWQUjf3tlX"
  },
  "styles/braun.html": {
   "lang": "zh-Hant",
@@ -1809,12 +1809,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/braun.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/braun.html"
   ],
-  "spec": "../profiles/braun.md",
+  "spec": "/diagram-style-gallery/profiles/braun.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/braun-everyday.jpg 960x737",
   "card": "o9Msohq7T7",
   "anchors": "47DEQpj8HB",
   "leads": "g74gaM8RuZ",
-  "words": "5EOUmBdvkP"
+  "words": "qytZAc8FcU"
  },
  "styles/concrete-atelier.html": {
   "lang": "zh-Hant",
@@ -1826,12 +1826,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-atelier.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-atelier.html"
   ],
-  "spec": "../profiles/concrete-atelier.md",
+  "spec": "/diagram-style-gallery/profiles/concrete-atelier.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/concrete-atelier-everyday.jpg 960x737",
   "card": "CUHux4re0u",
   "anchors": "47DEQpj8HB",
   "leads": "CfuyA7p0nM",
-  "words": "FcCSS3iXt-"
+  "words": "_i61k_slCX"
  },
  "styles/concrete-bronze.html": {
   "lang": "zh-Hant",
@@ -1843,12 +1843,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-bronze.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-bronze.html"
   ],
-  "spec": "../profiles/concrete-bronze.md",
+  "spec": "/diagram-style-gallery/profiles/concrete-bronze.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/concrete-bronze-everyday.jpg 960x737",
   "card": "BOEZGlbdFt",
   "anchors": "47DEQpj8HB",
   "leads": "83fuDQ8Qgq",
-  "words": "ZiYLRr4hKd"
+  "words": "6XtBIGxsRp"
  },
  "styles/concrete-cedar.html": {
   "lang": "zh-Hant",
@@ -1860,12 +1860,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-cedar.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-cedar.html"
   ],
-  "spec": "../profiles/concrete-cedar.md",
+  "spec": "/diagram-style-gallery/profiles/concrete-cedar.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/concrete-cedar-everyday.jpg 960x737",
   "card": "X6ZUTiBuwG",
   "anchors": "47DEQpj8HB",
   "leads": "c6W160OUIm",
-  "words": "bUFqVxmxmx"
+  "words": "jNNcT3um1p"
  },
  "styles/concrete-clear.html": {
   "lang": "zh-Hant",
@@ -1877,12 +1877,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-clear.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-clear.html"
   ],
-  "spec": "../profiles/concrete-clear.md",
+  "spec": "/diagram-style-gallery/profiles/concrete-clear.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/concrete-clear-everyday.jpg 960x737",
   "card": "0dn9ozi2nb",
   "anchors": "47DEQpj8HB",
   "leads": "VEb3v0kY9r",
-  "words": "EE7AegPtDq"
+  "words": "x77lfGKZ_o"
  },
  "styles/concrete-fluted.html": {
   "lang": "zh-Hant",
@@ -1894,12 +1894,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-fluted.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-fluted.html"
   ],
-  "spec": "../profiles/concrete-fluted.md",
+  "spec": "/diagram-style-gallery/profiles/concrete-fluted.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/concrete-fluted-everyday.jpg 960x737",
   "card": "ZycmWN1PpK",
   "anchors": "47DEQpj8HB",
   "leads": "PXYtFqhHoG",
-  "words": "ztBeBAOkwZ"
+  "words": "yI_R2F1Vxa"
  },
  "styles/concrete-frosted.html": {
   "lang": "zh-Hant",
@@ -1911,12 +1911,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-frosted.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-frosted.html"
   ],
-  "spec": "../profiles/concrete-frosted.md",
+  "spec": "/diagram-style-gallery/profiles/concrete-frosted.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/concrete-frosted-everyday.jpg 960x737",
   "card": "GtM-_siY7Q",
   "anchors": "47DEQpj8HB",
   "leads": "6vE3c72Wt6",
-  "words": "2Y61sXR5Z6"
+  "words": "ZoS7n5-Vb7"
  },
  "styles/concrete-glass.html": {
   "lang": "zh-Hant",
@@ -1928,12 +1928,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-glass.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-glass.html"
   ],
-  "spec": "../profiles/concrete-glass.md",
+  "spec": "/diagram-style-gallery/profiles/concrete-glass.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/concrete-glass-everyday.jpg 960x737",
   "card": "eWjM8Jro69",
   "anchors": "47DEQpj8HB",
   "leads": "GC8DG1St86",
-  "words": "fLjsNl8zSU"
+  "words": "72vCBjVxcg"
  },
  "styles/concrete-light.html": {
   "lang": "zh-Hant",
@@ -1945,12 +1945,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-light.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-light.html"
   ],
-  "spec": "../profiles/concrete-light.md",
+  "spec": "/diagram-style-gallery/profiles/concrete-light.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/concrete-light-everyday.jpg 960x737",
   "card": "i8xGvmgwjJ",
   "anchors": "47DEQpj8HB",
   "leads": "x1NM6E8NGs",
-  "words": "Xi6QBXUDOu"
+  "words": "_4z_82Ps4O"
  },
  "styles/concrete-shadow.html": {
   "lang": "zh-Hant",
@@ -1962,12 +1962,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-shadow.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-shadow.html"
   ],
-  "spec": "../profiles/concrete-shadow.md",
+  "spec": "/diagram-style-gallery/profiles/concrete-shadow.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/concrete-shadow-everyday.jpg 960x737",
   "card": "x277A2IEf0",
   "anchors": "47DEQpj8HB",
   "leads": "GoNUtnEFcj",
-  "words": "jYFpNGM7fF"
+  "words": "p_1IKFkt3m"
  },
  "styles/concrete-wood.html": {
   "lang": "zh-Hant",
@@ -1979,12 +1979,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete-wood.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete-wood.html"
   ],
-  "spec": "../profiles/concrete-wood.md",
+  "spec": "/diagram-style-gallery/profiles/concrete-wood.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/concrete-wood-everyday.jpg 960x737",
   "card": "0YDmD3j5wy",
   "anchors": "47DEQpj8HB",
   "leads": "7hXllCW52o",
-  "words": "9HHkwOFDAm"
+  "words": "ciqObFsEG2"
  },
  "styles/concrete.html": {
   "lang": "zh-Hant",
@@ -1996,12 +1996,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/concrete.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/concrete.html"
   ],
-  "spec": "../profiles/concrete.md",
+  "spec": "/diagram-style-gallery/profiles/concrete.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/concrete-everyday.jpg 960x737",
   "card": "_0KM4soD4N",
   "anchors": "47DEQpj8HB",
   "leads": "YspuPB74Yh",
-  "words": "v1p-M0CRj-"
+  "words": "CmFmY4Anzz"
  },
  "styles/constructivism.html": {
   "lang": "zh-Hant",
@@ -2013,12 +2013,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/constructivism.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/constructivism.html"
   ],
-  "spec": "../profiles/constructivism.md",
+  "spec": "/diagram-style-gallery/profiles/constructivism.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/constructivism-everyday.jpg 960x737",
   "card": "H4DqUyEstr",
   "anchors": "47DEQpj8HB",
   "leads": "-cXwsln5TQ",
-  "words": "1OAma6hDdt"
+  "words": "Sc_zuuCziL"
  },
  "styles/crt.html": {
   "lang": "zh-Hant",
@@ -2030,12 +2030,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/crt.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/crt.html"
   ],
-  "spec": "../profiles/crt.md",
+  "spec": "/diagram-style-gallery/profiles/crt.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/crt-everyday.jpg 960x737",
   "card": "1UMAL4j_O-",
   "anchors": "47DEQpj8HB",
   "leads": "2ZPjqfXypr",
-  "words": "WGamIQN4W9"
+  "words": "ZiAU7nYvig"
  },
  "styles/deco-gold.html": {
   "lang": "zh-Hant",
@@ -2047,12 +2047,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/deco-gold.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/deco-gold.html"
   ],
-  "spec": "../profiles/deco-gold.md",
+  "spec": "/diagram-style-gallery/profiles/deco-gold.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/deco-gold-everyday.jpg 960x737",
   "card": "e9K18mqlT2",
   "anchors": "47DEQpj8HB",
   "leads": "pg1Yh8P82p",
-  "words": "xhlZgBrFho"
+  "words": "T-kYjcRSHP"
  },
  "styles/default-dark.html": {
   "lang": "zh-Hant",
@@ -2064,12 +2064,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/default-dark.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/default-dark.html"
   ],
-  "spec": "../profiles/default-dark.md",
+  "spec": "/diagram-style-gallery/profiles/default-dark.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/default-dark-everyday.jpg 960x737",
   "card": "mQEhpn1rrl",
   "anchors": "47DEQpj8HB",
   "leads": "F7_C5x3ohw",
-  "words": "NrmHUCCJMm"
+  "words": "6-NjmIk_xW"
  },
  "styles/default.html": {
   "lang": "zh-Hant",
@@ -2081,12 +2081,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/default.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/default.html"
   ],
-  "spec": "../profiles/default.md",
+  "spec": "/diagram-style-gallery/profiles/default.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/default-everyday.jpg 960x737",
   "card": "tMbm9MYw1p",
   "anchors": "47DEQpj8HB",
   "leads": "ysgSIIehtX",
-  "words": "fVAFMACfoB"
+  "words": "EBl2Y97GXA"
  },
  "styles/explore.html": {
   "lang": "zh-Hant",
@@ -2098,7 +2098,7 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/explore.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/explore.html"
   ],
-  "spec": "../profiles/explore.md",
+  "spec": "/diagram-style-gallery/profiles/explore.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/explore-architecture.jpg 960x737",
   "card": "K9RdprXE5m",
   "anchors": "47DEQpj8HB",
@@ -2115,12 +2115,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/full-dotted.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/full-dotted.html"
   ],
-  "spec": "../profiles/full-dotted.md",
+  "spec": "/diagram-style-gallery/profiles/full-dotted.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/full-dotted-everyday.jpg 960x737",
   "card": "YfJKTwdspl",
   "anchors": "47DEQpj8HB",
   "leads": "8mtjPYntar",
-  "words": "l7gJjhh-Iy"
+  "words": "y1NPGJZ7H8"
  },
  "styles/graphite-dark.html": {
   "lang": "zh-Hant",
@@ -2132,12 +2132,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/graphite-dark.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/graphite-dark.html"
   ],
-  "spec": "../profiles/graphite-dark.md",
+  "spec": "/diagram-style-gallery/profiles/graphite-dark.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/graphite-dark-everyday.jpg 960x737",
   "card": "nsGYLsdSjA",
   "anchors": "47DEQpj8HB",
   "leads": "s33RaTePs8",
-  "words": "KCFMi9xlQK"
+  "words": "EIQYxRbvOT"
  },
  "styles/graphite.html": {
   "lang": "zh-Hant",
@@ -2149,12 +2149,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/graphite.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/graphite.html"
   ],
-  "spec": "../profiles/graphite.md",
+  "spec": "/diagram-style-gallery/profiles/graphite.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/graphite-everyday.jpg 960x737",
   "card": "SQRKiFtUf8",
   "anchors": "47DEQpj8HB",
   "leads": "UIw8IxrFwp",
-  "words": "AcYcoDAl9E"
+  "words": "Hc0k7ulxIv"
  },
  "styles/homework-grid.html": {
   "lang": "zh-Hant",
@@ -2166,12 +2166,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/homework-grid.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/homework-grid.html"
   ],
-  "spec": "../profiles/homework-grid.md",
+  "spec": "/diagram-style-gallery/profiles/homework-grid.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/homework-grid-everyday.jpg 960x737",
   "card": "BbltAah-DK",
   "anchors": "47DEQpj8HB",
   "leads": "Q3-zoJbLMI",
-  "words": "u7KECDNtl3"
+  "words": "QABGDWBM6E"
  },
  "styles/indigo-amber.html": {
   "lang": "zh-Hant",
@@ -2183,12 +2183,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/indigo-amber.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/indigo-amber.html"
   ],
-  "spec": "../profiles/indigo-amber.md",
+  "spec": "/diagram-style-gallery/profiles/indigo-amber.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/indigo-amber-everyday.jpg 960x737",
   "card": "2982rcnO37",
   "anchors": "47DEQpj8HB",
   "leads": "l5u7XB8_wT",
-  "words": "5nUkquYvGX"
+  "words": "CLE-i4P82O"
  },
  "styles/klein-blue.html": {
   "lang": "zh-Hant",
@@ -2200,12 +2200,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/klein-blue.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/klein-blue.html"
   ],
-  "spec": "../profiles/klein-blue.md",
+  "spec": "/diagram-style-gallery/profiles/klein-blue.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/klein-blue-everyday.jpg 960x737",
   "card": "z4u6Q2tJVs",
   "anchors": "47DEQpj8HB",
   "leads": "iVbnYCmxWz",
-  "words": "OtqTeq5zfw"
+  "words": "ZAscmCYeEw"
  },
  "styles/macaron.html": {
   "lang": "zh-Hant",
@@ -2217,12 +2217,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/macaron.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/macaron.html"
   ],
-  "spec": "../profiles/macaron.md",
+  "spec": "/diagram-style-gallery/profiles/macaron.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/macaron-everyday.jpg 960x737",
   "card": "jNxMW53KTu",
   "anchors": "47DEQpj8HB",
   "leads": "nuSZUlbUpM",
-  "words": "MdAvj2ySCi"
+  "words": "oQGemkG6Dj"
  },
  "styles/matcha.html": {
   "lang": "zh-Hant",
@@ -2234,12 +2234,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/matcha.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/matcha.html"
   ],
-  "spec": "../profiles/matcha.md",
+  "spec": "/diagram-style-gallery/profiles/matcha.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/matcha-everyday.jpg 960x737",
   "card": "hyOFLQwYn6",
   "anchors": "47DEQpj8HB",
   "leads": "BpN4A-rUPi",
-  "words": "mfO6XQtafE"
+  "words": "6LAEQXMv8s"
  },
  "styles/memphis.html": {
   "lang": "zh-Hant",
@@ -2251,12 +2251,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/memphis.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/memphis.html"
   ],
-  "spec": "../profiles/memphis.md",
+  "spec": "/diagram-style-gallery/profiles/memphis.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/memphis-everyday.jpg 960x737",
   "card": "KWOvRe6BhJ",
   "anchors": "47DEQpj8HB",
   "leads": "OpT9fmiqTH",
-  "words": "IPPpUwHyLP"
+  "words": "i7kGpmed0c"
  },
  "styles/mondrian.html": {
   "lang": "zh-Hant",
@@ -2268,12 +2268,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/mondrian.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/mondrian.html"
   ],
-  "spec": "../profiles/mondrian.md",
+  "spec": "/diagram-style-gallery/profiles/mondrian.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/mondrian-everyday.jpg 960x737",
   "card": "yeHmU-VJGO",
   "anchors": "47DEQpj8HB",
   "leads": "ZS5uRPU2fx",
-  "words": "wH5iz4XDmE"
+  "words": "fazb1983uL"
  },
  "styles/mono-print-dark.html": {
   "lang": "zh-Hant",
@@ -2285,12 +2285,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/mono-print-dark.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/mono-print-dark.html"
   ],
-  "spec": "../profiles/mono-print-dark.md",
+  "spec": "/diagram-style-gallery/profiles/mono-print-dark.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/mono-print-dark-everyday.jpg 960x737",
   "card": "rk3N3ogzz2",
   "anchors": "47DEQpj8HB",
   "leads": "tX_M0Y5dQc",
-  "words": "VpIMFORquH"
+  "words": "EOpAKngk37"
  },
  "styles/mono-print.html": {
   "lang": "zh-Hant",
@@ -2302,12 +2302,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/mono-print.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/mono-print.html"
   ],
-  "spec": "../profiles/mono-print.md",
+  "spec": "/diagram-style-gallery/profiles/mono-print.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/mono-print-everyday.jpg 960x737",
   "card": "xsNZui7MBs",
   "anchors": "47DEQpj8HB",
   "leads": "AhJ_7ioJWQ",
-  "words": "wIDOhe9k11"
+  "words": "r9vwmKw9cU"
  },
  "styles/motion.html": {
   "lang": "zh-Hant",
@@ -2319,7 +2319,7 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/motion.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/motion.html"
   ],
-  "spec": "../profiles/motion.md",
+  "spec": "/diagram-style-gallery/profiles/motion.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/motion-flowchart.jpg 960x737",
   "card": "mCLHXpV6dT",
   "anchors": "47DEQpj8HB",
@@ -2336,12 +2336,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/porcelain.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/porcelain.html"
   ],
-  "spec": "../profiles/porcelain.md",
+  "spec": "/diagram-style-gallery/profiles/porcelain.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/porcelain-everyday.jpg 960x737",
   "card": "T0T4u1WrlE",
   "anchors": "47DEQpj8HB",
   "leads": "90V3AcrEb-",
-  "words": "6g7SjRLLjN"
+  "words": "UcdeceI2aS"
  },
  "styles/riso-pink-green.html": {
   "lang": "zh-Hant",
@@ -2353,12 +2353,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/riso-pink-green.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/riso-pink-green.html"
   ],
-  "spec": "../profiles/riso-pink-green.md",
+  "spec": "/diagram-style-gallery/profiles/riso-pink-green.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/riso-pink-green-everyday.jpg 960x737",
   "card": "HFCPJDjMuR",
   "anchors": "47DEQpj8HB",
   "leads": "wz3Qo_0Ivi",
-  "words": "Ug98BA_ibS"
+  "words": "aGQZDlqqTT"
  },
  "styles/risograph.html": {
   "lang": "zh-Hant",
@@ -2370,12 +2370,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/risograph.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/risograph.html"
   ],
-  "spec": "../profiles/risograph.md",
+  "spec": "/diagram-style-gallery/profiles/risograph.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/risograph-everyday.jpg 960x737",
   "card": "lilnyN8RO8",
   "anchors": "47DEQpj8HB",
   "leads": "S0n9jEfSCP",
-  "words": "KvDk7z9ONA"
+  "words": "qQcP1B2gHW"
  },
  "styles/seventies.html": {
   "lang": "zh-Hant",
@@ -2387,12 +2387,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/seventies.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/seventies.html"
   ],
-  "spec": "../profiles/seventies.md",
+  "spec": "/diagram-style-gallery/profiles/seventies.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/seventies-everyday.jpg 960x737",
   "card": "Z1Q3n1A9OD",
   "anchors": "47DEQpj8HB",
   "leads": "InCfGwyIUj",
-  "words": "b5EIpQC0wy"
+  "words": "3_ZupANcvX"
  },
  "styles/sketchy.html": {
   "lang": "zh-Hant",
@@ -2404,12 +2404,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/sketchy.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/sketchy.html"
   ],
-  "spec": "../profiles/sketchy.md",
+  "spec": "/diagram-style-gallery/profiles/sketchy.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/sketchy-everyday.jpg 960x737",
   "card": "2xN5dOt8w2",
   "anchors": "47DEQpj8HB",
   "leads": "lqc5R7NtlY",
-  "words": "At8i2JWb9o"
+  "words": "hq3z0vdFcU"
  },
  "styles/swiss-red-poster.html": {
   "lang": "zh-Hant",
@@ -2421,12 +2421,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/swiss-red-poster.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/swiss-red-poster.html"
   ],
-  "spec": "../profiles/swiss-red-poster.md",
+  "spec": "/diagram-style-gallery/profiles/swiss-red-poster.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/swiss-red-poster-everyday.jpg 960x737",
   "card": "yculnyfeEW",
   "anchors": "47DEQpj8HB",
   "leads": "tXcUiPmZg2",
-  "words": "0dm8-uj7FD"
+  "words": "5T6ZzwpamW"
  },
  "styles/swiss.html": {
   "lang": "zh-Hant",
@@ -2438,12 +2438,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/swiss.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/swiss.html"
   ],
-  "spec": "../profiles/swiss.md",
+  "spec": "/diagram-style-gallery/profiles/swiss.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/swiss-everyday.jpg 960x737",
   "card": "hBDMOkDwb5",
   "anchors": "47DEQpj8HB",
   "leads": "wb49MwO5Lj",
-  "words": "HkIJU9HTlW"
+  "words": "glyREB98kD"
  },
  "styles/synthwave.html": {
   "lang": "zh-Hant",
@@ -2455,12 +2455,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/synthwave.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/synthwave.html"
   ],
-  "spec": "../profiles/synthwave.md",
+  "spec": "/diagram-style-gallery/profiles/synthwave.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/synthwave-everyday.jpg 960x737",
   "card": "TUGoCenZ5A",
   "anchors": "47DEQpj8HB",
   "leads": "tgxIkbSgKZ",
-  "words": "Dkcr7JOzS-"
+  "words": "PnVgL39gDc"
  },
  "styles/terminal.html": {
   "lang": "zh-Hant",
@@ -2472,12 +2472,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/terminal.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/terminal.html"
   ],
-  "spec": "../profiles/terminal.md",
+  "spec": "/diagram-style-gallery/profiles/terminal.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/terminal-everyday.jpg 960x737",
   "card": "Xr1B3KWRjb",
   "anchors": "47DEQpj8HB",
   "leads": "7zqjV51T_f",
-  "words": "5WBM5LnZyu"
+  "words": "REXpgwpMr6"
  },
  "styles/ukiyoe.html": {
   "lang": "zh-Hant",
@@ -2489,12 +2489,12 @@
    "x-default https://seafoamhare.github.io/diagram-style-gallery/en/styles/ukiyoe.html",
    "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/styles/ukiyoe.html"
   ],
-  "spec": "../profiles/ukiyoe.md",
+  "spec": "/diagram-style-gallery/profiles/ukiyoe.md",
   "preview": "https://seafoamhare.github.io/diagram-style-gallery/thumbs/ukiyoe-everyday.jpg 960x737",
   "card": "a5pNG25Qwa",
   "anchors": "47DEQpj8HB",
   "leads": "2hhxD3KZIC",
-  "words": "wq2NhfxHVl"
+  "words": "KkyBTEP4yL"
  },
  "templates/complaints.html": {
   "lang": "zh-Hant",
@@ -3372,7 +3372,7 @@
   "card": "KfeFf7-r6j",
   "anchors": "xHg2Hmhpry",
   "leads": "mRfjFgAoES",
-  "words": "4rRxB9Hweb"
+  "words": "Nl29iRU3Bj"
  },
  "en/styles/paris.html": {
   "lang": "en",
@@ -3389,7 +3389,7 @@
   "card": "qKd1aUcBwO",
   "anchors": "xHg2Hmhpry",
   "leads": "kjZzeN8XA3",
-  "words": "IRcxQj4RY6"
+  "words": "wd_NU3HyKf"
  },
  "en/styles/tokyo.html": {
   "lang": "en",
@@ -3406,7 +3406,7 @@
   "card": "H_1nXS4b1Q",
   "anchors": "xHg2Hmhpry",
   "leads": "c9tv-8GFnd",
-  "words": "g9RuX7DyFs"
+  "words": "nFjFVjFTBJ"
  },
  "en/styles/beijing.html": {
   "lang": "en",
@@ -3423,7 +3423,7 @@
   "card": "VZoGYBf8ty",
   "anchors": "xHg2Hmhpry",
   "leads": "nDVdcGHOWx",
-  "words": "_eewz-sRem"
+  "words": "wjudm77Mio"
  },
  "en/styles/dubai.html": {
   "lang": "en",
@@ -3440,7 +3440,7 @@
   "card": "wMX5MbjcWP",
   "anchors": "xHg2Hmhpry",
   "leads": "Z6fKNSJoU2",
-  "words": "KvYctrDl53"
+  "words": "cS9fZ55_Tp"
  },
  "en/styles/hong-kong.html": {
   "lang": "en",
@@ -3457,7 +3457,7 @@
   "card": "_COFhe8g8a",
   "anchors": "xHg2Hmhpry",
   "leads": "nigLVoKcSK",
-  "words": "f0qBSM0156"
+  "words": "wrCzvohEt5"
  },
  "en/styles/new-york.html": {
   "lang": "en",
@@ -3474,7 +3474,7 @@
   "card": "ZBEMqnru1j",
   "anchors": "xHg2Hmhpry",
   "leads": "fPVcvGn4lS",
-  "words": "-CCMQcjnXa"
+  "words": "iABuzs9ci7"
  },
  "en/styles/shanghai.html": {
   "lang": "en",
@@ -3508,7 +3508,7 @@
   "card": "YfxAnk6MmB",
   "anchors": "xHg2Hmhpry",
   "leads": "SS1n8czNLy",
-  "words": "M9Myc3tW52"
+  "words": "0FrbaRttYd"
  },
  "en/styles/sydney.html": {
   "lang": "en",
@@ -3525,7 +3525,7 @@
   "card": "ZR9Ar8JyiB",
   "anchors": "xHg2Hmhpry",
   "leads": "9_LnbijtYW",
-  "words": "VO9G4NFpQf"
+  "words": "0hbUL6nRZb"
  },
  "en/styles/taipei.html": {
   "lang": "en",
@@ -3544,13 +3544,13 @@
   "leads": "l9ROyqpIgD",
   "words": "dRquVm2JPA"
  },
- "profiles/london.en.md": "M4xG3_Yi-f",
+ "profiles/london.en.md": "MXcxSG9TNN",
  "profiles/london.json": "exists",
- "profiles/london.md": "d9qrE4Qugv",
- "profiles/paris.en.md": "t3mKqsH7OK",
+ "profiles/london.md": "AgqpH89PIn",
+ "profiles/paris.en.md": "QCh9uzglGo",
  "profiles/paris.json": "exists",
- "profiles/paris.md": "iuEwfoXWae",
- "profiles/tokyo.en.md": "D6oVPyehzM",
+ "profiles/paris.md": "VbDAwT3A-g",
+ "profiles/tokyo.en.md": "1VhK_WyDtP",
  "profiles/tokyo.json": "exists",
  "profiles/beijing.json": "exists",
  "profiles/dubai.json": "exists",
@@ -3560,23 +3560,23 @@
  "profiles/singapore.json": "exists",
  "profiles/sydney.json": "exists",
  "profiles/taipei.json": "exists",
- "profiles/tokyo.md": "nQURnWZloz",
- "profiles/beijing.en.md": "_8qZsUpAkf",
- "profiles/beijing.md": "67eBth_oE_",
- "profiles/dubai.en.md": "KSz5neSDny",
- "profiles/dubai.md": "byyETy0myA",
- "profiles/hong-kong.en.md": "C4lczfY6mG",
- "profiles/hong-kong.md": "sZxj_yINgg",
- "profiles/new-york.en.md": "N_FYKcUuNf",
- "profiles/new-york.md": "5x1HD_2beT",
- "profiles/shanghai.en.md": "QcYZrJEUOq",
- "profiles/shanghai.md": "liEsmI4g7p",
- "profiles/singapore.en.md": "FTuG1uhbFj",
- "profiles/singapore.md": "ulMab7WJs2",
- "profiles/sydney.en.md": "BD0bAn8KDH",
- "profiles/sydney.md": "wRJla2UxA9",
- "profiles/taipei.en.md": "PJoLLfD0Er",
- "profiles/taipei.md": "2yp8loV_Ft",
+ "profiles/tokyo.md": "m4Yb-EqZbW",
+ "profiles/beijing.en.md": "zLuQjUH5wj",
+ "profiles/beijing.md": "m3wnFf1ZKB",
+ "profiles/dubai.en.md": "pFstomtuWn",
+ "profiles/dubai.md": "VYmA2sJTKw",
+ "profiles/hong-kong.en.md": "pf4_T5zC-c",
+ "profiles/hong-kong.md": "oDfi2P8sEv",
+ "profiles/new-york.en.md": "dqYUbKybAS",
+ "profiles/new-york.md": "ZETLdcPYdZ",
+ "profiles/shanghai.en.md": "c9tIF-pUTF",
+ "profiles/shanghai.md": "rxM6XwFUH1",
+ "profiles/singapore.en.md": "LG9iIQ6tII",
+ "profiles/singapore.md": "VvNQl6s7pU",
+ "profiles/sydney.en.md": "q1CHSOengZ",
+ "profiles/sydney.md": "YH0503MFpU",
+ "profiles/taipei.en.md": "bvuyTbjQrt",
+ "profiles/taipei.md": "E1hm4tYWzJ",
  "specimens/london/architecture.html": "8BLth-PihN",
  "specimens/london/flowchart.html": "W3qTo1sLF4",
  "specimens/london/sequence.html": "jcwTBfnO88",
@@ -3625,7 +3625,7 @@
   "card": "QW-Wjvu4mD",
   "anchors": "xHg2Hmhpry",
   "leads": "p7udonWHuU",
-  "words": "voi6W7VSRl"
+  "words": "UbgZJrCKM8"
  },
  "styles/paris.html": {
   "lang": "zh-Hant",
@@ -3642,7 +3642,7 @@
   "card": "kfcGb2ogdp",
   "anchors": "xHg2Hmhpry",
   "leads": "qg3rEC7IWI",
-  "words": "T1DWA6Vb77"
+  "words": "ZFgV4S9npq"
  },
  "styles/tokyo.html": {
   "lang": "zh-Hant",
@@ -3659,7 +3659,7 @@
   "card": "qnrrkF0iJH",
   "anchors": "xHg2Hmhpry",
   "leads": "p6QoQ-kiqk",
-  "words": "SbeUGy7_n9"
+  "words": "rQdaYj3110"
  },
  "styles/beijing.html": {
   "lang": "zh-Hant",
@@ -3676,7 +3676,7 @@
   "card": "7W0RYAK5AV",
   "anchors": "xHg2Hmhpry",
   "leads": "hnK7_fq3UK",
-  "words": "pK8qelz6Pr"
+  "words": "QBRhR1xJa1"
  },
  "styles/dubai.html": {
   "lang": "zh-Hant",
@@ -3693,7 +3693,7 @@
   "card": "lf2V353vY3",
   "anchors": "xHg2Hmhpry",
   "leads": "pYW8riHYwc",
-  "words": "y5BJx7jK-o"
+  "words": "cRofj1ZUN5"
  },
  "styles/hong-kong.html": {
   "lang": "zh-Hant",
@@ -3710,7 +3710,7 @@
   "card": "vMAmD4nv2X",
   "anchors": "xHg2Hmhpry",
   "leads": "TDEc_FM5Sz",
-  "words": "hTWZ8ptp1U"
+  "words": "6-Y6q5yc4v"
  },
  "styles/new-york.html": {
   "lang": "zh-Hant",
@@ -3727,7 +3727,7 @@
   "card": "OxiQp90yl3",
   "anchors": "xHg2Hmhpry",
   "leads": "sT6s40seIu",
-  "words": "NKqVN9rVUo"
+  "words": "jRvUwqrFVC"
  },
  "styles/shanghai.html": {
   "lang": "zh-Hant",
@@ -3761,7 +3761,7 @@
   "card": "ScSxYQhCgo",
   "anchors": "xHg2Hmhpry",
   "leads": "4nNilV4JXO",
-  "words": "-8kcub4vmQ"
+  "words": "dFHPzN8Icf"
  },
  "styles/sydney.html": {
   "lang": "zh-Hant",
@@ -3778,7 +3778,7 @@
   "card": "rxqc089lMq",
   "anchors": "xHg2Hmhpry",
   "leads": "Nc26d2R2_U",
-  "words": "d3BfGPFZk1"
+  "words": "3gSmTeepOp"
  },
  "styles/taipei.html": {
   "lang": "zh-Hant",
