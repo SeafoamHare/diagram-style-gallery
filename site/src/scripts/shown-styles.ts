@@ -1,8 +1,9 @@
 import { choose } from "../../../core/choose.js";
 import { isDarkHex } from "../../../core/draw/colour.js";
+import { edgeOf, isGround } from "../../../core/draw/material.js";
 import { GITHUB_HANDLE } from "../../../core/link.js";
 import { shortLabel } from "../../../core/style/labels.js";
-import type { Recipe } from "../../../core/types";
+import type { Lang, Recipe } from "../../../core/types";
 import { config } from "../config";
 import { inBoth, say } from "../interface";
 import { type Both, type Diagram, type Style, type Swatch, DIAGRAMS, interleave, styles, submittedStyles, uses, wordsToFind } from "../styles";
@@ -34,10 +35,15 @@ const builtInStyles: ShownStyle[] = styles.map((style) => ({
   ...style, origin: "built-in", builtIn: style, words: wordsToFind(style), uses: uses.filter((use) => use.styles.includes(style.id)).map((use) => use.id),
 }));
 
+function glassOf(recipe: Recipe, lang: Lang) {
+  const chosen = [recipe.glassType, isGround(recipe) ? "" : edgeOf(recipe)].filter((id) => id && id !== "none");
+  return chosen.length ? chosen.map((id) => shortLabel("glassType", id, lang)).join(" + ") : say(lang, "無");
+}
+
 export function madeStyle({ id, name, recipe }: MadeStyle, origin: "submitted" | "own"): ShownStyle {
   const materials = inBoth((lang) => [
     `${say(lang, "牆：")}${shortLabel("wallTexture", recipe.wallTexture, lang)}`,
-    `${say(lang, "玻：")}${recipe.glassType === "none" ? say(lang, "無") : shortLabel("glassType", recipe.glassType, lang)}`,
+    `${say(lang, "玻：")}${glassOf(recipe, lang)}`,
     `${say(lang, "框：")}${shortLabel("nodeStyle", recipe.nodeStyle, lang)}`,
   ].join(" · "));
   const swatch = (label: string, hex: string) => ({ hex, ...inBoth((lang) => say(lang, label)) });

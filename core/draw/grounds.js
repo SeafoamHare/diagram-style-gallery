@@ -5,6 +5,8 @@ const evenly = (length, size) => {
   const count = Math.max(1, Math.round(length / size));
   return Array.from({ length: count }, (_, i) => ({ at: (length * i) / count, size: length / count, i }));
 };
+export const CORNERS = { zone: 10, market: 10, garden: 10, bridge: 2 };
+
 const plain = ({ x, y, w, h }, look, more) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" ${more} ${look}/>`;
 const lines = (d, color, width, more = "") => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}"${more}/>`;
 
@@ -23,7 +25,7 @@ export function garden(r, box, look) {
     return `M${f(x + 10)} ${f(y + h)}a10 10 0 0 1 -10 -10v${f(-from)}h10${bushes}h10v${f(from)}a10 10 0 0 1 -10 10Z`;
   };
   const [back, front] = [0.34, 0.62].map((share) => blendHex(r.glassColor, r.glassBorderColor, share));
-  return plain(box, look, `rx="10" stroke="${r.wallColor}" stroke-width="2.5"`) + `<path d="${hedge(22, 5, 0)}" fill="${back}"/><path d="${hedge(14, 3.6, -5)}" fill="${front}"/>`;
+  return plain(box, look, `rx="${CORNERS.garden}" stroke="${r.wallColor}" stroke-width="2.5"`) + `<path d="${hedge(22, 5, 0)}" fill="${back}"/><path d="${hedge(14, 3.6, -5)}" fill="${front}"/>`;
 }
 
 export function stoneGate(r, box, look) {
@@ -76,7 +78,7 @@ export function harbourBridge(r, box, look) {
   }).join("");
   const hangers = bays.slice(1).map(({ at, i }) => `M${f(from + at)} ${f(topAt(i / bays.length, 5.6))}V${f(y)}`).join("");
   const pylons = [x + 4, x + w - 12].map((at) => rect(at, y - 7, 8, 8, blendHex(r.wallColor, line, 0.45))).join("");
-  return plain(box, look, `rx="2" stroke="${r.wallColor}" stroke-width="2.5"`) + pylons + lines(arch(9), line, 1.3) + lines(arch(5.6), line, 0.9) + lines(web, line, 0.6) + lines(hangers, line, 0.6) + rect(x, y - 1, w, 2.4, line);
+  return plain(box, look, `rx="${CORNERS.bridge}" stroke="${r.wallColor}" stroke-width="2.5"`) + pylons + lines(arch(9), line, 1.3) + lines(arch(5.6), line, 0.9) + lines(web, line, 0.6) + lines(hangers, line, 0.6) + rect(x, y - 1, w, 2.4, line);
 }
 
 export function arcade(r, box, look) {

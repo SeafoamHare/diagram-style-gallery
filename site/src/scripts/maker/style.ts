@@ -42,7 +42,8 @@ export const redo = () => move(future, past);
 
 export function recipeWith(before: Recipe, patch: Partial<Recipe>): Recipe {
   const recipe = { ...before, ...patch };
-  const isOtherMaterial = (["wallTexture", "glassType", "nodeStyle"] as const).some((field) => before[field] !== recipe[field]);
+  if (recipe.glassEdge === undefined) delete recipe.glassEdge;
+  const isOtherMaterial = (["wallTexture", "glassType", "glassEdge", "nodeStyle"] as const).some((field) => before[field] !== recipe[field]);
   return { ...recipe, ...(isOtherMaterial && { eyebrowTag: materialEyebrow(recipe) }) };
 }
 export function changeRecipe(patch: Partial<Recipe>) {

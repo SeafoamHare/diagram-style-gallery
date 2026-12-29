@@ -1,4 +1,5 @@
 import { blendHex, isDarkHex } from "../../../../core/draw/colour.js";
+import { edgeOf, isGround } from "../../../../core/draw/material.js";
 import { autoFixContrast } from "../../../../core/style/contrast.js";
 import { withMainColor } from "../../../../core/style/recipe.js";
 import type { Recipe } from "../../../../core/types";
@@ -15,7 +16,33 @@ export function toggleLock(layer: Layer) {
   if (!locked.delete(layer)) locked.add(layer);
 }
 
-export const chooseGlass = (glassType: string) => changeRecipe({ glassType, ...lookOf(glassType) });
+export const TINT = "tint";
+export const fillOf = (r: Recipe) => (isGround(r) ? TINT : r.glassType);
+const ZONE = "zone";
+const paneOf = (glassType: string) => {
+  const { glassColor, glassOpacity } = lookOf(glassType);
+  return glassColor && glassOpacity ? { glassColor, glassOpacity } : {};
+};
+const lineOf = (glassType: string) => {
+  const { glassBorderColor } = lookOf(glassType);
+  return glassBorderColor ? { glassBorderColor } : {};
+};
+
+export function chooseFill(fill: string) {
+  const edge = edgeOf(state.recipe);
+  if (fill === TINT) {
+    const glassType = edge || ZONE;
+    changeRecipe({ glassType, glassEdge: undefined, ...(edge ? paneOf(glassType) : lookOf(glassType)) });
+  } else {
+    changeRecipe({ glassType: fill, glassEdge: edge || undefined, ...(edge ? paneOf(fill) : lookOf(fill)) });
+  }
+}
+export function chooseEdge(edge: string) {
+  const fill = fillOf(state.recipe);
+  if (fill === TINT) changeRecipe({ glassType: edge, glassEdge: undefined, ...lineOf(edge) });
+  else if (edge === "none") changeRecipe({ glassEdge: undefined, ...lineOf(fill) });
+  else changeRecipe({ glassEdge: edge, ...lineOf(edge) });
+}
 
 const secondaryFor = (surface: string) => (isDarkHex(surface) ? blendHex(surface, "#000000", 0.16) : blendHex(surface, state.recipe.wallColor, 0.25));
 const surfacesOnDark = (wall: string) => ({ nodeSurface: blendHex(wall, "#ffffff", 0.06), nodeSecondary: blendHex(wall, "#ffffff", 0.03), ...TONES.dark.nodes });
@@ -80,7 +107,7 @@ export function shuffle() {
   }
   if (!isLocked("glass")) {
     const glassType = oneOf(tone.glassType);
-    Object.assign(r, { glassType }, lookOf(glassType), isDark && glassType === TONES.dark.glass.glassType && TONES.dark.glass);
+    Object.assign(r, { glassType, glassEdge: undefined }, lookOf(glassType), isDark && glassType === TONES.dark.glass.glassType && TONES.dark.glass);
   }
   if (!isLocked("nodes")) {
     Object.assign(r, {

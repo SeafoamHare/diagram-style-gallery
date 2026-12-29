@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { renderUserDiagram } from "../../core/draw/diagram.js";
+import { isGround } from "../../core/draw/material.js";
 import { isSkyline } from "../../core/draw/skyline.js";
 import { planOf } from "../../core/plan.js";
 import { RECIPE } from "../../core/style/generated.js";
@@ -15,6 +16,7 @@ const PICTURE = {
 };
 const UNKNOWN = "not-an-option";
 const PLAIN = { glassHardware: "none", nodeStyle: "flat", titleFont: "sans", headerBar: "rule", focusMark: "none", endMarks: "none" };
+const isQuiet = (field, id) => id === PLAIN[field] || (field === "glassEdge" && !isGround({ glassType: id }));
 
 function drawn(field, id) {
   try { return renderUserDiagram({ ...MATCHA, [field]: id }, "t", PICTURE); } catch { return "nothing"; }
@@ -23,20 +25,24 @@ function drawn(field, id) {
 for (const field of Object.keys(RECIPE.properties).filter((key) => RECIPE.properties[key].enum)) {
   test(`every option of ${field} is drawn in core/draw/`, () => {
     const unknown = drawn(field, UNKNOWN);
-    const undrawn = optionsOf(field).filter((id) => id !== PLAIN[field] && drawn(field, id) === unknown.replaceAll(UNKNOWN, id));
+    const undrawn = optionsOf(field).filter((id) => !isQuiet(field, id) && drawn(field, id) === unknown.replaceAll(UNKNOWN, id));
     assert.deepEqual(undrawn, [], `core/draw/ does not know ${undrawn.join(", ")}`);
   });
 }
 
 const PREVIEWS = "site/src/css/home/materials.css";
 
-test("every wall and glass has a preview in the menu", () => {
+test("every wall, glass and edge of a zone has a preview in the menu", () => {
   const css = readFileSync(new URL(`../../${PREVIEWS}`, import.meta.url), "utf8");
-  for (const [field, attribute] of [["wallTexture", "data-val"], ["glassType", "data-glass-preset"]]) {
+  const glass = optionsOf("glassType");
+  for (const [attribute, wanted] of [
+    ["data-val", optionsOf("wallTexture").filter((id) => id !== "none" && !isSkyline(id))],
+    ["data-glass-fill", [...glass.filter((id) => !isGround({ glassType: id })), "tint"]],
+    ["data-glass-edge", ["none", ...glass.filter((id) => isGround({ glassType: id }))]],
+  ]) {
     const shown = [...css.matchAll(new RegExp(`^\\[${attribute}="([^"]+)"\\] \\.mat-preview \\{`, "gm"))].map(([, id]) => id);
-    const wanted = optionsOf(field).filter((id) => !(field === "wallTexture" && (id === "none" || isSkyline(id))));
     const [missing, unknown] = [wanted.filter((id) => !shown.includes(id)), shown.filter((id) => !wanted.includes(id))];
     assert.deepEqual(missing, [], `${PREVIEWS} has no preview of ${missing.join(", ")}`);
-    assert.deepEqual(unknown, [], `${PREVIEWS} has a preview of ${unknown.join(", ")}, which is not an option of ${field}`);
+    assert.deepEqual(unknown, [], `${PREVIEWS} has a preview of ${unknown.join(", ")}, which is not in the menu of ${attribute}`);
   }
 });

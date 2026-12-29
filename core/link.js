@@ -12,7 +12,7 @@ export const LINK_KEYS = [
   "wallTexture", "wallColor", "wallIntensity", "lightMode", "lightColor", "lightOpacity", "shadowMode", "shadowStrength",
   "glassType", "glassColor", "glassOpacity", "glassBorderColor", "glassHardware", "nodeStyle", "nodeSurface", "nodeSecondary",
   "nodeHeroFill", "nodeRadius", "trimColor", "inkColor", "mutedColor", "accentColor", "linkColor", "strokeWeight",
-  "titleFont", "eyebrowTag", "headerBar", "frame", "lineStyle", "focusMark", "endMarks",
+  "titleFont", "eyebrowTag", "headerBar", "frame", "lineStyle", "focusMark", "endMarks", "glassEdge",
 ];
 function valuesOf(recipe) {
   const isSent = (key) => !OPTIONAL_FIELDS.includes(key) || (recipe[key] || "none") !== "none";

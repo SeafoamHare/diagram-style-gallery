@@ -317,12 +317,36 @@ test.describe("style, colour and highlight", () => {
     await page.click('[data-toggle-layer="nodes"]');
     for (const [group, box] of [["mosaic", "subway-sign"], ["garden", "peranakan"], ["stone-gate", "stepped"], ["scaffold", "neon-sign"], ["palace-wall", "palace-gate"], ["rug", "lattice"], ["bridge", "surf"], ["arcade", "boba-cup"]]) {
       const before = await markup(page);
-      await page.click(`[data-glass-preset="${group}"]`);
+      await page.click(`[data-glass-edge="${group}"]`);
       await page.click(`[data-field="nodeStyle"][data-val="${box}"]`);
-      await expect(page.locator("[data-glass-preset].active")).toHaveAttribute("data-glass-preset", group);
+      await expect(page.locator("[data-glass-edge].active")).toHaveAttribute("data-glass-edge", group);
       await expect(page.locator('[data-field="nodeStyle"].active')).toHaveAttribute("data-val", box);
       await expect.poll(() => markup(page)).not.toBe(before);
     }
+  });
+
+  test("a glass and an edge of a zone are chosen apart, and drawn together", async ({ page }) => {
+    await page.goto("./#composer/mine/concrete-fluted");
+    await page.click("#advanced > summary");
+    await page.click('[data-cdiag="architecture"]');
+    await page.click('[data-toggle-layer="glass"]');
+    const glass = page.locator("#layer-glass");
+    await page.click('[data-glass-edge="palace-wall"]');
+    await expect(glass.locator("[data-glass-fill].active")).toHaveAttribute("data-glass-fill", "fluted");
+    await expect(glass.locator("[data-glass-edge].active")).toHaveAttribute("data-glass-edge", "palace-wall");
+    await expect(glass).not.toContainText("隔間五金樣式");
+    expect(await markup(page)).toMatch(/glass-fill[\s\S]*stroke-linejoin="round"/);
+    await page.click('[data-glass-fill="frosted"]');
+    await expect(glass.locator("[data-glass-edge].active")).toHaveAttribute("data-glass-edge", "palace-wall");
+    await expect(glass.locator(".layer-mini")).toContainText("宮牆");
+    await page.click('[data-glass-fill="tint"]');
+    await expect(glass.locator('[data-glass-edge="none"]')).toHaveCount(0);
+    await expect(glass.locator("[data-glass-edge].active")).toHaveAttribute("data-glass-edge", "palace-wall");
+    expect(await markup(page)).not.toContain("glass-fill)");
+    await page.click('[data-glass-fill="clear"]');
+    await page.click('[data-glass-edge="none"]');
+    await expect(glass).toContainText("隔間五金樣式");
+    await expect(glass.locator(".layer-mini")).not.toContainText("宮牆");
   });
 
   test("a random style is always another one, and shuffled materials stay readable", async ({ page }) => {

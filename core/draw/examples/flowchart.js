@@ -2,7 +2,7 @@ import { blendHex, hexToRgbStr, legible, solidFace } from "../colour.js";
 import { renderExampleLink, renderStops } from "../connector.js";
 import { buildDefs } from "../defs.js";
 import { FONT_MONO, FONT_SANS } from "../fonts.js";
-import { isGround, renderGlassPane, renderLightOverlay, renderWall } from "../material.js";
+import { edgeOf, renderGlassPane, renderLightOverlay, renderWall } from "../material.js";
 import { renderDiamond, renderNodeBox } from "../node.js";
 
 export function renderFlowchart(r, p, title) {
@@ -15,7 +15,7 @@ export function renderFlowchart(r, p, title) {
 
   const bgWall = `
         ${renderWall(r, p)}
-        ${r.glassType !== "none" && !isGround(r) ? renderGlassPane(r, p, 40, 10, 880, 14) : ""}`;
+        ${r.glassType !== "none" && !edgeOf(r) ? renderGlassPane(r, p, 40, 10, 880, 14) : ""}`;
 
   const links = [
     { points: [[480, 84], [480, 116]], color: r.mutedColor, width: sw },

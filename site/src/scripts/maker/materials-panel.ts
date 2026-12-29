@@ -1,5 +1,5 @@
 import { isDarkHex } from "../../../../core/draw/colour.js";
-import { isGround } from "../../../../core/draw/material.js";
+import { edgeOf, isGround } from "../../../../core/draw/material.js";
 import { isSkyline, skylineIcon } from "../../../../core/draw/skyline.js";
 import { menuLabel, optionsOf, shortLabel } from "../../../../core/style/labels.js";
 import type { Recipe } from "../../../../core/types";
@@ -8,7 +8,7 @@ import { language, t } from "../language";
 import { COLOURS, type ColourField, PAIRS, SIZES, limitsOf, nameOf } from "./choices";
 import { claim } from "./diagram";
 import { LOCKED, UNLOCKED } from "./padlock";
-import { type Layer, chooseColour, chooseGlass, choosePair, colourWith, isLocked, shuffle, toggleLock } from "./materials";
+import { type Layer, TINT, chooseColour, chooseEdge, chooseFill, choosePair, colourWith, fillOf, isLocked, shuffle, toggleLock } from "./materials";
 import { changed, onChange, pictureChanged, state } from "./state";
 import { changeRecipe, recipeWith, remember } from "./style";
 
@@ -68,11 +68,25 @@ const lightBody = ({ lightMode, shadowMode }: Recipe) => `
   ${lightMode === "none" ? "" : `${heading("光束色溫")}${swatches("lightColor")}${slider("lightOpacity", "光束強度")}`}
   ${heading("物件離牆陰影 / 錯版", ' style="margin-top:0.55rem"')}${pills("shadowMode")}
   ${shadowMode === "none" ? "" : slider("shadowStrength", "陰影濃度")}`;
-const glassBody = ({ glassType }: Recipe) => `
-  <div class="mat-grid mat-grid-3">${choicesOf("glassType").map(([id, label]) => tile(glassType === id, `data-glass-preset="${id}"`, label)).join("")}</div>
-  ${glassType === "none" ? "" : `${heading("玻璃著色")}${swatches("glassColor")}${slider("glassOpacity", "玻璃霧度")}
-  ${isGround(state.recipe) ? "" : `${heading("隔間五金樣式")}${pills("glassHardware")}`}
-  ${heading("玻璃框／五金色彩")}${swatches("glassBorderColor")}`}`;
+const glassBody = (recipe: Recipe) => {
+  const [fill, edge] = [fillOf(recipe), edgeOf(recipe)];
+  const fills: Choice[] = [...choicesOf("glassType").filter(([id]) => !isGround({ glassType: id })), [TINT, t("淡色塊")]];
+  const edges: Choice[] = [...(fill === TINT ? [] : [["none", t("不加造型")] as Choice]), ...choicesOf("glassType").filter(([id]) => isGround({ glassType: id }))];
+  const hasGlass = fill !== "none" && fill !== TINT;
+  return `
+  ${heading("底色")}
+  <div class="mat-grid mat-grid-3">${fills.map(([id, label]) => tile(fill === id, `data-glass-fill="${id}"`, label)).join("")}</div>
+  ${fill === "none" ? "" : `${heading("玻璃著色")}${swatches("glassColor")}${slider("glassOpacity", "玻璃霧度")}`}
+  ${heading("邊框樣式", ' style="margin-top:0.55rem"')}
+  <div class="mat-grid mat-grid-3">${edges.map(([id, label]) => tile((edge || "none") === id, `data-glass-edge="${id}"`, label)).join("")}</div>
+  ${hasGlass && !edge ? `${heading("隔間五金樣式")}${pills("glassHardware")}` : ""}
+  ${fill === "none" && !edge ? "" : `${heading(edge ? "邊框色彩" : "玻璃框／五金色彩")}${swatches("glassBorderColor")}`}`;
+};
+function glassSummary(r: Recipe) {
+  const edge = isGround(r) ? "" : edgeOf(r);
+  if (r.glassType === "none") return edge ? short("glassType", edge) : t("極簡細線（無玻璃）");
+  return `${short("glassType", r.glassType)}${edge ? ` + ${short("glassType", edge)}` : ""} · ${r.glassColor}`;
+}
 const nodesBody = () => `
   ${heading("物件語彙與收邊工藝")}${pills("nodeStyle")}
   ${heading("主物件表面色（避免被牆吃掉）")}${swatches("nodeSurface")}
@@ -98,7 +112,7 @@ interface LayerView { id: Layer; name: string; summary(recipe: Recipe): string; 
 const LAYERS: LayerView[] = [
   { id: "wall", name: "底牆材質", body: wallBody, summary: (r) => `${short("wallTexture", r.wallTexture)} · ${r.wallColor}` },
   { id: "light", name: "空間光影", body: lightBody, summary: (r) => `${short("lightMode", r.lightMode)} · ${short("shadowMode", r.shadowMode)}` },
-  { id: "glass", name: "玻璃隔間", body: glassBody, summary: (r) => (r.glassType === "none" ? t("極簡細線（無玻璃）") : `${short("glassType", r.glassType)} · ${r.glassColor}`) },
+  { id: "glass", name: "玻璃隔間", body: glassBody, summary: glassSummary },
   { id: "nodes", name: "家具與掛飾", body: nodesBody, summary: (r) => `${short("nodeStyle", r.nodeStyle)} · rx ${r.nodeRadius}` },
   { id: "colors", name: "色彩、動線與字體", body: coloursBody, summary: (r) => `${r.accentColor} / ${r.linkColor} · ${r.titleFont}` },
 ];
@@ -146,7 +160,8 @@ const ON_CLICK: [selector: string, run: (data: DOMStringMap) => void][] = [
     if (!opened.delete(active)) opened.add(active);
     render();
   }],
-  ["[data-glass-preset]", ({ glassPreset = "" }) => chooseGlass(glassPreset)],
+  ["[data-glass-fill]", ({ glassFill = "" }) => chooseFill(glassFill)],
+  ["[data-glass-edge]", ({ glassEdge = "" }) => chooseEdge(glassEdge)],
   ["[data-field]", ({ field = "", val }) => changeRecipe({ [field]: val })],
   ["[data-num-field]", ({ numField = "", val }) => changeRecipe({ [numField]: Number(val) })],
   ["[data-pair-idx]", ({ pairIdx }) => choosePair(PAIRS[Number(pairIdx)])],
