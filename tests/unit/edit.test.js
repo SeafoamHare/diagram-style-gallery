@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { addAfter, connect, insertAfter, relabel, removeBox, rename, unlink } from "../../core/edit.js";
+import { addAfter, connect, insertOn, relabel, removeBox, rename, unlink } from "../../core/edit.js";
 import { parse } from "../../core/parse/index.js";
 import { templates } from "../content.js";
 
@@ -62,31 +62,31 @@ test("a branch can carry words on its line", () => {
 
 const flows = (source) => read(source).edges.map((e) => `${e.from}>${e.to}${e.label ? `:${e.label}` : ""}`);
 
-test("a step is put between a box and the one after it", () => {
-  assert.equal(insertAfter("Order -> Pack -> Ship", "Pack", "Label").source, "Order -> Pack -> Label -> Ship");
-  assert.equal(insertAfter("1. 收件\n2. 審核\n3. 歸檔", "審核", "簽核").source, "1. 收件\n2. 審核\n3. 簽核\n4. 歸檔");
-  const mermaid = insertAfter("flowchart LR\n  A -->|go| B", "A", "Mid");
+test("a step is put on a line, between the two boxes it joins", () => {
+  assert.equal(insertOn("Order -> Pack -> Ship", 1, "Label").source, "Order -> Pack -> Label -> Ship");
+  assert.equal(insertOn("1. 收件\n2. 審核\n3. 歸檔", 1, "簽核").source, "1. 收件\n2. 審核\n3. 簽核\n4. 歸檔");
+  const mermaid = insertOn("flowchart LR\n  A -->|go| B", 0, "Mid");
   assert.deepEqual(flows(mermaid.source), [`A>${mermaid.id}:go`, `${mermaid.id}>B`]);
-  assert.equal(insertAfter("Ship", "Ship", "Close").id, "Close");
-  assert.equal(insertAfter("有貨？ -> 出貨：有\n有貨？ -> 通知：沒有", "有貨？", "甲"), null);
+  const branch = insertOn("有貨？ -> 出貨：有\n有貨？ -> 通知：沒有", 1, "確認");
+  assert.deepEqual(flows(branch.source), ["有貨？>出貨:有", "有貨？>確認:沒有", "確認>通知"]);
+  assert.equal(insertOn("Order -> Pack", 3, "Label"), null);
+  assert.equal(insertOn("flowchart LR\n  subgraph S\n    B --> C\n  end\n  A --> S", 1, "Mid"), null);
 });
 
-test("every box with one line out of every template can have a step put after it", () => {
+test("every line of every template can have a step put on it", () => {
   for (const x of templates) for (const lang of ["zh", "en"]) {
     const source = x[lang].text;
     const before = read(source);
     if (before.kind) continue;
-    for (const n of before.nodes) {
-      const out = before.edges.filter((e) => e.from === n.id);
-      if (out.length !== 1) continue;
-      const done = insertAfter(source, n.id, "NEW");
-      assert.ok(done, `${x.id} ${lang}: ${n.id}`);
+    before.edges.forEach((edge, index) => {
+      if (edge.fromGroup !== undefined || edge.toGroup !== undefined) return;
+      const done = insertOn(source, index, "NEW");
+      assert.ok(done, `${x.id} ${lang}: ${edge.from} > ${edge.to}`);
       const after = read(done.source);
       assert.equal(after.nodes.length, before.nodes.length + 1);
-      assert.ok(after.edges.some((e) => e.from === n.id && e.to === done.id));
-      assert.ok(after.edges.some((e) => e.from === done.id && e.to === out[0].to));
-      assert.ok(!after.edges.some((e) => e.from === n.id && e.to === out[0].to));
-    }
+      assert.ok(after.edges.some((e) => e.from === edge.from && e.to === done.id));
+      assert.ok(after.edges.some((e) => e.from === done.id && e.to === edge.to));
+    });
   }
 });
 
@@ -135,4 +135,8 @@ test("a line can be taken away, and two boxes can be joined by a new one", () =>
   assert.equal(connect("A -> B\nB -> C", "C", "A", "again").source, "A -> B\nB -> C\nC -> A: again");
   assert.equal(connect("flowchart LR\n  A --> B", "B", "A").source, "flowchart LR\n  A --> B\n  B --> A");
   assert.equal(connect("flowchart LR\n  A --> B", "B", "B"), null);
+  const zoned = "flowchart LR\n  subgraph S[倉庫]\n    B[包裝] --> C[出貨]\n  end\n  A[下單] --> B";
+  assert.equal(connect(zoned, "A", "S").source, `${zoned}\n  A --> S`);
+  assert.equal(connect(zoned, "A", "S", "words"), null);
+  assert.equal(connect("A -> B", "A", "S"), null);
 });

@@ -228,13 +228,12 @@ export function addAfter(source, id, wanted, label = "") {
   return made && after.edges.some((e) => e.to === made.id && e.from === id && labelOf(e) === said) ? { source: text, id: made.id } : null;
 }
 
-export function insertAfter(source, id, wanted) {
+export function insertOn(source, index, wanted) {
   const before = read(source);
-  const from = before && before.nodes.find((n) => n.id === id);
-  if (!from || before.kind) return null;
-  const outs = before.edges.filter((e) => e.from === id);
-  if (outs.length !== 1) return outs.length ? null : addAfter(source, id, wanted);
-  const [edge] = outs;
+  const edge = before && !before.kind ? before.edges[index] : null;
+  if (!edge || edge.fromGroup !== undefined || edge.toGroup !== undefined) return null;
+  const id = edge.from;
+  const from = before.nodes.find((n) => n.id === id);
   const to = before.nodes.find((n) => n.id === edge.to);
   const mode = modeOf(before);
   const name = freeName(before, wanted);
@@ -243,9 +242,7 @@ export function insertAfter(source, id, wanted) {
   const fits = (after) => {
     const made = after.nodes.find((n) => oneLine(n.lines[0]) === name && !before.nodes.some((o) => o.id === n.id));
     if (!made || !sameNodes({ nodes: after.nodes.filter((n) => n !== made) }, before.nodes)) return false;
-    const labels = label ? [label, ""] : [""];
-    return edgesFit(after.edges, kept, [{ from: id, to: made.id, labels }, { from: made.id, to: edge.to, labels }])
-      && after.edges.filter((e) => e.from === id && e.to === made.id).concat(after.edges.filter((e) => e.from === made.id && e.to === edge.to)).map(labelOf).join("") === label;
+    return edgesFit(after.edges, kept, [{ from: id, to: made.id, labels: [label] }, { from: made.id, to: edge.to, labels: [""] }]);
   };
   const lines = source.split("\n");
   const candidates = [];
@@ -254,6 +251,11 @@ export function insertAfter(source, id, wanted) {
   const { segs, links } = partsOf(line, mode);
   links.forEach((link, j) => {
     if (!mentions(segs[j].text, from, mode) || !mentions(segs[j + 1].text, to, mode)) return;
+    const target = segs[j + 1];
+    if (mode === "steps" && label && j + 2 === segs.length && labelStart(target.text) >= 0) {
+      const split = [`${line.slice(0, link.end)} ${name}${separatorFor(label)}${label}`, `${name} ${link.text.trim()} ${namePart(target.text).trim()}`];
+      candidates.push([...lines.slice(0, at), ...split, ...lines.slice(at + 1)].join("\n"));
+    }
     const added = mode === "steps" ? `${name} ${link.text.trim()} ` : `${freeKey(before)}["${name}"] --> `;
     candidates.push(lines.map((x, i) => (i === at ? line.slice(0, link.end) + added + line.slice(segs[j + 1].start) : x)).join("\n"));
   });
@@ -423,10 +425,15 @@ export function unlink(source, index) {
 
 export function connect(source, from, to, wanted = "") {
   const graph = read(source);
-  const ends = graph && [from, to].map((id) => graph.nodes.find((n) => n.id === id));
-  if (!ends || ends.some((n) => !n || /^__/.test(n.id)) || graph.kind === "sequence" || from === to) return null;
+  if (!graph || graph.kind === "sequence" || from === to) return null;
+  const isPlain = (id) => graph.nodes.some((n) => n.id === id) && !/^__/.test(id);
+  const zone = isPlain(to) ? null : graph.clusters.find((c) => c.id === to);
+  if (!isPlain(from) || (!zone && !isPlain(to))) return null;
   const label = oneLine(wanted);
-  const text = withLine(source, edgeLine(graph, from, to, label));
+  const text = withLine(source, zone ? `  ${from} --> ${to}` : edgeLine(graph, from, to, label));
   const after = read(text);
-  return after && sameNodes(after, graph.nodes) && edgesFit(after.edges, graph.edges, [{ from, to, labels: [label] }]) ? { source: text } : null;
+  if (!after || !sameNodes(after, graph.nodes)) return null;
+  if (!zone) return edgesFit(after.edges, graph.edges, [{ from, to, labels: [label] }]) ? { source: text } : null;
+  const made = after.edges.filter((e) => e.from === from && e.toGroup === zone.index && !label);
+  return made.length === 1 && edgesFit(after.edges, graph.edges, [{ from, to: made[0].to, labels: [""] }]) ? { source: text } : null;
 }
