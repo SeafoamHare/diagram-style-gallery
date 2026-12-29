@@ -34,7 +34,7 @@
   .c-swatch, .c-picker-btn { width: 40px; height: 40px; }
   .lock-btn { width: 40px; height: 40px; }
   .box-edit { width: min(21.5rem, calc(100% - 12px)); }
-  .mine-panel input, .mine-panel textarea, .box-edit input, .box-look select, .search-box input, .form-dialog input, .comp-select, .hex-input { font-size: 16px; }
+  .mine-panel input, .mine-panel textarea, .box-edit input, .box-look select, .box-link, .search-box input, .form-dialog input, .comp-select, .hex-input { font-size: 16px; }
 
   .modal-backdrop { padding: 0; }
   .modal-panel { height: 100dvh; border: none; border-radius: 0; }

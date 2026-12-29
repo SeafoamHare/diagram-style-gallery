@@ -47,6 +47,8 @@ function coloursOf(id: string, isZone: boolean, look: ItemLook) {
 }
 
 let shown: { id: string; isZone: boolean } | null = null;
+let keyNow = () => "";
+export const lookKey = (run: () => string) => { keyNow = run; };
 const lookNow = (id: string): ItemLook => state.mine.looks?.[id] ?? {};
 
 export function renderLook(id: string, isZone: boolean) {
@@ -70,12 +72,12 @@ function change(part: Part, value: string) {
   const look: ItemLook = value ? { ...rest, [part]: value } : rest;
   const { [id]: _was, ...others } = state.mine.looks ?? {};
   const looks = Object.keys(look).length ? { ...others, [id]: look } : others;
-  changeDiagram({ source: textNow(), looks: Object.keys(looks).length ? looks : undefined });
+  changeDiagram({ source: textNow(), looks: Object.keys(looks).length ? looks : undefined }, keyNow());
 }
 function reset() {
   if (!shown) return;
   const { [shown.id]: _was, ...others } = state.mine.looks ?? {};
-  changeDiagram({ source: textNow(), looks: Object.keys(others).length ? others : undefined });
+  changeDiagram({ source: textNow(), looks: Object.keys(others).length ? others : undefined }, keyNow());
   byId("lookFill").focus({ preventScroll: true });
 }
 

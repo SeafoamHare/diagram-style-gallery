@@ -31,7 +31,7 @@ function render() {
     <button class="decoration ${kind === held ? "selected" : ""}" style="background:${recipe.wallColor};color:${recipe.inkColor}" data-decoration="${kind}" title="${nameOf(kind)}" aria-label="${nameOf(kind)}" aria-pressed="${kind === held}">${kind === "none" ? CROSS : decorationIcon(recipe, kind)}</button>`).join("");
   const text = hint();
   byId("decorationNote").textContent = text;
-  byId("previewHint").textContent = held ? text : t("點圖中的方塊，可以直接改字、標重點、加下一步。");
+  byId("previewHint").textContent = held ? text : t("點方塊可以改字、標重點、加步驟或刪除；點線可以改線上的字。");
   byId("composerStage").classList.toggle("is-decorating", Boolean(held) && isMine());
   const hasSome = Boolean(mine.plan) && Object.keys(decorationsNow()).length > 0;
   const button = byId("btnNoDecorations");

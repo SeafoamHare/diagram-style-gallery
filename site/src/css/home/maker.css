@@ -363,9 +363,13 @@
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-float);
 }
-.box-edit[hidden], .box-edit input[hidden], .box-edit button[hidden] { display: none; }
+.box-edit[hidden], .box-edit input[hidden], .box-edit button[hidden], .box-edit select[hidden], .box-edit label[hidden] { display: none; }
 .box-edit input { width: 100%; padding: 0.5rem 0.65rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--bg); font-size: 0.95rem; }
-.box-edit-actions { display: flex; gap: 0.4rem; }
+.box-edit-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.box-edit-foot { display: flex; align-items: center; gap: 0.6rem; font-size: 0.82rem; }
+.box-edit-foot .btn-accent { margin-left: auto; }
+.box-line { display: grid; gap: 0.25rem; font-size: 0.82rem; color: var(--muted); }
+.box-link { width: 100%; padding: 0.3rem 0.4rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--bg); color: var(--ink); font-size: 0.85rem; }
 .box-edit-actions .btn { flex: 1 1 auto; justify-content: center; }
 .box-edit-note { font-size: 0.8rem; color: var(--muted); }
 .box-edit-title { font-weight: 600; font-size: 0.9rem; }

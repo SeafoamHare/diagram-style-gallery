@@ -761,6 +761,130 @@ test.describe("style, colour and highlight", () => {
   });
 });
 
+test.describe("boxes and lines are changed on the picture", () => {
+  const box = (page: Page, id: string) => page.locator(`#composerStage [data-node="${id}"]`);
+  const kept = async (page: Page) => JSON.parse(await stored(page, "dsg_my_diagram_v1"));
+
+  test("a next step goes between a box and the one after it, and a branch can say why on its line", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("下單 -> 包裝 -> 出貨");
+    await expect(boxes(page)).toHaveCount(3);
+    await box(page, "包裝").click();
+    await expect(page.locator("#btnBoxBranch")).toBeVisible();
+    await page.click("#btnBoxNext");
+    await page.keyboard.type("貼標");
+    await page.keyboard.press("Enter");
+    await expect(source(page)).toHaveValue("下單 -> 包裝 -> 貼標 -> 出貨");
+
+    await source(page).fill("有貨？ -> 出貨：有\n有貨？ -> 通知：沒有");
+    await expect(boxes(page)).toHaveCount(3);
+    await box(page, "有貨？").click();
+    await expect(page.locator("#btnBoxNext")).toBeHidden();
+    await page.click("#btnBoxBranch");
+    await page.keyboard.type("補貨");
+    await expect(page.locator("#boxLineName")).toHaveText("從「有貨？」來的線");
+    await page.fill("#boxLine", "晚點");
+    await page.keyboard.press("Enter");
+    await expect(source(page)).toHaveValue("有貨？ -> 出貨：有\n有貨？ -> 通知：沒有\n有貨？ -> 補貨：晚點");
+    await expect(page.locator("#boxEdit")).toBeHidden();
+  });
+
+  test("the name of another box is only taken when Done says so, and then the two are one", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("一 -> 二\n二 -> 三");
+    await expect(boxes(page)).toHaveCount(3);
+    await box(page, "三").click();
+    await page.keyboard.type("二");
+    await expect(page.locator("#boxNote")).toHaveText("已經有「二」。按「完成」會把兩個方塊併成一個。");
+    await expect(boxes(page)).toHaveCount(3);
+    await expect(source(page)).toHaveValue("一 -> 二\n二 -> 三");
+    await page.keyboard.type("號");
+    await expect(page.locator("#boxNote")).toBeEmpty();
+    await expect(source(page)).toHaveValue("一 -> 二\n二 -> 二號");
+    await page.fill("#boxName", "二");
+    await page.click("#boxEdit .btn-accent");
+    await expect(source(page)).toHaveValue("一 -> 二\n二 -> 二");
+    await expect(boxes(page)).toHaveCount(2);
+  });
+
+  test("Enter after a highlight closes the box and keeps the highlight", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("一 -> 二\n二 -> 三");
+    await box(page, "二").click();
+    await page.click("#btnBoxFocus");
+    await expect(page.locator("#boxName")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#boxEdit")).toBeHidden();
+    await expect.poll(async () => (await kept(page)).focus).toBe("二");
+  });
+
+  test("a box is deleted and its neighbours joined, by button or by key", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("1. 收件\n2. 審核\n3. 歸檔\n4. 結案");
+    await expect(boxes(page)).toHaveCount(4);
+    await box(page, "審核").click();
+    await page.click("#btnBoxDelete");
+    await expect(source(page)).toHaveValue("1. 收件\n2. 歸檔\n3. 結案");
+    await expect(page.locator("#boxEdit")).toBeHidden();
+    await box(page, "歸檔").focus();
+    await page.keyboard.press("Delete");
+    await expect(source(page)).toHaveValue("1. 收件\n2. 結案");
+    await source(page).fill("有貨？ -> 出貨：有\n有貨？ -> 通知：沒有\n下單 -> 有貨？");
+    await box(page, "有貨？").focus();
+    await page.keyboard.press("Delete");
+    await expect(page.locator("#boxNote")).toContainText("這個方塊要在文字裡刪。");
+    await page.click("#boxNote button");
+    await expect(source(page)).toBeFocused();
+  });
+
+  test("a line has its words changed or is taken away, and two boxes can be joined", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("有貨？ -> 出貨：有\n有貨？ -> 通知：沒有");
+    await expect(boxes(page)).toHaveCount(3);
+    await page.locator("#composerStage text[data-edge]").filter({ hasText: "有" }).first().click();
+    await expect(page.locator("#lineTitle")).toHaveText("「有貨？」到「出貨」的線");
+    await expect(page.locator("#lineWords")).toBeFocused();
+    await page.fill("#lineWords", "有，現貨");
+    await page.keyboard.press("Enter");
+    await expect(source(page)).toHaveValue("有貨？ -> 出貨：有，現貨\n有貨？ -> 通知：沒有");
+    await box(page, "通知").click();
+    await page.selectOption("#boxLink", "出貨");
+    await expect(source(page)).toHaveValue("有貨？ -> 出貨：有，現貨\n有貨？ -> 通知：沒有\n通知 -> 出貨");
+    await page.keyboard.press("Escape");
+    await expect(source(page)).toHaveValue("有貨？ -> 出貨：有，現貨\n有貨？ -> 通知：沒有");
+    await page.locator("#composerStage text[data-edge]").filter({ hasText: "沒有" }).click();
+    await page.click("#btnLineDelete");
+    await expect(source(page)).toHaveValue("有貨？ -> 出貨：有，現貨\n通知");
+  });
+
+  test("undo and redo take back what was done on the picture, one box at a time", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("一 -> 二 -> 三");
+    await expect(boxes(page)).toHaveCount(3);
+    await box(page, "二").click();
+    await page.click("#btnBoxNext");
+    await page.keyboard.type("二之一");
+    await page.click("#btnBoxFocus");
+    await page.keyboard.press("Enter");
+    await expect(source(page)).toHaveValue("一 -> 二 -> 二之一 -> 三");
+    await box(page, "三").click();
+    await page.click("#btnBoxDelete");
+    await expect(source(page)).toHaveValue("一 -> 二 -> 二之一");
+    await page.click('[data-pick="braun"]');
+    await page.click("#btnCompUndo");
+    await expect(styleInUse(page)).not.toHaveAttribute("data-pick", "braun");
+    await expect(source(page)).toHaveValue("一 -> 二 -> 二之一");
+    await page.keyboard.press("ControlOrMeta+z");
+    await expect(source(page)).toHaveValue("一 -> 二 -> 二之一 -> 三");
+    await expect.poll(async () => (await kept(page)).focus).toBe("二之一");
+    await page.keyboard.press("ControlOrMeta+z");
+    await expect(source(page)).toHaveValue("一 -> 二 -> 三");
+    await expect.poll(async () => (await kept(page)).focus).toBeUndefined();
+    await page.keyboard.press("ControlOrMeta+Shift+z");
+    await expect(source(page)).toHaveValue("一 -> 二 -> 二之一 -> 三");
+  });
+});
+
 test.describe("taking the picture along", () => {
   test("SVG files are clean, named after the diagram and safe to combine in one page", async ({ page }) => {
     await page.goto("./#composer/mine/swiss");

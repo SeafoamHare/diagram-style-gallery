@@ -65,6 +65,7 @@ const t = (zh: string) => say(lang, zh);
       <form class="box-edit" id="boxEdit" role="dialog" aria-label={t("改這個方塊")} autocomplete="off" hidden>
         <p class="box-edit-title" id="boxTitle" hidden></p>
         <input type="text" id="boxName" maxlength="120" aria-label={t("方塊上的字")} enterkeyhint="done" />
+        <label class="box-line" id="boxLineRow" hidden><span id="boxLineName"></span><input type="text" id="boxLine" maxlength="120" placeholder={t("線上的字")} enterkeyhint="done" /></label>
         <div class="box-look" role="group" aria-label={t("只改這一個")}>
           <span id="lookFillName">{t("底色")}</span>
           <select id="lookFill" aria-labelledby="lookFillName"></select>
@@ -77,12 +78,28 @@ const t = (zh: string) => say(lang, zh);
         <div class="box-edit-actions">
           <button type="button" class="btn btn-sm" id="btnBoxFocus">{t("標成重點")}</button>
           <button type="button" class="btn btn-sm" id="btnBoxNext">{t("＋ 下一步")}</button>
+          <button type="button" class="btn btn-sm" id="btnBoxBranch">{t("＋ 分支")}</button>
+        </div>
+        <select class="box-link" id="boxLink" aria-label={t("連到另一個方塊")}></select>
+        <div class="box-edit-foot">
+          <button type="button" class="btn btn-sm" id="btnBoxDelete">{t("刪除")}</button>
+          <button type="button" class="as-text" id="btnBoxText">{t("在文字裡改")}</button>
           <button class="btn btn-sm btn-accent">{t("完成")}</button>
         </div>
         <p class="box-edit-note" id="boxNote" role="status"></p>
       </form>
+      <form class="box-edit" id="lineEdit" role="dialog" aria-label={t("改這條線")} autocomplete="off" hidden>
+        <p class="box-edit-title" id="lineTitle"></p>
+        <input type="text" id="lineWords" maxlength="120" aria-label={t("線上的字")} placeholder={t("線上的字")} enterkeyhint="done" />
+        <div class="box-edit-foot">
+          <button type="button" class="btn btn-sm" id="btnLineDelete">{t("刪除這條線")}</button>
+          <button type="button" class="as-text" id="btnLineText">{t("在文字裡改")}</button>
+          <button class="btn btn-sm btn-accent">{t("完成")}</button>
+        </div>
+        <p class="box-edit-note" id="lineNote" role="status"></p>
+      </form>
       <div class="preview-foot">
-        <span id="previewHint">{t("點圖中的方塊，可以直接改字、標重點、加下一步。")}</span>
+        <span id="previewHint">{t("點方塊可以改字、標重點、加步驟或刪除；點線可以改線上的字。")}</span>
         <button class="wcag-pill warn" id="wcagBadge" hidden></button>
       </div>
     </section>
