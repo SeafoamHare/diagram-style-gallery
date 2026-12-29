@@ -1,5 +1,6 @@
 import { planOf } from "../../../../core/plan.js";
-import { EXAMPLE_TEXT, drawLikeExample } from "../../pictures";
+import type { Lang } from "../../addresses";
+import { EXAMPLE_DIRECTION, EXAMPLE_TEXT, drawLikeExample, exampleFocus } from "../../pictures";
 import { byId } from "../dom";
 import { language } from "../language";
 import { orRefuse } from "../refuse";
@@ -16,7 +17,7 @@ const isExample = (text: string) => Object.values(EXAMPLE_TEXT).includes(text);
 
 function pictureOf(text: string) {
   if (isExample(text)) return pictureIn(current, "everyday", "card", language());
-  const planned = orRefuse(text, () => planOf(text, { prefer: "TD", page: 440 }));
+  const planned = orRefuse(text, () => planOf(text, { prefer: EXAMPLE_DIRECTION, page: 440 }));
   if (planned.ok && current.recipe) return framed(current.recipe, drawLikeExample(current.recipe, `hero-${current.id}`, planned), true);
   return undefined;
 }
@@ -44,5 +45,9 @@ export function showInHero(id: string) {
   current = homeStyles.find((style) => style.id === id) ?? current;
   renderHero();
 }
-export const heroText = () => textBox().value;
+export function heroDrawing() {
+  const source = textBox().value;
+  const example = (Object.keys(EXAMPLE_TEXT) as Lang[]).find((lang) => EXAMPLE_TEXT[lang] === source);
+  return { source, dir: EXAMPLE_DIRECTION, ...(example && { focus: exampleFocus(example) }) };
+}
 export const startHero = () => textBox().addEventListener("input", followText);

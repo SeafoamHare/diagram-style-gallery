@@ -48,6 +48,23 @@ test("the text on the home page is drawn beside it as it is typed, and taken to 
   await expect(source(page)).toHaveValue("我的第一步 -> 我的第三步");
   await expect(picture(page)).toContainText("我的第三步");
   await expect(styleInUse(page)).toHaveAttribute("data-pick", styles[1] ?? "");
+  const [first, second] = await Promise.all([0, 1].map((n) => boxes(page).nth(n).boundingBox()));
+  expect(second?.y).toBeGreaterThan((first?.y ?? 0) + (first?.height ?? 0));
+});
+
+test("the example on the home page opens in the maker as it is drawn there, top to bottom with its last step marked", async ({ page }) => {
+  await page.goto("./");
+  await page.click("#btnModeComposer");
+  await expect(picture(page)).toContainText("包裝出貨");
+  const box = async (name: string) => {
+    const one = boxes(page).filter({ hasText: name }).first();
+    return { place: await one.boundingBox(), ink: await one.locator("text").first().getAttribute("fill") };
+  };
+  const [start, step, end] = await Promise.all(["客戶下單", "撿貨", "包裝出貨"].map(box));
+  expect(end.place?.y).toBeGreaterThan(step.place?.y ?? 0);
+  expect(step.place?.y).toBeGreaterThan(start.place?.y ?? 0);
+  expect((await box("調貨")).ink).toBe(step.ink);
+  expect(end.ink).not.toBe(step.ink);
 });
 
 test("a template can be changed at once and never costs the visitor their own text", async ({ page }) => {

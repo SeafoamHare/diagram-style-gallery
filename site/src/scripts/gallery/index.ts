@@ -8,7 +8,7 @@ import { closeComparison, compareAddress, hideComparison, isComparing, renderCom
 import { compareOnly, comparedStyles, showDock, toggleCompared } from "./compared";
 import { isFavourite, onFavouritesElsewhere, setFavourite } from "./favourites";
 import { renderFilters, renderGrid, startFilters } from "./grid";
-import { heroStyle, heroText, renderHero, showInHero, startHero } from "./hero";
+import { heroDrawing, heroStyle, renderHero, showInHero, startHero } from "./hero";
 import { chooseDiagram, closeStyle, hideStyle, isStyleOpen, renderSidebar, renderStyle, showStyle, startStyleWindow, step, styleAddress, zoomIntoStyle } from "./style-window";
 
 function openStyleHere(id: string, diagram?: string) {
@@ -49,7 +49,7 @@ const ON_CLICK: [selector: string, run: (data: DOMStringMap, el: HTMLElement) =>
   ["[data-sample]", ({ sample = "" }) => startFromTemplate(sample)],
   ["[data-hero]", ({ hero = "" }) => keepFocus(`[data-hero="${hero}"]`, () => showInHero(hero))],
   ["#heroPic", () => openStyleHere(heroStyle(), "everyday")],
-  ["#btnModeComposer", () => drawOwnText(heroText(), heroStyle())],
+  ["#btnModeComposer", () => drawOwnText(heroDrawing(), heroStyle())],
 ];
 
 function onClick(e: MouseEvent) {

@@ -132,13 +132,13 @@ export function swapWithLast() {
 }
 
 const linesOf = (text: string) => new Set(text.split("\n").map((line) => line.trim()).filter(Boolean));
-export function useText(source: string) {
+export function useText(source: string, chosen: Partial<OwnDrawing> = {}) {
   remember("drawing");
   setAside();
   const { title, focus, dir, paper, decorations, looks } = state.mine;
   const [old, now] = [linesOf(state.mine.source), linesOf(source)];
   const isEdited = [...now].filter((line) => old.has(line)).length * 2 > Math.max(old.size, now.size);
-  drawOwn({ source, paper, ...(isEdited ? { title, focus, dir, decorations, looks } : { title: "" }) });
+  drawOwn({ source, paper, ...(isEdited ? { title, focus, dir, decorations, looks } : { title: "" }), ...chosen });
   countDrawn();
   Object.assign(state, { kind: "mine", isTextFromLink: false });
   claim();
