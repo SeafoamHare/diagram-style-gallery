@@ -1,3 +1,4 @@
+import type { DiagramKind } from "../kinds";
 import { IS_SHARED } from "../../../core/link.js";
 import type { OwnDrawing } from "../../../core/types";
 import { DIAGRAMS, type Diagram } from "../styles";
@@ -28,7 +29,7 @@ export interface Maker {
   putPictureFirst(isFirst: boolean): void;
   startOwn(): void;
   readsAsDiagram(text: string): boolean;
-  useText(text: string, chosen?: Partial<OwnDrawing>): void;
+  useText(text: string, chosen?: Partial<OwnDrawing>, kind?: DiagramKind): void;
 }
 type View = "gallery" | "composer";
 
@@ -88,8 +89,8 @@ export function startOwnDiagram() {
   goTo("composer");
   if (!isNarrow()) byId("mineSource").focus({ preventScroll: true });
 }
-export function drawOwnText({ source, ...chosen }: Partial<OwnDrawing> & { source: string }, styleId: string) {
-  maker.useText(source, chosen);
+export function drawOwnText({ source, kind, ...chosen }: Partial<OwnDrawing> & { source: string; kind?: DiagramKind }, styleId: string) {
+  maker.useText(source, chosen, kind);
   maker.drawIn(styleId);
   startOwnDiagram();
 }

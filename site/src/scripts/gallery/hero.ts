@@ -1,21 +1,21 @@
-import { declaredKind } from "../../../../core/parse/source.js";
 import { planOf } from "../../../../core/plan.js";
 import { escapeHtml } from "../../../../core/text.js";
 import type { Lang } from "../../addresses";
 import { ERRORS } from "../../errors";
-import { FIRST_LINE, type HeroKind, KIND_NAMES, exampleOf, fits, isAnyExample, kindWritten, nameOfWritten } from "../../kinds";
+import { type DiagramKind, exampleOf, followed, isAnyExample, kindButtons, kindProblem, writtenIn } from "../../kinds";
 import { EXAMPLE_DIRECTION, EXAMPLE_TEXT, drawLikeExample, exampleFocus } from "../../pictures";
 import { byId } from "../dom";
 import { language, t } from "../language";
 import { orRefuse } from "../refuse";
 import { homeStyles } from "../shown-styles";
 import { framed, pictureIn } from "../style-picture";
-import { heroKindButtons, heroStyleButtons, heroTemplates } from "./cards";
+import { heroStyleButtons, heroTemplates } from "./cards";
 
 const PAUSE_BEFORE_PROBLEM = 600;
+const HERO_KIND = "data-hero-kind";
 
 let current = homeStyles[0];
-let kind: HeroKind = "flowchart";
+let kind: DiagramKind = "flowchart";
 let isProblemShown = false;
 let timer = 0;
 export const heroStyle = () => current.id;
@@ -32,13 +32,10 @@ type Drawn = ({ markup: string } | { problem: string[] }) & { written?: string }
 function pictureOf(text: string): Drawn {
   if (kind === "flowchart" && text === EXAMPLE_TEXT[language()]) return { markup: pictureIn(current, "everyday", "card", language()), written: "flow" };
   const planned = orRefuse(text, () => planOf(text, { prefer: EXAMPLE_DIRECTION, page: 440 }));
-  if (!planned.ok || !current.recipe) return { problem: problemOf(planned.error), written: declaredKind(text) };
-  const written: string = planned.graph.kind ?? "flow";
-  if (!fits(kind, written)) {
-    const wanted = t(KIND_NAMES[kind]);
-    const firstLine = FIRST_LINE[kind];
-    return { problem: [t("這是{0}的寫法，不是{1}", t(nameOfWritten(written)), wanted), ...(firstLine ? [t("{0}的第一行要寫 {1}", wanted, firstLine)] : [])], written };
-  }
+  const written = writtenIn(text, planned.ok ? planned.graph : undefined);
+  if (!planned.ok || !current.recipe) return { problem: problemOf(planned.error), written };
+  const mismatch = kindProblem(kind, written, language());
+  if (mismatch.length) return { problem: mismatch, written };
   return { markup: framed(current.recipe, drawLikeExample(current.recipe, `hero-${current.id}`, planned), true), written };
 }
 const problemMarkup = (lines: string[]) =>
@@ -55,10 +52,10 @@ const showPicture = () => show(pictureOf(textBox().value));
 function followText() {
   const text = textBox().value;
   let drawn = pictureOf(text);
-  const detected = drawn.written && !fits(kind, drawn.written) ? kindWritten(drawn.written) : undefined;
-  if (detected) {
+  const detected = followed(kind, drawn.written);
+  if (detected !== kind) {
     kind = detected;
-    byId("heroKinds").innerHTML = heroKindButtons(kind, language());
+    byId("heroKinds").innerHTML = kindButtons(kind, language(), HERO_KIND);
     drawn = pictureOf(text);
   }
   if ("markup" in drawn) show(drawn);
@@ -74,7 +71,7 @@ export function renderHero() {
   box.defaultValue = exampleOf(kind, language());
   if (isUntouched) box.value = box.defaultValue;
   showPicture();
-  byId("heroKinds").innerHTML = heroKindButtons(kind, language());
+  byId("heroKinds").innerHTML = kindButtons(kind, language(), HERO_KIND);
   byId("heroStyles").innerHTML = heroStyleButtons(current.id, language());
   byId("heroSamples").innerHTML = heroTemplates(language());
 }
@@ -82,7 +79,7 @@ export function showInHero(id: string) {
   current = homeStyles.find((style) => style.id === id) ?? current;
   renderHero();
 }
-export function chooseHeroKind(chosen: HeroKind) {
+export function chooseHeroKind(chosen: DiagramKind) {
   kind = chosen;
   renderHero();
 }
@@ -90,7 +87,7 @@ export const isHeroProblemShown = () => isProblemShown;
 export function heroDrawing() {
   const source = textBox().value;
   const example = kind === "flowchart" ? exampleLanguage(source) : undefined;
-  return { source, dir: EXAMPLE_DIRECTION, ...(example && { focus: exampleFocus(example) }) };
+  return { source, kind, dir: EXAMPLE_DIRECTION, ...(example && { focus: exampleFocus(example) }) };
 }
 export const focusHeroText = () => textBox().focus();
 export const startHero = () => textBox().addEventListener("input", followText);

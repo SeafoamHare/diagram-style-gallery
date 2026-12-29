@@ -116,6 +116,50 @@ test.describe("text becomes a picture", () => {
   });
 });
 
+test.describe("the kind of diagram follows the same rules as on the home page", () => {
+  const pressed = (page: Page) => page.locator('[data-maker-kind][aria-pressed="true"]');
+
+  test("an example that was not changed turns into the example of the kind chosen", async ({ page }) => {
+    await page.goto("./#composer");
+    await expect(page.locator("[data-maker-kind]")).toHaveText(["流程圖", "架構圖", "時序圖", "狀態圖"]);
+    await expect(pressed(page)).toHaveText("流程圖");
+    await page.click('[data-maker-kind="sequence"]');
+    await expect(source(page)).toHaveValue(/^sequenceDiagram/);
+    await expect(pressed(page)).toHaveText("時序圖");
+    await expect(page.locator('[data-maker-kind="sequence"]')).toBeFocused();
+    await page.click('[data-maker-kind="state"]');
+    await expect(source(page)).toHaveValue(/\nstateDiagram-v2\n/);
+    await expect(status(page)).not.toHaveClass(/error/);
+  });
+
+  test("changed text stays, and a kind it does not fit says so until the text is typed again", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("A -> B\nB -> C");
+    await expect(boxes(page)).toHaveCount(3);
+    await page.click('[data-maker-kind="architecture"]');
+    await expect(pressed(page)).toHaveText("架構圖");
+    await expect(status(page)).not.toHaveClass(/error/);
+    await page.click('[data-maker-kind="sequence"]');
+    await expect(source(page)).toHaveValue("A -> B\nB -> C");
+    await expect(status(page)).toHaveClass(/error/);
+    await expect(status(page)).toHaveText("這是流程圖的寫法，不是時序圖時序圖的第一行要寫 sequenceDiagram");
+    await source(page).fill("sequenceDiagram\n  A->>B: 你好");
+    await expect(pressed(page)).toHaveText("時序圖");
+    await expect(status(page)).not.toHaveClass(/error/);
+    await source(page).fill("stateDiagram-v2\n  [*] --> 開");
+    await expect(pressed(page)).toHaveText("狀態圖");
+  });
+
+  test("the kind chosen on the home page comes along", async ({ page }) => {
+    await page.goto("./");
+    await page.fill("#heroText", "A -> B");
+    await page.click('[data-hero-kind="architecture"]');
+    await page.click("#btnModeComposer");
+    await expect(source(page)).toHaveValue("A -> B");
+    await expect(pressed(page)).toHaveText("架構圖");
+  });
+});
+
 test.describe("an older diagram is never lost", () => {
   test("typing over a whole diagram keeps it in the list, by name", async ({ page }) => {
     await page.goto("./#composer");

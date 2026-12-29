@@ -1,4 +1,5 @@
 import type { OwnDrawing, Planned, Recipe } from "../../../../core/types";
+import type { DiagramKind } from "../../kinds";
 import { BASE_RECIPE } from "../own-styles";
 
 export interface MyDiagram extends OwnDrawing {
@@ -18,6 +19,7 @@ export interface Look {
   ownHeroFill?: boolean;
 }
 interface State extends Look {
+  kind: DiagramKind;
   mine: MyDiagram;
   older: OwnDrawing[];
   isBorrowed: boolean;
@@ -27,6 +29,7 @@ interface State extends Look {
 export const locked = new Set<string>();
 export const state: State = {
   recipe: { ...BASE_RECIPE }, original: { ...BASE_RECIPE }, name: "", baseId: "", mainColor: "", editingId: null,
+  kind: "flowchart",
   mine: { source: "", title: "", isOwn: false, isSample: true },
   older: [],
   isBorrowed: false,

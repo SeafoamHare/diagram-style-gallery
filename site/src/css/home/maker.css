@@ -464,6 +464,7 @@
 .mine-foot .comp-select { flex: 0 1 8.6rem; min-width: 0; }
 .mine-status { flex: 1 1 9rem; font-size: 0.82rem; color: var(--muted); }
 .mine-status.error { color: #b3261e; font-weight: 500; }
+.mine-status .line { display: block; }
 .mine-status button { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .mine-status button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 [data-theme="dark"] .mine-status.error { color: #ff9d94; }

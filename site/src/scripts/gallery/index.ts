@@ -1,4 +1,4 @@
-import type { HeroKind } from "../../kinds";
+import type { DiagramKind } from "../../kinds";
 import { type Diagram, DIAGRAMS } from "../../styles";
 import { byId, closest, keepFocus, onNarrowChange, opensNewTab } from "../dom";
 import { isAsWritten, onLanguageChange, t } from "../language";
@@ -49,7 +49,7 @@ const ON_CLICK: [selector: string, run: (data: DOMStringMap, el: HTMLElement) =>
   ["[data-copy-from]", ({ copyFrom = "" }, el) => copyText(byId(copyFrom).textContent ?? "", (el.textContent ?? "").trim())],
   ["[data-sample]", ({ sample = "" }) => startFromTemplate(sample)],
   ["[data-hero]", ({ hero = "" }) => keepFocus(`[data-hero="${hero}"]`, () => showInHero(hero))],
-  ["[data-hero-kind]", ({ heroKind = "" }) => keepFocus(`[data-hero-kind="${heroKind}"]`, () => chooseHeroKind(heroKind as HeroKind))],
+  ["[data-hero-kind]", ({ heroKind = "" }) => keepFocus(`[data-hero-kind="${heroKind}"]`, () => chooseHeroKind(heroKind as DiagramKind))],
   ["#heroPic", () => (isHeroProblemShown() ? focusHeroText() : openStyleHere(heroStyle(), "everyday"))],
   ["#btnModeComposer", () => drawOwnText(heroDrawing(), heroStyle())],
 ];

@@ -1,4 +1,5 @@
 ---
+import { kindButtons } from "../kinds";
 import type { Lang } from "../addresses";
 import { say } from "../interface";
 import { papers } from "../papers";
@@ -14,6 +15,7 @@ const t = (zh: string) => say(lang, zh);
 <div id="composerView" class="view-section" data-bg>
   <div class="maker" id="maker">
     <section class="mine-panel" id="minePanel" aria-label={t("你的內容")}>
+      <div class="kinds" id="makerKinds" role="group" aria-label={t("圖的種類")} set:html={kindButtons("flowchart", lang, "data-maker-kind")}></div>
       <textarea id="mineSource" rows="7" spellcheck="false" autocapitalize="off" aria-label={t("步驟或 Mermaid")} aria-describedby="mineStatus"></textarea>
       <div class="mine-foot">
         <span class="mine-status" id="mineStatus" role="status"></span>

@@ -3,19 +3,21 @@ import { isWholeDiagram } from "../../../../core/parse/source.js";
 import { FONT, escapeHtml } from "../../../../core/text.js";
 import type { OwnDrawing } from "../../../../core/types";
 import { ERRORS } from "../../errors";
+import { type DiagramKind, exampleOf, kindButtons, kindProblem, writtenIn } from "../../kinds";
 import { media, papers } from "../../papers";
 import { templateGroups, templates } from "../../templates";
-import { byId } from "../dom";
+import { byId, closest } from "../dom";
 import { language, t } from "../language";
 import { updateAddress } from "../router";
 import { copyText, toast } from "../toast";
 import { count } from "../visits";
-import { changeDiagram, draw, drawTyped, exampleText, forgetOlder, hasWords, olderOnes, readText, readsAsDiagram, setAside, swapWithLast, typed, useOlder, useTemplate, useText } from "./diagram";
+import { changeDiagram, draw, drawTyped, exampleText, forgetOlder, hasWords, isUntouched, olderOnes, readText, readsAsDiagram, setAside, swapWithLast, typed, useExample, useOlder, useTemplate, useText } from "./diagram";
 import { linkErrorPrompt, promptNow, rewritePrompt } from "./prompts";
 import { onChange, onPictureChange, pictureChanged, state } from "./state";
 
 const FLIPPED: Record<string, string> = { LR: "TD", RL: "TD", TD: "LR", TB: "LR", BT: "LR" };
 const HELPED_BY_AI = ["unsupported", "wish", "boxart", "compare"];
+const MAKER_KIND = "data-maker-kind";
 const field = () => byId<HTMLTextAreaElement>("mineSource");
 const title = () => byId<HTMLInputElement>("mineTitle");
 const isBrokenLink = () => state.isTextFromLink && state.mine.error !== undefined && state.mine.error.code !== "empty";
@@ -83,6 +85,12 @@ function renderStatus() {
     else status.replaceChildren(button(t("第 {0} 行：{1}", error.line, why), () => selectLine(error.line)));
     return;
   }
+  const mismatch = kindProblem(state.kind, writtenIn(source, graph), language());
+  status.classList.toggle("error", mismatch.length > 0);
+  if (mismatch.length) {
+    status.replaceChildren(...mismatch.map((line) => Object.assign(document.createElement("span"), { className: "line", textContent: line })));
+    return;
+  }
   if (isSample) {
     status.textContent = t("現在是範例，貼上或打字就會換成你的。");
     return;
@@ -105,6 +113,12 @@ function renderStatus() {
   ].filter(Boolean).join(" · ");
 }
 
+function renderKinds() {
+  const focused = document.activeElement?.getAttribute(MAKER_KIND);
+  const row = byId("makerKinds");
+  row.innerHTML = kindButtons(state.kind, language(), MAKER_KIND);
+  if (focused) row.querySelector<HTMLElement>(`[${MAKER_KIND}="${focused}"]`)?.focus({ preventScroll: true });
+}
 function renderText(isTyping = false) {
   const { source, graph, error, paper, isSample } = state.mine;
   byId("btnMineFlip").hidden = isSample || graph?.kind === "sequence";
@@ -115,6 +129,7 @@ function renderText(isTyping = false) {
   ask.hidden = !error || !(isBrokenLink() || HELPED_BY_AI.includes(error.code));
   ask.textContent = ask.hidden ? "" : t(isBrokenLink() ? "把錯誤複製給 AI" : error?.code === "unsupported" ? "複製給 AI 畫" : "請 AI 整理成步驟");
   renderList();
+  renderKinds();
   field().placeholder = `${t("貼上 Mermaid，或直接打步驟：")}\n\n${exampleText()}`;
   if (!isTyping) {
     field().value = source;
@@ -185,6 +200,18 @@ export function startTextPanel() {
     updateAddress("replace");
   };
   byId("btnMineRestore").onclick = swapWithLast;
+  byId("makerKinds").onclick = (e) => {
+    const chosen = closest(e, `[${MAKER_KIND}]`)?.getAttribute(MAKER_KIND) as DiagramKind | undefined;
+    if (!chosen || chosen === state.kind) return;
+    if (isUntouched()) {
+      state.kind = chosen;
+      useExample(exampleOf(chosen, language()));
+      updateAddress("replace");
+      return;
+    }
+    state.kind = chosen;
+    renderText();
+  };
   byId("btnMineClear").onclick = () => {
     useText("");
     field().focus();
