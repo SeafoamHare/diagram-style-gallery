@@ -5,7 +5,7 @@ import { SITE } from "../../core/project.js";
 export { expect, SITE };
 
 declare global {
-  interface Window { copied: string; opened?: string; sharedFile?: [string, number]; told?: string }
+  interface Window { copied: string; opened?: string; sharedFile?: [string, number]; shareTries?: number; told?: string; willShare?: boolean }
 }
 
 async function prepare(context: BrowserContext, problems: string[]) {
@@ -54,6 +54,8 @@ export const runsDown = (page: Page) => boxes(page).evaluateAll((all) => {
   const [a, b] = [all[0], all[all.length - 1]].map((box) => box.getBoundingClientRect());
   return b.top - a.top > b.left - a.left;
 });
+export const starAsk = (page: Page) => page.locator("#toast.toast-offer.show");
+export const starLink = (page: Page) => starAsk(page).locator('a[data-visit="github-after-download"]');
 export const stored = (page: Page, key: string) => page.evaluate((k) => localStorage.getItem(k) || "", key);
 
 export async function open(page: Page, url: string) {

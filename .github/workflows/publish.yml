@@ -1,0 +1,25 @@
+name: publish
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  npm:
+    if: github.repository == 'SeafoamHare/diagram-style-gallery'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+      - run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+      - run: npm test
+      - id: published
+        run: echo "already=$(npm view "$(node -p 'require("./package.json").name')@$(node -p 'require("./package.json").version')" version 2>/dev/null)" >> "$GITHUB_OUTPUT"
+      - if: steps.published.outputs.already == ''
+        run: npm publish --access public

@@ -1,5 +1,5 @@
 import type { Locator, Page } from "playwright/test";
-import { SITE, boxes, downloadedBy, expect, open, picture, source, stored, test } from "./helpers";
+import { SITE, boxes, copiedBy, downloadedBy, expect, open, picture, source, starAsk, starLink, stored, test } from "./helpers";
 
 async function online(page: Page, baseURL: string) {
   const sent: URLSearchParams[] = [];
@@ -31,9 +31,9 @@ test("visits and buttons are counted, and never what the visitor wrote", async (
   await source(page).fill("機密甲 -> 機密乙\n機密乙 -> 機密丁");
   await expect(picture(page)).toContainText("機密丁");
   await downloadedBy(page, () => page.click("#btnCompPng"));
-  await expect(page.locator("#starAsk")).toBeVisible();
-  await clickWithoutLeaving(page.locator("#starAskLink"));
-  await expect(page.locator("#starAsk")).toBeHidden();
+  await expect(starAsk(page)).toBeVisible();
+  await clickWithoutLeaving(starLink(page));
+  await expect(starAsk(page)).toBeHidden();
   await page.click("#btnCompShare");
   await clickWithoutLeaving(page.locator("#headerGithub"));
   await expect.poll(names).toEqual(["/diagram-style-gallery/", "draw", "download-png", "github-after-download", "share-link", "github-header"]);
@@ -75,22 +75,68 @@ test("copies of the site and browsers that opted out are not counted", async ({ 
   await expect.poll(names).toEqual(["/diagram-style-gallery/styles/crt.html"]);
 });
 
-test("the star is asked for once, after the first picture", async ({ page }) => {
+test("the star is asked for with the picture, until it is answered or asked three times", async ({ page }) => {
   await page.goto("./#composer");
   await source(page).fill("報名\n付款");
   await expect(boxes(page)).toHaveCount(2);
-  await expect(page.locator("#starAsk")).toBeHidden();
+  await expect(starAsk(page)).toBeHidden();
   await page.click("#btnCompCopyImage");
-  await expect(page.locator("#starAsk")).toBeVisible();
-  await page.click("#btnStarAskClose");
-  await expect(page.locator("#starAsk")).toBeHidden();
-  await expect(page.locator("#btnCompPng")).toBeFocused();
-  await downloadedBy(page, () => page.click("#btnCompPng"));
+  await expect(starAsk(page)).toContainText("已複製圖片");
+  await expect(starLink(page)).toHaveClass(/btn-accent/);
+  await starAsk(page).getByRole("button", { name: "關閉" }).click();
+  await expect(starAsk(page)).toBeHidden();
+  for (const time of ["2", "3"]) {
+    await page.reload();
+    await downloadedBy(page, () => page.click("#btnCompPng"));
+    await expect(starAsk(page)).toContainText("已下載 報名.png");
+    expect(await stored(page, "dsg_star_asked_v1")).toBe(time);
+  }
   await page.reload();
   await downloadedBy(page, () => page.click("#btnCompPng"));
   await expect(page.locator("#toast")).toContainText("已下載");
-  await expect(page.locator("#starAsk")).toBeHidden();
-  expect(await stored(page, "dsg_star_asked_v1")).toBe("1");
+  await expect(starAsk(page)).toBeHidden();
+});
+
+test("once the star or the share is chosen, the star is not asked for again", async ({ page }) => {
+  await page.goto("./#composer");
+  await source(page).fill("報名\n付款");
+  await expect(boxes(page)).toHaveCount(2);
+  await downloadedBy(page, () => page.click("#btnCompPng"));
+  await copiedBy(page, () => starAsk(page).getByRole("button", { name: "分享這個網站" }).click());
+  expect(await stored(page, "dsg_star_asked_v1")).toBe("answered");
+  await page.reload();
+  await downloadedBy(page, () => page.click("#btnCompPng"));
+  await expect(page.locator("#toast")).toContainText("已下載");
+  await expect(starAsk(page)).toBeHidden();
+});
+
+test("a style of one's own is offered to the gallery with the star", async ({ page }) => {
+  await page.goto("./#composer/mine/braun");
+  await page.click('#mainColor [data-main="#5b3fa8"]');
+  await downloadedBy(page, () => page.click("#btnCompPng"));
+  await starAsk(page).getByRole("button", { name: "投稿到圖鑑" }).click();
+  await expect(page.locator("#submitDialog")).toBeVisible();
+  expect(await stored(page, "dsg_star_asked_v1")).toBe("answered");
+});
+
+test("the star waits while the reminder to keep a style is showing", async ({ page }) => {
+  await page.goto("./#composer/mine/braun");
+  await page.click('#mainColor [data-main="#5b3fa8"]');
+  await page.click("#moreMenu > summary");
+  await page.click("#btnCompSave");
+  await expect(page.locator("#toast.toast-offer.show")).toContainText("已存好");
+  await page.click("#btnCompCopyImage");
+  await expect(page.locator("#toast")).toContainText("已複製圖片");
+  await expect(starLink(page)).toHaveCount(0);
+  expect(await stored(page, "dsg_star_asked_v1")).toBe("");
+});
+
+test("copying the link to a diagram asks for the star, too", async ({ page }) => {
+  await page.goto("./#composer");
+  await source(page).fill("報名\n付款");
+  await expect(boxes(page)).toHaveCount(2);
+  await copiedBy(page, () => page.click("#btnCompShare"));
+  await expect(starAsk(page)).toContainText("已複製 連結");
 });
 
 test("everything works when a blocker removes the counting", async ({ page }) => {
@@ -99,5 +145,5 @@ test("everything works when a blocker removes the counting", async ({ page }) =>
   await source(page).fill("報名\n付款");
   await expect(boxes(page)).toHaveCount(2);
   expect((await downloadedBy(page, () => page.click("#btnCompPng"))).name).toBe("報名.png");
-  await expect(page.locator("#starAsk")).toBeVisible();
+  await expect(starAsk(page)).toBeVisible();
 });

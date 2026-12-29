@@ -16,8 +16,8 @@ export async function copy(text: string) {
   } catch { return copyBySelecting(text); }
 }
 
-export async function shareSheet(data: ShareData) {
+export async function shareSheet(data: ShareData): Promise<boolean | "cancelled"> {
   if (!("share" in navigator) || !isNarrow()) return false;
-  try { await navigator.share(data); } catch (error) { return error instanceof Error && error.name === "AbortError"; }
+  try { await navigator.share(data); } catch (error) { return error instanceof Error && error.name === "AbortError" && "cancelled"; }
   return true;
 }

@@ -1,5 +1,4 @@
 ---
-import { REPO } from "../../../core/project.js";
 import type { Lang } from "../addresses";
 import { say } from "../interface";
 import { papers } from "../papers";
@@ -73,15 +72,6 @@ const t = (zh: string) => say(lang, zh);
       <div class="preview-foot">
         <span id="previewHint">{t("點圖中的方塊，可以直接改字、標重點、加下一步。")}</span>
         <button class="wcag-pill warn" id="wcagBadge" hidden></button>
-      </div>
-      <div class="star-ask" role="status">
-        <p id="starAsk" hidden>
-          <span id="starAskText"></span>
-          <button class="btn btn-sm" id="btnAskSubmit" hidden>{t("投稿到圖鑑")}</button>
-          <button class="btn btn-sm" id="btnAskShare" hidden>{t("分享這個網站")}</button>
-          <a class="btn btn-sm" id="starAskLink" data-visit="github-after-download" href={REPO} target="_blank" rel="noopener">{t("★ 在 GitHub 給星")}</a>
-          <button class="btn btn-sm" id="btnStarAskClose">{t("不用了")}</button>
-        </p>
       </div>
     </section>
 

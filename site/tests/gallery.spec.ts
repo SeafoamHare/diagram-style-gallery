@@ -25,6 +25,18 @@ test("the address follows the open style, and Back and Forward work", async ({ p
   await expect(page.locator("#galleryView")).toHaveJSProperty("inert", false);
 });
 
+test("the tabs count the styles to draw in, and demonstration pages say what they are", async ({ page }) => {
+  for (const [address, all, demo] of [["./", "全部風格54", "示範頁"], ["./en/", "All styles54", "Demo"]]) {
+    await page.goto(address);
+    await expect(page.locator('[data-cat="all"]')).toHaveText(all);
+    await expect(page.locator(".card .pill-note", { hasText: demo })).toHaveCount(2);
+    await page.click('[data-cat="interactive"]');
+    await expect(page.locator('[data-cat="interactive"] .n')).toHaveText("3");
+    await expect(page.locator("#resultMeta")).toContainText("3");
+    await expect(page.locator("#resultMeta")).toContainText("54");
+  }
+});
+
 test("search, filters and the sample diagram", async ({ page }) => {
   await page.goto("./");
   await page.fill("#searchInput", "no such style");
