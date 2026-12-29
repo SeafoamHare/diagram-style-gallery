@@ -362,7 +362,7 @@ test.describe("style, colour and highlight", () => {
     await page.click('[data-field="nodeStyle"][data-val="palace-gate"]');
     await expect(nodes.locator("[data-node-fill].active")).toHaveAttribute("data-node-fill", "solid-hero");
     await expect(nodes.locator('[data-field="nodeStyle"].active')).toHaveAttribute("data-val", "palace-gate");
-    await expect(nodes.locator(".layer-mini")).toContainText("焦點與起點實心");
+    await expect(nodes.locator(".layer-mini")).toContainText("重點與起點實心");
     const both = await markup(page);
     await page.click('[data-node-fill=""]');
     await expect.poll(() => markup(page)).not.toBe(both);

@@ -95,8 +95,8 @@ const nodeFillOf = (id = "") => NODE_FILLS.find(({ value }) => value === id);
 const nodesBody = ({ nodeFill = "" }: Recipe) => `
   ${heading("底色")}<div class="pill-grid">${[["", t("跟著邊框樣式")], ...NODE_FILLS.map((fill) => [fill.value, nameOf(fill)])].map(([id, label]) =>
     `<button class="pill-choice ${nodeFill === id ? "active" : ""}" data-node-fill="${id}">${label}</button>`).join("")}</div>
-  ${heading("主物件表面色（避免被牆吃掉）")}${swatches("nodeSurface")}
-  ${heading("核心主件面色")}${swatches("nodeHeroFill")}
+  ${heading("一般方塊面色（避免被牆吃掉）")}${swatches("nodeSurface")}
+  ${heading("重點方塊面色")}${swatches("nodeHeroFill")}
   ${heading("邊框樣式", ' style="margin-top:0.55rem"')}${pills("nodeStyle")}
   ${heading("層板／模組條／收邊色")}${swatches("trimColor")}
   ${heading("導角造型")}${pills("nodeRadius")}`;
@@ -107,7 +107,7 @@ const coloursBody = () => `
       <span class="pair-dots"><i style="background:${accentColor}"></i><i style="background:${linkColor}"></i></span>
       <span>${nameOf(names)}</span>
     </button>`).join("")}</div>
-  ${heading("核心焦點主色")}${swatches("accentColor")}
+  ${heading("重點色")}${swatches("accentColor")}
   ${heading("遠端 API 連線色")}${swatches("linkColor")}
   ${heading("主墨文字色")}${swatches("inkColor")}
   ${heading("連線樣式")}${pills("lineStyle")}
