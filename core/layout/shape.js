@@ -37,3 +37,34 @@ export function measure(node, horizontal, inLabels, outCount) {
   else w = Math.max(w, need);
   return { w: Math.ceil(w / 4) * 4, h: Math.ceil(h / 4) * 4, titleLines, subLines };
 }
+
+export function outline(it, off, horizontal) {
+  if (it.dummy) return 0;
+  const half = it.main / 2;
+  off = Math.min(Math.abs(off), it.half);
+  if (it.node.shape === "diamond") return half * (1 - off / it.half);
+  if (it.node.shape === "store" && !horizontal) return half - CYL_RY * (1 - Math.sqrt(1 - (off / it.half) ** 2));
+  if (it.node.shape === "hex") {
+    if (horizontal) return half - HEX_INSET * (off / it.half);
+    return off > it.half - HEX_INSET ? half * ((it.half - off) / HEX_INSET) : half;
+  }
+  if (it.node.shape === "pill") {
+    const r = Math.min(half, it.half);
+    const into = off - (it.half - r);
+    return into > 0 ? half - r + Math.sqrt(Math.max(0, r * r - into * into)) : half;
+  }
+  return half;
+}
+
+export function reach(it, off, horizontal) {
+  if (it.dummy) return 0;
+  const need = Math.abs(off);
+  if (outline(it, it.half, horizontal) >= need) return it.half;
+  let [lo, hi] = [0, it.half];
+  for (let k = 0; k < 24; k++) {
+    const mid = (lo + hi) / 2;
+    if (outline(it, mid, horizontal) >= need) lo = mid;
+    else hi = mid;
+  }
+  return lo;
+}

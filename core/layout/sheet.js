@@ -1,5 +1,6 @@
 import { titleWidth } from "./blocks.js";
-import { ARROW, GUTTER, MARGIN, PAD, TITLE_PAD, TRACK } from "./spacing.js";
+import { planCuts } from "./folds.js";
+import { ARROW, MARGIN, PAD, TITLE_PAD, TRACK } from "./spacing.js";
 
 export function measureSheet({ items, segments }, { allBlocks }, { layerCount, trackCount, framesOf, horizontal, mirrored }) {
   const titleAtStart = !horizontal && !mirrored;
@@ -33,17 +34,30 @@ export function measureSheet({ items, segments }, { allBlocks }, { layerCount, t
   }
   const pads = thick.map((_, l) => ({ start: startPad(l), end: endPad(l) }));
   const across = thick.map((_, l) => segments.filter((s) => s.from.layer === l && s.e.src.kind !== "hidden").sort((p, q) => p.fromPort - q.fromPort || p.e.id - q.e.id));
-  const run = (l) => Math.max(0, across[l].length - 1) * TRACK;
-  const reach = thick.map((_, l) => {
-    const here = [...items.filter((it) => it.layer === l), ...clusterBlocks.filter((b) => b.lo <= l && l <= b.hi)];
+  const plans = planCuts({ items, segments }, across, { layerCount, framesOf, horizontal });
+  const reach = (band, chosen, unused) => {
+    const leftBehind = band.from > 0 && chosen[band.from - 1] ? chosen[band.from - 1].kept : [];
+    const keptHere = chosen[band.to];
+    const here = [
+      ...items.filter((it) => it.layer >= band.from && it.layer <= band.to && !leftBehind.includes(it) && !unused.has(it)),
+      ...(keptHere ? keptHere.kept.map((it) => ({ ...it, pos: keptHere.keptPos.get(it) })) : []),
+      ...clusterBlocks.filter((b) => b.lo <= band.to && band.from <= b.hi),
+    ];
     return [Math.min(...here.map((it) => it.pos - it.before)), Math.max(...here.map((it) => it.pos + it.after))];
-  });
+  };
 
-  const fold = (cuts) => {
+  const lay = (cuts, limit) => {
     const layerStart = [];
     const trackBase = [];
+    const keptStart = [];
+    const chosen = [];
     const bands = [{ from: 0 }];
     let main = pads[0].start;
+    const order = cuts.slice().sort((p, q) => p - q);
+    const shapeAt = (l, plan) => {
+      const i = order.indexOf(l);
+      return plan.shape(i ? order[i - 1] + 1 : 0, i < order.length - 1 ? order[i + 1] : layerCount - 1);
+    };
     for (let l = 0; l < layerCount; l++) {
       const band = bands.at(-1);
       layerStart[l] = main;
@@ -51,28 +65,44 @@ export function measureSheet({ items, segments }, { allBlocks }, { layerCount, t
       if (l === layerCount - 1) { Object.assign(band, { to: l, end: main + pads[l].end }); break; }
       main += pads[l].end + 14;
       trackBase[l] = main;
-      const ahead = labelZone[l + 1] + pads[l + 1].start + ARROW;
       if (cuts.includes(l)) {
-        Object.assign(band, { to: l, end: main + run(l) + 2 });
+        const variant = (plan) => {
+          const { rows, tops } = shapeAt(l, plan);
+          const below = main + Math.max(0, rows - 1) * TRACK;
+          const keptAt = below + 12 + plan.keptZone + ARROW;
+          return { plan, tops, keptAt, end: plan.kept.length ? keptAt + plan.keptThick : below + 2 };
+        };
+        const { skip, keep } = plans[l];
+        const kept = keep === skip ? null : variant(keep);
+        const { plan, tops, keptAt, end } = kept && kept.end <= limit + 0.5 ? kept : variant(skip);
+        chosen[l] = plan;
+        if (plan.kept.length) keptStart[l] = keptAt;
+        Object.assign(band, { to: l, end });
         bands.push({ from: l + 1 });
-        main = 2 + run(l) + 12 + ahead;
-      } else main += Math.max(0, trackCount[l] - 1) * TRACK + 12 + ahead;
+        main = (tops ? 2 + (tops - 1) * TRACK + 12 + ARROW : 0) + pads[l + 1].start;
+      } else main += Math.max(0, trackCount[l] - 1) * TRACK + 12 + labelZone[l + 1] + pads[l + 1].start + ARROW;
     }
+    const unused = new Set(order.flatMap((l) => [...shapeAt(l, chosen[l]).unused]));
     let at = 0;
     for (const band of bands) {
-      const layers = reach.slice(band.from, band.to + 1);
-      const lo = Math.min(...layers.map((r) => r[0]));
+      const [lo, hi] = reach(band, chosen, unused);
       band.shift = at - lo;
-      band.edge = at + Math.max(...layers.map((r) => r[1])) - lo;
-      at = band.edge + (band.to < layerCount - 1 ? GUTTER * 2 + run(band.to) : 0);
+      band.edge = at + hi - lo;
+      const next = chosen[band.to];
+      at = band.edge + (next ? next.gutter * 2 + Math.max(0, next.crossing.length - 1) * TRACK : 0);
     }
-    return { layerStart, trackBase, bands, mainSize: Math.max(...bands.map((b) => b.end)), crossSize: at };
+    return {
+      layerStart, trackBase, keptStart, bands, chosen,
+      mainSize: Math.max(...bands.map((b) => b.end)), crossSize: at,
+      lines: order.reduce((sum, l) => sum + chosen[l].crossing.length, 0),
+    };
   };
+  const fold = (cuts) => lay(cuts, lay(cuts, -Infinity).mainSize);
   const outerSize = ({ mainSize, crossSize }) => ({
     width: Math.ceil((horizontal ? mainSize : crossSize) + MARGIN * 2),
     height: Math.ceil((horizontal ? crossSize : mainSize) + MARGIN * 2),
   });
 
-  const cuttable = mirrored ? [] : thick.slice(1).map((_, l) => l).filter((l) => across[l].length <= 4 && !clusterBlocks.some((b) => b.lo <= l && l < b.hi));
-  return { thick, clusterBlocks, startPad, labelZone, across, fold, outerSize, cuttable };
+  const cuttable = mirrored ? [] : thick.slice(1).map((_, l) => l).filter((l) => plans[l].skip.crossing.length <= 4 && !clusterBlocks.some((b) => b.lo <= l && l < b.hi));
+  return { thick, clusterBlocks, startPad, labelZone, fold, outerSize, cuttable };
 }

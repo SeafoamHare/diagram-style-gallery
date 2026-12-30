@@ -319,6 +319,38 @@ test("folded into columns or rows, a diagram stays clean and its lines never sha
   assert.ok(folded > 60);
 });
 
+test("folded, a line goes out and in by the side and a dead end stays under its step", () => {
+  const src = `flowchart TD
+    A[Client Request] --> B{Auth & Rate Limit}
+    B -->|401 / 429| C[Return Error]
+    B -->|Pass| D[API Gateway]
+    subgraph Core["Core Pipeline"]
+      D --> E[(Redis Cache)]
+      E -->|Miss| F[LLM Inference]
+      F --> G[Post-process & Log]
+    end
+    E -->|Hit| H[Stream Response]
+    G --> H`;
+  const g = ok(src);
+  const L = fit(g, { ratio: 16 / 9, least: 880, top: 56, directions: ["TD"] });
+  assertClean(src, "folded gateway", g, L);
+  const box = (id) => L.nodes.find((n) => n.id === id);
+  const line = (from, to) => L.edges.find((e) => e.from === from && e.to === to);
+  const near = (a, b) => Math.abs(a - b) < 1;
+  const [b, c, d, e, h] = ["B", "C", "D", "E", "H"].map(box);
+  const pass = line("B", "D");
+  assert.ok(near(pass.points[0][0], b.x + b.w) && near(pass.points[0][1], b.y + b.h / 2), "Pass leaves by the tip of the diamond");
+  assert.ok(near(pass.points.at(-1)[0], d.x) && near(pass.points.at(-1)[1], d.y + d.h / 2), "Pass comes into the side of API Gateway");
+  assert.ok(pass.points.every(([, y]) => y >= d.y), "Pass never climbs above API Gateway");
+  assert.ok(near(c.x + c.w / 2, b.x + b.w / 2) && c.y > b.y + b.h, "Return Error stays under the diamond");
+  assert.equal(line("B", "C").points.length, 2);
+  const hit = line("E", "H");
+  assert.ok(near(hit.points[0][0], e.x + e.w) && near(hit.points.at(-1)[0], h.x), "Hit goes out of Redis and into Stream Response by the side");
+  const frame = L.clusters[0];
+  const label = pass.label;
+  assert.ok(label.x + label.w + 4 < frame.x || label.y > frame.y + frame.h + 4 || label.y + label.h + 4 < frame.y, "the Pass label keeps away from the frame");
+});
+
 test("a page shape decides how a diagram runs and where it is folded", () => {
   const steps = Array.from({ length: 14 }, (_, i) => `${i + 1}. 第 ${i + 1} 件事情`).join("\n");
   const pages = [[16 / 9, 960], [210 / 297, 600], [1, 600], [9 / 16, 420]];
