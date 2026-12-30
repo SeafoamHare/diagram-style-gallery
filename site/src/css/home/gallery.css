@@ -358,6 +358,31 @@
 .brass-mat .card-body { padding-inline: 1.6rem; }
 .brass-mat .card-actions-row { margin-inline: 0.55rem; }
 .brass-mat .palette-strip { margin: 0 1.6rem 0.75rem; border: 1px solid var(--brass-line-strong); }
+.brass-mat .card-own { gap: 0.45rem; }
+.brass-mat .card-own .btn {
+  padding: 0.36rem 0.72rem;
+  color: var(--brass-ink);
+  background: linear-gradient(180deg, var(--brass-light), var(--brass-base));
+  border: 1px solid var(--brass-edge);
+  box-shadow: 0 1px 0 rgba(255, 250, 235, 0.5) inset, 0 2px 0 var(--brass-edge), 0 4px 5px -2px var(--brass-well);
+}
+.brass-mat .card-own .btn:hover:not(:disabled) { background: linear-gradient(180deg, var(--brass-light), var(--brass-light)); border-color: var(--brass-edge); color: var(--brass-ink); }
+.brass-mat .card-own .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 rgba(255, 250, 235, 0.35) inset, 0 0 0 var(--brass-edge); }
+.brass-mat .card-actions-row { border-top-color: var(--brass-line-strong); }
+.brass-mat .card-actions-row .card-use {
+  justify-self: start;
+  min-height: 38px;
+  margin: 0.65rem 1.05rem;
+  padding: 0.45rem 1rem;
+  color: var(--brass-base);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--brass-ink) 82%, var(--brass-base)), var(--brass-ink));
+  border: 1px solid var(--brass-edge);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 0 rgba(255, 250, 235, 0.18) inset, 0 2px 0 var(--brass-edge), 0 4px 6px -2px var(--brass-well);
+  transition: background-color 0.2s var(--ease-mech), color 0.2s var(--ease-mech), transform 0.12s var(--ease-mech), box-shadow 0.12s;
+}
+.brass-mat .card-actions-row .card-use:is(:hover, :focus-visible) { background: var(--card-accent); color: var(--card-accent-ink); }
+.brass-mat .card-actions-row .card-use:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(255, 250, 235, 0.18) inset, 0 0 0 var(--brass-edge); }
 
 .screw {
   position: absolute;
