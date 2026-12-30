@@ -23,6 +23,13 @@ test("a saved diagram keeps its text and its style, is shown on its own card, re
 
   await page.click("#btnModeGallery");
   await expect(own(page)).toHaveCount(2);
+  await expect(page.locator('[data-cat="all"]')).toHaveText("全部風格54");
+  await page.click('[data-cat="custom-user"]');
+  await expect(page.locator('[data-cat="custom-user"] .n')).toHaveText("2");
+  await expect(page.locator("#resultMeta")).toHaveText("存下的圖：2 張");
+  await page.click("#btnLang");
+  await expect(page.locator("#resultMeta")).toHaveText("Saved diagrams: 2");
+  await page.click("#btnLang");
   const first = page.locator(".card").first();
   await expect(first.locator(".card-title")).toHaveText("請款 2");
   await expect(first).toContainText("只在這台裝置");

@@ -20,7 +20,7 @@ export const heroTemplates = (lang: Lang) => homeTemplates
   .map((x) => `<a class="chip" href="${localIn(lang, templatePath(x.id))}" data-sample="${x.id}">${escapeHtml(x[lang].name)}</a>`).join("")
   + `<a class="chip" href="${localIn(lang, "templates.html")}">${say(lang, "全部範本")} →</a>`;
 
-const OWN = { id: "custom-user", label: "✦ 我的自訂" };
+export const OWN = { id: "custom-user", label: "✦ 我的自訂" };
 const COMMUNITY = { id: "community", label: "社群投稿" };
 const ZONES: Record<string, string> = Object.fromEntries([...categories, OWN, COMMUNITY].map(({ id, label }) => [id, label]));
 
@@ -32,7 +32,7 @@ export function categoriesOf(all: ShownStyle[]) {
 
 export const categoryTabs = (all: ShownStyle[], current: string, lang: Lang) => categoriesOf(all).map(({ id, label }) => {
   const drawable = all.filter((s) => s.recipe);
-  const count = id === "all" ? drawable.length : drawable.filter((s) => s.category === id).length;
+  const count = id === "all" ? drawable.filter((s) => !s.saved).length : drawable.filter((s) => s.category === id).length;
   const isOn = current === id;
   return `<button class="cat-tab ${isOn ? "active" : ""}" aria-pressed="${isOn}" data-cat="${id}">${say(lang, label)}<span class="n">${count}</span></button>`;
 }).join("");
