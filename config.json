@@ -6,6 +6,7 @@
     "kinds": { "architecture": "order-system", "sequence": "login", "state": "order-status" }
   },
   "gallery": {
+    "cardsAtATime": 12,
     "mix": ["city", "color", "art", "color", "concrete", "city", "color", "industrial", "custom", "color", "presets", "interactive"],
     "boards": ["concrete", "memphis", "porcelain", "concrete-light", "ukiyoe", "bauhaus"],
     "kraft": ["concrete-wood", "concrete-cedar", "mondrian", "seventies", "matcha", "apollo", "braun", "homework-grid", "paris", "beijing", "risograph", "sketchy"],
