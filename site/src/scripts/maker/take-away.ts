@@ -15,7 +15,7 @@ import { titleOf } from "./diagram";
 import { openSubmission } from "./keep-style";
 import { myPicture, pictureNow } from "./preview";
 import { promptNow } from "./prompts";
-import { firstWords, keptDecorations, keptLooks, onChange, state } from "./state";
+import { firstWords, keptDecorations, keptLayout, keptLooks, onChange, state } from "./state";
 import { isChanged } from "./style";
 
 const PNG = "image/png";
@@ -122,7 +122,7 @@ function shareNow() {
     toast(t("圖太大，連結放不下，請改傳圖片"));
     return;
   }
-  const code = encodeRecipe({ name, diagram: "mine", recipe, mine: { ...mine, decorations: keptDecorations(), looks: keptLooks(), dir: mine.graph?.auto ? mine.graph.direction : "" } });
+  const code = encodeRecipe({ name, diagram: "mine", recipe, mine: { ...mine, decorations: keptDecorations(), looks: keptLooks(), layout: keptLayout(), dir: mine.graph?.auto ? mine.graph.direction : "" } });
   void shareLink(`${siteAddress()}#r/${code}`, titleOf() || firstWords() || name || t("自訂風格")).then((how) => how && askForStar(how === "shared" ? t("已分享連結") : t("已複製 {0}", t("連結"))));
   count("share-link");
 }

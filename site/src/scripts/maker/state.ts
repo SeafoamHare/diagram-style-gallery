@@ -42,6 +42,12 @@ export function keptLooks() {
   const kept = looks && graph ? Object.fromEntries(Object.entries(looks).filter(([id]) => boxNamed(id) || zoneNamed(id))) : looks;
   return kept && Object.keys(kept).length ? kept : undefined;
 }
+export function keptLayout() {
+  const { layout, graph } = state.mine;
+  if (!layout || !graph) return layout;
+  const nodes = Object.fromEntries(Object.entries(layout.nodes).filter(([id]) => boxNamed(id)));
+  return Object.keys(nodes).length ? { ...layout, nodes } : undefined;
+}
 export function keptDecorations() {
   const { decorations, graph } = state.mine;
   return decorations && graph ? Object.fromEntries(Object.entries(decorations).filter(([id]) => boxNamed(id))) : decorations;

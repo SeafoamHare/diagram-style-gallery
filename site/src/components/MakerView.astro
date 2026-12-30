@@ -40,6 +40,7 @@ const t = (zh: string) => say(lang, zh);
         <button class="btn btn-sm" id="btnCompRedo" title={t("重做 (⇧⌘Z)")} aria-label={t("重做 (⇧⌘Z)")} hidden>↪</button>
         <button class="btn btn-sm" id="btnZoom">{t("⤢ 放大")}</button>
         <button class="btn btn-sm" id="btnMineFlip">{t("⇄ 換方向")}</button>
+        <button class="btn btn-sm" id="btnMineTidy" title={t("把拖曳過的節點放回自動排好的位置")} hidden>{t("↺ 自動排列")}</button>
         <select class="comp-select" id="minePaper" aria-label={t("版面")}>
           <option value="">{t("版面自動")}</option>
           {papers.map(({ id, name }) => <option value={id}>{name[lang]}</option>)}
@@ -70,6 +71,7 @@ const t = (zh: string) => say(lang, zh);
           <button type="button" class="btn btn-sm" id="btnBoxFocus">{t("標成重點")}</button>
           <button type="button" class="btn btn-sm" id="btnBoxNext">{t("＋ 下一步")}</button>
           <button type="button" class="btn btn-sm" id="btnBoxLink">{t("連到…")}</button>
+          <button type="button" class="btn btn-sm" id="btnBoxPlace" hidden>{t("放回原位")}</button>
         </div>
         <div class="box-edit-foot">
           <button type="button" class="btn btn-sm" id="btnBoxDelete">{t("刪除")}</button>
@@ -88,7 +90,7 @@ const t = (zh: string) => say(lang, zh);
         <p class="box-edit-note" id="lineNote" role="status"></p>
       </form>
       <div class="preview-foot">
-        <span id="previewHint">{t("點節點可以改字、加下一步或連到別處；點線可以改字或在中間加一步。")}</span>
+        <span id="previewHint">{t("點節點可以改字、加下一步或連到別處；點線可以改字或在中間加一步。用滑鼠拖曳節點，或按 Shift＋方向鍵，可以移動它。")}</span>
         <button class="wcag-pill warn" id="wcagBadge" hidden></button>
       </div>
     </section>

@@ -38,7 +38,7 @@ function nameBoxes() {
   }
 }
 
-function render() {
+export function renderStage() {
   const { recipe, mine } = state;
   const isStale = Boolean(mine.error);
   const isDrawn = Boolean(mine.plan);
@@ -65,8 +65,8 @@ function render() {
 }
 
 export function startPreview() {
-  onChange(render);
-  onPictureChange(render);
+  onChange(renderStage);
+  onPictureChange(renderStage);
   byId("wcagBadge").onclick = makeReadable;
   byId("btnZoom").onclick = () => {
     if (state.mine.plan) openZoom(pictureNow("zoom"), state.recipe.wallColor);

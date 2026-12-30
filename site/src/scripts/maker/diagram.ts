@@ -2,7 +2,7 @@ import { MAX_SOURCE } from "../../../../core/link.js";
 import { parse } from "../../../../core/parse/index.js";
 import { isWholeDiagram } from "../../../../core/parse/source.js";
 import { planOf } from "../../../../core/plan.js";
-import type { OwnDrawing, Planned } from "../../../../core/types";
+import type { Layout, OwnDrawing, Planned } from "../../../../core/types";
 import { type DiagramKind, exampleKind, followed, isAnyExample, writtenIn } from "../../kinds";
 import { templates, textOf } from "../../templates";
 import { isEnglish, language } from "../language";
@@ -38,18 +38,27 @@ function renamedIn(ids: string[]) {
 }
 const idsIn = ({ nodes, clusters = [] }: { nodes: { id: string }[]; clusters?: { id: string }[] }) => [...nodes, ...clusters].map((one) => one.id);
 
-export function draw({ source, title, focus, dir, paper, decorations: wanted, looks: chosen }: OwnDrawing, isOwn = state.mine.isOwn) {
-  const isSample = !source.trim();
+const planFor = ({ source, focus, dir, paper, decorations, looks }: OwnDrawing, layout?: Layout) => {
   const isPhone = uprightPhone.matches;
-  const result = orRefuse(source, () => planOf(isSample ? exampleText() : source, { focus, dir, paper, decorations: wanted, looks: chosen || {}, prefer: isPhone ? "TD" : "", page: isPhone ? PHONE_PAGE : undefined }));
+  return planOf(source.trim() ? source : exampleText(), { focus, dir, paper, decorations, looks: looks || {}, layout, prefer: isPhone ? "TD" : "", page: isPhone ? PHONE_PAGE : undefined });
+};
+export const unmoved = () => orRefuse(state.mine.source, () => planFor(state.mine));
+
+export function draw(drawing: OwnDrawing, isOwn = state.mine.isOwn) {
+  const { source, title, focus, dir, paper, decorations: wanted, looks: chosen, layout: placed } = drawing;
+  const isSample = !source.trim();
+  let result = orRefuse(source, () => planFor(drawing, placed));
   const follow = result.ok ? renamedIn(idsIn(result.graph)) : <T,>(same: T) => same;
   const decorations = follow(wanted);
   const looks = follow(chosen);
+  const nodes = follow(placed?.nodes);
+  const layout = placed && nodes ? { ...placed, nodes } : placed;
+  if (nodes !== placed?.nodes) result = orRefuse(source, () => planFor(drawing, layout));
   if (decorations && result.ok) result.plan.decorations = decorations;
   if (looks && result.ok) result.plan.looks = looks;
   const before = state.mine.isSample ? undefined : state.mine.plan;
   state.mine = {
-    source, title, focus, dir, paper, decorations, looks, isOwn, isSample,
+    source, title, focus, dir, paper, decorations, looks, layout, isOwn, isSample,
     ...(result.ok ? { graph: result.graph, plan: result.plan } : { plan: before, error: result.error }),
   };
   state.kind = exampleKind(source) ?? followed(state.kind, writtenIn(source, result.ok ? result.graph : undefined));
@@ -68,8 +77,8 @@ export function countDrawn() {
   count("draw");
 }
 
-function templateIn({ source, title, focus, dir, paper, decorations, looks }: OwnDrawing) {
-  if (title || focus !== undefined || dir || paper || decorations || looks) return undefined;
+function templateIn({ source, title, focus, dir, paper, decorations, looks, layout }: OwnDrawing) {
+  if (title || focus !== undefined || dir || paper || decorations || looks || layout) return undefined;
   return templates.find(({ zh, en }) => [zh.text, en.text].some((text) => textOf(text) === source));
 }
 export const openTemplateId = () => (!state.isBorrowed && !state.mine.isOwn ? templateIn(state.mine)?.id : undefined);
@@ -142,10 +151,10 @@ export function useText(source: string, chosen: Partial<OwnDrawing> = {}, kind?:
   remember("drawing");
   setAside();
   if (kind) state.kind = kind;
-  const { title, focus, dir, paper, decorations, looks } = state.mine;
+  const { title, focus, dir, paper, decorations, looks, layout } = state.mine;
   const [old, now] = [linesOf(state.mine.source), linesOf(source)];
   const isEdited = [...now].filter((line) => old.has(line)).length * 2 > Math.max(old.size, now.size);
-  drawOwn({ source, paper, ...(isEdited ? { title, focus, dir, decorations, looks } : { title: "" }), ...chosen });
+  drawOwn({ source, paper, ...(isEdited ? { title, focus, dir, decorations, looks, layout } : { title: "" }), ...chosen });
   countDrawn();
   state.isTextFromLink = false;
   claim();

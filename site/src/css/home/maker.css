@@ -361,6 +361,10 @@
 .wcag-pill[hidden] { display: none; }
 
 .composer-stage [data-node].is-edited.is-edited, .composer-stage [data-zone].is-edited { outline: 2.5px solid var(--accent-text); outline-offset: 5px; }
+.composer-stage [data-node] { user-select: none; -webkit-user-select: none; }
+.composer-stage.is-dragging, .composer-stage.is-dragging [data-node] { cursor: grabbing !important; }
+.composer-stage.is-dragging, .composer-stage.is-dragging .comp-svg-box, .composer-stage.is-dragging svg { overflow: visible; }
+.composer-stage [data-node].is-dragged { opacity: 0.85; }
 .box-edit {
   position: absolute;
   z-index: 40;

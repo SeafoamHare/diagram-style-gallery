@@ -5,6 +5,7 @@ import { type Maker, updateAddress } from "../router";
 import { KEYS } from "../storage";
 import { startBoxEditor } from "./box-editor";
 import { startDecorationPanel } from "./decoration-panel";
+import { startDragging } from "./drag";
 import { startLineEditor } from "./line-editor";
 import { drawAgain, loadDiagrams, onPhoneTurned, openTemplateId, readsAsDiagram, reloadOlder, useTemplate, useText } from "./diagram";
 import { startKeeping } from "./keep-style";
@@ -42,6 +43,7 @@ export function startMaker(): Maker {
   startPreview();
   startBoxEditor();
   startLineEditor();
+  startDragging();
   startTextPanel();
   startStylePanel();
   startDecorationPanel();

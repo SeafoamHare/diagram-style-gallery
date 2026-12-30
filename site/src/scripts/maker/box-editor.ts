@@ -5,6 +5,7 @@ import { byId, closest, isTouch } from "../dom";
 import { t } from "../language";
 import { decorateBox, isDecorating } from "./decoration-panel";
 import { changeDiagram, takeBack, textNow } from "./diagram";
+import { isMoved, putBack } from "./drag";
 import { forgetSince, nextStep } from "./history";
 import { followLook, showLook } from "./materials-panel";
 import { hintSays, keepInView, placeNear, sayInText } from "./popup";
@@ -55,6 +56,7 @@ function renderEditor() {
   byId("btnBoxNext").hidden = !isFlow();
   byId("btnBoxLink").hidden = !canChange || (graph?.nodes.length ?? 0) + (graph?.clusters?.length ?? 0) < 2;
   byId("btnBoxDelete").hidden = !canChange || (graph?.nodes.length ?? 0) < 2;
+  byId("btnBoxPlace").hidden = !isMoved(id);
   const into = lineInto(id);
   byId("boxLineRow").hidden = !into;
   if (into && document.activeElement !== lineField()) lineField().value = into.label ?? "";
@@ -148,7 +150,7 @@ function cancel() {
   clearTimeout(lineTimer);
   const { returnTo, before, wasOwn, wasSample, mark } = editing;
   const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
-  const isUnchanged = (state.mine.source === before.source && same(state.mine.looks ?? {}, before.looks ?? {}) && same(focusList(state.mine.focus), focusList(before.focus)))
+  const isUnchanged = (state.mine.source === before.source && same(state.mine.looks ?? {}, before.looks ?? {}) && same(state.mine.layout ?? {}, before.layout ?? {}) && same(focusList(state.mine.focus), focusList(before.focus)))
     || (wasSample && !state.mine.isOwn);
   if (!isUnchanged) takeBack(wasSample ? { source: "", title: "" } : before, wasOwn, wasOwn || wasSample);
   forgetSince(mark);
@@ -194,6 +196,14 @@ function settleLine() {
   changeDiagram({ source: done.source }, keyNow());
   editing.base = textNow();
   editing.startId = editing.id;
+}
+
+function placeBack() {
+  settle();
+  if (!editing) return;
+  putBack(editing.id, keyNow());
+  place();
+  (field().hidden ? popup().querySelector<HTMLElement>(".btn-accent") : field())?.focus({ preventScroll: true });
 }
 
 function startLinking() {
@@ -256,7 +266,7 @@ function deleteThis() {
 function moveOnStage(e: KeyboardEvent) {
   const box = closest(e, "[data-node], [data-zone]");
   if (!box) return;
-  const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+  const step = e.shiftKey ? undefined : { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
   const ids = itemsOnStage().map(itemKey);
   if (step) focusBox(ids[(ids.indexOf(itemKey(box)) + step + ids.length) % ids.length]);
   else if (e.key === "Enter" || e.key === " ") box.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 0 }));
@@ -324,6 +334,7 @@ export function startBoxEditor() {
   byId("btnBoxNext").onclick = addStep;
   byId("btnBoxLink").onclick = startLinking;
   byId("btnBoxDelete").onclick = deleteThis;
+  byId("btnBoxPlace").onclick = placeBack;
   byId("composerStage").addEventListener("keydown", moveOnStage);
   byId("composerStage").addEventListener("click", clickOnStage);
   document.addEventListener("keydown", (e) => {

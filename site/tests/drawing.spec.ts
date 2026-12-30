@@ -1001,7 +1001,7 @@ test.describe("boxes and lines are changed on the picture", () => {
     await expect(page.locator("#previewHint")).toHaveText("點要連到的節點或分區；點空白處取消。");
     await expect(box(page, "d")).toHaveClass(/is-edited/);
     await page.keyboard.press("Escape");
-    await expect(page.locator("#previewHint")).toHaveText("點節點可以改字、加下一步或連到別處；點線可以改字或在中間加一步。");
+    await expect(page.locator("#previewHint")).toHaveText("點節點可以改字、加下一步或連到別處；點線可以改字或在中間加一步。用滑鼠拖曳節點，或按 Shift＋方向鍵，可以移動它。");
     await expect(box(page, "d")).toBeFocused();
     await expect(source(page)).toHaveValue(before);
 
@@ -1053,6 +1053,98 @@ test.describe("boxes and lines are changed on the picture", () => {
     await expect.poll(async () => (await kept(page)).focus).toBeUndefined();
     await page.keyboard.press("ControlOrMeta+Shift+z");
     await expect(source(page)).toHaveValue("一 -> 二 -> 三\n三 -> 四");
+  });
+
+  test("a box is dragged or nudged to a place of its own, which stays through an edit, a reload and a link, until it is put back", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("一 -> 二 -> 三");
+    await expect(boxes(page)).toHaveCount(3);
+    const moves = async () => (await kept(page)).layout?.nodes;
+    const at = async (id: string) => (await box(page, id).boundingBox())!;
+    const [one, two] = [await at("一"), await at("二")];
+    await page.mouse.move(two.x + two.width / 2, two.y + two.height / 2);
+    await page.mouse.down();
+    for (let k = 1; k <= 6; k++) await page.mouse.move(two.x + two.width / 2 + 2, two.y + two.height / 2 + k * 30);
+    await page.mouse.up();
+    await expect(page.locator("#boxEdit")).toBeHidden();
+    await expect.poll(async () => (await moves())?.["二"]?.[0]).toBe(0);
+    const [, dy] = (await moves())["二"];
+    expect(dy).toBeGreaterThan(100);
+    expect((await kept(page)).layout.dir).toBe("LR");
+    expect((await at("二")).y - (await at("一")).y).toBeGreaterThan(two.y - one.y + 60);
+    await expect(page.locator("#btnMineTidy")).toBeVisible();
+
+    await page.keyboard.press("ControlOrMeta+z");
+    await expect.poll(moves).toBeUndefined();
+    await expect(page.locator("#btnMineTidy")).toBeHidden();
+    await page.keyboard.press("ControlOrMeta+Shift+z");
+    await expect.poll(async () => (await moves())?.["二"]).toEqual([0, dy]);
+
+    await box(page, "三").focus();
+    await page.keyboard.press("Shift+ArrowUp");
+    await page.keyboard.press("Shift+ArrowUp");
+    await expect.poll(async () => (await moves())?.["三"]).toEqual([0, -16]);
+    await expect(box(page, "三")).toBeFocused();
+    await page.keyboard.press("ControlOrMeta+z");
+    await expect.poll(async () => (await moves())?.["三"]).toBeUndefined();
+    await page.keyboard.press("ControlOrMeta+Shift+z");
+    await box(page, "二").click();
+    await expect(page.locator("#boxEdit button:visible")).toHaveText(["標成重點", "＋ 下一步", "連到…", "放回原位", "刪除", "完成"]);
+    await page.click("#btnBoxPlace");
+    await expect.poll(moves).toEqual({ 三: [0, -16] });
+    await expect(page.locator("#btnBoxPlace")).toBeHidden();
+    await page.keyboard.press("Escape");
+    await expect.poll(moves).toEqual({ 二: [0, dy], 三: [0, -16] });
+
+    await source(page).fill("一 -> 二 -> 三\n三 -> 四");
+    await expect(boxes(page)).toHaveCount(4);
+    await expect.poll(moves).toEqual({ 二: [0, dy], 三: [0, -16] });
+    await source(page).fill("一 -> 第二步 -> 三\n三 -> 四");
+    await expect.poll(moves).toEqual({ 第二步: [0, dy], 三: [0, -16] });
+    const drawn = await markup(page);
+    await page.reload();
+    await expect.poll(() => markup(page)).toBe(drawn);
+    await page.evaluate(() => { navigator.share = undefined as never; navigator.clipboard.writeText = async (text) => { document.title = text; }; });
+    await page.click("#btnCompShare");
+    await expect(page).toHaveTitle(/#r\//);
+    const [address = ""] = (await page.title()).match(/#r\/\S+/) ?? [];
+    await page.evaluate(() => localStorage.clear());
+    await page.goto(`./${address}`);
+    await page.reload();
+    await expect.poll(() => markup(page)).toBe(drawn);
+
+    await page.click("#btnMineTidy");
+    await expect.poll(moves).toBeUndefined();
+    await page.click("#btnMineFlip");
+    await expect(page.locator("#btnMineTidy")).toBeHidden();
+  });
+
+  test("a drag can be called off with Escape, and a sequence diagram is not dragged", async ({ page }) => {
+    await page.goto("./#composer");
+    await source(page).fill("一 -> 二 -> 三");
+    await expect(boxes(page)).toHaveCount(3);
+    const drawn = await markup(page);
+    const two = (await box(page, "二").boundingBox())!;
+    await page.mouse.move(two.x + 10, two.y + 10);
+    await page.mouse.down();
+    await page.mouse.move(two.x + 90, two.y + 70, { steps: 4 });
+    await expect(page.locator("#composerStage")).toHaveClass(/is-dragging/);
+    await page.keyboard.press("Escape");
+    await page.mouse.up();
+    await expect.poll(() => markup(page)).toBe(drawn);
+    expect((await kept(page)).layout).toBeUndefined();
+    await expect(page.locator("#boxEdit")).toBeHidden();
+
+    await source(page).fill("sequenceDiagram\nA->>B: 問\nB-->>A: 答");
+    await expect(boxes(page).first()).toBeVisible();
+    const before = await markup(page);
+    const first = (await boxes(page).first().boundingBox())!;
+    await page.mouse.move(first.x + 10, first.y + 10);
+    await page.mouse.down();
+    await page.mouse.move(first.x + 90, first.y + 70, { steps: 4 });
+    await page.mouse.up();
+    expect(await markup(page)).toBe(before);
+    expect((await kept(page)).layout).toBeUndefined();
   });
 });
 

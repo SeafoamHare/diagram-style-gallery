@@ -1,6 +1,7 @@
 import { readFocus } from "../../../../core/plan.js";
 import { readDecorations } from "../../../../core/draw/decorations.js";
 import { readLooks } from "../../../../core/draw/looks.js";
+import { readLayout } from "../../../../core/layout/adjust.js";
 import { PAPERS } from "../../../../core/paper.js";
 import { sanitizeRecipe, withoutOptional } from "../../../../core/style/recipe.js";
 import type { OwnDrawing } from "../../../../core/types";
@@ -12,7 +13,7 @@ const MOST_OLDER = 10;
 type Raw = Record<string, unknown>;
 const isDrawing = (value: unknown): value is Raw & { source: string } => typeof (value as Raw | null)?.source === "string";
 
-export const toKeep = ({ source, title, focus, dir, paper, decorations, looks }: Raw & { source: string } | OwnDrawing): OwnDrawing => ({
+export const toKeep = ({ source, title, focus, dir, paper, decorations, looks, layout }: Raw & { source: string } | OwnDrawing): OwnDrawing => ({
   source,
   title: String(title || ""),
   focus: readFocus(focus),
@@ -20,6 +21,7 @@ export const toKeep = ({ source, title, focus, dir, paper, decorations, looks }:
   paper: typeof paper === "string" && Object.hasOwn(PAPERS, paper) ? paper : undefined,
   decorations: readDecorations(decorations),
   looks: readLooks(looks),
+  layout: readLayout(layout),
 });
 
 let savedDiagram = "";
