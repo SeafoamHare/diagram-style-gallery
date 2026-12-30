@@ -44,7 +44,7 @@
   gap: 0.4rem;
   padding: 0.36rem 0.7rem;
   border-radius: var(--radius);
-  font-size: 0.83rem;
+  font-size: 0.87rem;
   font-weight: 500;
   color: var(--ink);
   background: color-mix(in srgb, var(--bg-elev) 62%, transparent);
@@ -61,7 +61,7 @@
 }
 .cat-tab .n {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   padding: 0.05rem 0.3rem;
   border: 1px solid currentColor;
   opacity: 0.8;
@@ -79,7 +79,7 @@
 .diagram-switch button {
   padding: 0.32rem 0.72rem;
   border-radius: var(--radius-sm);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--muted);
   transition: background-color 0.14s, color 0.14s;
@@ -105,7 +105,7 @@
   border: 1px solid var(--line-strong);
   background: var(--bg-elev);
   box-shadow: 0 1px 3px var(--key-lip) inset;
-  font-size: 0.84rem;
+  font-size: 0.87rem;
   transition: border-color 0.15s;
 }
 .search-box input::-webkit-search-cancel-button { display: none; }
@@ -125,7 +125,7 @@
 .gallery-main {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 1.6rem 2rem 6rem;
+  padding: 1.6rem 2rem 3rem;
 }
 
 .hall-head {
@@ -138,8 +138,8 @@
   padding-bottom: 0.8rem;
   border-bottom: 1px solid var(--line-strong);
 }
-.hall-title { display: flex; align-items: center; gap: 0.6rem; font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; }
-.hall-mark { width: 14px; height: 14px; background: linear-gradient(135deg, var(--ink) 50%, var(--active-accent) 50%); transition: background 0.4s var(--ease-mech); }
+.hall-title { display: flex; align-items: center; gap: 0.65rem; font-size: 1.4rem; font-weight: 600; line-height: 1.3; letter-spacing: var(--track-title); }
+.hall-mark { width: 16px; height: 16px; background: linear-gradient(135deg, var(--ink) 50%, var(--active-accent) 50%); transition: background 0.4s var(--ease-mech); }
 .hall-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; }
 .rail-steps { display: flex; gap: 0.4rem; }
 .rail-steps[hidden] { display: none; }
@@ -179,7 +179,7 @@
   transition: padding 0.2s var(--ease-mech);
 }
 .card-swatches li + li .swatch-row { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset; }
-.swatch-row code { font: 500 0.72rem/1.2 var(--font-mono); letter-spacing: 0.04em; }
+.swatch-row code { font: 500 0.76rem/1.2 var(--font-mono); letter-spacing: 0.04em; }
 .swatch-row:is(:hover, :focus-visible) { padding-left: 0.95rem; }
 .swatch-row:focus-visible { outline-offset: -3px; box-shadow: none; }
 .layout-curated > :is(.span-wide, .span-full):not(.card-invite) {
@@ -191,10 +191,10 @@
 .layout-curated > :is(.span-wide, .span-full) .card-body { grid-area: body; justify-content: center; padding: 1.4rem 1.5rem 0.8rem; }
 .layout-curated > :is(.span-wide, .span-full) .card-actions-row { grid-area: actions; }
 .layout-curated > :is(.span-wide, .span-full) .palette-strip { grid-area: strip; }
-.layout-curated > :is(.span-wide, .span-full) .card-title { font-size: 1.45rem; letter-spacing: -0.02em; }
-.layout-curated > :is(.span-wide, .span-full) .card-en { font-size: 0.76rem; margin-top: 0.35rem; }
-.layout-curated > :is(.span-wide, .span-full) .card-summary { font-size: 0.92rem; -webkit-line-clamp: 5; }
-.layout-curated > :is(.span-tall) .card-title { font-size: 1.12rem; }
+.layout-curated > :is(.span-wide, .span-full) .card-title { font-size: 1.45rem; letter-spacing: var(--track-title); }
+.layout-curated > :is(.span-wide, .span-full) .card-en { font-size: 0.86rem; margin-top: 0.4rem; }
+.layout-curated > :is(.span-wide, .span-full) .card-summary { font-size: 1rem; line-height: 1.7; -webkit-line-clamp: 5; }
+.layout-curated > :is(.span-tall) .card-title { font-size: 1.2rem; }
 
 .gallery-grid.layout-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
@@ -254,14 +254,14 @@
   padding: 0.4rem 0.55rem 0.4rem 0.8rem;
   border-bottom: 1px solid var(--line);
   background: var(--bg-surface);
-  font: 500 0.7rem/1 var(--font-mono);
+  font: 500 0.74rem/1 var(--font-mono);
   letter-spacing: 0.06em;
   color: var(--ink-muted);
 }
 .card-head .led { background: var(--ink-soft); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2); }
 .card:is(:hover, :focus-within, .in-compare) .card-head .led { background: var(--card-accent); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 0 8px 1px var(--card-accent); }
 .card-no { color: var(--ink); font-weight: 600; }
-.card-zone { padding: 0.22rem 0.42rem; border: 1px solid var(--line-strong); font-family: var(--font-sans); letter-spacing: 0; font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-zone { padding: 0.22rem 0.42rem; border: 1px solid var(--line-strong); font-family: var(--font-sans); letter-spacing: 0; font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kraft-mat .card-zone { background-color: var(--kraft-base); background-image: var(--kraft-fibre); color: var(--kraft-ink); border-color: var(--kraft-edge); }
 .card-tools { display: flex; gap: 0.3rem; margin-left: auto; flex: none; }
 
@@ -302,7 +302,7 @@
   top: 46px;
   right: 10px;
   padding: 0.4rem 0.7rem 0.5rem;
-  font: 600 0.62rem/1 var(--font-mono);
+  font: 600 0.68rem/1 var(--font-mono);
   letter-spacing: 0.12em;
   transform: rotate(2.2deg);
   clip-path: polygon(0 0, 100% 3%, 97% 30%, 100% 55%, 98% 100%, 70% 94%, 45% 100%, 20% 93%, 0 98%, 3% 50%);
@@ -322,7 +322,7 @@
 .kraft-mat .stage-badges { top: 1.1rem; left: 1.1rem; }
 .pill {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -335,15 +335,15 @@
 .pill-note { background: rgba(20, 22, 25, 0.82); box-shadow: 0 -2px 0 var(--active-accent) inset; }
 
 .icon-btn {
-  height: 28px;
-  min-width: 28px;
+  height: 30px;
+  min-width: 30px;
   padding: 0 0.5rem;
   border-radius: var(--radius);
   background: linear-gradient(180deg, var(--bg-elev), var(--bg-surface));
   color: var(--ink);
   border: 1px solid var(--line-strong);
   box-shadow: 0 1px 0 var(--key-shine) inset, 0 1px 0 var(--key-lip);
-  font: 600 0.72rem/1 var(--font-sans);
+  font: 600 0.8rem/1 var(--font-sans);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -357,10 +357,10 @@
 .icon-btn.cmp-on { background: var(--card-accent); color: var(--card-accent-ink); border-color: var(--card-accent); }
 
 .card-body {
-  padding: 0.85rem 1rem 0.7rem;
+  padding: 0.95rem 1.05rem 0.8rem;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.55rem;
   flex: 1;
 }
 
@@ -371,27 +371,27 @@
   gap: 0.5rem;
 }
 .card-title {
-  font-size: 0.98rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.35;
   cursor: pointer;
 }
 .card-title:hover { text-decoration: underline; text-decoration-color: var(--card-accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .card-en, .card-kept {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.8rem;
+  line-height: 1.55;
   color: var(--soft);
-  margin-top: 0.12rem;
+  margin-top: 0.25rem;
 }
 
-.card-author { font-size: 0.74rem; color: var(--accent-text); margin-top: 0.12rem; display: inline-block; text-decoration: underline; text-underline-offset: 3px; }
+.card-author { font-size: 0.8rem; color: var(--accent-text); margin-top: 0.12rem; display: inline-block; text-decoration: underline; text-underline-offset: 3px; }
 .card-own { display: flex; }
 
 .card-actions-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-top: 1px solid var(--line); }
 .card-actions-row button {
   min-height: 42px;
-  padding: 0.55rem 1rem;
-  font-size: 0.82rem;
+  padding: 0.55rem 1.05rem;
+  font-size: 0.87rem;
   font-weight: 600;
   text-align: left;
   transition: background-color 0.2s var(--ease-mech), color 0.2s var(--ease-mech);
@@ -410,7 +410,7 @@
   place-items: center;
   background: var(--chip);
   color: var(--chip-ink);
-  font: 600 0.62rem/1 var(--font-mono);
+  font: 600 0.68rem/1 var(--font-mono);
   letter-spacing: 0.04em;
   overflow: hidden;
   transition: flex-grow 0.3s var(--ease-mech);
@@ -431,15 +431,15 @@
   border: 1.5px dashed var(--line-strong);
   box-shadow: none;
 }
-.card-invite p { font-size: 0.85rem; color: var(--muted); max-width: 32ch; }
+.card-invite p { font-size: 0.9rem; line-height: 1.65; color: var(--muted); max-width: 32ch; }
 .card-invite .card-title { cursor: default; color: var(--ink); }
 .card-invite .card-title:hover { text-decoration: none; }
 .invite-mark { font-size: 2rem; line-height: 1; color: var(--accent-text); }
 
 .card-summary {
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   color: var(--muted);
-  line-height: 1.5;
+  line-height: 1.65;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
