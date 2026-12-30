@@ -9,7 +9,7 @@
       "description": "打幾行步驟或貼上 Mermaid，自動排成流程圖，套用藍圖、蒙德里安、清水模等 {0} 套風格，下載 PNG 或 SVG。免費、免登入。",
       "heading": "幾行字，變成好看的流程圖",
       "lead": "打幾行步驟或貼上 Mermaid，從 {0} 套風格挑一套，下載 PNG 或 SVG。免費、免登入、無浮水印。",
-      "card": { "heading": "幾行字，\n變成好看的流程圖", "lead": "打字或貼上 Mermaid，{0} 套風格\n免費、免登入、無浮水印" }
+      "card": { "heading": "幾行字，\n變成好看的流程圖", "lead": "打字或貼上 Mermaid，下載 PNG 或 SVG", "tags": ["{0} 套風格", "免費、免登入", "無浮水印"] }
     },
     "style": {
       "title": "{0}流程圖風格｜貼上文字就能套用",
@@ -81,7 +81,7 @@
       "description": "Turn plain steps or Mermaid flowcharts into styled diagrams: blueprint, Bauhaus, risograph and {0-3} more. Download PNG or SVG. Free, no account.",
       "heading": "Turn a few lines of text into a polished flowchart",
       "lead": "Type steps or paste Mermaid, pick one of {0} styles, download PNG or SVG. Free, no sign-up, no watermark.",
-      "card": { "heading": "A few lines of text,\na polished flowchart", "lead": "Type steps or paste Mermaid. {0} styles.\nFree, no sign-up, no watermark." }
+      "card": { "heading": "A few lines of text,\na polished flowchart", "lead": "Type steps or paste Mermaid. Download PNG or SVG.", "tags": ["{0} styles", "Free, no sign-up", "No watermark"] }
     },
     "style": {
       "title": "{0} flowchart style for text or Mermaid",

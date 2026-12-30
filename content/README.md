@@ -22,7 +22,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `community/<id>.json` | a style that someone submitted |
 | `search.json` | which styles suit a use or a mood, best first |
 | `example.json` | the process that every style is shown with |
-| `i18n/pages.json` | the texts of the pages in both languages. Those of the home page are also shown when it is shared. `card` is the text of a share picture, where a line break starts a new line. `{0}` is filled in, such as the number of styles, and `{0-3}` is that number less 3 |
+| `i18n/pages.json` | the texts of the pages in both languages. Those of the home page are also shown when it is shared. `card` is the text of a share picture, where a line break starts a new line, and `tags` are the short labels under it. `{0}` is filled in, such as the number of styles, and `{0-3}` is that number less 3 |
 | `i18n/errors.json` | why a text cannot be drawn, in both languages, by the code that `core/parse/` gives. `{0}` is the part of the text in question |
 | `i18n/*.en.json` | English for the interface and for the sample diagrams, by the Chinese text |
 
@@ -51,7 +51,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `gallery.boards` | the style cards on the home page mounted on corrugated board, with a kraft paper mat and a BOARD tag numbered in this order | none |
 | `gallery.kraft` | the style cards on the home page with a kraft paper mat behind the picture | none |
 | `gallery.tape` | the style cards on the home page with a strip of paper tape on top | none |
-| `shareCard.styles` | the 4 styles in the picture that a shared link shows | the first 4 |
+| `shareCard.styles` | the 3 styles in the picture that a shared link shows | the first 3 |
 
 - "The first" takes one from each category or group in turn, so that they are not all alike.
 - When a style or template is removed, another takes its place. `npm test` mentions an id that is gone, but does not fail.
@@ -79,7 +79,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `community/<代號>.json` | 別人投稿的風格 |
 | `search.json` | 哪些風格適合某種用途或氣氛，最適合的排最前面 |
 | `example.json` | 每套風格都用來展示的那個流程 |
-| `i18n/pages.json` | 各頁的中英文文字。首頁的標題和說明也用在分享資訊。`card` 是分享預覽圖上的文字，換行就是圖上的換行。`{0}` 會自動填入，例如風格的數量；`{0-3}` 是這個數字減 3 |
+| `i18n/pages.json` | 各頁的中英文文字。首頁的標題和說明也用在分享資訊。`card` 是分享預覽圖上的文字，換行就是圖上的換行，`tags` 是下面的小標籤。`{0}` 會自動填入，例如風格的數量；`{0-3}` 是這個數字減 3 |
 | `i18n/errors.json` | 文字畫不出來的原因，中英文都有，用 `core/parse/` 回報的代號對照。`{0}` 是出問題的那段文字 |
 | `i18n/*.en.json` | 介面和樣本圖的英文，用中文原文對照 |
 
@@ -108,7 +108,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `gallery.boards` | 首頁哪些風格卡片裱在瓦楞紙板上，圖底下墊牛皮紙，並照這個順序標上 BOARD 編號 | 沒有 |
 | `gallery.kraft` | 首頁哪些風格卡片的圖底下墊一張牛皮紙 | 沒有 |
 | `gallery.tape` | 首頁哪些風格卡片上面貼一段紙膠帶 | 沒有 |
-| `shareCard.styles` | 分享連結時顯示的圖片要放哪 4 套風格 | 前 4 套 |
+| `shareCard.styles` | 分享連結時顯示的圖片要放哪 3 套風格 | 前 3 套 |
 
 - 「前幾個」是從各分類輪流取，所以不會都是同一類。
 - 移除風格或範本後，會由其他的補上。`npm test` 會提醒哪個代號已經不存在，但不會失敗。
