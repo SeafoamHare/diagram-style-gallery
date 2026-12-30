@@ -18,5 +18,9 @@
     "Pick it -> Pack and ship",
     "Fetch it -> Pack and ship",
     "Restock -> Pack and ship"
-  ]
+  ],
+  "decorations": {
+    "tokyo": { "客戶下單": "ticket", "撿貨": "train", "包裝出貨": "stamp" },
+    "taipei": { "客戶下單": "share-bike", "補貨": "bubble-tea", "包裝出貨": "soup-dumplings" }
+  }
 }

@@ -5,10 +5,11 @@ import { renderExample } from "../../core/draw/examples/index.js";
 import { renderUserDiagram } from "../../core/draw/diagram.js";
 import { isGround, renderGlassPane } from "../../core/draw/material.js";
 import { renderNodeBox } from "../../core/draw/node.js";
-import { planOf } from "../../core/plan.js";
+import { decorateExample, planExample, planOf } from "../../core/plan.js";
 import { optionsOf } from "../../core/style/labels.js";
 import { buildPromptFromRecipe } from "../../core/style/prompt.js";
-import { gallery, json, recipeOf } from "../content.js";
+import { decorationsOn } from "../../core/draw/decorations.js";
+import { asText, example, gallery, json, recipeOf } from "../content.js";
 
 const CITIES = gallery.styles.filter((id) => json(`styles/${id}/style.json`).category === "city");
 const BLUEPRINT = recipeOf("blueprint");
@@ -64,4 +65,20 @@ test("the examples and the prompt of every city are complete", () => {
     for (const kind of ["architecture", "flowchart", "sequence"]) assert.doesNotMatch(renderExample(kind, recipe, "t"), FLAWED, `${id} ${kind}`);
     for (const lang of ["zh", "en"]) assert.doesNotMatch(buildPromptFromRecipe(recipe, id, lang), FLAWED, `${id} ${lang}`);
   }
+});
+
+test("every decoration written for a city's everyday example is drawn on its step, in both languages", () => {
+  const zh = planExample(asText(example.zh));
+  const en = planExample(asText(example.en));
+  assert.equal(en.plan.nodes.length, zh.plan.nodes.length);
+  for (const [id, chosen] of Object.entries(example.decorations)) {
+    assert.ok(CITIES.includes(id), id);
+    for (const picture of [zh, en]) {
+      const { plan } = decorateExample(picture, zh, chosen);
+      const drawn = decorationsOn(recipeOf(id), plan).map(({ kind, node }) => [node.id, kind]);
+      assert.deepEqual(new Map(drawn), new Map(Object.entries(plan.decorations)), id);
+    }
+    assert.deepEqual(Object.keys(decorateExample(en, zh, chosen).plan.decorations), Object.keys(chosen).map((step) => en.plan.nodes[zh.plan.nodes.findIndex((n) => n.id === step)].id), id);
+  }
+  assert.equal(decorateExample(zh, zh, undefined), zh);
 });

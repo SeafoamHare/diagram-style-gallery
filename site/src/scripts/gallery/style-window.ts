@@ -48,7 +48,7 @@ async function promptOf(style: ShownStyle) {
   return style.recipe ? buildPromptFromRecipe(style.recipe, style.name[language()], language()) : "";
 }
 async function svgOf({ style, diagram }: { style: ShownStyle; diagram: Diagram }, prefix: string) {
-  if (style.recipe && isDrawn(style, diagram)) return drawSample(diagram, style.recipe, prefix, language());
+  if (style.recipe && isDrawn(style, diagram)) return drawSample(diagram, style.recipe, prefix, language(), style.builtIn?.id);
   return svgInPage(specimenIn(await specimenPage(style, diagram), language(), style));
 }
 

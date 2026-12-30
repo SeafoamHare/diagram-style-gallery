@@ -62,3 +62,15 @@ export function planExample(text) {
   const made = layout(graph);
   return { plan: { ...made, clusters: made.clusters.map(({ id, ...c }) => c), page: 440, alt: graph.alt }, title: graph.title, ratio: 1120 / 860 };
 }
+
+/**
+ * @param {any} example
+ * @param {any} named
+ * @param {Record<string, string> | undefined} decorations
+ */
+export function decorateExample(example, named, decorations) {
+  if (!decorations) return example;
+  const ids = named.plan.nodes.map(({ id }) => id);
+  const at = (id) => example.plan.nodes[ids.indexOf(id)].id;
+  return { ...example, plan: { ...example.plan, decorations: Object.fromEntries(Object.entries(decorations).map(([id, kind]) => [at(id), kind])) } };
+}
