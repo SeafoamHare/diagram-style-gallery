@@ -22,7 +22,7 @@ export const exampleText = () => (isEnglish()
 export const titleOf = (): string => state.mine.title || state.mine.graph?.title || "";
 export const hasWords = () => Boolean(state.mine.source.trim());
 
-export const textNow = () => (state.mine.isSample ? exampleText() : state.mine.source);
+export const textNow = () => (hasWords() ? state.mine.source : exampleText());
 export const readText = (source: string) => orRefuse(source, () => parse(source));
 
 let idsBefore: string[] = [];

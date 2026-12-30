@@ -70,6 +70,18 @@ test("the menu works by keyboard and gives the focus back", async ({ page }) => 
   await expect(page.locator("#moreMenu > summary")).toBeFocused();
 });
 
+test("a diagram saved right after typing keeps what was typed", async ({ page }) => {
+  await page.goto("./#composer");
+  await page.evaluate(() => {
+    const box = document.querySelector("#mineSource");
+    box.value = "我 -> 馬上存";
+    box.dispatchEvent(new Event("input", { bubbles: true }));
+    document.querySelector("#btnCompSave").click();
+  });
+  const [saved] = JSON.parse(await stored(page, OWN));
+  expect(saved).toMatchObject({ name: "我", drawing: { source: "我 -> 馬上存" } });
+});
+
 test("the link shared with oneself brings a lost diagram back", async ({ page, visitor }) => {
   await page.goto("./#composer/mine/braun");
   await source(page).fill("我 -> 存起來");
