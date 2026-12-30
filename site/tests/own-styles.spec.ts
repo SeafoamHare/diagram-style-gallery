@@ -24,6 +24,7 @@ test("a saved diagram keeps its text and its style, is shown on its own card, re
   await page.click("#btnModeGallery");
   await expect(own(page)).toHaveCount(2);
   await expect(page.locator('[data-cat="all"]')).toHaveText("全部風格54");
+  await expect(page.locator(".card:not(.brass-mat) .screw")).toHaveCount(0);
   await page.click('[data-cat="custom-user"]');
   await expect(page.locator('[data-cat="custom-user"] .n')).toHaveText("2");
   await expect(page.locator("#resultMeta")).toHaveText("存下的圖：2 張");
@@ -33,6 +34,8 @@ test("a saved diagram keeps its text and its style, is shown on its own card, re
   const first = page.locator(".card").first();
   await expect(first.locator(".card-title")).toHaveText("請款 2");
   await expect(first).toContainText("只在這台裝置");
+  await expect(first).toHaveClass(/brass-mat/);
+  await expect(first.locator(".screw")).toHaveCount(4);
   await expect(first.locator(".stage-link svg")).toContainText("主管簽核");
   await expect(first.locator("[data-fav], [data-cmp], .card-spec, [data-use]")).toHaveCount(0);
   page.on("dialog", (d) => d.accept("公司請款"));

@@ -74,6 +74,8 @@ const specimen = ({ swatches }: ShownStyle, lang: Lang) => `<ul class="card-swat
   return `<li><button class="swatch-row" style="--chip:${swatch.hex};--chip-ink:${onSolid(swatch.hex).title}" data-copy-hex="${swatch.hex}" data-copy-name="${name}"><span>${name}</span><code>${swatch.hex.toUpperCase()}</code></button></li>`;
 }).join("")}</ul>`;
 
+const SCREWS = ["tl", "tr", "bl", "br"].map((corner) => `<span class="screw screw-${corner}" aria-hidden="true"></span>`).join("");
+
 export interface CardState { index?: number; number?: number; span?: Span; diagram?: Diagram; isFavourite?: boolean; isCompared?: boolean }
 
 export function card(style: ShownStyle, lang: Lang, { index = 0, number = index + 1, span = "std", diagram = "everyday", isFavourite = false, isCompared = false }: CardState = {}) {
@@ -89,8 +91,8 @@ export function card(style: ShownStyle, lang: Lang, { index = 0, number = index 
   const accent = accentOf(style);
   const board = boards.indexOf(id);
   const zone = ZONES[style.category];
-  return `<article class="card span-${span} ${materialsOf(id)} ${isCompared ? "in-compare" : ""}" data-code="${id}" data-accent="${accent}" style="--card-accent:${accent};--card-accent-ink:${onSolid(accent).title}">
-${board < 0 ? "" : `<span class="corrugated-edge card-spine" aria-hidden="true"></span><span class="board-tag kraft-surface" aria-hidden="true">BOARD // ${String(board + 1).padStart(2, "0")}</span>`}
+  return `<article class="card span-${span} ${isOwn ? "brass-mat" : materialsOf(id)} ${isCompared ? "in-compare" : ""}" data-code="${id}" data-accent="${accent}" style="--card-accent:${accent};--card-accent-ink:${onSolid(accent).title}">
+${isOwn ? SCREWS : ""}${board < 0 ? "" : `<span class="corrugated-edge card-spine" aria-hidden="true"></span><span class="board-tag kraft-surface" aria-hidden="true">BOARD // ${String(board + 1).padStart(2, "0")}</span>`}
 <div class="card-head">
 <span class="led" aria-hidden="true"></span>
 <span class="card-no">NO.${String(number).padStart(2, "0")}</span>

@@ -151,7 +151,9 @@
   .layout-curated > :is(.span-wide, .span-full) .card-stage { aspect-ratio: 1120 / 860; min-height: 0; border-right: none; border-bottom: 1px solid var(--line); }
   .layout-curated > :is(.span-wide, .span-full) .card-body { padding: 0.7rem 0.8rem; }
   .layout-curated > :is(.span-wide, .span-full) .card-title { font-size: 1.1rem; }
+  .layout-curated > :is(.span-wide, .span-full).brass-mat .card-stage { margin: 0 12px; }
   .card-zone, .card-spec, .palette-strip, .board-tag { display: none; }
+  .brass-mat .card-actions-row { margin-bottom: 1.6rem; }
   .card-actions-row { grid-template-columns: minmax(0, 1fr); }
   .kraft-mat .card-stage { padding: 8px; }
   .hall-head { flex-direction: column; align-items: stretch; }
