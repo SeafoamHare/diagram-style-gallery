@@ -39,6 +39,14 @@
   --tape-bg: rgba(214, 187, 146, 0.72);
   --tape-edge: rgba(120, 92, 58, 0.25);
 
+  --brass-light: #cdb46e;
+  --brass-face: #b9a05a;
+  --brass-dark: #a68c4a;
+  --brass-edge: #6a5524;
+  --brass-sheen: rgba(255, 240, 210, 0.55);
+  --brass-engrave: rgba(255, 240, 210, 0.45);
+  --brass-rivet: rgba(70, 54, 28, 0.55);
+
   --ease-mech: cubic-bezier(0.16, 1, 0.3, 1);
   --track-display: -0.03em;
   --track-title: -0.02em;
@@ -119,6 +127,13 @@
   --kraft-ink: #efe4d4;
   --tape-bg: rgba(132, 108, 79, 0.56);
   --tape-edge: rgba(240, 220, 190, 0.14);
+  --brass-light: #7a6735;
+  --brass-face: #6f5d2f;
+  --brass-dark: #604f27;
+  --brass-edge: #2e2414;
+  --brass-sheen: rgba(255, 228, 180, 0.22);
+  --brass-engrave: rgba(0, 0, 0, 0.5);
+  --brass-rivet: rgba(20, 14, 6, 0.6);
   --grain-blend: soft-light;
   --grain-opacity: 0.5;
   --glow-opacity: 0.55;

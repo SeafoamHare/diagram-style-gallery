@@ -261,7 +261,24 @@
 }
 .card-head .led { background: var(--ink-soft); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2); }
 .card:is(:hover, :focus-within, .in-compare) .card-head .led { background: var(--card-accent); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 0 8px 1px var(--card-accent); }
-.card-no { color: var(--ink); font-weight: 600; }
+.card-no {
+  flex: none;
+  padding: 0.24rem 0.62rem 0.22rem;
+  border: 1px solid var(--brass-edge);
+  border-radius: var(--radius-sm);
+  background-color: var(--brass-face);
+  background-image:
+    radial-gradient(circle at 4px 50%, var(--brass-rivet) 0 1px, var(--brass-sheen) 1.6px, transparent 2.2px),
+    radial-gradient(circle at calc(100% - 4px) 50%, var(--brass-rivet) 0 1px, var(--brass-sheen) 1.6px, transparent 2.2px),
+    repeating-linear-gradient(180deg, transparent 0 1px, var(--brass-sheen) 1px 1.5px, transparent 1.5px 3px),
+    linear-gradient(180deg, var(--brass-light), var(--brass-face) 55%, var(--brass-dark));
+  background-blend-mode: normal, normal, soft-light, normal;
+  box-shadow: 0 1px 0 var(--brass-sheen) inset, 0 1px 1px var(--key-lip);
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-shadow: 0 1px 0 var(--brass-engrave);
+}
 .card-zone { padding: 0.22rem 0.42rem; border: 1px solid var(--line-strong); font-family: var(--font-sans); letter-spacing: 0; font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kraft-mat .card-zone { background-color: var(--kraft-base); background-image: var(--kraft-fibre); color: var(--kraft-ink); border-color: var(--kraft-edge); }
 .card-tools { display: flex; gap: 0.3rem; margin-left: auto; flex: none; }
