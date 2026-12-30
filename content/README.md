@@ -48,6 +48,9 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `home.templates` | the templates on the home page | the first 6 |
 | `home.kinds` | the template shown as the example of `architecture`, `sequence` and `state` when that kind is chosen on the home page. A flowchart uses `example.json`. `npm test` checks that each is written as its kind | no button for that kind |
 | `gallery.mix` | which category has its turn when styles of all categories are listed. Write one twice to show it more often | each has one turn |
+| `gallery.boards` | the style cards on the home page mounted on corrugated board, with a kraft paper mat and a BOARD tag numbered in this order | none |
+| `gallery.kraft` | the style cards on the home page with a kraft paper mat behind the picture | none |
+| `gallery.tape` | the style cards on the home page with a strip of paper tape on top | none |
 | `shareCard.styles` | the 4 styles in the picture that a shared link shows | the first 4 |
 
 - "The first" takes one from each category or group in turn, so that they are not all alike.
@@ -102,6 +105,9 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `home.templates` | 首頁列出的範本 | 前 6 份 |
 | `home.kinds` | 首頁選了架構圖（`architecture`）、時序圖（`sequence`）或狀態圖（`state`）時，當範例的範本。流程圖用 `example.json`。`npm test` 會檢查每一份都是那種圖的寫法 | 沒有那種圖的按鈕 |
 | `gallery.mix` | 一起列出所有分類的風格時，各分類輪流的順序。寫兩次就會出現得比較頻繁 | 每類輪一次 |
+| `gallery.boards` | 首頁哪些風格卡片裱在瓦楞紙板上，圖底下墊牛皮紙，並照這個順序標上 BOARD 編號 | 沒有 |
+| `gallery.kraft` | 首頁哪些風格卡片的圖底下墊一張牛皮紙 | 沒有 |
+| `gallery.tape` | 首頁哪些風格卡片上面貼一段紙膠帶 | 沒有 |
 | `shareCard.styles` | 分享連結時顯示的圖片要放哪 4 套風格 | 前 4 套 |
 
 - 「前幾個」是從各分類輪流取，所以不會都是同一類。
