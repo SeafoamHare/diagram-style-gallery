@@ -49,7 +49,10 @@ const config = json("../config.json");
 const styles = gallery.styles.map((id) => ({ id, ...json("styles", id, "style.json") }));
 const drawable = styles.filter((style) => style.recipe);
 const inMix = inTurn(drawable, (style) => style.category, gallery.categories.map(({ id }) => id), config.gallery?.mix);
-const cardStyles = choose(inMix, 3, config.shareCard?.styles).slice(0, 3);
+const cardStyles = {
+  light: choose(inMix, 3, config.shareCard?.styles).slice(0, 3),
+  dark: choose(inMix.filter((style) => style.mode === "dark"), 3, config.shareCard?.dark).slice(0, 3),
+};
 const submitted = readdirSync(join(CONTENT, "community")).filter((name) => /^[^_].*\.json$/.test(name))
   .map((name) => ({ id: name.slice(0, -".json".length), recipe: sanitizeRecipe(json("community", name).recipe, { frame: "none" }).recipe }));
 const unknown = ids.filter((id) => ![...styles, ...submitted].some((style) => style.id === id));
@@ -62,24 +65,25 @@ const filled = ({ width, height }, svg) => sheet(`body{width:${width}px;height:$
 const cardCss = "width:1200px;height:630px;overflow:hidden;background:#f4f3ef;color:#17181a;font-family:Geist,'Noto Sans TC',sans-serif;";
 const everyday = ({ id, recipe }, lang) => renderUserDiagram(recipe, `og-${id}`, examples[lang]);
 
-function siteCard(lang) {
+function siteCard(lang, theme) {
   const { heading, lead, tags } = pages[lang].home.card;
-  const pictures = cardStyles.map((style) => `<figure>${everyday(style, lang)}</figure>`).join("");
+  const pictures = cardStyles[theme].map((style) => `<figure>${everyday(style, lang)}</figure>`).join("");
   return sheet(`${homeCss}
-    body{width:1200px;height:630px;overflow:hidden;min-height:0;position:relative}
+    body{width:1200px;height:630px;overflow:hidden;min-height:0;position:relative;--chip:rgba(255,255,255,.78);--edge:rgba(20,21,23,.1)}
+    body[data-theme="dark"]{--chip:rgba(45,48,53,.86);--edge:rgba(238,237,233,.12)}
     section{position:absolute;left:64px;top:50%;transform:translateY(-50%);width:${lang === "zh" ? 480 : 450}px}
     mark{display:inline-block;padding:9px 18px;border-radius:999px;background:var(--accent-default);color:#fff;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 4px 12px -4px color-mix(in srgb,var(--accent-default) 60%,transparent)}
     h1{margin-top:26px;font-size:${lang === "zh" ? 52 : 43}px;line-height:1.2;letter-spacing:-.02em;font-weight:700}
     p{margin-top:20px;font-size:${lang === "zh" ? 21 : 19}px;line-height:1.5;color:var(--ink-muted);text-wrap:balance}
     ul{margin-top:26px;display:flex;flex-wrap:wrap;gap:${lang === "zh" ? 10 : 8}px;list-style:none}
-    li{display:flex;align-items:center;gap:8px;padding:8px 15px 8px 13px;border-radius:999px;background:rgba(255,255,255,.78);box-shadow:0 0 0 1px rgba(20,21,23,.1),0 3px 8px -4px rgba(20,21,23,.3);font-size:${lang === "zh" ? 17 : 15}px}
+    li{display:flex;align-items:center;gap:8px;padding:8px 15px 8px 13px;border-radius:999px;background:var(--chip);box-shadow:0 0 0 1px var(--edge),0 3px 8px -4px rgba(20,21,23,.3);font-size:${lang === "zh" ? 17 : 15}px}
     li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent-default)}
     .fan{position:absolute;left:600px;top:0;width:570px;height:630px}
-    figure{position:absolute;width:360px;height:276px;border-radius:10px;overflow:hidden;box-shadow:var(--shadow-float),0 0 0 1px rgba(20,21,23,.08)}
+    figure{position:absolute;width:360px;height:276px;border-radius:10px;overflow:hidden;box-shadow:var(--shadow-float),0 0 0 1px var(--edge)}
     figure:nth-of-type(1){left:20px;top:44px;transform:rotate(-5deg)}
     figure:nth-of-type(2){left:196px;top:166px;transform:rotate(3deg)}
     figure:nth-of-type(3){left:60px;top:318px;transform:rotate(-2deg)}`,
-  `<div class="bg-layer" id="concrete-wall"></div><div class="bg-layer" id="concrete-grain"></div>
+  `<body data-theme="${theme}"><div class="bg-layer" id="concrete-wall"></div><div class="bg-layer" id="concrete-grain"></div>
   <section><mark>Diagram Style Gallery</mark><h1>${heading.replaceAll("\n", "<br>")}</h1><p>${lead}</p><ul>${tags.map((tag) => `<li>${tag}</li>`).join("")}</ul></section>
   <div class="fan">${pictures}</div>`);
 }
@@ -127,7 +131,7 @@ const jobs = [
   ...(isWanted("everyday") ? drawable.filter(isPicked).flatMap(stylePictures) : []),
   ...(isWanted("everyday") ? submitted.filter(isPicked).map((style) => ({ html: filled(SCREEN, everyday(style, "zh")), files: [png(`thumbs/${style.id}-everyday.png`, THUMB)] })) : []),
   ...(!ids.length ? LANGS.flatMap((lang) => gallery.templates.flatMap((id) => templatePictures(id, lang))) : []),
-  ...(!ids.length && isWanted("everyday") ? LANGS.map((lang) => ({ html: siteCard(lang), view: CARD, files: [png(`assets/og${lang === "en" ? "-en" : ""}.png`, CARD)] })) : []),
+  ...(!ids.length && isWanted("everyday") ? LANGS.flatMap((lang) => ["light", "dark"].map((theme) => ({ html: siteCard(lang, theme), view: CARD, files: [png(`assets/og${lang === "en" ? "-en" : ""}${theme === "dark" ? "-dark" : ""}.png`, CARD)] }))) : []),
   ...(isWanted("specimens") ? styles.filter(isPicked).flatMap(specimenPictures) : []),
 ];
 const count = jobs.length;

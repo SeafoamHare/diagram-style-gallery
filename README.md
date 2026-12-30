@@ -1,5 +1,12 @@
 # Diagram Style Gallery
 
+<a href="https://seafoamhare.github.io/diagram-style-gallery/en/">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/public/assets/og-en-dark.png">
+  <img alt="A few lines of text, a polished flowchart" src="site/public/assets/og-en.png">
+</picture>
+</a>
+
 [中文](README.zh-TW.md) · **[Open the site](https://seafoamhare.github.io/diagram-style-gallery/en/)**
 
 Type a few steps or paste Mermaid, pick one of 54 styles, download a polished flowchart. Your AI agent or your terminal can do it too. Free, no sign-up, no watermark.

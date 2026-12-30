@@ -12,6 +12,7 @@
     "tape": ["sketchy", "risograph", "riso-pink-green", "homework-grid", "seventies", "mono-print", "macaron"]
   },
   "shareCard": {
-    "styles": ["blueprint-dark", "porcelain", "sketchy"]
+    "styles": ["blueprint-dark", "porcelain", "sketchy"],
+    "dark": ["blueprint-dark", "synthwave", "deco-gold"]
   }
 }

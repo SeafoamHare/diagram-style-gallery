@@ -10,7 +10,7 @@ const list = { type: "array", items: { type: "string" } };
 const group = (properties) => ({ type: "object", properties, additionalProperties: false });
 const KINDS = { architecture: undefined, sequence: "sequence", state: "state" };
 const kinds = group(Object.fromEntries(Object.keys(KINDS).map((kind) => [kind, { type: "string" }])));
-const CONFIG = group({ defaultStyle: { type: "string" }, home: group({ styles: list, templates: list, kinds }), gallery: group({ mix: list, boards: list, kraft: list, tape: list }), shareCard: group({ styles: list }) });
+const CONFIG = group({ defaultStyle: { type: "string" }, home: group({ styles: list, templates: list, kinds }), gallery: group({ mix: list, boards: list, kraft: list, tape: list }), shareCard: group({ styles: list, dark: list }) });
 
 const drawable = gallery.styles.map((id) => ({ id, ...json(`styles/${id}/style.json`) })).filter((style) => style.recipe);
 const families = gallery.categories.map(({ id }) => id);
@@ -21,7 +21,8 @@ const chosen = (styles, texts, settings) => ({
   "defaultStyle": idsOf(choose(stylesInTurn(styles, settings), 1, [settings.defaultStyle])),
   "home.styles": idsOf(choose(stylesInTurn(styles, settings), 5, settings.home?.styles)),
   "home.templates": idsOf(choose(inTurn(texts, (template) => template.group, groups), 6, settings.home?.templates)),
-  "shareCard.styles": idsOf(choose(stylesInTurn(styles, settings), 4, settings.shareCard?.styles)),
+  "shareCard.styles": idsOf(choose(stylesInTurn(styles, settings), 3, settings.shareCard?.styles)),
+  "shareCard.dark": idsOf(choose(stylesInTurn(styles, settings).filter((style) => style.mode === "dark"), 3, settings.shareCard?.dark)),
 });
 
 test("config.json only holds settings that something reads", () => {
@@ -35,6 +36,7 @@ test("what config.json names comes first, in its order", () => {
   for (const [setting, wanted, all] of [
     ["defaultStyle", [config.defaultStyle].flat(), drawable], ["home.styles", config.home?.styles ?? [], drawable],
     ["home.templates", config.home?.templates ?? [], templates], ["shareCard.styles", config.shareCard?.styles ?? [], drawable],
+    ["shareCard.dark", config.shareCard?.dark ?? [], drawable.filter((style) => style.mode === "dark")],
   ]) {
     const found = wanted.filter((id) => idsOf(all).includes(id));
     assert.deepEqual(now[setting].slice(0, found.length), found, setting);
@@ -48,6 +50,7 @@ test("an id that is gone from config.json is mentioned and does no harm", (t) =>
     ["home.templates", home.templates ?? [], idsOf(templates)], ["home.kinds", Object.values(home.kinds ?? {}), idsOf(templates)],
     ["gallery.mix", mix, families], ["gallery.boards", boards, gallery.styles], ["gallery.kraft", kraft, gallery.styles],
     ["gallery.tape", tape, gallery.styles], ["shareCard.styles", shareCard.styles ?? [], idsOf(drawable)],
+    ["shareCard.dark", shareCard.dark ?? [], idsOf(drawable.filter((style) => style.mode === "dark"))],
   ]) {
     const gone = wanted.filter((id) => !known.includes(id));
     if (gone.length) t.diagnostic(`config.json, ${setting}: there is no "${gone.join('", "')}", so others are used`);
@@ -55,7 +58,7 @@ test("an id that is gone from config.json is mentioned and does no harm", (t) =>
 });
 
 test("whichever style or template is removed, others take its place", () => {
-  const full = { "defaultStyle": 1, "home.styles": 5, "home.templates": 6, "shareCard.styles": 4 };
+  const full = { "defaultStyle": 1, "home.styles": 5, "home.templates": 6, "shareCard.styles": 3, "shareCard.dark": 3 };
   const check = (styles, texts, settings, gone) => {
     for (const [setting, ids] of Object.entries(chosen(styles, texts, settings))) {
       assert.equal(new Set(ids).size, full[setting], `${setting} without ${gone}`);
