@@ -1,5 +1,6 @@
 import { readDecorations } from "./draw/decorations.js";
 import { readLooks } from "./draw/looks.js";
+import { readLayout } from "./layout/adjust.js";
 import { PAPERS } from "./paper.js";
 import { readFocus } from "./plan.js";
 import { REPO, SITE } from "./project.js";
@@ -43,7 +44,8 @@ export function encodeRecipe({ name, diagram, recipe, mine }) {
   if (diagram === "mine" && mine && mine.source.trim()) {
     const { paper, decorations } = mine;
     const looks = mine.looks && Object.keys(mine.looks).length ? mine.looks : undefined;
-    data.push(mine.source, mine.title, mine.focus === undefined ? null : mine.focus, mine.dir || "", ...(paper || decorations || looks ? [paper || ""] : []), ...(decorations || looks ? [decorations || null] : []), ...(looks ? [looks] : []));
+    const layout = readLayout(mine.layout);
+    data.push(mine.source, mine.title, mine.focus === undefined ? null : mine.focus, mine.dir || "", ...(paper || decorations || looks || layout ? [paper || ""] : []), ...(decorations || looks || layout ? [decorations || null] : []), ...(looks || layout ? [looks || null] : []), ...(layout ? [layout] : []));
   }
   return toBase64Url(JSON.stringify(data));
 }
@@ -82,7 +84,7 @@ export function decodeDraw(hash) {
  */
 export function decodeRecipe(code, base) {
   try {
-    const [version, name, diagram, values, source, title, focus, dir, paper, chosen, looked] = JSON.parse(fromBase64Url(code));
+    const [version, name, diagram, values, source, title, focus, dir, paper, chosen, looked, placed] = JSON.parse(fromBase64Url(code));
     if (version !== 1 || !Array.isArray(values)) return null;
     const raw = {};
     LINK_KEYS.forEach((k, i) => { if (values[i] !== undefined && values[i] !== null) raw[k] = values[i]; });
@@ -91,11 +93,12 @@ export function decodeRecipe(code, base) {
     const hasMine = typeof source === "string";
     const decorations = readDecorations(chosen);
     const looks = readLooks(looked);
+    const layout = readLayout(placed);
     return {
       name: String(name || "").slice(0, 60),
       diagram: DIAGRAMS[diagram] || "architecture",
       recipe,
-      mine: hasMine ? { source: source.slice(0, MAX_SOURCE), title: String(title || "").slice(0, 120), ...(readFocus(focus) !== undefined && { focus: readFocus(focus) }), ...(/^(?:LR|TD)$/.test(dir) && { dir }), ...(Object.hasOwn(PAPERS, paper) && { paper }), ...(decorations && { decorations }), ...(looks && Object.keys(looks).length && { looks }) } : null,
+      mine: hasMine ? { source: source.slice(0, MAX_SOURCE), title: String(title || "").slice(0, 120), ...(readFocus(focus) !== undefined && { focus: readFocus(focus) }), ...(/^(?:LR|TD)$/.test(dir) && { dir }), ...(Object.hasOwn(PAPERS, paper) && { paper }), ...(decorations && { decorations }), ...(looks && Object.keys(looks).length && { looks }), ...(layout && { layout }) } : null,
     };
   } catch { return null; }
 }

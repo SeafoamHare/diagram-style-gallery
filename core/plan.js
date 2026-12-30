@@ -1,3 +1,4 @@
+import { adjust, movesFor } from "./layout/adjust.js";
 import { fit, layout } from "./layout/index.js";
 import { PAPERS } from "./paper.js";
 import { parse } from "./parse/index.js";
@@ -32,13 +33,16 @@ function applyFocus(graph, focus) {
  * @param {import("./types.d.ts").PlanOptions} [options]
  * @returns {import("./types.d.ts").Planned}
  */
-export function planOf(source, { focus, dir, prefer, page = 640, paper, decorations, looks } = {}) {
+export function planOf(source, { focus, dir, prefer, page = 640, paper, decorations, looks, layout: placed } = {}) {
   const res = parse(source);
   if (!res.ok) return res;
   const { graph } = res;
   applyFocus(graph, focus);
   const chosen = { ...(decorations && { decorations }), ...(looks && { looks }) };
-  const named = (made) => (looks ? made : { ...made, clusters: made.clusters.map(({ id, ...c }) => c) });
+  const named = (made) => {
+    const moved = adjust(made, graph, movesFor(placed, graph.direction, paper && Object.hasOwn(PAPERS, paper) ? paper : ""));
+    return looks ? moved : { ...moved, clusters: moved.clusters.map(({ id, ...c }) => c) };
+  };
   if (paper && Object.hasOwn(PAPERS, paper)) {
     const { ratio, least } = PAPERS[paper];
     if (graph.auto && dir) graph.direction = dir;
