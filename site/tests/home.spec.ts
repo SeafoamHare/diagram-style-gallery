@@ -157,11 +157,13 @@ test("the button on the home page starts a new diagram, and the one before is ke
   await expect(page.locator("#btnCompSave")).toHaveText("更新這張圖");
 });
 
-for (const [where, reach] of [
-  ["a style card", async (page: Page) => page.click('.card [data-use="crt"]')],
-  ["the style window", async (page: Page) => { await page.goto("./#style/crt"); await page.click("#btnSideMine"); }],
-  ["the comparison", async (page: Page) => { await page.goto("./#compare/braun,crt"); await page.locator('#compareBody [data-use="crt"]').click(); }],
-] as const) test(`drawing with a style from ${where} starts a new diagram and keeps the one before`, async ({ page }) => {
+for (const [where, chosen, reach] of [
+  ["a style card", "crt", async (page: Page) => page.click('.card [data-use="crt"]')],
+  ["the style window", "crt", async (page: Page) => { await page.goto("./#style/crt"); await page.click("#btnSideMine"); }],
+  ["the comparison", "crt", async (page: Page) => { await page.goto("./#compare/braun,crt"); await page.locator('#compareBody [data-use="crt"]').click(); }],
+  ["the empty slot", "blueprint", async (page: Page) => { await page.click('[data-hero="blueprint"]'); await page.click(".card-invite [data-start-composer]"); }],
+  ["the guide to submitting", "blueprint", async (page: Page) => { await page.click('[data-hero="blueprint"]'); await page.locator(".card-invite [data-submit-guide]").click(); await page.locator("dialog [data-start-composer]").click(); }],
+] as const) test(`drawing from ${where} starts a new diagram and keeps the one before`, async ({ page }) => {
   await open(page, "./#composer");
   await source(page).fill("我的第一步\n我的第二步");
   await page.fill("#mineTitle", "我的流程");
@@ -171,7 +173,7 @@ for (const [where, reach] of [
   await expect(page).toHaveURL(/#composer$/);
   await expect(source(page)).toHaveValue("甲 -> 乙");
   await expect(page.locator("#mineTitle")).toHaveValue("");
-  await expect(styleInUse(page)).toHaveAttribute("data-pick", "crt");
+  await expect(styleInUse(page)).toHaveAttribute("data-pick", chosen);
   await expect(page.locator("#btnCompUndo")).toBeHidden();
   await takeLastOlder(page);
   await expect(source(page)).toHaveValue("我的第一步\n我的第二步");

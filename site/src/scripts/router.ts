@@ -86,7 +86,7 @@ export function openOwnDiagram(id: string) {
   show("composer");
   updateAddress("add");
 }
-export function startOwnDiagram() {
+function startOwnDiagram() {
   maker.startOwn();
   goTo("composer");
   if (!isNarrow()) byId("mineSource").focus({ preventScroll: true });

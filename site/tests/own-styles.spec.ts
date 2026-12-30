@@ -248,7 +248,7 @@ test("the style of a diagram that was deleted while it was open can still be sub
   await page.locator(".card").first().hover();
   await page.locator("[data-del-custom]").first().click();
   await expect(own(page)).toHaveCount(0);
-  await page.click(".card-invite [data-start-composer]");
+  await page.goBack();
   await fromMenu(page, "#btnCompSubmit");
   await expect(dialog(page)).toBeVisible();
 });
