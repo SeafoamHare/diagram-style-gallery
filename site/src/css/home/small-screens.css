@@ -141,7 +141,8 @@
   .layout-curated > .span-tall .card-stage { min-height: 0; aspect-ratio: 1120 / 860; flex: none; }
   .layout-curated > .span-tall .card-swatches { display: none; }
   .layout-curated > :is(.span-wide, .span-full):not(.card-invite) { grid-template: "head" auto "stage" auto "body" 1fr "actions" auto "strip" auto / minmax(0, 1fr); }
-  .layout-curated > :is(.span-wide, .span-full) .card-stage { aspect-ratio: 1120 / 860; min-height: 0; border-right: none; border-bottom: 1px solid var(--line); }
+  .layout-curated > :is(.span-wide, .span-full) .card-stage { aspect-ratio: 1120 / 860; min-height: 0; border-right: none; border-bottom: 2px solid var(--steel); }
+  .card:not(.card-invite) { border-width: 3px; }
   .layout-curated > :is(.span-wide, .span-full) .card-body { padding: 0.7rem 0.8rem; }
   .layout-curated > :is(.span-wide, .span-full) .card-title { font-size: 1.1rem; }
   .card-zone, .card-spec, .palette-strip, .board-tag { display: none; }
