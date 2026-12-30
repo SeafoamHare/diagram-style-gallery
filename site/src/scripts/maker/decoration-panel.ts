@@ -3,6 +3,7 @@ import { optionsOf, shortLabel } from "../../../../core/style/labels.js";
 import type { Decorations } from "../../../../core/types";
 import { byId, closest, keepFocus } from "../dom";
 import { language, t } from "../language";
+import { renderLatch } from "../latch";
 import { changeDiagram, textNow } from "./diagram";
 import { hintSays } from "./popup";
 import { keptDecorations, onChange, onPictureChange, state } from "./state";
@@ -35,7 +36,7 @@ function render() {
   byId("composerStage").classList.toggle("is-decorating", Boolean(held));
   const hasSome = Boolean(mine.plan) && Object.keys(decorationsNow()).length > 0;
   const button = byId("btnNoDecorations");
-  button.textContent = t(hasSome ? "全部拿掉" : "放回來");
+  renderLatch(button, t(hasSome ? "全部拿掉" : "放回來"), hasSome, false);
   button.hidden = Boolean(mine.error) || !(hasSome || removed?.source === textNow() || (mine.decorations && drawnWith().length));
 }
 

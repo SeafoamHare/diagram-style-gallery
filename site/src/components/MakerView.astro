@@ -15,18 +15,18 @@ const t = (zh: string) => say(lang, zh);
 <div id="composerView" class="view-section" data-bg>
   <div class="maker" id="maker">
     <section class="mine-panel" id="minePanel" aria-label={t("你的內容")}>
-      <div class="kinds" id="makerKinds" role="group" aria-label={t("圖的種類")} set:html={kindButtons("flowchart", lang, "data-maker-kind")}></div>
+      <div class="kinds maker-kinds segmented" id="makerKinds" role="group" aria-label={t("圖的種類")} set:html={kindButtons("flowchart", lang, "data-maker-kind")}></div>
       <textarea id="mineSource" rows="7" spellcheck="false" autocapitalize="off" aria-label={t("步驟或 Mermaid")} aria-describedby="mineStatus"></textarea>
       <div class="mine-foot">
         <span class="text-status mine-status" id="mineStatus" role="status"></span>
-        <select class="comp-select" id="mineSample" aria-label={t("從範本開始")}></select>
+        <span class="inst-select" data-code="TMPL"><select class="comp-select" id="mineSample" aria-label={t("從範本開始")}></select></span>
         <button class="btn btn-sm" id="btnMineAsk" hidden></button>
         <button class="btn btn-sm" id="btnMineClear" hidden>{t("清空")}</button>
         <button class="btn btn-sm" id="btnMineRestore" hidden>{t("↩ 換回我原本的圖")}</button>
       </div>
       <input type="text" id="mineTitle" maxlength="120" aria-label={t("標題（可不填）")} placeholder={t("標題（可不填）")} />
-      <details class="mine-help">
-        <summary>{t("寫法說明")}</summary>
+      <details class="mine-help cover">
+        <summary><span class="cover-title">{t("寫法說明")}</span><span class="cover-badge" aria-hidden="true">SYNTAX · REF</span></summary>
         <p>{t("一行一個步驟，或用 -> 連起來。結尾加「？」會變成判斷。「有貨？ -> 出貨：有」會在線上寫「有」。")}</p>
         <p>{t("編號清單、Excel 表格、Mermaid 的流程圖、時序圖和狀態圖、整段 AI 回覆都可以直接貼。「如果有貨就出貨，否則通知客戶」會畫成兩條路。你的內容不會上傳。")}</p>
         <p>{t("內容還是一段文章？先請你用的 AI 整理成步驟，再把它的回覆整段貼回來。")}</p>
@@ -40,10 +40,10 @@ const t = (zh: string) => say(lang, zh);
         <button class="btn btn-sm" id="btnCompRedo" title={t("重做 (⇧⌘Z)")} aria-label={t("重做 (⇧⌘Z)")} hidden>↪</button>
         <button class="btn btn-sm" id="btnZoom">{t("⤢ 放大")}</button>
         <button class="btn btn-sm" id="btnMineFlip">{t("⇄ 換方向")}</button>
-        <select class="comp-select" id="minePaper" aria-label={t("版面")}>
+        <span class="inst-select" data-code="PAGE"><select class="comp-select" id="minePaper" aria-label={t("版面")}>
           <option value="">{t("版面自動")}</option>
           {papers.map(({ id, name }) => <option value={id}>{name[lang]}</option>)}
-        </select>
+        </select></span>
         <div class="preview-actions">
           <button class="btn" id="btnCompShare">{t("分享連結")}</button>
           <button class="btn" id="btnCompCopyImage">{t("複製圖片")}</button>
@@ -51,13 +51,22 @@ const t = (zh: string) => say(lang, zh);
           <details class="menu" id="moreMenu">
             <summary class="btn">{t("更多")}</summary>
             <div class="menu-list">
-              <button id="btnCompSvg">{t("下載 SVG")}</button>
-              <button id="btnCompHtml">{t("下載 HTML")}</button>
-              <button id="btnCompCopyPrompt">{t("複製給 AI")}</button>
-              <button id="btnCompTheme" title={t("給只能顯示 Mermaid 原本樣子的地方，例如 GitHub 和 Notion")}>{t("複製成 Mermaid 主題")}</button>
-              <button id="btnCompSave">{t("存成我的風格")}</button>
-              <button id="btnCompSaveNew" hidden>{t("另存成新的風格")}</button>
-              <button id="btnCompSubmit">{t("投稿到圖鑑")}</button>
+              <div class="menu-group" role="group" aria-label={t("下載")}>
+                <p class="menu-group-name" aria-hidden="true">EXPORT</p>
+                <button id="btnCompSvg" data-tag="SVG">{t("下載 SVG")}</button>
+                <button id="btnCompHtml" data-tag="HTML">{t("下載 HTML")}</button>
+              </div>
+              <div class="menu-group" role="group" aria-label={t("AI 與程式碼")}>
+                <p class="menu-group-name" aria-hidden="true">AI &amp; CODE</p>
+                <button id="btnCompCopyPrompt" data-tag="PROMPT">{t("複製給 AI")}</button>
+                <button id="btnCompTheme" data-tag="JSON" title={t("給只能顯示 Mermaid 原本樣子的地方，例如 GitHub 和 Notion")}>{t("複製成 Mermaid 主題")}</button>
+              </div>
+              <div class="menu-group" role="group" aria-label={t("圖鑑")}>
+                <p class="menu-group-name" aria-hidden="true">GALLERY</p>
+                <button id="btnCompSave" data-tag="LOCAL">{t("存成我的風格")}</button>
+                <button id="btnCompSaveNew" data-tag="NEW" hidden>{t("另存成新的風格")}</button>
+                <button id="btnCompSubmit" data-tag="GITHUB">{t("投稿到圖鑑")}</button>
+              </div>
             </div>
           </details>
         </div>
@@ -102,12 +111,12 @@ const t = (zh: string) => say(lang, zh);
       <div class="look-head"><h2>{t("主色")}</h2></div>
       <div class="c-swatch-row" id="mainColor"></div>
       <p class="color-note" id="colorNote" role="status"></p>
-      <details class="advanced" id="advanced">
-        <summary>{t("進階設定")}</summary>
+      <details class="advanced cover" id="advanced">
+        <summary><span class="cover-title">{t("進階設定")}</span><span class="cover-badge" id="layersBadge" aria-hidden="true">5 / 5 LAYERS · ACTIVE</span></summary>
         <section class="adv-section">
           <div class="adv-row">
             <h3 class="adv-title">{t("小裝飾")}</h3>
-            <button class="btn btn-sm" id="btnNoDecorations" hidden></button>
+            <button class="btn btn-sm latch-btn" id="btnNoDecorations" hidden></button>
           </div>
           <div class="decorations" id="decorations" role="group" aria-label={t("小裝飾")}></div>
           <p class="color-note" id="decorationNote" role="status"></p>

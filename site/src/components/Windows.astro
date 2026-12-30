@@ -48,8 +48,8 @@ const t = (zh: string) => say(lang, zh);
     <div class="modal-head">
       <div class="modal-title-group">
         <h2 class="modal-title">{t("風格對比")}</h2>
-        <div class="diagram-switch" id="compareDiagramSwitch">
-          {DIAGRAMS.map((diagram) => <button data-cmp-diag={diagram}>{diagramName(diagram, lang)}</button>)}
+        <div class="segmented compare-switch" id="compareDiagramSwitch" role="group" aria-label={t("示範圖")}>
+          {DIAGRAMS.map((diagram) => <button data-cmp-diag={diagram} aria-pressed="false">{diagramName(diagram, lang)}</button>)}
         </div>
       </div>
       <div class="modal-controls">
@@ -93,10 +93,13 @@ const t = (zh: string) => say(lang, zh);
 
 <dialog class="zoom-dialog" id="zoomDialog" aria-label={t("放大檢視")}>
   <div class="zoom-bar">
-    <button class="btn" id="btnZoomOut" aria-label={t("縮小")}>−</button>
-    <span id="zoomLevel" role="status">100%</span>
-    <button class="btn" id="btnZoomIn" aria-label={t("放大")}>+</button>
-    <button class="btn" id="btnZoomClose" aria-label={t("關閉")}>✕</button>
+    <button class="btn hw-btn" id="btnZoomOut" aria-label={t("縮小")}>−</button>
+    <div class="zoom-steps" id="zoomSteps" role="group" aria-label={t("縮放倍率")}>
+      {[50, 75, 100, 125, 150, 200].map((percent) => <button data-zoom={percent} aria-pressed={String(percent === 100)}>{percent}%</button>)}
+    </div>
+    <button class="btn hw-btn" id="btnZoomIn" aria-label={t("放大")}>+</button>
+    <span class="zoom-readout" id="zoomLevel" role="status">100%</span>
+    <button class="btn hw-btn" id="btnZoomClose" aria-label={t("關閉")}>✕</button>
   </div>
   <div class="zoom-body" id="zoomBody" tabindex="0" role="region" aria-label={t("放大檢視")}></div>
 </dialog>

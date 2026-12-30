@@ -1,6 +1,7 @@
 import { ENGLISH } from "../../interface";
 import type { Diagram } from "../../styles";
 import { byId, closest, keepFocus } from "../dom";
+import { renderLatch } from "../latch";
 import { isAsWritten, language, t } from "../language";
 import { allStyles, ownStyles } from "../own-styles";
 import { type ShownStyle, inShownOrder } from "../shown-styles";
@@ -42,9 +43,7 @@ export function renderGrid() {
   if (!favouriteCount()) filters.isOnlyFavourites = false;
   const onlyFavourites = byId("btnFavOnly");
   onlyFavourites.hidden = !favouriteCount();
-  onlyFavourites.textContent = t("★ 收藏 ({0})", favouriteCount());
-  onlyFavourites.classList.toggle("active", filters.isOnlyFavourites);
-  onlyFavourites.ariaPressed = String(filters.isOnlyFavourites);
+  renderLatch(onlyFavourites, t("★ 收藏 ({0})", favouriteCount()), filters.isOnlyFavourites);
 
   const found = foundStyles();
   const drawable = (all: ShownStyle[]) => all.filter((s) => s.recipe).length;

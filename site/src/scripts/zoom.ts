@@ -14,7 +14,9 @@ function setScale(wanted: number) {
   const shown = picture();
   if (shown) shown.style.width = `${Math.round(width * next)}px`;
   body.scrollTo(middle[0] * next - body.clientWidth / 2, middle[1] * next - body.clientHeight / 2);
-  byId("zoomLevel").textContent = `${Math.round(next * 100)}%`;
+  const percent = Math.round(next * 100);
+  byId("zoomLevel").textContent = `${percent}%`;
+  for (const step of byId("zoomSteps").querySelectorAll<HTMLElement>("[data-zoom]")) step.ariaPressed = String(Number(step.dataset.zoom) === percent);
 }
 
 export function openZoom(markup: string, background: string) {
@@ -69,6 +71,10 @@ export function startZoom() {
   const body = byId("zoomBody");
   byId("btnZoomIn").onclick = () => setScale(scale * 1.25);
   byId("btnZoomOut").onclick = () => setScale(scale / 1.25);
+  byId("zoomSteps").onclick = (e) => {
+    const percent = Number(closest(e, "[data-zoom]")?.dataset.zoom);
+    if (percent) setScale(percent / 100);
+  };
   body.onclick = zoomIntoClick;
   body.addEventListener("wheel", (e) => {
     if (!e.ctrlKey && !e.metaKey) return;
