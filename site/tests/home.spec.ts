@@ -131,14 +131,13 @@ test("the example on the home page opens in the maker as it is drawn there, top 
   expect(end.ink).not.toBe(step.ink);
 });
 
-test("the button on the home page starts a new diagram, and the one before is kept in the list and its style on its card", async ({ page }) => {
+test("the button on the home page starts a new diagram, and the one before is kept in the list and on its card", async ({ page }) => {
   await page.goto("./");
   await page.click("#btnModeComposer");
   await source(page).fill("請款：\n填單 -> 主管簽核\n主管簽核 -> 會計付款");
   await page.fill("#mineTitle", "我的請款");
   await page.selectOption("#minePaper", { index: 2 });
   await fromMenu(page, "#btnCompSave");
-  const own = await styleInUse(page).getAttribute("data-pick") ?? "";
   await page.locator("#mainColor [data-main]").nth(3).click();
   await page.click("#btnModeGallery");
   await page.fill("#heroText", "甲 -> 乙");
@@ -151,9 +150,11 @@ test("the button on the home page starts a new diagram, and the one before is ke
   await expect(page.locator("#btnCompUndo")).toBeHidden();
   await expect(page.locator("#mineSample optgroup").first().locator("option").first()).toHaveText("我的請款");
   await page.click("#btnModeGallery");
-  await page.click(`[data-use="${own}"]`);
-  await expect(styleInUse(page)).toHaveAttribute("data-pick", own);
-  await expect(page.locator("#btnCompSave")).toHaveText("更新這套風格");
+  await page.click(".card [data-open-own].card-use");
+  await expect(source(page)).toHaveValue("請款：\n填單 -> 主管簽核\n主管簽核 -> 會計付款");
+  await expect(page.locator("#mineTitle")).toHaveValue("我的請款");
+  await expect(page.locator("#minePaper")).not.toHaveValue("");
+  await expect(page.locator("#btnCompSave")).toHaveText("更新這張圖");
 });
 
 test("a template can be changed at once and never costs the visitor their own text", async ({ page }) => {

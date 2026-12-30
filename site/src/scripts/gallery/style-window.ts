@@ -1,17 +1,16 @@
 import { buildStandaloneHTML } from "../../../../core/draw/file.js";
-import { encodeRecipe } from "../../../../core/link.js";
 import { buildPromptFromRecipe } from "../../../../core/style/prompt.js";
 import { escapeHtml } from "../../../../core/text.js";
 import { local, localIn, specimenPath, stylePath } from "../../addresses";
 import { specimenIn, stylePrompt } from "../../documents/prompt";
 import { diagramWords, drawSample } from "../../pictures";
-import { DIAGRAMS, type Diagram, SPECIMENS, diagramName } from "../../styles";
+import { DIAGRAMS, type Diagram, diagramName } from "../../styles";
 import { setGlobalAccent } from "../accent";
-import { promptForAI, siteAddress, specAddress } from "../ask-ai";
+import { promptForAI, specAddress } from "../ask-ai";
 import { byId, closest, isNarrow } from "../dom";
 import { savePNG, saveSVG, svgInPage } from "../export";
 import { isEnglish, language, t } from "../language";
-import { styleById } from "../own-styles";
+import { styleById } from "../own-diagrams";
 import { drawInStyle, leaveWindow, updateAddress } from "../router";
 import { type ShownStyle, accentOf, isDrawn } from "../shown-styles";
 import { pictureIn } from "../style-picture";
@@ -74,7 +73,7 @@ export function chooseDiagram(diagram: Diagram) {
   updateAddress("replace");
 }
 export function step(by: 1 | -1) {
-  const all = foundStyles();
+  const all = foundStyles().filter((s) => styleById(s.id));
   if (!shown || !all.length) return;
   const at = all.findIndex((s) => s.id === shown?.style.id);
   showStyle(all[(at + by + all.length) % all.length].id, shown.diagram);
@@ -203,12 +202,10 @@ async function openSpecimen({ style, diagram }: { style: ShownStyle; diagram: Di
     tab.location.href = isEnglish() ? URL.createObjectURL(new Blob([specimenIn(await specimenPage(style, diagram), language(), style)], { type: "text/html" })) : address;
   } catch { tab.location.href = address; }
 }
-function shareStyle({ style, diagram }: { style: ShownStyle; diagram: Diagram }) {
-  const { id, origin, name, recipe } = style;
-  const own = origin === "own" && recipe
-    ? encodeRecipe({ name: name.zh, diagram: SPECIMENS.find((d) => d === diagram) ?? "architecture", recipe }) : "";
+function shareStyle({ style }: { style: ShownStyle }) {
+  const { id, origin, name } = style;
   const page = origin === "built-in" ? localIn(language(), stylePath(id)) : local(stylePath(id));
-  return shareLink(own ? `${siteAddress()}#r/${own}` : `${location.origin}${page}`, name[language()]);
+  return shareLink(`${location.origin}${page}`, name[language()]);
 }
 
 async function press(id: string, open: { style: ShownStyle; diagram: Diagram }) {

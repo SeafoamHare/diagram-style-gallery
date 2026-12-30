@@ -22,6 +22,7 @@ export interface Maker {
   isShowingLink(): boolean;
   render(): void;
   drawIn(styleId: string): void;
+  openOwn(id: string): boolean;
   open(styleId?: string): void;
   openRecipeLink(code: string): void;
   openDrawLink(hash: string): void;
@@ -82,6 +83,13 @@ export function goTo(next: View) {
 export function drawInStyle(id: string) {
   gallery.closeWindows();
   maker.drawIn(id);
+  show("composer");
+  updateAddress("add");
+}
+export function openOwnDiagram(id: string) {
+  gallery.closeWindows();
+  if (!maker.openOwn(id)) return;
+  maker.putPictureFirst(true);
   show("composer");
   updateAddress("add");
 }

@@ -136,6 +136,7 @@ function startTyping() {
     isTypedHere = true;
     if (old && now.length * 4 < old.length && now.length < 12) {
       if (readsAsDiagram(old)) setAside();
+      state.editingId = null;
       state.mine.focus = state.mine.dir = undefined;
       title().value = "";
     }

@@ -1,6 +1,8 @@
-import type { OwnDrawing, Planned, Recipe } from "../../../../core/types";
+import type { OwnDrawing, Planned } from "../../../../core/types";
 import type { DiagramKind } from "../../kinds";
-import { BASE_RECIPE } from "../own-styles";
+import { BASE_RECIPE, type Look } from "../own-diagrams";
+
+export type { Look };
 
 export interface MyDiagram extends OwnDrawing {
   isOwn: boolean;
@@ -8,15 +10,6 @@ export interface MyDiagram extends OwnDrawing {
   graph?: Planned["graph"];
   plan?: Planned["plan"];
   error?: Planned["error"];
-}
-export interface Look {
-  recipe: Recipe;
-  original: Recipe;
-  name: string;
-  baseId: string;
-  mainColor: string;
-  editingId: string | null;
-  ownHeroFill?: boolean;
 }
 interface State extends Look {
   kind: DiagramKind;

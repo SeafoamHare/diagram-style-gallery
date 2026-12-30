@@ -6,7 +6,7 @@ import { config } from "../../config";
 import { DIAGRAMS, type Diagram, categories, diagramName, uses } from "../../styles";
 import { homeTemplates } from "../../templates";
 import { type ShownStyle, accentOf, homeStyles } from "../shown-styles";
-import { pictureIn } from "../style-picture";
+import { pictureIn, savedPicture } from "../style-picture";
 
 
 export const heroStyleButtons = (current: string, lang: Lang) => homeStyles.map((style, index) => {
@@ -79,7 +79,9 @@ export interface CardState { index?: number; number?: number; span?: Span; diagr
 export function card(style: ShownStyle, lang: Lang, { index = 0, number = index + 1, span = "std", diagram = "everyday", isFavourite = false, isCompared = false }: CardState = {}) {
   const t = (zh: string, ...values: (string | number)[]) => say(lang, zh, ...values);
   const { id, origin, diagrams, recipe } = style;
-  const shown = diagrams.includes(diagram) ? diagram : diagrams[0];
+  const isOwn = Boolean(style.saved);
+  const shown = isOwn ? diagram : diagrams.includes(diagram) ? diagram : diagrams[0];
+  const opens = isOwn ? `data-open-own="${id}"` : `data-open-id="${id}" data-open-diag="${shown}"`;
   const badge = origin === "built-in" ? "" : `<span class="pill pill-custom">${t(origin === "own" ? "自訂" : "社群")}</span>`;
   const only = shown === diagram ? "" : `<span class="pill pill-note">${t("僅 {0}", diagrams.map((d) => diagramName(d, lang)).join("/"))}</span>`;
   const demo = recipe ? "" : `<span class="pill pill-note">${t("示範頁")}</span>`;
@@ -93,20 +95,20 @@ ${board < 0 ? "" : `<span class="corrugated-edge card-spine" aria-hidden="true">
 <span class="led" aria-hidden="true"></span>
 <span class="card-no">NO.${String(number).padStart(2, "0")}</span>
 ${zone ? `<span class="card-zone">${t(zone)}</span>` : ""}
-<span class="card-tools">
+<span class="card-tools">${isOwn ? "" : `
 <button class="icon-btn ${isFavourite ? "fav-on" : ""}" data-fav="${id}" aria-pressed="${isFavourite}" title="${favourite}" aria-label="${favourite}">${t(isFavourite ? "★ 已收藏" : "☆ 收藏")}</button>
-<button class="icon-btn ${isCompared ? "cmp-on" : ""}" data-cmp="${id}" aria-pressed="${isCompared}" title="${t("加入並排對比（最多 4 套）")}">${t(isCompared ? "✓ 對比中" : "＋ 對比")}</button>
+<button class="icon-btn ${isCompared ? "cmp-on" : ""}" data-cmp="${id}" aria-pressed="${isCompared}" title="${t("加入並排對比（最多 4 套）")}">${t(isCompared ? "✓ 對比中" : "＋ 對比")}</button>`}
 </span>
 </div>
 <div class="card-stage">
-<a class="stage-link" href="#style/${id}/${shown}" data-open-id="${id}" data-open-diag="${shown}">${pictureIn(style, shown, "card", lang, index < 3)}</a>
+<a class="stage-link" href="${isOwn ? "#composer" : `#style/${id}/${shown}`}" ${opens}>${isOwn ? savedPicture(style) : pictureIn(style, shown, "card", lang, index < 3)}</a>
 <div class="stage-badges">${badge}${demo}${only}</div>
 ${taped.includes(id) ? `<span class="kraft-tape" aria-hidden="true"></span>` : ""}
 </div>
 <div class="card-body">
 <div class="card-title-row">
 <div>
-<h2 class="card-title" data-open-id="${id}" data-open-diag="${shown}"${style.builtIn?.added ? ` data-added="${style.builtIn.added}"` : ""}>${escapeHtml(style.name[lang])}</h2>
+<h2 class="card-title" ${opens}${style.builtIn?.added ? ` data-added="${style.builtIn.added}"` : ""}>${escapeHtml(style.name[lang])}</h2>
 ${makerOf(style, lang) || (origin === "own" ? `<div class="card-kept">${t("只在這台裝置，隨時可能會消失")}</div>` : `<div class="card-en">${escapeHtml(style.inspiration[lang])}</div>`)}
 </div>${origin === "own" ? `
 <div class="card-own">
@@ -118,8 +120,8 @@ ${makerOf(style, lang) || (origin === "own" ? `<div class="card-kept">${t("只�
 ${span === "tall" ? specimen(style, lang) : ""}
 </div>
 <div class="card-actions-row">
-<button class="card-use" data-use="${id}">${t("用這套畫我的圖")}<span aria-hidden="true"> →</span></button>
-<button class="card-spec" data-open-id="${id}" data-open-diag="${shown}">${t("檢視規格")}</button>
+${isOwn ? `<button class="card-use" ${opens}>${t("打開這張圖")}<span aria-hidden="true"> →</span></button>` : `<button class="card-use" data-use="${id}">${t("用這套畫我的圖")}<span aria-hidden="true"> →</span></button>
+<button class="card-spec" ${opens}>${t("檢視規格")}</button>`}
 </div>
 ${paletteStrip(style, lang)}
 </article>`;

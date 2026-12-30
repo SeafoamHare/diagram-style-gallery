@@ -2,11 +2,11 @@ import type { DiagramKind } from "../../kinds";
 import { type Diagram, DIAGRAMS } from "../../styles";
 import { byId, closest, keepFocus, onNarrowChange, opensNewTab } from "../dom";
 import { isAsWritten, onLanguageChange, t } from "../language";
-import { deleteOwnStyle, onOwnStylesChange, renameOwnStyle, styleById } from "../own-styles";
-import { type Gallery, drawInStyle, drawNewDiagram, isInMaker, startFromTemplate, startOwnDiagram, updateAddress } from "../router";
+import { deleteOwnDiagram, onOwnDiagramsChange, ownDiagramById, renameOwnDiagram, styleById } from "../own-diagrams";
+import { type Gallery, drawInStyle, drawNewDiagram, isInMaker, openOwnDiagram, startFromTemplate, startOwnDiagram, updateAddress } from "../router";
 import { copyText, toast } from "../toast";
 import { closeComparison, compareAddress, hideComparison, isComparing, renderComparison, showComparison, startComparison } from "./compare-window";
-import { compareOnly, comparedStyles, showDock, toggleCompared } from "./compared";
+import { compareOnly, showDock, toggleCompared } from "./compared";
 import { isFavourite, onFavouritesElsewhere, setFavourite } from "./favourites";
 import { renderFilters, renderGrid, startFilters } from "./grid";
 import { startHall } from "./hall";
@@ -23,23 +23,22 @@ function toggleFavourite(id: string) {
 function toggleInComparison(id: string) {
   if (toggleCompared(id)) keepFocus(`[data-cmp="${id}"]`, renderGrid);
 }
-function renameStyle(id: string) {
-  const name = window.prompt(t("新的名稱："), styleById(id)?.name.zh)?.trim().slice(0, 60);
-  if (name) renameOwnStyle(id, name);
+function renameDiagram(id: string) {
+  const name = window.prompt(t("新的名稱："), ownDiagramById(id)?.name.zh)?.trim().slice(0, 60);
+  if (name) renameOwnDiagram(id, name);
 }
-function deleteStyle(id: string) {
-  if (!window.confirm(t("確定要刪除這套自訂風格嗎？"))) return;
-  setFavourite(id, false);
-  compareOnly(comparedStyles().map((s) => s.id).filter((x) => x !== id));
-  toast(t(deleteOwnStyle(id) ? "已刪除自訂風格" : "刪除失敗：瀏覽器已停用儲存"));
+function deleteDiagram(id: string) {
+  if (!window.confirm(t("確定要刪除這張圖嗎？"))) return;
+  toast(t(deleteOwnDiagram(id) ? "已刪除這張圖" : "刪除失敗：瀏覽器已停用儲存"));
 }
 
 const ON_CLICK: [selector: string, run: (data: DOMStringMap, el: HTMLElement) => void][] = [
   ["[data-copy-hex]", ({ copyHex = "", copyName }) => copyText(copyHex, `${copyName} ${copyHex}`)],
   ["[data-use]", ({ use = "" }) => drawInStyle(use)],
   ["[data-zoom-inspected]", zoomIntoStyle],
-  ["[data-rename-custom]", ({ renameCustom = "" }) => renameStyle(renameCustom)],
-  ["[data-del-custom]", ({ delCustom = "" }) => deleteStyle(delCustom)],
+  ["[data-rename-custom]", ({ renameCustom = "" }) => renameDiagram(renameCustom)],
+  ["[data-del-custom]", ({ delCustom = "" }) => deleteDiagram(delCustom)],
+  ["[data-open-own]", ({ openOwn = "" }) => openOwnDiagram(openOwn)],
   ["[data-fav]", ({ fav = "" }) => toggleFavourite(fav)],
   ["[data-cmp]", ({ cmp = "" }) => toggleInComparison(cmp)],
   ["[data-remove-cmp]", ({ removeCmp = "" }) => toggleInComparison(removeCmp)],
@@ -109,7 +108,7 @@ export function startGallery(): Gallery {
   document.addEventListener("keydown", onKey);
   onNarrowChange(renderStyle);
   onLanguageChange(renderAll);
-  onOwnStylesChange(() => { renderFilters(); renderGrid(); });
+  onOwnDiagramsChange(() => { renderFilters(); renderGrid(); });
   onFavouritesElsewhere(() => { renderGrid(); renderSidebar(); });
   return {
     address: () => styleAddress() || compareAddress(),

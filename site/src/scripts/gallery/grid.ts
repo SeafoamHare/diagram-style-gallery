@@ -3,7 +3,7 @@ import type { Diagram } from "../../styles";
 import { byId, closest, keepFocus } from "../dom";
 import { renderLatch } from "../latch";
 import { isAsWritten, language, t } from "../language";
-import { allStyles, ownStyles } from "../own-styles";
+import { allStyles, ownDiagrams } from "../own-diagrams";
 import { type ShownStyle, inShownOrder } from "../shown-styles";
 import { card, categoriesOf, categoryTabs, curatedSpans, diagramOptions, inviteCard, useOptions } from "./cards";
 import { isCompared } from "./compared";
@@ -12,7 +12,7 @@ import { favouriteCount, isFavourite } from "./favourites";
 const NO_FILTERS = { category: "all", mode: "all", use: "all", query: "", isOnlyFavourites: false };
 let filters = { ...NO_FILTERS };
 let diagram: Diagram = "everyday";
-let isUntouched = isAsWritten() && !ownStyles().length && !favouriteCount();
+let isUntouched = isAsWritten() && !ownDiagrams().length && !favouriteCount();
 
 export const chosenDiagram = () => diagram;
 

@@ -1,6 +1,6 @@
 import { byId, closest } from "../dom";
 import { onLanguageChange } from "../language";
-import { onOwnStylesChange, reloadOwnStyles, styleById } from "../own-styles";
+import { onOwnDiagramsChange, reloadOwnDiagrams, styleById } from "../own-diagrams";
 import { type Maker, updateAddress } from "../router";
 import { KEYS } from "../storage";
 import { startBoxEditor } from "./box-editor";
@@ -8,13 +8,13 @@ import { startDecorationPanel } from "./decoration-panel";
 import { startLineEditor } from "./line-editor";
 import { drawAgain, loadDiagrams, onPhoneTurned, openTemplateId, readsAsDiagram, reloadOlder, startAnew, useTemplate, useText } from "./diagram";
 import { forgetAll } from "./history";
-import { startKeeping } from "./keep-style";
+import { openOwnDiagram, startKeeping } from "./keep-style";
 import { openDrawLink, openRecipeLink } from "./links";
 import { startMaterialsPanel } from "./materials-panel";
 import { startMoreMenu } from "./more-menu";
 import { startPreview } from "./preview";
 import { changed, pictureChanged, state } from "./state";
-import { followOwnStyles, loadStartStyle, pickStyle, restoreStyle } from "./style";
+import { followOwnDiagrams, loadStartStyle, pickStyle, restoreStyle } from "./style";
 import { startStylePanel } from "./style-panel";
 import { startTakeAway } from "./take-away";
 import { startTextPanel } from "./text-panel";
@@ -25,7 +25,7 @@ function followOtherTabs({ key }: StorageEvent) {
     else reloadOlder();
   } else if (key === KEYS.draftStyle) {
     if (state.isBorrowed || !restoreStyle()) return;
-  } else if (key === KEYS.ownStyles) reloadOwnStyles();
+  } else if (key === KEYS.ownDiagrams) reloadOwnDiagrams();
   else return;
   changed();
 }
@@ -52,7 +52,7 @@ export function startMaker(): Maker {
   startMoreMenu();
   changed();
   onLanguageChange(() => { drawAgain(); changed(); });
-  onOwnStylesChange(() => { followOwnStyles(); changed(); });
+  onOwnDiagramsChange(() => { followOwnDiagrams(); changed(); });
   onPhoneTurned(drawForScreen);
   addEventListener("storage", followOtherTabs);
   return {
@@ -63,6 +63,7 @@ export function startMaker(): Maker {
       pickStyle(styleId);
       changed();
     },
+    openOwn: openOwnDiagram,
     open(styleId = "") {
       if (styleById(styleId)) pickStyle(styleId);
       changed();

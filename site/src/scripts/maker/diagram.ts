@@ -96,6 +96,7 @@ export function claim() {
 
 export function showBorrowed(drawing: OwnDrawing) {
   setAside();
+  state.editingId = null;
   state.mine.isSample = true;
   draw(drawing, false);
 }
@@ -115,7 +116,7 @@ export function useTemplate(id: string) {
 export const isUntouched = () => !hasWords() || isAnyExample(state.mine.source) || Boolean(templateIn(state.mine));
 
 function bringBack(one: OwnDrawing) {
-  state.isTextFromLink = false;
+  Object.assign(state, { isTextFromLink: false, editingId: null });
   drawOwn(one);
   claim();
   changed();
@@ -124,6 +125,11 @@ export function useOlder(one: OwnDrawing) {
   remember("drawing");
   setAside();
   state.older = saveOlder(state.older.filter((x) => x.source !== one.source));
+  bringBack(one);
+}
+export function openSaved(one: OwnDrawing) {
+  remember("drawing");
+  setAside();
   bringBack(one);
 }
 
@@ -135,6 +141,7 @@ export function useText(source: string, chosen: Partial<OwnDrawing> = {}, kind?:
   const { title, focus, dir, paper, decorations, looks } = state.mine;
   const [old, now] = [linesOf(state.mine.source), linesOf(source)];
   const isEdited = [...now].filter((line) => old.has(line)).length * 2 > Math.max(old.size, now.size);
+  if (!isEdited) state.editingId = null;
   drawOwn({ source, paper, ...(isEdited ? { title, focus, dir, decorations, looks } : { title: "" }), ...chosen });
   countDrawn();
   state.isTextFromLink = false;
@@ -146,7 +153,7 @@ export function startAnew(source: string, chosen: Partial<OwnDrawing> = {}, kind
   if (kind) state.kind = kind;
   drawOwn({ source, title: "", ...chosen });
   countDrawn();
-  state.isTextFromLink = false;
+  Object.assign(state, { isTextFromLink: false, editingId: null });
   claim();
 }
 export function typed(source: string, title: string) {

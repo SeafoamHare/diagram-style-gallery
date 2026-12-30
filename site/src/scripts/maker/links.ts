@@ -3,7 +3,7 @@ import { findStyleId } from "../../../../core/style/find.js";
 import type { Shared } from "../../../../core/types";
 import { defaultStyle, moodStyles } from "../../styles";
 import { t } from "../language";
-import { BASE_RECIPE } from "../own-styles";
+import { BASE_RECIPE } from "../own-diagrams";
 import { updateAddress } from "../router";
 import { publicStyles } from "../shown-styles";
 import { toast } from "../toast";
