@@ -1,6 +1,6 @@
 import type { Page } from "playwright/test";
 import { config, gallery, recipeOf, templates } from "../../tests/content.js";
-import { SITE, boxes, copiedBy, expect, fromMenu, open, picture, source, styleInUse, test } from "./helpers";
+import { SITE, boxes, copiedBy, expect, fromMenu, open, picture, source, styleInUse, takeLastOlder, test } from "./helpers";
 const heroStatus = (page: Page) => page.locator("#heroStatus");
 
 
@@ -148,7 +148,6 @@ test("the button on the home page starts a new diagram, and the one before is ke
   await expect(page.locator("#minePaper")).toHaveValue("");
   await expect(page.locator('#mainColor [aria-pressed="true"]')).toHaveAttribute("data-main", "");
   await expect(styleInUse(page)).toHaveAttribute("data-pick", await page.locator("[data-hero].active").getAttribute("data-hero") ?? "");
-  await expect(page.locator("#btnMineRestore")).toBeHidden();
   await expect(page.locator("#btnCompUndo")).toBeHidden();
   await expect(page.locator("#mineSample optgroup").first().locator("option").first()).toHaveText("我的請款");
   await page.click("#btnModeGallery");
@@ -169,7 +168,7 @@ test("a template can be changed at once and never costs the visitor their own te
   await expect(picture(page)).not.toContainText("我的第二步");
   await page.selectOption("#mineSample", "login");
   await expect(picture(page)).toContainText("會員登入");
-  await page.click("#btnMineRestore");
+  await takeLastOlder(page);
   await expect(source(page)).toHaveValue("我的第一步\n我的第二步");
 });
 

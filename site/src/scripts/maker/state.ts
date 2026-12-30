@@ -24,7 +24,6 @@ interface State extends Look {
   older: OwnDrawing[];
   isBorrowed: boolean;
   isTextFromLink: boolean;
-  isNew: boolean;
 }
 
 export const locked = new Set<string>();
@@ -35,7 +34,6 @@ export const state: State = {
   older: [],
   isBorrowed: false,
   isTextFromLink: false,
-  isNew: false,
 };
 export const boxNamed = (id: string) => state.mine.graph?.nodes.find((n: { id: string }) => n.id === id);
 export const zoneNamed = (id: string) => state.mine.graph?.clusters?.find((c: { id: string }) => c.id === id);

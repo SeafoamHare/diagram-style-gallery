@@ -10,7 +10,7 @@ import { isInMaker, updateAddress } from "../router";
 import { count } from "../visits";
 import { type Drawing, remember } from "./history";
 import { orRefuse } from "../refuse";
-import { readDiagram, readDraft, readOlder, saveDiagram, saveOlder, toKeep } from "./saved";
+import { readDiagram, readOlder, saveDiagram, saveOlder, toKeep } from "./saved";
 import { changed, pictureChanged, state } from "./state";
 
 const PHONE_PAGE = 380;
@@ -77,7 +77,6 @@ export const openTemplateId = () => (!state.isBorrowed && !state.mine.isOwn ? te
 export const olderOnes = () => state.older.filter((one) => one.source !== state.mine.source);
 export function setAside() {
   if (!state.mine.isOwn || !hasWords() || templateIn(state.mine) || isAnyExample(state.mine.source)) return;
-  state.isNew = false;
   state.older = saveOlder([...olderOnes(), toKeep(state.mine)]);
 }
 export function forgetOlder() {
@@ -116,7 +115,7 @@ export function useTemplate(id: string) {
 export const isUntouched = () => !hasWords() || isAnyExample(state.mine.source) || Boolean(templateIn(state.mine));
 
 function bringBack(one: OwnDrawing) {
-  Object.assign(state, { isTextFromLink: false, isNew: false });
+  state.isTextFromLink = false;
   drawOwn(one);
   claim();
   changed();
@@ -126,16 +125,6 @@ export function useOlder(one: OwnDrawing) {
   setAside();
   state.older = saveOlder(state.older.filter((x) => x.source !== one.source));
   bringBack(one);
-}
-export function swapWithLast() {
-  const rest = olderOnes();
-  const last = rest.pop();
-  if (!last) return;
-  remember("drawing");
-  if (state.isBorrowed) Object.assign(state, readDraft());
-  state.isBorrowed = false;
-  state.older = saveOlder(state.mine.isOwn && hasWords() ? [toKeep(state.mine), ...rest] : rest);
-  bringBack(last);
 }
 
 const linesOf = (text: string) => new Set(text.split("\n").map((line) => line.trim()).filter(Boolean));
@@ -157,7 +146,7 @@ export function startAnew(source: string, chosen: Partial<OwnDrawing> = {}, kind
   if (kind) state.kind = kind;
   drawOwn({ source, title: "", ...chosen });
   countDrawn();
-  Object.assign(state, { isTextFromLink: false, isNew: true });
+  state.isTextFromLink = false;
   claim();
 }
 export function typed(source: string, title: string) {

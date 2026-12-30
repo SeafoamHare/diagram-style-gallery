@@ -1,7 +1,7 @@
 import type { Page } from "playwright/test";
 import { buildWithSubmission } from "../../tests/built-copy.js";
 import { recipeOf } from "../../tests/content.js";
-import { copiedBy, expect, fromMenu, open, picture, source, stored, styleInUse, test } from "./helpers";
+import { copiedBy, expect, fromMenu, olderInList, open, picture, source, stored, styleInUse, test } from "./helpers";
 
 const own = (page: Page) => page.locator(".card .pill-custom");
 const toast = (page: Page) => page.locator("#toast");
@@ -183,7 +183,7 @@ test("a template does not cover up the visitor's own diagram", async ({ page }) 
   await expect(styleInUse(page)).toHaveAttribute("data-pick", "mondrian");
   await open(page, "./#composer");
   await expect(source(page)).toHaveValue("一 -> 二");
-  await expect(page.locator("#btnMineRestore")).toBeHidden();
+  await expect(olderInList(page)).toHaveCount(0);
 });
 
 test("an accepted style is shown with its maker, its own words and its own page", async ({ page, baseURL }) => {

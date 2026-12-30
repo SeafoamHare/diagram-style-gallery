@@ -11,7 +11,7 @@ import { updateAddress } from "../router";
 import { selectLine as selectInBox, showLines, showProblem, textButton } from "../text-status";
 import { copyText, toast } from "../toast";
 import { count } from "../visits";
-import { changeDiagram, draw, drawTyped, exampleText, forgetOlder, hasWords, isUntouched, olderOnes, readText, readsAsDiagram, setAside, swapWithLast, typed, useExample, useOlder, useTemplate, useText } from "./diagram";
+import { changeDiagram, draw, drawTyped, exampleText, forgetOlder, hasWords, isUntouched, olderOnes, readText, readsAsDiagram, setAside, typed, useExample, useOlder, useTemplate, useText } from "./diagram";
 import { linkErrorPrompt, promptNow, rewritePrompt } from "./prompts";
 import { onChange, onPictureChange, pictureChanged, state } from "./state";
 
@@ -108,7 +108,6 @@ function renderText(isTyping = false) {
   byId("btnMineFlip").hidden = isSample || graph?.kind === "sequence";
   byId<HTMLSelectElement>("minePaper").value = paper ?? "";
   byId("btnMineClear").hidden = !hasWords();
-  byId("btnMineRestore").hidden = state.isNew || !olderOnes().length;
   const ask = byId("btnMineAsk");
   ask.hidden = !error || !(isBrokenLink() || HELPED_BY_AI.includes(error.code));
   ask.textContent = ask.hidden ? "" : t(isBrokenLink() ? "把錯誤複製給 AI" : error?.code === "unsupported" ? "複製給 AI 畫" : "請 AI 整理成步驟");
@@ -153,8 +152,9 @@ function startTyping() {
     const isNewDiagram = isWholeDiagram(text) || ((!isTypedHere || replacesAll) && readsAsDiagram(text));
     if (!box.value.trim() || !isNewDiagram) return;
     e.preventDefault();
+    const last = state.older.at(-1);
     useText(text);
-    if (!byId("btnMineRestore").hidden) toast(t("已換成新貼的圖，舊的可以按「換回」"));
+    if (state.older.at(-1) !== last) toast(t("已換成新貼的圖，舊的收在「我的舊圖」"));
   });
 }
 
@@ -183,7 +183,6 @@ export function startTextPanel() {
     choose(byId<HTMLSelectElement>("mineSample").value);
     updateAddress("replace");
   };
-  byId("btnMineRestore").onclick = swapWithLast;
   byId("makerKinds").onclick = (e) => {
     const chosen = closest(e, `[${MAKER_KIND}]`)?.getAttribute(MAKER_KIND) as DiagramKind | undefined;
     if (!chosen || chosen === state.kind) return;
