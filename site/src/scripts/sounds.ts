@@ -1,4 +1,5 @@
 import { byId, closest } from "./dom";
+import { renderLatch } from "./latch";
 import { KEYS, read, write } from "./storage";
 
 const CONTROLS = "button, a, select, summary, label";
@@ -22,10 +23,7 @@ function tick() {
 }
 
 function render() {
-  const button = byId("btnSfx");
-  button.ariaPressed = String(isOn);
-  const state = button.querySelector(".hw-state");
-  if (state) state.textContent = `SFX: ${isOn ? "ON" : "OFF"}`;
+  renderLatch(byId("btnSfx"), "SFX", isOn);
 }
 
 export function startSounds() {

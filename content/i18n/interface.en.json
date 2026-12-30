@@ -436,5 +436,9 @@
   "改哪裡": "Apply to",
   "全部分區": "All zones",
   "全部節點": "All nodes",
-  "只改「{0}」": "Only “{0}”"
+  "只改「{0}」": "Only “{0}”",
+  "AI 與程式碼": "AI and code",
+  "圖鑑": "Gallery",
+  "縮放倍率": "Zoom level",
+  "鎖住這層，隨機混搭時不換": "Lock this layer so shuffling leaves it"
 }

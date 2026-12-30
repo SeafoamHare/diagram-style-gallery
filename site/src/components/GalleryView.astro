@@ -73,13 +73,13 @@ const cards = shown.map((style, index) => card(style, lang, { index, span: spans
             <span class="icon" aria-hidden="true">⌕</span>
             <input type="search" id="searchInput" aria-label={t("搜尋風格")} placeholder={t("搜尋風格")} autocomplete="off" />
           </div>
-          <select class="comp-select" id="useSelect" aria-label={t("用途")} set:html={useOptions(lang)}></select>
-          <select class="comp-select" id="modeSelect" aria-label={t("明暗")}>
+          <span class="inst-select" data-code="USE"><select class="comp-select" id="useSelect" aria-label={t("用途")} set:html={useOptions(lang)}></select></span>
+          <span class="inst-select" data-code="MODE"><select class="comp-select" id="modeSelect" aria-label={t("明暗")}>
             <option value="all">{t("深淺不限")}</option>
             <option value="light">{t("淺色")}</option>
             <option value="dark">{t("深色")}</option>
-          </select>
-          <select class="comp-select" id="diagramSelect" aria-label={t("示範圖")} set:html={diagramOptions(lang)}></select>
+          </select></span>
+          <span class="inst-select" data-code="DIAG"><select class="comp-select" id="diagramSelect" aria-label={t("示範圖")} set:html={diagramOptions(lang)}></select></span>
         </div>
       </div>
       <p class="result-meta" id="resultMeta" role="status"></p>

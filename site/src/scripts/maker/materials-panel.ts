@@ -229,14 +229,15 @@ const scopedSummary = (scope: Scope, summary: (r: Recipe) => string) => (r: Reci
   return item ? escapeHtml(t("只改「{0}」", item.name.slice(0, 40))) : summary(r);
 };
 
-interface LayerView { id: Layer; name: string; summary(recipe: Recipe): string; body(recipe: Recipe): string }
+interface LayerView { id: Layer; name: string; summary(recipe: Recipe): string; body(recipe: Recipe): string; isDrawn?(recipe: Recipe): boolean }
 const LAYERS: LayerView[] = [
-  { id: "wall", name: "底牆材質", body: wallBody, summary: (r) => `${short("wallTexture", r.wallTexture)} · ${r.wallColor}` },
-  { id: "light", name: "空間光影", body: lightBody, summary: (r) => `${short("lightMode", r.lightMode)} · ${short("shadowMode", r.shadowMode)}` },
-  { id: "glass", name: "分區", body: scoped("glass", glassBody), summary: scopedSummary("glass", glassSummary) },
+  { id: "wall", name: "底牆材質", body: wallBody, summary: (r) => `${short("wallTexture", r.wallTexture)} · ${r.wallColor}`, isDrawn: (r) => r.wallTexture !== "none" },
+  { id: "light", name: "空間光影", body: lightBody, summary: (r) => `${short("lightMode", r.lightMode)} · ${short("shadowMode", r.shadowMode)}`, isDrawn: (r) => r.lightMode !== "none" || r.shadowMode !== "none" },
+  { id: "glass", name: "分區", body: scoped("glass", glassBody), summary: scopedSummary("glass", glassSummary), isDrawn: (r) => fillOf(r) !== "none" || Boolean(edgeOf(r)) },
   { id: "nodes", name: "節點", body: scoped("nodes", nodesBody), summary: scopedSummary("nodes", nodesSummary) },
   { id: "colors", name: "色彩、動線與字體", body: coloursBody, summary: (r) => `${r.accentColor} / ${r.linkColor} · ${r.titleFont}` },
 ];
+const drawnLayers = (recipe: Recipe) => LAYERS.filter(({ isDrawn }) => !isDrawn || isDrawn(recipe)).length;
 
 function layerCard({ id, name, summary, body }: LayerView, index: number) {
   const isOpen = opened.has(id);
@@ -251,7 +252,7 @@ function layerCard({ id, name, summary, body }: LayerView, index: number) {
           </div>
         </div>
         <div class="layer-head-right">
-          <button class="lock-btn ${isLocked(id) ? "locked" : ""}" data-lock="${id}" title="${t(isLocked(id) ? "已鎖定（混搭時不變更）" : "未鎖定")}" aria-label="${t(isLocked(id) ? "已鎖定（混搭時不變更）" : "未鎖定")}" aria-pressed="${isLocked(id)}">${isLocked(id) ? LOCKED : UNLOCKED}</button>
+          <button class="rocker-switch ${isLocked(id) ? "locked" : ""}" role="switch" data-lock="${id}" title="${t(isLocked(id) ? "已鎖定（混搭時不變更）" : "未鎖定")}" aria-label="${t("鎖住這層，隨機混搭時不換")}" aria-checked="${isLocked(id)}"><span class="rocker-icon" aria-hidden="true">${isLocked(id) ? LOCKED : UNLOCKED}</span><span class="rocker-track" aria-hidden="true"><span class="rocker-knob"></span></span></button>
           <span class="chev">${isOpen ? "▾" : "▸"}</span>
         </div>
       </div>
@@ -269,6 +270,7 @@ function focusedIn(drawer: HTMLElement) {
 let drawn = "";
 let isDragging = false;
 function render() {
+  byId("layersBadge").textContent = `${drawnLayers(state.recipe)} / ${LAYERS.length} LAYERS · ACTIVE`;
   const drawer = byId("composerDrawer");
   const html = LAYERS.map(layerCard).join("");
   if (html === drawn) return;

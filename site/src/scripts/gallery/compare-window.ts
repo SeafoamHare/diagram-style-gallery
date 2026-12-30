@@ -44,7 +44,10 @@ export function hideComparison() {
 export const closeComparison = () => leaveWindow(hideComparison);
 
 export function renderComparison() {
-  for (const button of document.querySelectorAll<HTMLElement>("#compareDiagramSwitch button")) button.classList.toggle("active", button.dataset.cmpDiag === diagram);
+  for (const button of document.querySelectorAll<HTMLElement>("#compareDiagramSwitch button")) {
+    button.classList.toggle("active", button.dataset.cmpDiag === diagram);
+    button.ariaPressed = String(button.dataset.cmpDiag === diagram);
+  }
   byId("btnCmpGrid").classList.toggle("active", !isSplit);
   byId("btnCmpSplit").classList.toggle("active", isSplit);
   byId("btnCmpShare").style.display = comparedStyles().some((s) => s.origin === "own") ? "none" : "";
