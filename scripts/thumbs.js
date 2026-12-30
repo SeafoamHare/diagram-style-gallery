@@ -64,7 +64,6 @@ const everyday = ({ id, recipe }, lang) => renderUserDiagram(recipe, `og-${id}`,
 
 function siteCard(lang) {
   const { heading, lead, tags } = pages[lang].home.card;
-  const fill = (text) => text.replace("{0}", drawable.length);
   const pictures = cardStyles.map((style) => `<figure>${everyday(style, lang)}</figure>`).join("");
   return sheet(`${homeCss}
     body{width:1200px;height:630px;overflow:hidden;min-height:0;position:relative}
@@ -81,7 +80,7 @@ function siteCard(lang) {
     figure:nth-of-type(2){left:196px;top:166px;transform:rotate(3deg)}
     figure:nth-of-type(3){left:60px;top:318px;transform:rotate(-2deg)}`,
   `<div class="bg-layer" id="concrete-wall"></div><div class="bg-layer" id="concrete-grain"></div>
-  <section><mark>Diagram Style Gallery</mark><h1>${heading.replaceAll("\n", "<br>")}</h1><p>${fill(lead)}</p><ul>${tags.map((tag) => `<li>${fill(tag)}</li>`).join("")}</ul></section>
+  <section><mark>Diagram Style Gallery</mark><h1>${heading.replaceAll("\n", "<br>")}</h1><p>${lead}</p><ul>${tags.map((tag) => `<li>${tag}</li>`).join("")}</ul></section>
   <div class="fan">${pictures}</div>`);
 }
 function templateCard({ text, w, h }, lang, heading) {
