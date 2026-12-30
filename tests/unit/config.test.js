@@ -10,7 +10,7 @@ const list = { type: "array", items: { type: "string" } };
 const group = (properties) => ({ type: "object", properties, additionalProperties: false });
 const KINDS = { architecture: undefined, sequence: "sequence", state: "state" };
 const kinds = group(Object.fromEntries(Object.keys(KINDS).map((kind) => [kind, { type: "string" }])));
-const CONFIG = group({ defaultStyle: { type: "string" }, home: group({ styles: list, templates: list, kinds }), gallery: group({ mix: list }), shareCard: group({ styles: list }) });
+const CONFIG = group({ defaultStyle: { type: "string" }, home: group({ styles: list, templates: list, kinds }), gallery: group({ mix: list, boards: list, kraft: list, tape: list }), shareCard: group({ styles: list }) });
 
 const drawable = gallery.styles.map((id) => ({ id, ...json(`styles/${id}/style.json`) })).filter((style) => style.recipe);
 const families = gallery.categories.map(({ id }) => id);
@@ -42,11 +42,12 @@ test("what config.json names comes first, in its order", () => {
 });
 
 test("an id that is gone from config.json is mentioned and does no harm", (t) => {
-  const { defaultStyle, home = {}, gallery: { mix = [] } = {}, shareCard = {} } = config;
+  const { defaultStyle, home = {}, gallery: { mix = [], boards = [], kraft = [], tape = [] } = {}, shareCard = {} } = config;
   for (const [setting, wanted, known] of [
     ["defaultStyle", defaultStyle ? [defaultStyle] : [], idsOf(drawable)], ["home.styles", home.styles ?? [], idsOf(drawable)],
     ["home.templates", home.templates ?? [], idsOf(templates)], ["home.kinds", Object.values(home.kinds ?? {}), idsOf(templates)],
-    ["gallery.mix", mix, families], ["shareCard.styles", shareCard.styles ?? [], idsOf(drawable)],
+    ["gallery.mix", mix, families], ["gallery.boards", boards, gallery.styles], ["gallery.kraft", kraft, gallery.styles],
+    ["gallery.tape", tape, gallery.styles], ["shareCard.styles", shareCard.styles ?? [], idsOf(drawable)],
   ]) {
     const gone = wanted.filter((id) => !known.includes(id));
     if (gone.length) t.diagnostic(`config.json, ${setting}: there is no "${gone.join('", "')}", so others are used`);

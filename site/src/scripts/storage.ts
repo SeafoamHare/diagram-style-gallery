@@ -7,6 +7,8 @@ export const KEYS = {
   olderDiagrams: "dsg_my_diagram_kept_v1",
   draftStyle: "dsg_draft_style_v1",
   starAsked: "dsg_star_asked_v1",
+  sounds: "dsg_sounds_v1",
+  hall: "dsg_hall_v1",
 };
 type Key = (typeof KEYS)[keyof typeof KEYS];
 

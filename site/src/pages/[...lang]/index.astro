@@ -2,7 +2,7 @@
 import type { InferGetStaticPropsType } from "astro";
 import { GOOGLE_FONTS_LINK } from "../../../../core/draw/fonts.js";
 import { REPO } from "../../../../core/project.js";
-import { HTML_LANG, OTHER, ROUTES, local, localIn, stylePath } from "../../addresses";
+import { ABOUT_PATH, HTML_LANG, OTHER, ROUTES, local, localIn, stylePath } from "../../addresses";
 import GalleryView from "../../components/GalleryView.astro";
 import MakerView from "../../components/MakerView.astro";
 import Windows from "../../components/Windows.astro";
@@ -33,17 +33,28 @@ const t = (zh: string) => say(lang, zh);
       page.dataset.theme = (theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark" ? "dark" : "light";
     </script>
   </Fragment>
+  <div class="bg-layer" id="concrete-wall" aria-hidden="true"></div>
+  <div class="bg-layer" id="concrete-grain" aria-hidden="true"></div>
+  <div class="bg-layer" id="skylight-glow" aria-hidden="true"></div>
   <a class="skip-link" href="#galleryGrid">{t("跳到圖鑑")}</a>
 
-  <header class="site-header" data-bg>
-    <p class="brand-title"><a href={localIn(lang, "")} id="brandHome">{NAME}</a></p>
-    <div class="header-actions">
-      <button class="btn" id="btnModeGallery">{t("← 所有風格")}</button>
-      <button class="btn" id="btnFavOnly" hidden></button>
-      <a class="btn" id="headerGithub" data-visit="github-header" href={REPO} target="_blank" rel="noopener" title={t("在 GitHub 給星")} aria-label={t("在 GitHub 給星")}><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub</span></a>
-      <button class="btn" id="btnTheme">☾</button>
-      <a class="btn" id="btnLang" href={localIn(OTHER[lang], "")} hreflang={HTML_LANG[OTHER[lang]]} lang={HTML_LANG[OTHER[lang]]} data-raw>{LANGUAGE_NAME[OTHER[lang]]}</a>
+  <header class="site-header topbar" data-bg>
+    <p class="brand-title"><a href={localIn(lang, "")} id="brandHome"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>{NAME}</span></a></p>
+    <div class="accent-telemetry" aria-hidden="true">
+      <span class="led"></span>
+      <span>ACCENT: <b id="telemetryHex">#FF4D00</b></span>
+      <span class="tm-code" id="telemetryCode">STANDBY</span>
+      <span class="tm-depth">DEPTH <b id="telemetryDepth">00</b>%</span>
     </div>
+    <div class="header-actions">
+      <button class="btn hw-btn" id="btnModeGallery">{t("← 所有風格")}</button>
+      <button class="btn hw-btn" id="btnFavOnly" hidden></button>
+      <a class="btn hw-btn" id="headerGithub" data-visit="github-header" href={REPO} target="_blank" rel="noopener" title={t("在 GitHub 給星")} aria-label={t("在 GitHub 給星")}><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub</span></a>
+      <button class="btn hw-btn" id="btnSfx" aria-pressed="false" aria-label={t("SFX 按鍵音效")} title={t("SFX 按鍵音效")}><span class="led" aria-hidden="true"></span><span class="hw-state" aria-hidden="true">SFX: OFF</span></button>
+      <button class="btn hw-btn" id="btnTheme"><span aria-hidden="true">☾</span><span class="hw-label">{t("水泥灰清水模")}</span></button>
+      <a class="btn hw-btn" id="btnLang" href={localIn(OTHER[lang], "")} hreflang={HTML_LANG[OTHER[lang]]} lang={HTML_LANG[OTHER[lang]]} data-raw>{LANGUAGE_NAME[OTHER[lang]]}</a>
+    </div>
+    <span class="scroll-progress-bar" aria-hidden="true"></span>
   </header>
 
   <GalleryView lang={lang} />
@@ -54,6 +65,7 @@ const t = (zh: string) => say(lang, zh);
       <a href={REPO} target="_blank" rel="noopener">{t("在 GitHub 給星")}</a>
       <button class="as-text" data-submit-guide>{t("投稿風格")}</button>
       <a href={`${REPO}/issues/new/choose`} target="_blank" rel="noopener">{t("回報問題")}</a>
+      <a href={localIn(lang, ABOUT_PATH)}>{t("關於這個展間")}</a>
       <a href={localIn(lang, "templates.html")}>{t("流程圖範本")}</a>
       <a href={localIn(lang, "guides/mermaid-to-image.html")}>{t("把 Mermaid 變成圖片")}</a>
       <a href={localIn(lang, "guides/mermaid-themes.html")}>{t("Mermaid 主題比較")}</a>
@@ -69,13 +81,19 @@ const t = (zh: string) => say(lang, zh);
 
   <Windows lang={lang} />
   <script>
+    import { startAccent } from "../../scripts/accent";
+    import { startAmbience } from "../../scripts/ambience";
     import { startGallery } from "../../scripts/gallery";
     import { startHeader } from "../../scripts/header";
     import { startMaker } from "../../scripts/maker";
     import { start } from "../../scripts/router";
+    import { startSounds } from "../../scripts/sounds";
     import { startSubmitGuide } from "../../scripts/submit-guide-window";
     import { startZoom } from "../../scripts/zoom";
     startHeader();
+    startAccent();
+    startAmbience();
+    startSounds();
     startSubmitGuide();
     startZoom();
     start({ maker: startMaker(), gallery: startGallery() });

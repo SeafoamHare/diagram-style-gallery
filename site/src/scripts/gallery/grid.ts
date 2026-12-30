@@ -4,7 +4,7 @@ import { byId, closest, keepFocus } from "../dom";
 import { isAsWritten, language, t } from "../language";
 import { allStyles, ownStyles } from "../own-styles";
 import { type ShownStyle, inShownOrder } from "../shown-styles";
-import { card, categoriesOf, categoryTabs, diagramOptions, inviteCard, useOptions } from "./cards";
+import { card, categoriesOf, categoryTabs, curatedSpans, diagramOptions, inviteCard, useOptions } from "./cards";
 import { isCompared } from "./compared";
 import { favouriteCount, isFavourite } from "./favourites";
 
@@ -63,9 +63,11 @@ export function renderGrid() {
     return;
   }
   if (!isUntouched) {
+    const numbers = new Map(inShownOrder(allStyles()).map((s, index) => [s.id, index + 1]));
+    const spans = curatedSpans(found.length + (hasInvitation ? 1 : 0));
     byId("galleryGrid").innerHTML = found.map((s, index) => card(s, language(), {
-      index, diagram, isFavourite: isFavourite(s.id), isCompared: isCompared(s.id),
-    })).join("") + (hasInvitation ? inviteCard(language()) : "");
+      index, number: numbers.get(s.id), span: spans[index], diagram, isFavourite: isFavourite(s.id), isCompared: isCompared(s.id),
+    })).join("") + (hasInvitation ? inviteCard(language(), spans[found.length]) : "");
   }
   isUntouched = false;
   markNew();

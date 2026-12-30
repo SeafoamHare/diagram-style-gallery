@@ -28,10 +28,28 @@
   "leads": "yf0A_WMoLV",
   "words": "xTlYCWhDFY"
  },
+ "about.html": {
+  "lang": "zh-Hant",
+  "title": "關於這個展間：清水模、紙板、儀器和光",
+  "description": "這裡收藏的是畫圖的風格。每一套都有自己的顏色、線條和脾氣，所以網站做成一間展覽館：牆面退後，讓作品站出來。整個空間由幾種材料拼成，每一種都有它在這裡的理由。",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/about.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/about.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/about.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/about.html"
+  ],
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/assets/og.png 1200x630",
+  "card": "T8iZ4vgBYK",
+  "anchors": "47DEQpj8HB",
+  "leads": "QrapoVb0eX",
+  "words": "35pJoomgk2"
+ },
  "llms.txt": "vXIfNkpTnk",
  "sitemap.xml": [
   "https://seafoamhare.github.io/diagram-style-gallery/",
+  "https://seafoamhare.github.io/diagram-style-gallery/about.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/",
+  "https://seafoamhare.github.io/diagram-style-gallery/en/about.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/guides/draw-with-ai.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/guides/mermaid-in-readme.html",
   "https://seafoamhare.github.io/diagram-style-gallery/en/guides/mermaid-themes.html",
@@ -206,6 +224,22 @@
  "assets/page.js": "exists",
  "assets/restyle.webp": "exists",
  "assets/style-page.css": "exists",
+ "en/about.html": {
+  "lang": "en",
+  "title": "About this hall: concrete, card, instruments and light",
+  "description": "What hangs here are styles for drawing diagrams. Each has its own colours, lines and temper, so the site is built as an exhibition hall, where the walls step back and the work comes forward. The hall is made of a few materials, and each one is here for a reason.",
+  "canonical": "https://seafoamhare.github.io/diagram-style-gallery/en/about.html",
+  "languages": [
+   "en https://seafoamhare.github.io/diagram-style-gallery/en/about.html",
+   "x-default https://seafoamhare.github.io/diagram-style-gallery/en/about.html",
+   "zh-Hant https://seafoamhare.github.io/diagram-style-gallery/about.html"
+  ],
+  "preview": "https://seafoamhare.github.io/diagram-style-gallery/assets/og-en.png 1200x630",
+  "card": "XXhSnRvNe8",
+  "anchors": "47DEQpj8HB",
+  "leads": "sQw1dGsdXm",
+  "words": "QFbTrzcF8g"
+ },
  "en/guides/draw-with-ai.html": {
   "lang": "en",
   "title": "Get good-looking flowcharts from ChatGPT or Claude with one sentence",

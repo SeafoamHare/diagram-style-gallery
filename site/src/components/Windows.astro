@@ -12,9 +12,11 @@ const { lang } = Astro.props;
 const t = (zh: string) => say(lang, zh);
 ---
 <div class="compare-dock" id="compareDock" role="region" aria-label={t("對比清單")} data-bg>
+  <span class="dock-label" aria-hidden="true"><span class="led"></span>CMP</span>
   <div class="dock-chips" id="dockChips"></div>
   <button class="dock-btn" id="btnOpenCompare" disabled></button>
   <button class="dock-clear" id="btnClearCompare">{t("清空")}</button>
+  <span class="corrugated-edge-h" aria-hidden="true"></span>
 </div>
 
 <div class="modal-backdrop" id="inspectorModal" role="dialog" aria-modal="true" aria-labelledby="inspectorTitle">

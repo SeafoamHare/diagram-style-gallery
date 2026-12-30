@@ -16,6 +16,7 @@ export const ROUTES = LANGS.map((lang) => ({ prefix: inHome(lang, "").replace("/
 export const stylePath = (id: string) => `styles/${id}.html`;
 export const templatePath = (id: string) => `templates/${id}.html`;
 export const guidePath = (id: string) => `guides/${id}.html`;
+export const ABOUT_PATH = "about.html";
 export const specPath = (id: string, lang: Lang) => `profiles/${id}${lang === "en" ? ".en" : ""}.md`;
 export const specimenPath = (id: string, diagram: string) => `specimens/${id}/${diagram}.html`;
 export const thumbPath = (lang: Lang, name: string) => `thumbs/${inHome(lang, name)}`;

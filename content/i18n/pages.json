@@ -46,6 +46,20 @@
     "guides": {
       "themed": "「{0}」風格的流程圖"
     },
+    "about": {
+      "title": "關於這個展間：清水模、紙板、儀器和光",
+      "heading": "關於這個展間",
+      "lead": "這裡收藏的是畫圖的風格。每一套都有自己的顏色、線條和脾氣，所以網站做成一間展覽館：牆面退後，讓作品站出來。整個空間由幾種材料拼成，每一種都有它在這裡的理由。",
+      "story": [
+        "牆是清水模。灌漿、拆模，不再粉刷，混凝土原本的樣子就是完成面。它的灰很中性，不會和任何一套風格的顏色打架；表面留著模板孔、細小的氣孔和淡淡的水漬，那是施工和時間留下的痕跡，讓一面牆不只是一塊平坦的底色。淺色主題就叫它「水泥灰清水模」；熄了燈，它成了深色主題的「暗室潮濕清水模」，像閉館後的展間。",
+        "頁面最上方是一條深色木紋，像展間入口的門楣。冷硬的混凝土上壓一道溫潤的木頭，一進門就知道從哪裡開始。",
+        "有些地方用的是牛皮紙、瓦楞紙板和紙膠帶。建築師在房子蓋起來之前，會先用紙板做模型，邊做邊改。「你打的字」放在一塊模型板上，因為那本來就是草稿，隨時可以重寫；幾件作品裱在紙板上、貼著膠帶，像剛從工作室搬出來，還沒上框。紙的手感也讓偏冷的展間多一點溫度。",
+        "另一種語言來自精密儀器：指示燈、讀數、編號和規格。這些風格不是一時的感覺，而是可以量測、可以重現的東西，所以每個顏色都有色碼，每一套都有編號和規格。頂列的讀數回報此刻的強調色，和你往下走了多深；按鍵聲像按下一顆實體開關，只是預設關著，留給喜歡安靜的人。",
+        "篩選列是一片長虹玻璃。隔著它，後面的作品看得見，卻是模糊的，像在提醒你：這裡是挑選，玻璃後面才是觀看。這種玻璃常見於老房子的門窗，也帶著一點懷舊。",
+        "展間的光會跟著作品改變。你看著哪一套風格，介面的強調色就吸取它的顏色，像牆面映著展品的反光，只是會先調到看得清楚的深淺。牆上也不時有一盞投射燈慢慢亮起，照著某件作品一會兒，又慢慢熄掉。空間因此有了呼吸，也像有人在旁邊輕聲說：這件也看看。",
+        "這些材料各有各的語氣，目的卻只有一個：讓圖成為主角。展間只是畫框，不會改變你畫出來、帶回去的任何一張圖。"
+      ]
+    },
     "submit": {
       "heading": "怎麼投稿",
       "steps": [
@@ -103,6 +117,20 @@
     },
     "guides": {
       "themed": "The flowchart in the {0} style"
+    },
+    "about": {
+      "title": "About this hall: concrete, card, instruments and light",
+      "heading": "About this hall",
+      "lead": "What hangs here are styles for drawing diagrams. Each has its own colours, lines and temper, so the site is built as an exhibition hall, where the walls step back and the work comes forward. The hall is made of a few materials, and each one is here for a reason.",
+      "story": [
+        "The walls are raw concrete. It is poured, the formwork comes off, and nothing is painted over: the concrete as it sets is the finished surface. Its grey is neutral enough not to fight the colours of any style, and it keeps the tie holes, the small air pockets and the faint water stains that building and time leave behind, so a wall is more than a flat background. The light theme is named after it, Raw concrete. With the lights off it becomes Darkroom concrete, the hall after closing time.",
+        "Across the top runs a band of dark wood, like the lintel over a gallery door. Warm timber laid over cold concrete shows you where to begin the moment you walk in.",
+        "Some things are made of kraft paper, corrugated board and paper tape. Before a building goes up, architects make it in card and change it as they go. The box you type in sits on a model board, because it is a draft and can be rewritten at any time. A few works are mounted on board and taped down, as if just carried out of the studio and not yet framed. The paper also brings some warmth into a cool room.",
+        "Another language comes from precision instruments: indicator lights, readouts, numbers and specs. These styles are not passing moods but things that can be measured and made again, so every colour has a code and every style a number and a spec. The readout in the top bar reports the current accent colour and how far down you have gone. The key click sounds like a real switch, but it starts switched off, for those who like quiet.",
+        "The filter bar is a pane of reeded glass. Through it the work behind is visible but blurred, a reminder that here you choose, and the looking happens beyond the glass. It is the glass of doors and windows in older houses, and it carries a little of their memory.",
+        "The light in the hall changes with the work. Whichever style you are looking at, the interface takes on its colour, like a wall catching the light thrown off a piece, though always adjusted to stay easy to read. Now and then a spotlight slowly comes up on the wall, rests on one work for a while and fades. It lets the room breathe, like someone beside you quietly saying: look at this one too.",
+        "Each material speaks in its own voice, but they all serve one purpose: to let the diagrams take the lead. The hall is only a frame. It changes nothing in the pictures you draw and take home."
+      ]
     },
     "submit": {
       "heading": "How to submit a style",

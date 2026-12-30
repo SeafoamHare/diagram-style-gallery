@@ -40,8 +40,8 @@
   border-top: 1px solid var(--line);
   display: grid;
   gap: 0.9rem;
-  font-size: 0.82rem;
-  color: var(--muted);
+  font-size: 0.87rem;
+  color: var(--ink);
 }
 .footer-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
 .site-footer :is(a, .as-text) { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }

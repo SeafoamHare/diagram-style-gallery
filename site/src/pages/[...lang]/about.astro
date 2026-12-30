@@ -1,0 +1,28 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import { REPO } from "../../../../core/project.js";
+import { ABOUT_PATH, OTHER, ROUTES, localIn } from "../../addresses";
+import Article from "../../layouts/Article.astro";
+import { LANGUAGE_NAME, NAME, TEXTS } from "../../texts";
+
+export const getStaticPaths = () => ROUTES.map(({ prefix, lang }) => ({ params: { lang: prefix }, props: { lang } }));
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { lang } = Astro.props;
+const { title, heading, lead, story } = TEXTS[lang].about;
+---
+<Article lang={lang} path={ABOUT_PATH} title={title} description={lead} hasWebFonts={false} bodyClass="templates about">
+  <Fragment slot="header">
+    <a href={localIn(lang, "")}>← {NAME}</a>
+    <h1>{heading}</h1>
+    <p>{lead}</p>
+  </Fragment>
+  <section class="story">
+    {story.map((paragraph) => <p>{paragraph}</p>)}
+  </section>
+  <Fragment slot="footer">
+    <a href={localIn(lang, "")}>{NAME}</a>
+    <a href={localIn(OTHER[lang], ABOUT_PATH)}>{LANGUAGE_NAME[OTHER[lang]]}</a>
+    <a href={REPO}>GitHub</a>
+  </Fragment>
+</Article>
