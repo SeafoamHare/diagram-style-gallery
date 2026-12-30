@@ -78,6 +78,7 @@
 }
 .diagram-switch button {
   padding: 0.32rem 0.72rem;
+  word-break: keep-all;
   border-radius: var(--radius-sm);
   font-size: 0.85rem;
   font-weight: 500;
