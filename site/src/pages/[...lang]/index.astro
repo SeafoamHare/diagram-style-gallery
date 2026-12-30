@@ -2,7 +2,7 @@
 import type { InferGetStaticPropsType } from "astro";
 import { GOOGLE_FONTS_LINK } from "../../../../core/draw/fonts.js";
 import { REPO } from "../../../../core/project.js";
-import { HTML_LANG, OTHER, ROUTES, local, localIn, stylePath } from "../../addresses";
+import { ABOUT_PATH, HTML_LANG, OTHER, ROUTES, local, localIn, stylePath } from "../../addresses";
 import GalleryView from "../../components/GalleryView.astro";
 import MakerView from "../../components/MakerView.astro";
 import Windows from "../../components/Windows.astro";
@@ -65,6 +65,7 @@ const t = (zh: string) => say(lang, zh);
       <a href={REPO} target="_blank" rel="noopener">{t("在 GitHub 給星")}</a>
       <button class="as-text" data-submit-guide>{t("投稿風格")}</button>
       <a href={`${REPO}/issues/new/choose`} target="_blank" rel="noopener">{t("回報問題")}</a>
+      <a href={localIn(lang, ABOUT_PATH)}>{t("關於這個展間")}</a>
       <a href={localIn(lang, "templates.html")}>{t("流程圖範本")}</a>
       <a href={localIn(lang, "guides/mermaid-to-image.html")}>{t("把 Mermaid 變成圖片")}</a>
       <a href={localIn(lang, "guides/mermaid-themes.html")}>{t("Mermaid 主題比較")}</a>

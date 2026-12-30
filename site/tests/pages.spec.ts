@@ -60,7 +60,7 @@ test("pages fit a phone", async ({ page }) => {
 test("every address in the sitemap exists, and so does every link on those pages", async ({ request, baseURL }) => {
   const base = String(baseURL);
   const pages = [...(await (await request.get("./sitemap.xml")).text()).matchAll(/<loc>([^<]+)/g)].map(([, url]) => url.replace(SITE, base));
-  expect(pages).toHaveLength(166);
+  expect(pages).toHaveLength(168);
   const targets = new Set(pages);
   const each = async (urls: string[], work: (url: string) => Promise<void>) => { while (urls.length) await Promise.all(urls.splice(0, 16).map(work)); };
   await each([...pages], async (url) => {
