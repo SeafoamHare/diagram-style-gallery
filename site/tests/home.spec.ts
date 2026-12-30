@@ -1,6 +1,6 @@
 import type { Page } from "playwright/test";
 import { config, gallery, recipeOf, templates } from "../../tests/content.js";
-import { SITE, boxes, copiedBy, expect, open, picture, source, styleInUse, test } from "./helpers";
+import { SITE, boxes, copiedBy, expect, fromMenu, open, picture, source, styleInUse, test } from "./helpers";
 const heroStatus = (page: Page) => page.locator("#heroStatus");
 
 
@@ -129,6 +129,32 @@ test("the example on the home page opens in the maker as it is drawn there, top 
   expect(step.place?.y).toBeGreaterThan(start.place?.y ?? 0);
   expect((await box("調貨")).ink).toBe(step.ink);
   expect(end.ink).not.toBe(step.ink);
+});
+
+test("the button on the home page starts a new diagram, and the one before is kept in the list and its style on its card", async ({ page }) => {
+  await page.goto("./");
+  await page.click("#btnModeComposer");
+  await source(page).fill("請款：\n填單 -> 主管簽核\n主管簽核 -> 會計付款");
+  await page.fill("#mineTitle", "我的請款");
+  await page.selectOption("#minePaper", { index: 2 });
+  await fromMenu(page, "#btnCompSave");
+  const own = await styleInUse(page).getAttribute("data-pick") ?? "";
+  await page.locator("#mainColor [data-main]").nth(3).click();
+  await page.click("#btnModeGallery");
+  await page.fill("#heroText", "甲 -> 乙");
+  await page.click("#btnModeComposer");
+  await expect(source(page)).toHaveValue("甲 -> 乙");
+  await expect(page.locator("#mineTitle")).toHaveValue("");
+  await expect(page.locator("#minePaper")).toHaveValue("");
+  await expect(page.locator('#mainColor [aria-pressed="true"]')).toHaveAttribute("data-main", "");
+  await expect(styleInUse(page)).toHaveAttribute("data-pick", await page.locator("[data-hero].active").getAttribute("data-hero") ?? "");
+  await expect(page.locator("#btnMineRestore")).toBeHidden();
+  await expect(page.locator("#btnCompUndo")).toBeHidden();
+  await expect(page.locator("#mineSample optgroup").first().locator("option").first()).toHaveText("我的請款");
+  await page.click("#btnModeGallery");
+  await page.click(`[data-use="${own}"]`);
+  await expect(styleInUse(page)).toHaveAttribute("data-pick", own);
+  await expect(page.locator("#btnCompSave")).toHaveText("更新這套風格");
 });
 
 test("a template can be changed at once and never costs the visitor their own text", async ({ page }) => {

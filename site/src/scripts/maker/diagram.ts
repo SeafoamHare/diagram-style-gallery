@@ -77,6 +77,7 @@ export const openTemplateId = () => (!state.isBorrowed && !state.mine.isOwn ? te
 export const olderOnes = () => state.older.filter((one) => one.source !== state.mine.source);
 export function setAside() {
   if (!state.mine.isOwn || !hasWords() || templateIn(state.mine) || isAnyExample(state.mine.source)) return;
+  state.isNew = false;
   state.older = saveOlder([...olderOnes(), toKeep(state.mine)]);
 }
 export function forgetOlder() {
@@ -115,7 +116,7 @@ export function useTemplate(id: string) {
 export const isUntouched = () => !hasWords() || isAnyExample(state.mine.source) || Boolean(templateIn(state.mine));
 
 function bringBack(one: OwnDrawing) {
-  state.isTextFromLink = false;
+  Object.assign(state, { isTextFromLink: false, isNew: false });
   drawOwn(one);
   claim();
   changed();
@@ -150,6 +151,14 @@ export function useText(source: string, chosen: Partial<OwnDrawing> = {}, kind?:
   state.isTextFromLink = false;
   claim();
   changed();
+}
+export function startAnew(source: string, chosen: Partial<OwnDrawing> = {}, kind?: DiagramKind) {
+  setAside();
+  if (kind) state.kind = kind;
+  drawOwn({ source, title: "", ...chosen });
+  countDrawn();
+  Object.assign(state, { isTextFromLink: false, isNew: true });
+  claim();
 }
 export function typed(source: string, title: string) {
   remember("drawing", "typing");

@@ -6,7 +6,8 @@ import { KEYS } from "../storage";
 import { startBoxEditor } from "./box-editor";
 import { startDecorationPanel } from "./decoration-panel";
 import { startLineEditor } from "./line-editor";
-import { drawAgain, loadDiagrams, onPhoneTurned, openTemplateId, readsAsDiagram, reloadOlder, useTemplate, useText } from "./diagram";
+import { drawAgain, loadDiagrams, onPhoneTurned, openTemplateId, readsAsDiagram, reloadOlder, startAnew, useTemplate, useText } from "./diagram";
+import { forgetAll } from "./history";
 import { startKeeping } from "./keep-style";
 import { openDrawLink, openRecipeLink } from "./links";
 import { startMaterialsPanel } from "./materials-panel";
@@ -80,5 +81,11 @@ export function startMaker(): Maker {
     },
     readsAsDiagram,
     useText,
+    startAnew({ source, ...chosen }, kind, styleId) {
+      startAnew(source, chosen, kind);
+      pickStyle(styleId, true);
+      forgetAll();
+      changed();
+    },
   };
 }

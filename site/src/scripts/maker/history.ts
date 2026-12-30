@@ -36,6 +36,12 @@ export function forgetSince(mark: number) {
   lastKey = "";
 }
 
+export function forgetAll() {
+  past.length = 0;
+  future = [];
+  lastKey = "";
+}
+
 export function takeStep(isBack: boolean): Step | undefined {
   const [from, to] = isBack ? [past, future] : [future, past];
   const step = from.pop();

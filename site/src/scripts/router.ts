@@ -30,6 +30,7 @@ export interface Maker {
   startOwn(): void;
   readsAsDiagram(text: string): boolean;
   useText(text: string, chosen?: Partial<OwnDrawing>, kind?: DiagramKind): void;
+  startAnew(drawing: Partial<OwnDrawing> & { source: string }, kind: DiagramKind | undefined, styleId: string): void;
 }
 type View = "gallery" | "composer";
 
@@ -89,9 +90,8 @@ export function startOwnDiagram() {
   goTo("composer");
   if (!isNarrow()) byId("mineSource").focus({ preventScroll: true });
 }
-export function drawOwnText({ source, kind, ...chosen }: Partial<OwnDrawing> & { source: string; kind?: DiagramKind }, styleId: string) {
-  maker.useText(source, chosen, kind);
-  maker.drawIn(styleId);
+export function drawNewDiagram({ kind, ...drawing }: Partial<OwnDrawing> & { source: string; kind?: DiagramKind }, styleId: string) {
+  maker.startAnew(drawing, kind, styleId);
   startOwnDiagram();
 }
 export function startFromTemplate(id: string) {

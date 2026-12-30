@@ -68,9 +68,9 @@ export function styleToDraw(id: string) {
   if (style?.recipe) return { recipe: style.recipe, origin: style.origin, baseId: id, name: style.name[language()] };
   return { recipe: defaultStyle.recipe, origin: "built-in", baseId: defaultStyle.id, name: defaultStyle.name[language()] };
 }
-export function pickStyle(id: string) {
+export function pickStyle(id: string, isFresh = false) {
   const { recipe, name, baseId, origin } = styleToDraw(id);
-  loadStyle({ recipe, name, baseId, editingId: origin === "own" ? id : null, keepsColour: origin === "built-in" });
+  loadStyle({ recipe, name, baseId, editingId: origin === "own" ? id : null, keepsColour: !isFresh && origin === "built-in" });
 }
 export const pickerStyles = () => inShownOrder(allStyles().filter((s) => s.recipe));
 export function pickAnyStyle() {

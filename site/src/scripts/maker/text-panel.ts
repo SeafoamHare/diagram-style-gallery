@@ -108,7 +108,7 @@ function renderText(isTyping = false) {
   byId("btnMineFlip").hidden = isSample || graph?.kind === "sequence";
   byId<HTMLSelectElement>("minePaper").value = paper ?? "";
   byId("btnMineClear").hidden = !hasWords();
-  byId("btnMineRestore").hidden = !olderOnes().length;
+  byId("btnMineRestore").hidden = state.isNew || !olderOnes().length;
   const ask = byId("btnMineAsk");
   ask.hidden = !error || !(isBrokenLink() || HELPED_BY_AI.includes(error.code));
   ask.textContent = ask.hidden ? "" : t(isBrokenLink() ? "把錯誤複製給 AI" : error?.code === "unsupported" ? "複製給 AI 畫" : "請 AI 整理成步驟");
@@ -154,7 +154,7 @@ function startTyping() {
     if (!box.value.trim() || !isNewDiagram) return;
     e.preventDefault();
     useText(text);
-    toast(t("已換成新貼的圖，舊的可以按「換回」"));
+    if (!byId("btnMineRestore").hidden) toast(t("已換成新貼的圖，舊的可以按「換回」"));
   });
 }
 

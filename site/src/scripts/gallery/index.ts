@@ -3,7 +3,7 @@ import { type Diagram, DIAGRAMS } from "../../styles";
 import { byId, closest, keepFocus, onNarrowChange, opensNewTab } from "../dom";
 import { isAsWritten, onLanguageChange, t } from "../language";
 import { deleteOwnStyle, onOwnStylesChange, renameOwnStyle, styleById } from "../own-styles";
-import { type Gallery, drawInStyle, drawOwnText, isInMaker, startFromTemplate, startOwnDiagram, updateAddress } from "../router";
+import { type Gallery, drawInStyle, drawNewDiagram, isInMaker, startFromTemplate, startOwnDiagram, updateAddress } from "../router";
 import { copyText, toast } from "../toast";
 import { closeComparison, compareAddress, hideComparison, isComparing, renderComparison, showComparison, startComparison } from "./compare-window";
 import { compareOnly, comparedStyles, showDock, toggleCompared } from "./compared";
@@ -52,7 +52,7 @@ const ON_CLICK: [selector: string, run: (data: DOMStringMap, el: HTMLElement) =>
   ["[data-hero]", ({ hero = "" }) => keepFocus(`[data-hero="${hero}"]`, () => showInHero(hero))],
   ["[data-hero-kind]", ({ heroKind = "" }) => keepFocus(`[data-hero-kind="${heroKind}"]`, () => chooseHeroKind(heroKind as DiagramKind))],
   ["#heroPic", () => openStyleHere(heroStyle(), "everyday")],
-  ["#btnModeComposer", () => drawOwnText(heroDrawing(), heroStyle())],
+  ["#btnModeComposer", () => drawNewDiagram(heroDrawing(), heroStyle())],
 ];
 
 function onClick(e: MouseEvent) {
