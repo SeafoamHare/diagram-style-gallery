@@ -6,9 +6,10 @@ import { byId } from "../dom";
 import { language, t } from "../language";
 import { type Saved, ownDiagramById, ownDiagrams, saveOwnDiagram, toKeep } from "../own-diagrams";
 import { copyText, offer, shareLink, toast } from "../toast";
-import { claim, openSaved, textNow, titleOf } from "./diagram";
+import { claim, drawAgain, openSaved, textNow, titleOf } from "./diagram";
 import { changed, firstWords, keptDecorations, keptLooks, onChange, state } from "./state";
 import { isChanged, loadStyle, remember } from "./style";
+import { markKept, mayDiscard } from "./unsaved";
 
 const dialog = () => byId<HTMLDialogElement>("submitDialog");
 const nameField = () => byId<HTMLInputElement>("submitName");
@@ -45,6 +46,7 @@ export function openOwnDiagram(id: string) {
   openSaved(own.saved.drawing);
   remember();
   Object.assign(state, structuredClone(own.saved.look), { editingId: id, isBorrowed: false });
+  markKept();
   changed();
   return true;
 }
@@ -68,7 +70,10 @@ const submitToAll = (id: string) => ({
   run() {
     const saved = ownDiagramById(id)?.saved;
     if (!saved) return;
-    if (state.editingId !== id || JSON.stringify(state.recipe) !== JSON.stringify(saved.look.recipe)) openOwnDiagram(id);
+    if (state.editingId !== id || JSON.stringify(state.recipe) !== JSON.stringify(saved.look.recipe)) {
+      if (!mayDiscard()) return;
+      openOwnDiagram(id);
+    }
     nameField().value = "";
     openSubmission();
   },
@@ -82,6 +87,7 @@ const savedNow = (): Saved => {
   };
 };
 function saveAsOwn(isNew: boolean) {
+  drawAgain();
   claim();
   const editing = isNew ? undefined : ownDiagramById(state.editingId ?? "");
   const stem = titleOf() || firstWords() || t("我的圖");
@@ -94,6 +100,7 @@ function saveAsOwn(isNew: boolean) {
     return;
   }
   Object.assign(state, { editingId: id, isBorrowed: false });
+  markKept();
   changed();
   if (editing && before === JSON.stringify(ownDiagramById(id)?.saved)) {
     toast(t("已更新「{0}」✓", name));

@@ -8,7 +8,6 @@ import { openZoom } from "../zoom";
 import { isDecorating } from "./decoration-panel";
 import { titleOf } from "./diagram";
 import { openLayerOf } from "./materials-panel";
-import { saveDraft } from "./saved";
 import { onChange, onPictureChange, state, zoneNamed } from "./state";
 import { makeReadable } from "./style";
 
@@ -42,7 +41,6 @@ function render() {
   const { recipe, mine } = state;
   const isStale = Boolean(mine.error);
   const isDrawn = Boolean(mine.plan);
-  if (!state.isBorrowed) saveDraft(state);
 
   const el = stage();
   el.style.background = recipe.wallColor;

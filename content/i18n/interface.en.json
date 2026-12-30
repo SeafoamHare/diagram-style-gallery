@@ -118,10 +118,6 @@
   "主色色碼": "Main colour code",
   "{0} 在這個底色上看不清楚，圖裡改用 {1}": "{0} is hard to read on this background, so the picture uses {1}",
   "色碼要像 #1b4f9c 這樣": "A colour code looks like #1b4f9c",
-  "我的舊圖與範本…": "Saved & templates…",
-  "我的舊圖": "My earlier diagrams",
-  "（刪除全部舊圖）": "(Delete all of these)",
-  "刪除清單裡的舊圖嗎？畫面上這張會留著。": "Delete the earlier diagrams in this list? The one on screen stays.",
   "範本": "Templates",
   "用途": "Use",
   "用途不限": "Any use",
@@ -324,7 +320,6 @@
   "有些字看不清楚，幫我修正": "Some text is hard to read. Fix it",
   "原色": "Original",
   "自己選顏色": "Pick any color",
-  "已換成新貼的圖，舊的收在「我的舊圖」": "Replaced with what you pasted. The old one is under My earlier diagrams.",
   "給 AI 的說明": "the brief for your AI",
   "切換成淺色": "Switch to light",
   "水泥灰清水模": "Raw concrete",
@@ -440,5 +435,6 @@
   "AI 與程式碼": "AI and code",
   "圖鑑": "Gallery",
   "縮放倍率": "Zoom level",
-  "鎖住這層，隨機混搭時不換": "Lock this layer so shuffling leaves it"
+  "鎖住這層，隨機混搭時不換": "Lock this layer so shuffling leaves it",
+  "這張圖還沒存，確定要放棄修改嗎？": "This diagram isn't saved. Discard your changes?"
 }

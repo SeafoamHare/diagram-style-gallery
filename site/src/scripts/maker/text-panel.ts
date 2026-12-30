@@ -1,7 +1,6 @@
 import { rename } from "../../../../core/edit.js";
 import { isWholeDiagram } from "../../../../core/parse/source.js";
 import { FONT, escapeHtml } from "../../../../core/text.js";
-import type { OwnDrawing } from "../../../../core/types";
 import { type DiagramKind, exampleOf, kindButtons, kindProblem, writtenIn } from "../../kinds";
 import { media, papers } from "../../papers";
 import { templateGroups, templates } from "../../templates";
@@ -9,11 +8,12 @@ import { byId, closest } from "../dom";
 import { language, t } from "../language";
 import { updateAddress } from "../router";
 import { selectLine as selectInBox, showLines, showProblem, textButton } from "../text-status";
-import { copyText, toast } from "../toast";
+import { copyText } from "../toast";
 import { count } from "../visits";
-import { changeDiagram, draw, drawTyped, exampleText, forgetOlder, hasWords, isUntouched, olderOnes, readText, readsAsDiagram, setAside, typed, useExample, useOlder, useTemplate, useText } from "./diagram";
+import { changeDiagram, draw, drawTyped, exampleText, hasWords, isUntouched, readsAsDiagram, typed, useExample, useTemplate, useText } from "./diagram";
 import { linkErrorPrompt, promptNow, rewritePrompt } from "./prompts";
 import { onChange, onPictureChange, pictureChanged, state } from "./state";
+import { keepingClean, markKept, mayDiscard } from "./unsaved";
 
 const FLIPPED: Record<string, string> = { LR: "TD", RL: "TD", TD: "LR", TB: "LR", BT: "LR" };
 const HELPED_BY_AI = ["unsupported", "wish", "boxart", "compare"];
@@ -22,35 +22,28 @@ const field = () => byId<HTMLTextAreaElement>("mineSource");
 const title = () => byId<HTMLInputElement>("mineTitle");
 const isBrokenLink = () => state.isTextFromLink && state.mine.error !== undefined && state.mine.error.code !== "empty";
 
-function nameOf({ title, source }: OwnDrawing) {
-  const { ok, graph } = readText(source);
-  return (title || (ok && (graph.title || graph.nodes[0].lines[0])) || source.trim().split("\n")[0]).slice(0, 40);
-}
 let listed = "";
 function renderList() {
   const list = byId<HTMLSelectElement>("mineSample");
   const lang = language();
-  const older = olderOnes();
-  const key = JSON.stringify([lang, older]);
-  if (key !== listed) {
-    listed = key;
+  if (lang !== listed) {
+    listed = lang;
     const option = (value: string, name: string) => `<option value="${value}">${escapeHtml(name)}</option>`;
     const group = (name: string, options: string[]) => `<optgroup label="${name}">${options.join("")}</optgroup>`;
     list.innerHTML = [
-      option("", t(older.length ? "我的舊圖與範本…" : "從範本開始…")),
-      older.length ? group(t("我的舊圖"), [...older.map((one, i) => option(`kept:${i}`, nameOf(one))).reverse(), option("forget", t("（刪除全部舊圖）"))]) : "",
+      option("", t("從範本開始…")),
       ...templateGroups.map(({ id, ...name }) => group(name[lang], templates.filter((x) => x.group === id).map((x) => option(x.id, x[lang].name)))),
     ].join("");
   }
   list.value = "";
 }
 function choose(value: string) {
-  if (value.startsWith("kept:")) useOlder(olderOnes()[Number(value.slice(5))]);
-  else if (value !== "forget") useTemplate(value);
-  else {
-    if (window.confirm(t("刪除清單裡的舊圖嗎？畫面上這張會留著。"))) forgetOlder();
-    renderText(true);
+  if (!value || !mayDiscard()) {
+    renderList();
+    return;
   }
+  useTemplate(value);
+  markKept();
 }
 
 export const selectLine = (line: number) => selectInBox(field(), line);
@@ -135,7 +128,6 @@ function startTyping() {
     const [old, now] = [state.mine.source.trim(), field().value.trim()];
     isTypedHere = true;
     if (old && now.length * 4 < old.length && now.length < 12) {
-      if (readsAsDiagram(old)) setAside();
       state.editingId = null;
       state.mine.focus = state.mine.dir = undefined;
       title().value = "";
@@ -153,9 +145,7 @@ function startTyping() {
     const isNewDiagram = isWholeDiagram(text) || ((!isTypedHere || replacesAll) && readsAsDiagram(text));
     if (!box.value.trim() || !isNewDiagram) return;
     e.preventDefault();
-    const last = state.older.at(-1);
     useText(text);
-    if (state.older.at(-1) !== last) toast(t("已換成新貼的圖，舊的收在「我的舊圖」"));
   });
 }
 
@@ -189,7 +179,7 @@ export function startTextPanel() {
     if (!chosen || chosen === state.kind) return;
     if (isUntouched()) {
       state.kind = chosen;
-      useExample(exampleOf(chosen, language()));
+      keepingClean(() => useExample(exampleOf(chosen, language())));
       updateAddress("replace");
       return;
     }

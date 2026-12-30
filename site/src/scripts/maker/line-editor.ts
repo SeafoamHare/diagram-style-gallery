@@ -7,7 +7,7 @@ import { isDecorating } from "./decoration-panel";
 import { changeDiagram, takeBack, textNow } from "./diagram";
 import { forgetSince, nextStep } from "./history";
 import { keepInView, placeNear, sayInText } from "./popup";
-import { toKeep } from "./saved";
+import { toKeep } from "../own-diagrams";
 import { boxNamed, onChange, onPictureChange, state } from "./state";
 
 const WAIT = 140;
@@ -78,7 +78,7 @@ function cancel() {
   if (!editing) return;
   clearTimeout(timer);
   const { before, wasOwn, wasSample, mark } = editing;
-  if (state.mine.source !== before.source && !(wasSample && !state.mine.isOwn)) takeBack(wasSample ? { source: "", title: "" } : before, wasOwn, wasOwn || wasSample);
+  if (state.mine.source !== before.source && !(wasSample && !state.mine.isOwn)) takeBack(wasSample ? { source: "", title: "" } : before, wasOwn);
   forgetSince(mark);
   close();
 }

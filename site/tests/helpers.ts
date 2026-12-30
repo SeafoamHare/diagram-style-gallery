@@ -11,6 +11,9 @@ declare global {
 async function prepare(context: BrowserContext, problems: string[]) {
   context.on("weberror", (e) => problems.push(e.error().message));
   context.on("console", (m) => { if (m.type() === "error") problems.push(m.text()); });
+  context.on("page", (page) => page.on("dialog", (d) => {
+    if (page.listenerCount("dialog") === 1) void (d.type() === "beforeunload" ? d.accept() : d.dismiss());
+  }));
   await context.route((url) => /^https?:$/.test(url.protocol) && url.hostname !== "127.0.0.1", (route) => route.abort());
   await context.route("https://fonts.googleapis.com/**", (route) => route.fulfill({
     contentType: "text/css", headers: { "access-control-allow-origin": "*" }, body: "",
@@ -68,9 +71,21 @@ export async function paste(page: Page, text: string) {
   await page.keyboard.press("ControlOrMeta+V");
 }
 
-export const olderInList = (page: Page) => page.locator('#mineSample option[value^="kept:"]');
-export async function takeLastOlder(page: Page) {
-  await page.locator("#mineSample").selectOption(await olderInList(page).first().getAttribute("value") ?? "");
+async function newestSaved(page: Page) {
+  const all = JSON.parse(await stored(page, "dsg_own_diagrams_v1") || "[]") as { id: string; savedAt: string; drawing: object }[];
+  return all.reduce((a, b) => (b.savedAt >= a.savedAt ? b : a));
+}
+export async function drawingNow(page: Page) {
+  await fromMenu(page, "#btnCompSave");
+  await page.evaluate(() => document.querySelector("#toast")?.classList.remove("show"));
+  return JSON.stringify((await newestSaved(page)).drawing);
+}
+export async function saveAndReopen(page: Page) {
+  await fromMenu(page, "#btnCompSave");
+  const { id } = await newestSaved(page);
+  await page.reload();
+  await page.click("#btnModeGallery");
+  await page.click(`.card-use[data-open-own="${id}"]`);
 }
 
 export async function fromMenu(page: Page, item: string) {

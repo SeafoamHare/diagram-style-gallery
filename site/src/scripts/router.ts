@@ -21,11 +21,11 @@ export interface Maker {
   address(): string;
   isShowingLink(): boolean;
   render(): void;
-  drawIn(styleId: string): void;
+  mayDiscard(): boolean;
   openOwn(id: string): boolean;
   open(styleId?: string): void;
-  openRecipeLink(code: string): void;
-  openDrawLink(hash: string): void;
+  openRecipeLink(code: string): boolean;
+  openDrawLink(hash: string): boolean;
   openTemplate(id: string, styleId?: string): boolean;
   putPictureFirst(isFirst: boolean): void;
   startOwn(): void;
@@ -80,30 +80,27 @@ export function goTo(next: View) {
   updateAddress("add");
 }
 
-export function drawInStyle(id: string) {
-  gallery.closeWindows();
-  maker.drawIn(id);
-  show("composer");
-  updateAddress("add");
-}
 export function openOwnDiagram(id: string) {
+  if (!maker.mayDiscard()) return;
   gallery.closeWindows();
   if (!maker.openOwn(id)) return;
   maker.putPictureFirst(true);
   show("composer");
   updateAddress("add");
 }
-export function startOwnDiagram() {
+function startOwnDiagram() {
   maker.startOwn();
   goTo("composer");
   if (!isNarrow()) byId("mineSource").focus({ preventScroll: true });
 }
 export function drawNewDiagram({ kind, ...drawing }: Partial<OwnDrawing> & { source: string; kind?: DiagramKind }, styleId: string) {
+  if (!maker.mayDiscard()) return;
+  gallery.closeWindows();
   maker.startAnew(drawing, kind, styleId);
   startOwnDiagram();
 }
 export function startFromTemplate(id: string) {
-  if (!maker.openTemplate(id)) return;
+  if (!maker.mayDiscard() || !maker.openTemplate(id)) return;
   maker.putPictureFirst(true);
   if (isInMaker()) updateAddress("replace");
   else goTo("composer");
@@ -116,15 +113,20 @@ function openAddress() {
   if (kind === "style" && gallery.openStyle(rest[0], asDiagram(rest[1]))) return;
   if (kind === "compare" && gallery.openComparison((rest[0] ?? "").split(","), asDiagram(rest[1]))) return;
   gallery.closeWindows();
+  const stayPut = () => {
+    show("composer");
+    replaceEntry(maker.address());
+  };
+  if (kind === "template" && !maker.mayDiscard()) return stayPut();
   if (["r", "draw", "template"].includes(kind)) maker.putPictureFirst(true);
   if (kind === "r") {
     show("composer");
-    maker.openRecipeLink(rest[0] ?? "");
+    if (!maker.openRecipeLink(rest[0] ?? "")) stayPut();
     return;
   }
   if (kind === "draw") {
     show("composer");
-    maker.openDrawLink(location.hash);
+    if (!maker.openDrawLink(location.hash)) stayPut();
     return;
   }
   if (kind === "composer") {
@@ -155,6 +157,7 @@ function pasteAnywhere(e: ClipboardEvent) {
   const text = e.clipboardData?.getData("text/plain") ?? "";
   if (!maker.readsAsDiagram(text)) return;
   e.preventDefault();
+  if (!isInMaker() && !maker.mayDiscard()) return;
   maker.useText(text);
   if (isInMaker()) updateAddress("replace");
   else goTo("composer");

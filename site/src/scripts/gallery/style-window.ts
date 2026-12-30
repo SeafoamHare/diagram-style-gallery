@@ -11,13 +11,14 @@ import { byId, closest, isNarrow } from "../dom";
 import { savePNG, saveSVG, svgInPage } from "../export";
 import { isEnglish, language, t } from "../language";
 import { styleById } from "../own-diagrams";
-import { drawInStyle, leaveWindow, updateAddress } from "../router";
+import { drawNewDiagram, leaveWindow, updateAddress } from "../router";
 import { type ShownStyle, accentOf, isDrawn } from "../shown-styles";
 import { pictureIn } from "../style-picture";
 import { copyText, shareLink, toast } from "../toast";
 import { count } from "../visits";
 import { openZoom } from "../zoom";
 import { makerOf } from "./cards";
+import { heroDrawing } from "./hero";
 import { isCompared, toggleCompared } from "./compared";
 import { isFavourite, setFavourite } from "./favourites";
 import { chosenDiagram, foundStyles, renderGrid } from "./grid";
@@ -211,7 +212,7 @@ function shareStyle({ style }: { style: ShownStyle }) {
 async function press(id: string, open: { style: ShownStyle; diagram: Diagram }) {
   const { style } = open;
   switch (id) {
-    case "btnSideMine": return drawInStyle(style.id);
+    case "btnSideMine": return drawNewDiagram(heroDrawing(), style.id);
     case "btnSideCopyPrompt": return copyText(
       promptForAI(await promptOf(style), { styleId: style.id, spec: style.builtIn && specAddress(style.id) }),
       t("「{0}」的說明，貼給 AI 就能照著畫", style.name[language()]),

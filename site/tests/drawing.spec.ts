@@ -1,5 +1,5 @@
 import type { Page } from "playwright/test";
-import { boxes, copiedBy, downloadedBy, expect, fromMenu, markup, olderInList, open, paste, picture, runsDown, source, stored, styleInUse, takeLastOlder, test } from "./helpers";
+import { boxes, copiedBy, downloadedBy, drawingNow, expect, fromMenu, markup, open, paste, picture, runsDown, saveAndReopen, source, styleInUse, test } from "./helpers";
 
 const note = (page: Page) => page.locator("#composerStage");
 const status = (page: Page) => page.locator("#mineStatus");
@@ -31,7 +31,8 @@ test.describe("text becomes a picture", () => {
     await expect(source(page)).toBeFocused();
     await expect(source(page)).toHaveValue("");
     await expect(note(page)).toHaveAttribute("data-note", "範例");
-    await expect(olderInList(page)).toHaveCount(1);
+    await page.click("#btnCompUndo");
+    await expect(source(page)).toHaveValue("1. 報名\n2. 付款\n3. 出席(線上)");
   });
 
   test("a diagram can be turned without touching its text", async ({ page }) => {
@@ -160,28 +161,22 @@ test.describe("the kind of diagram follows the same rules as on the home page", 
   });
 });
 
-test.describe("an older diagram is never lost", () => {
-  test("typing over a whole diagram keeps it in the list, by name", async ({ page }) => {
+test.describe("a diagram is kept only when it is saved", () => {
+  test("typing over a whole diagram leaves nothing behind, and a reload starts empty", async ({ page }) => {
     await page.goto("./#composer");
     await source(page).fill("請款：\n填單 -> 主管簽核\n主管簽核 -> 會計付款");
     await expect(boxes(page)).toHaveCount(3);
     await source(page).press("ControlOrMeta+a");
     await source(page).pressSequentially("甲 -> 乙");
     await expect(boxes(page)).toHaveCount(2);
-    const list = page.locator("#mineSample");
-    await expect(list.locator("optgroup").first().locator("option")).toHaveText(["請款", "（刪除全部舊圖）"]);
-    await list.selectOption({ label: "請款" });
-    await expect(source(page)).toHaveValue(/會計付款/);
-    await expect(list.locator("optgroup").first().locator("option").first()).toHaveText("甲");
-    page.once("dialog", (d) => d.accept());
-    await list.selectOption("forget");
-    await expect(olderInList(page)).toHaveCount(0);
-    await expect(source(page)).toHaveValue(/會計付款/);
+    await expect(page.locator("#mineSample > option")).toHaveText(["從範本開始…"]);
+    expect(await page.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith("dsg_my") || key.startsWith("dsg_draft")))).toEqual([]);
     await page.reload();
-    await expect(source(page)).toHaveValue(/會計付款/);
+    await expect(source(page)).toHaveValue("");
+    await expect(page.locator("#mineTitle")).toHaveValue("");
   });
 
-  test("pasting a whole diagram replaces the old one, which stays a click away", async ({ page }) => {
+  test("pasting a whole diagram replaces the old one, and undo brings it back", async ({ page }) => {
     await page.goto("./#composer");
     await source(page).fill("甲\n乙\n丙");
     await title(page).fill("舊標題");
@@ -191,17 +186,17 @@ test.describe("an older diagram is never lost", () => {
     await expect(source(page)).toHaveValue("flowchart LR\n x[新的] --> y[圖]");
     await expect(title(page)).toHaveValue("");
     await expect(boxes(page)).toHaveCount(2);
-    await expect(page.locator("#toast")).toContainText("已換成新貼的圖，舊的收在「我的舊圖」");
-    await takeLastOlder(page);
+    await page.click("#btnCompUndo");
     await expect(source(page)).toHaveValue("甲\n乙\n丙");
     await expect(title(page)).toHaveValue("舊標題");
   });
 
-  test("plain steps replace what is left from the last visit, but not what is being typed", async ({ page }) => {
+  test("plain steps replace a diagram that was opened, but not what is being typed", async ({ page }) => {
     await page.goto("./#composer");
     await source(page).fill("甲\n乙\n丙");
-    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain("丙");
-    await page.reload();
+    await expect(boxes(page)).toHaveCount(3);
+    await saveAndReopen(page);
+    await expect(source(page)).toHaveValue("甲\n乙\n丙");
     await source(page).click();
     await paste(page, "買菜\n煮飯\n吃飯");
     await expect(source(page)).toHaveValue("買菜\n煮飯\n吃飯");
@@ -223,7 +218,6 @@ test.describe("an older diagram is never lost", () => {
 
     await source(page).fill("");
     await expect(title(page)).toHaveValue("");
-    await expect(olderInList(page).first()).toBeAttached();
     await title(page).fill("先打標題");
     await source(page).pressSequentially("甲 -> 乙");
     await expect(boxes(page)).toHaveCount(2);
@@ -235,7 +229,7 @@ test.describe("an older diagram is never lost", () => {
     const heading = page.locator("#composerStage [data-layer=heading]");
     await source(page).fill("---\ntitle: 第一\n---\nflowchart LR\n a-->b");
     await expect(heading).toHaveText("第一");
-    await page.reload();
+    await saveAndReopen(page);
     await expect(heading).toHaveText("第一");
     await source(page).fill("---\ntitle: 第二\n---\nflowchart LR\n a-->b");
     await expect(heading).toHaveText("第二");
@@ -546,7 +540,7 @@ test.describe("style, colour and highlight", () => {
     await page.click('[data-field="lineStyle"][data-val="metro"]');
     await expect.poll(() => markup(page)).not.toBe(plain);
     const metro = await markup(page);
-    await page.reload();
+    await saveAndReopen(page);
     await expect.poll(() => markup(page)).toBe(metro);
     await page.click("#advanced > summary");
     await page.click('[data-toggle-layer="colors"]');
@@ -560,7 +554,7 @@ test.describe("style, colour and highlight", () => {
     await source(page).fill("一 -> 二？\n二？ -> 三：是\n二？ -> 四：否");
     await expect(page.locator('#composerStage [data-node="四"]')).toBeVisible();
     const plain = await markup(page);
-    const kept = async () => JSON.parse(await stored(page, "dsg_my_diagram_v1")).decorations;
+    const kept = async () => JSON.parse(await drawingNow(page)).decorations;
     const pick = (kind: string) => page.click(`#decorations [data-decoration="${kind}"]`);
     const box = (id: string) => page.click(`#composerStage [data-node="${id}"]`);
     await page.click("#advanced > summary");
@@ -594,15 +588,15 @@ test.describe("style, colour and highlight", () => {
     await page.goto("./#composer/mine/blueprint");
     await source(page).fill("一\n二\n三");
     await expect(page.locator('#composerStage [data-node="三"]')).toBeVisible();
-    const kept = async () => JSON.parse(await stored(page, "dsg_my_diagram_v1")).decorations;
+    const kept = async () => JSON.parse(await drawingNow(page)).decorations;
     await page.click("#advanced > summary");
     await page.click('#decorations [data-decoration="train"]');
     await page.focus('#composerStage [data-node][tabindex="0"]');
     await page.keyboard.press("ArrowRight");
     await page.keyboard.press("Enter");
-    await expect.poll(kept).toEqual({ 二: "train" });
     await expect(page.locator('#composerStage [data-node="二"]')).toBeFocused();
     await page.keyboard.press("Escape");
+    await expect.poll(kept).toEqual({ 二: "train" });
     await source(page).fill("一\n第二步\n三");
     await expect.poll(kept).toEqual({ 第二步: "train" });
     await boxes(page).nth(1).click();
@@ -618,7 +612,7 @@ test.describe("style, colour and highlight", () => {
     await page.locator('[data-pick="memphis"]').first().click();
     const chosen = await markup(page);
     expect(chosen).toContain("M2 0.8H35.4");
-    await page.reload();
+    await saveAndReopen(page);
     await expect.poll(() => markup(page)).toBe(chosen);
     await page.evaluate(() => { navigator.share = undefined as never; navigator.clipboard.writeText = async (text) => { document.title = text; }; });
     await page.click("#btnCompShare");
@@ -638,7 +632,7 @@ test.describe("style, colour and highlight", () => {
     await source(page).fill("flowchart LR\n s([開始]) --> a[檢查]:::core\n a --> e([結束])");
     await expect(page.locator('#composerStage [data-node="e"]')).toBeVisible();
     const opening = await markup(page);
-    const kept = async () => JSON.parse(await stored(page, "dsg_my_diagram_v1")).decorations;
+    const kept = async () => JSON.parse(await drawingNow(page)).decorations;
     expect(await kept()).toBeUndefined();
     await page.click("#advanced > summary");
     await page.click('#decorations [data-decoration="stamp"]');
@@ -649,7 +643,7 @@ test.describe("style, colour and highlight", () => {
     await expect.poll(() => markup(page)).toBe(opening);
     await page.click("#btnNoDecorations");
     await expect.poll(kept).toEqual({});
-    await page.reload();
+    await saveAndReopen(page);
     await expect(boxes(page)).toHaveCount(3);
     expect(await markup(page)).not.toContain('width="34" height="19.5"');
   });
@@ -666,17 +660,17 @@ test.describe("style, colour and highlight", () => {
     };
     await highlight("一");
     await highlight("三");
-    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":["一","三"]');
+    await expect.poll(() => drawingNow(page)).toContain('"focus":["一","三"]');
     const both = await markup(page);
     await page.click('#composerStage [data-node="三"]');
     await expect(page.locator("#btnBoxFocus")).toHaveText("取消重點");
     await page.fill("#boxName", "收尾");
     await page.click("#boxEdit .btn-accent");
-    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":["一","收尾"]');
+    await expect.poll(() => drawingNow(page)).toContain('"focus":["一","收尾"]');
     await highlight("一");
-    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":"收尾"');
+    await expect.poll(() => drawingNow(page)).toContain('"focus":"收尾"');
     await highlight("收尾");
-    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":""');
+    await expect.poll(() => drawingNow(page)).toContain('"focus":""');
     await source(page).fill("一 -> 二\n二 -> 三\n三 -> 四");
     await expect.poll(() => markup(page)).toBe(plain);
     expect(both).not.toBe(plain);
@@ -690,7 +684,7 @@ test.describe("style, colour and highlight", () => {
     await boxes(page).last().click();
     await page.click("#btnBoxFocus");
     await expect.poll(() => markup(page)).not.toBe(plain);
-    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":"三"');
+    await expect(page.locator("#btnBoxFocus")).toHaveText("取消重點");
     await page.fill("#boxName", "收尾");
     await page.click("#btnBoxNext");
     await expect(page.locator("#boxName")).toBeFocused();
@@ -698,7 +692,7 @@ test.describe("style, colour and highlight", () => {
     await page.keyboard.press("Enter");
     await expect(page.locator("#boxEdit")).toBeHidden();
     await expect(source(page)).toHaveValue("一 -> 二\n二 -> 收尾\n收尾 -> 開香檳");
-    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":"收尾"');
+    await expect.poll(() => drawingNow(page)).toContain('"focus":"收尾"');
   });
 
   test("Escape takes back everything done since the box was opened, a highlight and a next step too", async ({ page }) => {
@@ -713,7 +707,7 @@ test.describe("style, colour and highlight", () => {
     await expect(page.locator("#btnBoxFocus")).toHaveText("取消重點");
     await page.fill("#boxName", "兩");
     await expect(source(page)).toHaveValue("一 -> 兩\n兩 -> 三");
-    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"focus":"兩"');
+    await expect(page.locator("#btnBoxFocus")).toHaveText("取消重點");
     await page.click("#btnBoxNext");
     await expect(boxes(page)).toHaveCount(4);
     await page.keyboard.press("Escape");
@@ -761,7 +755,7 @@ test.describe("style, colour and highlight", () => {
     await page.click('[data-scope="nodes"][data-item-fill="accent"]');
     await page.click('[data-scope="nodes"][data-item-edge="sketchy"]');
     await page.locator('[data-scope="nodes"][data-item-colour="edgeColour"]').fill("#e0a030");
-    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"b":{"fill":"accent","edge":"sketchy","edgeColour":"#e0a030"}');
+    await expect.poll(() => drawingNow(page)).toContain('"b":{"fill":"accent","edge":"sketchy","edgeColour":"#e0a030"}');
     await expect(page.locator('#composerStage [data-node="b"] [stroke="#e0a030"]').first()).toBeAttached();
     await expect(page.locator('#composerStage [data-node="a"] [stroke="#e0a030"]')).toHaveCount(0);
     await expect(page.locator('[data-scope="nodes"][data-item-edge="sketchy"]')).toHaveClass(/active/);
@@ -769,7 +763,7 @@ test.describe("style, colour and highlight", () => {
     await page.click("#btnCompUndo");
     await page.click("#btnCompUndo");
     await expect.poll(payBox).toBe(plainBox);
-    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).not.toContain('"looks"');
+    await expect.poll(() => drawingNow(page)).not.toContain('"looks"');
     await expect(page.locator('[data-scope="nodes"][data-item-edge=""]')).toHaveClass(/active/);
 
     await nodes.selectOption("");
@@ -787,11 +781,11 @@ test.describe("style, colour and highlight", () => {
     await expect(page.locator("#layer-glass .layer-mini")).toHaveText("只改「後台」");
     await page.click('[data-scope="glass"][data-item-fill="tint"]');
     await page.click('[data-scope="glass"][data-item-edge="palace-wall"]');
-    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"api":{"fill":"tint","edge":"palace-wall"}');
+    await expect.poll(() => drawingNow(page)).toContain('"api":{"fill":"tint","edge":"palace-wall"}');
     const looked = await markup(page);
 
     await source(page).fill("flowchart LR\nsubgraph api [後台]\n  a[收單] --> pay[付款]\nend\npay --> c[出貨]");
-    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).toContain('"pay":{"fill":"accent"}');
+    await expect.poll(() => drawingNow(page)).toContain('"pay":{"fill":"accent"}');
     const friend = await visitor();
     await friend.goto(await copiedBy(page, () => page.click("#btnCompShare")));
     await expect.poll(() => markup(friend)).toBe(await markup(page));
@@ -809,7 +803,7 @@ test.describe("style, colour and highlight", () => {
     await expect(reset).toHaveCount(0);
     await expect(nodes).toBeFocused();
     await expect(nodes).toHaveValue("pay");
-    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).not.toContain('"pay"');
+    await expect.poll(() => drawingNow(page)).not.toContain('"pay"');
   });
 
   test("the zone and node layers change the whole picture until one node or zone is picked", async ({ page }) => {
@@ -821,7 +815,7 @@ test.describe("style, colour and highlight", () => {
     await expect(page.locator('[data-look-scope="nodes"]')).toHaveValue("");
     await expect(page.locator('[data-look-scope="nodes"] option')).toHaveText(["全部節點", "收單", "付款", "出貨"]);
     await page.click('[data-node-edge="sketchy"]');
-    await expect.poll(() => stored(page, "dsg_my_diagram_v1")).not.toContain('"looks"');
+    await expect.poll(() => drawingNow(page)).not.toContain('"looks"');
     await expect(page.locator('[data-node-edge="sketchy"]')).toHaveClass(/active/);
 
     await page.click('[data-toggle-layer="glass"]');
@@ -834,7 +828,7 @@ test.describe("style, colour and highlight", () => {
     await page.fill("#boxName", "學生報名");
     await page.keyboard.press("Enter");
     await expect(source(page)).toHaveValue(/^學生報名 -> 有庫存？/);
-    await page.reload();
+    await saveAndReopen(page);
     await expect(source(page)).toHaveValue(/^學生報名/);
   });
 
@@ -852,7 +846,7 @@ test.describe("style, colour and highlight", () => {
     await friend.goto(await copiedBy(page, () => page.click("#btnCompShare")));
     await expect(friend.locator("#minePaper")).toHaveValue("16:9");
     expect(await markup(friend)).toBe(sent);
-    await page.reload();
+    await saveAndReopen(page);
     await expect(page.locator("#minePaper")).toHaveValue("16:9");
     await page.selectOption("#minePaper", "");
     await expect.poll(shape).not.toBeCloseTo(16 / 9, 1);
@@ -886,7 +880,7 @@ test.describe("style, colour and highlight", () => {
 
 test.describe("boxes and lines are changed on the picture", () => {
   const box = (page: Page, id: string) => page.locator(`#composerStage [data-node="${id}"]`);
-  const kept = async (page: Page) => JSON.parse(await stored(page, "dsg_my_diagram_v1"));
+  const kept = async (page: Page) => JSON.parse(await drawingNow(page));
 
   test("a next step follows a box, a second one makes a branch, and a line takes a step in between", async ({ page }) => {
     await page.goto("./#composer");
