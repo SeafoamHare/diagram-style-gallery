@@ -65,8 +65,6 @@ const everyday = ({ id, recipe }, lang) => renderUserDiagram(recipe, `og-${id}`,
 function siteCard(lang) {
   const { heading, lead, tags } = pages[lang].home.card;
   const fill = (text) => text.replace("{0}", drawable.length);
-  const escape = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-  const typed = example[lang].map((line) => `<span>${escape(line).replaceAll("-&gt;", "<i>-&gt;</i>")}</span>`).join("");
   const pictures = cardStyles.map((style) => `<figure>${everyday(style, lang)}</figure>`).join("");
   return sheet(`${homeCss}
     body{width:1200px;height:630px;overflow:hidden;min-height:0;position:relative}
@@ -77,19 +75,14 @@ function siteCard(lang) {
     ul{margin-top:26px;display:flex;flex-wrap:wrap;gap:${lang === "zh" ? 10 : 8}px;list-style:none}
     li{display:flex;align-items:center;gap:8px;padding:8px 15px 8px 13px;border-radius:999px;background:rgba(255,255,255,.78);box-shadow:0 0 0 1px rgba(20,21,23,.1),0 3px 8px -4px rgba(20,21,23,.3);font-size:${lang === "zh" ? 17 : 15}px}
     li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent-default)}
-    .made{position:absolute;right:30px;top:0;height:630px;display:flex;align-items:center;gap:16px}
-    pre{border-radius:8px;background:#fafaf8;box-shadow:var(--shadow-float);font:500 ${lang === "zh" ? 13 : 11.5}px/1.75 var(--font-mono),'Noto Sans TC',monospace;color:var(--ink)}
-    pre::before{content:"";display:block;height:26px;margin-bottom:10px;border-radius:8px 8px 0 0;background:radial-gradient(circle at 16px 13px,#c9cac5 0 4px,transparent 4.5px),radial-gradient(circle at 30px 13px,#c9cac5 0 4px,transparent 4.5px),radial-gradient(circle at 44px 13px,#c9cac5 0 4px,transparent 4.5px) #ecece8;border-bottom:1px solid rgba(20,21,23,.08)}
-    pre span{display:block;padding:0 18px}pre span:first-child{margin-bottom:8px;font-weight:700}pre span:last-child{margin-bottom:14px}pre i{font-style:normal;color:var(--accent-default);font-weight:700}
-    svg.arrow{flex:none;width:38px;height:34px}
-    .fan{position:relative;flex:none;width:286px;height:630px}
-    figure{position:absolute;left:8px;width:270px;height:207px;border-radius:10px;overflow:hidden;box-shadow:var(--shadow-float),0 0 0 1px rgba(20,21,23,.08)}
-    figure:nth-of-type(1){top:38px;transform:rotate(-5deg)}
-    figure:nth-of-type(2){top:212px;left:14px;transform:rotate(2deg)}
-    figure:nth-of-type(3){top:386px;left:2px;transform:rotate(-3deg)}`,
+    .fan{position:absolute;left:600px;top:0;width:570px;height:630px}
+    figure{position:absolute;width:360px;height:276px;border-radius:10px;overflow:hidden;box-shadow:var(--shadow-float),0 0 0 1px rgba(20,21,23,.08)}
+    figure:nth-of-type(1){left:20px;top:44px;transform:rotate(-5deg)}
+    figure:nth-of-type(2){left:196px;top:166px;transform:rotate(3deg)}
+    figure:nth-of-type(3){left:60px;top:318px;transform:rotate(-2deg)}`,
   `<div class="bg-layer" id="concrete-wall"></div><div class="bg-layer" id="concrete-grain"></div>
   <section><mark>Diagram Style Gallery</mark><h1>${heading.replaceAll("\n", "<br>")}</h1><p>${fill(lead)}</p><ul>${tags.map((tag) => `<li>${fill(tag)}</li>`).join("")}</ul></section>
-  <div class="made"><pre>${typed}</pre><svg class="arrow" viewBox="0 0 40 36"><path d="M2 18H36M24 6l12 12-12 12" fill="none" style="stroke:var(--accent-default)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="fan">${pictures}</div></div>`);
+  <div class="fan">${pictures}</div>`);
 }
 function templateCard({ text, w, h }, lang, heading) {
   const isWide = w / h > 1.6;
