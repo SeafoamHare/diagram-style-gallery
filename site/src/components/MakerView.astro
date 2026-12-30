@@ -66,7 +66,6 @@ const t = (zh: string) => say(lang, zh);
       <div class="composer-stage" id="composerStage"></div>
       <form class="box-edit" id="boxEdit" role="dialog" aria-label={t("改這個節點")} autocomplete="off" hidden>
         <input type="text" id="boxName" maxlength="120" aria-label={t("節點上的字")} enterkeyhint="done" />
-        <label class="box-line" id="boxLineRow" hidden><span id="boxLineName"></span><input type="text" id="boxLine" maxlength="120" placeholder={t("線上的字")} enterkeyhint="done" /></label>
         <div class="box-edit-actions">
           <button type="button" class="btn btn-sm" id="btnBoxFocus">{t("標成重點")}</button>
           <button type="button" class="btn btn-sm" id="btnBoxNext">{t("＋ 下一步")}</button>

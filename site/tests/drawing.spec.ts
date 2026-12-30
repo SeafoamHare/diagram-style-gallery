@@ -919,11 +919,15 @@ test.describe("boxes and lines are changed on the picture", () => {
     await box(page, "有貨？").click();
     await page.click("#btnBoxNext");
     await page.keyboard.type("補貨");
-    await expect(page.locator("#boxLineName")).toHaveText("從「有貨？」來的線");
-    await page.fill("#boxLine", "晚點");
+    await expect(page.locator("#boxEdit input:visible")).toHaveCount(1);
+    await page.keyboard.press("Enter");
+    await expect(source(page)).toHaveValue("有貨？ -> 出貨：有\n有貨？ -> 通知：沒有\n有貨？ -> 補貨");
+    await expect(page.locator("#boxEdit")).toBeHidden();
+    await page.locator('#composerStage path[data-edge="2"]').dispatchEvent("click", { detail: 0 });
+    await expect(page.locator("#lineTitle")).toHaveText("「有貨？」到「補貨」的線");
+    await page.fill("#lineWords", "晚點");
     await page.keyboard.press("Enter");
     await expect(source(page)).toHaveValue("有貨？ -> 出貨：有\n有貨？ -> 通知：沒有\n有貨？ -> 補貨：晚點");
-    await expect(page.locator("#boxEdit")).toBeHidden();
   });
 
   test("the name of another box is only taken when Done says so, and then the two are one", async ({ page }) => {

@@ -1,4 +1,4 @@
-import { addAfter, connect, relabel, removeBox, rename } from "../../../../core/edit.js";
+import { addAfter, connect, removeBox, rename } from "../../../../core/edit.js";
 import { focusList, focusOf } from "../../../../core/plan.js";
 import type { OwnDrawing } from "../../../../core/types";
 import { byId, closest, isTouch } from "../dom";
@@ -19,21 +19,12 @@ export type Start = Pick<Editing, "before" | "wasOwn" | "wasSample" | "returnTo"
 let editing: Editing | null = null;
 let linkingFrom = "";
 let timer = 0;
-let lineTimer = 0;
 
 const popup = () => byId("boxEdit");
 const field = () => byId<HTMLInputElement>("boxName");
-const lineField = () => byId<HTMLInputElement>("boxLine");
 const note = () => byId("boxNote");
-const edges = () => state.mine.graph?.edges ?? [];
 const isFlow = () => !state.mine.graph?.kind;
 const isPlain = (id: string) => !/^__/.test(id);
-function lineInto(id: string) {
-  const into = edges().map((e: { from: string; to: string; label?: string }, index: number) => ({ ...e, index })).filter((e: { to: string }) => e.to === id);
-  if (into.length !== 1) return null;
-  const [edge] = into;
-  return boxNamed(edge.from)?.shape === "diamond" || edge.label ? edge : null;
-}
 
 function markBox() {
   const marked = editing?.id ?? linkingFrom;
@@ -57,10 +48,6 @@ function renderEditor() {
   byId("btnBoxLink").hidden = !canChange || (graph?.nodes.length ?? 0) + (graph?.clusters?.length ?? 0) < 2;
   byId("btnBoxDelete").hidden = !canChange || (graph?.nodes.length ?? 0) < 2;
   byId("btnBoxPlace").hidden = !isMoved(id);
-  const into = lineInto(id);
-  byId("boxLineRow").hidden = !into;
-  if (into && document.activeElement !== lineField()) lineField().value = into.label ?? "";
-  if (into) byId("boxLineName").textContent = t("從「{0}」來的線", boxNamed(into.from)?.lines[0] ?? into.from);
   followLook(id, false);
 }
 const place = () => {
@@ -132,13 +119,11 @@ function renameBox(isFinal = false) {
 function settle() {
   clearTimeout(timer);
   renameBox();
-  settleLine();
 }
 
 function finish() {
   clearTimeout(timer);
   renameBox(true);
-  settleLine();
   if (!editing || note().textContent) return;
   const { id } = editing;
   close();
@@ -147,7 +132,6 @@ function finish() {
 function cancel() {
   if (!editing) return;
   clearTimeout(timer);
-  clearTimeout(lineTimer);
   const { returnTo, before, wasOwn, wasSample, mark } = editing;
   const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
   const isUnchanged = (state.mine.source === before.source && same(state.mine.looks ?? {}, before.looks ?? {}) && same(state.mine.layout ?? {}, before.layout ?? {}) && same(focusList(state.mine.focus), focusList(before.focus)))
@@ -180,22 +164,6 @@ function addStep() {
   close();
   changeDiagram({ source: added.source }, key);
   open(added.id, true, { before, wasOwn, wasSample, returnTo, mark });
-}
-
-function settleLine() {
-  clearTimeout(lineTimer);
-  if (!editing || byId("boxLineRow").hidden) return;
-  const into = lineInto(editing.id);
-  const wanted = lineField().value.trim();
-  if (!into || (into.label ?? "") === wanted) return;
-  const done = relabel(textNow(), into.index, wanted);
-  if (!done) {
-    toText(t("這條線的字要在文字裡改。"));
-    return;
-  }
-  changeDiagram({ source: done.source }, keyNow());
-  editing.base = textNow();
-  editing.startId = editing.id;
 }
 
 function placeBack() {
@@ -315,10 +283,6 @@ export function startBoxEditor() {
   field().addEventListener("input", () => {
     clearTimeout(timer);
     timer = window.setTimeout(renameBox, WAIT);
-  });
-  lineField().addEventListener("input", () => {
-    clearTimeout(lineTimer);
-    lineTimer = window.setTimeout(settleLine, WAIT);
   });
   popup().addEventListener("submit", (e) => {
     e.preventDefault();
