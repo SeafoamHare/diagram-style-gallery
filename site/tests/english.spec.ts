@@ -105,6 +105,8 @@ test("how to submit a style is explained on the page, in its language", async ({
   const changed = await markup(page);
   await page.goto("./en/templates.html");
   await page.goto("./en/");
+  await expect(page.locator(".card-invite .hole")).toHaveCount(4);
+  await expect(page.locator(".card-invite .screw")).toHaveCount(0);
   await page.locator(".card-invite [data-start-composer]").click();
   expect(await markup(page)).toBe(changed);
 });

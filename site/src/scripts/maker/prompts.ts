@@ -6,7 +6,7 @@ import { ERRORS } from "../../errors";
 import { defaultStyle } from "../../styles";
 import { promptForAI, specAddress } from "../ask-ai";
 import { isEnglish, language, t } from "../language";
-import { styleById } from "../own-styles";
+import { styleById } from "../own-diagrams";
 import { describeLooks } from "./item-look";
 import { boxNamed, keptLooks, state } from "./state";
 import { isPublicAsIs } from "./style";

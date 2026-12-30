@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import type { Page } from "playwright/test";
-import { boxes, downloadedBy, expect, fromMenu, picture, source, stored, styleInUse, test } from "./helpers";
+import { boxes, downloadedBy, expect, fromMenu, picture, source, stored, styleInUse, takeLastOlder, test } from "./helpers";
 
 const read = (name: string) => JSON.parse(readFileSync(new URL(`../../tests/contract/${name}`, import.meta.url), "utf8"));
 const recorded: Record<string, Record<string, unknown>> = read("opened.json");
@@ -62,16 +62,14 @@ test("what visitors saved in their browser before is still there", async ({ page
   await expect(boxes(page)).toHaveCount(3);
   await expect(styleInUse(page)).toHaveAttribute("data-pick", "mondrian");
   await expect(page.locator("#mainColorInput")).toHaveValue("#b3261e");
-  await expect(page.locator("#stylePicker .pick").first()).toContainText("我的 Braun 德國功能主義");
+  await expect(page.locator('#stylePicker [data-pick^="custom-"]')).toHaveCount(0);
   expect(JSON.parse(await stored(page, "dsg_my_diagram_v1"))).toMatchObject({ focus: "上課" });
 
-  await page.click("#btnMineRestore");
+  await takeLastOlder(page);
   await expect(source(page)).toHaveValue("舊的第一張 -> 完成");
 
-  await page.locator("#stylePicker .pick").first().click();
-  await expect(page.locator("#mainColorInput")).toHaveValue("#5b3fa8");
   await page.click("#btnModeGallery");
-  await expect(page.locator(".card .pill-custom")).toHaveCount(1);
+  await expect(page.locator(".card .pill-custom")).toHaveCount(0);
   await page.click("#btnFavOnly");
   await expect(page.locator(".card:not(.card-invite) [data-fav]")).toHaveCount(1);
   await expect(page.locator('[data-fav="mondrian"]')).toBeVisible();

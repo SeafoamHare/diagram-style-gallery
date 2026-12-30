@@ -1,5 +1,5 @@
 import type { Page } from "playwright/test";
-import { boxes, copiedBy, downloadedBy, expect, fromMenu, markup, open, paste, picture, runsDown, source, stored, styleInUse, test } from "./helpers";
+import { boxes, copiedBy, downloadedBy, expect, fromMenu, markup, olderInList, open, paste, picture, runsDown, source, stored, styleInUse, takeLastOlder, test } from "./helpers";
 
 const note = (page: Page) => page.locator("#composerStage");
 const status = (page: Page) => page.locator("#mineStatus");
@@ -31,7 +31,7 @@ test.describe("text becomes a picture", () => {
     await expect(source(page)).toBeFocused();
     await expect(source(page)).toHaveValue("");
     await expect(note(page)).toHaveAttribute("data-note", "範例");
-    await expect(page.locator("#btnMineRestore")).toBeVisible();
+    await expect(olderInList(page)).toHaveCount(1);
   });
 
   test("a diagram can be turned without touching its text", async ({ page }) => {
@@ -175,7 +175,7 @@ test.describe("an older diagram is never lost", () => {
     await expect(list.locator("optgroup").first().locator("option").first()).toHaveText("甲");
     page.once("dialog", (d) => d.accept());
     await list.selectOption("forget");
-    await expect(page.locator("#btnMineRestore")).toBeHidden();
+    await expect(olderInList(page)).toHaveCount(0);
     await expect(source(page)).toHaveValue(/會計付款/);
     await page.reload();
     await expect(source(page)).toHaveValue(/會計付款/);
@@ -191,7 +191,8 @@ test.describe("an older diagram is never lost", () => {
     await expect(source(page)).toHaveValue("flowchart LR\n x[新的] --> y[圖]");
     await expect(title(page)).toHaveValue("");
     await expect(boxes(page)).toHaveCount(2);
-    await page.click("#btnMineRestore");
+    await expect(page.locator("#toast")).toContainText("已換成新貼的圖，舊的收在「我的舊圖」");
+    await takeLastOlder(page);
     await expect(source(page)).toHaveValue("甲\n乙\n丙");
     await expect(title(page)).toHaveValue("舊標題");
   });
@@ -222,7 +223,7 @@ test.describe("an older diagram is never lost", () => {
 
     await source(page).fill("");
     await expect(title(page)).toHaveValue("");
-    await expect(page.locator("#btnMineRestore")).toBeVisible();
+    await expect(olderInList(page).first()).toBeAttached();
     await title(page).fill("先打標題");
     await source(page).pressSequentially("甲 -> 乙");
     await expect(boxes(page)).toHaveCount(2);

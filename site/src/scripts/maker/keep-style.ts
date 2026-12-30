@@ -1,14 +1,14 @@
-import { ownStyleUrl, submissionUrl } from "../../../../core/link.js";
+import { MAX_SOURCE, encodeRecipe, ownStyleUrl, submissionUrl } from "../../../../core/link.js";
 import { sanitizeRecipe, withoutOptional } from "../../../../core/style/recipe.js";
 import { EXAMPLE_TEXT } from "../../pictures";
 import { siteAddress } from "../ask-ai";
 import { byId } from "../dom";
 import { language, t } from "../language";
-import { ownStyles, saveOwnStyle } from "../own-styles";
-import { publicStyles } from "../shown-styles";
+import { type Saved, ownDiagramById, ownDiagrams, saveOwnDiagram, toKeep } from "../own-diagrams";
 import { copyText, offer, shareLink, toast } from "../toast";
-import { changed, onChange, state } from "./state";
-import { codeOf, isChanged, loadStyle, pickStyle } from "./style";
+import { claim, openSaved, textNow, titleOf } from "./diagram";
+import { changed, firstWords, keptDecorations, keptLooks, onChange, state } from "./state";
+import { isChanged, loadStyle, remember } from "./style";
 
 const dialog = () => byId<HTMLDialogElement>("submitDialog");
 const nameField = () => byId<HTMLInputElement>("submitName");
@@ -20,7 +20,6 @@ export function openSubmission() {
     byId<HTMLDetailsElement>("advanced").open = true;
     return;
   }
-  if (!nameField().value && state.editingId) nameField().value = state.name.slice(0, nameField().maxLength);
   byId("submitError").textContent = "";
   dialog().showModal();
 }
@@ -40,40 +39,63 @@ function copyLink() {
   void copyText(ownStyleUrl(name, recipeNamed(name), EXAMPLE_TEXT[language()]), t("風格連結"));
 }
 
-const isPublicName = (name: string) => publicStyles.some((s) => s.name.zh === name || s.name.en === name);
+export function openOwnDiagram(id: string) {
+  const own = ownDiagramById(id);
+  if (!own?.saved) return false;
+  openSaved(own.saved.drawing);
+  remember();
+  Object.assign(state, structuredClone(own.saved.look), { editingId: id, isBorrowed: false });
+  changed();
+  return true;
+}
 
 const shareWithSelf = (id: string) => ({
   label: t("分享給自己"),
   run() {
-    const style = ownStyles().find((s) => s.id === id);
-    if (!style?.recipe) return;
-    const name = style.name.zh;
-    void shareLink(`${siteAddress()}#r/${codeOf(style.recipe, name)}`, name, t("已複製連結，貼到聊天或筆記裡留著"));
+    const own = ownDiagramById(id);
+    if (!own?.saved) return;
+    const { look, drawing } = own.saved;
+    if (drawing.source.length > MAX_SOURCE) {
+      toast(t("圖太大，連結放不下，請改傳圖片"));
+      return;
+    }
+    const code = encodeRecipe({ name: look.name, diagram: "mine", recipe: look.recipe, mine: drawing });
+    void shareLink(`${siteAddress()}#r/${code}`, own.name.zh, t("已複製連結，貼到聊天或筆記裡留著"));
   },
 });
 const submitToAll = (id: string) => ({
   label: t("投稿給大家"),
   run() {
-    if (!ownStyles().some((s) => s.id === id)) return;
-    if (state.editingId !== id) pickStyle(id);
+    const saved = ownDiagramById(id)?.saved;
+    if (!saved) return;
+    if (state.editingId !== id || JSON.stringify(state.recipe) !== JSON.stringify(saved.look.recipe)) openOwnDiagram(id);
     nameField().value = "";
     openSubmission();
   },
 });
 
+const savedNow = (): Saved => {
+  const { recipe, original, name, baseId, mainColor, ownHeroFill } = state;
+  return {
+    look: { recipe: { ...recipe }, original: { ...original }, name, baseId, mainColor, ownHeroFill: ownHeroFill === true },
+    drawing: toKeep({ ...state.mine, source: textNow(), decorations: keptDecorations(), looks: keptLooks() }),
+  };
+};
 function saveAsOwn(isNew: boolean) {
-  const editing = isNew ? undefined : ownStyles().find((s) => s.id === state.editingId);
-  const stem = isPublicName(state.name) && !state.editingId ? t("我的 {0}", state.name) : state.name || t("我的風格");
+  claim();
+  const editing = isNew ? undefined : ownDiagramById(state.editingId ?? "");
+  const stem = titleOf() || firstWords() || t("我的圖");
   let name = editing?.name.zh ?? stem;
-  for (let n = 2; !editing && ownStyles().some((s) => s.name.zh === name); n++) name = `${stem} ${n}`;
+  for (let n = 2; !editing && ownDiagrams().some((s) => s.name.zh === name); n++) name = `${stem} ${n}`;
   const id = editing?.id ?? `custom-${Date.now().toString(36)}`;
-  if (!saveOwnStyle(id, name, { ...state.recipe })) {
+  const before = JSON.stringify(editing?.saved);
+  if (!saveOwnDiagram(id, name, savedNow())) {
     toast(t("沒有存成功，先按「分享連結」留一份"));
     return;
   }
-  Object.assign(state, { editingId: id, name, baseId: id, original: { ...state.recipe }, mainColor: "", isBorrowed: false, ownHeroFill: false });
+  Object.assign(state, { editingId: id, isBorrowed: false });
   changed();
-  if (editing?.recipe && codeOf(editing.recipe) === codeOf(state.recipe)) {
+  if (editing && before === JSON.stringify(ownDiagramById(id)?.saved)) {
     toast(t("已更新「{0}」✓", name));
     return;
   }
@@ -102,7 +124,7 @@ function importRecipe() {
 
 export function startKeeping() {
   onChange(() => {
-    byId("btnCompSave").textContent = t(state.editingId ? "更新這套風格" : "存成我的風格");
+    byId("btnCompSave").textContent = t(state.editingId ? "更新這張圖" : "存成我的圖");
     byId("btnCompSaveNew").hidden = !state.editingId;
   });
   byId("btnCompSave").onclick = () => saveAsOwn(false);

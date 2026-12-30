@@ -1,7 +1,7 @@
 import { agentShortcut } from "../../../core/style/prompt.js";
 import { local, specPath } from "../addresses";
 import { language, t } from "./language";
-import { publicRecipe } from "./own-styles";
+import { publicRecipe } from "./own-diagrams";
 
 export const siteAddress = (path = "") => `${location.origin}${local(path)}`;
 export const specAddress = (id: string) => siteAddress(specPath(id, language()));

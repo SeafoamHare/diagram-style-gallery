@@ -1,7 +1,7 @@
 import type { Page } from "playwright/test";
 import { encodeRecipe } from "../../core/link.js";
 import { recipeOf } from "../../tests/content.js";
-import { boxes, copiedBy, expect, markup, open, picture, runsDown, source, stored, styleInUse, test } from "./helpers";
+import { boxes, copiedBy, expect, markup, olderInList, open, picture, runsDown, source, stored, styleInUse, takeLastOlder, test } from "./helpers";
 
 const MINE = "dsg_my_diagram_v1";
 const OLDER = "dsg_my_diagram_kept_v1";
@@ -60,7 +60,7 @@ test("changes to a shared diagram become the visitor's own", async ({ page, visi
 
   await open(page, link);
   await expect(source(page)).toHaveValue("甲 -> 乙");
-  await page.click("#btnMineRestore");
+  await takeLastOlder(page);
   await expect(source(page)).toHaveValue(/我改的/);
 });
 
@@ -85,7 +85,7 @@ test("opening someone's link leaves the visitor's own work alone", async ({ page
   await expect(picture(page)).toContainText("的圖");
   expect(await stored(page, DRAFT)).toBe(draft);
   expect(await stored(page, MINE)).toContain("自己");
-  await page.click("#btnMineRestore");
+  await takeLastOlder(page);
   await expect(source(page)).toHaveValue("我 -> 自己");
 });
 
@@ -101,7 +101,7 @@ test("a link written by hand or by an AI opens the finished picture", async ({ p
   await expect(page).toHaveURL(/#draw\/mondrian/);
   await source(page).fill(`${text}\n  b --> c[寄信]`);
   await expect(page).toHaveURL(/#composer$/);
-  await page.click("#btnMineRestore");
+  await takeLastOlder(page);
   await expect(source(page)).toHaveValue("我的 -> 圖");
 
   await open(page, "./#draw/no-such-style/A%20-%3E%20B");
@@ -238,7 +238,7 @@ test("a tab that shows a template keeps what another tab has put aside", async (
   await other.locator("#mineSample").selectOption({ index: 1 });
   await expect.poll(() => stored(other, OLDER)).toContain("要緊的");
 
-  await expect(page.locator("#btnMineRestore")).toBeVisible();
+  await expect(olderInList(page).first()).toBeAttached();
   await source(page).pressSequentially("\n再加一步");
   await page.locator("#mineSample").selectOption({ label: await page.locator("#mineSample optgroup").last().locator("option").last().innerText() });
   await expect.poll(() => stored(page, OLDER)).toContain("再加一步");

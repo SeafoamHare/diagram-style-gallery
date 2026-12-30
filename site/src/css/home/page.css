@@ -36,6 +36,20 @@
   --kraft-dark: #a6855b;
   --kraft-edge: #8c6c46;
   --kraft-ink: #2a2016;
+  --slot-floor: #a9aba4;
+  --slot-ledge: #bfc1ba;
+  --slot-shade: rgba(20, 21, 23, 0.4);
+  --slot-lip: rgba(255, 255, 255, 0.5);
+  --brass-base: #c4ae84;
+  --brass-light: #d9c9a5;
+  --brass-dark: #ab9470;
+  --brass-edge: #7a6440;
+  --brass-ink: #241a0c;
+  --brass-muted: #3a2d19;
+  --brass-line: rgba(58, 42, 16, 0.24);
+  --brass-line-strong: rgba(58, 42, 16, 0.45);
+  --brass-mist: rgba(255, 251, 240, 0.34);
+  --brass-well: rgba(70, 52, 24, 0.3);
   --tape-bg: rgba(214, 187, 146, 0.72);
   --tape-edge: rgba(120, 92, 58, 0.25);
 
@@ -62,6 +76,8 @@
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.6' intercept='0.62'/%3E%3CfeFuncG type='linear' slope='0.6' intercept='0.62'/%3E%3CfeFuncB type='linear' slope='0.6' intercept='0.62'/%3E%3CfeFuncA type='linear' slope='0' intercept='0.5'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
   --font-sans: 'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+  --brass-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36  0 0 0 0 0.27  0 0 0 0 0.12  0 0 0 0.3 -0.07'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
+  --brass-brush: repeating-linear-gradient(90deg, rgba(255, 250, 235, 0.07) 0 1px, transparent 1px 3px, rgba(60, 40, 12, 0.05) 3px 4px, transparent 4px 6px);
   --kraft-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.32  0 0 0 0 0.22  0 0 0 0 0.12  0 0 0 0.55 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
 }
 
@@ -117,6 +133,20 @@
   --kraft-dark: #3f3327;
   --kraft-edge: #2d241b;
   --kraft-ink: #efe4d4;
+  --slot-floor: #17191b;
+  --slot-ledge: #24272a;
+  --slot-shade: rgba(0, 0, 0, 0.62);
+  --slot-lip: rgba(255, 255, 255, 0.1);
+  --brass-base: #66563a;
+  --brass-light: #75633f;
+  --brass-dark: #4f4129;
+  --brass-edge: #2f2617;
+  --brass-ink: #f4ecda;
+  --brass-muted: #e3d7bd;
+  --brass-line: rgba(244, 236, 218, 0.16);
+  --brass-line-strong: rgba(244, 236, 218, 0.36);
+  --brass-mist: rgba(255, 244, 220, 0.08);
+  --brass-well: rgba(12, 9, 4, 0.42);
   --tape-bg: rgba(132, 108, 79, 0.56);
   --tape-edge: rgba(240, 220, 190, 0.14);
   --grain-blend: soft-light;

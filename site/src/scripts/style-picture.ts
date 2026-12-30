@@ -1,7 +1,8 @@
+import { planOf } from "../../../core/plan.js";
 import { escapeHtml } from "../../../core/text.js";
 import type { Recipe } from "../../../core/types";
 import { type Lang, local, thumbPath } from "../addresses";
-import { drawSample } from "../pictures";
+import { drawLikeExample, drawSample } from "../pictures";
 import { type Diagram, diagramName } from "../styles";
 import { type ShownStyle, isDrawn } from "./shown-styles";
 
@@ -21,4 +22,11 @@ export function pictureIn(style: ShownStyle, diagram: Diagram, place: "card" | "
 export function smallPicture(style: ShownStyle, lang: Lang) {
   if (style.origin !== "built-in") return drawn(style, "everyday", `pick-${style.id}`, lang, "span");
   return `<img src="${thumb(style, "everyday", lang)}" width="960" height="737" alt="" loading="lazy" decoding="async" />`;
+}
+
+export function savedPicture({ id, saved }: ShownStyle) {
+  if (!saved) throw new Error(`"${id}" is not a saved diagram`);
+  const { look: { recipe }, drawing: { source, title, focus, dir, paper, decorations, looks } } = saved;
+  const planned = planOf(source, { focus, dir, paper, decorations, looks: looks || {} });
+  return framed(recipe, planned.ok ? drawLikeExample(recipe, `saved-${id}`, planned, title || planned.graph.title) : "", true);
 }

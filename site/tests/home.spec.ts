@@ -1,6 +1,6 @@
 import type { Page } from "playwright/test";
 import { config, gallery, recipeOf, templates } from "../../tests/content.js";
-import { SITE, boxes, copiedBy, expect, open, picture, source, styleInUse, test } from "./helpers";
+import { SITE, boxes, copiedBy, expect, fromMenu, open, picture, source, styleInUse, takeLastOlder, test } from "./helpers";
 const heroStatus = (page: Page) => page.locator("#heroStatus");
 
 
@@ -131,6 +131,32 @@ test("the example on the home page opens in the maker as it is drawn there, top 
   expect(end.ink).not.toBe(step.ink);
 });
 
+test("the button on the home page starts a new diagram, and the one before is kept in the list and on its card", async ({ page }) => {
+  await page.goto("./");
+  await page.click("#btnModeComposer");
+  await source(page).fill("請款：\n填單 -> 主管簽核\n主管簽核 -> 會計付款");
+  await page.fill("#mineTitle", "我的請款");
+  await page.selectOption("#minePaper", { index: 2 });
+  await fromMenu(page, "#btnCompSave");
+  await page.locator("#mainColor [data-main]").nth(3).click();
+  await page.click("#btnModeGallery");
+  await page.fill("#heroText", "甲 -> 乙");
+  await page.click("#btnModeComposer");
+  await expect(source(page)).toHaveValue("甲 -> 乙");
+  await expect(page.locator("#mineTitle")).toHaveValue("");
+  await expect(page.locator("#minePaper")).toHaveValue("");
+  await expect(page.locator('#mainColor [aria-pressed="true"]')).toHaveAttribute("data-main", "");
+  await expect(styleInUse(page)).toHaveAttribute("data-pick", await page.locator("[data-hero].active").getAttribute("data-hero") ?? "");
+  await expect(page.locator("#btnCompUndo")).toBeHidden();
+  await expect(page.locator("#mineSample optgroup").first().locator("option").first()).toHaveText("我的請款");
+  await page.click("#btnModeGallery");
+  await page.click(".card [data-open-own].card-use");
+  await expect(source(page)).toHaveValue("請款：\n填單 -> 主管簽核\n主管簽核 -> 會計付款");
+  await expect(page.locator("#mineTitle")).toHaveValue("我的請款");
+  await expect(page.locator("#minePaper")).not.toHaveValue("");
+  await expect(page.locator("#btnCompSave")).toHaveText("更新這張圖");
+});
+
 test("a template can be changed at once and never costs the visitor their own text", async ({ page }) => {
   await open(page, "./#composer");
   await source(page).fill("我的第一步\n我的第二步");
@@ -143,7 +169,7 @@ test("a template can be changed at once and never costs the visitor their own te
   await expect(picture(page)).not.toContainText("我的第二步");
   await page.selectOption("#mineSample", "login");
   await expect(picture(page)).toContainText("會員登入");
-  await page.click("#btnMineRestore");
+  await takeLastOlder(page);
   await expect(source(page)).toHaveValue("我的第一步\n我的第二步");
 });
 

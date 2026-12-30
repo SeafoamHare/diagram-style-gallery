@@ -21,8 +21,8 @@ export const EXAMPLE_TEXT: Both = { zh: textOf(example.zh), en: textOf(example.e
 const examples: Both<Picture> = { zh: planExample(EXAMPLE_TEXT.zh), en: planExample(EXAMPLE_TEXT.en) };
 export const EXAMPLE_DIRECTION = "TD";
 export const exampleFocus = (lang: Lang) => focusOf(examples[lang].plan.nodes.filter(({ role }: { role: string }) => role === "core").map(({ id }: { id: string }) => id));
-export const drawLikeExample = (recipe: Recipe, prefix: string, { plan, graph }: Planned) =>
-  renderUserDiagram(recipe, prefix, { plan, title: graph.title, ratio: examples.zh.ratio });
+export const drawLikeExample = (recipe: Recipe, prefix: string, { plan, graph }: Planned, title = graph.title) =>
+  renderUserDiagram(recipe, prefix, { plan, title, ratio: examples.zh.ratio });
 export const drawExample = ({ id, recipe }: SubmittedStyle, lang: Lang) => standaloneSVG(renderUserDiagram(recipe, `${idPrefix(id, recipe)}-${lang}`, examples[lang])).text.trim();
 
 export const diagramWords = (lang: Lang) => (lang === "en" ? diagramsInEnglish : undefined);

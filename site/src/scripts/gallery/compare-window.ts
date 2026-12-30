@@ -50,7 +50,6 @@ export function renderComparison() {
   }
   byId("btnCmpGrid").classList.toggle("active", !isSplit);
   byId("btnCmpSplit").classList.toggle("active", isSplit);
-  byId("btnCmpShare").style.display = comparedStyles().some((s) => s.origin === "own") ? "none" : "";
   if (isSplit) renderOverlay();
   else renderSideBySide();
 }

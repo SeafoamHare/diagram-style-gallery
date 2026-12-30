@@ -22,6 +22,7 @@ export interface Maker {
   isShowingLink(): boolean;
   render(): void;
   drawIn(styleId: string): void;
+  openOwn(id: string): boolean;
   open(styleId?: string): void;
   openRecipeLink(code: string): void;
   openDrawLink(hash: string): void;
@@ -30,6 +31,7 @@ export interface Maker {
   startOwn(): void;
   readsAsDiagram(text: string): boolean;
   useText(text: string, chosen?: Partial<OwnDrawing>, kind?: DiagramKind): void;
+  startAnew(drawing: Partial<OwnDrawing> & { source: string }, kind: DiagramKind | undefined, styleId: string): void;
 }
 type View = "gallery" | "composer";
 
@@ -84,14 +86,20 @@ export function drawInStyle(id: string) {
   show("composer");
   updateAddress("add");
 }
+export function openOwnDiagram(id: string) {
+  gallery.closeWindows();
+  if (!maker.openOwn(id)) return;
+  maker.putPictureFirst(true);
+  show("composer");
+  updateAddress("add");
+}
 export function startOwnDiagram() {
   maker.startOwn();
   goTo("composer");
   if (!isNarrow()) byId("mineSource").focus({ preventScroll: true });
 }
-export function drawOwnText({ source, kind, ...chosen }: Partial<OwnDrawing> & { source: string; kind?: DiagramKind }, styleId: string) {
-  maker.useText(source, chosen, kind);
-  maker.drawIn(styleId);
+export function drawNewDiagram({ kind, ...drawing }: Partial<OwnDrawing> & { source: string; kind?: DiagramKind }, styleId: string) {
+  maker.startAnew(drawing, kind, styleId);
   startOwnDiagram();
 }
 export function startFromTemplate(id: string) {

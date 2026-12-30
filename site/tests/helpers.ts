@@ -68,6 +68,11 @@ export async function paste(page: Page, text: string) {
   await page.keyboard.press("ControlOrMeta+V");
 }
 
+export const olderInList = (page: Page) => page.locator('#mineSample option[value^="kept:"]');
+export async function takeLastOlder(page: Page) {
+  await page.locator("#mineSample").selectOption(await olderInList(page).first().getAttribute("value") ?? "");
+}
+
 export async function fromMenu(page: Page, item: string) {
   await page.click("#moreMenu > summary");
   await page.click(item);

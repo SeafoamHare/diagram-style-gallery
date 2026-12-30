@@ -3,16 +3,16 @@ import type { Diagram } from "../../styles";
 import { byId, closest, keepFocus } from "../dom";
 import { renderLatch } from "../latch";
 import { isAsWritten, language, t } from "../language";
-import { allStyles, ownStyles } from "../own-styles";
+import { allStyles, ownDiagrams } from "../own-diagrams";
 import { type ShownStyle, inShownOrder } from "../shown-styles";
-import { card, categoriesOf, categoryTabs, curatedSpans, diagramOptions, inviteCard, useOptions } from "./cards";
+import { OWN, card, categoriesOf, categoryTabs, curatedSpans, diagramOptions, inviteCard, useOptions } from "./cards";
 import { isCompared } from "./compared";
 import { favouriteCount, isFavourite } from "./favourites";
 
 const NO_FILTERS = { category: "all", mode: "all", use: "all", query: "", isOnlyFavourites: false };
 let filters = { ...NO_FILTERS };
 let diagram: Diagram = "everyday";
-let isUntouched = isAsWritten() && !ownStyles().length && !favouriteCount();
+let isUntouched = isAsWritten() && !ownDiagrams().length && !favouriteCount();
 
 export const chosenDiagram = () => diagram;
 
@@ -46,10 +46,10 @@ export function renderGrid() {
   renderLatch(onlyFavourites, t("★ 收藏 ({0})", favouriteCount()), filters.isOnlyFavourites);
 
   const found = foundStyles();
-  const drawable = (all: ShownStyle[]) => all.filter((s) => s.recipe).length;
-  const total = drawable(allStyles());
-  byId("resultMeta").textContent = found.length === allStyles().length ? "" : t("顯示 {0} / {1} 套風格", drawable(found), total);
   const { category, mode, use, query, isOnlyFavourites } = filters;
+  const stylesIn = (all: ShownStyle[]) => all.filter((s) => s.recipe && !s.saved).length;
+  byId("resultMeta").textContent = category === OWN.id ? t("存下的圖：{0} 張", found.length)
+    : found.length === allStyles().length ? "" : t("顯示 {0} / {1} 套風格", stylesIn(found), stylesIn(allStyles()));
   const hasInvitation = !query && !isOnlyFavourites && mode === "all" && use === "all" && /^(?:all|community)$/.test(category);
   if (!found.length) {
     byId("galleryGrid").innerHTML = `

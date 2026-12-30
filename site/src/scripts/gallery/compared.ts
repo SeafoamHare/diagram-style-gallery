@@ -1,7 +1,7 @@
 import { escapeHtml } from "../../../../core/text.js";
 import { byId } from "../dom";
 import { language, t } from "../language";
-import { styleById } from "../own-styles";
+import { styleById } from "../own-diagrams";
 import { isInMaker } from "../router";
 import { toast } from "../toast";
 

@@ -1,41 +1,56 @@
 import type { Page } from "playwright/test";
 import { buildWithSubmission } from "../../tests/built-copy.js";
 import { recipeOf } from "../../tests/content.js";
-import { copiedBy, expect, fromMenu, open, picture, source, stored, styleInUse, test } from "./helpers";
+import { copiedBy, expect, fromMenu, olderInList, open, picture, source, stored, styleInUse, test } from "./helpers";
 
+const OWN = "dsg_own_diagrams_v1";
 const own = (page: Page) => page.locator(".card .pill-custom");
 const toast = (page: Page) => page.locator("#toast");
 const dialog = (page: Page) => page.locator("#submitDialog");
 
-test("own styles are saved, renamed and deleted", async ({ page }) => {
+test("a saved diagram keeps its text and its style, is shown on its own card, renamed, opened and deleted", async ({ page }) => {
   await page.goto("./#composer/mine/braun");
+  await source(page).fill("請款：\n填單 -> 主管簽核");
   await page.click('#mainColor [data-main="#5b3fa8"]');
   await fromMenu(page, "#btnCompSave");
-  await expect(toast(page)).toContainText("隨時可能會消失");
-  await page.click('#mainColor [data-main="#b3261e"]');
-  await expect(page.locator("#btnCompSave")).toHaveText("更新這套風格");
-  await fromMenu(page, "#btnCompSaveNew");
-  await expect(page.locator("#stylePicker .pick.active")).toContainText("2");
   await expect(toast(page)).toContainText("已存好，但隨時可能會消失");
   await expect(toast(page).locator(".btn")).toHaveText(["分享給自己", "投稿給大家"]);
+  await expect(page.locator("#btnCompSave")).toHaveText("更新這張圖");
+  await expect(page.locator('#stylePicker [data-pick^="custom-"]')).toHaveCount(0);
+  await page.click('#mainColor [data-main="#b3261e"]');
+  await fromMenu(page, "#btnCompSaveNew");
+  await expect(toast(page)).toContainText("已存好，但隨時可能會消失");
 
   await page.click("#btnModeGallery");
   await expect(own(page)).toHaveCount(2);
-  await expect(page.locator(".card").first()).toContainText("只在這台裝置");
-  page.on("dialog", (d) => d.accept("公司風格"));
-  await page.locator("[data-rename-custom]").first().click();
-  await expect(page.locator(".card").first()).toContainText("公司風格");
-  await page.click(".card-invite [data-start-composer]");
-  await expect(page.locator("#stylePicker .pick").first()).toContainText("公司風格");
-  await expect(styleInUse(page)).toContainText("公司風格");
+  await expect(page.locator('[data-cat="all"]')).toHaveText("全部風格54");
+  await expect(page.locator(".card:not(.brass-mat) .screw")).toHaveCount(0);
+  await page.click('[data-cat="custom-user"]');
+  await expect(page.locator('[data-cat="custom-user"] .n')).toHaveText("2");
+  await expect(page.locator("#resultMeta")).toHaveText("存下的圖：2 張");
+  await page.click("#btnLang");
+  await expect(page.locator("#resultMeta")).toHaveText("Saved diagrams: 2");
+  await page.click("#btnLang");
+  const first = page.locator(".card").first();
+  await expect(first.locator(".card-title")).toHaveText("請款 2");
+  await expect(first).toContainText("只在這台裝置");
+  await expect(first).toHaveClass(/brass-mat/);
+  await expect(first.locator(".screw")).toHaveCount(4);
+  await expect(first.locator(".stage-link svg")).toContainText("主管簽核");
+  await expect(first.locator("[data-fav], [data-cmp], .card-spec, [data-use]")).toHaveCount(0);
+  page.on("dialog", (d) => d.accept("公司請款"));
+  await first.locator("[data-rename-custom]").click();
+  await expect(first.locator(".card-title")).toHaveText("公司請款");
+  await first.locator(".card-use").click();
+  await expect(source(page)).toHaveValue("請款：\n填單 -> 主管簽核");
+  await expect(page.locator('#mainColor [aria-pressed="true"]')).toHaveAttribute("data-main", "#b3261e");
+  await expect(styleInUse(page)).toHaveAttribute("data-pick", "braun");
+  await expect(page.locator("#btnCompSave")).toHaveText("更新這張圖");
 
   await page.click("#btnModeGallery");
-  await page.locator(".card").first().hover();
-  await page.locator(".card [data-fav]").first().click();
-  await expect(page.locator("#btnFavOnly")).toBeVisible();
   await page.locator("[data-del-custom]").first().click();
   await expect(own(page)).toHaveCount(1);
-  await expect(page.locator("#btnFavOnly")).toBeHidden();
+  await expect(page.locator(".card-title").first()).toHaveText("請款");
 });
 
 test("the menu works by keyboard and gives the focus back", async ({ page }) => {
@@ -55,32 +70,35 @@ test("the menu works by keyboard and gives the focus back", async ({ page }) => 
   await expect(page.locator("#moreMenu > summary")).toBeFocused();
 });
 
-test("the link shared with oneself brings a lost style back", async ({ page, visitor }) => {
+test("the link shared with oneself brings a lost diagram back", async ({ page, visitor }) => {
   await page.goto("./#composer/mine/braun");
+  await source(page).fill("我 -> 存起來");
   await page.click('#mainColor [data-main="#5b3fa8"]');
   await fromMenu(page, "#btnCompSave");
-  const [saved] = JSON.parse(await stored(page, "dsg_custom_styles_v1"));
+  const [saved] = JSON.parse(await stored(page, OWN));
   const link = await copiedBy(page, () => toast(page).getByRole("button", { name: "分享給自己" }).click());
   await expect(toast(page)).toContainText("已複製連結");
 
   const other = await visitor();
   await other.goto(link);
-  await expect(toast(other)).toContainText("已套用連結裡的風格");
+  await expect(toast(other)).toContainText("已開啟連結裡的圖");
+  await expect(source(other)).toHaveValue("我 -> 存起來");
   await fromMenu(other, "#btnCompSave");
   await expect(toast(other)).toContainText("隨時可能會消失");
-  const [restored] = JSON.parse(await stored(other, "dsg_custom_styles_v1"));
-  expect(restored).toMatchObject({ name: saved.name, recipe: saved.recipe });
+  const [restored] = JSON.parse(await stored(other, OWN));
+  expect(restored).toMatchObject({ name: saved.name, look: { recipe: saved.look.recipe }, drawing: { source: saved.drawing.source } });
 });
 
-test("the reminder leads to the submission, and the link kept there brings a lost style back", async ({ page, visitor }) => {
+test("the reminder submits the style of the saved diagram, and the link kept there brings that style back", async ({ page, visitor }) => {
   await page.goto("./#composer/mine/braun");
   await page.click('#mainColor [data-main="#5b3fa8"]');
   await fromMenu(page, "#btnCompSave");
-  const [saved] = JSON.parse(await stored(page, "dsg_custom_styles_v1"));
+  const [saved] = JSON.parse(await stored(page, OWN));
   await page.click('[data-pick="mondrian"]');
   await toast(page).getByRole("button", { name: "投稿給大家" }).click();
   await expect(dialog(page)).toBeVisible();
-  await expect(page.locator("#submitName")).toHaveValue(saved.name);
+  await expect(styleInUse(page)).toHaveAttribute("data-pick", "braun");
+  await expect(page.locator("#submitName")).toHaveValue("");
   const link = await copiedBy(page, () => page.click("#btnSubmitLink"));
 
   const other = await visitor();
@@ -88,11 +106,11 @@ test("the reminder leads to the submission, and the link kept there brings a los
   await expect(toast(other)).toContainText("已開啟連結裡的圖");
   await fromMenu(other, "#btnCompSave");
   await expect(toast(other)).toContainText("隨時可能會消失");
-  const [restored] = JSON.parse(await stored(other, "dsg_custom_styles_v1"));
-  expect(restored).toMatchObject({ name: saved.name, recipe: { ...saved.recipe, eyebrowTag: saved.name.toUpperCase() } });
+  const [restored] = JSON.parse(await stored(other, OWN));
+  expect(restored.look.recipe).toEqual({ ...saved.look.recipe, eyebrowTag: saved.look.name.toUpperCase() });
 });
 
-test("an update brings the reminder back only when the style has changed", async ({ page }) => {
+test("an update brings the reminder back only when the diagram has changed", async ({ page }) => {
   await page.goto("./#composer/mine/braun");
   await page.click('#mainColor [data-main="#5b3fa8"]');
   await fromMenu(page, "#btnCompSave");
@@ -108,11 +126,11 @@ test("an update brings the reminder back only when the style has changed", async
   await expect(toast(page).locator(".btn")).toHaveText(["分享給自己", "投稿給大家"]);
 });
 
-test("a style that cannot be saved can still be kept as a link", async ({ page }) => {
+test("a diagram that cannot be saved can still be kept as a link", async ({ page }) => {
   await page.addInitScript(() => {
     const setItem = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
-      if (key === "dsg_custom_styles_v1") throw new DOMException("full", "QuotaExceededError");
+      if (key === "dsg_own_diagrams_v1") throw new DOMException("full", "QuotaExceededError");
       setItem.call(this, key, value);
     };
   });
@@ -120,7 +138,7 @@ test("a style that cannot be saved can still be kept as a link", async ({ page }
   await page.click('#mainColor [data-main="#5b3fa8"]');
   await fromMenu(page, "#btnCompSave");
   await expect(toast(page)).toContainText("沒有存成功，先按「分享連結」留一份");
-  await expect(page.locator("#btnCompSave")).toHaveText("存成我的風格");
+  await expect(page.locator("#btnCompSave")).toHaveText("存成我的圖");
   expect(await copiedBy(page, () => page.click("#btnCompShare"))).toContain("#r/");
 });
 
@@ -183,7 +201,7 @@ test("a template does not cover up the visitor's own diagram", async ({ page }) 
   await expect(styleInUse(page)).toHaveAttribute("data-pick", "mondrian");
   await open(page, "./#composer");
   await expect(source(page)).toHaveValue("一 -> 二");
-  await expect(page.locator("#btnMineRestore")).toBeHidden();
+  await expect(olderInList(page)).toHaveCount(0);
 });
 
 test("an accepted style is shown with its maker, its own words and its own page", async ({ page, baseURL }) => {
@@ -220,7 +238,7 @@ test("an accepted style is shown with its maker, its own words and its own page"
   }
 });
 
-test("a style that was deleted while it was open can still be submitted", async ({ page }) => {
+test("the style of a diagram that was deleted while it was open can still be submitted", async ({ page }) => {
   await page.goto("./#composer/mine/braun");
   await page.click('#mainColor [data-main="#5b3fa8"]');
   await fromMenu(page, "#btnCompSave");

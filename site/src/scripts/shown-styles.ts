@@ -5,6 +5,7 @@ import { GITHUB_HANDLE } from "../../../core/link.js";
 import { shortLabel } from "../../../core/style/labels.js";
 import type { Lang, Recipe } from "../../../core/types";
 import { config } from "../config";
+import type { Saved } from "./own-diagrams";
 import { inBoth, say } from "../interface";
 import { type Both, type Diagram, type Style, type Swatch, DIAGRAMS, interleave, styles, submittedStyles, uses, wordsToFind } from "../styles";
 
@@ -26,6 +27,7 @@ export interface ShownStyle {
   builtIn?: Style;
   author?: string;
   savedAt?: string;
+  saved?: Saved;
 }
 export interface MadeStyle { id: string; name: string; recipe: Recipe }
 

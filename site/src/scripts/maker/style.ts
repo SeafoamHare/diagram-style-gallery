@@ -5,7 +5,7 @@ import { withMainColor } from "../../../../core/style/recipe.js";
 import type { Recipe } from "../../../../core/types";
 import { defaultStyle } from "../../styles";
 import { language } from "../language";
-import { allStyles, ownStyles, publicRecipe, styleById } from "../own-styles";
+import { ownDiagramById, publicRecipe, styleById } from "../own-diagrams";
 import { inShownOrder, publicStyles } from "../shown-styles";
 import { claim, putBack } from "./diagram";
 import { remember as rememberStep, takeStep } from "./history";
@@ -53,12 +53,12 @@ export function setMainColour(hex: string) {
   colourWith(hex);
 }
 
-interface Loaded { recipe: Recipe; name?: string; baseId?: string; editingId?: string | null; keepsColour?: boolean; isBorrowed?: boolean }
-export function loadStyle({ recipe, name = "", baseId = "", editingId = null, keepsColour = false, isBorrowed = false }: Loaded) {
+interface Loaded { recipe: Recipe; name?: string; baseId?: string; keepsColour?: boolean; isBorrowed?: boolean }
+export function loadStyle({ recipe, name = "", baseId = "", keepsColour = false, isBorrowed = false }: Loaded) {
   remember();
   if (isBorrowed) state.isBorrowed = true;
   else claim();
-  Object.assign(state, { recipe: { ...recipe }, original: { ...recipe }, name, baseId, editingId, ownHeroFill: false });
+  Object.assign(state, { recipe: { ...recipe }, original: { ...recipe }, name, baseId, ownHeroFill: false });
   colourWith(keepsColour ? state.mainColor : "", true);
   changed();
 }
@@ -68,11 +68,11 @@ export function styleToDraw(id: string) {
   if (style?.recipe) return { recipe: style.recipe, origin: style.origin, baseId: id, name: style.name[language()] };
   return { recipe: defaultStyle.recipe, origin: "built-in", baseId: defaultStyle.id, name: defaultStyle.name[language()] };
 }
-export function pickStyle(id: string) {
+export function pickStyle(id: string, isFresh = false) {
   const { recipe, name, baseId, origin } = styleToDraw(id);
-  loadStyle({ recipe, name, baseId, editingId: origin === "own" ? id : null, keepsColour: origin === "built-in" });
+  loadStyle({ recipe, name, baseId, keepsColour: !isFresh && origin === "built-in" });
 }
-export const pickerStyles = () => inShownOrder(allStyles().filter((s) => s.recipe));
+export const pickerStyles = () => inShownOrder(publicStyles.filter((s) => s.recipe));
 export function pickAnyStyle() {
   const others = pickerStyles().filter((s) => s.id !== state.baseId);
   pickStyle(others[Math.floor(Math.random() * others.length)].id);
@@ -82,16 +82,14 @@ export const isPublicAsIs = () => Boolean(publicRecipe(state.baseId)) && JSON.st
 export const codeOf = (recipe: Recipe, name = "") => encodeRecipe({ name, diagram: "mine", recipe });
 export const isChanged = () => !publicStyles.some(({ recipe }) => recipe && codeOf(recipe) === codeOf(state.recipe));
 
-export function followOwnStyles() {
-  if (!state.editingId) return;
-  const style = ownStyles().find((s) => s.id === state.editingId);
-  if (style) state.name = style.name.zh;
-  else Object.assign(state, { editingId: null, baseId: "" });
+export function followOwnDiagrams() {
+  if (state.editingId && !ownDiagramById(state.editingId)) state.editingId = null;
 }
 export function restoreStyle() {
   const draft = readDraft();
   if (!draft) return false;
   Object.assign(state, draft);
+  followOwnDiagrams();
   return true;
 }
 export function loadStartStyle() {
