@@ -11,12 +11,11 @@ import { showBorrowed } from "./diagram";
 import { changed, state } from "./state";
 import { loadStyle, pickStyle, styleToDraw } from "./style";
 
-function openShared({ name, diagram, recipe, mine }: Shared, baseId = "") {
+function openShared({ name, recipe, mine }: Shared, baseId = "") {
   if (mine) {
     showBorrowed(mine);
     state.isTextFromLink = true;
   }
-  state.kind = diagram;
   loadStyle({ recipe, name, baseId, isBorrowed: true });
 }
 
@@ -38,7 +37,6 @@ export function openDrawLink(hash: string) {
     return;
   }
   if (styleId) pickStyle(styleId);
-  state.kind = "mine";
   changed();
   updateAddress("replace");
   toast(t("連結裡沒有圖的文字，請對方重新傳一次完整的連結"), 6000);

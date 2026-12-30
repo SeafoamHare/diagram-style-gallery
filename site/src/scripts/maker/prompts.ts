@@ -8,7 +8,7 @@ import { promptForAI, specAddress } from "../ask-ai";
 import { isEnglish, language, t } from "../language";
 import { styleById } from "../own-styles";
 import { describeLooks } from "./item-look";
-import { boxNamed, isMine, keptLooks, state } from "./state";
+import { boxNamed, keptLooks, state } from "./state";
 import { isPublicAsIs } from "./style";
 
 const REWRITE = {
@@ -30,13 +30,13 @@ export function linkErrorPrompt() {
 function recipePrompt() {
   const { recipe, name, mine } = state;
   const { focusMark: _key, endMarks: _ends, ...plain } = recipe;
-  const chosen = isMine() && !mine.error ? mine.decorations : undefined;
+  const chosen = !mine.error ? mine.decorations : undefined;
   const text = buildPromptFromRecipe(chosen ? plain : recipe, name || t("自訂風格"), language());
   const boxes = Object.entries(chosen ?? {}).flatMap(([id, kind]) => {
     const words = boxNamed(id)?.lines[0];
     return words ? [t("「{0}」放{1}", words, shortLabel("decoration", kind, language()))] : [];
   });
-  const looked = isMine() && !mine.error ? describeLooks(keptLooks() ?? {}) : [];
+  const looked = !mine.error ? describeLooks(keptLooks() ?? {}) : [];
   const withBoxes = boxes.length ? `${text}\n${t("小裝飾只放在這些節點的角上，不蓋到連線與文字：")}${boxes.join(isEnglish() ? ", " : "、")}` : text;
   return looked.length ? `${withBoxes}\n${t("這些節點和分區用自己的樣子，其他照上面的設定：")}${looked.join(isEnglish() ? "; " : "；")}` : withBoxes;
 }
@@ -46,7 +46,7 @@ export function promptNow() {
   return promptForAI(recipePrompt(), {
     styleId,
     spec: styleById(styleId)?.builtIn && specAddress(styleId),
-    content: !mine.isSample && isMine() ? mine.source : "",
+    content: !mine.isSample ? mine.source : "",
     unsupported: mine.error?.code === "unsupported" ? mine.error.detail : "",
   });
 }

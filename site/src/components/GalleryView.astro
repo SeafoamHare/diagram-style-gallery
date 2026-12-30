@@ -1,6 +1,7 @@
 ---
 import { type Lang, localIn } from "../addresses";
 import { say } from "../interface";
+import { kindButtons } from "../kinds";
 import { EXAMPLE_TEXT } from "../pictures";
 import { card, categoryTabs, diagramOptions, heroStyleButtons, heroTemplates, inviteCard, useOptions } from "../scripts/gallery/cards";
 import { homeStyles, inShownOrder, publicStyles } from "../scripts/shown-styles";
@@ -27,8 +28,10 @@ const cards = inShownOrder(publicStyles).map((style, index) => card(style, lang,
       <p class="hero-also"><a href={localIn(lang, "guides/draw-with-ai.html")}>{t("讓 AI 幫你畫")}</a> <a href={localIn(lang, "guides/mermaid-in-readme.html")}>{t("用指令放進 README")}</a></p>
     </div>
     <figure class="hero-demo">
-      <figcaption>{t("你打的字")}</figcaption>
-      <pre class="hero-text" id="heroText" data-raw>{EXAMPLE_TEXT[lang]}</pre>
+      <figcaption id="heroTextLabel">{t("你打的字")}</figcaption>
+      <div class="kinds hero-kinds" id="heroKinds" role="group" aria-label={t("圖的種類")} set:html={kindButtons("flowchart", lang, "data-hero-kind")}></div>
+      <textarea class="hero-text" id="heroText" rows="8" spellcheck="false" autocapitalize="off" aria-labelledby="heroTextLabel" aria-describedby="heroStatus" data-raw>{EXAMPLE_TEXT[lang]}</textarea>
+      <span class="text-status hero-status" id="heroStatus" role="status" hidden></span>
       <span class="hero-arrow" aria-hidden="true">→</span>
       <button class="hero-pic" id="heroPic" aria-label={t("看這套風格")} set:html={pictureIn(firstStyle, "everyday", "card", lang)}></button>
       <div class="hero-styles" id="heroStyles" role="group" aria-label={t("換一套風格看看")} set:html={heroStyleButtons(firstStyle.id, lang)}></div>

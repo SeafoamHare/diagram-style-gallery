@@ -3,7 +3,7 @@ import { MAX_SOURCE, encodeRecipe } from "../../../../core/link.js";
 import { REPO } from "../../../../core/project.js";
 import { mermaidTheme } from "../../../../core/style/prompt.js";
 import { diagramWords } from "../../pictures";
-import { SPECIMENS } from "../../styles";
+import { SPECIMENS, type Specimen } from "../../styles";
 import { siteAddress } from "../ask-ai";
 import { byId, isNarrow } from "../dom";
 import { asDataUrl, pngOf, saveFile, saveHTML, saveSVG } from "../export";
@@ -15,7 +15,7 @@ import { titleOf } from "./diagram";
 import { openSubmission } from "./keep-style";
 import { myPicture, pictureNow } from "./preview";
 import { promptNow } from "./prompts";
-import { type Kind, firstWords, isMine, keptDecorations, keptLooks, onChange, state } from "./state";
+import { firstWords, keptDecorations, keptLooks, onChange, state } from "./state";
 import { isChanged } from "./style";
 
 const PNG = "image/png";
@@ -25,15 +25,15 @@ const FAILED = "匯出失敗，請改用線上版網站再試";
 const isInsideAnApp = /FBAN|FBAV|Instagram|Barcelona|Threads|\bLine\/|MicroMessenger/.test(navigator.userAgent);
 
 const asFileName = (name: string) => name.trim().toLowerCase().replace(/[\s/\\:*?"<>|]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
-const styleFileName = (kind: Kind) => `${asFileName(state.name) || "custom"}-${kind}`;
-const fileName = () => (isMine() ? asFileName(titleOf() || firstWords()) || "diagram" : styleFileName(state.kind));
+const styleFileName = (kind: Specimen) => `${asFileName(state.name) || "custom"}-${kind}`;
+const fileName = () => asFileName(titleOf() || firstWords()) || "diagram";
 const pictureToSave = () => pictureNow(idPrefix(fileName(), state.recipe));
-const pageOf = (kind: Kind) => buildStandaloneHTML(kind, state.recipe, {
+const pageOf = (kind: Specimen | "mine") => buildStandaloneHTML(kind, state.recipe, {
   lang: language(), english: diagramWords(language()), ...(kind === "mine" && { mine: myPicture() }),
 });
 
 function isBlocked() {
-  if (!isMine() || !state.mine.error) return false;
+  if (!state.mine.error) return false;
   toast(t("文字還有地方看不懂，修好後就能下載或分享"));
   return true;
 }
@@ -117,18 +117,18 @@ function takeAllExamples() {
 
 function shareNow() {
   if (isBlocked()) return;
-  const { name, kind, recipe, mine } = state;
-  if (isMine() && mine.source.length > MAX_SOURCE) {
+  const { name, recipe, mine } = state;
+  if (mine.source.length > MAX_SOURCE) {
     toast(t("圖太大，連結放不下，請改傳圖片"));
     return;
   }
-  const code = encodeRecipe({ name, diagram: kind, recipe, mine: { ...mine, decorations: keptDecorations(), looks: keptLooks(), dir: mine.graph?.auto ? mine.graph.direction : "" } });
-  void shareLink(`${siteAddress()}#r/${code}`, (isMine() && (titleOf() || firstWords())) || name || t("自訂風格")).then((how) => how && askForStar(how === "shared" ? t("已分享連結") : t("已複製 {0}", t("連結"))));
+  const code = encodeRecipe({ name, diagram: "mine", recipe, mine: { ...mine, decorations: keptDecorations(), looks: keptLooks(), dir: mine.graph?.auto ? mine.graph.direction : "" } });
+  void shareLink(`${siteAddress()}#r/${code}`, titleOf() || firstWords() || name || t("自訂風格")).then((how) => how && askForStar(how === "shared" ? t("已分享連結") : t("已複製 {0}", t("連結"))));
   count("share-link");
 }
 function copyTheme() {
   const theme = mermaidTheme(state.recipe);
-  const own = isMine() && state.mine.graph && !state.mine.graph.steps ? state.mine.source.trim() : "";
+  const own = state.mine.graph && !state.mine.graph.steps ? state.mine.source.trim() : "";
   const text = own.startsWith("---") ? own.replace(/^(---\n[\s\S]*?\n---\n)/, (front) => `${front}${theme}\n`) : `${theme}${own && `\n${own}`}`;
   void copyText(text, t("Mermaid 主題，貼在圖的第一行"));
   count("copy-theme");
@@ -140,7 +140,7 @@ export function startTakeAway() {
   byId("btnCompCopyImage").onclick = copyPicture;
   byId("btnCompCopyImage").hidden = !("ClipboardItem" in window && navigator.clipboard && "write" in navigator.clipboard) || canSendPicture();
   byId("btnCompSvg").onclick = () => takeFile("download-svg", () => saveSVG(fileName(), pictureToSave()));
-  byId("btnCompHtml").onclick = () => takeFile("download-html", () => saveHTML(fileName(), pageOf(state.kind)));
+  byId("btnCompHtml").onclick = () => takeFile("download-html", () => saveHTML(fileName(), pageOf("mine")));
   byId("btnCompDownloadAll").onclick = takeAllExamples;
   byId("btnCompShare").onclick = shareNow;
   byId("btnCompCopyPrompt").onclick = () => copyText(promptNow(), t("給 AI 的說明"));

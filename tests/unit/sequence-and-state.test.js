@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { layout } from "../../core/layout/index.js";
 import { parse } from "../../core/parse/index.js";
+import { declaredKind } from "../../core/parse/source.js";
 
 const ok = (src) => {
   const r = parse(src);
@@ -188,4 +189,13 @@ test("a description at the end is kept, and a remark after the diagram is not", 
 
 test("character codes in a message do not cut it in two", () => {
   assert.deepEqual(sequence("A->>B: I #9829; you\nB->>A: 1 &lt; 2 &amp; 3").edges.map((e) => e.lines), [["I ♥ you"], ["1 < 2 & 3"]]);
+});
+
+test("the line that names the kind of diagram is found, also below a title or in a Mermaid block", () => {
+  assert.equal(declaredKind("sequenceDiagram\n  A->>B: hi"), "sequence");
+  assert.equal(declaredKind("---\ntitle: 訂單狀態\n---\nstateDiagram-v2\n  [*] --> A"), "state");
+  assert.equal(declaredKind("```mermaid\nflowchart LR\n  A --> B\n```"), "flow");
+  assert.equal(declaredKind("graph TD\n  A --> B"), "flow");
+  assert.equal(declaredKind("客戶下單 -> 有庫存？\n有庫存？ -> 出貨：有"), undefined);
+  assert.equal(declaredKind("graph 的畫法：先列步驟"), undefined);
 });

@@ -3,13 +3,15 @@ import { parse } from "../../../../core/parse/index.js";
 import { isWholeDiagram } from "../../../../core/parse/source.js";
 import { planOf } from "../../../../core/plan.js";
 import type { OwnDrawing, Planned } from "../../../../core/types";
+import { type DiagramKind, exampleKind, followed, isAnyExample, writtenIn } from "../../kinds";
 import { templates, textOf } from "../../templates";
 import { isEnglish, language } from "../language";
 import { isInMaker, updateAddress } from "../router";
 import { count } from "../visits";
 import { type Drawing, remember } from "./history";
+import { orRefuse } from "../refuse";
 import { readDiagram, readDraft, readOlder, saveDiagram, saveOlder, toKeep } from "./saved";
-import { changed, isMine, pictureChanged, state } from "./state";
+import { changed, pictureChanged, state } from "./state";
 
 const PHONE_PAGE = 380;
 const uprightPhone = matchMedia("(max-width: 640px) and (orientation: portrait)");
@@ -21,12 +23,6 @@ export const exampleText = () => (isEnglish()
 export const titleOf = (): string => state.mine.title || state.mine.graph?.title || "";
 export const hasWords = () => Boolean(state.mine.source.trim());
 
-function orRefuse(source: string, run: () => Planned): Planned {
-  try { return run(); } catch (problem) {
-    console.error(problem);
-    return { ok: false, error: { line: 1, code: "syntax", detail: source.trim().split("\n")[0].slice(0, 40) } };
-  }
-}
 export const textNow = () => (state.mine.isSample ? exampleText() : state.mine.source);
 export const readText = (source: string) => orRefuse(source, () => parse(source));
 
@@ -56,6 +52,7 @@ export function draw({ source, title, focus, dir, paper, decorations: wanted, lo
     source, title, focus, dir, paper, decorations, looks, isOwn, isSample,
     ...(result.ok ? { graph: result.graph, plan: result.plan } : { plan: before, error: result.error }),
   };
+  state.kind = exampleKind(source) ?? followed(state.kind, writtenIn(source, result.ok ? result.graph : undefined));
 }
 export const drawAgain = () => draw(state.mine);
 function drawOwn(drawing: OwnDrawing) {
@@ -75,11 +72,11 @@ function templateIn({ source, title, focus, dir, paper, decorations, looks }: Ow
   if (title || focus !== undefined || dir || paper || decorations || looks) return undefined;
   return templates.find(({ zh, en }) => [zh.text, en.text].some((text) => textOf(text) === source));
 }
-export const openTemplateId = () => (isMine() && !state.isBorrowed && !state.mine.isOwn ? templateIn(state.mine)?.id : undefined);
+export const openTemplateId = () => (!state.isBorrowed && !state.mine.isOwn ? templateIn(state.mine)?.id : undefined);
 
 export const olderOnes = () => state.older.filter((one) => one.source !== state.mine.source);
 export function setAside() {
-  if (!state.mine.isOwn || !hasWords() || templateIn(state.mine)) return;
+  if (!state.mine.isOwn || !hasWords() || templateIn(state.mine) || isAnyExample(state.mine.source)) return;
   state.older = saveOlder([...olderOnes(), toKeep(state.mine)]);
 }
 export function forgetOlder() {
@@ -89,7 +86,7 @@ export function forgetOlder() {
 export function claim() {
   if (state.isBorrowed) {
     state.isBorrowed = false;
-    if (isMine() && !state.mine.isOwn && !state.mine.isSample) {
+    if (!state.mine.isOwn && !state.mine.isSample) {
       state.mine.isOwn = true;
       saveDiagram(state.mine);
     }
@@ -102,16 +99,20 @@ export function showBorrowed(drawing: OwnDrawing) {
   state.mine.isSample = true;
   draw(drawing, false);
 }
+export function useExample(source: string) {
+  remember("drawing");
+  showBorrowed({ source, title: "" });
+  Object.assign(state, { isBorrowed: false, isTextFromLink: false });
+  changed();
+}
 export function useTemplate(id: string) {
   const template = templates.find((x) => x.id === id);
   if (!template) return false;
-  remember("drawing");
-  showBorrowed({ source: textOf(template[language()].text), title: "" });
+  useExample(textOf(template[language()].text));
   count(`template-${id}`);
-  Object.assign(state, { kind: "mine", isBorrowed: false, isTextFromLink: false });
-  changed();
   return true;
 }
+export const isUntouched = () => !hasWords() || isAnyExample(state.mine.source) || Boolean(templateIn(state.mine));
 
 function bringBack(one: OwnDrawing) {
   state.isTextFromLink = false;
@@ -137,15 +138,16 @@ export function swapWithLast() {
 }
 
 const linesOf = (text: string) => new Set(text.split("\n").map((line) => line.trim()).filter(Boolean));
-export function useText(source: string) {
+export function useText(source: string, chosen: Partial<OwnDrawing> = {}, kind?: DiagramKind) {
   remember("drawing");
   setAside();
+  if (kind) state.kind = kind;
   const { title, focus, dir, paper, decorations, looks } = state.mine;
   const [old, now] = [linesOf(state.mine.source), linesOf(source)];
   const isEdited = [...now].filter((line) => old.has(line)).length * 2 > Math.max(old.size, now.size);
-  drawOwn({ source, paper, ...(isEdited ? { title, focus, dir, decorations, looks } : { title: "" }) });
+  drawOwn({ source, paper, ...(isEdited ? { title, focus, dir, decorations, looks } : { title: "" }), ...chosen });
   countDrawn();
-  Object.assign(state, { kind: "mine", isTextFromLink: false });
+  state.isTextFromLink = false;
   claim();
   changed();
 }

@@ -5,7 +5,7 @@ import { menuLabel, optionsOf } from "../../../../core/style/labels.js";
 import type { ItemLook, Recipe } from "../../../../core/types";
 import { isEnglish, language, t } from "../language";
 import { changeDiagram, textNow } from "./diagram";
-import { boxNamed, isMine, state, zoneNamed } from "./state";
+import { boxNamed, state, zoneNamed } from "./state";
 
 export type Scope = "glass" | "nodes";
 export type Part = keyof ItemLook;
@@ -57,7 +57,7 @@ export function chosenOf({ id, isZone }: Item, part: "fill" | "edge") {
 }
 
 export function itemsIn(scope: Scope): Item[] {
-  if (!isMine() || state.mine.error) return [];
+  if (state.mine.error) return [];
   const { nodes = [], clusters = [] } = state.mine.graph ?? {};
   if (scope === "glass") return clusters.map((c: { id: string; title?: string }) => ({ id: c.id, isZone: true, name: c.title || c.id }));
   return nodes.filter((n: { id: string }) => !/^__/.test(n.id)).map((n: { id: string; lines: string[] }) => ({ id: n.id, isZone: false, name: n.lines[0] || n.id }));
