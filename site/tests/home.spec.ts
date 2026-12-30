@@ -157,6 +157,26 @@ test("the button on the home page starts a new diagram, and the one before is ke
   await expect(page.locator("#btnCompSave")).toHaveText("更新這張圖");
 });
 
+for (const [where, reach] of [
+  ["a style card", async (page: Page) => page.click('.card [data-use="crt"]')],
+  ["the style window", async (page: Page) => { await page.goto("./#style/crt"); await page.click("#btnSideMine"); }],
+  ["the comparison", async (page: Page) => { await page.goto("./#compare/braun,crt"); await page.locator('#compareBody [data-use="crt"]').click(); }],
+] as const) test(`drawing with a style from ${where} starts a new diagram and keeps the one before`, async ({ page }) => {
+  await open(page, "./#composer");
+  await source(page).fill("我的第一步\n我的第二步");
+  await page.fill("#mineTitle", "我的流程");
+  await page.click("#btnModeGallery");
+  await page.fill("#heroText", "甲 -> 乙");
+  await reach(page);
+  await expect(page).toHaveURL(/#composer$/);
+  await expect(source(page)).toHaveValue("甲 -> 乙");
+  await expect(page.locator("#mineTitle")).toHaveValue("");
+  await expect(styleInUse(page)).toHaveAttribute("data-pick", "crt");
+  await expect(page.locator("#btnCompUndo")).toBeHidden();
+  await takeLastOlder(page);
+  await expect(source(page)).toHaveValue("我的第一步\n我的第二步");
+});
+
 test("a template can be changed at once and never costs the visitor their own text", async ({ page }) => {
   await open(page, "./#composer");
   await source(page).fill("我的第一步\n我的第二步");

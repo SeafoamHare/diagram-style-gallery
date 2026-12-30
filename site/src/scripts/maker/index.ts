@@ -59,10 +59,6 @@ export function startMaker(): Maker {
     address,
     isShowingLink: () => state.isBorrowed,
     render: changed,
-    drawIn(styleId) {
-      pickStyle(styleId);
-      changed();
-    },
     openOwn: openOwnDiagram,
     open(styleId = "") {
       if (styleById(styleId)) pickStyle(styleId);

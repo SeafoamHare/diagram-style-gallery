@@ -21,7 +21,6 @@ export interface Maker {
   address(): string;
   isShowingLink(): boolean;
   render(): void;
-  drawIn(styleId: string): void;
   openOwn(id: string): boolean;
   open(styleId?: string): void;
   openRecipeLink(code: string): void;
@@ -80,12 +79,6 @@ export function goTo(next: View) {
   updateAddress("add");
 }
 
-export function drawInStyle(id: string) {
-  gallery.closeWindows();
-  maker.drawIn(id);
-  show("composer");
-  updateAddress("add");
-}
 export function openOwnDiagram(id: string) {
   gallery.closeWindows();
   if (!maker.openOwn(id)) return;
@@ -99,6 +92,7 @@ export function startOwnDiagram() {
   if (!isNarrow()) byId("mineSource").focus({ preventScroll: true });
 }
 export function drawNewDiagram({ kind, ...drawing }: Partial<OwnDrawing> & { source: string; kind?: DiagramKind }, styleId: string) {
+  gallery.closeWindows();
   maker.startAnew(drawing, kind, styleId);
   startOwnDiagram();
 }

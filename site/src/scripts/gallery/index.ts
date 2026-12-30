@@ -3,7 +3,7 @@ import { type Diagram, DIAGRAMS } from "../../styles";
 import { byId, closest, keepFocus, onNarrowChange, opensNewTab } from "../dom";
 import { isAsWritten, onLanguageChange, t } from "../language";
 import { deleteOwnDiagram, onOwnDiagramsChange, ownDiagramById, renameOwnDiagram, styleById } from "../own-diagrams";
-import { type Gallery, drawInStyle, drawNewDiagram, isInMaker, openOwnDiagram, startFromTemplate, startOwnDiagram, updateAddress } from "../router";
+import { type Gallery, drawNewDiagram, isInMaker, openOwnDiagram, startFromTemplate, startOwnDiagram, updateAddress } from "../router";
 import { copyText, toast } from "../toast";
 import { closeComparison, compareAddress, hideComparison, isComparing, renderComparison, showComparison, startComparison } from "./compare-window";
 import { compareOnly, showDock, toggleCompared } from "./compared";
@@ -34,7 +34,7 @@ function deleteDiagram(id: string) {
 
 const ON_CLICK: [selector: string, run: (data: DOMStringMap, el: HTMLElement) => void][] = [
   ["[data-copy-hex]", ({ copyHex = "", copyName }) => copyText(copyHex, `${copyName} ${copyHex}`)],
-  ["[data-use]", ({ use = "" }) => drawInStyle(use)],
+  ["[data-use]", ({ use = "" }) => drawNewDiagram(heroDrawing(), use)],
   ["[data-zoom-inspected]", zoomIntoStyle],
   ["[data-rename-custom]", ({ renameCustom = "" }) => renameDiagram(renameCustom)],
   ["[data-del-custom]", ({ delCustom = "" }) => deleteDiagram(delCustom)],
