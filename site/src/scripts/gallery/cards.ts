@@ -74,7 +74,8 @@ const specimen = ({ swatches }: ShownStyle, lang: Lang) => `<ul class="card-swat
   return `<li><button class="swatch-row" style="--chip:${swatch.hex};--chip-ink:${onSolid(swatch.hex).title}" data-copy-hex="${swatch.hex}" data-copy-name="${name}"><span>${name}</span><code>${swatch.hex.toUpperCase()}</code></button></li>`;
 }).join("")}</ul>`;
 
-const SCREWS = ["tl", "tr", "bl", "br"].map((corner) => `<span class="screw screw-${corner}" aria-hidden="true"></span>`).join("");
+const fourCorners = (part: string) => ["tl", "tr", "bl", "br"].map((corner) => `<span class="${part} at-${corner}" aria-hidden="true"></span>`).join("");
+const SCREWS = fourCorners("screw");
 
 export interface CardState { index?: number; number?: number; span?: Span; diagram?: Diagram; isFavourite?: boolean; isCompared?: boolean }
 
@@ -130,6 +131,7 @@ ${paletteStrip(style, lang)}
 }
 
 export const inviteCard = (lang: Lang, span: Span = "std") => `<article class="card card-invite span-${span}">
+${fourCorners("hole")}
 <div class="invite-mark" aria-hidden="true">＋</div>
 <h2 class="card-title">${say(lang, "這裡留給你的風格")}</h2>
 <p>${say(lang, "改一套成你喜歡的樣子，在「更多」裡按投稿。收錄後會有自己的一頁，卡片標上你的 GitHub 帳號。")}</p>

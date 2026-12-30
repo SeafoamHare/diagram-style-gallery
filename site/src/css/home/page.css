@@ -36,6 +36,10 @@
   --kraft-dark: #a6855b;
   --kraft-edge: #8c6c46;
   --kraft-ink: #2a2016;
+  --slot-floor: #a9aba4;
+  --slot-ledge: #bfc1ba;
+  --slot-shade: rgba(20, 21, 23, 0.4);
+  --slot-lip: rgba(255, 255, 255, 0.5);
   --brass-base: #c4ae84;
   --brass-light: #d9c9a5;
   --brass-dark: #ab9470;
@@ -129,6 +133,10 @@
   --kraft-dark: #3f3327;
   --kraft-edge: #2d241b;
   --kraft-ink: #efe4d4;
+  --slot-floor: #17191b;
+  --slot-ledge: #24272a;
+  --slot-shade: rgba(0, 0, 0, 0.62);
+  --slot-lip: rgba(255, 255, 255, 0.1);
   --brass-base: #66563a;
   --brass-light: #75633f;
   --brass-dark: #4f4129;

@@ -417,10 +417,10 @@
   box-shadow: 0 1px 0 rgba(255, 248, 228, 0.5);
   transform: rotate(var(--turn));
 }
-.screw-tl { top: 7px; left: 7px; --turn: 24deg; }
-.screw-tr { top: 7px; right: 7px; --turn: -38deg; }
-.screw-bl { bottom: 7px; left: 7px; --turn: 67deg; }
-.screw-br { bottom: 7px; right: 7px; --turn: -11deg; }
+.at-tl { top: 7px; left: 7px; --turn: 24deg; }
+.at-tr { top: 7px; right: 7px; --turn: -38deg; }
+.at-bl { bottom: 7px; left: 7px; --turn: 67deg; }
+.at-br { bottom: 7px; right: 7px; --turn: -11deg; }
 .pill {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -522,15 +522,70 @@
 .strip-chip:focus-visible { outline-offset: -2px; box-shadow: none; }
 
 .card-invite {
+  --ledge: 24px;
   align-items: center;
   justify-content: center;
   text-align: center;
   gap: 0.7rem;
-  padding: 2rem 1.5rem;
+  padding: calc(var(--ledge) + 2rem) calc(var(--ledge) + 1.5rem);
   min-height: 300px;
-  background: color-mix(in srgb, var(--bg-elev) 78%, transparent);
-  border: 1.5px dashed var(--line-strong);
-  box-shadow: none;
+  background: var(--slot-ledge);
+  border: 1px solid;
+  border-color: var(--slot-shade) var(--slot-lip) var(--slot-lip) var(--slot-shade);
+  box-shadow: inset 0 4px 5px -3px var(--slot-shade), inset 3px 0 4px -3px var(--slot-shade);
+}
+.card-invite > .card-title, .card-invite > p, .card-invite > .card-actions, .card-invite > .invite-mark { position: relative; z-index: 1; }
+.card-invite::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: var(--ledge);
+  height: auto;
+  background-color: var(--slot-floor);
+  background-image: var(--grain);
+  background-size: 640px 640px, 220px 220px;
+  background-blend-mode: var(--grain-blend);
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 1px var(--slot-shade),
+    inset 0 10px 14px -6px var(--slot-shade),
+    inset 9px 0 12px -8px var(--slot-shade),
+    inset 0 -1px 0 var(--slot-lip),
+    inset -1px 0 0 var(--slot-lip);
+  transform: none;
+  transition: none;
+}
+.card-invite:hover { transform: none; border-color: var(--slot-shade) var(--slot-lip) var(--slot-lip) var(--slot-shade); box-shadow: inset 0 4px 5px -3px var(--slot-shade), inset 3px 0 4px -3px var(--slot-shade); }
+.card-invite:is(:hover, :focus-within)::before { transform: none; }
+.card-invite .hole { --hole-at: 4.5px; }
+.card-invite .at-tl { top: var(--hole-at); left: var(--hole-at); }
+.card-invite .at-tr { top: var(--hole-at); right: var(--hole-at); }
+.card-invite .at-bl { bottom: var(--hole-at); left: var(--hole-at); }
+.card-invite .at-br { bottom: var(--hole-at); right: var(--hole-at); }
+.hole {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--slot-shade), var(--slot-lip));
+  box-shadow: 0 1px 0 var(--slot-lip);
+  pointer-events: none;
+}
+.hole::before {
+  content: "";
+  position: absolute;
+  inset: 2.5px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, rgba(0, 0, 0, 0.62) 0 0.7px, rgba(150, 150, 146, 0.4) 0.7px 1.4px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+.hole::after {
+  content: "";
+  position: absolute;
+  inset: 4.6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #050505, #121314 70%);
+  box-shadow: 0 0 0 0.6px rgba(0, 0, 0, 0.5);
 }
 .card-invite p { font-size: 0.9rem; line-height: 1.65; color: var(--muted); max-width: 32ch; }
 .card-invite .card-title { cursor: default; color: var(--ink); }
