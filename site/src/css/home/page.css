@@ -53,6 +53,10 @@
   --grain-blend: multiply;
   --grain-opacity: 0.6;
   --glow-opacity: 0.6;
+  --spot-blend: overlay;
+  --spot-core: rgba(255, 244, 222, 0.66);
+  --spot-mid: rgba(255, 236, 205, 0.32);
+  --spot-halo: rgba(255, 228, 190, 0.18);
   --grain:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018 0.045' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.32' intercept='0.77'/%3E%3CfeFuncG type='linear' slope='0.32' intercept='0.77'/%3E%3CfeFuncB type='linear' slope='0.32' intercept='0.77'/%3E%3CfeFuncA type='linear' slope='0' intercept='0.85'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.6' intercept='0.62'/%3E%3CfeFuncG type='linear' slope='0.6' intercept='0.62'/%3E%3CfeFuncB type='linear' slope='0.6' intercept='0.62'/%3E%3CfeFuncA type='linear' slope='0' intercept='0.5'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
@@ -118,6 +122,10 @@
   --grain-blend: soft-light;
   --grain-opacity: 0.5;
   --glow-opacity: 0.55;
+  --spot-blend: screen;
+  --spot-core: rgba(255, 214, 166, 0.2);
+  --spot-mid: rgba(255, 204, 150, 0.09);
+  --spot-halo: rgba(255, 196, 140, 0.045);
   --grain:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018 0.045' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.55' intercept='0.22'/%3E%3CfeFuncG type='linear' slope='0.55' intercept='0.22'/%3E%3CfeFuncB type='linear' slope='0.55' intercept='0.22'/%3E%3CfeFuncA type='linear' slope='0' intercept='0.6'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.7' intercept='0.15'/%3E%3CfeFuncG type='linear' slope='0.7' intercept='0.15'/%3E%3CfeFuncB type='linear' slope='0.7' intercept='0.15'/%3E%3CfeFuncA type='linear' slope='0' intercept='0.35'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
@@ -187,6 +195,30 @@ a { color: inherit; text-decoration: none; }
   opacity: var(--grain-opacity);
 }
 #skylight-glow { background: radial-gradient(620px circle at var(--mx, 50%) var(--my, -12%), var(--active-accent-soft), transparent 65%); opacity: var(--glow-opacity, 1); }
+
+#galleryView { position: relative; }
+#gallery-lights { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; mix-blend-mode: var(--spot-blend); }
+#gallery-lights:empty { display: none; }
+.spot {
+  position: absolute;
+  opacity: 0;
+  background:
+    radial-gradient(50% 50% at 50% 46%, var(--spot-core) 46%, var(--spot-mid) 70%, transparent 100%),
+    radial-gradient(closest-side, var(--spot-halo), transparent);
+}
+.spot.on { animation: lamp-on var(--warm-up) cubic-bezier(0.22, 0.6, 0.3, 1) forwards; }
+.spot.off { animation: lamp-off var(--cool-down) ease-in-out forwards; }
+@keyframes lamp-on {
+  0% { opacity: 0; }
+  6% { opacity: calc(var(--level, 1) * 0.45); }
+  10% { opacity: calc(var(--level, 1) * 0.18); }
+  18% { opacity: calc(var(--level, 1) * 0.6); }
+  100% { opacity: var(--level, 1); }
+}
+@keyframes lamp-off {
+  from { opacity: var(--level, 1); }
+  to { opacity: 0; }
+}
 
 .corrugated-edge, .corrugated-edge-h {
   background-image: repeating-linear-gradient(var(--corrugated-angle, 180deg), var(--kraft-edge) 0 2px, var(--kraft-light) 2px 4px, var(--kraft-base) 4px 6px);

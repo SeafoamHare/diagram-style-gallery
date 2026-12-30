@@ -20,6 +20,7 @@ const spans = curatedSpans(shown.length + 1);
 const cards = shown.map((style, index) => card(style, lang, { index, span: spans[index] })).join("");
 ---
 <div id="galleryView" class="view-section active" data-bg>
+  <div id="gallery-lights" aria-hidden="true"></div>
   <section class="hero" aria-labelledby="heroTitle">
     <div class="hero-grid">
       <div class="hero-copy">
