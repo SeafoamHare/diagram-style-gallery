@@ -8,8 +8,8 @@ const isDark = () => document.documentElement.dataset.theme === "dark";
 
 function render() {
   const theme = byId("btnTheme");
-  theme.textContent = isDark() ? "☀" : "☾";
-  theme.title = theme.ariaLabel = t(isDark() ? "切換成淺色" : "切換成深色");
+  theme.innerHTML = `<span aria-hidden="true">${isDark() ? "☀" : "☾"}</span><span class="hw-label">${t(isDark() ? "暗室潮濕清水模" : "水泥灰清水模")}</span>`;
+  theme.title = t(isDark() ? "切換成淺色" : "切換成深色");
   const link = byId<HTMLAnchorElement>("btnLang");
   const other = OTHER[language()];
   link.textContent = isUnsureOfLanguage() && !isNarrow() ? "View in English" : LANGUAGE_NAME[other];

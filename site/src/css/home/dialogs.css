@@ -41,7 +41,7 @@
   display: grid;
   gap: 0.9rem;
   font-size: 0.82rem;
-  color: var(--muted);
+  color: var(--ink);
 }
 .footer-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
 .site-footer :is(a, .as-text) { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }

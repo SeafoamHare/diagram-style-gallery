@@ -2,10 +2,11 @@ import { planOf } from "../../../../core/plan.js";
 import type { Lang } from "../../addresses";
 import { type DiagramKind, exampleOf, followed, isAnyExample, kindButtons, kindProblem, writtenIn } from "../../kinds";
 import { EXAMPLE_DIRECTION, EXAMPLE_TEXT, drawLikeExample, exampleFocus } from "../../pictures";
+import { setGlobalAccent } from "../accent";
 import { byId } from "../dom";
 import { language, t } from "../language";
 import { orRefuse } from "../refuse";
-import { homeStyles } from "../shown-styles";
+import { accentOf, homeStyles } from "../shown-styles";
 import { framed, pictureIn } from "../style-picture";
 import { showLines, showProblem } from "../text-status";
 import { heroStyleButtons, heroTemplates } from "./cards";
@@ -16,6 +17,8 @@ const HERO_KIND = "data-hero-kind";
 let current = homeStyles[0];
 let kind: DiagramKind = "flowchart";
 let timer = 0;
+let isWipeDue = false;
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
 export const heroStyle = () => current.id;
 
 const textBox = () => byId<HTMLTextAreaElement>("heroText");
@@ -38,9 +41,29 @@ function shownFor(text: string) {
 }
 type Shown = ReturnType<typeof shownFor>;
 
+function apart(markup: string) {
+  const ids = new Set([...markup.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id));
+  return markup.replace(/(id="|#)([^"'()\s]+)(?=["')])/g, (whole, lead, id) => (ids.has(id) ? `${lead}${id}-before` : whole));
+}
+function wipeFrom(before: string) {
+  if (calm.matches || !before) return;
+  const stage = byId("heroStage");
+  byId("hero-stage-base").innerHTML = apart(before);
+  stage.classList.remove("is-wiping");
+  void stage.offsetWidth;
+  stage.classList.add("is-wiping");
+}
+function endWipe(e: AnimationEvent) {
+  if (e.animationName !== "clipWipe") return;
+  byId("heroStage").classList.remove("is-wiping");
+  byId("hero-stage-base").innerHTML = "";
+}
+
 function show({ markup, error, written }: Shown) {
   clearTimeout(timer);
   const pic = byId("heroPic");
+  if (markup && isWipeDue) wipeFrom(pic.innerHTML);
+  isWipeDue = false;
   if (markup) pic.innerHTML = markup;
   pic.classList.toggle("is-stale", Boolean(error));
   pic.dataset.note = error ? t("這是上一版的圖") : "";
@@ -75,10 +98,14 @@ export function renderHero() {
   byId("heroSamples").innerHTML = heroTemplates(language());
 }
 export function showInHero(id: string) {
+  const before = current;
   current = homeStyles.find((style) => style.id === id) ?? current;
+  isWipeDue = current !== before;
+  setGlobalAccent(accentOf(current), current.id);
   renderHero();
 }
 export function chooseHeroKind(chosen: DiagramKind) {
+  isWipeDue = chosen !== kind;
   kind = chosen;
   renderHero();
 }
@@ -92,4 +119,5 @@ export function startHero() {
   const planned = planNow(text);
   if (planned.ok) lastGood = { text, planned };
   textBox().addEventListener("input", followText);
+  byId("hero-stage-top").addEventListener("animationend", endWipe);
 }

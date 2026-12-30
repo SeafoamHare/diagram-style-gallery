@@ -6,13 +6,14 @@ import { local, localIn, specimenPath, stylePath } from "../../addresses";
 import { specimenIn, stylePrompt } from "../../documents/prompt";
 import { diagramWords, drawSample } from "../../pictures";
 import { DIAGRAMS, type Diagram, SPECIMENS, diagramName } from "../../styles";
+import { setGlobalAccent } from "../accent";
 import { promptForAI, siteAddress, specAddress } from "../ask-ai";
 import { byId, closest, isNarrow } from "../dom";
 import { savePNG, saveSVG, svgInPage } from "../export";
 import { isEnglish, language, t } from "../language";
 import { styleById } from "../own-styles";
 import { drawInStyle, leaveWindow, updateAddress } from "../router";
-import { type ShownStyle, isDrawn } from "../shown-styles";
+import { type ShownStyle, accentOf, isDrawn } from "../shown-styles";
 import { pictureIn } from "../style-picture";
 import { copyText, shareLink, toast } from "../toast";
 import { count } from "../visits";
@@ -96,6 +97,9 @@ async function showSpecimen(stage: HTMLElement, style: ShownStyle, diagram: Diag
 export function renderStyle() {
   if (!shown) return;
   const { style, diagram } = shown;
+  const accent = accentOf(style);
+  setGlobalAccent(accent, style.id);
+  byId("inspectorModal").style.setProperty("--modal-accent", accent);
   byId("inspectorTitle").textContent = style.name[language()];
   byId("inspectorDiagramSwitch").innerHTML = DIAGRAMS.map((d) =>
     `<button class="${d === diagram ? "active" : ""}" aria-pressed="${d === diagram}" data-insp-diag="${d}" ${style.diagrams.includes(d) ? "" : "disabled"}>${diagramName(d, language())}</button>`).join("");

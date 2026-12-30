@@ -9,6 +9,7 @@ import { closeComparison, compareAddress, hideComparison, isComparing, renderCom
 import { compareOnly, comparedStyles, showDock, toggleCompared } from "./compared";
 import { isFavourite, onFavouritesElsewhere, setFavourite } from "./favourites";
 import { renderFilters, renderGrid, startFilters } from "./grid";
+import { startHall } from "./hall";
 import { chooseHeroKind, heroDrawing, heroStyle, renderHero, showInHero, startHero } from "./hero";
 import { chooseDiagram, closeStyle, hideStyle, isStyleOpen, renderSidebar, renderStyle, showStyle, startStyleWindow, step, styleAddress, zoomIntoStyle } from "./style-window";
 
@@ -100,6 +101,7 @@ export function startGallery(): Gallery {
     renderGrid();
   } else renderAll();
   startFilters();
+  startHall();
   startHero();
   startStyleWindow();
   startComparison();

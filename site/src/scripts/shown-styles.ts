@@ -1,5 +1,5 @@
 import { choose } from "../../../core/choose.js";
-import { isDarkHex } from "../../../core/draw/colour.js";
+import { hexToRgb, isDarkHex } from "../../../core/draw/colour.js";
 import { edgeOf, isGround } from "../../../core/draw/material.js";
 import { GITHUB_HANDLE } from "../../../core/link.js";
 import { shortLabel } from "../../../core/style/labels.js";
@@ -78,6 +78,19 @@ const submitted = submittedStyles.map((style): ShownStyle => ({
 }));
 
 export const publicStyles = [...builtInStyles, ...submitted];
+
+const NEUTRAL = 0.12;
+const VIVID = 0.25;
+const chromaOf = (hex: string) => {
+  const rgb = hexToRgb(hex);
+  return (Math.max(...rgb) - Math.min(...rgb)) / 255;
+};
+export function accentOf({ builtIn, recipe, swatches }: ShownStyle) {
+  const accent = builtIn?.colours["--color-accent"] ?? recipe?.accentColor ?? swatches[0].hex;
+  if (chromaOf(accent) >= NEUTRAL) return accent;
+  const vivid = swatches.map(({ hex }) => hex).sort((a, b) => chromaOf(b) - chromaOf(a))[0];
+  return vivid && chromaOf(vivid) >= VIVID ? vivid : accent;
+}
 export const homeStyles = choose([...interleave(builtInStyles.filter((s) => s.recipe)), ...submitted], 5, config.home?.styles);
 export const isDrawn = (style: ShownStyle, diagram: Diagram) => style.origin !== "built-in" || diagram === "everyday";
 export const inShownOrder = (all: ShownStyle[]) => [...interleave(all.filter((s) => s.recipe)), ...all.filter((s) => !s.recipe)];
