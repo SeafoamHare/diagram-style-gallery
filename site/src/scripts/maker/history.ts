@@ -1,5 +1,5 @@
 import type { OwnDrawing } from "../../../../core/types";
-import { toKeep } from "./saved";
+import { toKeep } from "../own-diagrams";
 import { type Look, state } from "./state";
 
 const MOST_STEPS = 40;

@@ -9,7 +9,7 @@ import { forgetSince, nextStep } from "./history";
 import { followLook, showLook } from "./materials-panel";
 import { hintSays, keepInView, placeNear, sayInText } from "./popup";
 import { boxOnStage, itemKey, itemsOnStage } from "./preview";
-import { toKeep } from "./saved";
+import { toKeep } from "../own-diagrams";
 import { boxNamed, onChange, onPictureChange, state, zoneNamed } from "./state";
 
 const WAIT = 140;
@@ -150,7 +150,7 @@ function cancel() {
   const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
   const isUnchanged = (state.mine.source === before.source && same(state.mine.looks ?? {}, before.looks ?? {}) && same(focusList(state.mine.focus), focusList(before.focus)))
     || (wasSample && !state.mine.isOwn);
-  if (!isUnchanged) takeBack(wasSample ? { source: "", title: "" } : before, wasOwn, wasOwn || wasSample);
+  if (!isUnchanged) takeBack(wasSample ? { source: "", title: "" } : before, wasOwn);
   forgetSince(mark);
   close();
   focusBox(returnTo);

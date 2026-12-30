@@ -5,6 +5,7 @@ import { type Lang, local, thumbPath } from "../addresses";
 import { drawLikeExample, drawSample } from "../pictures";
 import { type Diagram, diagramName } from "../styles";
 import { type ShownStyle, isDrawn } from "./shown-styles";
+import { orRefuse } from "./refuse";
 
 export const framed = (recipe: Recipe, svg: string, isWhole: boolean, tag: "div" | "span" = "div") =>
   `<${tag} class="custom-svg-thumb${isWhole ? " is-whole" : ""}" style="background:${recipe.wallColor}">${svg}</${tag}>`;
@@ -27,6 +28,6 @@ export function smallPicture(style: ShownStyle, lang: Lang) {
 export function savedPicture({ id, saved }: ShownStyle) {
   if (!saved) throw new Error(`"${id}" is not a saved diagram`);
   const { look: { recipe }, drawing: { source, title, focus, dir, paper, decorations, looks } } = saved;
-  const planned = planOf(source, { focus, dir, paper, decorations, looks: looks || {} });
+  const planned = orRefuse(source, () => planOf(source, { focus, dir, paper, decorations, looks: looks || {} }));
   return framed(recipe, planned.ok ? drawLikeExample(recipe, `saved-${id}`, planned, title || planned.graph.title) : "", true);
 }

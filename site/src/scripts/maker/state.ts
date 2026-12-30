@@ -14,7 +14,6 @@ export interface MyDiagram extends OwnDrawing {
 interface State extends Look {
   kind: DiagramKind;
   mine: MyDiagram;
-  older: OwnDrawing[];
   isBorrowed: boolean;
   isTextFromLink: boolean;
 }
@@ -24,7 +23,6 @@ export const state: State = {
   recipe: { ...BASE_RECIPE }, original: { ...BASE_RECIPE }, name: "", baseId: "", mainColor: "", editingId: null,
   kind: "flowchart",
   mine: { source: "", title: "", isOwn: false, isSample: true },
-  older: [],
   isBorrowed: false,
   isTextFromLink: false,
 };

@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import type { Page } from "playwright/test";
-import { boxes, downloadedBy, expect, fromMenu, picture, source, stored, styleInUse, takeLastOlder, test } from "./helpers";
+import { boxes, downloadedBy, expect, fromMenu, picture, source, styleInUse, test } from "./helpers";
 
 const read = (name: string) => JSON.parse(readFileSync(new URL(`../../tests/contract/${name}`, import.meta.url), "utf8"));
 const recorded: Record<string, Record<string, unknown>> = read("opened.json");
@@ -49,7 +49,7 @@ for (let part = 0; part < PARTS; part++) {
   });
 }
 
-test("what visitors saved in their browser before is still there", async ({ page }) => {
+test("what visitors chose in their browser before is still there, but an unsaved diagram is not brought back", async ({ page }) => {
   const saved = read("saved-data.json");
   await page.addInitScript((data) => {
     if (sessionStorage.getItem("ready")) return;
@@ -58,15 +58,10 @@ test("what visitors saved in their browser before is still there", async ({ page
   }, saved);
   await page.goto("./#composer");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(source(page)).toHaveValue(JSON.parse(saved.dsg_my_diagram_v1).source);
-  await expect(boxes(page)).toHaveCount(3);
-  await expect(styleInUse(page)).toHaveAttribute("data-pick", "mondrian");
-  await expect(page.locator("#mainColorInput")).toHaveValue("#b3261e");
+  await expect(source(page)).toHaveValue("");
+  await expect(page.locator("#mineSample > option")).toHaveText(["從範本開始…"]);
+  await expect(styleInUse(page)).not.toHaveAttribute("data-pick", "mondrian");
   await expect(page.locator('#stylePicker [data-pick^="custom-"]')).toHaveCount(0);
-  expect(JSON.parse(await stored(page, "dsg_my_diagram_v1"))).toMatchObject({ focus: "上課" });
-
-  await takeLastOlder(page);
-  await expect(source(page)).toHaveValue("舊的第一張 -> 完成");
 
   await page.click("#btnModeGallery");
   await expect(page.locator(".card .pill-custom")).toHaveCount(0);

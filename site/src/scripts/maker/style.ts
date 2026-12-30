@@ -9,7 +9,6 @@ import { ownDiagramById, publicRecipe, styleById } from "../own-diagrams";
 import { inShownOrder, publicStyles } from "../shown-styles";
 import { claim, putBack } from "./diagram";
 import { remember as rememberStep, takeStep } from "./history";
-import { readDraft } from "./saved";
 import { type Look, changed, locked, state } from "./state";
 
 export { canRedo, canUndo } from "./history";
@@ -85,15 +84,7 @@ export const isChanged = () => !publicStyles.some(({ recipe }) => recipe && code
 export function followOwnDiagrams() {
   if (state.editingId && !ownDiagramById(state.editingId)) state.editingId = null;
 }
-export function restoreStyle() {
-  const draft = readDraft();
-  if (!draft) return false;
-  Object.assign(state, draft);
-  followOwnDiagrams();
-  return true;
-}
 export function loadStartStyle() {
-  if (restoreStyle()) return;
   const { recipe, name, baseId } = styleToDraw(defaultStyle.id);
   Object.assign(state, { recipe: { ...recipe }, original: { ...recipe }, name, baseId });
 }
