@@ -235,6 +235,6 @@ test("the ring round a chosen box colour stays clear of its heading", async ({ p
   const group = page.locator("#layer-nodes .face-group").first();
   await group.locator(".c-swatch").first().tap();
   const ring = await group.locator(".c-swatch.selected").boundingBox();
-  const heading = await group.locator(".ctrl-label").nth(1).boundingBox();
+  const heading = await group.locator(".ctrl-label").last().boundingBox();
   expect(heading.y + heading.height).toBeLessThanOrEqual(ring.y - 4);
 });

@@ -7,7 +7,7 @@ import { escapeHtml } from "../../../../core/text.js";
 import type { Recipe } from "../../../../core/types";
 import { byId, closest, keepFocus } from "../dom";
 import { language, t } from "../language";
-import { COLOURS, type ColourField, NODE_FILLS, PAIRS, SIZES, limitsOf, nameOf } from "./choices";
+import { COLOURS, type ColourField, NODE_FILLS, NODE_GROUPS, PAIRS, SIZES, limitsOf, nameOf } from "./choices";
 import { claim } from "./diagram";
 import { type Item, type Scope, changeItem, choicesFor, choose, chosenOf, coloursOf, itemIn, itemsIn, lookOf, resetItem, scopeOf } from "./item-look";
 import { LOCKED, UNLOCKED } from "./padlock";
@@ -23,6 +23,7 @@ let active: Layer | "" = "";
 
 const short = (field: keyof Recipe, id: string) => shortLabel(field, id, language());
 const heading = (text: string, more = "") => `<div class="ctrl-label"${more}>${t(text)}</div>`;
+const section = (text: string) => `<h4 class="ctrl-section">${t(text)}</h4>`;
 const choicesOf = (field: keyof Recipe): Choice[] => (field === "nodeRadius" || field === "strokeWeight"
   ? SIZES[field].map((size) => [size.value, nameOf(size)])
   : optionsOf(field).map((id) => [id, menuLabel(field, id, language())]));
@@ -115,27 +116,38 @@ function glassSummary(r: Recipe) {
 const fillNamed = (id = "") => NODE_FILLS.find(({ value }) => value === id);
 const choicePills = (choices: Choice[], isOn: (id: string) => boolean, data: string) => `<div class="pill-grid">${choices.map(([id, label]) =>
   `<button class="pill-choice ${isOn(String(id)) ? "active" : ""}" ${data}="${id}">${label}</button>`).join("")}</div>`;
-const faces = (r: Recipe, kind: "primary" | "hero") => choicePills(FILLS().map((id): Choice => [id, `${dotOf(r, id)}${fillLabel(id)}`]),
+interface Group { zh: string; en: string; ids: string[] }
+const grouped = (groups: Group[], choices: Choice[], isOn: (id: string) => boolean, data: string, lead: Choice[] = []) => {
+  const rows: [string, Choice[]][] = [...(lead.length ? [["", lead] as [string, Choice[]]] : []), ...groups.map((group): [string, Choice[]] => [nameOf(group), choices.filter(([id]) => group.ids.includes(String(id)))])];
+  return `<div class="pill-sets">${rows.map(([name, some]) => `<span class="pill-set-name">${name}</span>${choicePills(some, isOn, data)}`).join("")}</div>`;
+};
+const nodeEdges = (): Choice[] => choicesOf("nodeStyle").filter(([id]) => edgeStyleOf(id) === id);
+const withDots = (r: Recipe, choices: Choice[]) => choices.map(([id, name]): Choice => [id, `${dotOf(r, String(id))}${name}`]);
+type FaceKind = "primary" | "hero";
+const FACE_KINDS: Record<FaceKind, [name: string, colour: string]> = { primary: ["一般節點", "一般節點面色（避免被牆吃掉）"], hero: ["重點節點", "重點節點面色"] };
+let faceKind: FaceKind = "primary";
+const faceSwitch = () => `<div class="diagram-switch face-switch" role="group">${(Object.keys(FACE_KINDS) as FaceKind[]).map((kind) =>
+  `<button class="${kind === faceKind ? "active" : ""}" data-face-kind="${kind}" aria-pressed="${kind === faceKind}">${t(FACE_KINDS[kind][0])}</button>`).join("")}</div>`;
+const faces = (r: Recipe, kind: FaceKind) => grouped(NODE_GROUPS.heroFace, withDots(r, FILLS().map((id): Choice => [id, fillLabel(id)])),
   (id) => faceIdOf(r, kind) === id, kind === "hero" ? "data-hero-face" : "data-box-face");
-const faceColour = (r: Recipe, kind: "primary" | "hero", text: string) => {
+const faceColour = (r: Recipe, kind: FaceKind, text: string) => {
   const id = faceIdOf(r, kind);
   if (id in FACE_COLOURS) return `<p class="face-note">${t(SOLID_NOTE)}</p>`;
   return id === "none" ? "" : `${heading(text)}${swatches(kind === "hero" ? "nodeHeroFill" : "nodeSurface")}`;
 };
 const nodesBody = (r: Recipe) => `
-  ${heading("邊框樣式")}${choicePills(choicesOf("nodeStyle").filter(([id]) => edgeStyleOf(id) === id), (id) => edgeStyleOf(r.nodeStyle) === id, "data-node-edge")}
-  ${heading("預設組合", ' style="margin-top:0.55rem"')}${choicePills([["", t("跟著邊框樣式")], ...NODE_FILLS.map((fill): Choice => [fill.value, nameOf(fill)])], (id) => !hasOwnFaces(r) && nodeFillOf(r) === id, "data-node-fill")}
-  <div class="face-group">
-    ${heading("一般節點底色")}${faces(r, "primary")}
-    ${faceColour(r, "primary", "一般節點面色（避免被牆吃掉）")}
-  </div>
-  <div class="face-group">
-    ${heading("重點節點底色")}${faces(r, "hero")}
-    ${faceColour(r, "hero", "重點節點面色")}
-  </div>
-  ${[faceIdOf(r, "primary"), faceIdOf(r, "hero")].some(isHazy) ? slider("nodeGlassOpacity", "玻璃霧度") : ""}
+  ${section("外形")}
+  ${heading("邊框樣式")}${grouped(NODE_GROUPS.nodeStyle, nodeEdges(), (id) => edgeStyleOf(r.nodeStyle) === id, "data-node-edge")}
   ${heading("層板／模組條／收邊色")}${swatches("trimColor")}
-  ${heading("導角造型")}${pills("nodeRadius")}`;
+  ${heading("導角造型")}${pills("nodeRadius")}
+  ${section("底色")}
+  ${heading("快速套用")}${choicePills([["", t("跟著邊框樣式")], ...NODE_FILLS.map((fill): Choice => [fill.value, nameOf(fill)])], (id) => !hasOwnFaces(r) && nodeFillOf(r) === id, "data-node-fill")}
+  <div class="face-group">
+    ${faceSwitch()}
+    ${faces(r, faceKind)}
+    ${faceColour(r, faceKind, FACE_KINDS[faceKind][1])}
+    ${isHazy(faceIdOf(r, faceKind)) ? slider("nodeGlassOpacity", "玻璃霧度") : ""}
+  </div>`;
 const coloursBody = () => `
   ${heading("建築策展主題配色組合")}
   <div class="pair-grid">${PAIRS.map(({ accentColor, linkColor, ...names }, i) => `
@@ -197,11 +209,14 @@ function zoneLookBody(item: Item) {
 }
 function nodeLookBody(item: Item) {
   const { fill, edge } = choicesFor(false);
-  const pillsOf = (part: "fill" | "edge", choices: Choice[]) => choicePills(choices, (id) => chosenOf(item, part) === id, ofItem(item, `data-item-${part}`));
+  const groupsOf = (part: "fill" | "edge", choices: Choice[]) => grouped(NODE_GROUPS[part === "fill" ? "heroFace" : "nodeStyle"], choices,
+    (id) => chosenOf(item, part) === id, ofItem(item, `data-item-${part}`), [asWhole()]);
   return `
-  ${heading("邊框樣式")}${pillsOf("edge", [asWhole(), ...edge])}
+  ${section("外形")}
+  ${heading("邊框樣式")}${groupsOf("edge", edge)}
   ${itemSwatches(item, "edgeColour")}
-  ${heading("底色", ' style="margin-top:0.55rem"')}${pillsOf("fill", [asWhole(), ...fill.map(([id, name]): Choice => [id, `${dotOf(state.recipe, id)}${name}`])])}
+  ${section("底色")}
+  ${groupsOf("fill", withDots(state.recipe, fill))}
   ${itemSwatches(item, "fillColour")}
   ${resetButton(item)}`;
 }
@@ -243,7 +258,7 @@ function layerCard({ id, name, summary, body }: LayerView, index: number) {
       ${isOpen ? `<div class="layer-body">${body(state.recipe)}</div>` : ""}
     </section>`;
 }
-const FOCUSABLE = ["data-look-scope", "data-item-fill", "data-item-edge", "data-item-swatch", "data-item-colour", "data-toggle-layer", "data-lock"];
+const FOCUSABLE = ["data-face-kind", "data-look-scope", "data-item-fill", "data-item-edge", "data-item-swatch", "data-item-colour", "data-toggle-layer", "data-lock"];
 function focusedIn(drawer: HTMLElement) {
   const now = document.activeElement;
   if (!(now instanceof HTMLElement) || !drawer.contains(now)) return "";
@@ -301,6 +316,7 @@ const ON_CLICK: [selector: string, run: (data: DOMStringMap) => void][] = [
     if (!opened.delete(active)) opened.add(active);
     render();
   }],
+  ["[data-face-kind]", ({ faceKind: kind }) => { faceKind = kind as FaceKind; render(); }],
   ["[data-look-reset]", ({ scope }) => withItem(scope, resetItem)],
   ["[data-item-fill]", ({ scope, itemFill = "" }) => withItem(scope, (item) => changeItem(item, "fill", itemFill))],
   ["[data-item-edge]", ({ scope, itemEdge = "" }) => withItem(scope, (item) => changeItem(item, "edge", itemEdge))],

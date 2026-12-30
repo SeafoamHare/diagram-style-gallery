@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { test } from "node:test";
+import { edgeStyleOf } from "../../core/draw/colour.js";
+import { FILLS } from "../../core/draw/looks.js";
+import { optionsOf } from "../../core/style/labels.js";
 import { styleSchema } from "../../scripts/style-data.js";
 import { CONTENT, json } from "../content.js";
 import { mistakesAgainst } from "../schema.js";
@@ -14,7 +17,7 @@ const parts = readdirSync(new URL("maker/", CONTENT)).filter((name) => !ACROSS.i
 test("a suggestion is in the file of its part, has a name in both languages and may be used in a recipe", () => {
   assert.ok(parts.length);
   for (const part of parts) {
-    const { pairs = [], mainColor = [], ...fields } = json(`maker/${part}.json`);
+    const { pairs = [], mainColor = [], menuGroups: _, ...fields } = json(`maker/${part}.json`);
     assert.ok(part === "colour" || !pairs.length && !mainColor.length, part);
     const own = Object.keys(json(`recipe/${part}/schema.json`).properties);
     for (const [field, choices] of Object.entries({ ...fields, ...(mainColor.length && { accentColor: [...fields.accentColor, ...mainColor] }) })) {
@@ -47,5 +50,18 @@ test("whatever a shuffle draws may be used in a recipe", () => {
   }
   for (const [field, bars] of Object.entries(headerBarWith)) for (const [id, bar] of Object.entries(bars)) {
     assert.deepEqual([...mistakesIn(id, field, "headerBarWith"), ...mistakesIn(bar, "headerBar", "headerBarWith", id)], []);
+  }
+});
+
+test("every edge and fill of a node is in one group of its panel, and each group has a name in both languages", () => {
+  const { menuGroups } = json("maker/node.json");
+  const offered = { nodeStyle: optionsOf("nodeStyle").filter((id) => edgeStyleOf(id) === id), heroFace: FILLS };
+  assert.deepEqual(Object.keys(menuGroups).sort(), Object.keys(offered).sort());
+  for (const [field, groups] of Object.entries(menuGroups)) {
+    for (const { zh, en, ids } of groups) {
+      for (const name of [zh, en]) assert.match(name ?? "", /\S/, `${field} › groups`);
+      assert.ok(ids.length, `${field} › ${zh}`);
+    }
+    assert.deepEqual(groups.flatMap(({ ids }) => ids).sort(), [...offered[field]].sort(), field);
   }
 });

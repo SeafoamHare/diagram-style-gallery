@@ -27,5 +27,18 @@
     { "hex": "#e6effa", "zh": "柔藍底", "en": "Soft blue" },
     { "hex": "#2f271e", "zh": "暗木面", "en": "Dark wood" },
     { "hex": "#182c4e", "zh": "深海面", "en": "Deep sea" }
-  ]
+  ],
+  "menuGroups": {
+    "nodeStyle": [
+      { "zh": "基本", "en": "Basic", "ids": ["flat", "gallery", "sketchy", "stepped"] },
+      { "zh": "結構", "en": "Structure", "ids": ["shelf", "stripe", "balcony", "lattice", "palace-gate"] },
+      { "zh": "招牌", "en": "Signs", "ids": ["interchange", "station-sign", "subway-sign", "neon-sign"] },
+      { "zh": "花樣", "en": "Patterns", "ids": ["peranakan", "surf", "boba-cup"] }
+    ],
+    "heroFace": [
+      { "zh": "淺色", "en": "Light", "ids": ["light", "wood"] },
+      { "zh": "實心", "en": "Solid", "ids": ["accent", "link", "trim", "ink"] },
+      { "zh": "透光", "en": "See-through", "ids": ["tint", "none", "fluted", "bronze", "frosted", "clear", "smoked"] }
+    ]
+  }
 }
