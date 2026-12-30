@@ -14,7 +14,7 @@ export function fit(graph, { ratio, least = 0, top = 0, directions = [graph.dire
       const [wide, tall] = [ratio / width, 1 / (height + top)];
       const seen = Math.min(wide, tall, least ? ratio / least : Infinity);
       const even = least && seen === ratio / least ? 1 : 1 + 0.03 * Math.min(2, Math.max(wide, tall) / seen);
-      const score = seen * even * 0.94 ** cuts.length * 0.97 ** cuts.reduce((sum, l) => sum + made.lines(l), 0);
+      const score = seen * even * 0.94 ** cuts.length * 0.97 ** made.lines(cuts);
       if (!best || score > best.score * 1.0001) best = { score, made, cuts, direction };
       if (cuts.length < most) for (let i = from; i < made.cuttable.length; i++) consider([...cuts, made.cuttable[i]], i + 1);
     };

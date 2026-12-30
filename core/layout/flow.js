@@ -27,7 +27,7 @@ export function arrange(graph) {
   return {
     emit: (cuts) => emit(made, edges, sheet, { horizontal, mirrored }, cuts),
     size: (cuts) => sheet.outerSize(sheet.fold(cuts)),
-    lines: (l) => sheet.across[l].length,
+    lines: (cuts) => sheet.fold(cuts).lines,
     cuttable: sheet.cuttable,
   };
 }
