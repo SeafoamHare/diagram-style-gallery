@@ -41,17 +41,7 @@
 
   --ease-mech: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --muted: var(--ink-muted);
-  --soft: var(--ink-soft);
-  --bg-subtle: var(--bg-panel);
-  --bg-bar: var(--glass-bg);
-  --accent: var(--active-accent);
-  --accent-ink: var(--active-accent-ink);
-  --accent-text: var(--active-accent-text);
-  --accent-bg: var(--active-accent-soft);
   --star: #7e5315;
-  --shadow-card: var(--shadow-hard);
-  --shadow-hover: var(--plinth-shadow);
   --shadow-float: 0 18px 44px -12px rgba(18, 20, 22, 0.42);
   --key-lip: rgba(20, 21, 23, 0.32);
   --key-shine: rgba(255, 255, 255, 0.55);
@@ -69,7 +59,20 @@
   --kraft-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.32  0 0 0 0 0.22  0 0 0 0 0.12  0 0 0 0.55 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
 }
 
-[data-theme="dark"] {
+:root, .site-header {
+  --muted: var(--ink-muted);
+  --soft: var(--ink-soft);
+  --bg-subtle: var(--bg-panel);
+  --bg-bar: var(--glass-bg);
+  --accent: var(--active-accent);
+  --accent-ink: var(--active-accent-ink);
+  --accent-text: var(--active-accent-text);
+  --accent-bg: var(--active-accent-soft);
+  --shadow-card: var(--shadow-hard);
+  --shadow-hover: var(--plinth-shadow);
+}
+
+[data-theme="dark"], .site-header {
   --bg: #1e2022;
   --bg-surface: #25282b;
   --bg-elev: #2d3035;
@@ -79,12 +82,19 @@
   --ink-soft: #95989e;
   --line: rgba(238, 237, 233, 0.13);
   --line-strong: rgba(238, 237, 233, 0.32);
+  --shadow-hard: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 4px 16px rgba(0, 0, 0, 0.48);
+  --key-lip: rgba(0, 0, 0, 0.6);
+  --key-shine: rgba(255, 255, 255, 0.07);
+  --star: #f0b44c;
+  --shadow-float: 0 20px 48px -12px rgba(0, 0, 0, 0.72);
+}
+
+[data-theme="dark"] {
   --accent-default: #ff5c1a;
   --active-accent: #ff5c1a;
   --active-accent-soft: rgba(255, 92, 26, 0.2);
   --active-accent-ink: #141517;
   --active-accent-text: #fe6b2f;
-  --shadow-hard: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 4px 16px rgba(0, 0, 0, 0.48);
   --plinth-shadow: 0 18px 38px -16px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
   --glass-bg: rgba(30, 32, 34, 0.68);
   --glass-rib-light: rgba(255, 255, 255, 0.08);
@@ -103,10 +113,6 @@
   --kraft-ink: #efe4d4;
   --tape-bg: rgba(132, 108, 79, 0.56);
   --tape-edge: rgba(240, 220, 190, 0.14);
-  --star: #f0b44c;
-  --shadow-float: 0 20px 48px -12px rgba(0, 0, 0, 0.72);
-  --key-lip: rgba(0, 0, 0, 0.6);
-  --key-shine: rgba(255, 255, 255, 0.07);
   --grain-blend: soft-light;
   --grain-opacity: 0.5;
   --glow-opacity: 0.55;
@@ -210,11 +216,12 @@ a { color: inherit; text-decoration: none; }
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.8rem 1.6rem;
-  background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
-  backdrop-filter: blur(10px) saturate(140%);
-  -webkit-backdrop-filter: blur(10px) saturate(140%);
-  border-bottom: 1px solid var(--line-strong);
-  box-shadow: 0 1px 0 var(--key-shine) inset;
+  color: var(--ink);
+  background-color: #2a1c13;
+  background-image: linear-gradient(180deg, rgba(255, 236, 214, 0.07), transparent 45%, rgba(0, 0, 0, 0.22)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='760' height='160'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0028 0.055' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer result='b'%3E%3CfeFuncR type='table' tableValues='0.2 0.9 0.35 1 0.15 0.8 0.4 1 0.25 0.85 0.3'/%3E%3C/feComponentTransfer%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.7' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0 1' result='f'/%3E%3CfeComposite in='b' in2='f' operator='arithmetic' k2='0.78' k3='0.42' k4='-0.2'/%3E%3CfeColorMatrix type='matrix' values='0.15 0 0 0 0.115 0.095 0 0 0 0.075 0.058 0 0 0 0.05 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3Crect x='0' width='2' height='100%25' fill='%230b0705' fill-opacity='0.75'/%3E%3Crect x='2' width='1' height='100%25' fill='%23fff1de' fill-opacity='0.06'/%3E%3C/svg%3E");
+  background-size: auto, 760px 160px;
+  border-bottom: 1px solid #0e0906;
+  box-shadow: 0 1px 0 rgba(255, 232, 205, 0.08) inset, 0 8px 18px -12px rgba(0, 0, 0, 0.6);
 }
 [data-view="gallery"] #btnModeGallery,
 [data-view="composer"] #btnFavOnly { display: none; }
