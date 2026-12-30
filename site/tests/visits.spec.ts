@@ -87,6 +87,8 @@ test("the star is asked for with the picture, until it is answered or asked thre
   await expect(starAsk(page)).toBeHidden();
   for (const time of ["2", "3"]) {
     await page.reload();
+    await source(page).fill("報名\n付款");
+    await expect(boxes(page)).toHaveCount(2);
     await downloadedBy(page, () => page.click("#btnCompPng"));
     await expect(starAsk(page)).toContainText("已下載 報名.png");
     expect(await stored(page, "dsg_star_asked_v1")).toBe(time);

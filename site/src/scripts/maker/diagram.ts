@@ -10,7 +10,6 @@ import { isInMaker, updateAddress } from "../router";
 import { count } from "../visits";
 import { type Drawing, remember } from "./history";
 import { orRefuse } from "../refuse";
-import { readDiagram, readOlder, saveDiagram, saveOlder, toKeep } from "./saved";
 import { changed, pictureChanged, state } from "./state";
 
 const PHONE_PAGE = 380;
@@ -55,10 +54,7 @@ export function draw({ source, title, focus, dir, paper, decorations: wanted, lo
   state.kind = exampleKind(source) ?? followed(state.kind, writtenIn(source, result.ok ? result.graph : undefined));
 }
 export const drawAgain = () => draw(state.mine);
-function drawOwn(drawing: OwnDrawing) {
-  draw(drawing, true);
-  saveDiagram(state.mine);
-}
+const drawOwn = (drawing: OwnDrawing) => draw(drawing, true);
 
 let isCounted = false;
 export function countDrawn() {
@@ -74,28 +70,15 @@ function templateIn({ source, title, focus, dir, paper, decorations, looks }: Ow
 }
 export const openTemplateId = () => (!state.isBorrowed && !state.mine.isOwn ? templateIn(state.mine)?.id : undefined);
 
-export const olderOnes = () => state.older.filter((one) => one.source !== state.mine.source);
-export function setAside() {
-  if (!state.mine.isOwn || !hasWords() || templateIn(state.mine) || isAnyExample(state.mine.source)) return;
-  state.older = saveOlder([...olderOnes(), toKeep(state.mine)]);
-}
-export function forgetOlder() {
-  state.older = saveOlder([]);
-}
-
 export function claim() {
   if (state.isBorrowed) {
     state.isBorrowed = false;
-    if (!state.mine.isOwn && !state.mine.isSample) {
-      state.mine.isOwn = true;
-      saveDiagram(state.mine);
-    }
+    if (!state.mine.isSample) state.mine.isOwn = true;
   }
   if (isInMaker() && /^#(?:r|draw|template)\//.test(location.hash)) updateAddress("replace");
 }
 
 export function showBorrowed(drawing: OwnDrawing) {
-  setAside();
   state.editingId = null;
   state.mine.isSample = true;
   draw(drawing, false);
@@ -115,28 +98,17 @@ export function useTemplate(id: string) {
 }
 export const isUntouched = () => !hasWords() || isAnyExample(state.mine.source) || Boolean(templateIn(state.mine));
 
-function bringBack(one: OwnDrawing) {
+export function openSaved(one: OwnDrawing) {
+  remember("drawing");
   Object.assign(state, { isTextFromLink: false, editingId: null });
   drawOwn(one);
   claim();
   changed();
 }
-export function useOlder(one: OwnDrawing) {
-  remember("drawing");
-  setAside();
-  state.older = saveOlder(state.older.filter((x) => x.source !== one.source));
-  bringBack(one);
-}
-export function openSaved(one: OwnDrawing) {
-  remember("drawing");
-  setAside();
-  bringBack(one);
-}
 
 const linesOf = (text: string) => new Set(text.split("\n").map((line) => line.trim()).filter(Boolean));
 export function useText(source: string, chosen: Partial<OwnDrawing> = {}, kind?: DiagramKind) {
   remember("drawing");
-  setAside();
   if (kind) state.kind = kind;
   const { title, focus, dir, paper, decorations, looks } = state.mine;
   const [old, now] = [linesOf(state.mine.source), linesOf(source)];
@@ -149,7 +121,6 @@ export function useText(source: string, chosen: Partial<OwnDrawing> = {}, kind?:
   changed();
 }
 export function startAnew(source: string, chosen: Partial<OwnDrawing> = {}, kind?: DiagramKind) {
-  setAside();
   if (kind) state.kind = kind;
   drawOwn({ source, title: "", ...chosen });
   countDrawn();
@@ -159,12 +130,10 @@ export function startAnew(source: string, chosen: Partial<OwnDrawing> = {}, kind
 export function typed(source: string, title: string) {
   remember("drawing", "typing");
   Object.assign(state.mine, { source, title, isOwn: true });
-  saveDiagram(state.mine);
   claim();
 }
 export function drawTyped() {
   drawAgain();
-  if (state.mine.isOwn) saveDiagram(state.mine);
   countDrawn();
   pictureChanged(true);
 }
@@ -175,16 +144,12 @@ export function changeDiagram(patch: Partial<OwnDrawing>, key = "") {
   claim();
   pictureChanged();
 }
-export function takeBack(drawing: OwnDrawing, isOwn: boolean, isSaved: boolean) {
+export function takeBack(drawing: OwnDrawing, isOwn: boolean) {
   draw(drawing, isOwn);
-  if (isSaved) saveDiagram(drawing);
   pictureChanged();
 }
 
-export function putBack({ isOwn, ...drawing }: Drawing) {
-  draw(drawing, isOwn);
-  if (isOwn || !drawing.source.trim()) saveDiagram(drawing);
-}
+export const putBack = ({ isOwn, ...drawing }: Drawing) => draw(drawing, isOwn);
 
 export function readsAsDiagram(text: string) {
   if (!/\n|->|→|=>|```/.test(text.trim()) || text.length > MAX_SOURCE) return false;
@@ -192,11 +157,4 @@ export function readsAsDiagram(text: string) {
   return result.ok ? result.graph.nodes.length > 1 : isWholeDiagram(text);
 }
 
-export function reloadOlder() {
-  state.older = readOlder();
-}
-export function loadDiagrams() {
-  reloadOlder();
-  const saved = readDiagram();
-  draw(saved ?? { source: "", title: "" }, Boolean(saved));
-}
+export const drawNothingYet = () => draw({ source: "", title: "" }, false);

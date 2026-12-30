@@ -1,7 +1,7 @@
 import type { Page } from "playwright/test";
 import { buildWithSubmission } from "../../tests/built-copy.js";
 import { recipeOf } from "../../tests/content.js";
-import { copiedBy, expect, fromMenu, olderInList, open, picture, source, stored, styleInUse, test } from "./helpers";
+import { copiedBy, expect, fromMenu, open, picture, source, stored, styleInUse, test } from "./helpers";
 
 const OWN = "dsg_own_diagrams_v1";
 const own = (page: Page) => page.locator(".card .pill-custom");
@@ -95,6 +95,7 @@ test("the reminder submits the style of the saved diagram, and the link kept the
   await fromMenu(page, "#btnCompSave");
   const [saved] = JSON.parse(await stored(page, OWN));
   await page.click('[data-pick="mondrian"]');
+  page.once("dialog", (d) => d.accept());
   await toast(page).getByRole("button", { name: "投稿給大家" }).click();
   await expect(dialog(page)).toBeVisible();
   await expect(styleInUse(page)).toHaveAttribute("data-pick", "braun");
@@ -184,24 +185,22 @@ test("only a changed style with a name can be submitted", async ({ page }) => {
   expect(url.searchParams.get("template")).toBe("submit-style.yml");
   expect(url.searchParams.get("inspiration")).toBe("外婆家的紫色窗簾");
   expect(JSON.parse(String(url.searchParams.get("recipe"))).recipe.eyebrowTag).toBe("測試");
+  page.once("dialog", (d) => d.accept());
   await page.goto(`./${new URL(String(url.searchParams.get("preview"))).hash}`);
   await expect(picture(page)).toContainText("包裝出貨");
   expect(JSON.parse(String(url.searchParams.get("recipe")))).toMatchObject({ name: "測試", recipe: { accentColor: expect.any(String) } });
 });
 
-test("a template does not cover up the visitor's own diagram", async ({ page }) => {
+test("a template asks before it covers up the visitor's own diagram", async ({ page }) => {
   await open(page, "./#composer");
   await source(page).fill("一 -> 二");
   await page.selectOption("#mineSample", "order-system");
+  await expect(source(page)).toHaveValue("一 -> 二");
+  await expect(page.locator("#mineSample")).toHaveValue("");
+  page.once("dialog", (d) => d.accept());
+  await page.selectOption("#mineSample", "order-system");
   await expect(source(page)).toHaveValue(/PostgreSQL/);
   await expect(page).toHaveURL(/#template\/order-system$/);
-  await page.click('[data-pick="mondrian"]');
-  await page.reload();
-  await expect(source(page)).toHaveValue(/PostgreSQL/);
-  await expect(styleInUse(page)).toHaveAttribute("data-pick", "mondrian");
-  await open(page, "./#composer");
-  await expect(source(page)).toHaveValue("一 -> 二");
-  await expect(olderInList(page)).toHaveCount(0);
 });
 
 test("an accepted style is shown with its maker, its own words and its own page", async ({ page, baseURL }) => {
