@@ -405,7 +405,11 @@ test.describe("style, colour and highlight", () => {
     const zoneFills = await glass.locator("[data-glass-fill] .mat-label").allTextContents();
     expect(zoneFills).toHaveLength(13);
     await expect(nodes.locator("[data-box-face]")).toHaveText(zoneFills);
+    await expect(nodes.locator("[data-hero-face]")).toHaveCount(0);
+    await nodes.locator('[data-face-kind="hero"]').click();
     await expect(nodes.locator("[data-hero-face]")).toHaveText(zoneFills);
+    await expect(nodes.locator("[data-box-face]")).toHaveCount(0);
+    await nodes.locator('[data-face-kind="primary"]').click();
 
     await page.click('[data-glass-fill="wood"]');
     await expect.poll(() => markup(page)).toContain('-zone-grain"');
@@ -454,6 +458,7 @@ test.describe("style, colour and highlight", () => {
     await page.click('[data-toggle-layer="nodes"]');
     const nodes = page.locator("#layer-nodes");
     await expect(nodes.locator("[data-node-edge]")).toHaveCount(16);
+    await expect(nodes.locator(".pill-sets").first().locator(".pill-set-name")).toHaveText(["基本", "結構", "招牌", "花樣"]);
     for (const kept of ["solid-hero", "color-block", "wood-core"]) await expect(nodes.locator(`[data-node-edge="${kept}"]`)).toHaveCount(0);
     await expect(nodes.locator("[data-node-fill].active")).toHaveAttribute("data-node-fill", "solid-hero");
     await expect(nodes.locator("[data-node-edge].active")).toHaveAttribute("data-node-edge", "flat");
@@ -476,6 +481,8 @@ test.describe("style, colour and highlight", () => {
     await page.click("#advanced > summary");
     await page.click('[data-toggle-layer="nodes"]');
     const nodes = page.locator("#layer-nodes");
+    await expect(nodes.locator('[data-face-kind="primary"]')).toHaveAttribute("aria-pressed", "true");
+    await nodes.locator('[data-face-kind="hero"]').click();
     await expect(nodes.locator("[data-hero-face].active")).toHaveAttribute("data-hero-face", "light");
     await expect(nodes.locator('[data-swatch-field="nodeHeroFill"]').first()).toBeVisible();
     await page.click('[data-hero-face="accent"]');
@@ -485,6 +492,7 @@ test.describe("style, colour and highlight", () => {
     await expect(nodes.locator(".layer-mini")).toContainText("淺色 / 主色實心");
     await page.click('[data-node-edge="palace-gate"]');
     await expect(nodes.locator("[data-hero-face].active")).toHaveAttribute("data-hero-face", "accent");
+    await nodes.locator('[data-face-kind="primary"]').click();
     await page.click('[data-box-face="wood"]');
     await expect.poll(() => markup(page)).toContain('-wood-grain-primary"');
     await page.click('[data-node-fill="solid-hero"]');
@@ -497,6 +505,7 @@ test.describe("style, colour and highlight", () => {
     await page.goto("./#composer/mine/concrete-fluted");
     await page.click("#advanced > summary");
     await page.click('[data-toggle-layer="nodes"]');
+    await page.click('#layer-nodes [data-face-kind="hero"]');
     const hero = page.locator('#layer-nodes [data-color-field="nodeHeroFill"]');
     await page.click('#mainColor [data-main]:not([data-main=""]) >> nth=0');
     const fromMain = await hero.inputValue();
