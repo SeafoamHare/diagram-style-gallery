@@ -5,6 +5,7 @@ const TYPES = {
   array: Array.isArray,
   string: (value) => typeof value === "string",
   number: (value) => typeof value === "number",
+  integer: Number.isInteger,
   boolean: (value) => typeof value === "boolean",
 };
 const quoted = (keys) => keys.map((key) => `"${key}"`).join(", ");

@@ -146,6 +146,8 @@
 .rail-steps[hidden] { display: none; }
 
 .gallery-grid { --gap: 18px; gap: var(--gap); }
+.hall-more { display: flex; justify-content: center; margin-top: 1.6rem; }
+.hall-more[hidden] { display: none; }
 .gallery-grid.layout-curated { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: dense; }
 .layout-curated > .span-std { grid-column: span 4; }
 .layout-curated > .span-half { grid-column: span 6; }

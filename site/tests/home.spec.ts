@@ -207,7 +207,8 @@ test("the home page can be read before any script has run", async ({ browser, ba
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
   await page.goto("./");
-  await expect(page.locator(".card")).toHaveCount(57);
+  await expect(page.locator(".card")).toHaveCount(13);
+  await expect(page.locator("#btnMoreCards")).toBeHidden();
   await expect(page.locator("#heroText")).toContainText("客戶下單");
   const template = await firstTemplate(page);
   await page.click("#heroSamples a");
