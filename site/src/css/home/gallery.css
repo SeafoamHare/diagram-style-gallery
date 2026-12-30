@@ -187,7 +187,7 @@
   grid-template: "head head" auto "stage body" 1fr "stage actions" auto "strip strip" auto / minmax(0, 1.35fr) minmax(0, 1fr);
 }
 .layout-curated > :is(.span-wide, .span-full) .card-head { grid-area: head; }
-.layout-curated > :is(.span-wide, .span-full) .card-stage { grid-area: stage; aspect-ratio: auto; min-height: 100%; border-bottom: none; border-right: 2px solid var(--steel); }
+.layout-curated > :is(.span-wide, .span-full) .card-stage { grid-area: stage; aspect-ratio: auto; min-height: 100%; border-bottom: none; border-right: 1px solid var(--line); }
 .layout-curated > :is(.span-wide, .span-full) .card-body { grid-area: body; justify-content: center; padding: 1.4rem 1.5rem 0.8rem; }
 .layout-curated > :is(.span-wide, .span-full) .card-actions-row { grid-area: actions; }
 .layout-curated > :is(.span-wide, .span-full) .palette-strip { grid-area: strip; }
@@ -217,14 +217,14 @@
 
 .card {
   position: relative;
-  background: color-mix(in srgb, var(--bg-elev) 82%, transparent);
-  border: 4px solid var(--steel);
+  background: var(--bg-elev);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 -1px 0 var(--steel-shine), var(--plinth-shadow);
-  transition: transform 0.28s var(--ease-mech), box-shadow 0.28s var(--ease-mech);
+  box-shadow: var(--plinth-shadow);
+  transition: transform 0.28s var(--ease-mech), box-shadow 0.28s var(--ease-mech), border-color 0.2s;
 }
 .card::before {
   content: "";
@@ -239,12 +239,12 @@
   transform-origin: left center;
   transition: transform 0.45s var(--ease-mech);
 }
-.card:hover { transform: translateY(-3px); box-shadow: 0 -1px 0 var(--steel-shine), 0 22px 40px -22px rgba(18, 20, 22, 0.55); }
+.card:hover { transform: translateY(-3px); border-color: var(--ink); box-shadow: 0 22px 40px -22px rgba(18, 20, 22, 0.55), 0 1px 0 var(--key-shine) inset; }
 .card:is(:hover, :focus-within)::before, .card.in-compare::before { transform: scaleX(1); }
-.card.in-compare { box-shadow: 0 0 0 3px var(--card-accent), var(--plinth-shadow); }
+.card.in-compare { border-color: var(--card-accent); box-shadow: 0 0 0 2px var(--card-accent), var(--plinth-shadow); }
 .card.in-compare::before { background: var(--card-accent); }
 .can-reveal > .card:not(.is-in) { opacity: 0; transform: translateY(26px); }
-.can-reveal > .card { transition: opacity 0.7s var(--ease-mech) var(--reveal-delay, 0ms), transform 0.7s var(--ease-mech) var(--reveal-delay, 0ms), box-shadow 0.28s var(--ease-mech); }
+.can-reveal > .card { transition: opacity 0.7s var(--ease-mech) var(--reveal-delay, 0ms), transform 0.7s var(--ease-mech) var(--reveal-delay, 0ms), box-shadow 0.28s var(--ease-mech), border-color 0.2s; }
 
 .card-head {
   display: flex;
@@ -252,8 +252,8 @@
   gap: 0.55rem;
   min-height: 40px;
   padding: 0.4rem 0.55rem 0.4rem 0.8rem;
-  border-bottom: 2px solid var(--steel);
-  background: color-mix(in srgb, var(--bg-surface) 60%, transparent);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-surface);
   font: 500 0.7rem/1 var(--font-mono);
   letter-spacing: 0.06em;
   color: var(--ink-muted);
@@ -271,19 +271,8 @@
   background: var(--bg-panel);
   overflow: hidden;
   cursor: pointer;
-  border-bottom: 2px solid var(--steel);
+  border-bottom: 1px solid var(--line);
 }
-.card-stage::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: var(--glass-reflection) 20% 0 / 250% 100% no-repeat;
-  box-shadow: 0 0 0 1px var(--steel-shine) inset, 0 10px 18px -12px rgba(0, 0, 0, 0.5) inset;
-  transition: background-position 0.9s var(--ease-mech);
-}
-.card:is(:hover, :focus-within) .card-stage::after { background-position: 100% 0; }
 .stage-link { display: block; width: 100%; height: 100%; }
 .stage-link:focus-visible { outline-offset: -4px; }
 .card-stage img {
@@ -324,7 +313,6 @@
 
 .stage-badges {
   position: absolute;
-  z-index: 2;
   top: 0.6rem;
   left: 0.6rem;
   display: flex;

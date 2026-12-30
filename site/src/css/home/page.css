@@ -40,9 +40,6 @@
   --tape-edge: rgba(120, 92, 58, 0.25);
 
   --ease-mech: cubic-bezier(0.16, 1, 0.3, 1);
-  --steel: #121315;
-  --steel-shine: rgba(255, 255, 255, 0.16);
-  --glass-reflection: linear-gradient(115deg, transparent 24%, rgba(255, 255, 255, 0.2) 32%, rgba(172, 196, 208, 0.22) 37%, rgba(255, 255, 255, 0.07) 42%, transparent 48%, rgba(24, 32, 38, 0.06) 54%, transparent 64%);
 
   --star: #7e5315;
   --shadow-float: 0 18px 44px -12px rgba(18, 20, 22, 0.42);
@@ -436,26 +433,18 @@ a { color: inherit; text-decoration: none; }
 .hero-stage {
   position: relative;
   display: grid;
-  padding: 9px;
-  background: linear-gradient(180deg, #2b2d30, var(--steel) 18%, #0b0c0d);
-  box-shadow: 0 -1px 0 var(--steel-shine), var(--plinth-shadow);
+  padding: 12px;
+  background: linear-gradient(180deg, var(--bg-surface), var(--bg-panel));
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--plinth-shadow);
   overflow: hidden;
-}
-.hero-stage::after {
-  content: "";
-  position: absolute;
-  inset: 9px;
-  z-index: 1;
-  pointer-events: none;
-  background: var(--glass-reflection) 20% 0 / 250% 100% no-repeat;
-  box-shadow: 0 0 0 1px var(--steel-shine) inset, 0 12px 20px -14px rgba(0, 0, 0, 0.55) inset;
 }
 .hero-stage > :not(.scanline) { grid-area: 1 / 1; min-width: 0; }
 .hero-stage-base { pointer-events: none; }
 .hero-stage-base:empty { display: none; }
 .hero-stage-top { position: relative; }
 .hero-stage.is-wiping .hero-stage-top { animation: clipWipe 0.55s var(--ease-mech) both; }
-.scanline { position: absolute; z-index: 2; inset: 9px; container-type: inline-size; pointer-events: none; opacity: 0; }
+.scanline { position: absolute; inset: 12px; container-type: inline-size; pointer-events: none; opacity: 0; }
 .scanline::before {
   content: "";
   position: absolute;
@@ -471,7 +460,7 @@ a { color: inherit; text-decoration: none; }
 @keyframes clipWipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes scanMove { from { transform: translateX(0); } to { transform: translateX(100cqw); } }
 @keyframes scanFade { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
-.hero-pic { display: block; width: 100%; aspect-ratio: 1120 / 860; overflow: hidden; background: var(--bg-elev); }
+.hero-pic { display: block; width: 100%; aspect-ratio: 1120 / 860; overflow: hidden; background: var(--bg-elev); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18); }
 .hero-stage-base > *, .hero-pic > * { width: 100%; height: 100%; }
 .hero-pic img, .hero-stage-base img { display: block; width: 100%; height: 100%; }
 .hero-pic.is-stale { position: relative; }
