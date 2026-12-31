@@ -8,6 +8,8 @@ import { translatePage } from "../core/draw/examples/index.js";
 import { standaloneSVG } from "../core/draw/file.js";
 import { GOOGLE_FONTS_LINK } from "../core/draw/fonts.js";
 import { isSkyline } from "../core/draw/skyline.js";
+import { fit } from "../core/layout/index.js";
+import { parse } from "../core/parse/index.js";
 import { decorateExample, planExample, planOf } from "../core/plan.js";
 import { sanitizeRecipe } from "../core/style/recipe.js";
 
@@ -20,6 +22,7 @@ const USAGE = `Usage: node scripts/thumbs.js [style ids...] [--everyday | --temp
 
 const CONTENT = fileURLToPath(new URL("../content", import.meta.url));
 const PUBLIC = fileURLToPath(new URL("../site/public", import.meta.url));
+const homeCss = readFileSync(fileURLToPath(new URL("../site/src/css/home/page.css", import.meta.url)), "utf8");
 const LANGS = ["zh", "en"];
 const SCREEN = { width: 1120, height: 860 };
 const TALL_SCREEN = { width: 1440, height: 1106 };
@@ -48,7 +51,10 @@ const config = json("../config.json");
 const styles = gallery.styles.map((id) => ({ id, ...json("styles", id, "style.json") }));
 const drawable = styles.filter((style) => style.recipe);
 const inMix = inTurn(drawable, (style) => style.category, gallery.categories.map(({ id }) => id), config.gallery?.mix);
-const cardStyles = choose(inMix, 4, config.shareCard?.styles).slice(0, 4);
+const cardStyles = {
+  light: choose(inMix, 4, config.shareCard?.styles).slice(0, 4),
+  dark: choose(inMix.filter((style) => style.mode === "dark"), 4, config.shareCard?.dark).slice(0, 4),
+};
 const submitted = readdirSync(join(CONTENT, "community")).filter((name) => /^[^_].*\.json$/.test(name))
   .map((name) => ({ id: name.slice(0, -".json".length), recipe: sanitizeRecipe(json("community", name).recipe, { frame: "none" }).recipe }));
 const unknown = ids.filter((id) => ![...styles, ...submitted].some((style) => style.id === id));
@@ -61,15 +67,44 @@ const filled = ({ width, height }, svg) => sheet(`body{width:${width}px;height:$
 const cardCss = "width:1200px;height:630px;overflow:hidden;background:#f4f3ef;color:#17181a;font-family:Geist,'Noto Sans TC',sans-serif;";
 const everyday = ({ id, recipe }, lang) => renderUserDiagram(recipe, `og-${id}`, decorateExample(examples[lang], examples.zh, example.decorations[id]));
 
-function siteCard(lang) {
-  const { heading, lead } = pages[lang].home.card;
-  const lines = (text) => text.replaceAll("\n", "<br>");
-  const pictures = cardStyles.map((style) => `<b>${everyday(style, lang)}</b>`).join("");
-  return sheet(`
-    body{${cardCss}padding:0 0 0 56px;display:grid;grid-template-columns:430px 1fr;gap:44px;align-items:center}
-    h1{font-size:${lang === "zh" ? 50 : 45}px;line-height:1.25;letter-spacing:-.02em;font-weight:700}p{margin-top:24px;font-size:23px;line-height:1.6;color:#4b4e54}small{display:block;margin-top:34px;font-size:20px;color:#1d4d57;font-weight:600}
-    div{display:grid;grid-template-columns:392px 392px;gap:18px}b{display:block;font-weight:400;height:301px;border-radius:10px;overflow:hidden;box-shadow:0 6px 22px rgba(20,22,26,.16)}`,
-  `<section><h1>${lines(heading)}</h1><p>${lines(lead.replace("{0}", drawable.length))}</p><small>Diagram Style Gallery</small></section><div>${pictures}</div>`);
+const GRID_ORDER = [1, 0, 3, 2];
+const GRID = { left: 530, gap: 18 };
+const CELL = { width: 370, height: 284 };
+const CUT_WIDTH = Math.round((CELL.width + CARD.width - GRID.left - CELL.width - GRID.gap) / 2) + 6;
+const CARD_LEAST = 700;
+const cardTemplates = [undefined, ...(config.shareCard?.templates ?? [])];
+function cardDiagram(style, id, lang, width) {
+  if (!gallery.templates.includes(id)) return everyday(style, lang);
+  const { graph } = parse(textOf(json("templates", `${id}.json`)[lang].text));
+  const ratio = width / CELL.height;
+  const least = graph.kind === "sequence" ? 0 : CARD_LEAST;
+  const made = fit(graph, { ratio, least, top: 56, directions: ["LR", "TD"] });
+  const plan = { ...made, clusters: made.clusters.map(({ id, ...cluster }) => cluster), page: least, ratio, alt: graph.alt };
+  return renderUserDiagram(style.recipe, `og-${style.id}`, { plan, title: graph.title });
+}
+function siteCard(lang, theme) {
+  const { heading, lead, tags } = pages[lang].home.card;
+  const pictures = GRID_ORDER.map((i, place) => {
+    const width = place < 2 ? CELL.width : CUT_WIDTH;
+    const style = cardStyles[theme][i];
+    return `<figure style="background:${style.recipe.wallColor}"><div style="width:${width}px">${cardDiagram(style, cardTemplates[i], lang, width)}</div></figure>`;
+  }).join("");
+  return sheet(`${homeCss}
+    body{width:1200px;height:630px;overflow:hidden;min-height:0;position:relative;--chip:rgba(255,255,255,.78);--edge:rgba(20,21,23,.1)}
+    body[data-theme="dark"]{--chip:rgba(45,48,53,.86);--edge:rgba(238,237,233,.12)}
+    section{position:absolute;left:56px;top:50%;transform:translateY(-50%);width:450px}
+    mark{display:inline-block;padding:9px 18px;border-radius:999px;background:var(--accent-default);color:#fff;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 4px 12px -4px color-mix(in srgb,var(--accent-default) 60%,transparent)}
+    h1{margin-top:26px;font-size:${lang === "zh" ? 52 : 43}px;line-height:1.2;letter-spacing:-.02em;font-weight:700}
+    p{margin-top:20px;font-size:${lang === "zh" ? 21 : 19}px;line-height:1.5;color:var(--ink-muted);text-wrap:balance}
+    ul{margin-top:26px;display:flex;flex-wrap:wrap;gap:${lang === "zh" ? 10 : 8}px;list-style:none}
+    li{display:flex;align-items:center;gap:8px;padding:8px 15px 8px 13px;border-radius:999px;background:var(--chip);box-shadow:0 0 0 1px var(--edge),0 3px 8px -4px rgba(20,21,23,.3);font-size:${lang === "zh" ? 17 : 15}px}
+    li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent-default)}
+    .grid{position:absolute;left:${GRID.left}px;top:50%;transform:translateY(-50%);display:grid;grid-auto-flow:column;grid-template:${CELL.height}px ${CELL.height}px / ${CELL.width}px ${CELL.width}px;gap:${GRID.gap}px}
+    figure div{height:100%}
+    figure{border-radius:10px;overflow:hidden;box-shadow:var(--shadow-float),0 0 0 1px var(--edge)}`,
+  `<body data-theme="${theme}"><div class="bg-layer" id="concrete-wall"></div><div class="bg-layer" id="concrete-grain"></div>
+  <section><mark>Diagram Style Gallery</mark><h1>${heading.replaceAll("\n", "<br>")}</h1><p>${lead}</p><ul>${tags.map((tag) => `<li>${tag}</li>`).join("")}</ul></section>
+  <div class="grid">${pictures}</div>`);
 }
 function templateCard({ text, w, h }, lang, heading) {
   const isWide = w / h > 1.6;
@@ -115,7 +150,7 @@ const jobs = [
   ...(isWanted("everyday") ? drawable.filter(isPicked).flatMap(stylePictures) : []),
   ...(isWanted("everyday") ? submitted.filter(isPicked).map((style) => ({ html: filled(SCREEN, everyday(style, "zh")), files: [png(`thumbs/${style.id}-everyday.png`, THUMB)] })) : []),
   ...(!ids.length ? LANGS.flatMap((lang) => gallery.templates.flatMap((id) => templatePictures(id, lang))) : []),
-  ...(!ids.length && isWanted("everyday") ? LANGS.map((lang) => ({ html: siteCard(lang), view: CARD, files: [png(`assets/og${lang === "en" ? "-en" : ""}.png`, CARD)] })) : []),
+  ...(!ids.length && isWanted("everyday") ? LANGS.flatMap((lang) => ["light", "dark"].map((theme) => ({ html: siteCard(lang, theme), view: CARD, files: [png(`assets/og${lang === "en" ? "-en" : ""}${theme === "dark" ? "-dark" : ""}.png`, CARD)] }))) : []),
   ...(isWanted("specimens") ? styles.filter(isPicked).flatMap(specimenPictures) : []),
 ];
 const count = jobs.length;

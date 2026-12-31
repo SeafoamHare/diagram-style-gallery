@@ -1,5 +1,12 @@
 # Diagram Style Gallery
 
+<a href="https://seafoamhare.github.io/diagram-style-gallery/">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/public/assets/og-dark.png">
+  <img alt="幾行字，變成好看的流程圖" src="site/public/assets/og.png">
+</picture>
+</a>
+
 [English](README.md) · **[開啟網站](https://seafoamhare.github.io/diagram-style-gallery/)**
 
 打幾行步驟或貼上 Mermaid，從 54 套風格挑一套，下載好看的流程圖。也能交給 AI 或用指令出圖。免費、免登入、無浮水印。
