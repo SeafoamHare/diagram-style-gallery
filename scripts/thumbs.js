@@ -8,6 +8,8 @@ import { translatePage } from "../core/draw/examples/index.js";
 import { standaloneSVG } from "../core/draw/file.js";
 import { GOOGLE_FONTS_LINK } from "../core/draw/fonts.js";
 import { isSkyline } from "../core/draw/skyline.js";
+import { fit } from "../core/layout/index.js";
+import { parse } from "../core/parse/index.js";
 import { decorateExample, planExample, planOf } from "../core/plan.js";
 import { sanitizeRecipe } from "../core/style/recipe.js";
 
@@ -68,11 +70,15 @@ const everyday = ({ id, recipe }, lang) => renderUserDiagram(recipe, `og-${id}`,
 const CARD_KINDS = ["everyday", "architecture", "sequence", "state"];
 const GRID_ORDER = [1, 0, 3, 2];
 const CELL = { width: 392, height: 301 };
+const CARD_LEAST = 440;
 function cardDiagram(style, kind, lang) {
   const id = config.home?.kinds?.[kind];
   if (!gallery.templates.includes(id)) return everyday(style, lang);
-  const { plan, graph } = planOf(textOf(json("templates", `${id}.json`)[lang].text));
-  return renderUserDiagram(style.recipe, `og-${style.id}`, { plan, title: graph.title, ratio: CELL.width / CELL.height });
+  const { graph } = parse(textOf(json("templates", `${id}.json`)[lang].text));
+  const ratio = CELL.width / CELL.height;
+  const made = fit(graph, { ratio, least: CARD_LEAST, top: 56, directions: ["LR", "TD"] });
+  const plan = { ...made, clusters: made.clusters.map(({ id, ...cluster }) => cluster), page: CARD_LEAST, ratio, alt: graph.alt };
+  return renderUserDiagram(style.recipe, `og-${style.id}`, { plan, title: graph.title });
 }
 function siteCard(lang, theme) {
   const { heading, lead, tags } = pages[lang].home.card;
