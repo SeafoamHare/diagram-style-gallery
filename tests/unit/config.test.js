@@ -10,7 +10,7 @@ const list = { type: "array", items: { type: "string" } };
 const group = (properties) => ({ type: "object", properties, additionalProperties: false });
 const KINDS = { architecture: undefined, sequence: "sequence", state: "state" };
 const kinds = group(Object.fromEntries(Object.keys(KINDS).map((kind) => [kind, { type: "string" }])));
-const CONFIG = group({ defaultStyle: { type: "string" }, home: group({ styles: list, templates: list, kinds }), gallery: group({ mix: list, boards: list, kraft: list, tape: list }), shareCard: group({ styles: list, dark: list }) });
+const CONFIG = group({ defaultStyle: { type: "string" }, home: group({ styles: list, templates: list, kinds }), gallery: group({ cardsAtATime: { type: "integer", minimum: 1 }, mix: list, boards: list, kraft: list, tape: list }), shareCard: group({ styles: list, dark: list }) });
 
 const drawable = gallery.styles.map((id) => ({ id, ...json(`styles/${id}/style.json`) })).filter((style) => style.recipe);
 const families = gallery.categories.map(({ id }) => id);

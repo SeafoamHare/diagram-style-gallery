@@ -14,7 +14,7 @@ export function drawings() {
     const own = seen[id] = {};
     for (const { key, planned } of everyText) own[key] = hash(drawing(recipe, planned));
     for (const lang of LANGS) {
-      for (const kind of ["everyday", "architecture", "flowchart", "sequence"]) own[`${kind} example.${lang}`] = hash(study(kind, recipe, lang));
+      for (const kind of ["everyday", "architecture", "flowchart", "sequence"]) own[`${kind} example.${lang}`] = hash(study(kind, recipe, lang, id));
       own[`web page.${lang}`] = hash(webPage(recipe, lang, name, first.planned));
       own[`prompt.${lang}`] = hash(buildPromptFromRecipe(recipe, name, lang));
     }

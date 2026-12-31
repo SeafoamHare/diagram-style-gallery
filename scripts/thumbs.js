@@ -8,7 +8,7 @@ import { translatePage } from "../core/draw/examples/index.js";
 import { standaloneSVG } from "../core/draw/file.js";
 import { GOOGLE_FONTS_LINK } from "../core/draw/fonts.js";
 import { isSkyline } from "../core/draw/skyline.js";
-import { planExample, planOf } from "../core/plan.js";
+import { decorateExample, planExample, planOf } from "../core/plan.js";
 import { sanitizeRecipe } from "../core/style/recipe.js";
 
 const USAGE = `Usage: node scripts/thumbs.js [style ids...] [--everyday | --templates] [--en]
@@ -63,7 +63,7 @@ const homeOf = (lang) => (lang === "en" ? "thumbs/en" : "thumbs");
 const sheet = (css, body) => `<!doctype html><link rel="stylesheet" href="${GOOGLE_FONTS_LINK}"><style>*{box-sizing:border-box;margin:0}svg{display:block;width:100%;height:100%}${css}</style>${body}`;
 const filled = ({ width, height }, svg) => sheet(`body{width:${width}px;height:${height}px;overflow:hidden}`, svg);
 const cardCss = "width:1200px;height:630px;overflow:hidden;background:#f4f3ef;color:#17181a;font-family:Geist,'Noto Sans TC',sans-serif;";
-const everyday = ({ id, recipe }, lang) => renderUserDiagram(recipe, `og-${id}`, examples[lang]);
+const everyday = ({ id, recipe }, lang) => renderUserDiagram(recipe, `og-${id}`, decorateExample(examples[lang], examples.zh, example.decorations[id]));
 
 function siteCard(lang, theme) {
   const { heading, lead, tags } = pages[lang].home.card;

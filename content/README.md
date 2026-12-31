@@ -21,7 +21,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `guides/<id>.json` | a guide. `workflow.yml` is the GitHub workflow that a guide shows |
 | `community/<id>.json` | a style that someone submitted |
 | `search.json` | which styles suit a use or a mood, best first |
-| `example.json` | the process that every style is shown with |
+| `example.json` | the process that every style is shown with. `decorations` puts other decorations on it for some styles, by the Chinese name of the step; the English step in the same place gets the same one |
 | `i18n/pages.json` | the texts of the pages in both languages. Those of the home page are also shown when it is shared. `card` is the text of a share picture, where a line break starts a new line, and `tags` are the short labels under it. `{0}` is filled in, such as the number of styles, and `{0-3}` is that number less 3 |
 | `i18n/errors.json` | why a text cannot be drawn, in both languages, by the code that `core/parse/` gives. `{0}` is the part of the text in question |
 | `i18n/*.en.json` | English for the interface and for the sample diagrams, by the Chinese text |
@@ -47,6 +47,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `home.styles` | the styles to try on the home page, the first one shown at the start | the first 5 |
 | `home.templates` | the templates on the home page | the first 6 |
 | `home.kinds` | the template shown as the example of `architecture`, `sequence` and `state` when that kind is chosen on the home page. A flowchart uses `example.json`. `npm test` checks that each is written as its kind | no button for that kind |
+| `gallery.cardsAtATime` | how many style cards the home page shows at first, and how many more each press of the button below them adds | all of them |
 | `gallery.mix` | which category has its turn when styles of all categories are listed. Write one twice to show it more often | each has one turn |
 | `gallery.boards` | the style cards on the home page mounted on corrugated board, with a kraft paper mat and a BOARD tag numbered in this order | none |
 | `gallery.kraft` | the style cards on the home page with a kraft paper mat behind the picture | none |
@@ -79,7 +80,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `guides/<代號>.json` | 一篇教學。`workflow.yml` 是教學裡示範的 GitHub 流程 |
 | `community/<代號>.json` | 別人投稿的風格 |
 | `search.json` | 哪些風格適合某種用途或氣氛，最適合的排最前面 |
-| `example.json` | 每套風格都用來展示的那個流程 |
+| `example.json` | 每套風格都用來展示的那個流程。`decorations` 讓某些風格在這張圖上放別的裝飾，用步驟的中文名稱寫；英文圖上同一個位置的步驟也放同一個 |
 | `i18n/pages.json` | 各頁的中英文文字。首頁的標題和說明也用在分享資訊。`card` 是分享預覽圖上的文字，換行就是圖上的換行，`tags` 是下面的小標籤。`{0}` 會自動填入，例如風格的數量；`{0-3}` 是這個數字減 3 |
 | `i18n/errors.json` | 文字畫不出來的原因，中英文都有，用 `core/parse/` 回報的代號對照。`{0}` 是出問題的那段文字 |
 | `i18n/*.en.json` | 介面和樣本圖的英文，用中文原文對照 |
@@ -105,6 +106,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `home.styles` | 首頁可以試的風格，第一套就是一開始顯示的 | 前 5 套 |
 | `home.templates` | 首頁列出的範本 | 前 6 份 |
 | `home.kinds` | 首頁選了架構圖（`architecture`）、時序圖（`sequence`）或狀態圖（`state`）時，當範例的範本。流程圖用 `example.json`。`npm test` 會檢查每一份都是那種圖的寫法 | 沒有那種圖的按鈕 |
+| `gallery.cardsAtATime` | 首頁的風格卡片一開始放幾張，底下的按鈕每按一次再多放幾張 | 全部 |
 | `gallery.mix` | 一起列出所有分類的風格時，各分類輪流的順序。寫兩次就會出現得比較頻繁 | 每類輪一次 |
 | `gallery.boards` | 首頁哪些風格卡片裱在瓦楞紙板上，圖底下墊牛皮紙，並照這個順序標上 BOARD 編號 | 沒有 |
 | `gallery.kraft` | 首頁哪些風格卡片的圖底下墊一張牛皮紙 | 沒有 |

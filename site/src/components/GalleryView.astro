@@ -3,7 +3,7 @@ import { type Lang, localIn } from "../addresses";
 import { say } from "../interface";
 import { kindButtons } from "../kinds";
 import { EXAMPLE_TEXT } from "../pictures";
-import { card, categoryTabs, curatedSpans, diagramOptions, heroStyleButtons, heroTemplates, inviteCard, useOptions } from "../scripts/gallery/cards";
+import { CARDS_AT_A_TIME, card, categoryTabs, curatedSpans, diagramOptions, heroStyleButtons, heroTemplates, inviteCard, useOptions } from "../scripts/gallery/cards";
 import { homeStyles, inShownOrder, publicStyles } from "../scripts/shown-styles";
 import { pictureIn } from "../scripts/style-picture";
 import { HOME } from "../texts";
@@ -15,7 +15,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = (zh: string) => say(lang, zh);
 const [firstStyle] = homeStyles;
-const shown = inShownOrder(publicStyles);
+const shown = inShownOrder(publicStyles).slice(0, CARDS_AT_A_TIME);
 const spans = curatedSpans(shown.length + 1);
 const cards = shown.map((style, index) => card(style, lang, { index, span: spans[index] })).join("");
 ---
@@ -102,6 +102,9 @@ const cards = shown.map((style, index) => card(style, lang, { index, span: spans
       </div>
     </div>
     <div class="gallery-grid layout-curated" id="galleryGrid" tabindex="-1" set:html={`${cards}${inviteCard(lang, spans[shown.length])}`}></div>
+    <div class="hall-more" id="hallMore" hidden>
+      <button class="btn hw-btn" id="btnMoreCards"></button>
+    </div>
   </main>
 
   <section class="doors" aria-label={t("其他用法")}>

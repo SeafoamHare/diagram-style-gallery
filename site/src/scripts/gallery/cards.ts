@@ -46,6 +46,8 @@ export type Span = "std" | "half" | "wide" | "tall" | "full";
 const ROOMS: Span[][] = [["wide", "tall", "std", "std"], ["half", "half"], ["tall", "std", "std", "wide"], ["std", "std", "std"]];
 const LAST_ROOM: Record<number, Span[]> = { 1: ["full"], 2: ["half", "half"], 3: ["std", "std", "std"] };
 const FEW = 2;
+
+export const CARDS_AT_A_TIME = config.gallery?.cardsAtATime ?? Infinity;
 export function curatedSpans(total: number): Span[] {
   if (total <= FEW) return Array<Span>(total).fill("std");
   const spans: Span[] = [];
