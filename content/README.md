@@ -47,6 +47,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `home.styles` | the styles to try on the home page, the first one shown at the start | the first 5 |
 | `home.templates` | the templates on the home page | the first 6 |
 | `home.kinds` | the template shown as the example of `architecture`, `sequence` and `state` when that kind is chosen on the home page. A flowchart uses `example.json`. `npm test` checks that each is written as its kind | no button for that kind |
+| `gallery.cardsAtATime` | how many style cards the home page shows at first, and how many more each press of the button below them adds | all of them |
 | `gallery.mix` | which category has its turn when styles of all categories are listed. Write one twice to show it more often | each has one turn |
 | `gallery.boards` | the style cards on the home page mounted on corrugated board, with a kraft paper mat and a BOARD tag numbered in this order | none |
 | `gallery.kraft` | the style cards on the home page with a kraft paper mat behind the picture | none |
@@ -104,6 +105,7 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `home.styles` | 首頁可以試的風格，第一套就是一開始顯示的 | 前 5 套 |
 | `home.templates` | 首頁列出的範本 | 前 6 份 |
 | `home.kinds` | 首頁選了架構圖（`architecture`）、時序圖（`sequence`）或狀態圖（`state`）時，當範例的範本。流程圖用 `example.json`。`npm test` 會檢查每一份都是那種圖的寫法 | 沒有那種圖的按鈕 |
+| `gallery.cardsAtATime` | 首頁的風格卡片一開始放幾張，底下的按鈕每按一次再多放幾張 | 全部 |
 | `gallery.mix` | 一起列出所有分類的風格時，各分類輪流的順序。寫兩次就會出現得比較頻繁 | 每類輪一次 |
 | `gallery.boards` | 首頁哪些風格卡片裱在瓦楞紙板上，圖底下墊牛皮紙，並照這個順序標上 BOARD 編號 | 沒有 |
 | `gallery.kraft` | 首頁哪些風格卡片的圖底下墊一張牛皮紙 | 沒有 |

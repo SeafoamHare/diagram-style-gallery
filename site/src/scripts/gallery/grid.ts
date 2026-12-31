@@ -5,13 +5,14 @@ import { renderLatch } from "../latch";
 import { isAsWritten, language, t } from "../language";
 import { allStyles, ownDiagrams } from "../own-diagrams";
 import { type ShownStyle, inShownOrder } from "../shown-styles";
-import { OWN, card, categoriesOf, categoryTabs, curatedSpans, diagramOptions, inviteCard, useOptions } from "./cards";
+import { CARDS_AT_A_TIME, OWN, card, categoriesOf, categoryTabs, curatedSpans, diagramOptions, inviteCard, useOptions } from "./cards";
 import { isCompared } from "./compared";
 import { favouriteCount, isFavourite } from "./favourites";
 
 const NO_FILTERS = { category: "all", mode: "all", use: "all", query: "", isOnlyFavourites: false };
 let filters = { ...NO_FILTERS };
 let diagram: Diagram = "everyday";
+let cardsShown = CARDS_AT_A_TIME;
 let isUntouched = isAsWritten() && !ownDiagrams().length && !favouriteCount();
 
 export const chosenDiagram = () => diagram;
@@ -50,6 +51,10 @@ export function renderGrid() {
   const stylesIn = (all: ShownStyle[]) => all.filter((s) => s.recipe && !s.saved).length;
   byId("resultMeta").textContent = category === OWN.id ? t("存下的圖：{0} 張", found.length)
     : found.length === allStyles().length ? "" : t("顯示 {0} / {1} 套風格", stylesIn(found), stylesIn(allStyles()));
+  const shown = found.slice(0, cardsShown);
+  const left = found.length - shown.length;
+  byId("hallMore").hidden = !left;
+  byId("btnMoreCards").textContent = t("顯示更多（還有 {0} 件）", left);
   const hasInvitation = !query && !isOnlyFavourites && mode === "all" && use === "all" && /^(?:all|community)$/.test(category);
   if (!found.length) {
     byId("galleryGrid").innerHTML = `
@@ -63,10 +68,10 @@ export function renderGrid() {
   }
   if (!isUntouched) {
     const numbers = new Map(inShownOrder(allStyles()).map((s, index) => [s.id, index + 1]));
-    const spans = curatedSpans(found.length + (hasInvitation ? 1 : 0));
-    byId("galleryGrid").innerHTML = found.map((s, index) => card(s, language(), {
+    const spans = curatedSpans(shown.length + (hasInvitation ? 1 : 0));
+    byId("galleryGrid").innerHTML = shown.map((s, index) => card(s, language(), {
       index, number: numbers.get(s.id), span: spans[index], diagram, isFavourite: isFavourite(s.id), isCompared: isCompared(s.id),
-    })).join("") + (hasInvitation ? inviteCard(language(), spans[found.length]) : "");
+    })).join("") + (hasInvitation ? inviteCard(language(), spans[shown.length]) : "");
   }
   isUntouched = false;
   markNew();
@@ -82,31 +87,44 @@ export function renderFilters() {
   byId<HTMLSelectElement>("diagramSelect").value = diagram;
 }
 
+function refilter() {
+  cardsShown = CARDS_AT_A_TIME;
+  renderGrid();
+}
+
+function showMoreCards() {
+  const firstNew = cardsShown;
+  cardsShown += CARDS_AT_A_TIME;
+  renderGrid();
+  byId("galleryGrid").querySelectorAll(".card")[firstNew]?.querySelector<HTMLElement>("[data-open-id], [data-open-own]")?.focus();
+}
+
 function resetFilters() {
   filters = { ...NO_FILTERS };
   byId<HTMLInputElement>("searchInput").value = "";
   renderFilters();
-  renderGrid();
+  refilter();
 }
 
 export function startFilters() {
+  byId("btnMoreCards").onclick = showMoreCards;
   byId("btnFavOnly").onclick = () => {
     filters.isOnlyFavourites = !filters.isOnlyFavourites;
-    renderGrid();
+    refilter();
   };
   byId("categoryTabs").onclick = (e) => {
     const { cat } = closest(e, "[data-cat]")?.dataset ?? {};
     if (!cat) return;
     filters.category = cat;
     keepFocus(`#categoryTabs [data-cat="${cat}"]`, renderFilters);
-    renderGrid();
+    refilter();
   };
-  const follow = (id: string, choose: (value: string) => void, on: "change" | "input" = "change") => {
+  const follow = (id: string, choose: (value: string) => void, on: "change" | "input" = "change", then = refilter) => {
     const field = byId<HTMLSelectElement | HTMLInputElement>(id);
-    field.addEventListener(on, () => { choose(field.value); renderGrid(); });
+    field.addEventListener(on, () => { choose(field.value); then(); });
   };
   follow("useSelect", (use) => { filters.use = use; });
   follow("modeSelect", (mode) => { filters.mode = mode; });
-  follow("diagramSelect", (value) => { diagram = value as Diagram; });
+  follow("diagramSelect", (value) => { diagram = value as Diagram; }, "change", renderGrid);
   follow("searchInput", (query) => { filters.query = query; }, "input");
 }
