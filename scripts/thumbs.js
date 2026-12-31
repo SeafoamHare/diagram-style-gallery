@@ -50,8 +50,8 @@ const styles = gallery.styles.map((id) => ({ id, ...json("styles", id, "style.js
 const drawable = styles.filter((style) => style.recipe);
 const inMix = inTurn(drawable, (style) => style.category, gallery.categories.map(({ id }) => id), config.gallery?.mix);
 const cardStyles = {
-  light: choose(inMix, 3, config.shareCard?.styles).slice(0, 3),
-  dark: choose(inMix.filter((style) => style.mode === "dark"), 3, config.shareCard?.dark).slice(0, 3),
+  light: choose(inMix, 4, config.shareCard?.styles).slice(0, 4),
+  dark: choose(inMix.filter((style) => style.mode === "dark"), 4, config.shareCard?.dark).slice(0, 4),
 };
 const submitted = readdirSync(join(CONTENT, "community")).filter((name) => /^[^_].*\.json$/.test(name))
   .map((name) => ({ id: name.slice(0, -".json".length), recipe: sanitizeRecipe(json("community", name).recipe, { frame: "none" }).recipe }));
@@ -65,38 +65,34 @@ const filled = ({ width, height }, svg) => sheet(`body{width:${width}px;height:$
 const cardCss = "width:1200px;height:630px;overflow:hidden;background:#f4f3ef;color:#17181a;font-family:Geist,'Noto Sans TC',sans-serif;";
 const everyday = ({ id, recipe }, lang) => renderUserDiagram(recipe, `og-${id}`, decorateExample(examples[lang], examples.zh, example.decorations[id]));
 
-const CARD_KINDS = ["everyday", "architecture", "sequence"];
+const CARD_KINDS = ["everyday", "architecture", "sequence", "state"];
+const GRID_ORDER = [1, 0, 3, 2];
+const CELL = { width: 392, height: 301 };
 function cardDiagram(style, kind, lang) {
   const id = config.home?.kinds?.[kind];
   if (!gallery.templates.includes(id)) return everyday(style, lang);
   const { plan, graph } = planOf(textOf(json("templates", `${id}.json`)[lang].text));
-  return renderUserDiagram(style.recipe, `og-${style.id}`, { plan, title: graph.title });
+  return renderUserDiagram(style.recipe, `og-${style.id}`, { plan, title: graph.title, ratio: CELL.width / CELL.height });
 }
 function siteCard(lang, theme) {
   const { heading, lead, tags } = pages[lang].home.card;
-  const pictures = cardStyles[theme].map((style, i) => {
-    const svg = cardDiagram(style, CARD_KINDS[i], lang);
-    const [, w, h] = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
-    return `<figure style="aspect-ratio:${w}/${h}">${svg}</figure>`;
-  }).reverse().join("");
+  const pictures = GRID_ORDER.map((i) => cardStyles[theme][i]).map((style) =>
+    `<figure>${cardDiagram(style, CARD_KINDS[cardStyles[theme].indexOf(style)], lang)}</figure>`).join("");
   return sheet(`${homeCss}
     body{width:1200px;height:630px;overflow:hidden;min-height:0;position:relative;--chip:rgba(255,255,255,.78);--edge:rgba(20,21,23,.1)}
     body[data-theme="dark"]{--chip:rgba(45,48,53,.86);--edge:rgba(238,237,233,.12)}
-    section{position:absolute;left:64px;top:50%;transform:translateY(-50%);width:${lang === "zh" ? 480 : 450}px}
+    section{position:absolute;left:56px;top:50%;transform:translateY(-50%);width:450px}
     mark{display:inline-block;padding:9px 18px;border-radius:999px;background:var(--accent-default);color:#fff;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 4px 12px -4px color-mix(in srgb,var(--accent-default) 60%,transparent)}
     h1{margin-top:26px;font-size:${lang === "zh" ? 52 : 43}px;line-height:1.2;letter-spacing:-.02em;font-weight:700}
     p{margin-top:20px;font-size:${lang === "zh" ? 21 : 19}px;line-height:1.5;color:var(--ink-muted);text-wrap:balance}
     ul{margin-top:26px;display:flex;flex-wrap:wrap;gap:${lang === "zh" ? 10 : 8}px;list-style:none}
     li{display:flex;align-items:center;gap:8px;padding:8px 15px 8px 13px;border-radius:999px;background:var(--chip);box-shadow:0 0 0 1px var(--edge),0 3px 8px -4px rgba(20,21,23,.3);font-size:${lang === "zh" ? 17 : 15}px}
     li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent-default)}
-    .fan{position:absolute;left:600px;top:0;width:570px;height:630px}
-    figure{position:absolute;border-radius:10px;overflow:hidden;box-shadow:var(--shadow-float),0 0 0 1px var(--edge)}
-    figure:nth-of-type(1){left:262px;top:20px;height:236px;transform:rotate(4deg)}
-    figure:nth-of-type(2){left:30px;top:186px;width:470px;transform:rotate(-3deg)}
-    figure:nth-of-type(3){left:196px;top:348px;width:330px;transform:rotate(2deg)}`,
+    .grid{position:absolute;left:530px;top:50%;transform:translateY(-50%);display:grid;grid-auto-flow:column;grid-template:${CELL.height}px ${CELL.height}px / ${CELL.width}px ${CELL.width}px;gap:18px}
+    figure{border-radius:10px;overflow:hidden;box-shadow:var(--shadow-float),0 0 0 1px var(--edge)}`,
   `<body data-theme="${theme}"><div class="bg-layer" id="concrete-wall"></div><div class="bg-layer" id="concrete-grain"></div>
   <section><mark>Diagram Style Gallery</mark><h1>${heading.replaceAll("\n", "<br>")}</h1><p>${lead}</p><ul>${tags.map((tag) => `<li>${tag}</li>`).join("")}</ul></section>
-  <div class="fan">${pictures}</div>`);
+  <div class="grid">${pictures}</div>`);
 }
 function templateCard({ text, w, h }, lang, heading) {
   const isWide = w / h > 1.6;

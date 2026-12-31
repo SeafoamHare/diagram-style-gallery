@@ -13,7 +13,7 @@
     "tape": ["sketchy", "risograph", "riso-pink-green", "homework-grid", "seventies", "mono-print", "macaron"]
   },
   "shareCard": {
-    "styles": ["tokyo", "porcelain", "sketchy"],
-    "dark": ["taipei", "blueprint-dark", "default-dark"]
+    "styles": ["tokyo", "porcelain", "sketchy", "blueprint"],
+    "dark": ["taipei", "blueprint-dark", "default-dark", "synthwave"]
   }
 }

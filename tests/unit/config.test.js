@@ -21,8 +21,8 @@ const chosen = (styles, texts, settings) => ({
   "defaultStyle": idsOf(choose(stylesInTurn(styles, settings), 1, [settings.defaultStyle])),
   "home.styles": idsOf(choose(stylesInTurn(styles, settings), 5, settings.home?.styles)),
   "home.templates": idsOf(choose(inTurn(texts, (template) => template.group, groups), 6, settings.home?.templates)),
-  "shareCard.styles": idsOf(choose(stylesInTurn(styles, settings), 3, settings.shareCard?.styles)),
-  "shareCard.dark": idsOf(choose(stylesInTurn(styles, settings).filter((style) => style.mode === "dark"), 3, settings.shareCard?.dark)),
+  "shareCard.styles": idsOf(choose(stylesInTurn(styles, settings), 4, settings.shareCard?.styles)),
+  "shareCard.dark": idsOf(choose(stylesInTurn(styles, settings).filter((style) => style.mode === "dark"), 4, settings.shareCard?.dark)),
 });
 
 test("config.json only holds settings that something reads", () => {
@@ -58,7 +58,7 @@ test("an id that is gone from config.json is mentioned and does no harm", (t) =>
 });
 
 test("whichever style or template is removed, others take its place", () => {
-  const full = { "defaultStyle": 1, "home.styles": 5, "home.templates": 6, "shareCard.styles": 3, "shareCard.dark": 3 };
+  const full = { "defaultStyle": 1, "home.styles": 5, "home.templates": 6, "shareCard.styles": 4, "shareCard.dark": 4 };
   const check = (styles, texts, settings, gone) => {
     for (const [setting, ids] of Object.entries(chosen(styles, texts, settings))) {
       assert.equal(new Set(ids).size, full[setting], `${setting} without ${gone}`);
