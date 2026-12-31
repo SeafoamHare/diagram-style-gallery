@@ -10,7 +10,7 @@ const list = { type: "array", items: { type: "string" } };
 const group = (properties) => ({ type: "object", properties, additionalProperties: false });
 const KINDS = { architecture: undefined, sequence: "sequence", state: "state" };
 const kinds = group(Object.fromEntries(Object.keys(KINDS).map((kind) => [kind, { type: "string" }])));
-const CONFIG = group({ defaultStyle: { type: "string" }, home: group({ styles: list, templates: list, kinds }), gallery: group({ cardsAtATime: { type: "integer", minimum: 1 }, mix: list, boards: list, kraft: list, tape: list }), shareCard: group({ styles: list, dark: list }) });
+const CONFIG = group({ defaultStyle: { type: "string" }, home: group({ styles: list, templates: list, kinds }), gallery: group({ cardsAtATime: { type: "integer", minimum: 1 }, mix: list, boards: list, kraft: list, tape: list }), shareCard: group({ styles: list, dark: list, templates: list }) });
 
 const drawable = gallery.styles.map((id) => ({ id, ...json(`styles/${id}/style.json`) })).filter((style) => style.recipe);
 const families = gallery.categories.map(({ id }) => id);
@@ -51,6 +51,7 @@ test("an id that is gone from config.json is mentioned and does no harm", (t) =>
     ["gallery.mix", mix, families], ["gallery.boards", boards, gallery.styles], ["gallery.kraft", kraft, gallery.styles],
     ["gallery.tape", tape, gallery.styles], ["shareCard.styles", shareCard.styles ?? [], idsOf(drawable)],
     ["shareCard.dark", shareCard.dark ?? [], idsOf(drawable.filter((style) => style.mode === "dark"))],
+    ["shareCard.templates", shareCard.templates ?? [], idsOf(templates)],
   ]) {
     const gone = wanted.filter((id) => !known.includes(id));
     if (gone.length) t.diagnostic(`config.json, ${setting}: there is no "${gone.join('", "')}", so others are used`);

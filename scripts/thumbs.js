@@ -67,23 +67,27 @@ const filled = ({ width, height }, svg) => sheet(`body{width:${width}px;height:$
 const cardCss = "width:1200px;height:630px;overflow:hidden;background:#f4f3ef;color:#17181a;font-family:Geist,'Noto Sans TC',sans-serif;";
 const everyday = ({ id, recipe }, lang) => renderUserDiagram(recipe, `og-${id}`, decorateExample(examples[lang], examples.zh, example.decorations[id]));
 
-const CARD_KINDS = ["everyday", "architecture", "sequence", "state"];
 const GRID_ORDER = [1, 0, 3, 2];
-const CELL = { width: 392, height: 301 };
-const CARD_LEAST = 440;
-function cardDiagram(style, kind, lang) {
-  const id = config.home?.kinds?.[kind];
+const GRID = { left: 530, gap: 18 };
+const CELL = { width: 370, height: 284 };
+const SEEN_WIDTH = CARD.width - GRID.left - CELL.width - GRID.gap + 20;
+const CARD_LEAST = 700;
+const cardTemplates = [undefined, ...(config.shareCard?.templates ?? [])];
+function cardDiagram(style, id, lang, width) {
   if (!gallery.templates.includes(id)) return everyday(style, lang);
   const { graph } = parse(textOf(json("templates", `${id}.json`)[lang].text));
-  const ratio = CELL.width / CELL.height;
+  const ratio = width / CELL.height;
   const made = fit(graph, { ratio, least: CARD_LEAST, top: 56, directions: ["LR", "TD"] });
   const plan = { ...made, clusters: made.clusters.map(({ id, ...cluster }) => cluster), page: CARD_LEAST, ratio, alt: graph.alt };
   return renderUserDiagram(style.recipe, `og-${style.id}`, { plan, title: graph.title });
 }
 function siteCard(lang, theme) {
   const { heading, lead, tags } = pages[lang].home.card;
-  const pictures = GRID_ORDER.map((i) => cardStyles[theme][i]).map((style) =>
-    `<figure>${cardDiagram(style, CARD_KINDS[cardStyles[theme].indexOf(style)], lang)}</figure>`).join("");
+  const pictures = GRID_ORDER.map((i, place) => {
+    const width = place < 2 ? CELL.width : SEEN_WIDTH;
+    const style = cardStyles[theme][i];
+    return `<figure style="background:${style.recipe.wallColor}"><div style="width:${width}px">${cardDiagram(style, cardTemplates[i], lang, width)}</div></figure>`;
+  }).join("");
   return sheet(`${homeCss}
     body{width:1200px;height:630px;overflow:hidden;min-height:0;position:relative;--chip:rgba(255,255,255,.78);--edge:rgba(20,21,23,.1)}
     body[data-theme="dark"]{--chip:rgba(45,48,53,.86);--edge:rgba(238,237,233,.12)}
@@ -94,7 +98,8 @@ function siteCard(lang, theme) {
     ul{margin-top:26px;display:flex;flex-wrap:wrap;gap:${lang === "zh" ? 10 : 8}px;list-style:none}
     li{display:flex;align-items:center;gap:8px;padding:8px 15px 8px 13px;border-radius:999px;background:var(--chip);box-shadow:0 0 0 1px var(--edge),0 3px 8px -4px rgba(20,21,23,.3);font-size:${lang === "zh" ? 17 : 15}px}
     li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent-default)}
-    .grid{position:absolute;left:530px;top:50%;transform:translateY(-50%);display:grid;grid-auto-flow:column;grid-template:${CELL.height}px ${CELL.height}px / ${CELL.width}px ${CELL.width}px;gap:18px}
+    .grid{position:absolute;left:${GRID.left}px;top:50%;transform:translateY(-50%);display:grid;grid-auto-flow:column;grid-template:${CELL.height}px ${CELL.height}px / ${CELL.width}px ${CELL.width}px;gap:${GRID.gap}px}
+    figure div{height:100%}
     figure{border-radius:10px;overflow:hidden;box-shadow:var(--shadow-float),0 0 0 1px var(--edge)}`,
   `<body data-theme="${theme}"><div class="bg-layer" id="concrete-wall"></div><div class="bg-layer" id="concrete-grain"></div>
   <section><mark>Diagram Style Gallery</mark><h1>${heading.replaceAll("\n", "<br>")}</h1><p>${lead}</p><ul>${tags.map((tag) => `<li>${tag}</li>`).join("")}</ul></section>

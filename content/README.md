@@ -52,12 +52,13 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `gallery.boards` | the style cards on the home page mounted on corrugated board, with a kraft paper mat and a BOARD tag numbered in this order | none |
 | `gallery.kraft` | the style cards on the home page with a kraft paper mat behind the picture | none |
 | `gallery.tape` | the style cards on the home page with a strip of paper tape on top | none |
-| `shareCard.styles` | the 4 styles in the picture that a shared link shows: the left column from the bottom up, then the right one. They draw the everyday flowchart, then the `architecture`, `sequence` and `state` templates of `home.kinds` | the first 4 |
+| `shareCard.styles` | the 4 styles in the picture that a shared link shows: the left column from the bottom up, then the right one. The first draws the everyday flowchart, the others the templates of `shareCard.templates` | the first 4 |
 | `shareCard.dark` | the same for the dark version of that picture, which the READMEs show in dark mode | the first 4 dark ones |
+| `shareCard.templates` | the 3 templates on the second to fourth card of that picture, in the same order | the everyday flowchart |
 
 - "The first" takes one from each category or group in turn, so that they are not all alike.
 - When a style or template is removed, another takes its place. `npm test` mentions an id that is gone, but does not fail.
-- After a change to `shareCard.styles`, `shareCard.dark` or to `home.card` in `i18n/pages.json`, take the share picture again: `node scripts/thumbs.js --everyday`.
+- After a change to `shareCard.styles`, `shareCard.dark`, `shareCard.templates` or to `home.card` in `i18n/pages.json`, take the share picture again: `node scripts/thumbs.js --everyday`.
 
 ## 內容
 
@@ -111,9 +112,10 @@ What the site and the command draw with. Written by hand, one place for each fac
 | `gallery.boards` | 首頁哪些風格卡片裱在瓦楞紙板上，圖底下墊牛皮紙，並照這個順序標上 BOARD 編號 | 沒有 |
 | `gallery.kraft` | 首頁哪些風格卡片的圖底下墊一張牛皮紙 | 沒有 |
 | `gallery.tape` | 首頁哪些風格卡片上面貼一段紙膠帶 | 沒有 |
-| `shareCard.styles` | 分享連結時顯示的圖片要放哪 4 套風格：先排左欄，由下往上，再排右欄。依序畫日常流程圖，以及 `home.kinds` 的架構圖（`architecture`）、時序圖（`sequence`）和狀態圖（`state`）範本 | 前 4 套 |
+| `shareCard.styles` | 分享連結時顯示的圖片要放哪 4 套風格：先排左欄，由下往上，再排右欄。第一張畫日常流程圖，其他張畫 `shareCard.templates` 的範本 | 前 4 套 |
 | `shareCard.dark` | 那張圖的深色版，規則相同，README 在深色模式下會顯示它 | 前 4 套深色的 |
+| `shareCard.templates` | 那張圖第二到第四張卡片畫哪 3 份範本，順序同上 | 日常流程圖 |
 
 - 「前幾個」是從各分類輪流取，所以不會都是同一類。
 - 移除風格或範本後，會由其他的補上。`npm test` 會提醒哪個代號已經不存在，但不會失敗。
-- 改了 `shareCard.styles`、`shareCard.dark` 或 `i18n/pages.json` 的 `home.card` 後，要重拍分享預覽圖：`node scripts/thumbs.js --everyday`。
+- 改了 `shareCard.styles`、`shareCard.dark`、`shareCard.templates` 或 `i18n/pages.json` 的 `home.card` 後，要重拍分享預覽圖：`node scripts/thumbs.js --everyday`。
