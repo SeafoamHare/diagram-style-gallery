@@ -65,9 +65,20 @@ const filled = ({ width, height }, svg) => sheet(`body{width:${width}px;height:$
 const cardCss = "width:1200px;height:630px;overflow:hidden;background:#f4f3ef;color:#17181a;font-family:Geist,'Noto Sans TC',sans-serif;";
 const everyday = ({ id, recipe }, lang) => renderUserDiagram(recipe, `og-${id}`, decorateExample(examples[lang], examples.zh, example.decorations[id]));
 
+const CARD_KINDS = ["everyday", "architecture", "sequence"];
+function cardDiagram(style, kind, lang) {
+  const id = config.home?.kinds?.[kind];
+  if (!gallery.templates.includes(id)) return everyday(style, lang);
+  const { plan, graph } = planOf(textOf(json("templates", `${id}.json`)[lang].text));
+  return renderUserDiagram(style.recipe, `og-${style.id}`, { plan, title: graph.title });
+}
 function siteCard(lang, theme) {
   const { heading, lead, tags } = pages[lang].home.card;
-  const pictures = cardStyles[theme].map((style) => `<figure>${everyday(style, lang)}</figure>`).join("");
+  const pictures = cardStyles[theme].map((style, i) => {
+    const svg = cardDiagram(style, CARD_KINDS[i], lang);
+    const [, w, h] = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+    return `<figure style="aspect-ratio:${w}/${h}">${svg}</figure>`;
+  }).reverse().join("");
   return sheet(`${homeCss}
     body{width:1200px;height:630px;overflow:hidden;min-height:0;position:relative;--chip:rgba(255,255,255,.78);--edge:rgba(20,21,23,.1)}
     body[data-theme="dark"]{--chip:rgba(45,48,53,.86);--edge:rgba(238,237,233,.12)}
@@ -79,10 +90,10 @@ function siteCard(lang, theme) {
     li{display:flex;align-items:center;gap:8px;padding:8px 15px 8px 13px;border-radius:999px;background:var(--chip);box-shadow:0 0 0 1px var(--edge),0 3px 8px -4px rgba(20,21,23,.3);font-size:${lang === "zh" ? 17 : 15}px}
     li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent-default)}
     .fan{position:absolute;left:600px;top:0;width:570px;height:630px}
-    figure{position:absolute;width:360px;height:276px;border-radius:10px;overflow:hidden;box-shadow:var(--shadow-float),0 0 0 1px var(--edge)}
-    figure:nth-of-type(1){left:20px;top:44px;transform:rotate(-5deg)}
-    figure:nth-of-type(2){left:196px;top:166px;transform:rotate(3deg)}
-    figure:nth-of-type(3){left:60px;top:318px;transform:rotate(-2deg)}`,
+    figure{position:absolute;border-radius:10px;overflow:hidden;box-shadow:var(--shadow-float),0 0 0 1px var(--edge)}
+    figure:nth-of-type(1){left:262px;top:20px;height:236px;transform:rotate(4deg)}
+    figure:nth-of-type(2){left:30px;top:186px;width:470px;transform:rotate(-3deg)}
+    figure:nth-of-type(3){left:196px;top:348px;width:330px;transform:rotate(2deg)}`,
   `<body data-theme="${theme}"><div class="bg-layer" id="concrete-wall"></div><div class="bg-layer" id="concrete-grain"></div>
   <section><mark>Diagram Style Gallery</mark><h1>${heading.replaceAll("\n", "<br>")}</h1><p>${lead}</p><ul>${tags.map((tag) => `<li>${tag}</li>`).join("")}</ul></section>
   <div class="fan">${pictures}</div>`);
