@@ -3,6 +3,11 @@ import { copiedBy, downloadedBy, expect, open, styleInUse, test } from "./helper
 
 const cards = (page: Page) => page.locator(".card:not(.card-invite)");
 const detail = (page: Page) => page.locator("#inspectorModal.open");
+async function showAllCards(page: Page) {
+  const more = page.locator("#btnMoreCards");
+  await expect(more).toBeVisible();
+  while (await more.isVisible()) await more.click();
+}
 
 test("the address follows the open style, and Back and Forward work", async ({ page }) => {
   await page.goto("./");
@@ -29,6 +34,7 @@ test("the tabs count the styles to draw in, and demonstration pages say what the
   for (const [address, all, demo] of [["./", "全部風格54", "示範頁"], ["./en/", "All styles54", "Demo"]]) {
     await page.goto(address);
     await expect(page.locator('[data-cat="all"]')).toHaveText(all);
+    await showAllCards(page);
     await expect(page.locator(".card .pill-note", { hasText: demo })).toHaveCount(2);
     await page.click('[data-cat="interactive"]');
     await expect(page.locator('[data-cat="interactive"] .n')).toHaveText("3");
@@ -37,12 +43,32 @@ test("the tabs count the styles to draw in, and demonstration pages say what the
   }
 });
 
+test("the gallery shows twelve cards at a time, and a new search starts again from twelve", async ({ page }) => {
+  for (const [address, first, next] of [["./", "顯示更多（還有 44 件）", "顯示更多（還有 32 件）"], ["./en/", "Show more (44 left)", "Show more (32 left)"]]) {
+    await page.goto(address);
+    const more = page.locator("#btnMoreCards");
+    await expect(cards(page)).toHaveCount(12);
+    await expect(page.locator(".card-invite")).toHaveCount(1);
+    await expect(more).toHaveText(first);
+    await more.click();
+    await expect(cards(page)).toHaveCount(24);
+    await expect(more).toHaveText(next);
+    await expect(cards(page).nth(12).locator(":focus")).toHaveCount(1);
+    await showAllCards(page);
+    await expect(cards(page)).toHaveCount(56);
+    await page.fill("#searchInput", "dark");
+    await expect(cards(page)).toHaveCount(12);
+    await expect(more).toBeVisible();
+  }
+});
+
 test("search, filters and the sample diagram", async ({ page }) => {
   await page.goto("./");
   await page.fill("#searchInput", "no such style");
   await expect(page.locator(".empty-state")).toBeVisible();
   await page.click("#btnResetFilters");
-  await expect(cards(page)).toHaveCount(56);
+  await expect(cards(page)).toHaveCount(12);
+  await expect(page.locator("#btnMoreCards")).toBeVisible();
   await page.fill("#searchInput", "oscilloscope");
   await expect(cards(page)).toHaveCount(1);
   await page.fill("#searchInput", "");
@@ -58,7 +84,7 @@ test("search, filters and the sample diagram", async ({ page }) => {
   await page.selectOption("#useSelect", "all");
 
   await page.selectOption("#modeSelect", "dark");
-  await expect(cards(page)).not.toHaveCount(56);
+  await expect(page.locator("#resultMeta")).toContainText("54");
   expect(await cards(page).count()).toBeGreaterThan(3);
   await page.selectOption("#modeSelect", "all");
   await page.selectOption("#diagramSelect", "sequence");
@@ -67,7 +93,7 @@ test("search, filters and the sample diagram", async ({ page }) => {
 
 test("the favourites button appears with the first favourite", async ({ page }) => {
   await page.goto("./");
-  await expect(cards(page)).toHaveCount(56);
+  await expect(cards(page)).toHaveCount(12);
   await expect(page.locator("#btnFavOnly")).toBeHidden();
   await page.hover(".card");
   await page.click(".card [data-fav]");
@@ -78,7 +104,7 @@ for (const value of ["5", "{}", "null", "not json"]) {
   test(`damaged stored favourites do no harm: ${value}`, async ({ page }) => {
     await page.addInitScript((v) => localStorage.setItem("dsg_favorites_v1", v), value);
     await page.goto("./");
-    await expect(cards(page)).toHaveCount(56);
+    await expect(cards(page)).toHaveCount(12);
   });
 }
 
@@ -130,7 +156,7 @@ test("the two halves of the site lead back to each other", async ({ page }) => {
   await page.goto("./#composer");
   await page.click("#btnModeGallery");
   await expect(page.locator("#btnModeComposer")).toBeFocused();
-  await expect(cards(page)).toHaveCount(56);
+  await expect(cards(page)).toHaveCount(12);
   await page.goBack();
   await expect(page.locator("#composerView")).toHaveClass(/active/);
 });
@@ -156,7 +182,7 @@ test("two tabs keep each other's favourites", async ({ page, context }) => {
     await tab.click(`[data-fav="${id}"]`);
   };
   await page.goto("./");
-  await expect(cards(page)).toHaveCount(56);
+  await showAllCards(page);
   const other = await context.newPage();
   await other.goto("./#style/mondrian");
   await expect(other.locator("#btnSideFav")).toHaveText("☆ 收藏");
