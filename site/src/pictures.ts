@@ -1,7 +1,7 @@
 import { renderUserDiagram } from "../../core/draw/diagram.js";
 import { renderExample } from "../../core/draw/examples/index.js";
 import { idPrefix, standaloneSVG } from "../../core/draw/file.js";
-import { focusOf, planExample, planOf } from "../../core/plan.js";
+import { decorateExample, focusOf, planExample, planOf } from "../../core/plan.js";
 import type { Picture, Planned, Recipe } from "../../core/types";
 import example from "../../content/example.json";
 import diagramsInEnglish from "../../content/i18n/diagrams.en.json";
@@ -26,5 +26,7 @@ export const drawLikeExample = (recipe: Recipe, prefix: string, { plan, graph }:
 export const drawExample = ({ id, recipe }: SubmittedStyle, lang: Lang) => standaloneSVG(renderUserDiagram(recipe, `${idPrefix(id, recipe)}-${lang}`, examples[lang])).text.trim();
 
 export const diagramWords = (lang: Lang) => (lang === "en" ? diagramsInEnglish : undefined);
-export const drawSample = (diagram: Diagram, recipe: Recipe, prefix: string, lang: Lang) =>
-  (diagram === "everyday" ? renderUserDiagram(recipe, prefix, examples[lang]) : renderExample(diagram, recipe, prefix, diagramWords(lang)));
+const exampleDecorations: Record<string, Record<string, string>> = example.decorations;
+const exampleFor = (lang: Lang, styleId?: string) => decorateExample(examples[lang], examples.zh, styleId ? exampleDecorations[styleId] : undefined);
+export const drawSample = (diagram: Diagram, recipe: Recipe, prefix: string, lang: Lang, builtIn?: string) =>
+  (diagram === "everyday" ? renderUserDiagram(recipe, prefix, exampleFor(lang, builtIn)) : renderExample(diagram, recipe, prefix, diagramWords(lang)));

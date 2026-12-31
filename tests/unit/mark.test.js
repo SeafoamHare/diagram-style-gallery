@@ -31,6 +31,16 @@ test("one bus is parked on the first key box, and none where nothing is marked",
   assert.deepEqual(busesOn(talk).map((bus) => parkedOn(talk, bus)), ["A"]);
 });
 
+test("a bus with no room above its box sits on the box's lower corner", () => {
+  const crowded = planned("flowchart TD\n a[one] --> k[key]:::core\n b[two] --> k\n c[three] --> k");
+  const key = crowded.nodes.find((n) => n.id === "k");
+  const buses = busesOn(crowded);
+  assert.equal(buses.length, 1);
+  assert.equal(parkedOn(crowded, buses[0]), undefined);
+  assert.ok(meets(buses[0], key) && buses[0].y + buses[0].h > key.y + key.h);
+  assert.ok(buses[0].x + buses[0].w > key.x + key.w);
+});
+
 for (const [name, vehiclesOn] of [["bus", busesOn], ["train", carsOn]]) test(`the ${name} covers no connector, name, label or box`, () => {
   const texts = [
     ...templates.flatMap((x) => [x.zh.text, x.en.text, x.zh.variant.text, x.en.variant.text]),
@@ -54,12 +64,14 @@ for (const [name, vehiclesOn] of [["bus", busesOn], ["train", carsOn]]) test(`th
           });
           if (e.label) assert.ok(!meets(bus, e.label), `${id} in ${text}`);
         }
-        for (const n of plan.nodes) assert.ok(!meets(bus, n), `${id} in ${text}`);
+        for (const n of plan.nodes) assert.ok(!meets(bus, n) || (n.id === id && bus.y + bus.h > n.y + n.h), `${id} in ${text}`);
       }
     }
   }
   assert.ok(seen > 50, `${seen}`);
-  assert.equal(vehiclesOn(planned("flowchart TD\n subgraph a very long name for one group\n k[key]:::core\n end\n a[one] --> k")).length, 0);
+  const grouped = planned("flowchart TD\n subgraph a very long name for one group\n k[key]:::core\n end\n a[one] --> k");
+  const [group] = grouped.clusters;
+  assert.deepEqual(vehiclesOn(grouped).map((bus) => bus.x >= group.x && bus.y >= group.y && bus.x + bus.w <= group.x + group.w && bus.y + bus.h <= group.y + group.h), [true]);
 });
 
 test("a bus keeps clear of the whole connector, however heavy it is", () => {

@@ -4,7 +4,7 @@ import { buildStandaloneHTML, idPrefix, standaloneSVG } from "../../core/draw/fi
 import { renderUserDiagram } from "../../core/draw/diagram.js";
 import { decodeDraw, decodeRecipe } from "../../core/link.js";
 import { PAPERS as papers } from "../../core/paper.js";
-import { planExample, planOf } from "../../core/plan.js";
+import { decorateExample, planExample, planOf } from "../../core/plan.js";
 import { findStyleId, searchWords } from "../../core/style/find.js";
 import { optionsOf } from "../../core/style/labels.js";
 import { CONTENT, asText, example, gallery, json, read, templates } from "../content.js";
@@ -32,7 +32,7 @@ export function plan(text, options) {
 export const refusal = (text) => { const res = planOf(text); return res.ok ? "drawn" : res.error; };
 export const drawing = (recipe, planned) => standaloneSVG(renderUserDiagram(recipe, idPrefix("contract", recipe), planned)).text;
 const examples = { zh: planExample(asText(example.zh)), en: planExample(asText(example.en)) };
-export const study = (kind, recipe, lang) => (kind === "everyday" ? drawing(recipe, examples[lang]) : standaloneSVG(renderExample(kind, recipe, idPrefix("contract", recipe), lang === "en" ? english : undefined)).text);
+export const study = (kind, recipe, lang, id) => (kind === "everyday" ? drawing(recipe, decorateExample(examples[lang], examples.zh, example.decorations[id])) : standaloneSVG(renderExample(kind, recipe, idPrefix("contract", recipe), lang === "en" ? english : undefined)).text);
 export const webPage = (recipe, lang, title, mine) => buildStandaloneHTML("mine", recipe, { title, mine, lang });
 export const inEnglish = ({ html, recipe }) => translatePage(html, english, recipe);
 

@@ -11,7 +11,7 @@ export const framed = (recipe: Recipe, svg: string, isWhole: boolean, tag: "div"
   `<${tag} class="custom-svg-thumb${isWhole ? " is-whole" : ""}" style="background:${recipe.wallColor}">${svg}</${tag}>`;
 const drawn = (style: ShownStyle, diagram: Diagram, prefix: string, lang: Lang, tag: "div" | "span") => {
   if (!style.recipe) throw new Error(`"${style.id}" cannot be drawn`);
-  return framed(style.recipe, drawSample(diagram, style.recipe, prefix, lang), diagram === "everyday", tag);
+  return framed(style.recipe, drawSample(diagram, style.recipe, prefix, lang, style.builtIn?.id), diagram === "everyday", tag);
 };
 const thumb = (style: ShownStyle, diagram: Diagram, lang: Lang) => local(thumbPath(lang, `${style.id}-${diagram}.webp`));
 

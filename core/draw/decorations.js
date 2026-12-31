@@ -144,8 +144,8 @@ function spotsFor(r, node, kind, isChosen) {
   const isHanging = Object.hasOwn(HANGING, kind);
   const home = isHanging ? HANGING[kind].side : "right";
   const above = (side) => (isHanging ? hungOn : parkedOn)(r, node, kind, side);
-  if (isChosen) return [above(home), above(other(home)), stuckBelow(r, node, kind, home), stuckBelow(r, node, kind, other(home))];
-  return isHanging || node.shape === "pill" ? [above(home)] : [above(home), above(other(home))];
+  if (!isChosen && (isHanging || node.shape === "pill")) return [above(home)];
+  return [above(home), above(other(home)), stuckBelow(r, node, kind, home), stuckBelow(r, node, kind, other(home))];
 }
 
 const meets = (a, b, room = 0) => a.x < b.x + b.w + room && a.x + a.w > b.x - room && a.y < b.y + b.h + room && a.y + a.h > b.y - room;
