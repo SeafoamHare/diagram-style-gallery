@@ -70,21 +70,22 @@ const everyday = ({ id, recipe }, lang) => renderUserDiagram(recipe, `og-${id}`,
 const GRID_ORDER = [1, 0, 3, 2];
 const GRID = { left: 530, gap: 18 };
 const CELL = { width: 370, height: 284 };
-const SEEN_WIDTH = CARD.width - GRID.left - CELL.width - GRID.gap + 20;
+const CUT_WIDTH = Math.round((CELL.width + CARD.width - GRID.left - CELL.width - GRID.gap) / 2) + 6;
 const CARD_LEAST = 700;
 const cardTemplates = [undefined, ...(config.shareCard?.templates ?? [])];
 function cardDiagram(style, id, lang, width) {
   if (!gallery.templates.includes(id)) return everyday(style, lang);
   const { graph } = parse(textOf(json("templates", `${id}.json`)[lang].text));
   const ratio = width / CELL.height;
-  const made = fit(graph, { ratio, least: CARD_LEAST, top: 56, directions: ["LR", "TD"] });
-  const plan = { ...made, clusters: made.clusters.map(({ id, ...cluster }) => cluster), page: CARD_LEAST, ratio, alt: graph.alt };
+  const least = graph.kind === "sequence" ? 0 : CARD_LEAST;
+  const made = fit(graph, { ratio, least, top: 56, directions: ["LR", "TD"] });
+  const plan = { ...made, clusters: made.clusters.map(({ id, ...cluster }) => cluster), page: least, ratio, alt: graph.alt };
   return renderUserDiagram(style.recipe, `og-${style.id}`, { plan, title: graph.title });
 }
 function siteCard(lang, theme) {
   const { heading, lead, tags } = pages[lang].home.card;
   const pictures = GRID_ORDER.map((i, place) => {
-    const width = place < 2 ? CELL.width : SEEN_WIDTH;
+    const width = place < 2 ? CELL.width : CUT_WIDTH;
     const style = cardStyles[theme][i];
     return `<figure style="background:${style.recipe.wallColor}"><div style="width:${width}px">${cardDiagram(style, cardTemplates[i], lang, width)}</div></figure>`;
   }).join("");

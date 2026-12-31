@@ -15,6 +15,6 @@
   "shareCard": {
     "styles": ["tokyo", "porcelain", "sketchy", "memphis"],
     "dark": ["taipei", "blueprint-dark", "default-dark", "deco-gold"],
-    "templates": ["order-system", "leave-request", "stuck"]
+    "templates": ["order-system", "login", "leave-request"]
   }
 }
