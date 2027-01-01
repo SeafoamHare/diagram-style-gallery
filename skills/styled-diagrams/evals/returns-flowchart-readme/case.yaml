@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: returns-flowchart-readme
+expected_outcome: |
+  returns.svg is a readable flowchart of the whole returns process: the 30-day check and the
+  damaged/undamaged check are decisions with labelled branches, both refunds lead to the email,
+  no words overlap or stick out of their boxes, and it looks finished enough for a README.

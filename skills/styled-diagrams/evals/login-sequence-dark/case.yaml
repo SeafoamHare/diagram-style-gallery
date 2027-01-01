@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: login-sequence-dark
+expected_outcome: |
+  login-sequence.svg is a sequence diagram with lifelines for the browser (or user), the auth
+  server and the backend, messages in the order given, on a dark background with readable text,
+  and no overlapping words.

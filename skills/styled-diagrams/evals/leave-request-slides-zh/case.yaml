@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: leave-request-slides-zh
+expected_outcome: |
+  leave.svg 是一張 16:9 的中文流程圖：主管審核、三天以上要人資核准是判斷，有標示分支；
+  退回會回到填假單；風格看起來可愛、適合投影片；字沒有互相重疊或跑出框外。
