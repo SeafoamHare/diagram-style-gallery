@@ -40,7 +40,7 @@
 **聊天的 AI**，例如 ChatGPT、Claude、Gemini：貼上這句話，後面接著寫你的流程。
 
 ```text
-請讀 https://seafoamhare.github.io/diagram-style-gallery/llms.txt ，挑一套適合的風格，給我一個打開就是畫好的圖的連結，不要自己寫 SVG。讀不到的話，把流程寫成 Mermaid，照 encodeURIComponent 編碼，接在 https://seafoamhare.github.io/diagram-style-gallery/#draw/blueprint/ 後面給我。我的流程：
+請讀 https://seafoamhare.github.io/diagram-style-gallery/llms.txt ，挑一套適合的風格，給我一個打開就是畫好的圖的連結，不要自己寫 SVG。讀不到的話，把流程寫成 Mermaid，照 encodeURIComponent 編碼，接在 https://seafoamhare.github.io/diagram-style-gallery/#draw/<風格>/ 後面給我。<風格> 換成一個描述感覺的英文字，例如 cute、formal、retro。我的流程：
 ```
 
 AI 會給你一條連結，打開就是畫好的圖，可以再改、也能下載。連結的寫法是 `https://seafoamhare.github.io/diagram-style-gallery/#draw/<風格代號>/<編碼後的 Mermaid>`，寫成 `#draw/<風格代號>@16:9/…` 可以指定版面。[讓 AI 幫你畫流程圖](https://seafoamhare.github.io/diagram-style-gallery/guides/draw-with-ai.html)有讓結果更好的說法。

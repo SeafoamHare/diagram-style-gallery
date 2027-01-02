@@ -15,7 +15,7 @@
       {
         "h": "貼這句話給任何 AI",
         "p": "在後面接著寫你的流程。AI 開不了網頁時，也能照這句話給你連結，打開後再換風格。",
-        "code": "請讀 {site}llms.txt ，挑一套適合的風格，給我一個打開就是畫好的圖的連結，不要自己寫 SVG。讀不到的話，把流程寫成 Mermaid，照 encodeURIComponent 編碼，接在 {site}#draw/{style}/ 後面給我。我的流程："
+        "code": "請讀 {site}llms.txt ，挑一套適合的風格，給我一個打開就是畫好的圖的連結，不要自己寫 SVG。讀不到的話，把流程寫成 Mermaid，照 encodeURIComponent 編碼，接在 {site}#draw/<風格>/ 後面給我。<風格> 換成一個描述感覺的英文字，例如 cute、formal、retro。我的流程："
       },
       {
         "h": "AI 不能開網頁的話",
@@ -57,7 +57,7 @@
       {
         "h": "Send this sentence to any AI",
         "p": "Write your process after it. If the AI cannot open web pages, the sentence still tells it how to make the link. Change the style once it opens.",
-        "code": "Read {site}llms.txt , pick a style that fits, and give me a link that opens the finished diagram. Do not write the SVG yourself. If you cannot open that page, write the process as Mermaid, encode it as encodeURIComponent does and give me {site}#draw/{style}/ followed by it. My process:"
+        "code": "Read {site}llms.txt , pick a style that fits, and give me a link that opens the finished diagram. Do not write the SVG yourself. If you cannot open that page, write the process as Mermaid, encode it as encodeURIComponent does and give me {site}#draw/<mood>/ followed by it, with <mood> an English word for the look, such as cute, formal or retro. My process:"
       },
       {
         "h": "If your AI cannot open web pages",

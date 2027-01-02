@@ -74,7 +74,7 @@
   "其他用法": "Other ways to use it",
   "交給你的 AI": "Hand it to your AI",
   "把這句話和你的流程貼給 ChatGPT、Claude 或 Gemini，它會給你一個連結，打開就是畫好的圖。": "Send this sentence and your process to ChatGPT, Claude or Gemini. It answers with a link that opens the finished picture.",
-  "請讀 https://seafoamhare.github.io/diagram-style-gallery/llms.txt ，挑一套適合的風格，給我一個打開就是畫好的圖的連結，不要自己寫 SVG。讀不到的話，把流程寫成 Mermaid，照 encodeURIComponent 編碼，接在 https://seafoamhare.github.io/diagram-style-gallery/#draw/blueprint/ 後面給我。我的流程：": "Read https://seafoamhare.github.io/diagram-style-gallery/llms.txt , pick a style that fits, and give me a link that opens the finished diagram. Do not write the SVG yourself. If you cannot open that page, write the process as Mermaid, encode it as encodeURIComponent does and give me https://seafoamhare.github.io/diagram-style-gallery/#draw/blueprint/ followed by it. My process:",
+  "請讀 https://seafoamhare.github.io/diagram-style-gallery/llms.txt ，挑一套適合的風格，給我一個打開就是畫好的圖的連結，不要自己寫 SVG。讀不到的話，把流程寫成 Mermaid，照 encodeURIComponent 編碼，接在 https://seafoamhare.github.io/diagram-style-gallery/#draw/<風格>/ 後面給我。<風格> 換成一個描述感覺的英文字，例如 cute、formal、retro。我的流程：": "Read https://seafoamhare.github.io/diagram-style-gallery/llms.txt , pick a style that fits, and give me a link that opens the finished diagram. Do not write the SVG yourself. If you cannot open that page, write the process as Mermaid, encode it as encodeURIComponent does and give me https://seafoamhare.github.io/diagram-style-gallery/#draw/<mood>/ followed by it, with <mood> an English word for the look, such as cute, formal or retro. My process:",
   "複製這句話": "Copy the sentence",
   "怎麼說，結果會更好": "What to say for a better picture",
   "放進 README 和 CI": "For your README and CI",

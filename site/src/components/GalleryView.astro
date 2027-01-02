@@ -111,7 +111,7 @@ const cards = shown.map((style, index) => card(style, lang, { index, span: spans
     <div class="door">
       <h2>{t("交給你的 AI")}</h2>
       <p>{t("把這句話和你的流程貼給 ChatGPT、Claude 或 Gemini，它會給你一個連結，打開就是畫好的圖。")}</p>
-      <pre id="aiLine">{t("請讀 https://seafoamhare.github.io/diagram-style-gallery/llms.txt ，挑一套適合的風格，給我一個打開就是畫好的圖的連結，不要自己寫 SVG。讀不到的話，把流程寫成 Mermaid，照 encodeURIComponent 編碼，接在 https://seafoamhare.github.io/diagram-style-gallery/#draw/blueprint/ 後面給我。我的流程：")}</pre>
+      <pre id="aiLine">{t("請讀 https://seafoamhare.github.io/diagram-style-gallery/llms.txt ，挑一套適合的風格，給我一個打開就是畫好的圖的連結，不要自己寫 SVG。讀不到的話，把流程寫成 Mermaid，照 encodeURIComponent 編碼，接在 https://seafoamhare.github.io/diagram-style-gallery/#draw/<風格>/ 後面給我。<風格> 換成一個描述感覺的英文字，例如 cute、formal、retro。我的流程：")}</pre>
       <div class="card-actions">
         <button class="btn btn-sm" data-copy-from="aiLine">{t("複製這句話")}</button>
         <a href={localIn(lang, "guides/draw-with-ai.html")}>{t("怎麼說，結果會更好")}</a>

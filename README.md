@@ -40,7 +40,7 @@ A step ending in "?" becomes a decision, and words after ":" are written on the 
 **Chat assistants** such as ChatGPT, Claude or Gemini: paste this sentence and write your process after it.
 
 ```text
-Read https://seafoamhare.github.io/diagram-style-gallery/llms.txt , pick a style that fits, and give me a link that opens the finished diagram. Do not write the SVG yourself. If you cannot open that page, write the process as Mermaid, encode it as encodeURIComponent does and give me https://seafoamhare.github.io/diagram-style-gallery/#draw/blueprint/ followed by it. My process:
+Read https://seafoamhare.github.io/diagram-style-gallery/llms.txt , pick a style that fits, and give me a link that opens the finished diagram. Do not write the SVG yourself. If you cannot open that page, write the process as Mermaid, encode it as encodeURIComponent does and give me https://seafoamhare.github.io/diagram-style-gallery/#draw/<mood>/ followed by it, with <mood> an English word for the look, such as cute, formal or retro. My process:
 ```
 
 The assistant answers with a link that opens the finished picture, ready to change or download. Such a link is `https://seafoamhare.github.io/diagram-style-gallery/#draw/<style id>/<percent-encoded Mermaid>`, and `#draw/<style id>@16:9/…` gives the picture a page shape. [Let your AI draw the flowchart](https://seafoamhare.github.io/diagram-style-gallery/en/guides/draw-with-ai.html) has tips for a better picture.
