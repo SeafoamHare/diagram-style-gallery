@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { TARGET, drawBundle } from "../../scripts/draw-bundle.js";
+import { TARGET, dataFiles, drawBundle } from "../../scripts/draw-bundle.js";
 
 const TOOL = fileURLToPath(new URL("../../cli/index.js", import.meta.url));
 const list = (tool, cwd) => spawnSync(process.execPath, [tool, "--list", "--json"], { cwd, encoding: "utf8", env: { PATH: process.env.PATH, LC_ALL: "C.UTF-8" } });
@@ -22,4 +22,11 @@ test("the command in the skill works on its own, away from the project", () => {
     assert.equal(copied.status, 0, copied.stderr);
     assert.equal(copied.stdout, list(TOOL, alone).stdout);
   } finally { rmSync(alone, { recursive: true }); }
+});
+
+test("the skill carries what npx installs, or says why it cannot", () => {
+  assert.deepEqual(dataFiles(["content/styles/*/style.json", "LICENSES"]), dataFiles(["content/styles"]).filter((path) => path.endsWith("/style.json")));
+  assert.throws(() => dataFiles(["content/i18n/*.json"]), /use \* only as a whole part/);
+  assert.throws(() => dataFiles(["content/**/style.json"]), /use \* only as a whole part/);
+  assert.throws(() => dataFiles(["content/no-such-file.json"]), /matches no file/);
 });

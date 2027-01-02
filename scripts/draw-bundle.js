@@ -10,18 +10,24 @@ const NOTICES = ["LICENSE", "LICENSES/diagram-design-MIT.txt"];
 const read = (path) => readFileSync(new URL(path, ROOT), "utf8").replace(/\r\n/g, "\n");
 const isFolder = (path) => statSync(new URL(path, ROOT)).isDirectory();
 
+const folder = (path) => new URL(path ? `${path}/` : "./", ROOT);
+
 function expand(pattern) {
+  if (pattern.startsWith("!") || pattern.split("/").some((part) => part !== "*" && /[*?[\]{}]/.test(part))) {
+    throw new Error(`draw.mjs cannot follow "${pattern}" in the files of package.json: use * only as a whole part of a path`);
+  }
   const walk = (path, rest) => {
-    if (!rest.length) return isFolder(path) ? readdirSync(new URL(`${path}/`, ROOT)).sort().flatMap((name) => walk(`${path}/${name}`, [])) : [path];
+    if (!rest.length) return isFolder(path) ? readdirSync(folder(path)).sort().flatMap((name) => walk(`${path}/${name}`, [])) : [path];
     const [part, ...more] = rest;
-    const names = part === "*" ? readdirSync(new URL(`${path}/`, ROOT)).sort() : [part];
+    const names = part === "*" ? readdirSync(folder(path)).sort() : [part];
     return names.map((name) => (path ? `${path}/${name}` : name)).filter((next) => existsSync(new URL(next, ROOT))).flatMap((next) => walk(next, more));
   };
-  return walk("", pattern.split("/"));
+  const found = walk("", pattern.split("/"));
+  if (!found.length) throw new Error(`"${pattern}" in the files of package.json matches no file`);
+  return found;
 }
 
-export function dataFiles() {
-  const { files } = JSON.parse(read("package.json"));
+export function dataFiles(files = JSON.parse(read("package.json")).files) {
   return files.flatMap(expand).filter((path) => path.endsWith(".json") && (path === "config.json" || path.startsWith("content/")));
 }
 
