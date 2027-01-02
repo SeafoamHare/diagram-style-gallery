@@ -8,7 +8,7 @@ import { adaptedFrom, defaultStyle, drawableStyles, moods, styles, uses } from "
 const inEnglish: Record<string, string> = interfaceInEnglish;
 const EXAMPLE = "flowchart TD\n  start([Order arrives]) --> stock{In stock?}\n  stock -->|yes| ship[Pack and ship]:::core\n  stock -->|no| wait[Tell the customer]";
 
-const HOW_TO_DRAW = `## Write the diagram
+const howToDraw = (command: string, aboutCommand: string, note = "") => `## Write the diagram
 
 Write Mermaid: \`flowchart\`, \`sequenceDiagram\` or \`stateDiagram-v2\`. Class, ER, Gantt and other kinds are not supported. Rewrite them as a flowchart: one box per table or class, such as \`[(ORDER<br/>id, status)]\`, and "1 to many" on the line.
 
@@ -19,11 +19,11 @@ Write Mermaid: \`flowchart\`, \`sequenceDiagram\` or \`stateDiagram-v2\`. Class,
 - Up to 80 boxes and 160 links. About 12 boxes read best. For a longer process, make two pictures, or group the steps with \`subgraph\` and give the picture a page shape (below).
 - Keep a box under about 8 words, or 12 Chinese characters.
 
-## Draw it with a command (Node 20 or later, nothing to install)
+## Draw it with a command (${aboutCommand})
 
-    ${COMMAND} diagram.mmd --style <style id> --json --link
+    ${command} diagram.mmd --style <style id> --json --link
 
-- Writes diagram.svg next to the source. The report names the line if something cannot be read, and says how many lines were left out.
+${note}- Writes diagram.svg next to the source. The report names the line if something cannot be read, and says how many lines were left out.
 - "edit" is a link where your user can change the diagram and download a PNG. It contains the diagram's text.
 - \`--dark <style id>\` also writes diagram-dark.svg and prints a \`<picture>\` element for a README.
 - \`--color 00857c\` uses the user's main colour.
@@ -64,7 +64,7 @@ export const llmsText = `# Diagram Style Gallery
 
 > Turns Mermaid (flowchart, sequence and state diagrams) or plain steps into good-looking SVG and PNG in ${drawableStyles.length} visual styles. In the browser or from the command line. Free, no sign-up. Each style also has a full spec in Markdown.
 
-${HOW_TO_DRAW}
+${howToDraw(COMMAND, "Node 20 or later, nothing to install")}
 ${PICK}
 ## Styles
 
@@ -80,9 +80,13 @@ ${guides.map((g) => `- [${g.en.heading}](${address("en", guidePath(g.id))})`).jo
 ${adaptedFrom.map((s) => `- [${s.name}](${s.url}) by ${s.holder}: ${s.count} styles are adapted from it, under the [MIT licence](${SITE}${s.license})`).join("\n")}
 `;
 
+const SKILL_COMMAND = 'node "${CLAUDE_SKILL_DIR}/scripts/draw.mjs"';
+
 export const skillText = `---
 name: styled-diagrams
 description: Draws flowcharts, architecture, sequence and state diagrams as good-looking SVG in one of ${drawableStyles.length} visual styles, from Mermaid or plain steps. Use when the user wants a diagram or flowchart, wants a Mermaid diagram to look better, or wants diagrams that match a brand colour, a README or a slide deck.
+allowed-tools:
+  - Bash(${SKILL_COMMAND} *)
 ---
 
 # Styled diagrams
@@ -91,7 +95,7 @@ Pick a style, write the diagram as Mermaid, and let the gallery lay it out. Do n
 
 Pick by where the picture goes: \`blueprint\` or \`swiss\` for engineering docs, \`default\` for articles, \`matcha\` for slides and handbooks, \`sketchy\` for drafts, \`mono-print\` for paper, \`terminal\` or \`blueprint-dark\` for dark pages. If the user names a mood or a colour, see "Pick by mood".
 
-${HOW_TO_DRAW}
+${howToDraw(SKILL_COMMAND, "Node 20 or later, nothing to download", `- draw.mjs is in the scripts folder next to this SKILL.md and needs no network. Without that folder, use \`${COMMAND}\` in its place.\n`)}
 ${PICK}
 ## Before you hand it over
 

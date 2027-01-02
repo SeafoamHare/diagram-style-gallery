@@ -1,6 +1,8 @@
 ---
 name: styled-diagrams
 description: Draws flowcharts, architecture, sequence and state diagrams as good-looking SVG in one of 54 visual styles, from Mermaid or plain steps. Use when the user wants a diagram or flowchart, wants a Mermaid diagram to look better, or wants diagrams that match a brand colour, a README or a slide deck.
+allowed-tools:
+  - Bash(node "${CLAUDE_SKILL_DIR}/scripts/draw.mjs" *)
 ---
 
 # Styled diagrams
@@ -20,10 +22,11 @@ Write Mermaid: `flowchart`, `sequenceDiagram` or `stateDiagram-v2`. Class, ER, G
 - Up to 80 boxes and 160 links. About 12 boxes read best. For a longer process, make two pictures, or group the steps with `subgraph` and give the picture a page shape (below).
 - Keep a box under about 8 words, or 12 Chinese characters.
 
-## Draw it with a command (Node 20 or later, nothing to install)
+## Draw it with a command (Node 20 or later, nothing to download)
 
-    npx --yes --allow-git=root github:SeafoamHare/diagram-style-gallery diagram.mmd --style <style id> --json --link
+    node "${CLAUDE_SKILL_DIR}/scripts/draw.mjs" diagram.mmd --style <style id> --json --link
 
+- draw.mjs is in the scripts folder next to this SKILL.md and needs no network. Without that folder, use `npx --yes --allow-git=root github:SeafoamHare/diagram-style-gallery` in its place.
 - Writes diagram.svg next to the source. The report names the line if something cannot be read, and says how many lines were left out.
 - "edit" is a link where your user can change the diagram and download a PNG. It contains the diagram's text.
 - `--dark <style id>` also writes diagram-dark.svg and prints a `<picture>` element for a README.
