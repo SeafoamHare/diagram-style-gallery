@@ -100,12 +100,12 @@ export async function runCommand({ args, input = "", files: given }, lang, tool 
   } finally { rmSync(cwd, { recursive: true }); }
 }
 
-export async function commands() {
+export async function commands(tool = TOOL) {
   const queue = COMMANDS.flatMap((c, i) => Object.keys(LANGUAGES).map((lang) => ({ ...c, lang, key: `${i + 1}. ${c.args.join(" ") || "(nothing)"} [${lang}]` })));
   const seen = {};
   await Promise.all(Array.from({ length: Math.max(2, availableParallelism()) }, async () => {
     for (let c = queue.shift(); c; c = queue.shift()) {
-      const result = await runCommand(c, c.lang);
+      const result = await runCommand(c, c.lang, tool);
       seen[c.key] = c.mayGrow ? { ...result, out: result.out.split("\n") } : result;
     }
   }));

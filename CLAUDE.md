@@ -6,7 +6,7 @@
 
 - `npm test`：單元測試
 - `npm run test:contract`：和舊版的輸出比對
-- `npm run generate`：從 `content/` 的資料重寫 `core/style/generated.js` 和 `core/paper.js`。這兩個檔案不要手改。資料改了卻沒重跑，`npm test` 會提醒。
+- `npm run generate`：從 `content/` 的資料重寫 `core/style/generated.js` 和 `core/paper.js`，再把指令打包成 skill 裡的 `skills/styled-diagrams/scripts/draw.mjs`。這三個檔案不要手改。資料、`core/` 或 `cli/` 改了卻沒重跑，`npm test` 會提醒。
 - `npm run check --prefix site`、`npm run build --prefix site`
 - `npm test --prefix site -- --trace off`：瀏覽器測試。不要和 `npm test` 同時跑，`flow.test.js` 的計時測試會逾時。
 
