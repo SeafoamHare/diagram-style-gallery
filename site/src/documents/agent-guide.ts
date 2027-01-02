@@ -8,7 +8,13 @@ import { adaptedFrom, defaultStyle, drawableStyles, moods, styles, uses } from "
 const inEnglish: Record<string, string> = interfaceInEnglish;
 const EXAMPLE = "flowchart TD\n  start([Order arrives]) --> stock{In stock?}\n  stock -->|yes| ship[Pack and ship]:::core\n  stock -->|no| wait[Tell the customer]";
 
-const HOW_TO_DRAW = `## Write the diagram
+const HOW_TO_DRAW = `## What to hand over
+
+- If you can run commands on your user's computer, run the command below and hand over the SVG file.
+- If you cannot, or the command fails, answer with a link (below). It opens the finished picture with PNG and SVG downloads.
+- Do not write the SVG, HTML or drawing code yourself. A picture drawn by hand does not follow the style.
+
+## Write the diagram
 
 Write Mermaid: \`flowchart\`, \`sequenceDiagram\` or \`stateDiagram-v2\`. Class, ER, Gantt and other kinds are not supported. Rewrite them as a flowchart: one box per table or class, such as \`[(ORDER<br/>id, status)]\`, and "1 to many" on the line.
 
@@ -44,10 +50,11 @@ Inside a Markdown link, encode parentheses too: %28 and %29. Leave a space after
 Add a page shape after the style for slides and paper: \`#draw/${defaultStyle.id}@16:9/<text>\`, \`#draw/${defaultStyle.id}@a4/<text>\`.
 
 Text after # stays in the browser and is not sent to the server.
+`;
 
-## Draw it yourself
+const BY_HAND = `## Only if your user asks you to draw by hand
 
-Only when the diagram needs a layout of its own, read the style's spec at ${SITE}profiles/<style id>.en.md. It has colours, sizes, type, line weights, paste-ready SVG <defs> and reference excerpts.
+Read the style's spec at ${SITE}profiles/<style id>.en.md. It has colours, sizes, type, line weights, paste-ready SVG <defs> and reference excerpts.
 `;
 
 const drawable = (ids: string[]) => ids.filter((id) => drawableStyles.some((s) => s.id === id)).map((id) => `\`${id}\``).join(", ");
@@ -70,6 +77,7 @@ ${PICK}
 
 ${styles.map((s) => `- [${s.name.en}](${SITE}${specPath(s.id, "en")}): id \`${s.id}\`, ${s.mode}. ${s.summary.en} Best for: ${s.bestFor.en}.${s.recipe ? "" : " An interactive page, spec only: the command and links cannot draw it."}`).join("\n")}
 
+${BY_HAND}
 ## Optional
 
 - [Gallery](${address("en", "")}): browse the styles
@@ -97,6 +105,7 @@ ${PICK}
 
 Read the report: no errors, and no lines left out that belong to the diagram. If you can view images, look at the SVG. Tell the user which style you used and how to change it.
 
+${BY_HAND}
 ## Styles
 
 | id | tone | best for |

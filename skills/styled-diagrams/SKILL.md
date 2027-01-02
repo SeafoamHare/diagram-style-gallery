@@ -9,6 +9,12 @@ Pick a style, write the diagram as Mermaid, and let the gallery lay it out. Do n
 
 Pick by where the picture goes: `blueprint` or `swiss` for engineering docs, `default` for articles, `matcha` for slides and handbooks, `sketchy` for drafts, `mono-print` for paper, `terminal` or `blueprint-dark` for dark pages. If the user names a mood or a colour, see "Pick by mood".
 
+## What to hand over
+
+- If you can run commands on your user's computer, run the command below and hand over the SVG file.
+- If you cannot, or the command fails, answer with a link (below). It opens the finished picture with PNG and SVG downloads.
+- Do not write the SVG, HTML or drawing code yourself. A picture drawn by hand does not follow the style.
+
 ## Write the diagram
 
 Write Mermaid: `flowchart`, `sequenceDiagram` or `stateDiagram-v2`. Class, ER, Gantt and other kinds are not supported. Rewrite them as a flowchart: one box per table or class, such as `[(ORDER<br/>id, status)]`, and "1 to many" on the line.
@@ -45,10 +51,6 @@ Inside a Markdown link, encode parentheses too: %28 and %29. Leave a space after
 Add a page shape after the style for slides and paper: `#draw/blueprint@16:9/<text>`, `#draw/blueprint@a4/<text>`.
 
 Text after # stays in the browser and is not sent to the server.
-
-## Draw it yourself
-
-Only when the diagram needs a layout of its own, read the style's spec at https://seafoamhare.github.io/diagram-style-gallery/profiles/<style id>.en.md. It has colours, sizes, type, line weights, paste-ready SVG <defs> and reference excerpts.
 
 ## Pick by mood
 
@@ -103,6 +105,10 @@ Only when the diagram needs a layout of its own, read the style's spec at https:
 ## Before you hand it over
 
 Read the report: no errors, and no lines left out that belong to the diagram. If you can view images, look at the SVG. Tell the user which style you used and how to change it.
+
+## Only if your user asks you to draw by hand
+
+Read the style's spec at https://seafoamhare.github.io/diagram-style-gallery/profiles/<style id>.en.md. It has colours, sizes, type, line weights, paste-ready SVG <defs> and reference excerpts.
 
 ## Styles
 
