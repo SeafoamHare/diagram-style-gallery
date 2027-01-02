@@ -13,16 +13,7 @@ Type a few steps or paste Mermaid, pick one of 54 styles, download a polished fl
 
 [![One Mermaid diagram in four styles](site/public/assets/restyle.webp)](https://seafoamhare.github.io/diagram-style-gallery/en/#composer/mine/mondrian)
 
-## Four ways to use it
-
-| Where you are | What to do |
-|---|---|
-| [In a browser](#on-the-site) | Paste your steps on the site and download the picture |
-| [In an AI chat, on the web or in a phone app](#with-an-ai-on-the-web-or-in-an-app) | Paste one sentence and get a link to the finished picture |
-| [In Claude Code, Cursor or Codex](#in-an-ai-coding-tool) | Install the skill once, then ask for a diagram |
-| [In a terminal or GitHub Actions](#from-the-command-line-or-ci) | One command turns the Mermaid in a README into pictures |
-
-## On the site
+## The quickest way
 
 Open [Make my diagram](https://seafoamhare.github.io/diagram-style-gallery/en/#composer), paste your text, press "Download PNG". Or start from one of 21 [templates](https://seafoamhare.github.io/diagram-style-gallery/en/templates.html): leave requests, returns, onboarding, thesis research, experiments, pull request reviews and more. No Mermaid needed, one step per line will do:
 
@@ -34,36 +25,24 @@ In stock? -> Tell the customer: no
 
 A step ending in "?" becomes a decision, and words after ":" are written on the line. Numbered lists, spreadsheet rows and whole AI replies can be pasted as they are, and "if ..., otherwise ..." becomes two paths. Lines that are not steps are left out, and the site says how many. Click a node in the picture to change its words, mark it as the key step or add the next one.
 
-- **[Pick a style](https://seafoamhare.github.io/diagram-style-gallery/en/)**: every style draws the same process, so you can compare them fairly. Search with words such as "cute", "corporate" or "retro", filter by use (slides, reports, handbooks, printing), save, or compare side by side.
-- **Download**: PNG, SVG or HTML, or copy the picture straight into your slides. Your text stays in your browser unless you share a link.
-- **Fit the page**: choose a 16:9 slide, A4, a square post or a 9:16 story, and long diagrams fold into columns so the words stay readable.
-- **Use your company colour**: pick one main colour or type its code. For more, "Advanced settings" changes the wall, light, glass, boxes and colours layer by layer.
-- **Share**: each style has its own URL. Your changes and your diagram travel inside the link.
-- **Draw by hand**: each style has a full spec with sizes, type, line weights and paste-ready SVG definitions.
-
-## With an AI on the web or in an app
-
-If you use an AI on the web or in a phone app, paste this sentence to it:
-
-```text
-Read https://seafoamhare.github.io/diagram-style-gallery/llms.txt , pick a style that fits, and give me a link that opens the finished diagram. Do not write the SVG yourself. If you cannot open that page, write the process as Mermaid, encode it as encodeURIComponent does and give me https://seafoamhare.github.io/diagram-style-gallery/#draw/blueprint/ followed by it. My process:
-```
-
-Write your process after it. The AI answers with a link that opens the finished picture, ready to change or download as PNG.
-
-- If the AI cannot open web pages, the sentence still tells it how to make the link. It draws in Blueprint; change the style once the link opens.
-- Such a link is `https://seafoamhare.github.io/diagram-style-gallery/#draw/<style id>/<percent-encoded Mermaid>`. `#draw/<style id>@16:9/…` gives the picture a page shape. Everything after `#` stays in your browser and is not sent to this site's server.
-- [What to say for a better picture](https://seafoamhare.github.io/diagram-style-gallery/en/guides/draw-with-ai.html): name the mood, the place it goes and the step that matters most.
-
-## In an AI coding tool
+## Add it to your AI tool
 
 ```bash
 npx skills add SeafoamHare/diagram-style-gallery
 ```
 
-Works with Claude Code, Cursor, Codex and other tools that support skills. In Claude Code you can also install it as a plugin: `/plugin install styled-diagrams --marketplace SeafoamHare/diagram-style-gallery`. Then ask for "a flowchart of our returns process": it picks a style, runs the command below and writes the SVG. The skill is in [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md).
+Works with Claude Code, Cursor, Codex and other tools that support skills. In Claude Code you can also install it as a plugin: `/plugin install styled-diagrams --marketplace SeafoamHare/diagram-style-gallery`. Then ask for "a flowchart of our returns process", and it picks a style and writes the SVG. For assistants that can only chat, see [For AI agents](#for-ai-agents).
 
-## From the command line or CI
+## What you can do
+
+- **[Pick a style](https://seafoamhare.github.io/diagram-style-gallery/en/)**: every style draws the same process, so you can compare them fairly. Search with words such as "cute", "corporate" or "retro", filter by use (slides, reports, handbooks, printing), save, or compare side by side.
+- **[Draw your diagram](https://seafoamhare.github.io/diagram-style-gallery/en/#composer)**: it is laid out and styled for you. Download PNG, SVG or HTML, or copy the picture straight into your slides. Your text stays in your browser unless you share a link.
+- **Fit the page**: choose a 16:9 slide, A4, a square post or a 9:16 story, and long diagrams fold into columns so the words stay readable.
+- **Use your company colour**: pick one main colour or type its code. For more, "Advanced settings" changes the wall, light, glass, boxes and colours layer by layer.
+- **Share**: each style has its own URL. Your changes and your diagram travel inside the link.
+- **Hand it to AI**: an assistant that can write Mermaid can give you the finished picture, with a command or a single link. Each style also has a full spec with sizes, type, line weights and paste-ready SVG definitions.
+
+## Draw from the command line
 
 No web page and no Chromium needed, only Node 20 or later. This replaces the Mermaid in a README with pictures for light and dark mode, and folds the source away under each:
 
@@ -94,8 +73,6 @@ This finds every `.mmd` file in `docs` and puts an SVG next to each, the same as
 | `--json` | reports as JSON, for scripts and AI agents |
 
 A diagram that cannot be drawn is reported with its file and line, and the exit code is 1. Kinds that are not supported yet (class, ER and so on) are skipped when they are in a folder.
-
-### GitHub Actions
 
 To update the pictures on every push, add this file to your GitHub project. The action takes `files`, `style`, `dark`, `page`, `out`, `write` and `check`:
 
@@ -128,6 +105,18 @@ jobs:
 ```
 
 To keep the look fixed while the gallery changes, name a commit: `github:SeafoamHare/diagram-style-gallery#<commit>` for the command, `SeafoamHare/diagram-style-gallery@<commit>` for the action.
+
+## For AI agents
+
+Paste this to your assistant:
+
+```text
+Read https://seafoamhare.github.io/diagram-style-gallery/llms.txt , pick a style that fits, and give me a link that opens the finished diagram. Do not write the SVG yourself. If you cannot open that page, write the process as Mermaid, encode it as encodeURIComponent does and give me https://seafoamhare.github.io/diagram-style-gallery/#draw/blueprint/ followed by it. My process:
+```
+
+- Agents that can run commands write the SVG. Chat assistants answer with a link that opens the finished picture.
+- Such a link is `https://seafoamhare.github.io/diagram-style-gallery/#draw/<style id>/<percent-encoded Mermaid>`. The text stays in the link and is not sent to the server. `#draw/<style id>@16:9/…` gives the picture a page shape.
+- Tools with skills need no pasting: install it once with [the command above](#add-it-to-your-ai-tool). It is in [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md).
 
 ## Limits
 

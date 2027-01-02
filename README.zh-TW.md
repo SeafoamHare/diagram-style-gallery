@@ -13,16 +13,7 @@
 
 [![同一段 Mermaid 換上四套風格](site/public/assets/restyle.webp)](https://seafoamhare.github.io/diagram-style-gallery/#composer/mine/mondrian)
 
-## 四種用法
-
-| 你在哪裡 | 怎麼做 |
-|---|---|
-| [在瀏覽器裡](#在網站上畫) | 到網站貼上步驟，下載圖片 |
-| [在網頁或手機 App 上跟 AI 聊天](#用網頁或手機-app-上的-ai) | 貼一句話，拿到畫好的圖的連結 |
-| [在 Claude Code、Cursor、Codex 裡](#用寫程式的-ai-工具) | 裝一次 skill，之後直接請它畫 |
-| [在終端機或 GitHub Actions](#用指令或-ci-出圖) | 一行指令把 README 裡的 Mermaid 換成圖 |
-
-## 在網站上畫
+## 最快的用法
 
 打開[畫我的圖](https://seafoamhare.github.io/diagram-style-gallery/#composer)，貼上文字，按「下載 PNG」。也可以從[範本](https://seafoamhare.github.io/diagram-style-gallery/templates.html)改起：請假、退貨、報到、論文研究、實驗步驟、PR 審查等 21 份。不會 Mermaid 也可以，一行一個步驟：
 
@@ -34,36 +25,24 @@
 
 結尾是「？」的步驟會變成判斷，「：」後面的字會寫在線上。編號清單、Excel 表格、整段 AI 回覆都可以直接貼，「如果…就…，否則…」會畫成兩條路。不像步驟的文字會略過，並告訴你略過幾行。畫好後點圖上的節點，可以直接改字、標重點、加下一步。
 
-- **[挑風格](https://seafoamhare.github.io/diagram-style-gallery/)**：每套風格畫的都是同一張流程，方便比較。可以用「可愛」「商務」「日式」這類字搜尋，或依用途篩選（簡報、報告、手冊、列印…），也能收藏、並排或疊圖對比。
-- **下載**：PNG、SVG 或 HTML，也能直接複製圖片貼到簡報。內容只留在你的瀏覽器，除非你主動分享連結。
-- **排成要用的版面**：簡報 16:9、A4、方形貼文、限時動態 9:16，太長的圖會自動折成幾欄，字不會縮到看不見。
-- **換成公司的顏色**：選一個主色或直接輸入色碼。想改得更細，「進階設定」可以分五層更換底牆、光影、玻璃、方框與配色。
-- **分享**：每套風格有自己的網址，你改過的風格與你的圖會編進連結，對方打開就是同一套。
-- **自己手繪**：每套風格都有完整規格，含尺寸、字級、線寬與可貼用的 SVG 定義。
-
-## 用網頁或手機 App 上的 AI
-
-如果你是在網頁或手機 App 上用 AI，把這句話貼給它：
-
-```text
-請讀 https://seafoamhare.github.io/diagram-style-gallery/llms.txt ，挑一套適合的風格，給我一個打開就是畫好的圖的連結，不要自己寫 SVG。讀不到的話，把流程寫成 Mermaid，照 encodeURIComponent 編碼，接在 https://seafoamhare.github.io/diagram-style-gallery/#draw/blueprint/ 後面給我。我的流程：
-```
-
-在後面接著寫你的流程。AI 會給你一條連結，打開就是畫好的圖，可以再改，也能下載 PNG。
-
-- AI 開不了網頁時，也能照這句話給你連結，風格先用工程藍圖，打開後再換。
-- 連結的寫法是 `https://seafoamhare.github.io/diagram-style-gallery/#draw/<風格代號>/<編碼後的 Mermaid>`，寫成 `#draw/<風格代號>@16:9/…` 可以指定版面。`#` 後面的內容只留在你的瀏覽器，不會傳到這個網站的伺服器。
-- [怎麼說，結果會更好](https://seafoamhare.github.io/diagram-style-gallery/guides/draw-with-ai.html)：說出感覺、要放在哪裡，以及哪一步最重要。
-
-## 用寫程式的 AI 工具
+## 裝進你的 AI 工具
 
 ```bash
 npx skills add SeafoamHare/diagram-style-gallery
 ```
 
-支援 Claude Code、Cursor、Codex 等能用 skill 的工具。Claude Code 也可以裝成 plugin：`/plugin install styled-diagrams --marketplace SeafoamHare/diagram-style-gallery`。裝好後說「幫我畫退貨流程圖」，它就會挑風格、執行下面的指令，產生 SVG。內容在 [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md)。
+支援 Claude Code、Cursor、Codex 等能用 skill 的工具。Claude Code 也可以裝成 plugin：`/plugin install styled-diagrams --marketplace SeafoamHare/diagram-style-gallery`。裝好後說「幫我畫退貨流程圖」，它就會挑風格並產生 SVG。只能聊天的 AI 請看[給 AI agent](#給-ai-agent)。
 
-## 用指令或 CI 出圖
+## 可以做什麼
+
+- **[挑風格](https://seafoamhare.github.io/diagram-style-gallery/)**：每套風格畫的都是同一張流程，方便比較。可以用「可愛」「商務」「日式」這類字搜尋，或依用途篩選（簡報、報告、手冊、列印…），也能收藏、並排或疊圖對比。
+- **[畫你的圖](https://seafoamhare.github.io/diagram-style-gallery/#composer)**：自動排版並套用風格，下載 PNG、SVG 或 HTML，也能直接複製圖片貼到簡報。內容只留在你的瀏覽器，除非你主動分享連結。
+- **排成要用的版面**：簡報 16:9、A4、方形貼文、限時動態 9:16，太長的圖會自動折成幾欄，字不會縮到看不見。
+- **換成公司的顏色**：選一個主色或直接輸入色碼。想改得更細，「進階設定」可以分五層更換底牆、光影、玻璃、方框與配色。
+- **分享**：每套風格有自己的網址，你改過的風格與你的圖會編進連結，對方打開就是同一套。
+- **交給 AI**：AI 只要寫出 Mermaid，就能用指令或一條連結給你畫好的圖。每套風格也有完整規格，含尺寸、字級、線寬與可貼用的 SVG 定義。
+
+## 用指令出圖
 
 不開網頁也能畫，只需要 Node 20 以上，不用安裝 Chromium。這行指令把 README 裡的 Mermaid 換成淺色和深色兩版圖，原始碼收在圖下面：
 
@@ -94,8 +73,6 @@ npx --yes --allow-git=root github:SeafoamHare/diagram-style-gallery docs --style
 | `--json` | 用 JSON 回報，給程式或 AI agent 讀 |
 
 有圖畫不出來時會指出檔名和行號，結束代碼為 1。資料夾裡還不支援的圖種（class、ER 等）會略過。
-
-### GitHub Actions
 
 想在每次推上去時自動更新，把這個檔案放進你的 GitHub 專案。可以設定的有 `files`、`style`、`dark`、`page`、`out`、`write`、`check`：
 
@@ -128,6 +105,18 @@ jobs:
 ```
 
 想固定外觀、不隨圖鑑更新而變，就指定 commit：指令用 `github:SeafoamHare/diagram-style-gallery#<commit>`，Action 用 `SeafoamHare/diagram-style-gallery@<commit>`。
+
+## 給 AI agent
+
+把這句話貼給你的 AI：
+
+```text
+請讀 https://seafoamhare.github.io/diagram-style-gallery/llms.txt ，挑一套適合的風格，給我一個打開就是畫好的圖的連結，不要自己寫 SVG。讀不到的話，把流程寫成 Mermaid，照 encodeURIComponent 編碼，接在 https://seafoamhare.github.io/diagram-style-gallery/#draw/blueprint/ 後面給我。我的流程：
+```
+
+- 能執行指令的 agent 會直接產生 SVG。只能聊天的 AI 會給你一條連結，打開就是畫好的圖。
+- 連結的寫法是 `https://seafoamhare.github.io/diagram-style-gallery/#draw/<風格代號>/<編碼後的 Mermaid>`，內容只在連結裡，不會傳到伺服器。寫成 `#draw/<風格代號>@16:9/…` 可以指定版面。
+- 支援 skill 的工具不用每次貼，照[上面的指令](#裝進你的-ai-工具)裝一次就好。內容在 [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md)。
 
 ## 限制
 
