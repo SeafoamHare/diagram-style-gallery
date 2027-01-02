@@ -111,7 +111,7 @@ To keep the look fixed while the gallery changes, name a commit: `github:Seafoam
 Paste this to your assistant:
 
 ```text
-Read https://seafoamhare.github.io/diagram-style-gallery/llms.txt, pick a style that fits, and draw this process for me:
+Read https://seafoamhare.github.io/diagram-style-gallery/llms.txt , pick a style that fits, and give me a link that opens the finished diagram. Do not write the SVG yourself. If you cannot open that page, write the process as Mermaid, encode it as encodeURIComponent does and give me https://seafoamhare.github.io/diagram-style-gallery/#draw/blueprint/ followed by it. My process:
 ```
 
 - Agents that can run commands write the SVG. Chat assistants answer with a link that opens the finished picture.

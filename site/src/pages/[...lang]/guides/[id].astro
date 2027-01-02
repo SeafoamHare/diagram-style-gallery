@@ -7,7 +7,7 @@ import Marked from "../../../components/Marked.astro";
 import Picture from "../../../components/Picture.astro";
 import { guideWorkflow, guides } from "../../../gallery";
 import Article from "../../../layouts/Article.astro";
-import { drawableStyles, interleave } from "../../../styles";
+import { defaultStyle, drawableStyles, interleave } from "../../../styles";
 import { templates, textOf } from "../../../templates";
 import { LANGUAGE_NAME, NAME, TEXTS, fill } from "../../../texts";
 
@@ -17,7 +17,7 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { lang, guide } = Astro.props;
 const { id, style, themes, [lang]: page } = guide;
 const { guides: text, templates: templateText } = TEXTS[lang];
-const complete = (words: string) => words.replaceAll("{n}", String(drawableStyles.length)).replaceAll("{site}", SITE).replaceAll("{workflow}", guideWorkflow);
+const complete = (words: string) => words.replaceAll("{n}", String(drawableStyles.length)).replaceAll("{site}", SITE).replaceAll("{style}", defaultStyle.id).replaceAll("{workflow}", guideWorkflow);
 const lead = complete(page.lead);
 ---
 <Article lang={lang} path={guidePath(id)} title={complete(page.title)} description={lead} bodyClass="templates template guide">

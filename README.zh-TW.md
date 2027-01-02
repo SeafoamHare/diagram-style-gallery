@@ -111,7 +111,7 @@ jobs:
 把這句話貼給你的 AI：
 
 ```text
-請先閱讀 https://seafoamhare.github.io/diagram-style-gallery/llms.txt，挑一套適合的風格，幫我把這個流程畫成圖：
+請讀 https://seafoamhare.github.io/diagram-style-gallery/llms.txt ，挑一套適合的風格，給我一個打開就是畫好的圖的連結，不要自己寫 SVG。讀不到的話，把流程寫成 Mermaid，照 encodeURIComponent 編碼，接在 https://seafoamhare.github.io/diagram-style-gallery/#draw/blueprint/ 後面給我。我的流程：
 ```
 
 - 能執行指令的 agent 會直接產生 SVG。只能聊天的 AI 會給你一條連結，打開就是畫好的圖。
