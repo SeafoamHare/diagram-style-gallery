@@ -33,7 +33,12 @@ AI 工具支援 skill 的話（例如 Claude Code、Cursor、Codex），裝一�
 npx skills add SeafoamHare/diagram-style-gallery
 ```
 
-Claude Code 也可以裝成 plugin：`/plugin install styled-diagrams --marketplace SeafoamHare/diagram-style-gallery`。裝好後說「幫我畫退貨流程圖」，它就會挑風格並產生 SVG。skill 自己帶著指令，畫圖只要 Node 20 以上，不用連網。內容在 [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md)。
+也可以裝成 plugin：
+
+- Claude Code：`/plugin install styled-diagrams --marketplace SeafoamHare/diagram-style-gallery`
+- Codex：`codex plugin marketplace add SeafoamHare/diagram-style-gallery`，再執行 `codex plugin add styled-diagrams@diagram-style-gallery`
+
+裝好後說「幫我畫退貨流程圖」，它就會挑風格並產生 SVG。skill 自己帶著指令，畫圖只要 Node 20 以上，不用連網。內容在 [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md)。
 
 只能聊天的 AI，把這句話貼給它：
 

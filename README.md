@@ -33,7 +33,12 @@ If your assistant supports skills, as Claude Code, Cursor, Codex and others do, 
 npx skills add SeafoamHare/diagram-style-gallery
 ```
 
-In Claude Code you can also install it as a plugin: `/plugin install styled-diagrams --marketplace SeafoamHare/diagram-style-gallery`. Then ask for "a flowchart of our returns process", and it picks a style and writes the SVG. The skill brings its own copy of the command, so drawing needs only Node 20 or later and no network. It is in [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md).
+It can also be installed as a plugin:
+
+- Claude Code: `/plugin install styled-diagrams --marketplace SeafoamHare/diagram-style-gallery`
+- Codex: `codex plugin marketplace add SeafoamHare/diagram-style-gallery`, then `codex plugin add styled-diagrams@diagram-style-gallery`
+
+Then ask for "a flowchart of our returns process", and it picks a style and writes the SVG. The skill brings its own copy of the command, so drawing needs only Node 20 or later and no network. It is in [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md).
 
 If your assistant can only chat, paste this to it:
 
