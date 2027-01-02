@@ -40,7 +40,7 @@ It can also be installed as a plugin:
 
 Then ask for "a flowchart of our returns process", and it picks a style and writes the SVG. The skill brings its own copy of the command, so drawing needs only Node 20 or later and no network. It is in [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md).
 
-If your assistant can only chat, paste this to it:
+If you use an AI in a browser or a phone app, paste this to it:
 
 ```text
 Read https://seafoamhare.github.io/diagram-style-gallery/llms.txt, pick a style that fits, and draw this process for me:

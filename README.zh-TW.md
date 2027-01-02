@@ -40,7 +40,7 @@ npx skills add SeafoamHare/diagram-style-gallery
 
 裝好後說「幫我畫退貨流程圖」，它就會挑風格並產生 SVG。skill 自己帶著指令，畫圖只要 Node 20 以上，不用連網。內容在 [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md)。
 
-只能聊天的 AI，把這句話貼給它：
+在網頁或手機 App 上用的 AI，把這句話貼給它：
 
 ```text
 請先閱讀 https://seafoamhare.github.io/diagram-style-gallery/llms.txt，挑一套適合的風格，幫我把這個流程畫成圖：
