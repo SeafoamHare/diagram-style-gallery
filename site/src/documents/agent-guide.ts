@@ -95,7 +95,7 @@ Pick a style, write the diagram as Mermaid, and let the gallery lay it out. Do n
 
 Pick by where the picture goes: \`blueprint\` or \`swiss\` for engineering docs, \`default\` for articles, \`matcha\` for slides and handbooks, \`sketchy\` for drafts, \`mono-print\` for paper, \`terminal\` or \`blueprint-dark\` for dark pages. If the user names a mood or a colour, see "Pick by mood".
 
-${howToDraw(SKILL_COMMAND, "Node 20 or later, nothing to download", `- draw.mjs is in the scripts folder next to this SKILL.md and needs no network. If the path above was not filled in for you, start it with the folder this SKILL.md is in. Only if that folder has no scripts/draw.mjs, use \`${COMMAND}\` in its place.\n`)}
+${howToDraw(SKILL_COMMAND, "Node 20 or later", `- draw.mjs is in the scripts folder next to this SKILL.md and needs no network. If the path above begins with /scripts or still shows a variable, replace that part with the folder this SKILL.md is in. Only if that folder has no scripts/draw.mjs, use \`${COMMAND}\` in its place.\n`)}
 ${PICK}
 ## Before you hand it over
 

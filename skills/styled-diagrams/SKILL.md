@@ -22,11 +22,11 @@ Write Mermaid: `flowchart`, `sequenceDiagram` or `stateDiagram-v2`. Class, ER, G
 - Up to 80 boxes and 160 links. About 12 boxes read best. For a longer process, make two pictures, or group the steps with `subgraph` and give the picture a page shape (below).
 - Keep a box under about 8 words, or 12 Chinese characters.
 
-## Draw it with a command (Node 20 or later, nothing to download)
+## Draw it with a command (Node 20 or later)
 
     node "${CLAUDE_SKILL_DIR}/scripts/draw.mjs" diagram.mmd --style <style id> --json --link
 
-- draw.mjs is in the scripts folder next to this SKILL.md and needs no network. If the path above was not filled in for you, start it with the folder this SKILL.md is in. Only if that folder has no scripts/draw.mjs, use `npx --yes --allow-git=root github:SeafoamHare/diagram-style-gallery` in its place.
+- draw.mjs is in the scripts folder next to this SKILL.md and needs no network. If the path above begins with /scripts or still shows a variable, replace that part with the folder this SKILL.md is in. Only if that folder has no scripts/draw.mjs, use `npx --yes --allow-git=root github:SeafoamHare/diagram-style-gallery` in its place.
 - Writes diagram.svg next to the source. The report names the line if something cannot be read, and says how many lines were left out.
 - "edit" is a link where your user can change the diagram and download a PNG. It contains the diagram's text.
 - `--dark <style id>` also writes diagram-dark.svg and prints a `<picture>` element for a README.
