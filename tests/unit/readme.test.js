@@ -45,6 +45,16 @@ test("the plugin file points at the skill", () => {
   for (const file of READMES) assert.ok(read(file).includes(`/plugin install ${plugins[0].name} --marketplace SeafoamHare/diagram-style-gallery`), file);
 });
 
+test("the Cursor plugin is the Claude Code plugin", () => {
+  const [claude] = JSON.parse(read(".claude-plugin/marketplace.json")).plugins;
+  const cursor = JSON.parse(read(".cursor-plugin/plugin.json"));
+  assert.equal(cursor.name, claude.name);
+  assert.equal(cursor.description, claude.description);
+  assert.equal(cursor.license, JSON.parse(read("package.json")).license);
+  assert.deepEqual(claude.skills, ["./skills/styled-diagrams"]);
+  assert.equal(cursor.skills, "./skills/");
+});
+
 test("the plugin file and the package have the same version", () => {
   assert.equal(JSON.parse(read(".claude-plugin/marketplace.json")).metadata.version, JSON.parse(read("package.json")).version);
 });

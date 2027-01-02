@@ -27,11 +27,26 @@
 
 ## 裝進你的 AI 工具
 
+AI 工具支援 skill 的話（例如 Claude Code、Cursor、Codex），裝一次就好：
+
 ```bash
 npx skills add SeafoamHare/diagram-style-gallery
 ```
 
-支援 Claude Code、Cursor、Codex 等能用 skill 的工具。Claude Code 也可以裝成 plugin：`/plugin install styled-diagrams --marketplace SeafoamHare/diagram-style-gallery`。裝好後說「幫我畫退貨流程圖」，它就會挑風格並產生 SVG。只能聊天的 AI 請看[給 AI agent](#給-ai-agent)。
+也可以裝成 plugin：
+
+- Claude Code：`/plugin install styled-diagrams --marketplace SeafoamHare/diagram-style-gallery`
+- Codex：`codex plugin marketplace add SeafoamHare/diagram-style-gallery`，再執行 `codex plugin add styled-diagrams@diagram-style-gallery`
+
+裝好後說「幫我畫退貨流程圖」，它就會挑風格並產生 SVG。skill 自己帶著指令，畫圖只要 Node 20 以上，不用連網。內容在 [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md)。
+
+如果你是在網頁或手機 App 上用 AI，把這句話貼給它：
+
+```text
+請先閱讀 https://seafoamhare.github.io/diagram-style-gallery/llms.txt，挑一套適合的風格，幫我把這個流程畫成圖：
+```
+
+它會回一條連結，打開就是畫好的圖，可以下載 PNG 或 SVG。連結的寫法是 `https://seafoamhare.github.io/diagram-style-gallery/#draw/<風格代號>/<編碼後的 Mermaid>`，內容只在連結裡，不會傳到伺服器。寫成 `#draw/<風格代號>@16:9/…` 可以指定版面。不能開網頁的 AI，要改把 llms.txt 的內容整份貼給它。
 
 ## 可以做什麼
 
@@ -105,18 +120,6 @@ jobs:
 ```
 
 想固定外觀、不隨圖鑑更新而變，就指定 commit：指令用 `github:SeafoamHare/diagram-style-gallery#<commit>`，Action 用 `SeafoamHare/diagram-style-gallery@<commit>`。
-
-## 給 AI agent
-
-把這句話貼給你的 AI：
-
-```text
-請先閱讀 https://seafoamhare.github.io/diagram-style-gallery/llms.txt，挑一套適合的風格，幫我把這個流程畫成圖：
-```
-
-- 能執行指令的 agent 會直接產生 SVG。只能聊天的 AI 會給你一條連結，打開就是畫好的圖。
-- 連結的寫法是 `https://seafoamhare.github.io/diagram-style-gallery/#draw/<風格代號>/<編碼後的 Mermaid>`，內容只在連結裡，不會傳到伺服器。寫成 `#draw/<風格代號>@16:9/…` 可以指定版面。
-- 支援 skill 的工具不用每次貼，照[上面的指令](#裝進你的-ai-工具)裝一次就好。內容在 [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md)。
 
 ## 限制
 

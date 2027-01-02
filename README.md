@@ -27,11 +27,26 @@ A step ending in "?" becomes a decision, and words after ":" are written on the 
 
 ## Add it to your AI tool
 
+If your assistant supports skills, as Claude Code, Cursor, Codex and others do, install it once:
+
 ```bash
 npx skills add SeafoamHare/diagram-style-gallery
 ```
 
-Works with Claude Code, Cursor, Codex and other tools that support skills. In Claude Code you can also install it as a plugin: `/plugin install styled-diagrams --marketplace SeafoamHare/diagram-style-gallery`. Then ask for "a flowchart of our returns process", and it picks a style and writes the SVG. For assistants that can only chat, see [For AI agents](#for-ai-agents).
+It can also be installed as a plugin:
+
+- Claude Code: `/plugin install styled-diagrams --marketplace SeafoamHare/diagram-style-gallery`
+- Codex: `codex plugin marketplace add SeafoamHare/diagram-style-gallery`, then `codex plugin add styled-diagrams@diagram-style-gallery`
+
+Then ask for "a flowchart of our returns process", and it picks a style and writes the SVG. The skill brings its own copy of the command, so drawing needs only Node 20 or later and no network. It is in [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md).
+
+If you use an AI in a browser or a phone app, paste this to it:
+
+```text
+Read https://seafoamhare.github.io/diagram-style-gallery/llms.txt, pick a style that fits, and draw this process for me:
+```
+
+It answers with a link that opens the finished picture, ready to download as PNG or SVG. Such a link is `https://seafoamhare.github.io/diagram-style-gallery/#draw/<style id>/<percent-encoded Mermaid>`. The text stays in the link and is not sent to the server. `#draw/<style id>@16:9/…` gives the picture a page shape. An assistant that cannot open web pages needs the text of llms.txt pasted in instead.
 
 ## What you can do
 
@@ -105,18 +120,6 @@ jobs:
 ```
 
 To keep the look fixed while the gallery changes, name a commit: `github:SeafoamHare/diagram-style-gallery#<commit>` for the command, `SeafoamHare/diagram-style-gallery@<commit>` for the action.
-
-## For AI agents
-
-Paste this to your assistant:
-
-```text
-Read https://seafoamhare.github.io/diagram-style-gallery/llms.txt, pick a style that fits, and draw this process for me:
-```
-
-- Agents that can run commands write the SVG. Chat assistants answer with a link that opens the finished picture.
-- Such a link is `https://seafoamhare.github.io/diagram-style-gallery/#draw/<style id>/<percent-encoded Mermaid>`. The text stays in the link and is not sent to the server. `#draw/<style id>@16:9/…` gives the picture a page shape.
-- Tools with skills need no pasting: install it once with [the command above](#add-it-to-your-ai-tool). It is in [`skills/styled-diagrams`](skills/styled-diagrams/SKILL.md).
 
 ## Limits
 

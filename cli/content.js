@@ -1,11 +1,11 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { listFolder, readText } from "./files.js";
 
-const CONTENT = new URL("../content/", import.meta.url);
+const readFile = (path) => JSON.parse(readText(path));
 
-export const readJson = (path) => JSON.parse(readFileSync(new URL(path, CONTENT), "utf8"));
-export const config = readJson("../config.json");
+export const readJson = (path) => readFile(`content/${path}`);
+export const config = readFile("config.json");
 
-export const submitted = () => readdirSync(new URL("community/", CONTENT))
+export const submitted = () => listFolder("content/community")
   .filter((name) => name.endsWith(".json") && !name.startsWith("_"))
   .sort()
   .map((name) => ({ id: name.slice(0, -".json".length), ...readJson(`community/${name}`) }));

@@ -1,0 +1,10 @@
+{
+  "name": "styled-diagrams",
+  "displayName": "Styled diagrams",
+  "description": "Draws a flowchart, architecture, sequence or state diagram as SVG in a visual style, from Mermaid or plain steps",
+  "author": { "name": "SeafoamHare" },
+  "homepage": "https://seafoamhare.github.io/diagram-style-gallery/",
+  "repository": "https://github.com/SeafoamHare/diagram-style-gallery",
+  "license": "MIT",
+  "skills": "./skills/"
+}
